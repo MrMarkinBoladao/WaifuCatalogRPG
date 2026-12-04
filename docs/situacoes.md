@@ -106,6 +106,10 @@ Valor = base + bônus (Talents, opções, tags). Chance = 50% + 15% × (valor �
 - Testes de base tier: **`dr - 1`** fácil, **`dr`** normal, **`dr + 1`** difícil. Um séquito de tier igual ao DR passa em `dr` metade das vezes. Físico, combate, místico e exploração são de base tier: a dificuldade é sempre uma expressão com `dr` ou `alvo.tier`, nunca um número fixo (o validador recusa), porque o mesmo número é fácil demais num mundo de DR 9 e impossível num de DR 2.
 - Contra um personagem: `alvo.tier`, ou uma fração (`2 + alvo.tier/3`) em testes sociais.
 
+### Persuasão
+
+Num teste social contra o alvo, `"abordagem": "charme" | "logica" | "pressao" | "troca"` soma ao valor o que cada traço do alvo acha daquela abordagem (`abordagens` em `dados/personalidades.json`): a gentil e a alegre gostam de charme, a séria e a calculista de lógica, a competitiva aceita pressão, a tímida e a orgulhosa não, e a calculista adora uma troca. Sem traço conhecido, nada muda. O botão mostra a abordagem e a chance já com o bônus. Só em situação com `alvo` (o validador cobra).
+
 ## Efeitos
 
 Cada efeito é um objeto de **uma chave**. Números aceitam [expressões](#expressões).
@@ -127,6 +131,7 @@ Cada efeito é um objeto de **uma chave**. Números aceitam [expressões](#expre
 | `diario` | `{ "diario": "Texto" }` | Uma linha a mais no diário. |
 | `reputacao` | `{ "reputacao": { "faccao": "vila-humana", "valor": 6 } }` | Muda a reputação com uma facção do mundo ([`mundos.md`](mundos.md#facções-e-eventos)); os rivais sentem o contrário, pela metade. |
 | `relacao` | `{ "relacao": { "quem": "companion", "amizade": 3, "confianca": -1 } }` | Muda o que companions sentem pelo contractor. `quem`: `companion`, `companion2` (só com `dupla`) ou `sequito` (todas as ativas). Dimensões: amizade, confianca, respeito, lealdade, rivalidade. |
+| `descobrir` | `{ "descobrir": "qualquer" }` ou o id | Revela um lugar escondido do mapa (`escondido: true`, [`mundos.md`](mundos.md)): o primeiro que falta, ou o do id. |
 | `laco` | `{ "laco": { "amizade": 5, "rivalidade": -3 } }` | Só com `dupla`: muda o laço entre `{companion}` e `{companion2}`. |
 | `concluirCapitulo` | `{ "concluirCapitulo": true }` | Só nas cenas de atalho da campanha (`geral/campanha/…`): cumpre o `concluido` do capítulo cuja pessoa já está na build ([`mundos.md`](mundos.md#campanha)). |
 
@@ -224,6 +229,7 @@ Várias chaves no mesmo objeto valem todas juntas. Lista de valores numa chave c
 | `periodo` | `"noite"` | O período atual. |
 | `evento` | `"hanami"` | Um evento do mapa acontece hoje ([`mundos.md`](mundos.md#facções-e-eventos)). |
 | `reputacao` | `{ "faccao": "vila-humana", "min": 20 }` | Reputação com a facção do mundo atual nessa faixa. |
+| `lugarEscondido` | `true` | O mapa do mundo atual ainda tem lugar escondido por descobrir. |
 | `estatistica` | `{ "vitorias": { "min": 5 } }` | Contadores da partida (lutas, vitorias, derrotas, capturas, situacoes) nessas faixas. |
 | `campanhaEmAberto` | `true` | A campanha do mundo tem capítulo por fazer. |
 | `alvo` | `{ "tierMin": 7, "tag": "ps" }` ou `true` | Só em escolha: o alvo da cena combina. |

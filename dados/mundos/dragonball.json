@@ -78,7 +78,8 @@
         "tecnologia"
       ],
       "calmo": "Carros voadores, vendedores de rua e guardas na frente do castelo. A Capital Central segue a vida {periodo}."
-    }
+    },
+    {"id": "monte-paozu", "nome": "Monte Paozu", "descricao": "Montanhas cobertas de floresta e cachoeiras, longe de qualquer cidade, com uma casinha redonda perdida no meio do verde.", "tags": ["montanha", "floresta", "ermo"], "escondido": true}
   ],
   "personagens": {
     "padroesDeCriaturas": [

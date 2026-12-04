@@ -85,7 +85,8 @@
         }
       },
       "calmo": "O vento do mar assobia pelas frestas da torre. Lá dentro, só pedra, cristal e eco."
-    }
+    },
+    {"id": "ilha-galuna", "nome": "Ilha Galuna", "descricao": "Uma ilha ao sul de Hargeon que ninguém visita, com um templo antigo e uma lua que, dizem, deixa tudo roxo.", "tags": ["agua", "ruinas", "sobrenatural", "ermo"], "escondido": true}
   ],
   "personagens": {
     "criaturas": [

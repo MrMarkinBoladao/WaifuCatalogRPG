@@ -119,3 +119,21 @@ export function periodoCombina(spec, periodo) {
 export function inimigoLocal(mapa, id) {
   return (mapa && mapa.inimigos && mapa.inimigos[id]) || null;
 }
+
+// ---------------------------------------------------------------------------
+// Lugares escondidos (`escondido: true` no mapa): só aparecem depois de descobertos (efeito `descobrir`).
+
+export function lugarDescoberto(jogo, local, lugar) {
+  if (!lugar || !lugar.escondido) return true;
+  return (((jogo.descobertos || {})[chaveDoMundo(local)]) || []).includes(lugar.id);
+}
+
+export function escondidosPorDescobrir(jogo, local, mapa) {
+  return (mapa.lugares || []).filter((l) => l.escondido && !lugarDescoberto(jogo, local, l));
+}
+
+export function descobrirLugar(jogo, local, id) {
+  const d = (jogo.descobertos = jogo.descobertos || {});
+  const lista = (d[chaveDoMundo(local)] = d[chaveDoMundo(local)] || []);
+  if (!lista.includes(id)) lista.push(id);
+}

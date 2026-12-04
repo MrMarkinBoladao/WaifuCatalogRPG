@@ -5,7 +5,7 @@
 // andamento das histórias.
 // Conquistas: dados/conquistas.json, cada uma com faixas sobre o placar da partida.
 import { localAtual, mundoEhDaObra } from './leitura.js';
-import { mapaDoMundo, chaveDoMundo, lugarAtual } from './mundo.js';
+import { mapaDoMundo, chaveDoMundo, lugarAtual, lugarDescoberto } from './mundo.js';
 import { faccoesDoMundo } from './reputacao.js';
 import { membrosDaPartida } from './grupo.js';
 import { dentroDosLimites } from './condicoes.js';
@@ -33,7 +33,7 @@ export function enciclopediaDaPartida(jogo, dados) {
       condicao: local.condicao,
       dr: local.dr,
       atual: k === atual,
-      lugares: mapa.lugares.filter((l) => !l.casa).map((l) => ({ nome: l.nome, visto: vistos.has(l.id), descricao: vistos.has(l.id) ? l.descricao || '' : '' })),
+      lugares: mapa.lugares.filter((l) => !l.casa && lugarDescoberto(jogo, local, l)).map((l) => ({ nome: l.nome, visto: vistos.has(l.id), descricao: vistos.has(l.id) ? l.descricao || '' : '' })),
       faccoes: Object.entries(faccoesDoMundo(mapa)).map(([id, f]) => ({ nome: f.nome, reputacao: rep[id] || 0 })),
       conhecidos: Object.values(jogo.relacoes || {}).filter((r) => r.obra && mundoEhDaObra(dados, local.mundo, r.obra)).map((r) => ({ nome: r.nome, afinidade: r.afinidade, capturada: !!r.capturada })).sort((a, b) => b.afinidade - a.afinidade),
       historias: (mapa.campanhas || []).map((c) => ({

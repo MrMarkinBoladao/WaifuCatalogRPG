@@ -6,7 +6,7 @@
 // { jogo, dados, r, posse, membros, local, mapa, lugar, periodo, flags, alvo, companion }.
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { mundoEhDaObra } from './leitura.js';
-import { lugarCombina, periodoCombina } from './mundo.js';
+import { lugarCombina, periodoCombina, escondidosPorDescobrir } from './mundo.js';
 import { tierComoNumero, RELACAO_INICIAL } from './regras.js';
 import { eventosHoje, reputacaoCom, ehAniversario } from './reputacao.js';
 
@@ -99,6 +99,8 @@ function campanhaEmAberto(ctx) {
 
 const AVALIADORES = {
   // Contadores da partida (lutas, vitorias, derrotas, capturas, situacoes) em faixas.
+  // Há lugar escondido ainda por descobrir no mapa do mundo atual.
+  lugarEscondido: (v, ctx) => (escondidosPorDescobrir(ctx.jogo, ctx.local, ctx.mapa || { lugares: [] }).length > 0) === !!v,
   estatistica: (v, ctx) => dentroDosLimites(ctx.jogo.estatisticas || {}, v),
   campanhaEmAberto: (v, ctx) => campanhaEmAberto(ctx) === !!v,
   // Evento do calendário do mundo ativo hoje (docs/mundos.md#eventos).

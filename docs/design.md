@@ -132,6 +132,12 @@ As mesmas condições servem para situações, escolhas e missões. Exemplos: `t
 - Bônus vêm de Talents, de outras opções e de tags.
 - Chance: `50% + 15% × (valor − dificuldade)`, entre 5% e 95%. A tela mostra a chance e quem vai tentar antes de a pessoa escolher.
 
+## Exploração
+
+- **Lugares escondidos.** Sete mapas têm um lugar fora do mapa (o Jardim do Sol, a Ilha Galuna, o Vale do Fim, a Masmorra de Keele, o Monte Paozu, o santuário no alto da colina em Kuoh e Forever Fall). Uma trilha em lugar ermo (teste de exploração) ou um rumor de taverna (teste social, ou pagar uma rodada) revela o lugar; daí em diante ele entra no mapa, no "Ir para" e na enciclopédia.
+- **Achados** (`geral/exploracao`): uma caixa enterrada em ruínas, ervas raras na floresta, um brilho no fundo da água, uma bolsa perdida na cidade (devolver ou ficar, e o séquito repara). Rendem créditos ou cura; falhar machuca.
+- **Persuasão.** Testes sociais contra alguém podem ter abordagem (charme, lógica, pressão, troca), que pesa conforme os traços da pessoa ([`situacoes.md`](situacoes.md#persuasão)). A cena "Convencer {alvo}" usa as quatro.
+
 ## Combate
 
 - Por turnos, em ordem de velocidade. Na vez de um membro do séquito, a pessoa escolhe a ação; o botão **Automático** resolve o resto da luta com a IA simples.
@@ -471,7 +477,9 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 30 (feita, v0.30.0) — registro:** perfil da companion com o histórico do relacionamento, enciclopédia dos mundos visitados e 17 conquistas em dados. 
 
-**Etapa 31 (feita, v0.31.0) — base e calendário:** quatro melhorias da casa compradas com créditos (quartos, cozinha, convivência, lazer), que valem na noite em casa; aniversários de 16 personagens no calendário comprimido, com aviso na base e cena própria. Próximas: exploração e social (tesouros, descoberta de lugares, persuasão) e as regras do catálogo ainda ausentes. Só depois, mundos novos.
+**Etapa 31 (feita, v0.31.0) — base e calendário:** quatro melhorias da casa compradas com créditos (quartos, cozinha, convivência, lazer), que valem na noite em casa; aniversários de 16 personagens no calendário comprimido, com aviso na base e cena própria. 
+
+**Etapa 32 (feita, v0.32.0) — exploração e social:** lugares escondidos em sete mapas, revelados por trilhas e rumores (efeito `descobrir`, condição `lugarEscondido`); quatro achados; persuasão com abordagens que pesam pelo jeito do alvo. Próximas: as regras do catálogo ainda ausentes. Só depois, mundos novos.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

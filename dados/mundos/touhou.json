@@ -91,7 +91,8 @@
         }
       },
       "calmo": "Pétalas caem devagar sobre a escadaria de Hakugyokurou. Os espíritos passam sem olhar para o grupo."
-    }
+    },
+    {"id": "jardim-do-sol", "nome": "Jardim do Sol", "descricao": "Um campo inteiro de girassóis, mais altos que gente, que viram todos para o mesmo lado. Dizem que quem cuida dele não gosta de visitas.", "tags": ["ceu-aberto", "ermo", "sobrenatural"], "escondido": true}
   ],
   "personagens": {
     "foraDosEncontros": [

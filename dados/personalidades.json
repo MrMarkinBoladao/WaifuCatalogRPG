@@ -22,6 +22,12 @@
     "tecnologia": { "descricao": "Máquinas, invenções, aparelhos.", "presente": "uma peça de máquina" },
     "descanso": { "descricao": "Chá, sossego, cochilos.", "presente": "um chá raro" }
   },
+  "abordagens": {
+    "charme": { "nome": "Charme", "descricao": "Simpatia, elogio, bom humor.", "tracos": { "gentil": 2, "alegre": 2, "timida": -1, "seria": -1, "calculista": -1 } },
+    "logica": { "nome": "Lógica", "descricao": "Argumentos, fatos, plano bem explicado.", "tracos": { "seria": 2, "calculista": 2, "alegre": -1, "orgulhosa": -1 } },
+    "pressao": { "nome": "Pressão", "descricao": "Firmeza, desafio, cobrança.", "tracos": { "competitiva": 2, "timida": -3, "gentil": -1, "orgulhosa": -2, "leal": -1 } },
+    "troca": { "nome": "Troca", "descricao": "Oferecer algo em troca.", "tracos": { "calculista": 3, "orgulhosa": 1, "leal": -1, "gentil": -1 } }
+  },
   "pessoas": [
     { "nome": "Erza Scarlet", "obra": "Fairy Tail", "tracos": ["seria", "leal", "competitiva"], "interesses": ["treino", "comida"] },
     { "nome": "Lucy Heartfilia", "obra": "Fairy Tail", "tracos": ["gentil", "alegre"], "interesses": ["leitura", "compras"], "aniversario": "07-01" },

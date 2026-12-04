@@ -63,7 +63,8 @@
         "floresta",
         "ermo"
       ]
-    }
+    },
+    {"id": "vale-do-fim", "nome": "Vale do Fim", "descricao": "Uma cachoeira entre duas estátuas gigantes, de Hashirama Senju e Uchiha Madara, de frente uma para a outra.", "tags": ["agua", "ermo", "ceu-aberto"], "escondido": true}
   ],
   "personagens": {
     "criaturas": [

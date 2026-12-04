@@ -29,7 +29,7 @@ function bonusDoStronghold(jogo, tipo) {
   if (tipo === 'tecnico' && c.has('oficina')) return 1;
   return 0;
 }
-import { mapaDoMundo, lugarAtual, periodoAtual, flagsDoMundo, lugarCombina, periodoCombina } from './mundo.js';
+import { mapaDoMundo, lugarAtual, periodoAtual, flagsDoMundo, lugarCombina, periodoCombina, escondidosPorDescobrir, descobrirLugar } from './mundo.js';
 
 export function contextoDoJogo(jogo, dados, alvo = null) {
   const r = resultadoDaBuild(jogo, dados);
@@ -223,7 +223,21 @@ export function quemTenta(ctx, tipo) {
 export function infoDoTeste(ctx, teste) {
   const dif = calcularExpressao(teste.dificuldade, variaveisDeExpressao(ctx));
   const q = quemTenta(ctx, teste.tipo);
-  return { tipo: teste.tipo, nome: TIPOS_DE_TESTE[teste.tipo].nome, dificuldade: dif, membro: q.membro, valor: q.valor, chance: chanceDoTeste(q.valor, dif) };
+  // Persuasão: a abordagem (charme, lógica, pressão, troca) pesa conforme o jeito do alvo.
+  const ab = teste.abordagem && ctx.alvo ? efeitoDaAbordagem(ctx.dados, ctx.alvo, teste.abordagem) : null;
+  const valor = q.valor + (ab ? ab.bonus : 0);
+  return { tipo: teste.tipo, nome: TIPOS_DE_TESTE[teste.tipo].nome + (ab ? ' · ' + ab.nome : ''), dificuldade: dif, membro: q.membro, valor, chance: chanceDoTeste(valor, dif), abordagem: ab };
+}
+
+// Abordagens de persuasão (dados/personalidades.json, `abordagens`): o bônus é a soma do que cada
+// traço do alvo acha daquela abordagem. Sem traço conhecido, nada muda.
+export function efeitoDaAbordagem(dados, alvo, id) {
+  const pers = (dados.jogo && dados.jogo.personalidades) || {};
+  const ab = (pers.abordagens || {})[id];
+  if (!ab) return null;
+  const p = (pers.pessoas || []).find((x) => x.nome === alvo.nome && (!alvo.obra || x.obra === alvo.obra));
+  const bonus = ((p && p.tracos) || []).reduce((s, t) => s + ((ab.tracos || {})[t] || 0), 0);
+  return { id, nome: ab.nome, bonus };
 }
 
 // ---------------------------------------------------------------------------
@@ -361,7 +375,7 @@ export function cumprirCondicaoDeFlag(cond, fl) {
   else if (f && f.nome) fl[f.nome] = Math.max(fl[f.nome] || 0, f.min != null ? f.min : 1);
 }
 
-export const TIPOS_DE_EFEITO = ['creditos', 'curar', 'dano', 'xp', 'flag', 'tirarFlag', 'afinidade', 'capturar', 'combate', 'missao', 'tempo', 'portal', 'diario', 'reputacao', 'concluirCapitulo', 'relacao', 'laco'];
+export const TIPOS_DE_EFEITO = ['creditos', 'curar', 'dano', 'xp', 'flag', 'tirarFlag', 'afinidade', 'capturar', 'combate', 'missao', 'tempo', 'portal', 'diario', 'reputacao', 'concluirCapitulo', 'relacao', 'laco', 'descobrir'];
 // Quem o efeito `relacao` alcança.
 export const QUEM_DA_RELACAO = ['companion', 'companion2', 'sequito'];
 
@@ -468,6 +482,16 @@ export function aplicarEfeito(ctx, ef, cena) {
       anotarNaFicha(jogo, a.chave, (cena.titulo || 'Uma cena') + ', com ' + b.nome + '.');
       anotarNaFicha(jogo, b.chave, (cena.titulo || 'Uma cena') + ', com ' + a.nome + '.');
       m.push(a.nome + ' e ' + b.nome + ': ' + Object.entries(v).map(([k, n]) => NOME_DA_DIMENSAO[k] + ' ' + (n >= 0 ? '+' : '') + n).join(', ') + '.');
+      break;
+    }
+    case 'descobrir': {
+      // "qualquer": um lugar escondido do mapa ainda por descobrir (o primeiro da lista); ou o id.
+      const faltam = escondidosPorDescobrir(jogo, ctx.local, ctx.mapa);
+      const l = v === 'qualquer' ? faltam[0] : faltam.find((x) => x.id === v);
+      if (!l) break;
+      descobrirLugar(jogo, ctx.local, l.id);
+      m.push('Lugar descoberto: ' + l.nome + '. Já dá para ir até lá.');
+      anotar(jogo, 'O grupo descobriu ' + l.nome + '.');
       break;
     }
     case 'diario':

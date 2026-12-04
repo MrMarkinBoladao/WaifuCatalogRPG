@@ -52,7 +52,7 @@ import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
   mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
 } from './situacoes.js';
-import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, lugarInicial, quemEstaAqui } from './mundo.js';
+import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, lugarInicial, quemEstaAqui, lugarDescoberto } from './mundo.js';
 import { avaliarCondicao, pessoaCombina } from './condicoes.js';
 import { capituloAtual, comecarCapitulo, conferirCampanha, situacaoDoCapitulo, atalhoDoCapitulo } from './campanha.js';
 import { paragrafos, variaveisDoTexto } from './textos.js';
@@ -233,7 +233,7 @@ export function resumoDaBase(jogo, dados) {
     local: ctx.local,
     lugar: ctx.lugar,
     // Lugar com `quando` (o Mundo dos Mortos só depois de a história chegar lá) aparece quando vale.
-    lugares: ctx.mapa.lugares.filter((l) => !l.quando || avaliarCondicao(l.quando, ctx)).concat(lugarDaCasa(jogo, dados) ? [lugarDaCasa(jogo, dados)] : []),
+    lugares: ctx.mapa.lugares.filter((l) => (!l.quando || avaliarCondicao(l.quando, ctx)) && lugarDescoberto(jogo, ctx.local, l)).concat(lugarDaCasa(jogo, dados) ? [lugarDaCasa(jogo, dados)] : []),
     ponte: !!ctx.lugar.casa && comodosDaCasa(jogo, dados).has('portais'),
     mapaGenerico: !!ctx.mapa.generico,
     dia: jogo.dia,
@@ -391,6 +391,7 @@ export function irPara(jogo, dados, id) {
   if (atual.id === id) return [];
   const alvoDoMapa = mapaDoMundo(dados, localAtual(jogo.build)).lugares.find((l) => l.id === id);
   if (alvoDoMapa && alvoDoMapa.quando && !avaliarCondicao(alvoDoMapa.quando, contextoDoJogo(jogo, dados))) throw new ErroDaPartida('Ainda não há caminho para lá.');
+  if (alvoDoMapa && !lugarDescoberto(jogo, localAtual(jogo.build), alvoDoMapa)) throw new ErroDaPartida('Ninguém do grupo sabe chegar lá ainda.');
   const destino = mudarDeLugar(jogo, dados, id);
   if (!destino) throw new ErroDaPartida('Esse lugar não existe neste mundo.');
   anotar(jogo, 'O grupo vai de ' + atual.nome + ' para ' + destino.nome + '.');

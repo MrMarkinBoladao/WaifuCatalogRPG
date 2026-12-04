@@ -95,7 +95,8 @@
         }
       },
       "calmo": "Lustres de fogo e nobres de olhos vermelhos conversando baixo {periodo}."
-    }
+    },
+    {"id": "santuario-himejima", "nome": "Santuário no alto da colina", "descricao": "Um santuário xintoísta pequeno e bem cuidado, no alto de uma escadaria que quase ninguém sobe.", "tags": ["templo", "sobrenatural", "seguro"], "escondido": true}
   ],
   "personagens": {
     "criaturas": [

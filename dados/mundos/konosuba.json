@@ -45,7 +45,8 @@
         "ruinas",
         "sobrenatural"
       ]
-    }
+    },
+    {"id": "masmorra-de-keele", "nome": "Masmorra de Keele", "descricao": "Uma masmorra perto de Axel, cavada por um arquimago que enlouqueceu. Os aventureiros dizem que já foi toda saqueada. Dizem.", "tags": ["ruinas", "subterraneo", "sobrenatural"], "escondido": true}
   ],
   "personagens": {
     "foraDosEncontros": [

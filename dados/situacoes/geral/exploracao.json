@@ -1,0 +1,593 @@
+{
+  "_sobre": "Exploração e social: trilhas e rumores que revelam lugares escondidos do mapa (efeito `descobrir`, condição `lugarEscondido`), achados que rendem créditos ou cura, e a persuasão com abordagens (charme, lógica, pressão, troca) que pesam conforme o jeito do alvo (docs/situacoes.md#persuasao).",
+  "situacoes": [
+    {
+      "id": "trilha-escondida",
+      "titulo": "Uma trilha que não está no mapa",
+      "lugar": {
+        "tags": [
+          "ermo",
+          "floresta",
+          "montanha",
+          "agua",
+          "ruinas",
+          "estrada"
+        ],
+        "semTags": [
+          "seguro"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 7,
+      "intervalo": 4,
+      "quando": {
+        "lugarEscondido": true
+      },
+      "texto": [
+        "Em {lugar}, alguém do grupo repara numa trilha meio apagada, que sai do caminho e some entre as pedras e o mato. Não parece levar a lugar nenhum que o grupo conheça."
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir a trilha",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "A trilha vira um caminho, e o caminho dá num lugar que nenhum mapa do grupo mostrava."
+            ],
+            "efeitos": [
+              {
+                "descobrir": "qualquer"
+              },
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A trilha some de vez depois de uma hora de mato e espinho. Alguém volta arranhado."
+            ],
+            "efeitos": [
+              {
+                "dano": 8
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": {
+            "texto": [
+              "O grupo marca o lugar de cabeça e segue em frente."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rumor-de-taverna",
+      "titulo": "Conversa de balcão",
+      "lugar": {
+        "tags": [
+          "taverna",
+          "mercado",
+          "cidade",
+          "povoado"
+        ]
+      },
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "peso": 6,
+      "intervalo": 5,
+      "quando": {
+        "lugarEscondido": true
+      },
+      "texto": [
+        "Em {lugar}, um velho jura, para quem quiser ouvir, que conhece um lugar por aqui que ninguém visita. Ninguém quer ouvir."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ouvir com paciência",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "No meio da história comprida, vem um detalhe que bate. O velho desenha o caminho num guardanapo."
+            ],
+            "efeitos": [
+              {
+                "descobrir": "qualquer"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A história dá tantas voltas que, no fim, nem o velho sabe onde fica o lugar."
+            ],
+            "efeitos": []
+          }
+        },
+        {
+          "texto": "Pagar uma rodada para ele lembrar melhor",
+          "resultado": {
+            "texto": [
+              "A memória do velho melhora muito depois da rodada. O caminho fica anotado."
+            ],
+            "efeitos": [
+              {
+                "creditos": -2
+              },
+              {
+                "descobrir": "qualquer"
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ir embora",
+          "resultado": {
+            "texto": [
+              "O velho continua contando a história para a parede."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "bau-nas-ruinas",
+      "titulo": "Algo enterrado",
+      "lugar": {
+        "tags": [
+          "ruinas"
+        ],
+        "semTags": [
+          "seguro"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 6,
+      "intervalo": 4,
+      "texto": [
+        "Entre as pedras de {lugar}, um canto de metal aparece debaixo da terra: uma caixa velha, trancada, esquecida por alguém há muito tempo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Abrir com cuidado",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "A tranca cede sem disparar nada. Dentro, coisas de valor que a Company aceita trocar por créditos."
+            ],
+            "efeitos": [
+              {
+                "creditos": "4 + dr*2"
+              },
+              {
+                "xp": 5
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A tranca tinha uma armadilha, e ela funcionava muito bem."
+            ],
+            "efeitos": [
+              {
+                "dano": 12
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Arrombar de uma vez",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "A caixa abre com um estalo. Parte do que havia dentro quebrou, mas sobra bastante."
+            ],
+            "efeitos": [
+              {
+                "creditos": "2 + dr*2"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A caixa não abre, e alguém machuca a mão tentando."
+            ],
+            "efeitos": [
+              {
+                "dano": 6
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar onde está",
+          "resultado": {
+            "texto": [
+              "Melhor não mexer no que ficou enterrado tanto tempo."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ervas-raras",
+      "titulo": "Ervas raras",
+      "lugar": {
+        "tags": [
+          "floresta",
+          "montanha"
+        ],
+        "semTags": [
+          "seguro",
+          "grimm"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 6,
+      "intervalo": 4,
+      "texto": [
+        "Num canto úmido de {lugar}, cresce um tufo de ervas que alguém do grupo reconhece: das boas, das que curam."
+      ],
+      "escolhas": [
+        {
+          "texto": "Colher com cuidado",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "A colheita rende o bastante para um chá forte para o grupo e um punhado para vender."
+            ],
+            "efeitos": [
+              {
+                "curar": 40
+              },
+              {
+                "creditos": "dr"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Metade era outra planta, parecida e inútil. Sobra pouco."
+            ],
+            "efeitos": [
+              {
+                "curar": 10
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir caminho",
+          "resultado": {
+            "texto": [
+              "As ervas ficam para quem passar depois."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "algo-no-fundo",
+      "titulo": "Um brilho na água",
+      "lugar": {
+        "tags": [
+          "agua"
+        ],
+        "semTags": [
+          "seguro"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 5,
+      "intervalo": 5,
+      "texto": [
+        "A água de {lugar} está clara o bastante para ver um brilho lá no fundo, preso entre as pedras."
+      ],
+      "escolhas": [
+        {
+          "texto": "Mergulhar",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "O brilho é uma peça antiga de metal trabalhado, que alguém perdeu há muito tempo. Vale bem."
+            ],
+            "efeitos": [
+              {
+                "creditos": "3 + dr*2"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A correnteza é mais forte do que parecia. O mergulho termina sem nada e sem fôlego."
+            ],
+            "efeitos": [
+              {
+                "dano": 8
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar o brilho lá",
+          "resultado": {
+            "texto": [
+              "Tem coisa que é mais bonita de longe."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "carteira-perdida",
+      "titulo": "Uma bolsa no chão",
+      "lugar": {
+        "tags": [
+          "cidade",
+          "mercado",
+          "povoado"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 5,
+      "intervalo": 6,
+      "texto": [
+        "No meio do movimento de {lugar}, uma bolsa de dinheiro caída no chão. Ninguém por perto parece ter notado."
+      ],
+      "escolhas": [
+        {
+          "texto": "Procurar o dono",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "O dono aparece, aliviado, e insiste em dar uma recompensa. O séquito vê tudo."
+            ],
+            "efeitos": [
+              {
+                "creditos": "dr"
+              },
+              {
+                "relacao": {
+                  "quem": "sequito",
+                  "respeito": 1,
+                  "confianca": 1
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Ninguém reclama a bolsa. O grupo deixa com os guardas do lugar."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "sequito",
+                  "respeito": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ficar com o dinheiro",
+          "resultado": {
+            "texto": [
+              "O dinheiro vira créditos na conta da Company. Nem todo mundo do séquito acha graça."
+            ],
+            "efeitos": [
+              {
+                "creditos": "2 + dr"
+              },
+              {
+                "relacao": {
+                  "quem": "sequito",
+                  "respeito": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "negociar-um-favor",
+      "titulo": "Convencer {alvo}",
+      "lugar": {
+        "tags": [
+          "cidade",
+          "povoado",
+          "taverna",
+          "mercado",
+          "guilda",
+          "academia"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 7,
+      "intervalo": 3,
+      "alvo": {
+        "banco": {
+          "tierMin": 1,
+          "tierMax": "dr+1"
+        }
+      },
+      "texto": [
+        "{alvo} sabe de uma coisa que o grupo precisa saber, mas não parece com pressa de contar. É questão de achar o jeito certo de pedir."
+      ],
+      "escolhas": [
+        {
+          "texto": "Com charme",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4,
+            "abordagem": "charme"
+          },
+          "sucesso": {
+            "texto": [
+              "Um elogio na hora certa e uma piada boa. {alvo} acaba contando tudo, e gostando da conversa."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 12
+              },
+              {
+                "xp": 5
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} não cai na conversa e fica com um pé atrás."
+            ],
+            "efeitos": [
+              {
+                "afinidade": -3
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Com argumentos",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4,
+            "abordagem": "logica"
+          },
+          "sucesso": {
+            "texto": [
+              "O grupo explica o plano direitinho. {alvo} concorda que faz sentido ajudar."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 10
+              },
+              {
+                "xp": 5
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Os argumentos não convencem. {alvo} encerra a conversa com educação."
+            ],
+            "efeitos": [
+              {
+                "afinidade": -2
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Com firmeza",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4,
+            "abordagem": "pressao"
+          },
+          "sucesso": {
+            "texto": [
+              "{alvo} respeita quem não pede duas vezes. A informação sai na hora."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 6
+              },
+              {
+                "xp": 5
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} não gosta nada do tom e vai embora sem disfarçar a irritação."
+            ],
+            "efeitos": [
+              {
+                "afinidade": -8
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Oferecendo algo em troca",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 3,
+            "abordagem": "troca"
+          },
+          "sucesso": {
+            "texto": [
+              "Uma troca justa, e {alvo} cumpre a parte do acordo."
+            ],
+            "efeitos": [
+              {
+                "creditos": -2
+              },
+              {
+                "afinidade": 8
+              },
+              {
+                "xp": 5
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} acha a oferta pouca e recusa."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    }
+  ]
+}

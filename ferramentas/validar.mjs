@@ -193,6 +193,7 @@ export function validar(dados) {
         if ('romance' in mud && !(pedeRomance && quem === 'companion')) erros.push(onde + ': relacao romance só em cena cuja companion pede romance mínimo (companion.relacao.romance.min).');
         for (const [d, n] of Object.entries(mud)) if (!DIMENSOES.includes(d) || typeof n !== 'number') erros.push(onde + ': relacao "' + d + '" inválida (dimensões: amizade, confianca, respeito, lealdade, rivalidade, romance; valor numérico).');
       }
+      if (k === 'descobrir' && typeof v !== 'string') erros.push(onde + ': descobrir é "qualquer" ou o id de um lugar escondido.');
       if (k === 'laco') {
         if (!(sit && sit.dupla)) erros.push(onde + ': laco só serve em situação com `dupla`.');
         for (const [d, n] of Object.entries(v || {})) if (!['amizade', 'rivalidade'].includes(d) || typeof n !== 'number') erros.push(onde + ': laco "' + d + '" inválido (amizade ou rivalidade, valor numérico).');
@@ -404,6 +405,10 @@ export function validar(dados) {
       condicao(oe, e.quando);
       if (e.teste) {
         if (!TIPOS_DE_TESTE[e.teste.tipo]) erros.push(oe + ': tipo de teste desconhecido "' + e.teste.tipo + '".');
+        if (e.teste.abordagem != null) {
+          if (!((dados.jogo.personalidades || {}).abordagens || {})[e.teste.abordagem]) erros.push(oe + ': abordagem desconhecida "' + e.teste.abordagem + '".');
+          if (!s.alvo) erros.push(oe + ': abordagem de persuasão pede uma situação com alvo.');
+        }
         // Teste de base tier com número fixo fica fácil demais num DR alto e impossível num baixo.
         if (TIPOS_DE_TESTE[e.teste.tipo] && TIPOS_DE_TESTE[e.teste.tipo].base === 'tier' && typeof e.teste.dificuldade === 'number') {
           erros.push(oe + ': teste de ' + e.teste.tipo + ' usa a escala de tier; escreva a dificuldade com dr ou alvo.tier ("dr - 1", "dr", "alvo.tier"), não um número fixo.');
@@ -493,6 +498,7 @@ export function validar(dados) {
     if (p.aniversario != null && !/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(p.aniversario)) erros.push(onde + ': aniversário no formato MM-DD.');
     if (!acharNoBanco(dados, p.nome, p.obra)) erros.push(onde + ': não está no banco de personagens (' + p.obra + ').');
   }
+  for (const [id, ab] of Object.entries(pers.abordagens || {})) for (const t of Object.keys(ab.tracos || {})) if (!pers.tracos[t]) erros.push('personalidades.json › abordagens.' + id + ': traço desconhecido "' + t + '".');
   // Conquistas: id único e faixas sobre chaves do placar.
   const idsDeConquista = new Set();
   for (const c of (dados.jogo.conquistas && dados.jogo.conquistas.conquistas) || []) {

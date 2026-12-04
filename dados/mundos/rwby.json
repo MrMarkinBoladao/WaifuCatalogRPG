@@ -60,7 +60,8 @@
         "subterraneo",
         "grimm"
       ]
-    }
+    },
+    {"id": "forever-fall", "nome": "Forever Fall", "descricao": "Uma floresta de folhas vermelhas que nunca caem de vez, ao norte de Vale, cheia de seiva e de Grimm.", "tags": ["floresta", "ermo", "grimm"], "escondido": true}
   ],
   "personagens": {
     "criaturas": [

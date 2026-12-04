@@ -32,6 +32,7 @@ O arquivo de situações da mesma obra tem o mesmo nome: `dados/situacoes/obras/
 ```
 
 - `inicio`: onde o grupo chega ao mundo (um por mapa; sem nenhum, vale o primeiro).
+- `escondido`: `true` deixa o lugar fora do mapa até o grupo descobrir (efeito `descobrir`, em trilhas e rumores de `geral/exploracao`). Um por mapa basta: um lugar da obra que pouca gente conhece.
 - `calmo` (opcional): o texto de "Sem novidades", quando nenhuma situação serve ali.
 - `quando` (opcional): o lugar só aparece no mapa (e só dá para ir até lá) quando a condição vale. É assim que a história abre caminho: Hakugyokurou, acima das nuvens, só existe para o grupo depois que a Primavera Roubada chega à fronteira (`{ "flag": { "nome": "primavera", "min": 3 } }`). Antes disso, "Ir para" recusa com "Ainda não há caminho para lá."
 - Ir de um lugar a outro gasta um período do dia.
