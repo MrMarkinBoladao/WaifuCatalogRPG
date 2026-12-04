@@ -1,11 +1,11 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.4.0';
+export const VERSAO_JOGO = '0.5.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
 export const TIER_CONTRACTOR_PADRAO = 2;
-export const VERSAO_DO_FORMATO = 3; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas
+export const VERSAO_DO_FORMATO = 4; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas; 4: morte
 
 // O dia tem três períodos. Explorar, seguir a história e ir a outro lugar gastam um período;
 // depois da noite, vem um dia novo.
@@ -110,6 +110,8 @@ export const CONTRATO_PADRAO = {
   dinheiroManda: false, // Cash Still Rules: o budget inicial gasto vira empréstimo, juros de 20%
   jurosSemIsencao: false, // Interest Enforced
   dialogo: false, // Dialogue Randomizer
+  morte: 'padrao', // 'hustle', 'peril', 'hardcore' (Death)
+  garantia: 'padrao', // 'tijolo' (Brick and Mortar), 'desligada' (Disabled Warranty)
 };
 export const CHAVES_DE_CLAUSULA = {
   entrega: [0, 1, 7],
@@ -121,6 +123,8 @@ export const CHAVES_DE_CLAUSULA = {
   dinheiroManda: [true, false],
   jurosSemIsencao: [true, false],
   dialogo: [true, false],
+  morte: ['padrao', 'hustle', 'peril', 'hardcore'],
+  garantia: ['padrao', 'tijolo', 'desligada'],
 };
 // Cada nível de General Binding Rules inclui o anterior.
 export function vinculoAoMenos(contrato, nivel) {
@@ -155,3 +159,18 @@ export function precoDaRecompra(pontos, jaRecomprados) {
 
 // Dialogue Randomizer: castigo nos testes sociais de quem não é do mundo.
 export const CASTIGO_DO_DIALOGO = 2;
+
+// ---------------------------------------------------------------------------
+// Morte e garantia (docs/design.md#morte-e-garantia)
+
+// Numa luta letal perdida, cada um que caiu morre com esta chance (escolha do RPG).
+export const CHANCE_DE_MORTE = 0.35;
+// Fatality Defense: a alma fica como espírito "até se forçar a ressuscitar depois de um tempo";
+// o RPG usa 7 dias.
+export const DIAS_COMO_ESPIRITO = 7;
+// Prazo do R.I.P., em períodos (manhã, tarde, noite ≈ 8 horas cada): 72 h, 24 h e 1 h.
+export const PRAZO_DO_RIP = { padrao: 9, hustle: 3, peril: 0 };
+// Warranty Plan: 90 dias; Express Delivery: 72 horas (48 horas no limite das reduções).
+export const GARANTIA_PADRAO = 90;
+export const GARANTIA_EXPRESSA = 3;
+export const GARANTIA_MINIMA = 2;

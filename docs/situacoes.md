@@ -158,7 +158,8 @@ Formas de inimigo, que podem se misturar na lista:
 | Sorteado do banco | `{ "banco": { "tierMin": "dr-1", "tierMax": "dr" } }` (capturáveis) |
 
 - `captura` (opcional): o ramo usado quando o contractor captura o alvo da situação durante a luta. Sem ele, vale o da vitória.
-- Ramo que falta usa um texto padrão. **Derrota** sempre custa um dia e deixa todo mundo com 1 PV.
+- Ramo que falta usa um texto padrão. **Derrota** custa um dia e deixa todo mundo com 1 PV.
+- `letal: true` marca uma luta em que se morre de verdade (um assassino, um chefe que mata): numa derrota, cada um que caiu morre com 35% de chance, e o contractor também (aí começa o R.I.P.). A tag Fatality (`id`) sozinha não torna a luta letal: marque só a luta em que o inimigo quer matar de verdade, e nunca um duelo, um treino ou uma briga de bar. Imunidade a Fatality tira o risco. A tela avisa antes, e luta letal sempre deixa fugir (o validador recusa `letal` com `podeFugir: false`). Use pouco: a morte de uma companion sem garantia é para sempre. Regras em [`design.md`](design.md#morte-e-garantia).
 - Afinidade com quem já entrou no séquito não muda nada (o efeito é ignorado).
 - Só personagens do banco são capturáveis. Inimigos genéricos e escritos na hora não são.
 

@@ -360,6 +360,7 @@
             "efeitos": [
               {
                 "combate": {
+                  "letal": true,
                   "inimigos": [
                     {
                       "nome": "Beldia, o Cavaleiro sem Cabeça",

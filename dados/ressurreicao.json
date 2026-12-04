@@ -1,0 +1,9 @@
+{
+  "_sobre": "Quem, no banco de personagens, consegue trazer alguém de volta da morte no cânone. No R.I.P., o app de compras mostra esta lista (regras-adicionais.md#rip); ter alguém dela no séquito é ressurreição automática. `como` é a frase que a cena usa. Formato em docs/design.md#morte-e-garantia.",
+  "pessoas": [
+    { "nome": "Aqua", "obra": "KonoSuba", "como": "Aqua suspira, reclama que sempre sobra para ela e lança Resurrection." },
+    { "nome": "Rias Gremory", "obra": "High School DxD", "como": "Rias põe uma Evil Piece no peito de {contractor} e o traz de volta como demônio da casa Gremory." },
+    { "nome": "Chiyo", "obra": "Naruto", "como": "Chiyo junta as mãos e usa a técnica de transferir a própria força vital, do jeito que fez com Gaara." },
+    { "nome": "Mercy", "obra": "Overwatch", "como": "Mercy desce com as asas abertas e usa Resurrect." }
+  ]
+}

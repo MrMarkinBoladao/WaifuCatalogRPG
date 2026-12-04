@@ -71,6 +71,8 @@ As opções de Intensity mudam regras, não números de um membro. Cada uma marc
 | `dinheiroManda` | `true` | Cash Still Rules |
 | `jurosSemIsencao` | `true` | Interest Enforced |
 | `dialogo` | `true` | Dialogue Randomizer |
+| `morte` | `padrao`, `hustle`, `peril`, `hardcore` | Hustle, Peril, Hardcore (Standard R.I.P. é o padrão) |
+| `garantia` | `padrao`, `tijolo`, `desligada` | Brick and Mortar, Disabled Warranty (À la carte e Expiring Warranty ainda valem como o padrão) |
 
 ### Como mapear uma opção nova
 

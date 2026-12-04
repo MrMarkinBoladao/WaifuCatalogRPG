@@ -112,6 +112,7 @@
             "efeitos": [
               {
                 "combate": {
+                  "letal": true,
                   "inimigos": [
                     {
                       "nome": "Demônio renegado",

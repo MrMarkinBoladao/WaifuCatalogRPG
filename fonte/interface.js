@@ -8,6 +8,7 @@ import {
   abrirPortalAgora,
 } from './jogo.js';
 import { resumoDoContrato, opcoesDevolviveis, devolucaoDePessoa } from './contrato.js';
+import { CHANCE_DE_MORTE } from './regras.js';
 import { listarPartidas, gravarPartida, abrirPartidaGuardada, apagarPartida, ultimaPartida, codigoDaPartida, lerCodigoDaPartida, pareceCodigoDaPartida } from './gravacao.js';
 import { escolhasDaCena, contextoDoJogo } from './situacoes.js';
 import { acoesDoAtor, atorAtual, chanceDeCapturaDe, ESTADOS_DE_COMBATE } from './combate.js';
@@ -202,19 +203,38 @@ export function iniciarInterface(doc, dados) {
     return x + '</div>';
   }
 
+  function cartaoDaMorte(b) {
+    const m = b.morte;
+    if (m.encerrada) {
+      return '<div class="cartao historia"><div class="rotulo-historia">Fim do contrato · dia ' + m.encerrada.dia + '</div><h2>O contrato acabou</h2><p>' + esc(m.encerrada.motivo) + '</p><p class="apagado">O diário e a build continuam aqui: em Mais, dá para levar a build para o Builder. Para jogar de novo, volte para o início.</p></div>';
+    }
+    if (!m.rip) return '';
+    let x = '<div class="cartao historia"><div class="rotulo-historia">R.I.P.</div><h2>' + esc(b.contractor) + ' morreu</h2>' +
+      '<p>' + (m.rip.periodosRestantes ? 'O séquito tem ' + m.rip.periodosRestantes + ' período(s) para trazê-lo de volta. Explorar e seguir a história ficam parados; andar pelo mapa e dormir gastam o prazo.' : 'Não há tempo nenhum: só o que se faz agora, sem passar o tempo, salva o contrato.') + '</p>' +
+      '<p class="sub">O app de compras mostra quem consegue ressuscitá-lo:</p><div class="pilha">';
+    for (const p of m.rip.ressuscitadores) {
+      if (p.tier == null) continue;
+      const s = precoDePessoa(ui.jogo, dados, { nome: p.nome, obra: p.obra, tier: p.tier });
+      x += '<button class="largo" data-acao="ressuscitar" data-nome="' + esc(p.nome) + '"' + (s.pode ? '' : ' disabled') + '><span class="linha entre"><b>' + esc(p.nome) + '</b><span class="preco">' + (s.custo || '—') + '</span></span><span class="apagado">' + esc(p.obra) + ' · T' + esc(p.tier) + (s.pode ? '' : ' · ' + esc(s.erros.join(' '))) + '</span></button>';
+    }
+    return x + '</div><p class="apagado" style="margin-top:8px">Sem crédito? O empréstimo fica na Loja, em Serviços da Company.</p></div>';
+  }
+
   function telaBase() {
     const b = resumoDaBase(ui.jogo, dados);
     const h = resumoDaHistoria(ui.jogo, dados);
     let x = '';
     if (ui.msgsBase.length) x += '<ul class="mudancas avisos-base">' + ui.msgsBase.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
-    x += cartaoDaHistoria(h, b);
+    if (b.morte.encerrada) return x + cartaoDaMorte(b);
+    if (b.morte.rip) x += cartaoDaMorte(b);
+    if (!b.morte.rip) x += cartaoDaHistoria(h, b);
     if (b.divida) x += '<p class="erro">Saldo abaixo de zero: a Company não vende nada e desligou Bindings, Lures e Other Controls até a dívida acabar. Há uma missão obrigatória em Missões.</p>';
     if (b.entregas.length) {
       x += '<div class="cartao fino"><div class="rotulo-historia">A caminho</div>' + b.entregas.map((e) => '<p>' + esc(e.texto) + (e.lugar ? (e.chega <= b.dia ? ' espera em <b>' + esc(e.nomeDoLugar) + '</b>' : ' chega por Yeet no dia ' + e.chega + ', em ' + esc(e.nomeDoLugar)) : ' chega no dia ' + e.chega) + '.</p>').join('') + '</div>';
     }
     x += '<div class="cartao"><div class="rotulo-historia">Você está em</div><h2>' + esc(b.lugar.nome) + '</h2><p class="sub">' + esc(b.lugar.descricao) + '</p>' +
       '<p class="apagado">Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '. Explorar e ir a outro lugar gastam um período; depois da noite vem um dia novo.</p>' +
-      '<div class="acoes-base"><button class="' + (h && h.podeSeguir ? '' : 'principal') + '" data-acao="explorar">Explorar ' + esc(b.lugar.nome) + '</button><button data-acao="descansar">Dormir até amanhã</button></div>';
+      '<div class="acoes-base">' + (b.morte.rip ? '' : '<button class="' + (h && h.podeSeguir ? '' : 'principal') + '" data-acao="explorar">Explorar ' + esc(b.lugar.nome) + '</button>') + '<button data-acao="descansar">' + (b.morte.rip ? 'Esperar até amanhã' : 'Dormir até amanhã') + '</button></div>';
     if (b.progressoPortal != null) x += '<p class="apagado" style="margin-top:10px">' + (b.grupo.viagem.includes('portal') ? 'Exit Stage Left' : 'Barra para um mundo novo') + ': ' + b.progressoPortal + '/' + PROGRESSO_DO_PORTAL + '</p><div class="barra xp"><i style="width:' + Math.round((b.progressoPortal / PROGRESSO_DO_PORTAL) * 100) + '%"></i></div>';
     if (b.portalAVontade && !b.portal) x += '<button class="largo" style="margin-top:10px" data-acao="abrir-portal">Abrir o portal (Open Exploration)</button>';
     x += '</div>';
@@ -302,6 +322,7 @@ export function iniciarInterface(doc, dados) {
     const ator = atorAtual(comb);
     const sel = ui.selecao;
     let h = '<div class="cena-titulo">' + esc(c.titulo) + ' — luta</div>';
+    if (comb.letal) h += '<p class="erro letal">Luta letal: se o grupo perder, cada um que caiu pode morrer (' + Math.round(CHANCE_DE_MORTE * 100) + '%), o contractor também.' + (comb.podeFugir ? ' Fugir ainda é possível.' : '') + '</p>';
     h += '<div class="lado-titulo">Inimigos</div>';
     for (const x of comb.combatentes.filter((y) => y.lado === 'inimigos')) {
       const pode = sel && sel.alvo === 'inimigo' && !x.fora && !x.capturado && (sel.acao !== 'capturar' || x.capturavel);
@@ -354,6 +375,8 @@ export function iniciarInterface(doc, dados) {
       }
       h += '</div>';
     }
+    for (const e of b.morte.espiritos) h += '<div class="cartao fino"><b>' + esc(e.nome) + '</b> <span class="chip">espírito</span><div class="apagado">Sem corpo, segura pela Fatality Defense. Volta no dia ' + e.ate + '.</div></div>';
+    for (const r of b.morte.renascimentos) h += '<div class="cartao fino"><b>' + esc(r.nome) + '</b> <span class="chip">morta</span><div class="apagado">A garantia da Company entrega um corpo novo no dia ' + r.dia + '.</div></div>';
     const g = b.grupo;
     const t = (dados.jogo.tags && dados.jogo.tags.tags) || {};
     h += '<h2>Proteções</h2><div class="cartao fino">';
@@ -783,6 +806,13 @@ export function iniciarInterface(doc, dados) {
       const r = recomprarIntensity(ui.jogo, dados, d.id);
       avisar(r.ok ? 'Recompra feita: ' + r.nome + '.' : r.motivo);
       depoisDaAcao({ topo: false });
+    },
+    ressuscitar(d) {
+      const p = resumoDaBase(ui.jogo, dados).morte.rip.ressuscitadores.find((x) => x.nome === d.nome);
+      if (!p || !window.confirm('Comprar ' + p.nome + ' para trazer ' + (ui.jogo.build.contractor || 'o contractor') + ' de volta?')) return;
+      const r = comprarPessoaDoBanco(ui.jogo, dados, { nome: p.nome, obra: p.obra, tier: p.tier });
+      ui.msgsBase = r.ok ? (r.mensagens && r.mensagens.length ? r.mensagens : [p.nome + (r.entrega && r.entrega.lugar ? ' foi solta por Yeet em ' + r.entrega.nomeDoLugar + '.' : ' chega no dia ' + (r.entrega ? r.entrega.chega : ui.jogo.dia) + '.')]) : ['Não deu para comprar.'];
+      depoisDaAcao();
     },
     'abrir-portal'() {
       abrirPortalAgora(ui.jogo, dados);

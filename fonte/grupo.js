@@ -222,6 +222,7 @@ export function estadoDoMembro(jogo, chave) {
 // Membros completos, prontos para condição, teste e combate.
 export function membrosDaPartida(jogo, dados) {
   const aCaminho = new Set((jogo.entregas || []).filter((e) => e.tipo === 'pessoa').map((e) => e.chave));
+  for (const chave of Object.keys(jogo.ausentes || {})) aCaminho.add(chave); // espíritos (Fatality Defense)
   const pessoas = pessoasDaBuild(jogo.build, dados).filter((p) => !aCaminho.has(p.chave));
   const efeitos = efeitosDaBuild(jogo, dados);
   const tagsDados = (dados.jogo && dados.jogo.tags && dados.jogo.tags.tags) || {};

@@ -19,6 +19,9 @@ import {
   buscarEntregasAqui, entregasPendentes, pegarEmprestimo, pagarEmprestimo, devolverOpcao, devolverPessoa, recomprarClausula,
 } from './contrato.js';
 import {
+  estadoDaMorte, combateLetal, resolverMortes, conferirRip, conferirRenascimentos, tentarRessurreicao, resumoDaMorte,
+} from './morte.js';
+import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
   mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
 } from './situacoes.js';
@@ -27,6 +30,17 @@ import { capituloAtual, comecarCapitulo, conferirCampanha, situacaoDoCapitulo } 
 import { paragrafos, variaveisDoTexto } from './textos.js';
 
 export class ErroDaPartida extends Error {}
+
+// O contrato acabou (R.I.P. sem volta, Hardcore): só se olha o diário e se exporta a build.
+function exigirContrato(jogo) {
+  if (jogo.encerrada) throw new ErroDaPartida('O contrato acabou: ' + jogo.encerrada.motivo);
+}
+
+// No R.I.P., o séquito não sai em aventura: compra, empresta, viaja pelo mapa e espera.
+function exigirContractorVivo(jogo) {
+  exigirContrato(jogo);
+  if (jogo.rip) throw new ErroDaPartida('O contractor está morto: no R.I.P., o séquito só pode usar o Smart Device, andar pelo mapa e esperar.');
+}
 
 // ---------------------------------------------------------------------------
 // Ler a build colada
@@ -99,6 +113,10 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
     contrato: {}, // recompras, juros, Dialogue Randomizer (contrato.js)
     entregas: [], // compras a caminho (Delivery Speed, Yeet)
     compradas: {}, // chave da pessoa -> dia da compra (devolução em 14 dias)
+    renascimentos: [], // garantia: { chave, nome, obra, dia }
+    ausentes: {}, // espíritos da Fatality Defense: chave -> { ate, nome }
+    rip: null, // contractor morto: { inicio, limite } em períodos
+    encerrada: null, // fim do contrato: { motivo, dia }
   };
   estadoDoContrato(jogo);
   aplicarDinheiroManda(jogo, dados);
@@ -112,6 +130,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
 //   formato 1 → 2: flags passam a ser por mundo (as antigas ficam no mundo atual), e o dia ganha
 //   períodos e lugares.
 //   formato 2 → 3: contrato, entregas e compras datadas (Cash Still Rules entra no dia seguinte).
+//   formato 3 → 4: morte, R.I.P. e garantia.
 export function migrarPartida(jogo) {
   const versao = jogo.versaoDoFormato || 1;
   if (versao >= VERSAO_DO_FORMATO) return jogo;
@@ -126,6 +145,7 @@ export function migrarPartida(jogo) {
     jogo.campanhas = jogo.campanhas || {};
   }
   estadoDoContrato(jogo);
+  estadoDaMorte(jogo);
   jogo.versaoDoFormato = VERSAO_DO_FORMATO;
   return jogo;
 }
@@ -179,6 +199,7 @@ export function resumoDaBase(jogo, dados) {
     progressoPortal: barraDoPortalAtiva(jogo, ctx.local, g) ? progressoDoPortal(jogo, ctx.local) : null,
     portalAVontade: g.contrato.exploracao === 'aberta' && g.viagem.includes('portal'),
     entregas: entregasPendentes(jogo),
+    morte: resumoDaMorte(jogo, dados),
     devedor: Math.max(0, ctx.r.resumo.saldoDevedor || 0),
     missoesAtivas: jogo.missoes.filter((m) => m.situacao === 'andamento'),
   };
@@ -189,11 +210,14 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
   aplicarDinheiroManda(jogo, dados);
   for (let i = 0; i < dias; i++) {
     jogo.dia++;
+    const voltou = tentarRessurreicao(jogo, dados);
     curarGrupo(jogo, dados, cura);
-    for (const m of diaDoContrato(jogo, dados)) {
+    if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0; // morto não se cura dormindo
+    for (const m of voltou.concat(diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo))) {
       msgs.push(m);
       anotar(jogo, m);
     }
+    if (jogo.encerrada) break;
   }
   jogo.periodo = 0;
   if (jogo.portal.aberto && jogo.portal.aberto.motivo === 'portal') {
@@ -220,20 +244,26 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
 // O período passa; depois da noite, um dia novo (com o descanso natural). Devolve as mensagens.
 function passarPeriodo(jogo, dados) {
   jogo.periodo = (jogo.periodo || 0) + 1;
-  if (jogo.periodo < PERIODOS.length) return [];
+  if (jogo.periodo < PERIODOS.length) {
+    const fim = conferirRip(jogo);
+    for (const m of fim) anotar(jogo, m);
+    return fim;
+  }
   return ['A noite passa. Um dia novo começa.'].concat(passarDia(jogo, dados, { cura: 30 + efeitosDoGrupo(jogo, dados).descanso }));
 }
 
 // Dormir até a manhã seguinte, com cura completa.
 export function descansar(jogo, dados) {
+  exigirContrato(jogo);
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de descansar.');
   const msgs = passarDia(jogo, dados, { cura: 100 });
   anotar(jogo, 'O grupo descansa em ' + lugarAtual(jogo, dados).nome + '.');
-  return ['O grupo descansa até a manhã seguinte e acorda inteiro.'].concat(msgs);
+  return [jogo.rip || jogo.encerrada ? 'O séquito espera até a manhã seguinte.' : 'O grupo descansa até a manhã seguinte e acorda inteiro.'].concat(msgs);
 }
 
 // Ir a outro lugar do mundo atual: gasta um período.
 export function irPara(jogo, dados, id) {
+  exigirContrato(jogo);
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de sair daqui.');
   const atual = lugarAtual(jogo, dados);
   if (atual.id === id) return [];
@@ -241,7 +271,7 @@ export function irPara(jogo, dados, id) {
   if (!destino) throw new ErroDaPartida('Esse lugar não existe neste mundo.');
   anotar(jogo, 'O grupo vai de ' + atual.nome + ' para ' + destino.nome + '.');
   const msgs = ['O grupo chega a ' + destino.nome + '.'].concat(passarPeriodo(jogo, dados));
-  for (const m of buscarEntregasAqui(jogo, localAtual(jogo.build), destino.id)) {
+  for (const m of buscarEntregasAqui(jogo, localAtual(jogo.build), destino.id).concat(tentarRessurreicao(jogo, dados))) {
     msgs.push(m);
     anotar(jogo, m);
   }
@@ -250,6 +280,7 @@ export function irPara(jogo, dados, id) {
 
 // Seguir a história: começa o capítulo atual, se ele acontece aqui e agora.
 export function seguirHistoria(jogo, dados) {
+  exigirContractorVivo(jogo);
   if (jogo.cena) throw new ErroDaPartida('Já há uma cena em andamento.');
   const ctx = contextoDoJogo(jogo, dados);
   const cena = comecarCapitulo(ctx);
@@ -259,6 +290,7 @@ export function seguirHistoria(jogo, dados) {
 }
 
 export function explorar(jogo, dados) {
+  exigirContractorVivo(jogo);
   if (jogo.cena) throw new ErroDaPartida('Já há uma cena em andamento.');
   const ctx = contextoDoJogo(jogo, dados);
   const g = efeitosDoGrupo(jogo, dados);
@@ -288,6 +320,7 @@ export function explorar(jogo, dados) {
 
 // Começa uma situação específica (para testes e para quem escreve conteúdo).
 export function comecarSituacao(jogo, dados, id) {
+  exigirContractorVivo(jogo);
   const sit = acharSituacao(dados, id);
   if (!sit) throw new ErroDaPartida('Situação desconhecida: ' + id);
   return iniciarSituacao(contextoDoJogo(jogo, dados), sit);
@@ -352,6 +385,7 @@ function comecarCombate(jogo, dados, cena, spec) {
   const grupo = ctx.membros.filter((m) => m.ativo).map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
   const g = efeitosDoGrupo(jogo, dados);
   const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: g.captura, podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga });
+  combate.letal = combateLetal(spec, inimigos, g);
   jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, companion: cena.companion, combate, retorno, gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo };
   jogo.estatisticas.lutas++;
   avancar(combate, dados, jogo.sorte);
@@ -415,7 +449,10 @@ function terminarCombate(jogo, dados) {
     resumo.push(...mensagensDeEventos(ctx, registrarEvento(jogo, { tipo: 'vitoria', tierMax, local: ctx.local.mundo })));
   } else if (fim === 'derrota') {
     jogo.estatisticas.derrotas++;
-    jogo.diasPendentes = (jogo.diasPendentes || 0) + 1;
+    if (c.letal) resumo.push(...resolverMortes(jogo, dados, c));
+    // No R.I.P., ninguém descansa: o tempo corre contra o séquito.
+    if (!jogo.rip && !jogo.encerrada) jogo.diasPendentes = (jogo.diasPendentes || 0) + 1;
+    if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0;
   }
   // Quem capturou o alvo usa o ramo `captura`, se a situação tiver um; senão, o da vitória.
   const capturouAlvo = cena.alvo && c.capturados.some((x) => x.ref && x.ref.chave === cena.alvo.chave);
@@ -431,7 +468,7 @@ function terminarCombate(jogo, dados) {
     extras: [],
     logDoCombate: c.log.slice(-12),
     fimDoCombate: fim,
-    gastaPeriodo: cena.gastaPeriodo,
+    gastaPeriodo: jogo.rip || jogo.encerrada ? false : cena.gastaPeriodo,
     capitulo: cena.capitulo,
   };
   const ctxFim = { ...contextoDoJogo(jogo, dados, cena.alvo), companion: cena.companion || null };
@@ -517,6 +554,7 @@ export function precoNaLoja(jogo, dados, id, escolha) {
 }
 
 export function comprarNaLoja(jogo, dados, id, escolha) {
+  exigirContrato(jogo);
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de comprar.');
   const r = comprarOpcao(jogo, dados, id, escolha);
   if (r.ok) {
@@ -556,6 +594,7 @@ export function precoDePessoa(jogo, dados, pessoa, { yeet = false } = {}) {
 }
 
 export function comprarPessoaDoBanco(jogo, dados, pessoa, { yeet = false } = {}) {
+  exigirContrato(jogo);
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de comprar.');
   const comYeet = yeet || yeetObrigatorio(jogo, dados);
   const r = comprarPessoa(jogo, dados, pessoa, { yeet: comYeet });
@@ -568,6 +607,8 @@ export function comprarPessoaDoBanco(jogo, dados, pessoa, { yeet = false } = {})
       r.entrega = e;
       anotar(jogo, e.lugar ? pessoa.nome + ' vai aparecer em ' + e.nomeDoLugar + ' a partir do dia ' + e.chega + '.' : pessoa.nome + ' chega no dia ' + e.chega + '.');
     }
+    r.mensagens = tentarRessurreicao(jogo, dados);
+    for (const m of r.mensagens) anotar(jogo, m);
   }
   return r;
 }
@@ -576,6 +617,7 @@ export function comprarPessoaDoBanco(jogo, dados, pessoa, { yeet = false } = {})
 // Serviços da Company (contrato.js)
 
 export function pedirEmprestimo(jogo, dados, valor) {
+  exigirContrato(jogo);
   const r = pegarEmprestimo(jogo, dados, valor);
   if (r.ok) anotar(jogo, 'Empréstimo da Company: ' + r.valor + ' créditos.');
   return r;

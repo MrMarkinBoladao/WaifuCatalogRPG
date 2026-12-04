@@ -300,6 +300,26 @@
     "intensity/dialogue-randomizer": {
       "descricao": "Testes sociais sofrem -2 num mundo até a barra do portal encher ali, a menos que quem fala seja do próprio mundo.",
       "efeitos": [{ "tipo": "clausula", "chave": "dialogo", "valor": true }]
+    },
+    "intensity/hustle": {
+      "descricao": "O prazo do R.I.P. cai para 24 horas (3 períodos).",
+      "efeitos": [{ "tipo": "clausula", "chave": "morte", "valor": "hustle" }]
+    },
+    "intensity/peril": {
+      "descricao": "O prazo do R.I.P. cai para 1 hora: só o que se faz sem passar o tempo salva o contractor.",
+      "efeitos": [{ "tipo": "clausula", "chave": "morte", "valor": "peril" }]
+    },
+    "intensity/hardcore": {
+      "descricao": "Sem R.I.P.: se o contractor morrer, o contrato acaba.",
+      "efeitos": [{ "tipo": "clausula", "chave": "morte", "valor": "hardcore" }]
+    },
+    "intensity/brick-and-mortar": {
+      "descricao": "A garantia renasce mais rápido: cada subject do séquito tira 1 dia dos 90.",
+      "efeitos": [{ "tipo": "clausula", "chave": "garantia", "valor": "tijolo" }]
+    },
+    "intensity/disabled-warranty": {
+      "descricao": "Sem Warranty Plan nem Express Delivery: quem morre não volta pela garantia.",
+      "efeitos": [{ "tipo": "clausula", "chave": "garantia", "valor": "desligada" }]
     }
   }
 }

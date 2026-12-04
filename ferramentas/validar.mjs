@@ -165,6 +165,9 @@ export function validar(dados) {
       if (k === 'flag' && typeof v !== 'string' && !(v && v.nome)) erros.push(onde + ': flag precisa de nome.');
       if (k === 'combate') {
         inimigos(onde + ' (combate)', v.inimigos, temAlvo);
+        // Morte nunca sem saída: luta letal tem de deixar fugir (docs/design.md#morte-e-garantia).
+        if (v.letal && v.podeFugir === false) erros.push(onde + ': luta letal sem fuga.');
+        if (v.letal != null && typeof v.letal !== 'boolean') erros.push(onde + ': letal é true ou false.');
         for (const f of ['vitoria', 'derrota', 'fuga', 'captura']) ramo(onde + ' → ' + f, v[f], temAlvo, sit);
       }
       if (k === 'xp' || k === 'creditos') {

@@ -25,6 +25,7 @@ export const MODULOS = [
   'fonte/inimigos.js',
   'fonte/missoes.js',
   'fonte/contrato.js',
+  'fonte/morte.js',
   'fonte/viagem.js',
   'fonte/combate.js',
   'fonte/situacoes.js',

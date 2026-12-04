@@ -11,6 +11,7 @@ import { registrarEvento } from '../fonte/missoes.js';
 import { abrirPortal } from '../fonte/viagem.js';
 import { contextoDoJogo, escolhasDaCena, situacoesElegiveis } from '../fonte/situacoes.js';
 import { efeitosDoGrupo } from '../fonte/grupo.js';
+import { VERSAO_DO_FORMATO } from '../fonte/regras.js';
 import { calcular } from '../vendor/builder/fonte/motor.js';
 import { importarEConferir } from '../vendor/builder/fonte/texto.js';
 import { gravarPartida, listarPartidas, abrirPartidaGuardada, apagarPartida, codigoDaPartida, lerCodigoDaPartida } from '../fonte/gravacao.js';
@@ -204,7 +205,7 @@ test('partida gravada na versão anterior abre na nova sem perder nada', async (
   antiga.flags = { 'nevoa-escarlate': 2, informado: 1 };
   antiga.acoesNoDia = 1;
   const nova = lerPartida(JSON.stringify(antiga));
-  assert.equal(nova.versaoDoFormato, 3);
+  assert.equal(nova.versaoDoFormato, VERSAO_DO_FORMATO);
   assert.equal(nova.periodo, 1);
   assert.equal(flags(nova)['nevoa-escarlate'], 2);
   // A campanha reconhece o progresso das flags antigas no primeiro retorno à base.

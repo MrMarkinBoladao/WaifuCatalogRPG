@@ -17,6 +17,7 @@ import { contextoDoJogo, quemTenta } from '../fonte/situacoes.js';
 import { abrirPortal, barraDoPortalAtiva } from '../fonte/viagem.js';
 import { registrarMundo } from '../fonte/escrita.js';
 import { localAtual, chaveDaPessoa } from '../fonte/leitura.js';
+import { VERSAO_DO_FORMATO } from '../fonte/regras.js';
 import { calcular } from '../vendor/builder/fonte/motor.js';
 import { importarEConferir } from '../vendor/builder/fonte/texto.js';
 
@@ -283,7 +284,7 @@ test('recompra de Intensity: só depois de 180 dias, 500 por ponto em escada, e 
   assert.equal(prox.preco, 1000);
 });
 
-test('partida do formato 2 abre no 3 sem perder o período', async () => {
+test('partida do formato 2 abre na versão atual sem perder o período', async () => {
   const jogo = await partidaDe('alvin');
   const antiga = JSON.parse(JSON.stringify(jogo));
   antiga.versaoDoFormato = 2;
@@ -292,7 +293,7 @@ test('partida do formato 2 abre no 3 sem perder o período', async () => {
   delete antiga.entregas;
   delete antiga.compradas;
   const nova = lerPartida(JSON.stringify(antiga));
-  assert.equal(nova.versaoDoFormato, 3);
+  assert.equal(nova.versaoDoFormato, VERSAO_DO_FORMATO);
   assert.equal(nova.periodo, 2);
   assert.deepEqual(nova.entregas, []);
   assert.deepEqual(nova.contrato.recompras, []);

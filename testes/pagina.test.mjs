@@ -11,3 +11,10 @@ test('a página monta, sem nome repetido entre módulos, e o script compila', ()
   assert.ok(!html.includes('/*DADOS*/') && !html.includes('/*SCRIPT*/') && !html.includes('/*ESTILO*/'));
   assert.ok(html.includes('window.DADOS'));
 });
+
+test('todo módulo de fonte/ entra na página (senão a página quebra só no navegador)', async () => {
+  const { readdirSync } = await import('node:fs');
+  const { MODULOS } = await import('../ferramentas/montar.mjs');
+  const faltam = readdirSync(new URL('../fonte/', import.meta.url)).filter((f) => f.endsWith('.js') && !MODULOS.includes('fonte/' + f));
+  assert.deepEqual(faltam, []);
+});

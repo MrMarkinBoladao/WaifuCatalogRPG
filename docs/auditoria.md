@@ -1,6 +1,6 @@
 # Levantamento: o Waifu Catalog oficial no RPG
 
-Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.4.0) do [roteiro](design.md#roteiro).
+Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.5.0) do [roteiro](design.md#roteiro).
 
 **Como ler.** Em cada linha:
 
@@ -13,14 +13,14 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Categoria | Opções | Com efeito | Situação |
 |---|---|---|---|
 | Talents | 14 | 14 | feito (testes, atributos, afinidade, exploração) |
-| Defenses | 15 | 15 | parcial: bloqueiam tags, mas ignoram a Intensity |
+| Defenses | 15 | 15 | feito: bloqueiam tags, seguem Resistance Only e No Defenses (0.4.0); Fatality Defense segura a alma (0.5.0) |
 | Bindings | 62 | 6 | parcial: só as raízes, e só como meio de captura |
 | Lures | 36 | 1 | parcial: bônus de afinidade genérico para a categoria |
 | Other Controls | 2 | 2 | feito |
 | Heritages | 48 | 4 | parcial: só as raízes, com atributo e uma ação |
 | Sanctuaries & Strongholds | 43 | 0 | ausente |
 | Other Perks | 34 | 10 | parcial |
-| Intensity | 67 | 14 | parcial: 14 cláusulas mudam o jogo (0.4.0); o Builder conta preço e pagamento |
+| Intensity | 67 | 19 | parcial: 19 cláusulas mudam o jogo (0.4.0 e 0.5.0); o Builder conta preço e pagamento |
 | Origens | 5 | 0 | parcial: Possess e Substitute definem o corpo |
 | Serviços (Eye Orbs) | 4 | 0 | ausente (PvP) |
 
@@ -86,8 +86,8 @@ O Builder já conta o valor de cada opção, o budget, o pagamento de captura e 
 | World Variance | mundos diferentes do cânone | ausente | 10 |
 | Dimensional Resonance | mundos ligados, portais ao acaso | ausente | 10 |
 | Template Stacking (One Each, No Templates) | compra | feito pelo Builder | — |
-| Warranty Plan (Brick and Mortar ... Disabled) | renascimento de subjects | ausente (não há morte) | 5 |
-| Death: R.I.P. / Hustle / Peril / Hardcore | prazo para reviver o contractor | ausente (não há morte) | 5 |
+| Warranty Plan (Brick and Mortar ... Disabled) | renascimento de subjects | feito (0.5.0); À la carte e Expiring valem como o padrão (o Builder não vende por pessoa) | — |
+| Death: R.I.P. / Hustle / Peril / Hardcore | prazo para reviver o contractor | feito (0.5.0) | — |
 | Global Leveling Systems | sistema de nível do mundo | fora por enquanto | 10 |
 | Interesting Times / Calming Up | DR de mundo novo = maior DR visitado | feito (0.4.0); Calming Up é só narrativo | — |
 | Cash Still Rules | budget inicial vira empréstimo, juros de 20% | feito (0.4.0) | — |
@@ -149,7 +149,7 @@ Regras gerais: raiz que se ativa, árvores Dragon, Lunarian, Machina e Theos, de
 | Exit Stage Left, We Will Meet Again, Pursued by a Bear | feito (viagem) | — |
 | Body Tune-up, Everlasting Tune-up, Inexhaustible, Talent Sharing | feito | — |
 | Mapper, Heart’s Compass, Bounty Tracker | feito (testes e exploração) | — |
-| Warranty Plan, Express Delivery | ausente | 5 |
+| Warranty Plan, Express Delivery | feito (0.5.0) | — |
 | Yeet, Yoink, Slightly Used | Yeet feito (0.4.0); Yoink é só de chargen; Slightly Used ausente | 9 |
 | Template Stacking I e II, Power Swap, Added Potential | ausente | 6 |
 | Universal Calibration, Meta Shift, Blank Slate | ausente | 10 |
@@ -160,7 +160,7 @@ Regras gerais: raiz que se ativa, árvores Dragon, Lunarian, Machina e Theos, de
 
 | Regra | RPG | Etapa |
 |---|---|---|
-| R.I.P. (72 horas para reviver o contractor) | ausente | 5 |
+| R.I.P. (72 horas para reviver o contractor) | feito (0.5.0): prazo, lista de quem ressuscita, ressurreição automática; o Executor de Only Followers fica de fora | — |
 | Filhos (Offspring) | fora (tom) | — |
 | Sistema elemental (12 elementos) | ausente; entra com Shroud, Dragon e Stronghold Themes | 6, 8 |
 | PvP e Eye Orbs | ausente | 10 |

@@ -8,12 +8,13 @@ import { carregarTudo, raiz } from './dados.mjs';
 import {
   lerBuild, novaPartida, explorar, escolherNaCena, continuar, acaoNoCombate, combateAutomatico, descansar,
   ofertasDeMissao, aceitarOferta, viajarPeloPortal, ficarNoMundo, exportarBuild, resumoDaBase,
-  resumoDaHistoria, seguirHistoria, irPara,
+  resumoDaHistoria, seguirHistoria, irPara, precoDePessoa, comprarPessoaDoBanco,
 } from '../fonte/jogo.js';
 import { escolhasDaCena, contextoDoJogo } from '../fonte/situacoes.js';
 import { acoesDoAtor, atorAtual } from '../fonte/combate.js';
 import { novaSorte, sortearDaLista, sortear } from '../fonte/sorte.js';
 import { lerPartida } from '../fonte/jogo.js';
+import { ressuscitadores } from '../fonte/morte.js';
 
 function arg(nome, padrao) {
   const i = process.argv.indexOf('--' + nome);
@@ -27,12 +28,25 @@ export async function simularPartida(textoDaBuild, dados, { semente = 1, acoes =
   const { estado } = await lerBuild(textoDaBuild, dados);
   const jogo = novaPartida(estado, dados, { semente, agora: new Date('2026-12-01T12:00:00Z') });
   const escolhaSorte = novaSorte(semente * 7919 + 1);
-  const contagem = { situacoes: {}, combates: 0, capturas: 0, viagens: 0, missoes: 0, capitulos: 0 };
+  const contagem = { situacoes: {}, combates: 0, capturas: 0, viagens: 0, missoes: 0, capitulos: 0, mortes: 0, rips: 0 };
   const erros = [];
   const log = (t) => verbose && console.log(t);
   for (let passo = 0; passo < acoes; passo++) {
     try {
       const cena = jogo.cena;
+      if (jogo.encerrada && !cena) {
+        log('Contrato encerrado: ' + jogo.encerrada.motivo);
+        break;
+      }
+      if (jogo.rip && !cena) {
+        // R.I.P.: compra alguém que ressuscita, se der; senão, espera.
+        contagem.rips++;
+        const quem = ressuscitadores(dados).filter((p) => p.tier != null).map((p) => ({ ...p, preco: precoDePessoa(jogo, dados, { nome: p.nome, obra: p.obra, tier: p.tier }) })).filter((p) => p.preco.pode).sort((x, y) => x.preco.custo - y.preco.custo)[0];
+        if (quem) comprarPessoaDoBanco(jogo, dados, { nome: quem.nome, obra: quem.obra, tier: quem.tier });
+        else descansar(jogo, dados);
+        log('  R.I.P.: ' + (quem ? 'compra ' + quem.nome : 'espera'));
+        continue;
+      }
       if (!cena) {
         // Na base: às vezes aceita missão, descansa ou viaja; quase sempre explora.
         if (jogo.portal.aberto) {
@@ -149,6 +163,8 @@ if (process.argv[1] && process.argv[1].endsWith('simular.mjs')) {
         ', lutas ' + jogo.estatisticas.lutas + ' (' + jogo.estatisticas.vitorias + ' vitórias), capturas ' + jogo.estatisticas.capturas +
         ', missões ' + jogo.missoes.filter((m) => m.situacao === 'concluida').length + '/' + jogo.missoes.length + ', viagens ' + contagem.viagens +
         ', história ' + historiaTexto(jogo, dados) +
+        (contagem.rips ? ', R.I.P. ' + (jogo.encerrada ? '(contrato encerrado)' : '(voltou)') : '') +
+        ((jogo.build.companions || []).some((c) => c.estado === 'morta') ? ', mortes ' + jogo.build.companions.filter((c) => c.estado === 'morta').length : '') +
         (erros.length ? ', ERROS ' + erros.length : '')
       );
       for (const e of erros.slice(0, 3)) console.log('  ERRO no passo ' + e.passo + ' (' + e.cena + '): ' + e.erro.split('\n').slice(0, 3).join(' | '));

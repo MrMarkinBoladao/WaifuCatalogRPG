@@ -187,6 +187,18 @@ As cláusulas de Intensity e os serviços da Company (`fonte/contrato.js`; regra
 - *Cash Still Rules.* No começo da partida, o que se gastou do budget inicial vira empréstimo (a sobra fica como crédito comum: o crédito não guarda de onde veio).
 - *Dialogue Randomizer.* Teste social de quem não é da obra do mundo sofre −2, até a barra de progresso daquele mundo encher uma vez.
 
+## Morte e garantia
+
+Regras em `regras-adicionais.md#rip`, `negociacoes-intensity.md#death`, `outros-perks.md#warranty-plan` e `defenses.md#fatality-defense`; código em `fonte/morte.js`.
+
+**Luta letal.** Só a marcada no dado (`letal: true`): o demônio renegado de Kuoh, o general do Rei Demônio em Axel, o ninja renegado da Folha. A tag Fatality sozinha não mata: um duelo de spell cards continua sendo duelo. Imunidade a Fatality (a Defense comprada duas vezes) tira o risco. A tela avisa no começo da luta, e fugir é sempre possível. Só a derrota mata: cada um que caiu morre com 35% de chance (escolha do RPG; o documento não fala de combate). Fora da luta letal, derrota continua custando um dia e deixando todos com 1 PV.
+
+**Companion que morre.** A linha da build vira `morta` e ela sai do séquito. Com Warranty Plan, renasce num corpo novo em 90 dias (Express Delivery: 3 dias), com todas as memórias; a linha volta a `no séquito`. O RPG não sabe quem é amazona, então só Brick and Mortar reduz o prazo (1 dia por subject do séquito, até 60, e cada vez menos depois de 30). Disabled Warranty desliga a garantia. À la carte e Expiring Warranty ainda valem como a garantia padrão, porque o Builder não vende a garantia por pessoa.
+
+**Fatality Defense.** Quem morreria fica como espírito sem corpo e se força de volta à vida depois de 7 dias (o documento diz "depois de um tempo"). Vale para o contractor também: ele não entra em R.I.P., e o séquito espera os 7 dias.
+
+**R.I.P.** Se o contractor morre, o séquito tem 72 horas (9 períodos; Hustle, 24 horas ou 3 períodos; Peril, 1 hora: nenhum período) para trazê-lo de volta. Explorar e seguir a história param; o séquito usa o Smart Device (loja e empréstimo), anda pelo mapa e espera. O app mostra quem, no banco, ressuscita (`dados/ressurreicao.json`, com Aqua, Rias Gremory, Chiyo e Mercy); comprar uma delas, e ela chegar ao séquito no prazo, traz o contractor de volta com 1 PV. Ter alguém da lista no séquito é ressurreição automática: o R.I.P. nem começa. Acabou o prazo, o contrato se encerra: a partida fica só para ler o diário e exportar a build. Com Hardcore, não há R.I.P.
+
 ## Gravação e exportação
 
 - A partida grava sozinha no navegador depois de cada ação (`localStorage`), com várias partidas lado a lado.
@@ -225,6 +237,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `situacoes.js` | Sorteio, testes e efeitos das situações. |
 | `campanha.js` | A linha da história de cada mundo: capítulos, onde acontecem, quando fecham. |
 | `contrato.js` | O contrato com a Company: empréstimo, juros, dívida, devolução, recompra de Intensity, entregas e Yeet. |
+| `morte.js` | Luta letal, morte de companion, garantia, Fatality Defense, R.I.P. e fim do contrato. |
 | `missoes.js` | Ofertas, progresso e conclusão das missões. |
 | `jogo.js` | A partida: criar a partir da build, ações da base, loja, viagem, exportar. |
 | `gravacao.js` | Gravar, listar e levar partidas. |
@@ -240,6 +253,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 4 (feita, v0.4.0):** o contrato. Serviços da Company na Loja (empréstimo com juros a cada 30 dias, devolução a 80%, recompra de Intensity depois de 180 dias), dívida com Bindings, Lures e Other Controls desligados e missão obrigatória com castigo, devolução de pessoa comprada pelo Séquito, e as cláusulas de Intensity que mudam o jogo: Delivery Speed, Yeet (e Submissive and Yeetable), New Worlds (a barra do mundo de partida vale sem Exit Stage Left), Only Followers e No Bindings, Resistance Only e No Defenses, Interesting Times, Cash Still Rules, Interest Enforced e Dialogue Randomizer. Formato de partida 3. Intact Weaknesses ficou para a fase 3: o banco de personagens não traz fraquezas.
 
+**Etapa 5 (feita, v0.5.0):** morte e garantia. Luta letal (marcada no dado, em três lutas de obra) com aviso e fuga sempre possível; companion morta (`morta` na build) e renascimento pela garantia (Warranty Plan, Express Delivery, Brick and Mortar, Disabled Warranty); Fatality Defense como espírito por 7 dias; R.I.P. com prazo (Standard, Hustle, Peril), lista de quem ressuscita no app de compras e ressurreição automática; Hardcore e fim do contrato. Formato de partida 4. Todo módulo de `fonte/` agora tem de entrar na página (teste).
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -247,7 +262,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | Etapa | Versão | Conteúdo | Depende de | Pronta quando |
 |---|---|---|---|---|
 | 4. O contrato | 0.4.0 | Serviços da Company (empréstimo, juros a cada 30 dias, dívida com castigo e missão obrigatória, devolução a 80%); cláusulas de Intensity que mudam o jogo: Delivery Speed, New Worlds, General Binding Rules (followers), Defenses (Resistance Only, No Defenses), Interesting Times, Cash Still Rules, Interest Enforced, Dialogue Randomizer, Submissive and Yeetable | — | **feita** |
-| 5. Morte e garantia | 0.5.0 | combate letal, membro caído e morto (`morta` na build), R.I.P. com prazo (Standard, Hustle, Peril, Hardcore), Warranty Plan e Express Delivery (renascimento), ressurreição como situação | 4 | a morte nunca acontece sem aviso; Hardcore encerra a partida; o renascimento respeita as variantes de Warranty |
+| 5. Morte e garantia | 0.5.0 | combate letal, membro caído e morto (`morta` na build), R.I.P. com prazo (Standard, Hustle, Peril, Hardcore), Warranty Plan e Express Delivery (renascimento), ressurreição | 4 | **feita** |
 | 6. Bindings e treino | 0.6.0 | a mecânica de cada árvore (tatuagens, Shroud e elementos, Blackmail e Compliance, joias por dia, Ressonância e Artes, abstraídas no tom do jogo); troca de binding; treino de companion; Demoted e No Skill Framework; Template Stacking e Added Potential | 4 | cada expansão de binding tem efeito de jogo ou está marcada como só narrativa, com o motivo |
 | 7. Lures e afinidade | 0.7.0 | gatilho próprio de cada Lure (curar, ensinar, comer, derrota, segredo); afinidade com dimensões (fase 3 completa o resto) | 6 | cada Lure fora de Space Truckin’ tem gatilho testado |
 | 8. Heritages e base | 0.8.0 | formas, ações e progressão das quatro árvores; Demiplane, Sanctuary e Stronghold como base com cômodos e melhorias (descanso, treino, oficina, portais do Rainbow Bridge, Devotion Points) | 6 | as 48 opções de Heritage e as 43 de base têm efeito ou motivo para não ter |
