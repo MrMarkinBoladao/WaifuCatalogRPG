@@ -1,6 +1,7 @@
 {
   "_sobre": "KonoSuba: Axel, a cidade dos aventureiros iniciantes, e os arredores.",
   "id": "konosuba",
+  "moeda": { "formato": "{v} eris", "porDolar": 150 },
   "obra": "Konosuba",
   "lugares": [
     {

@@ -1,6 +1,7 @@
 {
   "_sobre": "Gensokyo, na época do Incidente da Névoa Escarlate (Embodiment of Scarlet Devil).",
   "id": "touhou",
+  "moeda": { "formato": "{v} ienes", "porDolar": 150 },
   "obra": "Touhou",
   "lugares": [
     {

@@ -10,7 +10,7 @@ import {
 } from './jogo.js';
 import { CONVIVIOS, conviviosDaBuild } from './lures.js';
 import { resumoDosVinculos } from './vinculos.js';
-import { dinheiro } from './servicos.js';
+import { dinheiro, moedaDoMundo } from './servicos.js';
 import { resumoDasRelacoes } from './relacoes.js';
 import { separarFala } from './textos.js';
 import { mundoEhDaObra } from './leitura.js';
@@ -249,9 +249,10 @@ export function iniciarInterface(doc, dados) {
 
   function cartaoDeServicos(b) {
     const conhecidos = Object.entries(ui.jogo.relacoes).filter(([, r]) => !r.capturada && mundoEhDaObra(dados, b.local.mundo, r.obra));
-    let x = '<div class="cartao"><div class="linha entre"><h3>Serviços aqui</h3><span class="apagado">Salário: ' + esc(dinheiro(b.salario)) + '</span></div>';
+    const moeda = moedaDoMundo(ui.jogo, dados);
+    let x = '<div class="cartao"><div class="linha entre"><h3>Serviços aqui</h3><span class="apagado">Salário: ' + esc(dinheiro(b.salario, moeda)) + '</span></div>';
     for (const sv of b.servicos) {
-      const preco = sv.moeda === 'creditos' ? sv.custo + ' créditos' : dinheiro(sv.custo);
+      const preco = sv.moeda === 'creditos' ? sv.custo + ' créditos' : dinheiro(sv.custo, moeda);
       let extra = '';
       if (sv.efeito.presente) {
         if (!conhecidos.length) extra = '<p class="apagado">Ninguém conhecido neste mundo ainda.</p>';
@@ -473,11 +474,11 @@ export function iniciarInterface(doc, dados) {
         const dims = ['amizade', 'confianca', 'respeito', 'lealdade'].concat(rel.relacao.rivalidade ? ['rivalidade'] : [], rel.romancePossivel ? ['romance'] : []);
         if (rel.tracos.length) h += '<div style="margin-top:6px">' + rel.tracos.map((t) => '<span class="chip">' + esc(t) + '</span>').join(' ') + '</div>';
         h += '<div class="apagado" style="margin-top:6px">' + dims.map((k) => esc(NOME_DA_DIMENSAO[k]) + ' ' + rel.relacao[k]).join(' · ') + '</div>';
-        if (rel.recusa) h += '<p class="erro">Ainda não confia em ' + esc(ui.jogo.build.contractor || 'você') + ' para lutar junto (lealdade baixa: converse com ela).</p>';
+        if (rel.recusa) h += '<p class="erro">Ainda não confia em ' + esc(ui.jogo.build.contractor || 'você') + ' para lutar junto (lealdade baixa: use Conversar).</p>';
         if (!b.morte.rip) h += '<button class="pequeno" style="margin-top:6px" data-acao="conversar" data-id="' + esc(m.chave) + '"' + (rel.conversouHoje ? ' disabled' : '') + '>' + (rel.conversouHoje ? 'Já conversaram hoje' : 'Conversar') + '</button>';
         if (b.stronghold) {
           const sh = b.stronghold;
-          h += '<div class="linha" style="margin-top:6px">' + (m.dedicado ? '<span class="chip">dedicada à Citadel' + (sh.comandante === m.chave ? ' · Commander' : '') + '</span><button class="pequeno" data-acao="dedicar" data-sim="" data-id="' + esc(m.chave) + '">Voltar ao séquito</button>' + (sh.podeComandante && sh.comandante !== m.chave ? '<button class="pequeno" data-acao="comandante" data-id="' + esc(m.chave) + '">Nomear Commander</button>' : '') : '<button class="pequeno" data-acao="dedicar" data-sim="1" data-id="' + esc(m.chave) + '">Dedicar à Citadel</button>') + '</div>';
+          h += '<div class="linha" style="margin-top:6px">' + (m.dedicado ? '<span class="chip">na Citadel' + (sh.comandante === m.chave ? ' · Commander' : '') + '</span><button class="pequeno" data-acao="dedicar" data-sim="" data-id="' + esc(m.chave) + '">Voltar ao séquito</button>' + (sh.podeComandante && sh.comandante !== m.chave ? '<button class="pequeno" data-acao="comandante" data-id="' + esc(m.chave) + '">Nomear Commander</button>' : '') : '<button class="pequeno" data-acao="dedicar" data-sim="1" data-id="' + esc(m.chave) + '">Dedicar à Citadel</button>') + '</div>';
         }
       }
       const tat = resumoDosVinculos(ui.jogo, dados).recursos.tatuagem;
@@ -495,7 +496,7 @@ export function iniciarInterface(doc, dados) {
     }
     h += cartoes.join('');
     for (const e of b.morte.espiritos) h += '<div class="cartao fino"><b>' + esc(e.nome) + '</b> <span class="chip">espírito</span><div class="apagado">Sem corpo, segura pela Fatality Defense. Volta no dia ' + e.ate + '.</div></div>';
-    for (const r of b.morte.renascimentos) h += '<div class="cartao fino"><b>' + esc(r.nome) + '</b> <span class="chip">morta</span><div class="apagado">A garantia da Company entrega um corpo novo no dia ' + r.dia + '.</div></div>';
+    for (const r of b.morte.renascimentos) h += '<div class="cartao fino"><b>' + esc(r.nome) + '</b> <span class="chip">sem corpo</span><div class="apagado">A garantia da Company entrega um corpo novo no dia ' + r.dia + '.</div></div>';
     const g = b.grupo;
     const t = (dados.jogo.tags && dados.jogo.tags.tags) || {};
     h += '<h2>Proteções</h2><div class="cartao fino">';
@@ -592,7 +593,7 @@ export function iniciarInterface(doc, dados) {
           h += '<p style="margin-top:8px">' + (s.pode ? 'Custa <span class="preco">' + s.custo + '</span>; sobram ' + s.saldoDepois + '.' : '<span class="erro">' + esc(s.erros.length ? s.erros.join(' ') : 'Créditos insuficientes (faltam ' + -s.saldoDepois + ').') + '</span>') + '</p>';
           if (s.troca) h += '<p class="apagado">Uma binding por vez: ' + esc(s.troca.antiga.join(', ')) + ' volta para a Company (' + s.troca.reembolso + ' créditos de volta, já na conta acima).</p>';
         }
-        h += '<div class="linha" style="margin-top:6px"><button class="pequeno" data-acao="ver-preco" data-id="' + esc(o.id) + '">Ver preço</button><button class="pequeno principal" data-acao="comprar" data-id="' + esc(o.id) + '"' + (s && s.pode ? '' : ' disabled') + '>Comprar</button><button class="pequeno" data-acao="fechar-opcao">Fechar</button></div>';
+        h += '<div class="linha" style="margin-top:6px">' + (o.escolha && o.escolha.vazia != null ? '' : '<button class="pequeno" data-acao="ver-preco" data-id="' + esc(o.id) + '">Ver preço</button>') + '<button class="pequeno principal" data-acao="comprar" data-id="' + esc(o.id) + '"' + (s && s.pode ? '' : ' disabled') + '>Comprar</button><button class="pequeno" data-acao="fechar-opcao">Fechar</button></div>';
       } else if (!o.esgotada) {
         h += '<button class="pequeno" style="margin-top:6px" data-acao="abrir-opcao" data-id="' + esc(o.id) + '">Detalhes</button>';
       }
@@ -898,12 +899,12 @@ export function iniciarInterface(doc, dados) {
       depoisDaAcao({ topo: false });
     },
     ativo(d) {
-      if (!alternarAtivo(ui.jogo, dados, d.id)) avisar('Não deu: o grupo já tem 4, ou ela ainda não confia para lutar.');
+      if (!alternarAtivo(ui.jogo, dados, d.id)) avisar('Não deu: o grupo já tem 4, ou falta confiança para lutar junto.');
       depoisDaAcao({ topo: false });
     },
     vender(d) {
       const m = resumoDaBase(ui.jogo, dados).membros.find((x) => x.chave === d.id);
-      if (!m || !window.confirm('Vender ' + m.nome + ' para a Company? Ela sai do séquito.')) return;
+      if (!m || !window.confirm('Vender ' + m.nome + ' para a Company? Sai do séquito.')) return;
       const r = venderMembro(ui.jogo, dados, d.id);
       avisar(r.ok ? ['Venda feita: ' + m.nome + ' (+' + r.ganho + ' créditos).'].concat(r.reacoes || []).join(' ') : r.motivo);
       depoisDaAcao({ topo: false });
@@ -975,7 +976,7 @@ export function iniciarInterface(doc, dados) {
     },
     'devolver-pessoa'(d) {
       const dv = devolucaoDePessoa(ui.jogo, dados, d.id);
-      if (!dv.pode || !window.confirm('Devolver ' + dv.nome + ' à Company por ' + dv.reembolso + ' créditos? Ela sai do séquito.')) return;
+      if (!dv.pode || !window.confirm('Devolver ' + dv.nome + ' à Company por ' + dv.reembolso + ' créditos? Sai do séquito.')) return;
       const r = devolverMembro(ui.jogo, dados, d.id);
       avisar(r.ok ? dv.nome + ' devolvida: +' + r.reembolso + ' créditos.' : r.motivo);
       depoisDaAcao({ topo: false });

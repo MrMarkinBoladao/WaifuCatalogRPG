@@ -6,7 +6,7 @@
 import { lancarCreditos } from './escrita.js';
 import { resultadoDaBuild, mundoEhDaObra, localAtual } from './leitura.js';
 import { curarGrupo, darExperiencia, estadoDoMembro, membrosDaPartida } from './grupo.js';
-import { lugarCombina } from './mundo.js';
+import { lugarCombina, mapaDoMundo } from './mundo.js';
 import { calcularExpressao } from './textos.js';
 import { experienciaDoTreino, SALARIO_MENSAL, PERIODO_DE_SALARIO, DOLARES_POR_CREDITO, MAX_EQUIPAMENTOS } from './regras.js';
 
@@ -22,18 +22,30 @@ export function anotarCapturaNoSalario(jogo, dados, tier) {
 }
 
 // No começo de cada dia: paga o salário no dia 1 e a cada 30 dias.
-export function pagarSalario(jogo) {
+export function pagarSalario(jogo, dados) {
   const s = estadoDoSalario(jogo);
   if (s.ultimoPagamento && jogo.dia - s.ultimoPagamento < PERIODO_DE_SALARIO) return [];
   const bonus = s.capturasDoMes * DOLARES_POR_CREDITO;
   s.saldo += SALARIO_MENSAL + bonus;
   s.ultimoPagamento = jogo.dia;
   s.capturasDoMes = 0;
-  return ['O salário da Company caiu no Smart Device: ' + dinheiro(SALARIO_MENSAL + bonus) + (bonus ? ' (com ' + dinheiro(bonus) + ' de bônus pelas capturas)' : '') + '.'];
+  const moeda = dados ? moedaDoMundo(jogo, dados) : MOEDA_PADRAO;
+  return ['O salário da Company caiu no Smart Device: ' + dinheiro(SALARIO_MENSAL + bonus, moeda) + (bonus ? ' (com ' + dinheiro(bonus, moeda) + ' de bônus pelas capturas)' : '') + '.'];
 }
 
-export function dinheiro(v) {
-  return 'US$ ' + Math.round(v).toLocaleString('pt-BR');
+// Dinheiro do mundo: o salário fica guardado em dólares, e o Smart Device mostra no dinheiro de
+// onde o grupo está (`moeda` do mapa, docs/mundos.md). Mundo sem moeda própria: dólares.
+const MOEDA_PADRAO = { formato: 'US$ {v}', porDolar: 1 };
+
+export function moedaDoMundo(jogo, dados) {
+  const mapa = mapaDoMundo(dados, localAtual(jogo.build));
+  return (mapa && mapa.moeda) || MOEDA_PADRAO;
+}
+
+export function dinheiro(v, moeda = MOEDA_PADRAO) {
+  const n = v * (moeda.porDolar || 1);
+  const arred = n >= 1000 ? Math.round(n / 10) * 10 : Math.round(n);
+  return moeda.formato.replace('{v}', arred.toLocaleString('pt-BR'));
 }
 
 function servicosDosDados(dados) {

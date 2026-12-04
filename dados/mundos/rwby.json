@@ -1,6 +1,7 @@
 {
   "_sobre": "Remnant, no começo do cânone (Volume 1 e 2): Vale, Beacon e os Grimm em volta.",
   "id": "rwby",
+  "moeda": { "formato": "{v} lien", "porDolar": 1 },
   "obra": "RWBY",
   "lugares": [
     {

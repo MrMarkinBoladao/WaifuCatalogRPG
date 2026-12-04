@@ -1,6 +1,7 @@
 {
   "_sobre": "Dragonball na Classic Adventure: a Terra das Esferas do Dragão, do Exército Red Ribbon e do Torneio de Artes Marciais.",
   "id": "dragonball",
+  "moeda": { "formato": "{v} zeni", "porDolar": 150 },
   "obra": "Dragonball",
   "lugares": [
     {

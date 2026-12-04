@@ -10,15 +10,16 @@ import { sortear, sortearDaLista, passouNaChance } from './sorte.js';
 import { chanceDeCaptura } from './regras.js';
 
 // Estados que um combatente pode ter. `turnos` conta as vezes do próprio combatente.
+// Nomes e frases sem gênero: o banco de personagens não diz se é ele ou ela.
 export const ESTADOS_DE_COMBATE = {
-  veneno: { nome: 'Envenenado', ruim: true },
-  atordoado: { nome: 'Atordoado', ruim: true },
-  enfraquecido: { nome: 'Enfraquecido', ruim: true },
-  vulneravel: { nome: 'Vulnerável', ruim: true },
-  azar: { nome: 'Azarado', ruim: true },
-  confuso: { nome: 'Confuso', ruim: true },
-  esquiva: { nome: 'Esquivo', ruim: false },
-  concentrado: { nome: 'Concentrado', ruim: false },
+  veneno: { nome: 'Veneno', ruim: true, frase: 'fica sob efeito de veneno' },
+  atordoado: { nome: 'Atordoamento', ruim: true, frase: 'fica sem reação' },
+  enfraquecido: { nome: 'Fraqueza', ruim: true, frase: 'perde força' },
+  vulneravel: { nome: 'Guarda baixa', ruim: true, frase: 'baixa a guarda' },
+  azar: { nome: 'Má sorte', ruim: true, frase: 'fica sob má sorte' },
+  confuso: { nome: 'Confusão', ruim: true, frase: 'perde o rumo' },
+  esquiva: { nome: 'Esquiva', ruim: false, frase: 'entra em postura de esquiva' },
+  concentrado: { nome: 'Concentração', ruim: false, frase: 'entra em concentração' },
 };
 
 const ACOES_BASICAS = {
@@ -139,7 +140,7 @@ function protecao(c, alvo, tag) {
 function aplicarEstado(c, alvo, estado, tag, sorte) {
   const nivel = protecao(c, alvo, tag);
   if (nivel >= 2) {
-    registrar(c, alvo.nome + ' é imune (' + ESTADOS_DE_COMBATE[estado.id].nome.toLowerCase() + ').');
+    registrar(c, alvo.nome + ' tem imunidade (' + ESTADOS_DE_COMBATE[estado.id].nome.toLowerCase() + ').');
     return;
   }
   let turnos = estado.turnos || 1;
@@ -149,7 +150,7 @@ function aplicarEstado(c, alvo, estado, tag, sorte) {
     return;
   }
   alvo.estados[estado.id] = Math.max(alvo.estados[estado.id] || 0, turnos);
-  registrar(c, alvo.nome + ' fica ' + ESTADOS_DE_COMBATE[estado.id].nome.toLowerCase() + '.');
+  registrar(c, alvo.nome + ' ' + ESTADOS_DE_COMBATE[estado.id].frase + '.');
 }
 
 // ---------------------------------------------------------------------------
@@ -292,7 +293,7 @@ function usarHabilidade(c, ator, id, alvo, dados, sorte) {
       if (hostil) aplicarEstado(c, a, d.estado, d.tag, sorte);
       else {
         a.estados[d.estado.id] = Math.max(a.estados[d.estado.id] || 0, d.estado.turnos || 1);
-        registrar(c, a.nome + ' fica ' + ESTADOS_DE_COMBATE[d.estado.id].nome.toLowerCase() + '.');
+        registrar(c, a.nome + ' ' + ESTADOS_DE_COMBATE[d.estado.id].frase + '.');
       }
     }
     if (d.cura && !hostil) {
@@ -365,7 +366,7 @@ function comecarVez(c, ator, sorte) {
   }
   let perde = false;
   if (ator.estados.atordoado) {
-    registrar(c, ator.nome + ' está atordoado e perde a vez.');
+    registrar(c, ator.nome + ' segue sem reação e perde a vez.');
     perde = true;
   }
   for (const k of Object.keys(ator.estados)) {
@@ -401,7 +402,7 @@ function confuso(c, ator, sorte) {
   const aliados = vivos(c, ator.lado).filter((x) => x.id !== ator.id);
   if (!aliados.length) return false;
   const alvo = sortearDaLista(sorte, aliados);
-  registrar(c, ator.nome + ' está confuso e ataca ' + alvo.nome + '.');
+  registrar(c, ator.nome + ' perde o rumo e ataca ' + alvo.nome + '.');
   causarDano(c, ator, alvo, 1, sorte);
   return true;
 }

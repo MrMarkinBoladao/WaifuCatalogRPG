@@ -395,6 +395,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 20 (feita, v0.20.0) — pedidos de quem joga:** a luta e o Séquito dizem quem do grupo ativo fica de fora no mundo atual, e por quê (condições de missão como No personal involvement, No Loyalty); botões fixos na luta (Atacar, Defender, Capturar e Fugir sempre no mesmo lugar, desligados quando não valem; as habilidades vêm embaixo, separadas); Séquito com o grupo ativo em 4 vagas no topo, seções "No grupo" e "Na reserva" e troca direta ("Trocar com…"); Defense Rebates automáticos pelas tags (`preencherRebates`, respeita `rebatesTirados`); Talent Sharing escolhido numa lista dos Talents da build; risco de morte em toda luta de verdade (20%; 35% nas marcadas `letal`) e fim de jogo quando o contractor morre sem volta; quem ressuscita no séquito também traz companions de volta antes da garantia; textos de captura próprios na campanha da primavera de Touhou, e o validador recusa texto de captura copiado de outra cena.
 
+**Etapa 21 (feita, v0.21.0) — fase 5, revisão de texto e interface (primeira parte):** dinheiro de cada mundo (`moeda` no mapa: ienes em Gensokyo, jewels em Fiore, lien em Vale, ryō, zeni, eris; dólares só no mapa genérico); estados de combate e avisos sem gênero (o banco não diz se é ele ou ela: "entra em concentração", "fica sem reação"); a loja esconde "Ver preço" quando a escolha é uma lista de tocar. Próximas da fase 5: World Variance e Dimensional Resonance (22), Shipwright e Rides (23), PvP e Eye Orbs (24), mundos novos (25 em diante).
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -430,4 +432,4 @@ Aprofundar Touhou, Fairy Tail, Dragon Ball, My Hero Academia e High School DxD: 
 
 ### Fase 5 — Expansão e refinamento (etapa 20 em diante)
 
-Mais mundos, PvP e Eye Orbs, World Variance e Dimensional Resonance, Shipwright e Rides, revisão de texto e de interface.
+Mais mundos, PvP e Eye Orbs, World Variance e Dimensional Resonance, Shipwright e Rides, revisão de texto e de interface. Ordem: 20 pedidos de quem joga (feita), 21 revisão de texto e interface (feita), 22 World Variance e Dimensional Resonance, 23 Shipwright e Rides, 24 PvP e Eye Orbs, 25 em diante mundos novos.

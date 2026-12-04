@@ -1,6 +1,7 @@
 {
   "_sobre": "Fiore, no começo do cânone (X784, antes da Ilha Tenrou). Magnolia, a guilda Fairy Tail e o caminho até a Torre do Paraíso.",
   "id": "fairy-tail",
+  "moeda": { "formato": "{v} jewels", "porDolar": 150 },
   "obra": "Fairy Tail",
   "lugares": [
     {

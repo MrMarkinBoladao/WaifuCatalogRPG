@@ -241,6 +241,8 @@ export function validar(dados) {
       if (l.calmo) textos(onde + ' › ' + l.id + ' (calmo)', l.calmo, false);
     }
     if (m.lugares.filter((l) => l.inicio).length > 1) erros.push(onde + ': mais de um lugar com `inicio`.');
+    if (m.moeda && (typeof m.moeda.formato !== 'string' || !m.moeda.formato.includes('{v}') || !(m.moeda.porDolar > 0))) erros.push(onde + ': `moeda` precisa de `formato` com {v} e `porDolar` maior que zero.');
+    if (!m.generico && !m.moeda) avisos.push(onde + ': mapa sem `moeda` (o salário aparece em dólares).');
     for (const [id, def] of Object.entries(m.inimigos || {})) {
       if (!genericos[id]) erros.push(onde + ': inimigo local "' + id + '" não existe em inimigos.json.');
       if (def.tags) sigla(onde + ' › inimigos › ' + id, def.tags);

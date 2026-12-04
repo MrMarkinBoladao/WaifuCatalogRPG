@@ -35,7 +35,7 @@ test('Defense x2 deixa o grupo imune ao poder da tag', () => {
     if (ator) agir(c, { acao: 'defender' }, dados, sorte);
   }
   assert.ok(!c.combatentes[0].estados.atordoado);
-  assert.ok(c.log.some((l) => l.includes('imune')) || !c.log.some((l) => l.includes('Encanto')));
+  assert.ok(c.log.some((l) => l.includes('imunidade')) || !c.log.some((l) => l.includes('Encanto')));
 });
 
 test('captura: o botão aparece com meio de captura e a chance sobe com o alvo ferido', () => {

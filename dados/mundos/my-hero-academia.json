@@ -1,6 +1,7 @@
 {
   "_sobre": "My Hero Academia no começo do cânone: Musutafu, os heróis profissionais e a lei que proíbe usar Quirk em público sem licença.",
   "id": "my-hero-academia",
+  "moeda": { "formato": "¥ {v}", "porDolar": 150 },
   "obra": "My Hero Academia",
   "lugares": [
     {

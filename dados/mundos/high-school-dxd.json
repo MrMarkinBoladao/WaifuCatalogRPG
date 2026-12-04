@@ -1,6 +1,7 @@
 {
   "_sobre": "High School DxD antes do cânone até o LN 2: Kuoh, onde demônios, anjos e anjos caídos dividem a cidade em segredo.",
   "id": "high-school-dxd",
+  "moeda": { "formato": "¥ {v}", "porDolar": 150 },
   "obra": "High School DxD",
   "lugares": [
     {

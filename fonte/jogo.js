@@ -147,7 +147,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
   };
   estadoDoContrato(jogo);
   aplicarDinheiroManda(jogo, dados);
-  for (const m of pagarSalario(jogo)) anotar(jogo, m);
+  for (const m of pagarSalario(jogo, dados)) anotar(jogo, m);
   const ctx = contextoDoJogo(jogo, dados);
   anotar(jogo, (build.contractor || 'O contractor') + ' começa a jornada em ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.');
   atualizarOfertas(ctx, efeitosDoGrupo(jogo, dados).missao, { forcar: true });
@@ -260,7 +260,7 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     curarGrupo(jogo, dados, cura);
     if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0; // morto não se cura dormindo
     joiasDoDia(jogo, dados);
-    for (const m of voltou.concat(pagarSalario(jogo), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados))) {
+    for (const m of voltou.concat(pagarSalario(jogo, dados), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados))) {
       msgs.push(m);
       anotar(jogo, m);
     }

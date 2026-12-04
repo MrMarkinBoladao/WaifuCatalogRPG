@@ -1,6 +1,7 @@
 {
   "_sobre": "O mundo shinobi no começo do cânone (sem crise ativa): Konoha e o País do Fogo, até o Exame Chunin.",
   "id": "naruto",
+  "moeda": { "formato": "{v} ryō", "porDolar": 150 },
   "obra": "Naruto",
   "lugares": [
     {

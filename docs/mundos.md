@@ -21,6 +21,10 @@ O arquivo de situações da mesma obra tem o mesmo nome: `dados/situacoes/obras/
 
 ---
 
+## Moeda
+
+`"moeda": { "formato": "{v} jewels", "porDolar": 150 }`: o dinheiro do mundo. O salário da Company fica guardado em dólares e o Smart Device mostra no dinheiro de onde o grupo está (`{v}` é o valor já convertido). Gensokyo usa ienes, Fiore jewels, Vale lien, as Nações Elementais ryō, Dragon Ball zeni, Axel eris; Japão de MHA e DxD, ienes. O validador avisa quando um mapa de obra não tem moeda. Taxas são aproximações do RPG, a partir do que as obras dão a entender (1 jewel, 1 eris ou 1 zeni ≈ 1 iene).
+
 ## Lugares
 
 ```json
