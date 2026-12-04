@@ -1,0 +1,17 @@
+{
+  "_sobre": "Idades de RWBY (docs/idades.md). A obra só deu números oficiais para o Volume 1 ('Four Kingdoms (canon start)'), quando as alunas estão em Beacon. As outras condições da lista oficial não têm época aqui porque a obra não diz quanto tempo passou: a versão fica incerta e só quem é adulta em toda versão pode ter romance. Fonte: as idades do Volume 1 dadas pela equipe da Rooster Teeth.",
+  "obra": "RWBY",
+  "eras": [
+    { "id": "volume-1", "nome": "Volume 1 (Beacon)", "ano": 0, "condicoes": ["Four Kingdoms (canon start)"] }
+  ],
+  "pessoas": [
+    { "nome": "Ruby Rose", "idade": 15, "era": "volume-1", "escolar": ["volume-1"], "fonte": "15 anos no Volume 1, aluna de Beacon." },
+    { "nome": "Weiss Schnee", "idade": 17, "era": "volume-1", "escolar": ["volume-1"], "fonte": "17 anos no Volume 1, aluna de Beacon." },
+    { "nome": "Blake Belladonna", "idade": 17, "era": "volume-1", "escolar": ["volume-1"], "fonte": "17 anos no Volume 1, aluna de Beacon." },
+    { "nome": "Yang Xiao Long", "idade": 17, "era": "volume-1", "escolar": ["volume-1"], "fonte": "17 anos no Volume 1, aluna de Beacon." },
+    { "nome": "Glynda Goodwitch", "adulta": true, "fonte": "Professora de Beacon." },
+    { "nome": "Winter Schnee", "adulta": true, "fonte": "Especialista do exército de Atlas, irmã mais velha de Weiss." },
+    { "nome": "Raven Branwen", "adulta": true, "fonte": "Líder da tribo Branwen, mãe de Yang." },
+    { "nome": "Cinder Fall", "adulta": true, "fonte": "Antagonista, aliada de Salem; se passa por aluna só como disfarce." }
+  ]
+}

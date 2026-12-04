@@ -344,7 +344,22 @@ O que cada companion sente pelo contractor, em dimensões de 0 a 100, e o laço 
 - **Laços.** Duas companions da mesma obra começam com amizade 30; de obras diferentes, 10. A tela mostra os laços fortes.
 - **Convívio** (`dados/situacoes/sequito/convivio.json`, campo `dupla`). Cenas entre duas companions, escolhidas pelo laço: conversa na fogueira (amizade 35+), briga sobre o caminho (amizade até 45), ciúme de atenção quando o contractor passa o dia com outra (as duas com amizade 45+ pelo contractor), uma defende a outra na cidade, fazer as pazes (rivalidade 25+), treino em dupla e o pedido de atenção de quem ainda se sente de fora (amizade até 50). As escolhas mexem no laço e no que cada uma sente pelo contractor: deixar o ciúme passar cria rivalidade; mediar a briga desfaz.
 - **Fim da luta.** Uma companion que lutou comenta o resultado do jeito do traço dela (`reacoes` em `dados/personalidades.json`; quem fala gira pelo dia, sem sorteio). Na derrota, quem lutou perde 1 de confiança, menos quem é leal.
-- **Romance.** Opcional, desligado por padrão (Mais → Romance), consensual e nunca explícito. Mesmo ligado, só existe para quem está em `dados/elegibilidade.json`, a lista branca de quem a própria obra estabelece como adulto, cada um com a fonte (27 personagens: heroínas profissionais, jōnin, professoras, a deusa e a lich de Axel, as magas Classe S…). É lista branca e não negra de propósito: o banco não traz idade, e quem ninguém conferiu fica de fora. Estudantes de colégio e obras sem idade (Touhou) ficam de fora. Com a pessoa na lista e amizade 50+, conversar faz o romance crescer devagar; com romance 15+, a cena do fim de tarde; com romance e confiança 50+, a pergunta sobre o que um é para o outro (`dados/situacoes/sequito/romance.json`). O efeito `relacao` só mexe em romance em cena cuja companion já pede romance mínimo.
+- **Romance.** Opcional, desligado por padrão (Mais → Romance), consensual e nunca explícito. Mesmo ligado, só existe para quem é adulta pela regra de idade (ver [Idade e romance](#idade-e-romance)). Com amizade 50+, conversar faz o romance crescer devagar; com romance 15+, a cena do fim de tarde; com romance e confiança 50+, a pergunta sobre o que um é para o outro (`dados/situacoes/sequito/romance.json`). Condição que pede romance pede também, na hora, o romance ligado e a idade adulta: valor guardado de quem não pode não abre cena. O efeito `relacao` só mexe em romance em cena cuja companion já pede romance mínimo.
+
+## Idade e romance
+
+O banco do Builder não traz idade nem época de ninguém (só nome, obra, subgrupo, tier e tags). Por isso a idade vem de fatos da obra, com fonte, em `dados/idades/<obra>.json` (formato em [`docs/idades.md`](idades.md)), e a elegibilidade é uma regra só, igual para toda obra, em `fonte/idades.js`:
+
+- **Época (versão).** Cada obra lista as épocas dela, cada uma ligada às condições da lista oficial de mundos ("Canon Start (X777 to Tenrou Arc)" é X784; "Boruto era (no active crisis)" é a era Boruto). Quando a companion entra no séquito, o jogo marca o dia e, se ela entrou no mundo da própria obra, a condição de lá: aquela é a versão dela. Viajar depois não muda a versão.
+- **Idade agora.** A idade da obra naquela época (dada, ou contada pelo ano de nascimento ou pela época mais próxima), mais os anos que passaram no jogo desde que ela entrou: um ano a cada 120 dias, no aniversário dela quando a obra dá a data.
+- **Quatro estados.** *Adulta*: 18 anos ou mais (19 para quem a obra mostra no colegial, já formada). *Menor*: a versão é conhecida e é mais nova, ou a obra a mostra com corpo de criança. *Desconhecida*: a obra não tem dados, ou não dá a idade dela naquela época. *Depende da versão*: não dá para saber de que época ela veio (comprada fora do mundo dela, ou o mundo está numa condição que a obra não fixa) e alguma versão possível é mais nova. Só *adulta* libera romance; na dúvida, não libera.
+- **Crescer.** A conta roda todo dia. Quem tinha 16 segue sem romance aos 17; aos 18 passa a poder, com uma nota no diário ("Temari completou 18 anos."); aos 20 continua podendo. A pessoa é a versão adulta dela: a idade de agora é a que vale, em cena e na tela.
+- **O que fica.** Amizade, confiança, respeito, lealdade, rivalidade e o histórico nunca mudam por causa da idade. O valor de romance guardado também não se perde: fica sem efeito enquanto a pessoa não pode.
+- **Dado novo.** Quem é *desconhecida* hoje é reavaliada assim que a obra ganha dados, pela versão marcada quando entrou. Partida antiga sem versão marcada marca na primeira vez que abre.
+- **Na tela.** O Séquito e o perfil mostram a idade e o estado ("17 anos · menor de idade", "17 a 18 anos · depende da versão", "adulta"), com o motivo e a fonte; Mais → Romance explica a regra e conta o séquito por estado.
+
+Obras com idade registrada (v0.39.0): Fairy Tail, KonoSuba, Naruto, My Hero Academia, RWBY, Dragon Ball, High School DxD e Touhou (esta, sem ninguém: a obra quase nunca dá idade). Toda outra obra fica com idade desconhecida até ganhar dados.
+
 
 ## Personalidade
 
@@ -521,7 +536,9 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 37 (feita, v0.37.0) — Other Perks e serviços:** Template Stacking I e II, Power Swap, Added Potential, Universal Calibration, Meta Shift, Blank Slate, Target Tracker, Paper Trail, Bifurcation, Help Desk Hotline e os clientes da Company. Com isso, o plano de evolução está fechado: o que sobra depende de dado que o banco não tem (fraquezas, veículos icônicos) ou de mudança no Builder (IMG nos ajustes). Próximo: mundos novos, na ordem que o Marcos escolher.
 
-**Etapa 38 (feita, v0.38.0) — IMG:** o Builder (1.1.0) passou a aceitar IMG nos ajustes e a troca de IMG por créditos; o RPG mostra o saldo de IMG no topo e troca IMG na Loja. Próximo: mundos novos.
+**Etapa 38 (feita, v0.38.0) — IMG:** o Builder (1.1.0) passou a aceitar IMG nos ajustes e a troca de IMG por créditos; o RPG mostra o saldo de IMG no topo e troca IMG na Loja.
+
+**Etapa 39 (feita, v0.39.0) — Idade e romance:** a lista manual de elegíveis (`dados/elegibilidade.json`) saiu. A elegibilidade virou regra de idade (`fonte/idades.js`) com quatro estados (adulta, menor, desconhecida, depende da versão), sobre fatos com fonte por obra e época em `dados/idades/`; a versão de cada companion fica marcada quando ela entra, e a idade avança com o calendário (aniversário quando a obra dá a data). Relações e histórico ficam intactos. O validador confere obra, épocas contra a lista oficial de mundos, nomes no banco e fonte. Próximo: idades das obras dos mundos novos junto com cada mundo; mundos novos.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
@@ -542,7 +559,7 @@ Medir com o simulador quanto crédito entra e sai por semana de jogo em cada mun
 
 ### Fase 3 — Sistemas universais (etapas 11 a 14) — feita
 
-Relações com dimensões (amizade, confiança, respeito, lealdade, rivalidade e, só entre adultos com elegibilidade declarada no dado do personagem, romance opcional e não explícito), relações entre companions, reações do séquito presente (venda, ausência, decisões), personalidade, cenas com fala por personagem, memória de NPC, rotinas, reputação por facção, calendário com eventos, combate em equipe com papéis, geradores de exploração e de missão. Depende das fases 1 e 2.
+Relações com dimensões (amizade, confiança, respeito, lealdade, rivalidade e, só com quem é adulta pela regra de idade, romance opcional e não explícito), relações entre companions, reações do séquito presente (venda, ausência, decisões), personalidade, cenas com fala por personagem, memória de NPC, rotinas, reputação por facção, calendário com eventos, combate em equipe com papéis, geradores de exploração e de missão. Depende das fases 1 e 2.
 
 ### Fase 4 — Campanhas principais (etapas 15 a 19) — feita
 

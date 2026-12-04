@@ -1,0 +1,19 @@
+{
+  "_sobre": "Idades de High School DxD (docs/idades.md). Os volumes 1 a 12 da light novel se passam no segundo ano de Issei em Kuoh: as alunas da academia estão no colegial. 'LNs 13-21' e 'no active crisis' não têm época aqui (a obra atravessa a virada do ano letivo): a versão fica incerta. Fonte: a light novel e os perfis oficiais.",
+  "obra": "High School DxD",
+  "eras": [
+    { "id": "segundo-ano", "nome": "Segundo ano de Issei (LN 1 a 12)", "ano": 0, "condicoes": ["pre-canon up to LN 2", "LNs 3-12"] }
+  ],
+  "pessoas": [
+    { "nome": "Rias Gremory", "idade": 18, "era": "segundo-ano", "escolar": ["segundo-ano"], "fonte": "Terceiranista da Academia Kuoh, 18 anos." },
+    { "nome": "Himejima Akeno", "idade": 18, "era": "segundo-ano", "escolar": ["segundo-ano"], "fonte": "Terceiranista da Academia Kuoh, 18 anos." },
+    { "nome": "Asia Argento", "idade": 17, "era": "segundo-ano", "escolar": ["segundo-ano"], "fonte": "Segundanista da Academia Kuoh, 17 anos." },
+    { "nome": "Xenovia Quarta", "idade": 17, "era": "segundo-ano", "escolar": ["segundo-ano"], "fonte": "Segundanista da Academia Kuoh, 17 anos." },
+    { "nome": "Shidou Irina", "idade": 17, "era": "segundo-ano", "escolar": ["segundo-ano"], "fonte": "Segundanista da Academia Kuoh, 17 anos." },
+    { "nome": "Toujou Shirone (\"Koneko\")", "idade": 15, "era": "segundo-ano", "escolar": ["segundo-ano"], "fonte": "Primeiranista da Academia Kuoh, 15 anos." },
+    { "nome": "Ophis", "formaInfantil": true, "fonte": "Dragão do Infinito, aparece como menina." },
+    { "nome": "Grayfia Lucifuge", "adulta": true, "fonte": "Rainha de Sirzechs e mãe de Millicas." },
+    { "nome": "Venelana Gremory", "adulta": true, "fonte": "Mãe de Rias." },
+    { "nome": "Gabriel", "adulta": true, "fonte": "Serafim, anjo de idade incontável e forma adulta." }
+  ]
+}

@@ -63,20 +63,19 @@ test('No Loyalty: quem entra começa com a afinidade, recusa lutar até confiar,
   assert.ok(!recusaLutar(jogo, dados, membro(jogo, 'Erza Scarlet')));
 });
 
-test('romance: desligado por padrão, e mesmo ligado só com quem está na lista de elegíveis', async () => {
-  const jogo = await partidaDe('alvin');
+test('romance: desligado por padrão; ligado, cresce com quem é adulta pela idade (idades.js)', async () => {
+  const jogo = await partidaDe('alvin'); // Fairy Tail X784: Erza tem 19
   registrarCaptura(jogo, dados, { nome: 'Erza Scarlet', obra: 'Fairy Tail', tier: 7 });
   const erza = membro(jogo, 'Erza Scarlet');
   assert.equal(podeTerRomance(jogo, dados, erza), false);
   definirRomance(jogo, true);
-  const semLista = { ...dados, jogo: { ...dados.jogo, elegibilidade: { pessoas: [] } } };
-  assert.equal(podeTerRomance(jogo, semLista, erza), false); // fora da lista, nada
-  const comLista = { ...dados, jogo: { ...dados.jogo, elegibilidade: { pessoas: [{ nome: 'Erza Scarlet', obra: 'Fairy Tail' }] } } };
-  assert.equal(podeTerRomance(jogo, comLista, erza), true);
-  relacaoDoMembro(jogo, comLista, erza).amizade = 60;
-  conversarCom(jogo, comLista, erza.chave);
-  assert.equal(relacaoDoMembro(jogo, comLista, erza).romance, 2);
-  assert.equal(resumoDasRelacoes(jogo, comLista).romance, true);
+  const semIdades = { ...dados, jogo: { ...dados.jogo, idades: [] } };
+  assert.equal(podeTerRomance(jogo, semIdades, erza), false); // sem dado de idade, nada
+  assert.equal(podeTerRomance(jogo, dados, erza), true);
+  relacaoDoMembro(jogo, dados, erza).amizade = 60;
+  conversarCom(jogo, dados, erza.chave);
+  assert.equal(relacaoDoMembro(jogo, dados, erza).romance, 2);
+  assert.equal(resumoDasRelacoes(jogo, dados).romance, true);
 });
 
 test('partida do formato 6 abre no 7 com relações', async () => {

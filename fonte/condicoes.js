@@ -9,6 +9,7 @@ import { mundoEhDaObra } from './leitura.js';
 import { lugarCombina, periodoCombina, escondidosPorDescobrir } from './mundo.js';
 import { tierComoNumero, RELACAO_INICIAL } from './regras.js';
 import { eventosHoje, reputacaoCom, ehAniversario } from './reputacao.js';
+import { estadoDaIdade } from './idades.js';
 
 function faixa(v, f) {
   if (f == null) return true;
@@ -49,6 +50,9 @@ export function pessoaCombina(p, f, ctx) {
   if (f.relacao && ctx) {
     const r = (p.chave && ctx.jogo.membros[p.chave] && ctx.jogo.membros[p.chave].relacao) || RELACAO_INICIAL;
     if (!dentroDosLimites(r, f.relacao)) return false;
+    // Pedir romance pede também romance ligado e idade adulta (idades.js) agora, não só o valor
+    // guardado: quem ficou fora (romance desligado, versão incerta) não entra em cena de romance.
+    if (f.relacao.romance != null && !romanceLiberado(ctx, p)) return false;
   }
   if ((f.emCasa != null || f.foraDeCasa != null) && ctx) {
     const emCasa = !!p.obra && obraCombina(ctx, p.obra);
@@ -56,6 +60,12 @@ export function pessoaCombina(p, f, ctx) {
     if (f.foraDeCasa != null && emCasa === !!f.foraDeCasa) return false;
   }
   return true;
+}
+
+function romanceLiberado(ctx, p) {
+  if (!ctx.jogo.opcoes || !ctx.jogo.opcoes.romance || p.ehContractor) return false;
+  if (!p.chave || !ctx.jogo.membros[p.chave]) return false;
+  return estadoDaIdade(ctx.jogo, ctx.dados, p).estado === 'maior';
 }
 
 function fichaDaPessoa(dados, p) {

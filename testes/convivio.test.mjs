@@ -69,7 +69,7 @@ test('cotidiano: interesse escolhe quem chama o contractor; comemoração pede 5
   assert.equal(avaliarCondicao(sit.quando, ctx), true);
 });
 
-test('romance: só com a opção ligada e para quem está na lista de adultas confirmadas', async () => {
+test('romance: só com a opção ligada e para quem é adulta pela idade (Wiz sim, Yunyun com 13 não)', async () => {
   const { ligarRomance, mudarRelacao, podeTerRomance } = await import('../fonte/relacoes.js');
   const jogo = await partidaDe('konosuba'); // Kai, com Wiz e Yunyun
   const [wiz, yunyun] = ['Wiz', 'Yunyun'].map((n) => companionsDe(jogo).find((m) => m.nome === n));
@@ -78,7 +78,7 @@ test('romance: só com a opção ligada e para quem está na lista de adultas co
   assert.equal(relacaoDoMembro(jogo, dados, wiz).romance || 0, 0);
   ligarRomance(jogo, true);
   assert.equal(podeTerRomance(jogo, dados, wiz), true);
-  assert.equal(podeTerRomance(jogo, dados, yunyun), false); // não está na lista
+  assert.equal(podeTerRomance(jogo, dados, yunyun), false); // 13 anos
   mudarRelacao(jogo, dados, wiz, { romance: 20 });
   mudarRelacao(jogo, dados, yunyun, { romance: 20 });
   assert.equal(relacaoDoMembro(jogo, dados, yunyun).romance || 0, 0);

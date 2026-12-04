@@ -1,0 +1,8 @@
+{
+  "_sobre": "Touhou (docs/idades.md). A obra quase nunca dá idade, e muitas personagens têm séculos de vida com aparência de criança: sem número com fonte, ninguém daqui entra. A época única da lista oficial fica registrada para quando houver dado.",
+  "obra": "Touhou",
+  "eras": [
+    { "id": "gensokyo", "nome": "Gensokyo", "ano": 0, "condicoes": [""] }
+  ],
+  "pessoas": []
+}

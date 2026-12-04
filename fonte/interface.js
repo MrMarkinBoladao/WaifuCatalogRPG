@@ -484,6 +484,7 @@ export function iniciarInterface(doc, dados) {
     let h = '<button class="pequeno" data-acao="fechar-perfil">← Séquito</button>';
     h += '<h1 style="margin-top:10px">' + esc(p.nome) + '</h1><p class="sub">' + esc(p.obra) + ' · T' + esc(tierComoTexto(p.tier)) + ' · ' + esc(p.papel) + '</p>';
     h += '<div class="cartao fino">';
+    h += '<p style="margin:0 0 6px"><b>Idade:</b> ' + esc(p.idade.texto) + ' <span class="apagado">(' + esc(p.idade.motivo) + (p.idade.fonte ? ' Fonte: ' + esc(p.idade.fonte) : '') + ')</span></p>';
     h += p.tracos.length ? '<p style="margin:0"><b>Jeito:</b> ' + p.tracos.map((t) => '<span class="chip">' + esc(t) + '</span>').join(' ') + '</p>' : '<p class="apagado" style="margin:0">Sem traço de personalidade registrado: reage do jeito padrão.</p>';
     if (p.interesses.length) h += '<p style="margin:6px 0 0"><b>Gosta de:</b> ' + p.interesses.map((t) => esc(t) + (INT[t] ? ' <span class="apagado">(' + esc(INT[t].descricao) + ')</span>' : '')).join(', ') + '</p>';
     h += '</div><h2>O que sente por ' + esc(ui.jogo.build.contractor || 'você') + '</h2><div class="cartao fino">';
@@ -546,7 +547,7 @@ export function iniciarInterface(doc, dados) {
       if (rel) {
         const dims = ['amizade', 'confianca', 'respeito', 'lealdade'].concat(rel.relacao.rivalidade ? ['rivalidade'] : [], rel.romancePossivel ? ['romance'] : []);
         if (rel.tracos.length) h += '<div style="margin-top:6px">' + rel.tracos.map((t) => '<span class="chip">' + esc(t) + '</span>').join(' ') + '</div>';
-        h += '<div class="apagado" style="margin-top:6px">' + dims.map((k) => esc(NOME_DA_DIMENSAO[k]) + ' ' + rel.relacao[k]).join(' · ') + '</div>';
+        h += '<div class="apagado" style="margin-top:6px">' + esc(rel.idade.texto) + ' · ' + dims.map((k) => esc(NOME_DA_DIMENSAO[k]) + ' ' + rel.relacao[k]).join(' · ') + '</div>';
         if (rel.recusa) h += '<p class="erro">Ainda não confia em ' + esc(ui.jogo.build.contractor || 'você') + ' para lutar junto (lealdade baixa: use Conversar).</p>';
         h += '<button class="pequeno" style="margin-top:6px;margin-right:6px" data-acao="perfil" data-id="' + esc(m.chave) + '">Perfil</button>';
         if (!b.morte.rip) h += '<button class="pequeno" style="margin-top:6px" data-acao="conversar" data-id="' + esc(m.chave) + '"' + (rel.conversouHoje ? ' disabled' : '') + '>' + (rel.conversouHoje ? 'Já conversaram hoje' : 'Conversar') + '</button>';
@@ -875,9 +876,12 @@ export function iniciarInterface(doc, dados) {
       }
       h += '</div>';
     }
-    const elegiveis = (dados.jogo.elegibilidade && dados.jogo.elegibilidade.pessoas) || [];
-    h += '<div class="cartao"><h3>Romance</h3><p class="sub">Opcional, consensual e nunca explícito. Mesmo ligado, só vale para quem a própria obra estabelece como adulta: ' + elegiveis.length + ' personagens conferidas. O banco de personagens não traz idade, e o jogo não supõe. Com amizade 50 ou mais, conversar faz o romance crescer, e cenas especiais aparecem.</p>' +
-      '<details><summary>Quem pode</summary><p class="apagado">' + elegiveis.map((p) => esc(p.nome) + ' (' + esc(p.obra) + ')').join(', ') + '</p></details>' +
+    const rs = resumoDasRelacoes(ui.jogo, dados).membros;
+    const porEstado = (e) => rs.filter((m) => m.idade.estado === e);
+    const obrasComIdade = (dados.jogo.idades || []).map((a) => a.obra);
+    h += '<div class="cartao"><h3>Romance</h3><p class="sub">Opcional, consensual e nunca explícito. Mesmo ligado, só vale para quem tem 18 anos ou mais (19, se a obra a mostra no colegial) na versão dela. Se não dá para saber de que época ela veio, precisa ser adulta em toda versão; idade desconhecida não libera. A idade avança com os dias do jogo: quem faz 18 passa a poder, e nada do que já viveram se perde. Com amizade 50 ou mais, conversar faz o romance crescer, e cenas especiais aparecem.</p>' +
+      (rs.length ? '<p class="apagado" style="margin:0 0 6px">No séquito: ' + [['maior', 'adultas'], ['menor', 'menores ou no colegial'], ['depende-da-versao', 'dependem da versão'], ['desconhecida', 'com idade desconhecida']].map(([e, n]) => porEstado(e).length + ' ' + n).join(' · ') + '.</p>' : '') +
+      '<details><summary>Obras com idade registrada</summary><p class="apagado">' + obrasComIdade.map(esc).join(', ') + '. Idade vem de fato da obra, com fonte (dados/idades). As outras obras ficam com idade desconhecida até ganharem dados.</p></details>' +
       '<button class="pequeno" data-acao="romance">' + (ui.jogo.opcoes && ui.jogo.opcoes.romance ? 'Desligar o romance' : 'Ligar o romance') + '</button></div>';
     h += '<div class="cartao"><h3>Números</h3><p class="sub">' + e.situacoes + ' situações · ' + e.lutas + ' lutas (' + e.vitorias + ' vitórias, ' + e.derrotas + ' derrotas) · ' + e.capturas + ' capturas</p></div>';
     h += '<div class="cartao"><button class="largo" data-acao="sair">Voltar para o início</button><p class="apagado" style="margin-top:8px">A partida fica gravada neste navegador.</p></div>';

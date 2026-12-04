@@ -1,0 +1,26 @@
+{
+  "_sobre": "Idades de Naruto (docs/idades.md). Os anos contam a partir da Parte I: a Parte II começa uns dois anos e meio depois (aqui, 3), a Quarta Guerra um ano depois disso, e a era Boruto dezessete anos depois da Parte II. Quem está perto dos 18 tem a idade da Parte II dada pelo databook, sem conta. 'No active crisis' é a Parte I, como no mapa do mundo (dados/mundos/naruto.json). 'Active crisis', 'Active Crisis (Otsutsuki Active)' e 'Hagoromo & Hamura vs Ten Tails' não têm época aqui (a crise pode ser de mais de uma época): a versão fica incerta. Fontes: os databooks oficiais (Hiden: Rin no Sho, Tō no Sho, Sha no Sho), usando o menor número quando o databook dá uma faixa.",
+  "obra": "Naruto",
+  "eras": [
+    { "id": "parte-1", "nome": "Parte I", "ano": 0, "condicoes": ["No active crisis"] },
+    { "id": "parte-2", "nome": "Parte II", "ano": 3 },
+    { "id": "guerra", "nome": "Quarta Guerra Ninja", "ano": 4, "condicoes": ["4th Shinobi World War"] },
+    { "id": "boruto", "nome": "Era Boruto", "ano": 20, "condicoes": ["Boruto era (no active crisis)", "Boruto era (active crisis)"] }
+  ],
+  "pessoas": [
+    { "nome": "Tsunade", "outrosNomes": ["Tsunade Senju"], "idades": { "parte-1": 50, "parte-2": 54 }, "fonte": "50 a 51 anos na Parte I, 54 na Parte II (databooks)." },
+    { "nome": "Shizune", "idades": { "parte-1": 30, "parte-2": 34 }, "fonte": "30 a 31 anos na Parte I, 34 na Parte II (databooks)." },
+    { "nome": "Yuuhi Kurenai", "idade": 27, "era": "parte-1", "fonte": "27 anos na Parte I (databook)." },
+    { "nome": "Mitarashi Anko", "idade": 24, "era": "parte-1", "fonte": "24 anos na Parte I (databook)." },
+    { "nome": "Konan", "idade": 35, "era": "parte-2", "fonte": "35 anos na Parte II (databook)." },
+    { "nome": "Terumi Mei", "adulta": true, "fonte": "Quinta Mizukage em toda a sua aparição." },
+    { "nome": "Haruno Sakura", "idades": { "parte-1": 12, "parte-2": 15 }, "fonte": "12 a 13 anos na Parte I, 15 a 16 na Parte II (databooks)." },
+    { "nome": "Hyuuga Hinata", "outrosNomes": ["Hyuga Hinata"], "idades": { "parte-1": 12, "parte-2": 16 }, "fonte": "12 a 13 anos na Parte I, 16 na Parte II (databooks)." },
+    { "nome": "Yamanaka Ino", "idades": { "parte-1": 12, "parte-2": 16 }, "fonte": "12 a 13 anos na Parte I, 16 na Parte II (databooks)." },
+    { "nome": "Tenten", "idades": { "parte-1": 13, "parte-2": 16 }, "fonte": "13 a 14 anos na Parte I, 16 a 17 na Parte II (databooks)." },
+    { "nome": "Temari", "idades": { "parte-1": 15, "parte-2": 19 }, "fonte": "15 a 16 anos na Parte I, 19 na Parte II (databooks)." },
+    { "nome": "Uzumaki Karin", "idade": 16, "era": "parte-2", "fonte": "16 anos na Parte II (databook)." },
+    { "nome": "Uchiha Sarada", "idade": 12, "era": "boruto", "fonte": "12 anos no começo de Boruto." },
+    { "nome": "Ootsutsuki Kaguya", "outrosNomes": ["Otsutsuki Kaguya"], "adulta": true, "fonte": "Ancestral do chakra, com milênios de idade e forma adulta." }
+  ]
+}

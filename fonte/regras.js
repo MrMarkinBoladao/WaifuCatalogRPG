@@ -1,6 +1,6 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.38.0';
+export const VERSAO_JOGO = '0.39.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
@@ -244,6 +244,12 @@ export const NOME_DA_DIMENSAO = { amizade: 'Amizade', confianca: 'Confiança', r
 export const RELACAO_INICIAL = { amizade: 30, confianca: 40, respeito: 30, lealdade: 100, rivalidade: 0, romance: 0 };
 export const LEALDADE_MINIMA_PARA_LUTAR = 40; // só pesa com No Loyalty
 export const DIAS_ATE_SENTIR_FALTA = 7;
+// Idade (idades.js): romance só para quem tem 18 anos ou mais em toda versão possível. Quem a
+// obra mostra no colegial só conta depois de formada (19).
+export const IDADE_ADULTA = 18;
+export const IDADE_FORA_DO_COLEGIO = 19;
+export const ESTADOS_DE_IDADE = ['maior', 'menor', 'desconhecida', 'depende-da-versao'];
+export const NOME_DO_ESTADO_DE_IDADE = { maior: 'adulta', menor: 'menor de idade', desconhecida: 'idade desconhecida', 'depende-da-versao': 'depende da versão' };
 
 // ---------------------------------------------------------------------------
 // Reputação e calendário (docs/design.md#reputação-e-calendário)

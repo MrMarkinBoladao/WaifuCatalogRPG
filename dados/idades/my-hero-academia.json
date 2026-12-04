@@ -1,0 +1,24 @@
+{
+  "_sobre": "Idades de My Hero Academia (docs/idades.md). Os anos contam a partir do primeiro ano da turma 1-A na U.A. ('Start of canon'; a aposentadoria de All Might cai no mesmo ano letivo). A Guerra Final é no segundo ano, e o epílogo (capítulo 430) é oito anos depois dela. Alunas da U.A. estão no colegial nessas duas épocas. 'pre-All Might' e 'Dark Age of Quirks' não têm época: são de antes de elas nascerem. Fontes: os perfis oficiais do mangá (Ultra Analysis) e o capítulo 430.",
+  "obra": "My Hero Academia",
+  "eras": [
+    { "id": "primeiro-ano", "nome": "Primeiro ano da turma 1-A", "ano": 0, "condicoes": ["Start of canon", "post-Retirement"] },
+    { "id": "guerra", "nome": "Guerra Final", "ano": 1, "condicoes": ["War Arc"] },
+    { "id": "epilogo", "nome": "Epílogo, oito anos depois da guerra", "ano": 9, "condicoes": ["Post canon"] }
+  ],
+  "pessoas": [
+    { "nome": "Uraraka Ochako/Uravity", "idade": 15, "era": "primeiro-ano", "escolar": ["primeiro-ano", "guerra"], "fonte": "15 anos no primeiro ano da U.A." },
+    { "nome": "Yaoyorozu Momo/Creati", "idade": 15, "era": "primeiro-ano", "escolar": ["primeiro-ano", "guerra"], "fonte": "15 anos no primeiro ano da U.A." },
+    { "nome": "Asui Tsuyu/Froppy", "idade": 15, "era": "primeiro-ano", "escolar": ["primeiro-ano", "guerra"], "fonte": "15 anos no primeiro ano da U.A." },
+    { "nome": "Jiro Kyouka/Earphone Jack", "idade": 15, "era": "primeiro-ano", "escolar": ["primeiro-ano", "guerra"], "fonte": "15 anos no primeiro ano da U.A." },
+    { "nome": "Ashido Mina/Pinky", "idade": 15, "era": "primeiro-ano", "escolar": ["primeiro-ano", "guerra"], "fonte": "15 anos no primeiro ano da U.A." },
+    { "nome": "Hagakure Tooru/Invisible Girl", "idade": 15, "era": "primeiro-ano", "escolar": ["primeiro-ano", "guerra"], "fonte": "15 anos no primeiro ano da U.A." },
+    { "nome": "Hado Nejire/Nejire-chan", "idade": 17, "era": "primeiro-ano", "escolar": ["primeiro-ano"], "fonte": "Terceiranista da U.A. (17 anos) no primeiro ano da turma 1-A." },
+    { "nome": "Toga Himiko", "idade": 17, "era": "primeiro-ano", "fonte": "17 anos na estreia." },
+    { "nome": "Eri", "idade": 6, "era": "primeiro-ano", "fonte": "6 anos no arco de Overhaul." },
+    { "nome": "Kayama Nemuri/Midnight", "adulta": true, "fonte": "Heroína profissional e professora da U.A." },
+    { "nome": "Takeyama Yu/Mt. Lady", "adulta": true, "fonte": "Heroína profissional." },
+    { "nome": "Fukukado Emi/Ms. Joke", "adulta": true, "fonte": "Heroína profissional, dona de agência." },
+    { "nome": "Usagiyama Rumi/Mirko", "idade": 27, "era": "primeiro-ano", "fonte": "27 anos (perfil oficial)." }
+  ]
+}

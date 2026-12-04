@@ -191,7 +191,7 @@ Quem já está na build nunca é sorteado como alvo. Se não houver ninguém, a 
 
 ## Companion da cena
 
-`"companion": { "tag": ["ps", "sc"] }` escolhe uma companion ativa que combine, e `{companion}` passa a ser ela. Filtros: `nome`, `obra`, `tierMin`, `tierMax`, `tag`, `papel`, `emCasa` (a companion é da obra deste mundo), `foraDeCasa` (não é), `traco` (traço de `dados/personalidades.json`, um ou lista), `interesse` (idem, para os interesses), `aniversario` (`true`: hoje é o aniversário da pessoa) e `relacao` (o que sente pelo contractor, em faixas: `{ "amizade": { "min": 45 }, "confianca": { "max": 30 } }`). `"companion": {}` serve qualquer uma. Sem ninguém que combine, a situação não é sorteada.
+`"companion": { "tag": ["ps", "sc"] }` escolhe uma companion ativa que combine, e `{companion}` passa a ser ela. Filtros: `nome`, `obra`, `tierMin`, `tierMax`, `tag`, `papel`, `emCasa` (a companion é da obra deste mundo), `foraDeCasa` (não é), `traco` (traço de `dados/personalidades.json`, um ou lista), `interesse` (idem, para os interesses), `aniversario` (`true`: hoje é o aniversário da pessoa) e `relacao` (o que sente pelo contractor, em faixas: `{ "amizade": { "min": 45 }, "confianca": { "max": 30 } }`); pedir `romance` na faixa pede também o romance ligado e a idade adulta da pessoa agora, pela regra de [`design.md#idade-e-romance`](design.md#idade-e-romance)). `"companion": {}` serve qualquer uma. Sem ninguém que combine, a situação não é sorteada.
 
 ### Dupla
 

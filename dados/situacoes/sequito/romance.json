@@ -1,5 +1,5 @@
 {
-  "_sobre": "Cenas de romance: opcional (Mais → Romance), consensual e nunca explícito. Só aparecem para quem está em dados/elegibilidade.json, porque o romance só cresce para essas pessoas e as cenas pedem romance mínimo.",
+  "_sobre": "Cenas de romance: opcional (Mais → Romance), consensual e nunca explícito. Só aparecem para quem é adulta pela regra de idade (fonte/idades.js, dados em dados/idades): pedir romance numa condição pede também o romance ligado e a idade adulta agora, não só o valor guardado.",
   "situacoes": [
     {
       "id": "entardecer",

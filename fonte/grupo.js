@@ -5,6 +5,7 @@ import { estadoDoPotencial, membrosBifurcados, BONUS_DO_POTENCIAL } from './perk
 import { normalizarNome, recompensasDeMissoes } from '../vendor/builder/fonte/motor.js';
 import { acharNoBanco, chaveDaPessoa, resultadoDaBuild, localAtual } from './leitura.js';
 import { hashDoTexto } from './sorte.js';
+import { versaoDoMembro } from './idades.js';
 import {
   atributosDoTier, tierComoNumero, TIER_CONTRACTOR_PADRAO, VARIACAO_PESSOAL, BONUS_POR_NIVEL, MAX_ATIVOS,
   NIVEL_MAXIMO, experienciaParaSubir, CONTRATO_PADRAO, TIER_DO_REBAIXADO, ATRIBUTOS, TIER_DO_NERF,
@@ -262,6 +263,8 @@ export function membrosDaPartida(jogo, dados) {
   const bifurcados = membrosBifurcados(jogo, dados, pessoas);
   const membros = pessoas.map((p) => {
     const est = estadoDoMembro(jogo, p.chave);
+    // Versão (idades.js): a época de que ela veio, marcada na primeira vez que entra no séquito.
+    if (!p.ehContractor) versaoDoMembro(jogo, dados, p);
     // Power Swap (perks.js): o tier do poder novo substitui o do catálogo.
     const tierBase = est.tierSwap || tierComoNumero(p.tier);
     let tierNum = p.ehContractor ? tierBase : tierNoSequito(est, tierBase, est.nivel, regraDeTier);

@@ -1,0 +1,19 @@
+{
+  "_sobre": "Idades de KonoSuba (docs/idades.md). A lista oficial tem uma condição só (vazia), a época do começo da light novel. Fonte: volume 1 da light novel e as falas da obra sobre a profissão de cada uma.",
+  "obra": "KonoSuba",
+  "eras": [
+    { "id": "inicio", "nome": "Começo da light novel", "ano": 0, "condicoes": [""] }
+  ],
+  "pessoas": [
+    { "nome": "Aqua", "adulta": true, "fonte": "Deusa da água, de idade divina; sem forma infantil." },
+    { "nome": "Wiz", "adulta": true, "fonte": "Lich, ex-aventureira de primeira linha e dona de loja em Axel." },
+    { "nome": "Darkness", "idade": 18, "era": "inicio", "fonte": "18 anos no volume 1 da light novel." },
+    { "nome": "Lalatina Ford Dustiness (Darkness)", "idade": 18, "era": "inicio", "fonte": "18 anos no volume 1 da light novel." },
+    { "nome": "Megumin", "idade": 13, "era": "inicio", "fonte": "13 anos no volume 1 da light novel." },
+    { "nome": "Yunyun", "idade": 13, "era": "inicio", "fonte": "Colega de turma de Megumin na vila dos demônios carmesins, da mesma idade (13)." },
+    { "nome": "Belzerg Stylish Sword Iris", "idade": 12, "era": "inicio", "fonte": "Princesa de 12 anos (light novel)." },
+    { "nome": "Luna", "adulta": true, "fonte": "Recepcionista da guilda de Axel." },
+    { "nome": "Sena", "adulta": true, "fonte": "Promotora do reino." },
+    { "nome": "Sylvia", "adulta": true, "fonte": "General do Rei Demônio." }
+  ]
+}

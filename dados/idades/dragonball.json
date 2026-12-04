@@ -1,0 +1,17 @@
+{
+  "_sobre": "Idades de Dragon Ball (docs/idades.md). O calendário da obra conta em Age; a idade sai do ano de nascimento. 'Classic Adventure' é Age 749, quando Bulma sai atrás das esferas. Fontes: as cronologias oficiais (Daizenshuu 7) resumidas na Kanzenshuu.",
+  "obra": "Dragonball series",
+  "eras": [
+    { "id": "classico", "nome": "Aventura clássica (Age 749)", "ano": 749, "condicoes": ["Classic Adventure"] },
+    { "id": "saiyajin", "nome": "Chegada dos saiyajins (Age 761)", "ano": 761, "condicoes": ["Start of Saiyan Saga"] },
+    { "id": "cell", "nome": "Androides e Cell (Age 767)", "ano": 767, "condicoes": ["Trunks-Androids-Cell Saga"] },
+    { "id": "super", "nome": "Dragon Ball Super (Age 779)", "ano": 779, "condicoes": ["Super"] },
+    { "id": "gt", "nome": "Dragon Ball GT (Age 789)", "ano": 789, "condicoes": ["GT"] }
+  ],
+  "pessoas": [
+    { "nome": "Bulma", "nascimento": 733, "fonte": "Nasceu em Age 733: 16 anos em Age 749." },
+    { "nome": "Chi-Chi", "nascimento": 737, "fonte": "Nasceu em 5 de novembro de Age 737." },
+    { "nome": "Videl", "nascimento": 757, "fonte": "Nasceu em Age 757, o mesmo ano de Gohan." },
+    { "nome": "Launch", "adulta": true, "fonte": "Adulta desde a primeira aparição." }
+  ]
+}

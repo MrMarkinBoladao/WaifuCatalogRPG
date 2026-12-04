@@ -1,0 +1,22 @@
+{
+  "_sobre": "Idades de Fairy Tail (docs/idades.md). O calendário da obra conta em anos X. Quem estava na Ilha Tenrou ficou sete anos congelado (X784 a X791), por isso essas pessoas têm a idade dada época por época. Fontes: Fairy Tail Guide (dados oficiais de X784) e a idade do mangá depois de Tenrou. 'Dragon King Festival' não tem época aqui: a obra não fixa o ano, e a versão fica incerta.",
+  "obra": "Fairy Tail",
+  "eras": [
+    { "id": "x784", "nome": "X784 (começo do cânone)", "ano": 784, "condicoes": ["Canon Start (X777 to Tenrou Arc)", "Edolas World"] },
+    { "id": "x791", "nome": "X791 (depois de Tenrou)", "ano": 791, "condicoes": ["Post-Tenrou Arc to Second Timeskip"] },
+    { "id": "x792", "nome": "X792 (Alvarez e a Missão de Cem Anos)", "ano": 792, "condicoes": ["Alvarez Arc", "Hundred Years' Quest", "Elentir World"] }
+  ],
+  "pessoas": [
+    { "nome": "Erza Scarlet", "idades": { "x784": 19, "x791": 19, "x792": 20 }, "fonte": "19 anos em X784 (nasceu em X765); congelada em Tenrou até X791." },
+    { "nome": "Mirajane Strauss", "idades": { "x784": 19, "x791": 19, "x792": 20 }, "fonte": "19 anos em X784; congelada em Tenrou até X791." },
+    { "nome": "Cana Alberona", "idades": { "x784": 18, "x791": 18, "x792": 19 }, "fonte": "18 anos em X784; congelada em Tenrou até X791." },
+    { "nome": "Evergreen", "idades": { "x784": 20, "x791": 20, "x792": 21 }, "fonte": "20 anos em X784; congelada em Tenrou até X791." },
+    { "nome": "Lucy Heartfilia", "idades": { "x784": 17, "x791": 17, "x792": 18 }, "fonte": "17 anos em X784 (nasceu em 1º de julho de X767); congelada em Tenrou até X791." },
+    { "nome": "Juvia Lockser", "idades": { "x784": 17, "x791": 17, "x792": 18 }, "fonte": "17 anos em X784; congelada em Tenrou até X791." },
+    { "nome": "Levy McGarden", "idades": { "x784": 17, "x791": 17, "x792": 18 }, "fonte": "17 anos em X784; congelada em Tenrou até X791." },
+    { "nome": "Lisanna Strauss", "idades": { "x784": 17, "x791": 17, "x792": 18 }, "fonte": "17 anos em X784; congelada em Tenrou até X791." },
+    { "nome": "Wendy Marvell", "idades": { "x784": 12, "x791": 12, "x792": 13 }, "fonte": "12 anos em X784; congelada em Tenrou até X791." },
+    { "nome": "Ultear Milkovich", "idades": { "x784": 18, "x791": 25 }, "fonte": "18 anos em X784 e 25 em X791 (não estava em Tenrou)." },
+    { "nome": "Mavis Vermillion", "formaInfantil": true, "fonte": "O corpo ficou nos 13 anos (Fairy Tail Zero); aparece sempre assim." }
+  ]
+}

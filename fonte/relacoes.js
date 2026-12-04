@@ -2,13 +2,14 @@
 // duas companions. Puro: sem DOM. Como funciona: docs/design.md#relações.
 //
 // Dimensões com o contractor (0 a 100): amizade, confiança, respeito, lealdade, rivalidade e,
-// só onde o jogador ligou e a pessoa está na lista de elegíveis (dados/elegibilidade.json),
-// romance. O banco de personagens não traz idade: o jogo nunca supõe romance.
+// só onde o jogador ligou e a pessoa é adulta em toda versão possível (idades.js), romance.
+// Quem não tem idade conhecida fica de fora: o jogo nunca supõe.
 // Laço entre duas companions: amizade e rivalidade.
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { resultadoDaBuild } from './leitura.js';
 import { membrosDaPartida } from './grupo.js';
 import { trocarMarcadores } from './textos.js';
+import { estadoDaIdade, textoDaIdade } from './idades.js';
 import { DIMENSOES, RELACAO_INICIAL, LEALDADE_MINIMA_PARA_LUTAR, DIAS_ATE_SENTIR_FALTA } from './regras.js';
 
 // Traços de personalidade de quem a obra define (dados/personalidades.json). Sem sorteio.
@@ -65,12 +66,19 @@ export function mudarRelacao(jogo, dados, membro, mudancas) {
   return r;
 }
 
-// Romance: opcional (desligado por padrão), não explícito, e só com quem está na lista de
-// elegíveis, que diz quem a obra estabelece como adulto.
+// Romance: opcional (desligado por padrão), não explícito, e só com quem é adulta pela regra de
+// idade (idades.js): 18 anos ou mais na versão dela, ou em toda versão possível quando a versão
+// não é certa. Idade desconhecida não libera. A idade avança com os dias, então quem entrou menor
+// passa a poder quando faz 18; o valor de romance guardado nunca se perde, só fica sem efeito.
 export function podeTerRomance(jogo, dados, membro) {
   if (!jogo.opcoes || !jogo.opcoes.romance || membro.ehContractor) return false;
-  const lista = (dados.jogo && dados.jogo.elegibilidade && dados.jogo.elegibilidade.pessoas) || [];
-  return lista.some((p) => normalizarNome(p.nome) === normalizarNome(membro.nome) && normalizarNome(p.obra) === normalizarNome(membro.obra || ''));
+  return estadoDaIdade(jogo, dados, membro).estado === 'maior';
+}
+
+// Idade para a tela: estado, texto curto, por quê e de onde vem o dado.
+function idadeParaATela(jogo, dados, m) {
+  const e = estadoDaIdade(jogo, dados, m);
+  return { estado: e.estado, texto: textoDaIdade(e), motivo: e.motivo, fonte: e.fonte, versao: e.versao };
 }
 
 export function ligarRomance(jogo, ligado) {
@@ -113,6 +121,7 @@ export function perfilDoMembro(jogo, dados, chave) {
     interesses: p ? p.interesses || [] : [],
     relacao: { ...relacaoDoMembro(jogo, dados, m) },
     romancePossivel: podeTerRomance(jogo, dados, m),
+    idade: idadeParaATela(jogo, dados, m),
     lacos: cs.filter((x) => x.chave !== chave).map((x) => ({ nome: x.nome, ...lacoAtual(jogo, m, x) })).sort((a, b) => b.amizade + b.rivalidade - (a.amizade + a.rivalidade)),
     ficha,
   };
@@ -259,7 +268,7 @@ export function conversar(jogo, dados, chave) {
 export function resumoDasRelacoes(jogo, dados) {
   estadoDasRelacoes(jogo);
   const cs = companions(jogo, dados);
-  const membros = cs.map((m) => ({ chave: m.chave, nome: m.nome, tracos: tracosDe(dados, m), relacao: { ...relacaoDoMembro(jogo, dados, m) }, romancePossivel: podeTerRomance(jogo, dados, m), recusa: recusaLutar(jogo, dados, m), conversouHoje: jogo.conversas[m.chave] === jogo.dia }));
+  const membros = cs.map((m) => ({ chave: m.chave, nome: m.nome, tracos: tracosDe(dados, m), relacao: { ...relacaoDoMembro(jogo, dados, m) }, romancePossivel: podeTerRomance(jogo, dados, m), idade: idadeParaATela(jogo, dados, m), recusa: recusaLutar(jogo, dados, m), conversouHoje: jogo.conversas[m.chave] === jogo.dia }));
   const lacos = [];
   for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {
     const l = lacoEntre(jogo, cs[i], cs[j]);

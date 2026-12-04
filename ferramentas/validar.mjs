@@ -9,7 +9,7 @@ import { TIPOS_DE_OBJETIVO } from '../fonte/missoes.js';
 import { MARCADORES, calcularExpressao } from '../fonte/textos.js';
 import { TIPOS_DE_TESTE, ATRIBUTOS, ESCOPOS, PERIODOS, CHAVES_DE_CLAUSULA, METODOS_DE_CAPTURA, CONDICOES_DE_MISSAO } from '../fonte/regras.js';
 import { ESTADOS_DE_COMBATE } from '../fonte/combate.js';
-import { SIGLAS_DE_PODER, indicesDaObra, acharNoBanco } from '../fonte/leitura.js';
+import { SIGLAS_DE_PODER, indicesDaObra, acharNoBanco, mundoEhDaObra } from '../fonte/leitura.js';
 import { lugarCombina } from '../fonte/mundo.js';
 import { SITUACAO_DE_QUEM_ESTA_NO_SEQUITO, SITUACAO_DE_QUEM_SAIU_DA_HISTORIA } from '../fonte/campanha.js';
 
@@ -194,7 +194,7 @@ export function validar(dados) {
         const { quem = 'companion', ...mud } = v || {};
         if (!QUEM_DA_RELACAO.includes(quem)) erros.push(onde + ': relacao.quem tem de ser ' + QUEM_DA_RELACAO.join(', ') + '.');
         if (quem !== 'sequito' && !(sit && (quem === 'companion2' ? sit.dupla : sit.companion || sit.dupla))) erros.push(onde + ': relacao com ' + quem + ' numa situação sem esse campo.');
-        // Romance só em cena que já pede romance (e, portanto, gente da lista de elegíveis com o romance ligado).
+        // Romance só em cena que já pede romance (e, portanto, gente adulta pela regra de idade, com o romance ligado).
         const pedeRomance = !!(sit && sit.companion && sit.companion.relacao && sit.companion.relacao.romance && sit.companion.relacao.romance.min > 0);
         if ('romance' in mud && !(pedeRomance && quem === 'companion')) erros.push(onde + ': relacao romance só em cena cuja companion pede romance mínimo (companion.relacao.romance.min).');
         for (const [d, n] of Object.entries(mud)) if (!DIMENSOES.includes(d) || typeof n !== 'number') erros.push(onde + ': relacao "' + d + '" inválida (dimensões: amizade, confianca, respeito, lealdade, rivalidade, romance; valor numérico).');
@@ -524,9 +524,44 @@ export function validar(dados) {
     for (const t of Object.keys(porTraco)) if (t !== 'padrao' && !pers.tracos[t]) erros.push('personalidades.json › reacoes.' + res + ': traço desconhecido "' + t + '".');
     if (!porTraco.padrao) erros.push('personalidades.json › reacoes.' + res + ': falta a fala padrao.');
   }
-  for (const p of (dados.jogo.elegibilidade && dados.jogo.elegibilidade.pessoas) || []) {
-    if (!p.fonte) erros.push('elegibilidade.json › ' + p.nome + ': diga a fonte que estabelece a idade adulta.');
-    if (!acharNoBanco(dados, p.nome, p.obra)) erros.push('elegibilidade.json › ' + p.nome + ': não está no banco de personagens (' + p.obra + ').');
+  // Idades (docs/idades.md): fatos da obra, com fonte. Cada época casa com condições da lista
+  // oficial do mundo dessa obra, cada pessoa está no banco, e cada número diz de onde veio.
+  const obrasComIdade = new Set();
+  for (const a of dados.jogo.idades || []) {
+    const onde = a.arquivo;
+    if (!a.obra || !indicesDaObra(dados, a.obra).length) erros.push(onde + ': obra "' + a.obra + '" não está no banco do Builder.');
+    if (obrasComIdade.has(normalizarNome(a.obra))) erros.push(onde + ': a obra "' + a.obra + '" já tem arquivo de idades.');
+    obrasComIdade.add(normalizarNome(a.obra));
+    const condicoesDaObra = (dados.mundos.mundos || []).filter(([m]) => mundoEhDaObra(dados, m, a.obra)).map(([, c]) => normalizarNome(c || ''));
+    const eras = a.eras || [];
+    const ids = new Set();
+    const condicoesUsadas = new Set();
+    for (const e of eras) {
+      if (!e.id || ids.has(e.id)) erros.push(onde + ': época sem id ou repetida (' + e.id + ').');
+      ids.add(e.id);
+      if (!e.nome) erros.push(onde + ' › ' + e.id + ': falta o nome da época.');
+      if (e.ano != null && typeof e.ano !== 'number') erros.push(onde + ' › ' + e.id + ': ano tem de ser número.');
+      for (const c of e.condicoes || []) {
+        if (!condicoesDaObra.includes(normalizarNome(c))) erros.push(onde + ' › ' + e.id + ': a condição "' + c + '" não está na lista oficial de mundos de ' + a.obra + '.');
+        if (condicoesUsadas.has(normalizarNome(c))) erros.push(onde + ' › ' + e.id + ': a condição "' + c + '" já está em outra época.');
+        condicoesUsadas.add(normalizarNome(c));
+      }
+    }
+    const nomes = new Set();
+    for (const p of a.pessoas || []) {
+      const op = onde + ' › ' + p.nome;
+      if (nomes.has(normalizarNome(p.nome))) erros.push(op + ': repetida.');
+      nomes.add(normalizarNome(p.nome));
+      if (!p.fonte) erros.push(op + ': diga a fonte da idade.');
+      if (!acharNoBanco(dados, p.nome, a.obra)) erros.push(op + ': não está no banco de personagens (' + a.obra + ').');
+      for (const n of p.outrosNomes || []) if (!acharNoBanco(dados, n, a.obra)) erros.push(op + ': o outro nome "' + n + '" não está no banco (' + a.obra + ').');
+      const formas = ['adulta', 'formaInfantil', 'nascimento', 'idade', 'idades'].filter((k) => p[k] != null);
+      if (formas.length !== 1) erros.push(op + ': use um só de adulta, formaInfantil, nascimento, idade (com era) ou idades.');
+      if (p.idade != null && (typeof p.idade !== 'number' || !ids.has(p.era))) erros.push(op + ': idade precisa de número e de uma era da obra.');
+      for (const [eraId, v] of Object.entries(p.idades || {})) if (!ids.has(eraId) || typeof v !== 'number') erros.push(op + ': idade em época desconhecida ou não numérica (' + eraId + ').');
+      if (p.nascimento != null && eras.every((e) => e.ano == null)) erros.push(op + ': nascimento pede épocas com ano.');
+      for (const eraId of p.escolar || []) if (!ids.has(eraId)) erros.push(op + ': escolar numa época desconhecida (' + eraId + ').');
+    }
   }
 
   // Ações, tags e inimigos

@@ -9,6 +9,7 @@ import { pareceBuildCurta, lerBuildCurta } from './build-curta.js';
 import { FORMATO_PARTIDA, VERSAO_JOGO, VERSAO_DO_FORMATO, PERIODOS, RELACAO_INICIAL, tierComoNumero } from './regras.js';
 import { resultadoDaBuild, localAtual, mundoEhDaObra } from './leitura.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, darExperiencia, estadoDoMembro, marcarAtivo } from './grupo.js';
+import { conferirIdades } from './idades.js';
 import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } from './combate.js';
 import { resolverInimigos } from './inimigos.js';
 import { comprarPowerSwap, registrarMundo, venderCompanion, preencherRebates, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild, lancarCreditos } from './escrita.js';
@@ -160,6 +161,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
   for (const m of pagarSalario(jogo, dados)) anotar(jogo, m);
   conferirVariacoes(jogo, dados);
   ridesDoComeco(jogo, dados);
+  conferirIdades(jogo, dados, membrosDaPartida(jogo, dados)); // marca a versão de quem começa no séquito
   const ctx = contextoDoJogo(jogo, dados);
   anotar(jogo, (build.contractor || 'O contractor') + ' começa a jornada em ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.');
   atualizarOfertas(ctx, efeitosDoGrupo(jogo, dados).missao, { forcar: true });
@@ -284,7 +286,7 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     curarGrupo(jogo, dados, cura);
     if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0; // morto não se cura dormindo
     joiasDoDia(jogo, dados);
-    for (const m of voltou.concat(pagarSalario(jogo, dados), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados), conferirRides(jogo), pvpDoDia(jogo, dados), corrupcaoDoDia(jogo, dados), clienteDoDia(jogo, dados))) {
+    for (const m of voltou.concat(pagarSalario(jogo, dados), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados), conferirRides(jogo), pvpDoDia(jogo, dados), corrupcaoDoDia(jogo, dados), clienteDoDia(jogo, dados), conferirIdades(jogo, dados, membrosDaPartida(jogo, dados)))) {
       msgs.push(m);
       anotar(jogo, m);
     }
