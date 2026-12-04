@@ -1,0 +1,75 @@
+{
+  "_sobre": "Serviços dos lugares do mapa (docs/design.md#economia). `moeda`: `salario` (dólares do salário da Company, convertidos para o dinheiro do mundo pelo Smart Device) ou `creditos` (linha de ajuste na build). `lugar`: o mesmo formato das situações. `preco`: expressão (dr). `efeito`: um de curar, treino, presente, mover, portal, equipamento. Uma vez por dia cada um.",
+  "servicos": [
+    {
+      "id": "curandeiro",
+      "nome": "Curandeiro",
+      "descricao": "Um médico, uma clínica ou um curandeiro local cuida de todo o séquito.",
+      "lugar": { "tags": ["cidade", "povoado", "templo"] },
+      "moeda": "salario",
+      "preco": "200 + dr*100",
+      "efeito": { "curar": 100 },
+      "gastaPeriodo": true
+    },
+    {
+      "id": "estalagem",
+      "nome": "Refeição quente",
+      "descricao": "Comida boa e um lugar para sentar: o séquito recupera um pouco.",
+      "lugar": { "tags": ["taverna", "mercado", "povoado"] },
+      "moeda": "salario",
+      "preco": "40 + dr*20",
+      "efeito": { "curar": 25 },
+      "gastaPeriodo": false
+    },
+    {
+      "id": "presente",
+      "nome": "Presente",
+      "descricao": "Comprar um presente para alguém que o grupo conhece neste mundo: +6 de afinidade.",
+      "lugar": { "tags": ["mercado", "cidade"] },
+      "moeda": "salario",
+      "preco": "100 + dr*50",
+      "efeito": { "presente": 6 },
+      "gastaPeriodo": false
+    },
+    {
+      "id": "transporte",
+      "nome": "Transporte",
+      "descricao": "Um carro, uma carroça ou um barco: a próxima ida a outro lugar não gasta período.",
+      "lugar": { "tags": ["cidade", "estrada", "povoado", "agua"] },
+      "moeda": "salario",
+      "preco": "50 + dr*25",
+      "efeito": { "mover": true },
+      "gastaPeriodo": false
+    },
+    {
+      "id": "informante",
+      "nome": "Informante",
+      "descricao": "Alguém que sabe das coisas conta onde procurar: +15 na barra do portal, onde ela vale.",
+      "lugar": { "tags": ["taverna", "cidade", "guilda"] },
+      "moeda": "salario",
+      "preco": "300 + dr*150",
+      "efeito": { "portal": 15 },
+      "gastaPeriodo": true
+    },
+    {
+      "id": "mestre",
+      "nome": "Aula com um mestre",
+      "descricao": "Um mestre de verdade treina o séquito por um período: o triplo da experiência de um treino comum. A Company acerta o mestre em créditos.",
+      "lugar": { "tags": ["treino", "academia", "guilda", "templo"] },
+      "moeda": "creditos",
+      "preco": "4 + dr*2",
+      "efeito": { "treino": 3 },
+      "gastaPeriodo": true
+    },
+    {
+      "id": "equipamento",
+      "nome": "Equipamento sob medida",
+      "descricao": "Arma, armadura ou ferramenta feita para um membro: +8% num atributo (até dois por membro). A oficina cobra em créditos, por material de fora do mundo.",
+      "lugar": { "tags": ["mercado", "tecnologia", "cidade"] },
+      "moeda": "creditos",
+      "preco": "8 + dr*3",
+      "efeito": { "equipamento": 8 },
+      "gastaPeriodo": false
+    }
+  ]
+}

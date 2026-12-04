@@ -8,13 +8,14 @@ import { carregarTudo, raiz } from './dados.mjs';
 import {
   lerBuild, novaPartida, explorar, escolherNaCena, continuar, acaoNoCombate, combateAutomatico, descansar,
   ofertasDeMissao, aceitarOferta, viajarPeloPortal, ficarNoMundo, exportarBuild, resumoDaBase,
-  resumoDaHistoria, seguirHistoria, irPara, precoDePessoa, comprarPessoaDoBanco,
+  resumoDaHistoria, seguirHistoria, irPara, precoDePessoa, comprarPessoaDoBanco, treinar,
 } from '../fonte/jogo.js';
 import { escolhasDaCena, contextoDoJogo } from '../fonte/situacoes.js';
 import { acoesDoAtor, atorAtual } from '../fonte/combate.js';
 import { novaSorte, sortearDaLista, sortear } from '../fonte/sorte.js';
 import { lerPartida } from '../fonte/jogo.js';
 import { ressuscitadores } from '../fonte/morte.js';
+import { efeitosDoGrupo } from '../fonte/grupo.js';
 
 function arg(nome, padrao) {
   const i = process.argv.indexOf('--' + nome);
@@ -24,14 +25,21 @@ function arg(nome, padrao) {
 }
 
 // Joga uma partida. Devolve { jogo, erros, contagem }.
-export async function simularPartida(textoDaBuild, dados, { semente = 1, acoes = 200, verbose = false } = {}) {
+// dias: em vez de um número de ações, joga até passar desse dia; aoMudarDeDia(jogo) é chamado a
+// cada dia novo (para medir a economia, ferramentas/economia.mjs).
+export async function simularPartida(textoDaBuild, dados, { semente = 1, acoes = 200, verbose = false, dias = 0, aoMudarDeDia = null } = {}) {
   const { estado } = await lerBuild(textoDaBuild, dados);
   const jogo = novaPartida(estado, dados, { semente, agora: new Date('2026-12-01T12:00:00Z') });
   const escolhaSorte = novaSorte(semente * 7919 + 1);
   const contagem = { situacoes: {}, combates: 0, capturas: 0, viagens: 0, missoes: 0, capitulos: 0, mortes: 0, rips: 0 };
   const erros = [];
   const log = (t) => verbose && console.log(t);
-  for (let passo = 0; passo < acoes; passo++) {
+  let diaVisto = jogo.dia;
+  for (let passo = 0; dias ? jogo.dia <= dias && passo < 40000 : passo < acoes; passo++) {
+    if (aoMudarDeDia && jogo.dia !== diaVisto) {
+      diaVisto = jogo.dia;
+      aoMudarDeDia(jogo);
+    }
     try {
       const cena = jogo.cena;
       if (jogo.encerrada && !cena) {
@@ -49,18 +57,27 @@ export async function simularPartida(textoDaBuild, dados, { semente = 1, acoes =
       }
       if (!cena) {
         // Na base: às vezes aceita missão, descansa ou viaja; quase sempre explora.
+        const ativasAqui = jogo.missoes.filter((m) => m.situacao === 'andamento' && m.local === resumoDaBase(jogo, dados).local.mundo);
         if (jogo.portal.aberto) {
-          if (sortear(escolhaSorte) < 0.5) {
+          // Quem tem missão em andamento aqui não vai embora no meio dela.
+          if (!ativasAqui.length && sortear(escolhaSorte) < 0.5) {
             const d = viajarPeloPortal(jogo, dados, 0);
             contagem.viagens++;
             log('  viagem para ' + d.mundo);
           } else ficarNoMundo(jogo);
           continue;
         }
-        const ofertas = ofertasDeMissao(jogo, dados);
-        if (ofertas.length && jogo.missoes.filter((m) => m.situacao === 'andamento').length < 2 && sortear(escolhaSorte) < 0.15) {
-          aceitarOferta(jogo, ofertas[0].id);
-          contagem.missoes++;
+        // Aceita missões que dá para cumprir (captura só com meio de captura).
+        const temCaptura = efeitosDoGrupo(jogo, dados).captura.length > 0;
+        const ofertas = ofertasDeMissao(jogo, dados).filter((o) => temCaptura || !o.objetivos.some((x) => x.tipo === 'capturar'));
+        if (ofertas.length && jogo.missoes.filter((m) => m.situacao === 'andamento').length < 2 && sortear(escolhaSorte) < 0.25) {
+          const r = aceitarOferta(jogo, ofertas[0].id);
+          if (r.ok) contagem.missoes++;
+          continue;
+        }
+        // Missão que pede treino: treina de vez em quando.
+        if (ativasAqui.some((m) => m.objetivos.some((o) => o.tipo === 'treinar' && o.progresso < (o.quantidade || 1))) && sortear(escolhaSorte) < 0.3) {
+          treinar(jogo, dados);
           continue;
         }
         const base = resumoDaBase(jogo, dados);
@@ -96,7 +113,13 @@ export async function simularPartida(textoDaBuild, dados, { semente = 1, acoes =
       }
       if (cena.tipo === 'combate') {
         contagem.combates++;
-        if (sortear(escolhaSorte) < 0.5) {
+        // Como um jogador: tenta capturar quem já está fraco, quando pode.
+        const atorC = atorAtual(cena.combate);
+        const podeCapturar = atorC && acoesDoAtor(cena.combate, atorC, dados).some((a) => a.id === 'capturar');
+        const fraco = cena.combate.combatentes.find((x) => x.lado === 'inimigos' && !x.fora && !x.capturado && x.capturavel && x.pv < x.pvMax * 0.5);
+        if (podeCapturar && fraco && sortear(escolhaSorte) < 0.7) {
+          acaoNoCombate(jogo, dados, { acao: 'capturar', alvo: fraco.id });
+        } else if (sortear(escolhaSorte) < 0.5) {
           combateAutomatico(jogo, dados);
         } else {
           const ator = atorAtual(cena.combate);

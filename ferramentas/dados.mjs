@@ -79,6 +79,7 @@ export function carregarDadosDoJogo() {
     inimigos: lerJson(join(d, 'inimigos.json')),
     apelidos: existsSync(join(d, 'apelidos.json')) ? lerJson(join(d, 'apelidos.json')) : { obras: {} },
     ressurreicao: lerJson(join(d, 'ressurreicao.json')),
+    servicos: lerJson(join(d, 'servicos.json')).servicos,
     missoes: carregarMissoes(),
     situacoes: carregarSituacoes(),
   };

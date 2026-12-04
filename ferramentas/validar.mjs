@@ -367,6 +367,20 @@ export function validar(dados) {
   const faltam = CATEGORIAS_MISSAO.filter((c) => !categoriasUsadas.has(c));
   if (faltam.length) info.push('Categorias de missão sem modelo: ' + faltam.join(', ') + '.');
 
+  // Serviços dos lugares (dados/servicos.json)
+  const EFEITOS_DE_SERVICO = ['curar', 'treino', 'presente', 'mover', 'portal', 'equipamento'];
+  const vistosS = new Set();
+  for (const sv of dados.jogo.servicos || []) {
+    const onde = 'servicos.json › ' + sv.id;
+    if (vistosS.has(sv.id)) erros.push(onde + ': id repetido.');
+    vistosS.add(sv.id);
+    if (!['salario', 'creditos'].includes(sv.moeda)) erros.push(onde + ': moeda tem de ser salario ou creditos.');
+    expr(onde + ' (preco)', sv.preco);
+    for (const k of Object.keys(sv.efeito || {})) if (!EFEITOS_DE_SERVICO.includes(k)) erros.push(onde + ': efeito desconhecido "' + k + '".');
+    if (!Object.keys(sv.efeito || {}).length) erros.push(onde + ': sem efeito.');
+    for (const t of (sv.lugar && sv.lugar.tags) || []) if (!TAGS_DE_LUGAR.includes(t)) erros.push(onde + ': tag de lugar desconhecida "' + t + '".');
+  }
+
   // Ações, tags e inimigos
   for (const [id, a] of Object.entries(acoes)) {
     const onde = 'acoes.json › ' + id;

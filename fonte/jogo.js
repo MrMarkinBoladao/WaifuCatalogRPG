@@ -30,6 +30,7 @@ import {
 } from './vinculos.js';
 import { TAGS_DE_TREINO, experienciaDoTreino } from './regras.js';
 import { conviver } from './lures.js';
+import { estadoDoSalario, pagarSalario, servicosAqui, usarServico } from './servicos.js';
 import { lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa } from './casa.js';
 import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
@@ -129,9 +130,11 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
     encerrada: null, // fim do contrato: { motivo, dia }
     vinculos: {}, // capturas em andamento, joias, Ressonância, chantagem (vinculos.js)
     convivio: {}, // Lures de convívio feitas hoje: "chave|ação" -> dia (lures.js)
+    salario: { saldo: 0, ultimoPagamento: 0, capturasDoMes: 0 }, // dinheiro do mundo (servicos.js)
   };
   estadoDoContrato(jogo);
   aplicarDinheiroManda(jogo, dados);
+  for (const m of pagarSalario(jogo)) anotar(jogo, m);
   const ctx = contextoDoJogo(jogo, dados);
   anotar(jogo, (build.contractor || 'O contractor') + ' começa a jornada em ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.');
   atualizarOfertas(ctx, efeitosDoGrupo(jogo, dados).missao, { forcar: true });
@@ -144,6 +147,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
 //   formato 2 → 3: contrato, entregas e compras datadas (Cash Still Rules entra no dia seguinte).
 //   formato 3 → 4: morte, R.I.P. e garantia.
 //   formato 4 → 5: bindings (capturas em andamento, joias, Ressonância, chantagem).
+//   formato 5 → 6: salário (o primeiro cai no dia seguinte).
 export function migrarPartida(jogo) {
   const versao = jogo.versaoDoFormato || 1;
   if (versao >= VERSAO_DO_FORMATO) return jogo;
@@ -160,6 +164,7 @@ export function migrarPartida(jogo) {
   estadoDoContrato(jogo);
   estadoDaMorte(jogo);
   estadoDosVinculos(jogo);
+  estadoDoSalario(jogo);
   jogo.versaoDoFormato = VERSAO_DO_FORMATO;
   return jogo;
 }
@@ -215,6 +220,8 @@ export function resumoDaBase(jogo, dados) {
     portalAVontade: g.contrato.exploracao === 'aberta' && g.viagem.includes('portal'),
     entregas: entregasPendentes(jogo),
     morte: resumoDaMorte(jogo, dados),
+    servicos: servicosAqui(jogo, dados, ctx.lugar),
+    salario: estadoDoSalario(jogo).saldo,
     devedor: Math.max(0, ctx.r.resumo.saldoDevedor || 0),
     missoesAtivas: jogo.missoes.filter((m) => m.situacao === 'andamento'),
   };
@@ -229,7 +236,7 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     curarGrupo(jogo, dados, cura);
     if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0; // morto não se cura dormindo
     joiasDoDia(jogo, dados);
-    for (const m of voltou.concat(diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados))) {
+    for (const m of voltou.concat(pagarSalario(jogo), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados))) {
       msgs.push(m);
       anotar(jogo, m);
     }
@@ -298,7 +305,10 @@ export function irPara(jogo, dados, id) {
   const destino = mudarDeLugar(jogo, dados, id);
   if (!destino) throw new ErroDaPartida('Esse lugar não existe neste mundo.');
   anotar(jogo, 'O grupo vai de ' + atual.nome + ' para ' + destino.nome + '.');
-  const msgs = ['O grupo chega a ' + destino.nome + '.'].concat(passarPeriodo(jogo, dados));
+  // Transporte pago (servicos.js): a ida não gasta período, uma vez.
+  const deCarona = jogo.transporte === jogo.dia;
+  if (deCarona) jogo.transporte = null;
+  const msgs = ['O grupo chega a ' + destino.nome + (deCarona ? ', de carona.' : '.')].concat(deCarona ? [] : passarPeriodo(jogo, dados));
   for (const m of buscarEntregasAqui(jogo, localAtual(jogo.build), destino.id).concat(tentarRessurreicao(jogo, dados))) {
     msgs.push(m);
     anotar(jogo, m);
@@ -820,6 +830,16 @@ export function treinar(jogo, dados) {
   anotar(jogo, msgs[0]);
   msgs.push(...mensagensDeEventos(ctx, registrarEvento(jogo, { tipo: 'treino', local: ctx.local.mundo })));
   return msgs.concat(passarPeriodo(jogo, dados));
+}
+
+// Serviços do lugar (servicos.js). Os que pedem tempo gastam um período.
+export function usarServicoAqui(jogo, dados, id, opcoes = {}) {
+  acaoDeBase(jogo);
+  const r = usarServico(jogo, dados, lugarAtual(jogo, dados), id, opcoes);
+  if (!r.ok) return r;
+  anotar(jogo, r.servico.nome + ': ' + r.mensagens.join(' '));
+  if (r.gastaPeriodo) r.mensagens = r.mensagens.concat(passarPeriodo(jogo, dados));
+  return r;
 }
 
 // Missões: renovar a lista do app e recusar o item de uma concluída.

@@ -5,10 +5,11 @@ import {
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
-  abrirPortalAgora, usarRainbowBridge, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
+  abrirPortalAgora, usarRainbowBridge, usarServicoAqui, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
 } from './jogo.js';
 import { CONVIVIOS, conviviosDaBuild } from './lures.js';
 import { resumoDosVinculos } from './vinculos.js';
+import { dinheiro } from './servicos.js';
 import { mundoEhDaObra } from './leitura.js';
 import { resumoDoContrato, opcoesDevolviveis, devolucaoDePessoa } from './contrato.js';
 import { CHANCE_DE_MORTE, custoDaAmarracao, COMPLIANCES_PARA_CAPTURA, CONDICOES_DE_MISSAO, MAX_MISSOES_ATIVAS } from './regras.js';
@@ -223,6 +224,27 @@ export function iniciarInterface(doc, dados) {
     return x + '</div><p class="apagado" style="margin-top:8px">Sem crédito? O empréstimo fica na Loja, em Serviços da Company.</p></div>';
   }
 
+  function cartaoDeServicos(b) {
+    const conhecidos = Object.entries(ui.jogo.relacoes).filter(([, r]) => !r.capturada && mundoEhDaObra(dados, b.local.mundo, r.obra));
+    let x = '<div class="cartao"><div class="linha entre"><h3>Serviços aqui</h3><span class="apagado">Salário: ' + esc(dinheiro(b.salario)) + '</span></div>';
+    for (const sv of b.servicos) {
+      const preco = sv.moeda === 'creditos' ? sv.custo + ' créditos' : dinheiro(sv.custo);
+      let extra = '';
+      if (sv.efeito.presente) {
+        if (!conhecidos.length) extra = '<p class="apagado">Ninguém conhecido neste mundo ainda.</p>';
+        else extra = '<select id="sv-' + sv.id + '-alvo">' + conhecidos.map(([k, r]) => '<option value="' + esc(k) + '">' + esc(r.nome) + ' (' + r.afinidade + ')</option>').join('') + '</select>';
+      }
+      if (sv.efeito.equipamento) {
+        extra = '<div class="linha"><select id="sv-' + sv.id + '-membro">' + b.membros.map((m) => '<option value="' + esc(m.chave) + '">' + esc(m.nome) + '</option>').join('') + '</select>' +
+          '<select id="sv-' + sv.id + '-atributo">' + Object.entries(ATRIBUTOS).map(([k, n]) => '<option value="' + k + '">' + esc(n) + '</option>').join('') + '</select></div>';
+      }
+      const bloqueado = sv.usadoHoje || (sv.efeito.presente && !conhecidos.length);
+      x += '<div class="item" style="margin-top:8px"><div class="linha entre"><b>' + esc(sv.nome) + '</b><span class="preco">' + esc(preco) + '</span></div><div class="apagado">' + esc(sv.descricao) + (sv.gastaPeriodo ? ' Gasta um período.' : '') + '</div>' + extra +
+        '<button class="pequeno" style="margin-top:6px" data-acao="servico" data-id="' + esc(sv.id) + '"' + (bloqueado ? ' disabled' : '') + '>' + (sv.usadoHoje ? 'Já usado hoje' : 'Usar') + '</button></div>';
+    }
+    return x + '</div>';
+  }
+
   function telaBase() {
     const b = resumoDaBase(ui.jogo, dados);
     const h = resumoDaHistoria(ui.jogo, dados);
@@ -242,6 +264,7 @@ export function iniciarInterface(doc, dados) {
     if (!b.morte.rip) {
       x += '<div class="acoes-base" style="margin-top:8px"><button data-acao="treinar">Treinar</button>' + (vin.recursos.ressonancia ? '<button data-acao="ritual">Preparar o ritual</button>' : '') + (b.ponte && !b.portal ? '<button data-acao="ponte">Sala de portais</button>' : '') + '</div>';
     }
+    if (!b.morte.rip && b.servicos.length) x += cartaoDeServicos(b);
     const recursos = [];
     if (vin.joias != null) recursos.push('Joias: ' + vin.joias + '/' + vin.joiasMax);
     if (vin.ressonancia != null) recursos.push('Ressonância: ' + vin.ressonancia + '/' + vin.recursos.ressonancia.maximo);
@@ -895,6 +918,16 @@ export function iniciarInterface(doc, dados) {
     ritual() {
       const r = prepararORitual(ui.jogo, dados);
       ui.msgsBase = r.ok ? r.mensagens : [r.motivo];
+      depoisDaAcao();
+    },
+    servico(d) {
+      const v = (sufixo) => (doc.getElementById('sv-' + d.id + '-' + sufixo) || {}).value;
+      const r = usarServicoAqui(ui.jogo, dados, d.id, { alvo: v('alvo'), membro: v('membro'), atributo: v('atributo') });
+      if (!r.ok) {
+        avisar(r.motivo);
+        return;
+      }
+      ui.msgsBase = r.mensagens;
       depoisDaAcao();
     },
     ponte() {

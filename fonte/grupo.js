@@ -264,6 +264,10 @@ export function membrosDaPartida(jogo, dados) {
     const acoes = [];
     const fontes = []; // texto: o que muda neste membro
     if (!p.ehContractor && tierNum !== tierComoNumero(p.tier)) fontes.push(est.vinculo === 'manto' && tierNum > tierComoNumero(p.tier) ? 'Shroud of Power: tier ' + tierNum : 'Demoted: tier ' + tierNum + ' até voltar pelo treino');
+    if ((est.equipamento || []).length) {
+      for (const e of est.equipamento) pct[e.atributo] = (pct[e.atributo] || 0) + e.percentual;
+      fontes.push('Equipamento: ' + est.equipamento.map((e) => '+' + e.percentual + '% ' + (ATRIBUTOS[e.atributo] || e.atributo).toLowerCase()).join(', '));
+    }
     if (pctTatuagem && (est.tatuagens || []).length) {
       for (const a of est.tatuagens) pct[a] = (pct[a] || 0) + pctTatuagem;
       fontes.push('Tatuagens: ' + est.tatuagens.map((a) => '+' + pctTatuagem + '% ' + (ATRIBUTOS[a] || a).toLowerCase()).join(', '));

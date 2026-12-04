@@ -7,7 +7,7 @@ import { calcularExpressao, paragrafos, variaveisDoTexto } from './textos.js';
 import { embaralhar, passouNaChance, sortearDaLista } from './sorte.js';
 import {
   TETO_DE_MISSAO, OFERTAS_DE_MISSAO, tierComoNumero, MAX_MISSOES_ATIVAS, RENOVACOES_POR_DIA, CONDICOES_DE_MISSAO,
-  BONUS_POR_CONDICAO, CHANCE_DE_CONDICAO, CHANCE_DE_ITEM, TIER_DO_NERF,
+  BONUS_POR_CONDICAO, CHANCE_DE_CONDICAO, CHANCE_DE_ITEM, TIER_DO_NERF, ESCALA_MINIMA, ESCALA_MAXIMA,
 } from './regras.js';
 import { candidatosDoBanco } from './inimigos.js';
 import { mundoEhDaObra } from './leitura.js';
@@ -21,9 +21,19 @@ export function modeloDaMissao(dados, id) {
   return modelos(dados).find((m) => m.id === id) || null;
 }
 
+// Escala da economia (docs/design.md#economia): a recompensa acompanha, pela raiz quadrada, o
+// preço oficial de uma pessoa do tier igual ao DR, contra o de DR 5. Mundo caro paga mais; o
+// preço do catálogo não muda.
+export function escalaDoMundo(dados, dr) {
+  const tabela = (dados.economia && dados.economia.precoPorTier && dados.economia.precoPorTier.tier) || {};
+  const aqui = Number(tabela[String(Math.max(1, Math.min(10, Math.round(Number(dr) || 5))))]) || 20;
+  const ref = Number(tabela['5']) || 20;
+  return Math.max(ESCALA_MINIMA, Math.min(ESCALA_MAXIMA, Math.sqrt(aqui / ref)));
+}
+
 function recompensaDe(modelo, ctx, bonusPct) {
   const vars = { dr: ctx.local.dr, intensity: ctx.r.resumo.intensity, dia: ctx.jogo.dia };
-  const base = Math.max(0, Math.round(calcularExpressao(modelo.recompensa, vars)));
+  const base = Math.max(0, Math.round(calcularExpressao(modelo.recompensa, vars) * escalaDoMundo(ctx.dados, ctx.local.dr)));
   const comBonus = Math.round(base * (1 + (bonusPct || 0) / 100));
   return Math.min(TETO_DE_MISSAO[modelo.escopo] || 100, comBonus);
 }

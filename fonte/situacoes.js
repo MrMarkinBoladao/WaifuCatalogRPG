@@ -16,6 +16,7 @@ import { receberMissao, registrarEvento } from './missoes.js';
 import { abrirPortal } from './viagem.js';
 import { castigoDeDialogo } from './contrato.js';
 import { marcarCaptura } from './vinculos.js';
+import { anotarCapturaNoSalario } from './servicos.js';
 import { mapaDoMundo, lugarAtual, periodoAtual, flagsDoMundo, lugarCombina, periodoCombina } from './mundo.js';
 
 export function contextoDoJogo(jogo, dados, alvo = null) {
@@ -300,6 +301,7 @@ export function capturar(ctx, pessoa, como, metodo) {
   const r = registrarCaptura(ctx.jogo, ctx.dados, { nome: pessoa.nome, obra: pessoa.obra, tier: pessoa.tier });
   if (!r.ok) return [r.motivo];
   marcarCaptura(ctx.jogo, ctx.dados, pessoa, metodo);
+  anotarCapturaNoSalario(ctx.jogo, ctx.dados, pessoa.tier);
   ctx.jogo.estatisticas.capturas++;
   const msgs = [pessoa.nome + ' ' + como + ' e entra no séquito' + (r.ganho > 0 ? ' (+' + r.ganho + ' créditos de captura).' : '.')];
   anotar(ctx.jogo, pessoa.nome + ' entrou no séquito (' + como + ').');

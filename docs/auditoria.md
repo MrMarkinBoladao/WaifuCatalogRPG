@@ -1,6 +1,6 @@
 # Levantamento: o Waifu Catalog oficial no RPG
 
-Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.9.0) do [roteiro](design.md#roteiro).
+Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.10.0) do [roteiro](design.md#roteiro).
 
 **Como ler.** Em cada linha:
 
@@ -51,8 +51,8 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Juros de 12,5% a cada 30 dias, aviso 7 dias antes, isenção | servicos-e-missoes.md#empréstimo | — (o RPG lança a linha) | feito (0.4.0) | — |
 | Dívida: sem compras, perks desligados, missão obrigatória | servicos-e-missoes.md#dívida | marca `divida` | feito (0.4.0): Bindings, Lures e Other Controls desligados; castigo de 10% é escolha do RPG | — |
 | Devolução: perks a 80%, subjects a 100% em 14 dias, depois 80% | servicos-e-missoes.md#reembolso | — (o RPG lança a linha) | feito (0.4.0); aluguel (60%) e Waifu Perks ficam de fora | — |
-| Salário de 10.000 dólares por mês | servicos-e-missoes.md#salário | — | ausente; é dinheiro do mundo, não crédito | 10 (economia) |
-| Help Desk Hotline | servicos-e-missoes.md#suporte | — | ausente | 10 |
+| Salário de 10.000 dólares por mês | servicos-e-missoes.md#salário | — | feito (0.10.0): dinheiro do mundo, com bônus pelas capturas; paga os serviços dos lugares | — |
+| Help Desk Hotline | servicos-e-missoes.md#suporte | — | ausente | 15 |
 | Clientes que compram clones | servicos-e-missoes.md#clientes | — | ausente (cena rara) | 15 |
 
 ## 3. Missões

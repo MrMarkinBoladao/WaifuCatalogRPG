@@ -62,7 +62,10 @@ export function avancarPortal(jogo, ctx, g) {
   const k = chaveDoMundo(ctx.local);
   jogo.portal.progresso = jogo.portal.progresso || {};
   const passo = Math.round(PROGRESSO_POR_EXPLORACAO * (1 + (g.exploracao.portal || 0) / 100));
-  jogo.portal.progresso[k] = Math.min(PROGRESSO_DO_PORTAL, (jogo.portal.progresso[k] || 0) + passo);
+  // A dica do informante (servicos.js) entra na próxima exploração.
+  const dica = jogo.bonusDePortal || 0;
+  jogo.bonusDePortal = 0;
+  jogo.portal.progresso[k] = Math.min(PROGRESSO_DO_PORTAL, (jogo.portal.progresso[k] || 0) + passo + dica);
   if (jogo.portal.progresso[k] >= PROGRESSO_DO_PORTAL) {
     jogo.portal.progresso[k] = 0;
     liberarDialogo(jogo, ctx.local);

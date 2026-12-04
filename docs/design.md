@@ -240,6 +240,30 @@ O demiplane do contractor (sanctuaries-e-strongholds/demiplane.md e sanctuary.md
 
 As 44 expansões das quatro árvores viraram efeitos com os tipos que já existem (`dados/efeitos/opcoes.json`): atributos e habilidades do contractor, bônus nas companions (os campeões da Lunarian, os vasos do Holy Symbol), captura (Dragon Thrall, pela mordida, na hora), viagem (Dragon Break e Hexennacht enchem a barra do portal em qualquer mundo; Need Faith, Will Travel volta a mundos visitados), descanso, missões e afinidade. Family Bonds, "Not" Blood-Related e Head of the Pantheon ficam só na build (são sexuais). Formas que se trocam no meio da luta (a forma de dragão, Mechashift, as formas Maiden/Mother/Crone) ficam para um refinamento do combate.
 
+## Economia
+
+O motor do Builder continua dono de todo preço e de todo saldo em créditos; o RPG só decide quanto as situações e as missões pagam, e o que mais há para gastar (`fonte/servicos.js`, `dados/servicos.json`).
+
+**Medida.** `node ferramentas/economia.mjs [--dias 60] [--partidas 3]` joga cada build de exemplo com o simulador (que aceita missões que dá para cumprir, não sai do mundo no meio de uma e captura quem está fraco) e lê os blocos da build com o motor do Builder: quanto entrou por semana com missões, capturas e vendas, e situações. A régua é o preço oficial de uma pessoa do tier igual ao DR do mundo.
+
+**Faixa combinada.** Por semana de jogo, um jogador que faz missões ganha de 1,5 a 6 vezes esse preço (num DR 5, de 30 a 120 créditos; num DR 7, de 150 a 600). O teste `economia: o ganho semanal fica na faixa combinada` segura a faixa. Para chegar nela, a recompensa das missões passou a acompanhar, pela raiz quadrada, o preço do tier do mundo contra o de DR 5 (de 0,5 a 3 vezes): mundo caro paga mais. As capturas quase não pagam com Intensity baixa, como manda a tabela oficial.
+
+**Salário** (servicos-e-missoes.md#salário). 10.000 dólares no dia 1 e a cada 30 dias, mais o bônus das capturas do mês (preço de lista, 1 crédito = 100 dólares). É dinheiro do mundo, não crédito: paga os serviços do dia a dia.
+
+**Serviços dos lugares**, uma vez por dia cada, conforme as tags do lugar:
+
+| Serviço | Onde | Paga com | O que faz |
+|---|---|---|---|
+| Curandeiro | cidade, povoado, templo | salário | cura tudo (um período) |
+| Refeição quente | taverna, mercado, povoado | salário | cura 25% |
+| Presente | mercado, cidade | salário | +6 de afinidade com um conhecido deste mundo |
+| Transporte | cidade, estrada, povoado, água | salário | a próxima ida a outro lugar no dia não gasta período |
+| Informante | taverna, cidade, guilda | salário | +15 na barra do portal na próxima exploração (um período) |
+| Aula com um mestre | treino, academia, guilda, templo | créditos | o triplo da experiência de um treino (um período) |
+| Equipamento sob medida | mercado, tecnologia, cidade | créditos | +8% num atributo de um membro, até duas peças |
+
+Os pagos em créditos viram linha de ajuste na build (`RPG: serviço: …`).
+
 ## Gravação e exportação
 
 - A partida grava sozinha no navegador depois de cada ação (`localStorage`), com várias partidas lado a lado.
@@ -282,6 +306,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `vinculos.js` | As Bindings em jogo: selo, joia e Shroud na luta, chantagem e ritual fora dela, tatuagens, joias e Ressonância. |
 | `lures.js` | As Lures de convívio (cozinhar, cuidar, ensinar) com conhecidos do mundo atual. |
 | `casa.js` | A casa (demiplane): o lugar a mais em todo mundo e os cômodos. |
+| `servicos.js` | O salário da Company e os serviços dos lugares. |
 | `missoes.js` | Ofertas, progresso e conclusão das missões. |
 | `jogo.js` | A partida: criar a partir da build, ações da base, loja, viagem, exportar. |
 | `gravacao.js` | Gravar, listar e levar partidas. |
@@ -307,6 +332,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 9 (feita, v0.9.0):** missões oficiais. Até nove ofertas e três aceitas, renovar a lista três vezes por dia, condições (Leave no trace, sozinho, sem envolvimento, Nerf, Forage), recompensa em item (opção ou pessoa) com troca por 80%, objetivos de treino e de capítulo, modelos para as oito categorias. Figurantes, Template Stacking, Added Potential, Inside Context e Surprise passaram para a fase 5. **Com isso, a fase 1 está fechada**: o que falta do catálogo está em [`auditoria.md`](auditoria.md), com o motivo e a fase em que entra.
 
+**Etapa 10 (feita, v0.10.0) — fase 2, economia:** medidor (`ferramentas/economia.mjs`) e faixa combinada com teste; recompensa de missão escalada pelo preço do tier do mundo; salário da Company em dinheiro do mundo; serviços nos lugares (curandeiro, refeição, presente, transporte, informante, aula com mestre, equipamento). O simulador passou a jogar missões como um jogador. Formato de partida 6. Melhorias da base pagas ficam com o Stronghold (fase 3).
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -320,7 +347,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | 8. Heritages e base | 0.8.0 | as expansões das quatro árvores; a casa com cômodos (descanso, treino, oficina, portais do Rainbow Bridge) | 6 | **feita** |
 | 9. Missões oficiais | 0.9.0 | categorias com objetivos próprios, condições, recompensa em item ou 80% em crédito, renovar ofertas | 4 | **feita** |
 
-### Fase 2 — Economia (etapa 10, 0.10.0)
+### Fase 2 — Economia (etapa 10, 0.10.0) — feita
 
 Medir com o simulador quanto crédito entra e sai por semana de jogo em cada mundo e ajustar só o que é do RPG (frequência e recompensa das situações e missões), nunca o preço do catálogo. Novos gastos, todos como linhas da build: treino de companion, melhorias da base, serviços de NPC, recuperação, equipamento e presentes. Depende das etapas 4, 6 e 8. Pronta quando a simulação de 60 dias em cada mundo fecha numa faixa combinada e cada gasto novo tem teste.
 

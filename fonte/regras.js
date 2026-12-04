@@ -1,11 +1,11 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.9.0';
+export const VERSAO_JOGO = '0.10.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
 export const TIER_CONTRACTOR_PADRAO = 2;
-export const VERSAO_DO_FORMATO = 5; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas; 4: morte; 5: bindings
+export const VERSAO_DO_FORMATO = 6; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas; 4: morte; 5: bindings; 6: salário
 
 // O dia tem três períodos. Explorar, seguir a história e ir a outro lugar gastam um período;
 // depois da noite, vem um dia novo.
@@ -215,3 +215,14 @@ export const BONUS_POR_CONDICAO = 20;
 export const CHANCE_DE_CONDICAO = 0.35;
 export const CHANCE_DE_ITEM = 0.4; // standard e grand: chance de a recompensa ser uma pessoa do mundo
 export const TIER_DO_NERF = 4;
+
+// ---------------------------------------------------------------------------
+// Economia (docs/design.md#economia)
+
+export const SALARIO_MENSAL = 10000; // dólares, convertidos para o dinheiro do mundo
+export const PERIODO_DE_SALARIO = 30;
+export const DOLARES_POR_CREDITO = 100; // só para o bônus de capturas do salário
+export const MAX_EQUIPAMENTOS = 2;
+// Escala das recompensas de missão pelo preço do tier do mundo (missoes.js, escalaDoMundo).
+export const ESCALA_MINIMA = 0.5;
+export const ESCALA_MAXIMA = 3;
