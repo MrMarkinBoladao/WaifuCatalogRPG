@@ -27,7 +27,10 @@ const ACOES_BASICAS = {
   defender: { nome: 'Defender', alvo: 'proprio', descricao: 'Metade do dano até a próxima vez.' },
   capturar: { nome: 'Capturar', alvo: 'inimigo', descricao: 'Tenta capturar um alvo nomeado. Quanto mais ferido, mais fácil.' },
   fugir: { nome: 'Fugir', alvo: 'nenhum', descricao: 'O grupo tenta escapar.' },
+  conjunto: { nome: 'Ataque conjunto', alvo: 'inimigo', descricao: 'Ataca junto com quem tem laço forte, uma vez por luta para cada dupla.' },
 };
+// Ataque conjunto (equipe.js): cada uma bate com este multiplicador, sem errar.
+const MULT_DO_ATAQUE_CONJUNTO = 1.25;
 
 function acoesDosDados(dados) {
   return (dados.jogo && dados.jogo.acoes && dados.jogo.acoes.acoes) || {};
@@ -88,7 +91,19 @@ export function novoCombate({ grupo, inimigos, defesas = {}, meiosDeCaptura = []
     tierContractor: contractor ? contractor.tier : 1,
     capturados: [],
     derrotados: [],
+    parceiros: {}, // id -> ids de quem pode atacar junto (equipe.js)
+    conjuntosUsados: [], // "idA|idB"
   };
+}
+
+// Parceira viva que ainda não atacou junto com o ator nesta luta.
+function parceiraDoConjunto(c, ator) {
+  for (const id of (c.parceiros || {})[ator.id] || []) {
+    const p = porId(c, id);
+    const k = ator.id < id ? ator.id + '|' + id : id + '|' + ator.id;
+    if (p && !p.fora && !p.capturado && !(c.conjuntosUsados || []).includes(k)) return { p, k };
+  }
+  return null;
 }
 
 function vivos(c, lado) {
@@ -241,6 +256,10 @@ export function acoesDoAtor(c, ator, dados) {
     const resta = ator.recargas[id] || 0;
     add(id, { pronta: resta <= 0, recarga: resta });
   }
+  if (ator.lado === 'grupo') {
+    const par = parceiraDoConjunto(c, ator);
+    if (par) add('conjunto', { parceira: par.p.nome, descricao: 'Com ' + par.p.nome + ', uma vez nesta luta.' });
+  }
   add('defender');
   if (ator.lado === 'grupo' && ator.ehContractor && c.meiosDeCaptura.length && vivos(c, 'inimigos').some((x) => x.capturavel)) {
     add('capturar', { meio: c.meiosDeCaptura.map((m) => m.nome).join(', ') });
@@ -338,6 +357,20 @@ function resolver(c, ator, escolha, dados, sorte) {
     return;
   }
   if (!alvo || alvo.fora || alvo.capturado) alvo = null;
+  if (acao === 'conjunto') {
+    const par = ator.lado === 'grupo' ? parceiraDoConjunto(c, ator) : null;
+    if (!alvo || alvo.lado === ator.lado) alvo = sortearDaLista(sorte, vivos(c, outroLado));
+    if (!alvo) return;
+    if (!par) {
+      causarDano(c, ator, alvo, 1, sorte);
+      return;
+    }
+    (c.conjuntosUsados = c.conjuntosUsados || []).push(par.k);
+    registrar(c, ator.nome + ' e ' + par.p.nome + ' atacam em dupla.');
+    causarDano(c, ator, alvo, MULT_DO_ATAQUE_CONJUNTO, sorte, { semErro: true });
+    if (!alvo.fora) causarDano(c, par.p, alvo, MULT_DO_ATAQUE_CONJUNTO, sorte, { semErro: true });
+    return;
+  }
   if (acao === 'atacar') {
     if (!alvo || alvo.lado === ator.lado) alvo = sortearDaLista(sorte, vivos(c, outroLado));
     if (alvo) causarDano(c, ator, alvo, 1, sorte);
@@ -381,6 +414,10 @@ export function escolhaAutomatica(c, ator, dados, sorte) {
   const outroLado = ator.lado === 'grupo' ? 'inimigos' : 'grupo';
   const alvos = vivos(c, outroLado);
   if (!alvos.length) return { acao: 'defender' };
+  // Com parceira para o ataque conjunto, usa no alvo com mais vida (vale mais lá).
+  if (ator.lado === 'grupo' && parceiraDoConjunto(c, ator)) {
+    return { acao: 'conjunto', alvo: alvos.slice().sort((a, b) => b.pv - a.pv)[0].id };
+  }
   const prontas = ator.acoes.filter((id) => !(ator.recargas[id] > 0) && definicaoDaAcao(id, dados));
   if (prontas.length && passouNaChance(sorte, ator.lado === 'grupo' ? 0.6 : 0.5)) {
     const id = sortearDaLista(sorte, prontas);

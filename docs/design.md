@@ -140,6 +140,15 @@ As mesmas condições servem para situações, escolhas e missões. Exemplos: `t
 - Fim: vitória (experiência, e quem estava inconsciente volta com 1 PV), fuga ou derrota.
 - **Derrota:** o séquito acorda na base com 1 PV, o dia passa e a situação conta como falha. Com uma cláusula de Intensity de morte permanente, a regra muda; isso fica para quando as cláusulas forem mapeadas.
 
+### Combate em equipe
+
+Código em `fonte/equipe.js`. Vale em toda luta, para quem está lutando.
+
+- **Formação** (Séquito → Formação e equipe): *Equilibrada* (padrão), *Ofensiva* (+15% de ataque, -15% de defesa), *Defensiva* (o contrário) e *Escolta* (+40% de defesa para o contractor, -10% de defesa para o resto).
+- **Sinergia.** Duas companions que lutam juntas com laço de amizade 60+ são uma dupla afinada: +10% de ataque para cada. Rivais de verdade (rivalidade 60+) se empurram: +5%. No máximo +20% por pessoa.
+- **Ataque conjunto.** Com laço de amizade 40+, uma companion pode atacar junto com a outra (ação nas habilidades), uma vez por luta para cada dupla: cada uma bate com 125% e sem errar. O automático usa o ataque conjunto quando pode, no inimigo com mais vida.
+- A tela da luta mostra a formação e as sinergias ativas. Os números são escolha do RPG.
+
 ## Captura
 
 O documento dá três meios: uma Binding, alguns Other Controls, ou uma confissão sincera do alvo. O jogo tem os três caminhos:
@@ -446,7 +455,9 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 27 (feita, v0.27.0) — vida cotidiana:** interesses em `dados/personalidades.json` (agora 58 personagens com traços), o filtro `interesse`, a condição `estatistica`, dez cenas do dia a dia pelo interesse, a comemoração depois de cinco vitórias e o presente para o séquito, que vale mais quando acerta o gosto. 
 
-**Etapa 28 (feita, v0.28.0) — romance:** a lista branca de adultas conferidas ganhou 27 nomes com fonte (o validador confere o banco), duas cenas de romance não explícito e a lista em Mais. Próximas: combate em equipe, perfil e histórico na interface, base e calendário, exploração e social, e as regras do catálogo ainda ausentes. Só depois, mundos novos.
+**Etapa 28 (feita, v0.28.0) — romance:** a lista branca de adultas conferidas ganhou 27 nomes com fonte (o validador confere o banco), duas cenas de romance não explícito e a lista em Mais. 
+
+**Etapa 29 (feita, v0.29.0) — combate em equipe:** formações (equilibrada, ofensiva, defensiva, escolta), sinergia de duplas afinadas e de rivais, e o ataque conjunto pelo laço, uma vez por luta. Próximas: perfil e histórico na interface, base e calendário, exploração e social, e as regras do catálogo ainda ausentes. Só depois, mundos novos.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

@@ -2,7 +2,7 @@
 // desenha o estado e se chamam as funções de jogo.js.
 import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
-  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp,
+  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp, resumoDaEquipe, definirFormacao,
   resumoDoPvp, irAoClube, desafiarContractor, invadirMundo, atenderChamado, recusarChamado, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
@@ -10,6 +10,9 @@ import {
   construirNoStronghold, atravessarGateway, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
 } from './jogo.js';
 import { CONVIVIOS, conviviosDaBuild } from './lures.js';
+import { FORMACOES } from './equipe.js';
+
+const FORMACOES_DA_TELA = Object.fromEntries(Object.entries(FORMACOES).map(([k, f]) => [k, f.nome]));
 import { resumoDosVinculos } from './vinculos.js';
 import { dinheiro, moedaDoMundo } from './servicos.js';
 import { resumoDasRelacoes } from './relacoes.js';
@@ -393,6 +396,7 @@ export function iniciarInterface(doc, dados) {
     const sel = ui.selecao;
     let h = '<div class="cena-titulo">' + esc(c.titulo) + ' — luta</div>';
     if (comb.foraDaLuta && comb.foraDaLuta.length) h += '<p class="apagado letal">Fora desta luta: ' + comb.foraDaLuta.map((f) => esc(f.nome) + ' (' + esc(f.motivo) + ')').join('; ') + '.</p>';
+    if ((comb.formacao && comb.formacao !== 'equilibrada') || (comb.sinergias && comb.sinergias.length)) h += '<p class="apagado">' + [comb.formacao && comb.formacao !== 'equilibrada' ? 'Formação ' + esc(FORMACOES_DA_TELA[comb.formacao] || comb.formacao) : ''].concat((comb.sinergias || []).map(esc)).filter(Boolean).join('. ') + '.</p>';
     if (comb.letal) h += '<p class="erro letal">Luta de verdade: se o grupo perder, cada um que caiu pode morrer (' + Math.round((comb.chanceDeMorte != null ? comb.chanceDeMorte : CHANCE_DE_MORTE) * 100) + '%). Se o contractor morrer e ninguém trouxer de volta, é fim de jogo. Fugir ainda é possível.</p>';
     h += '<div class="lado-titulo">Inimigos</div>';
     for (const x of comb.combatentes.filter((y) => y.lado === 'inimigos')) {
@@ -504,6 +508,14 @@ export function iniciarInterface(doc, dados) {
     for (const r of b.morte.renascimentos) h += '<div class="cartao fino"><b>' + esc(r.nome) + '</b> <span class="chip">sem corpo</span><div class="apagado">A garantia da Company entrega um corpo novo no dia ' + r.dia + '.</div></div>';
     const g = b.grupo;
     const t = (dados.jogo.tags && dados.jogo.tags.tags) || {};
+    const eq = resumoDaEquipe(ui.jogo, dados);
+    h += '<h2>Formação e equipe</h2><div class="cartao fino"><div class="linha" style="flex-wrap:wrap;gap:6px">' +
+      Object.entries(eq.formacoes).map(([id, f]) => '<button class="pequeno' + (eq.formacao === id ? ' principal' : '') + '" data-acao="formacao" data-id="' + id + '" aria-pressed="' + (eq.formacao === id) + '">' + esc(f.nome) + '</button>').join('') + '</div>' +
+      '<p class="apagado" style="margin:6px 0 0">' + esc(eq.formacoes[eq.formacao].descricao) + '</p>';
+    const PAR = { afinadas: 'dupla afinada (+10% de ataque)', rivais: 'rivais que se empurram (+5% de ataque)', conjunto: 'ataque conjunto' };
+    h += eq.pares.length ? '<p style="margin:8px 0 0"><b>No grupo ativo</b></p>' + eq.pares.map((p) => '<p class="apagado" style="margin:2px 0">' + esc(p.nomes.join(' e ')) + ': ' + p.tipos.map((t) => PAR[t]).join(', ') + '</p>').join('') :
+      '<p class="apagado" style="margin:8px 0 0">Ninguém no grupo ativo luta em dupla ainda. Amizade 40 entre duas companions libera o ataque conjunto; 60, a sinergia.</p>';
+    h += '</div>';
     const rd = b.rides;
     if (rd.acesso || rd.atual) {
       const TIPO = { terra: 'terra', ar: 'ar', agua: 'água', espaco: 'espaço' };
@@ -953,6 +965,15 @@ export function iniciarInterface(doc, dados) {
       const e = doc.getElementById('ride-modelo');
       const r = pedirRideNoApp(ui.jogo, dados, e ? e.value : '');
       avisar(r.ok ? r.mensagens.join(' ') : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    formacao(d) {
+      try {
+        const f = definirFormacao(ui.jogo, dados, d.id);
+        avisar('Formação: ' + f.nome + '.');
+      } catch (e) {
+        avisar(e.message);
+      }
       depoisDaAcao({ topo: false });
     },
     'trocar-grupo'(d) {

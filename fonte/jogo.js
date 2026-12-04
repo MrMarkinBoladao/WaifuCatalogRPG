@@ -22,6 +22,7 @@ import {
   estadoDoPvp, orbesDaBuild, valorDoGrupo, gerarContractor, dentroDaMargem, inimigosDoRival, textoDoRival, lembrarContractor, ehGold,
   conferirPvpNoDia, sortearEncontro, espolioDaInvasao, pagamentoDoChamado, DIAS_ENTRE_INVASOES, DIAS_DE_CONTRA_INVASAO,
 } from './pvp.js';
+import { aplicarEquipe, escolherFormacao, formacaoDoJogo, FORMACOES, paresDaEquipe } from './equipe.js';
 import { conferirRides, viagemDeRide, bonusDeFugaDaRide, pedirRide, resumoDasRides, ridesDoComeco } from './rides.js';
 import {
   estadoDoContrato, aplicarDinheiroManda, diaDoContrato, conferirDivida, castigarObrigatoria, registrarEntrega,
@@ -525,6 +526,10 @@ function comecarCombate(jogo, dados, cena, spec) {
   const grupo = lutam.map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
   const g = efeitosDoGrupo(jogo, dados);
   const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: meiosDisponiveis(jogo, dados, g.captura), podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga + bonusDeFugaDaRide(jogo, dados, ctx.lugar) });
+  const equipe = aplicarEquipe(jogo, combate.combatentes);
+  combate.parceiros = equipe.parceiros;
+  combate.formacao = equipe.formacao;
+  combate.sinergias = equipe.sinergias;
   combate.chanceDeMorte = chanceDeMorteNaLuta(spec, g);
   combate.letal = combate.chanceDeMorte > 0;
   combate.amistoso = !!spec.amistoso; // treino, duelo, torneio: não mexe na reputação
@@ -1329,3 +1334,18 @@ export function lerPartida(texto) {
   return migrarPartida(j);
 }
 
+
+// ---------------------------------------------------------------------------
+// Combate em equipe (equipe.js)
+
+export function definirFormacao(jogo, dados, id) {
+  if (!escolherFormacao(jogo, id)) throw new ErroDaPartida('Formação desconhecida.');
+  return FORMACOES[id];
+}
+
+// Para o Séquito: a formação e os pares que lutam bem juntos (só de quem está no grupo ativo).
+export function resumoDaEquipe(jogo, dados) {
+  const ctx = contextoDoJogo(jogo, dados);
+  const { lutam } = separarLutadores(jogo, dados, ctx.membros, ctx.local.mundo);
+  return { formacao: formacaoDoJogo(jogo), formacoes: FORMACOES, pares: paresDaEquipe(jogo, lutam) };
+}
