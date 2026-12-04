@@ -6,7 +6,8 @@
 // A campanha só avança quando a pessoa escolhe "Seguir a história" no lugar do capítulo.
 import { avaliarCondicao } from './condicoes.js';
 import { chaveDoMundo, lugarCombina, lugarDoMapa } from './mundo.js';
-import { acharSituacao, iniciarSituacao, anotar } from './situacoes.js';
+import { acharSituacao, iniciarSituacao, anotar, mensagensDeEventos } from './situacoes.js';
+import { registrarEvento } from './missoes.js';
 import { paragrafos, variaveisDoTexto } from './textos.js';
 
 // A campanha do mundo atual: a primeira do mapa cuja condição vale.
@@ -69,6 +70,8 @@ export function conferirCampanha(ctx) {
     if (!c.capitulo.concluido || !avaliarCondicao(c.capitulo.concluido, ctx)) break;
     c.estado.capitulo++;
     msgs.push('Capítulo concluído: ' + c.capitulo.titulo + '.');
+    // Diversions: missões que pedem que a história do mundo ande.
+    msgs.push(...mensagensDeEventos(ctx, registrarEvento(ctx.jogo, { tipo: 'capitulo', local: ctx.local.mundo })));
     anotar(ctx.jogo, c.campanha.titulo + ' — capítulo concluído: ' + c.capitulo.titulo + '.');
     const prox = capituloAtual(ctx);
     const vars = variaveisDoTexto(ctx);

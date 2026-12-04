@@ -267,10 +267,15 @@ export function aplicarRamo(ctx, ramo, extraTexto = {}) {
 export function mensagensDeEventos(ctx, evs) {
   const msgs = [];
   for (const ev of evs) {
+    if (ev.tipo === 'falha') {
+      msgs.push('Missão falhou: ' + ev.missao.titulo + '. ' + ev.motivo);
+      anotar(ctx.jogo, 'Missão falhou: ' + ev.missao.titulo + '. ' + ev.motivo);
+    }
     if (ev.tipo === 'missao') {
       const m = ev.missao;
       msgs.push('Missão concluída: ' + m.titulo + ' (+' + m.recompensa + ' créditos).');
       anotar(ctx.jogo, 'Missão concluída: ' + m.titulo + '.');
+      if (m.item) msgs.push(m.item.tipo === 'companion' ? 'Recompensa: ' + m.item.nome + ' entra no séquito, entregue pela Company. Em Missões, dá para trocar por 80% do preço em créditos.' : 'Recompensa: ' + m.item.nome + ', de graça. Em Missões, dá para trocar por 80% do preço em créditos.');
       if (m.escopo !== 'quick') {
         const g = efeitosDoGrupo(ctx.jogo, ctx.dados);
         if (abrirPortal(ctx.jogo, ctx, g, 'missao')) msgs.push('A Company abre o caminho para um mundo novo.');

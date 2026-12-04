@@ -5,7 +5,7 @@ import { CHAVES_DE_CONDICAO, percorrerCondicao } from '../fonte/condicoes.js';
 import { TIPOS_DE_EFEITO } from '../fonte/situacoes.js';
 import { TIPOS_DE_OBJETIVO } from '../fonte/missoes.js';
 import { MARCADORES, calcularExpressao } from '../fonte/textos.js';
-import { TIPOS_DE_TESTE, ATRIBUTOS, ESCOPOS, PERIODOS, CHAVES_DE_CLAUSULA, METODOS_DE_CAPTURA } from '../fonte/regras.js';
+import { TIPOS_DE_TESTE, ATRIBUTOS, ESCOPOS, PERIODOS, CHAVES_DE_CLAUSULA, METODOS_DE_CAPTURA, CONDICOES_DE_MISSAO } from '../fonte/regras.js';
 import { ESTADOS_DE_COMBATE } from '../fonte/combate.js';
 import { SIGLAS_DE_PODER, indicesDaObra, acharNoBanco } from '../fonte/leitura.js';
 import { lugarCombina } from '../fonte/mundo.js';
@@ -351,7 +351,21 @@ export function validar(dados) {
       if (o.tipo === 'flag' && !o.flag) erros.push(onde + ': objetivo de flag sem `flag`.');
       if (o.tipo === 'situacao' && o.filtro && o.filtro.id && !idsSit.has(o.filtro.id)) erros.push(onde + ': situação desconhecida "' + o.filtro.id + '".');
     }
+    // Condições e item (docs/situacoes.md#missões).
+    for (const c of m.condicoes || []) if (!CONDICOES_DE_MISSAO[c]) erros.push(onde + ': condição desconhecida "' + c + '".');
+    if ((m.condicoes || []).includes('semRastro') && (m.objetivos || []).some((o) => o.tipo === 'capturar')) erros.push(onde + ': Leave no trace com objetivo de capturar não tem como cumprir.');
+    if ((m.condicoes || []).includes('sozinho') && (m.condicoes || []).includes('semEnvolvimento')) erros.push(onde + ': sozinho e semEnvolvimento se anulam.');
+    if (m.item) {
+      if (m.item.tipo === 'perk') {
+        const cat = String(m.item.id || '').split('/')[0];
+        if (!((dados.categorias[cat] && dados.categorias[cat].opcoes) || []).some((o) => o.id === m.item.id)) erros.push(onde + ': item desconhecido "' + m.item.id + '".');
+      } else if (m.item.tipo !== 'companion') erros.push(onde + ': item tem de ser perk ou companion.');
+    }
+    if (!m.prazoDias && !(m.condicoes || []).length) avisos.push(onde + ': toda missão tem pelo menos uma condição; sem prazo nem condição, vale o prazo padrão de 7 dias.');
   }
+  const categoriasUsadas = new Set(missoes.map((m) => m.categoria || 'Other'));
+  const faltam = CATEGORIAS_MISSAO.filter((c) => !categoriasUsadas.has(c));
+  if (faltam.length) info.push('Categorias de missão sem modelo: ' + faltam.join(', ') + '.');
 
   // Ações, tags e inimigos
   for (const [id, a] of Object.entries(acoes)) {

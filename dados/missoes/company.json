@@ -96,6 +96,64 @@
       "prazoDias": 6
     },
     {
+      "id": "empurrar-a-historia",
+      "titulo": "Empurrar a história",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "campanhaEmAberto": true },
+      "descricao": ["Um cliente quer ver a história de {mundo} andar, e não quer esperar. Faça o próximo capítulo acontecer."],
+      "objetivos": [
+        { "tipo": "capitulo", "quantidade": 1, "descricao": "Concluir um capítulo da história deste mundo" }
+      ],
+      "recompensa": "60 + dr*25",
+      "prazoDias": 12
+    },
+    {
+      "id": "vestir-o-manto",
+      "titulo": "Vestir o manto",
+      "escopo": "standard",
+      "categoria": "Mantling",
+      "descricao": ["Mova-se como, aja como, seja como. Um cliente quer ver {contractor} ocupar o lugar de um campeão de {mundo}: lutar sozinho, encarar provas, ser visto. Quem veste o manto direito fica com um pedaço dele."],
+      "objetivos": [
+        { "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas como o campeão venceria" },
+        { "tipo": "teste", "quantidade": 2, "filtro": { "tipo": "social" }, "descricao": "Ser reconhecido (testes sociais)" }
+      ],
+      "condicoes": ["sozinho"],
+      "condicaoSorteada": false,
+      "item": { "tipo": "perk", "id": "talents/martial-talent" },
+      "recompensa": "50 + dr*20",
+      "prazoDias": 10
+    },
+    {
+      "id": "treino-entre-contractors",
+      "titulo": "Treino entre contractors",
+      "escopo": "quick",
+      "categoria": "Contractor Requests",
+      "descricao": ["Um contractor de outro catálogo postou um pedido: quer parceiros de treino por uns dias, e quer que ninguém saia capturado da brincadeira."],
+      "objetivos": [
+        { "tipo": "treinar", "quantidade": 2, "descricao": "Treinar" },
+        { "tipo": "vencer", "quantidade": 1, "descricao": "Vencer uma luta de verdade" }
+      ],
+      "condicoes": ["semRastro"],
+      "condicaoSorteada": false,
+      "recompensa": "20 + dr*6",
+      "prazoDias": 5
+    },
+    {
+      "id": "buscar-uma-pessoa",
+      "titulo": "Buscar uma pessoa",
+      "escopo": "standard",
+      "categoria": "Retrievals",
+      "descricao": ["Um cliente quer alguém de {mundo} e não quer vir buscar. Ache, convença ou vença, e traga. No fim, a Company entrega uma pessoa deste mundo ao séquito, ou 80% do preço em créditos."],
+      "objetivos": [
+        { "tipo": "explorar", "quantidade": 4, "descricao": "Procurar pistas" },
+        { "tipo": "vencer", "quantidade": 2, "descricao": "Passar por quem está no caminho" }
+      ],
+      "item": { "tipo": "companion", "banco": { "tierMax": "dr + 1" } },
+      "recompensa": "40 + dr*15",
+      "prazoDias": 10
+    },
+    {
       "id": "cobranca-da-company",
       "titulo": "Cobrança da Company",
       "escopo": "standard",

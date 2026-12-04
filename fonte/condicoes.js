@@ -53,7 +53,18 @@ function flagsDe(ctx) {
   return ctx.flags || {};
 }
 
+// A história do mundo atual ainda tem capítulo pela frente (para missões Diversions).
+function campanhaEmAberto(ctx) {
+  const lista = (ctx.mapa && ctx.mapa.campanhas) || [];
+  const c = lista.find((x) => avaliarCondicao(x.quando, ctx));
+  if (!c) return false;
+  const k = normalizarNome(ctx.local.mundo) + '|' + normalizarNome(ctx.local.condicao || '');
+  const est = (ctx.jogo.campanhas || {})[k];
+  return !(est && est.id === c.id && est.concluida);
+}
+
 const AVALIADORES = {
+  campanhaEmAberto: (v, ctx) => campanhaEmAberto(ctx) === !!v,
   // Opções da build (ids do Builder). Lista: todas.
   tem: (v, ctx) => comoLista(v).every((id) => quantidadeDe(ctx, id) > 0),
   temAlguma: (v, ctx) => comoLista(v).some((id) => quantidadeDe(ctx, id) > 0),

@@ -253,8 +253,10 @@ Modelos em `dados/missoes/*.json`, em `{ "missoes": [ … ] }`:
 
 - `escopo`: `quick` (teto de 100 créditos), `standard` (500) ou `grand` (sem teto, uma por vez). Standard e grand concluídas abrem um mundo novo.
 - `categoria`: uma das do documento (Interventions, Diversions, Retrievals, Incursions, Mantling, Challenge Runs, Contractor Requests, Other).
-- Objetivos: `vencer` (filtro `tierMin` do inimigo mais forte), `capturar` (filtros `tierMin`, `obra`), `teste` (filtro `tipo`, só os que passaram), `explorar`, `situacao` (filtro `id`: situação vista), `flag` (`"flag": "nome"`, com `quantidade` como valor mínimo).
+- Objetivos: `vencer` (filtro `tierMin` do inimigo mais forte), `capturar` (filtros `tierMin`, `obra`), `teste` (filtro `tipo`, só os que passaram), `explorar`, `situacao` (filtro `id`: situação vista), `flag` (`"flag": "nome"`, com `quantidade` como valor mínimo), `treinar` (períodos de treino) e `capitulo` (capítulos da história fechados).
 - Só contam eventos no mundo da missão.
+- `condicoes`: lista fixa entre `semRastro`, `sozinho`, `semEnvolvimento`, `nerf` e `forage` (textos em `CONDICOES_DE_MISSAO`, `fonte/regras.js`). O validador recusa `semRastro` com objetivo de capturar e `sozinho` com `semEnvolvimento`. `"condicaoSorteada": false` impede a condição sorteada.
+- `item`: `{ "tipo": "perk", "id": "<opção do Builder>" }` ou `{ "tipo": "companion", "banco": { filtro de alvo } }` (o filtro aceita `tierMax` com expressão, como `"dr + 1"`). Missão Diversions que pede capítulo usa `"quando": { "campanhaEmAberto": true }`.
 
 ---
 

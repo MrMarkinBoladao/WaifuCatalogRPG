@@ -5,13 +5,13 @@ import {
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
-  abrirPortalAgora, usarRainbowBridge, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
+  abrirPortalAgora, usarRainbowBridge, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
 } from './jogo.js';
 import { CONVIVIOS, conviviosDaBuild } from './lures.js';
 import { resumoDosVinculos } from './vinculos.js';
 import { mundoEhDaObra } from './leitura.js';
 import { resumoDoContrato, opcoesDevolviveis, devolucaoDePessoa } from './contrato.js';
-import { CHANCE_DE_MORTE, custoDaAmarracao, COMPLIANCES_PARA_CAPTURA } from './regras.js';
+import { CHANCE_DE_MORTE, custoDaAmarracao, COMPLIANCES_PARA_CAPTURA, CONDICOES_DE_MISSAO, MAX_MISSOES_ATIVAS } from './regras.js';
 import { listarPartidas, gravarPartida, abrirPartidaGuardada, apagarPartida, ultimaPartida, codigoDaPartida, lerCodigoDaPartida, pareceCodigoDaPartida } from './gravacao.js';
 import { escolhasDaCena, contextoDoJogo } from './situacoes.js';
 import { acoesDoAtor, atorAtual, chanceDeCapturaDe, ESTADOS_DE_COMBATE } from './combate.js';
@@ -553,28 +553,39 @@ export function iniciarInterface(doc, dados) {
   // -------------------------------------------------------------------------
   // Missões, diário, mais
 
+  function extrasDaMissao(m) {
+    let x = '<p class="apagado" style="margin-top:6px">Time Limit: ' + m.prazoDias + ' dias.' + (m.condicoes || []).map((c) => ' ' + esc(CONDICOES_DE_MISSAO[c] || c)).join('') + '</p>';
+    if (m.item) x += '<p class="sub">Recompensa extra: <b>' + esc(m.item.nome) + '</b>' + (m.item.tipo === 'companion' ? ' (' + esc(m.item.obra) + ', T' + esc(m.item.tier) + ')' : '') + ', ou 80% do preço em créditos.</p>';
+    return x;
+  }
+
   function telaMissoes() {
     const ofertas = ofertasDeMissao(ui.jogo, dados);
     const ativas = ui.jogo.missoes.filter((m) => m.situacao === 'andamento');
+    const sm = situacaoDasMissoes(ui.jogo);
     let h = '<h1>Missões da Company</h1>';
-    h += '<h2>Em andamento</h2>';
+    h += '<h2>Em andamento (' + sm.ativas + '/' + MAX_MISSOES_ATIVAS + ')</h2>';
     if (!ativas.length) h += '<p class="apagado">Nenhuma.</p>';
     for (const m of ativas) {
       h += '<div class="cartao"><div class="linha entre"><b>' + esc(m.titulo) + '</b><span class="preco">' + m.recompensa + '</span></div><div class="apagado">' + esc(m.escopo) + ' · ' + esc(m.categoria) + ' · ' + esc(m.local) + ' · até o dia ' + m.prazo + '</div>' +
         m.descricao.map((p) => '<p class="sub" style="margin-top:6px">' + esc(p) + '</p>').join('') +
-        '<ul>' + m.objetivos.map((o) => '<li>' + esc(descreverObjetivo(o, ui.jogo, m)) + '</li>').join('') + '</ul>' +
+        '<ul>' + m.objetivos.map((o) => '<li>' + esc(descreverObjetivo(o, ui.jogo, m)) + '</li>').join('') + '</ul>' + extrasDaMissao(m) +
         (m.obrigatoria ? '<p class="erro">Obrigatória: a dívida cresce se falhar.</p>' : '<button class="pequeno perigo" data-acao="desistir" data-id="' + esc(m.id) + '">Desistir</button>') + '</div>';
     }
     h += '<h2>No app</h2>';
+    h += '<div class="linha entre"><span class="apagado">Até ' + MAX_MISSOES_ATIVAS + ' ao mesmo tempo. A lista muda sozinha a cada 3 dias.</span><button class="pequeno" data-acao="renovar"' + (sm.renovacoes > 0 && sm.ativas < MAX_MISSOES_ATIVAS ? '' : ' disabled') + '>Renovar (' + sm.renovacoes + ')</button></div>';
     if (!ofertas.length) h += '<p class="apagado">Nenhuma oferta agora. Volte em outro dia.</p>';
     for (const m of ofertas) {
       h += '<div class="cartao"><div class="linha entre"><b>' + esc(m.titulo) + '</b><span class="preco">' + m.recompensa + '</span></div><div class="apagado">' + esc(m.escopo) + ' · ' + esc(m.categoria) + ' · ' + m.prazoDias + ' dias</div>' +
         m.descricao.map((p) => '<p class="sub" style="margin-top:6px">' + esc(p) + '</p>').join('') +
-        '<ul>' + m.objetivos.map((o) => '<li>' + esc(o.descricao || o.tipo) + ' (' + (o.quantidade || 1) + ')</li>').join('') + '</ul>' +
-        '<button class="pequeno principal" data-acao="aceitar" data-id="' + esc(m.id) + '">Aceitar</button></div>';
+        '<ul>' + m.objetivos.map((o) => '<li>' + esc(o.descricao || o.tipo) + ' (' + (o.quantidade || 1) + ')</li>').join('') + '</ul>' + extrasDaMissao(m) +
+        '<button class="pequeno principal" data-acao="aceitar" data-id="' + esc(m.id) + '"' + (sm.ativas < MAX_MISSOES_ATIVAS ? '' : ' disabled') + '>Aceitar</button></div>';
     }
     const fim = ui.jogo.missoes.filter((m) => m.situacao !== 'andamento');
-    if (fim.length) h += '<h2>Histórico</h2>' + fim.slice().reverse().map((m) => '<div class="cartao fino linha entre"><span>' + esc(m.titulo) + '</span><span class="' + (m.situacao === 'concluida' ? 'ok' : 'erro') + '">' + (m.situacao === 'concluida' ? '+' + m.recompensa : 'falhou') + '</span></div>').join('');
+    if (fim.length) {
+      h += '<h2>Histórico</h2>' + fim.slice().reverse().map((m) => '<div class="cartao fino"><div class="linha entre"><span>' + esc(m.titulo) + '</span><span class="' + (m.situacao === 'concluida' ? 'ok' : 'erro') + '">' + (m.situacao === 'concluida' ? '+' + m.recompensa : 'falhou') + '</span></div>' +
+        (m.situacao === 'concluida' && m.item ? (m.itemRecusado ? '<div class="apagado">' + esc(m.item.nome) + ' trocado por créditos.</div>' : '<div class="linha entre" style="margin-top:6px"><span class="apagado">Recompensa: ' + esc(m.item.nome) + '</span><button class="pequeno" data-acao="recusar-item" data-id="' + esc(m.id) + '">Trocar por 80%</button></div>') : '') + '</div>').join('');
+    }
     return h;
   }
 
@@ -909,6 +920,18 @@ export function iniciarInterface(doc, dados) {
     aceitar(d) {
       const r = aceitarOferta(ui.jogo, d.id);
       avisar(r.ok ? 'Missão aceita.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    renovar() {
+      const r = renovarMissoes(ui.jogo, dados);
+      avisar(r.ok ? 'Lista renovada.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    'recusar-item'(d) {
+      const m = ui.jogo.missoes.find((x) => x.id === d.id);
+      if (!m || !window.confirm('Trocar ' + m.item.nome + ' por 80% do preço em créditos? ' + (m.item.tipo === 'companion' ? 'A pessoa sai do séquito.' : 'A opção sai da build.'))) return;
+      const r = recusarItemDaMissao(ui.jogo, dados, d.id);
+      avisar(r.ok ? 'Trocado por créditos.' : r.motivo);
       depoisDaAcao({ topo: false });
     },
     desistir(d) {

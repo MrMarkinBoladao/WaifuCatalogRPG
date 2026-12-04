@@ -1,6 +1,6 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.8.0';
+export const VERSAO_JOGO = '0.9.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
@@ -16,7 +16,7 @@ export const NIVEL_MAXIMO = 10;
 export const BONUS_POR_NIVEL = 0.05;
 export const VARIACAO_PESSOAL = 0.15;
 export const PESO_ESPECIFICA = 3; // multiplica o peso de situação que depende da build
-export const OFERTAS_DE_MISSAO = 3;
+export const OFERTAS_DE_MISSAO = 9; // até nove no app (servicos-e-missoes.md#missões)
 export const PROGRESSO_DO_PORTAL = 100; // Exit Stage Left: barra cheia
 export const PROGRESSO_POR_EXPLORACAO = 10;
 export const MAX_DIARIO = 400;
@@ -197,3 +197,21 @@ export function experienciaDoTreino(dr) {
   return 5 + (Number(dr) || 1);
 }
 export const TAGS_DE_TREINO = ['treino', 'academia', 'guilda'];
+
+// ---------------------------------------------------------------------------
+// Missões oficiais (servicos-e-missoes.md#missões; docs/design.md#missões)
+
+export const MAX_MISSOES_ATIVAS = 3; // aceita até três ao mesmo tempo (a obrigatória da dívida não conta)
+export const RENOVACOES_POR_DIA = 3;
+// Condições que o RPG sabe aplicar. Cada condição sorteada soma 20% à recompensa (até o teto).
+export const CONDICOES_DE_MISSAO = {
+  semRastro: 'Leave no trace: nada de captura no mundo da missão.',
+  sozinho: 'If you want it done right, do it yourself: o contractor luta sozinho no mundo da missão.',
+  semEnvolvimento: 'No personal involvement: o séquito luta sem o contractor no mundo da missão.',
+  nerf: 'Nerf: todo o séquito fica limitado a tier 4 no mundo da missão.',
+  forage: 'Forage: só quem é deste mundo luta (o contractor, também).',
+};
+export const BONUS_POR_CONDICAO = 20;
+export const CHANCE_DE_CONDICAO = 0.35;
+export const CHANCE_DE_ITEM = 0.4; // standard e grand: chance de a recompensa ser uma pessoa do mundo
+export const TIER_DO_NERF = 4;

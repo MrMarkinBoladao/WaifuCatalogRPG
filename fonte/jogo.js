@@ -7,12 +7,15 @@ import { pareceTextoDoInteractive, importarDoInteractive } from '../vendor/build
 import { novaSorte } from './sorte.js';
 import { pareceBuildCurta, lerBuildCurta } from './build-curta.js';
 import { FORMATO_PARTIDA, VERSAO_JOGO, VERSAO_DO_FORMATO, PERIODOS } from './regras.js';
-import { resultadoDaBuild, localAtual } from './leitura.js';
+import { resultadoDaBuild, localAtual, mundoEhDaObra } from './leitura.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, darExperiencia, estadoDoMembro, marcarAtivo } from './grupo.js';
 import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } from './combate.js';
 import { resolverInimigos } from './inimigos.js';
 import { venderCompanion, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild } from './escrita.js';
-import { atualizarOfertas, aceitarMissao, abandonarMissao, conferirPrazos, registrarEvento } from './missoes.js';
+import {
+  atualizarOfertas, aceitarMissao, abandonarMissao, conferirPrazos, registrarEvento, condicoesNoMundo, renovarOfertas, recusarItem,
+  renovacoesRestantes, missoesAtivas,
+} from './missoes.js';
 import { avancarPortal, viajar, fecharPortal, abrirPortal, barraDoPortalAtiva, progressoDoPortal, abrirPonte } from './viagem.js';
 import {
   estadoDoContrato, aplicarDinheiroManda, diaDoContrato, conferirDivida, castigarObrigatoria, registrarEntrega,
@@ -407,8 +410,17 @@ function comecarCombate(jogo, dados, cena, spec) {
     aplicarRamo(ctx, retorno.vitoria || { texto: ['Não há ninguém para enfrentar.'] });
     return jogo.cena;
   }
-  const grupo = ctx.membros.filter((m) => m.ativo).map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
+  let grupo = ctx.membros.filter((m) => m.ativo).map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
   const g = efeitosDoGrupo(jogo, dados);
+  // Condições de missão no mundo atual: quem pode lutar.
+  const cond = condicoesNoMundo(jogo, ctx.local.mundo);
+  let lutam = grupo;
+  if (cond.has('sozinho')) lutam = grupo.filter((m) => m.ehContractor);
+  else if (cond.has('semEnvolvimento') && grupo.some((m) => !m.ehContractor)) lutam = grupo.filter((m) => !m.ehContractor);
+  if (cond.has('forage')) {
+    lutam = lutam.filter((m) => m.ehContractor || mundoEhDaObra(dados, ctx.local.mundo, m.obra));
+  }
+  grupo = lutam;
   const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: meiosDisponiveis(jogo, dados, g.captura), podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga });
   combate.letal = combateLetal(spec, inimigos, g);
   jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, companion: cena.companion, combate, retorno, gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo };
@@ -806,7 +818,25 @@ export function treinar(jogo, dados) {
   const msgs = ['O séquito treina em ' + ctx.lugar.nome + (lugarDeTreino ? ', um bom lugar para isso' : '') + ': +' + xp + ' de experiência.'];
   msgs.push(...darExperiencia(jogo, ativos.map((m) => m.chave), xp, Object.fromEntries(ativos.map((m) => [m.chave, m.nome]))));
   anotar(jogo, msgs[0]);
+  msgs.push(...mensagensDeEventos(ctx, registrarEvento(jogo, { tipo: 'treino', local: ctx.local.mundo })));
   return msgs.concat(passarPeriodo(jogo, dados));
+}
+
+// Missões: renovar a lista do app e recusar o item de uma concluída.
+export function renovarMissoes(jogo, dados) {
+  exigirContrato(jogo);
+  return renovarOfertas(contextoDoJogo(jogo, dados), efeitosDoGrupo(jogo, dados).missao);
+}
+
+export function recusarItemDaMissao(jogo, dados, id) {
+  exigirContrato(jogo);
+  const r = recusarItem(jogo, id);
+  if (r.ok) anotar(jogo, 'Recompensa trocada por créditos: ' + r.nome + '.');
+  return r;
+}
+
+export function situacaoDasMissoes(jogo) {
+  return { ativas: missoesAtivas(jogo).length, renovacoes: renovacoesRestantes(jogo) };
 }
 
 // Rainbow Bridge: da sala de portais da casa, vai-se a qualquer mundo já visitado.

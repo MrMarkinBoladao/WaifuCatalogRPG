@@ -2,11 +2,11 @@
 // Os efeitos de cada opção vêm de dados/efeitos/opcoes.json; os poderes das tags, de
 // dados/efeitos/tags.json (docs/design.md#como-as-opções-viram-mecânica).
 import { normalizarNome, recompensasDeMissoes } from '../vendor/builder/fonte/motor.js';
-import { acharNoBanco, chaveDaPessoa, resultadoDaBuild } from './leitura.js';
+import { acharNoBanco, chaveDaPessoa, resultadoDaBuild, localAtual } from './leitura.js';
 import { hashDoTexto } from './sorte.js';
 import {
   atributosDoTier, tierComoNumero, TIER_CONTRACTOR_PADRAO, VARIACAO_PESSOAL, BONUS_POR_NIVEL, MAX_ATIVOS,
-  NIVEL_MAXIMO, experienciaParaSubir, CONTRATO_PADRAO, TIER_DO_REBAIXADO, ATRIBUTOS,
+  NIVEL_MAXIMO, experienciaParaSubir, CONTRATO_PADRAO, TIER_DO_REBAIXADO, ATRIBUTOS, TIER_DO_NERF,
 } from './regras.js';
 
 // Nome e tier do personagem de uma origem como "Mika Exemplo, tier 6".
@@ -251,10 +251,14 @@ export function membrosDaPartida(jogo, dados) {
   const tagsDados = (dados.jogo && dados.jogo.tags && dados.jogo.tags.tags) || {};
   const posse = resultadoDaBuild(jogo, dados).posse || {};
   const regraDeTier = { demoted: posse['intensity/demoted'] > 0, semBase: posse['intensity/no-skill-framework'] > 0 };
+  // Nerf (condição de missão): no mundo da missão, todo o séquito fica limitado a tier 4.
+  const mundoAtual = localAtual(jogo.build).mundo;
+  const nerf = (jogo.missoes || []).some((m) => m.situacao === 'andamento' && m.local === mundoAtual && (m.condicoes || []).includes('nerf')) ? TIER_DO_NERF : null;
   const pctTatuagem = Math.max(0, ...efeitos.filter((e) => e.efeito.tipo === 'tatuagem').map((e) => e.efeito.percentual || 0));
   const membros = pessoas.map((p) => {
     const est = estadoDoMembro(jogo, p.chave);
     let tierNum = p.ehContractor ? tierComoNumero(p.tier) : tierNoSequito(est, tierComoNumero(p.tier), est.nivel, regraDeTier);
+    if (nerf && tierNum > nerf) tierNum = nerf;
     const pct = { pvMax: 0, ataque: 0, defesa: 0, velocidade: 0, vontade: 0 };
     const bonusTeste = {};
     const acoes = [];

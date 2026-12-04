@@ -4,8 +4,13 @@
 // perde a situação e o motor do Builder soma o ganho; vencida no prazo, vira `falhou`.
 import { avaliarCondicao } from './condicoes.js';
 import { calcularExpressao, paragrafos, variaveisDoTexto } from './textos.js';
-import { embaralhar } from './sorte.js';
-import { TETO_DE_MISSAO, OFERTAS_DE_MISSAO, tierComoNumero } from './regras.js';
+import { embaralhar, passouNaChance, sortearDaLista } from './sorte.js';
+import {
+  TETO_DE_MISSAO, OFERTAS_DE_MISSAO, tierComoNumero, MAX_MISSOES_ATIVAS, RENOVACOES_POR_DIA, CONDICOES_DE_MISSAO,
+  BONUS_POR_CONDICAO, CHANCE_DE_CONDICAO, CHANCE_DE_ITEM, TIER_DO_NERF,
+} from './regras.js';
+import { candidatosDoBanco } from './inimigos.js';
+import { mundoEhDaObra } from './leitura.js';
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 
 function modelos(dados) {
@@ -23,9 +28,55 @@ function recompensaDe(modelo, ctx, bonusPct) {
   return Math.min(TETO_DE_MISSAO[modelo.escopo] || 100, comBonus);
 }
 
+// Condições (servicos-e-missoes.md#condições): as do modelo, mais uma sorteada às vezes, só se a
+// missão continuar possível com ela. O prazo (Time Limit, hard) toda missão já tem.
+function condicoesPossiveis(modelo, ctx) {
+  const capturar = (modelo.objetivos || []).some((o) => o.tipo === 'capturar');
+  const companions = ctx.membros.filter((m) => !m.ehContractor);
+  const locais = companions.filter((m) => mundoEhDaObra(ctx.dados, ctx.local.mundo, m.obra));
+  const out = [];
+  if (!capturar) out.push('semRastro');
+  out.push('sozinho');
+  if (companions.length) out.push('semEnvolvimento');
+  if ((Number(ctx.local.dr) || 1) <= 6) out.push('nerf');
+  if (locais.length) out.push('forage');
+  return out;
+}
+
+function condicoesDa(modelo, ctx) {
+  const fixas = (modelo.condicoes || []).filter((c) => CONDICOES_DE_MISSAO[c]);
+  if (modelo.condicaoSorteada === false || !passouNaChance(ctx.jogo.sorte, CHANCE_DE_CONDICAO)) return { lista: fixas, extra: 0 };
+  const livres = condicoesPossiveis(modelo, ctx).filter((c) => !fixas.includes(c) && !(c === 'sozinho' && fixas.includes('semEnvolvimento')) && !(c === 'semEnvolvimento' && fixas.includes('sozinho')));
+  if (!livres.length) return { lista: fixas, extra: 0 };
+  return { lista: fixas.concat([sortearDaLista(ctx.jogo.sorte, livres)]), extra: 1 };
+}
+
+// Recompensa em item (servicos-e-missoes.md#recompensas): o modelo pode pedir uma opção do
+// catálogo (`item: { tipo: 'perk', id }`) ou uma pessoa do banco (`item: { tipo: 'companion',
+// banco: filtro }`); standard e grand sem item têm chance de trazer alguém do mundo da missão.
+function itemDa(modelo, ctx) {
+  let spec = modelo.item;
+  if (!spec && modelo.escopo !== 'quick' && passouNaChance(ctx.jogo.sorte, CHANCE_DE_ITEM)) {
+    spec = { tipo: 'companion', banco: { tierMax: Math.max(3, Math.min(9, Number(ctx.local.dr) || 3)) } };
+  }
+  if (!spec) return null;
+  if (spec.tipo === 'perk') {
+    const cat = String(spec.id).split('/')[0];
+    const op = ((ctx.dados.categorias[cat] && ctx.dados.categorias[cat].opcoes) || []).find((o) => o.id === spec.id);
+    return op ? { tipo: 'perk', id: op.id, nome: op.nome } : null;
+  }
+  const marcadas = new Set(((ctx.jogo.missoes || []).concat(ctx.jogo.ofertas || [])).map((m) => m.item && m.item.nome).filter(Boolean));
+  const lista = candidatosDoBanco(spec.banco || {}, ctx, { dr: ctx.local.dr }).filter((p) => !marcadas.has(p.nome));
+  if (!lista.length) return null;
+  const p = sortearDaLista(ctx.jogo.sorte, lista);
+  return { tipo: 'companion', nome: p.nome, obra: p.obra, tier: p.tier };
+}
+
 function instanciar(modelo, ctx, bonusPct) {
   ctx.jogo.contadorMissoes = (ctx.jogo.contadorMissoes || 0) + 1;
   const vars = variaveisDoTexto(ctx);
+  const cond = condicoesDa(modelo, ctx);
+  const recompensa = Math.min(TETO_DE_MISSAO[modelo.escopo] || 100, Math.round(recompensaDe(modelo, ctx, bonusPct) * (1 + (cond.extra * BONUS_POR_CONDICAO) / 100)));
   return {
     id: 'm' + ctx.jogo.contadorMissoes,
     modelo: modelo.id,
@@ -34,7 +85,9 @@ function instanciar(modelo, ctx, bonusPct) {
     categoria: modelo.categoria || 'Other',
     descricao: paragrafos(modelo.descricao, vars, ctx),
     local: ctx.local.mundo,
-    recompensa: recompensaDe(modelo, ctx, bonusPct),
+    recompensa,
+    condicoes: cond.lista,
+    item: itemDa(modelo, ctx),
     prazoDias: modelo.prazoDias || 7,
     objetivos: (modelo.objetivos || []).map((o) => ({ ...o, progresso: 0 })),
     situacao: 'oferta',
@@ -58,13 +111,51 @@ export function atualizarOfertas(ctx, bonusPct, { forcar = false } = {}) {
   return jogo.ofertas;
 }
 
+export function missoesAtivas(jogo) {
+  return (jogo.missoes || []).filter((m) => m.situacao === 'andamento' && !m.obrigatoria);
+}
+
+// Renovar a lista: até três vezes por dia, com pelo menos uma vaga livre.
+export function renovacoesRestantes(jogo) {
+  const r = jogo.renovacoes && jogo.renovacoes.dia === jogo.dia ? jogo.renovacoes.n : 0;
+  return RENOVACOES_POR_DIA - r;
+}
+
+export function renovarOfertas(ctx, bonusPct) {
+  const jogo = ctx.jogo;
+  if (missoesAtivas(jogo).length >= MAX_MISSOES_ATIVAS) return { ok: false, motivo: 'Sem vaga livre: já há três missões em andamento.' };
+  if (renovacoesRestantes(jogo) <= 0) return { ok: false, motivo: 'A lista só se renova três vezes por dia.' };
+  jogo.renovacoes = { dia: jogo.dia, n: RENOVACOES_POR_DIA - renovacoesRestantes(jogo) + 1 };
+  atualizarOfertas(ctx, bonusPct, { forcar: true });
+  return { ok: true, ofertas: jogo.ofertas };
+}
+
+// Condições das missões em andamento no mundo atual (para o combate e o séquito).
+export function condicoesNoMundo(jogo, mundo) {
+  const out = new Set();
+  for (const m of jogo.missoes || []) if (m.situacao === 'andamento' && m.local === mundo) for (const c of m.condicoes || []) out.add(c);
+  return out;
+}
+
+// Recusar o item da missão concluída: 80% do preço em créditos (o Builder faz a conta).
+export function recusarItem(jogo, id) {
+  const m = (jogo.missoes || []).find((x) => x.id === id);
+  if (!m || m.situacao !== 'concluida' || !m.item) return { ok: false, motivo: 'Não há item para recusar.' };
+  const l = linhaDaBuild(jogo, m);
+  if (!l || !l.itens || !l.itens[0] || l.itens[0].recusado) return { ok: false, motivo: 'O item já foi recusado.' };
+  l.itens[0].recusado = true;
+  m.itemRecusado = true;
+  return { ok: true, nome: m.item.nome };
+}
+
 function nomeNaBuild(m, jogo) {
   return m.titulo + ' (' + m.local + ', dia ' + jogo.dia + ')';
 }
 
-export function aceitarMissao(jogo, idOferta) {
+export function aceitarMissao(jogo, idOferta, { semLimite = false } = {}) {
   const k = (jogo.ofertas || []).findIndex((o) => o.id === idOferta);
   if (k < 0) return { ok: false, motivo: 'Essa oferta não existe mais.' };
+  if (!semLimite && missoesAtivas(jogo).length >= MAX_MISSOES_ATIVAS) return { ok: false, motivo: 'Já há três missões em andamento: termine ou desista de uma.' };
   const m = jogo.ofertas.splice(k, 1)[0];
   m.situacao = 'andamento';
   m.diaAceita = jogo.dia;
@@ -72,7 +163,10 @@ export function aceitarMissao(jogo, idOferta) {
   m.nomeNaBuild = nomeNaBuild(m, jogo);
   jogo.missoes.push(m);
   jogo.build.missoes = jogo.build.missoes || [];
-  jogo.build.missoes.push({ nome: m.nomeNaBuild, local: m.local, escopo: m.escopo, categoria: m.categoria, situacao: 'andamento', creditos: m.recompensa });
+  const linha = { nome: m.nomeNaBuild, local: m.local, escopo: m.escopo, categoria: m.categoria, situacao: 'andamento', creditos: m.recompensa };
+  if (m.item) linha.itens = [m.item.tipo === 'perk' ? { tipo: 'perk', id: m.item.id } : { tipo: 'companion', nome: m.item.nome, obra: m.item.obra, tier: m.item.tier }];
+  if ((m.condicoes || []).length) linha.outras = 'Condições: ' + m.condicoes.join(', ');
+  jogo.build.missoes.push(linha);
   return { ok: true, missao: m };
 }
 
@@ -84,7 +178,7 @@ export function receberMissao(ctx, idModelo, bonusPct) {
   const m = instanciar(modelo, ctx, bonusPct);
   ctx.jogo.ofertas = ctx.jogo.ofertas || [];
   ctx.jogo.ofertas.push(m);
-  return aceitarMissao(ctx.jogo, m.id).missao;
+  return aceitarMissao(ctx.jogo, m.id, { semLimite: true }).missao;
 }
 
 function linhaDaBuild(jogo, m) {
@@ -124,12 +218,16 @@ function objetivoCombina(o, ev) {
       return ev.tipo === 'exploracao';
     case 'situacao':
       return ev.tipo === 'situacao' && (!f.id || f.id === ev.id);
+    case 'treinar':
+      return ev.tipo === 'treino';
+    case 'capitulo':
+      return ev.tipo === 'capitulo';
     default:
       return false;
   }
 }
 
-export const TIPOS_DE_OBJETIVO = ['vencer', 'capturar', 'teste', 'explorar', 'situacao', 'flag'];
+export const TIPOS_DE_OBJETIVO = ['vencer', 'capturar', 'teste', 'explorar', 'situacao', 'flag', 'treinar', 'capitulo'];
 
 // Flags da missão: as do mundo da missão (o primeiro com esse nome de mundo, em qualquer condição).
 function flagsDaMissao(jogo, m) {
@@ -148,6 +246,12 @@ export function registrarEvento(jogo, ev) {
   const msgs = [];
   for (const m of jogo.missoes || []) {
     if (m.situacao !== 'andamento' || m.local !== ev.local) continue;
+    // Leave no trace: uma captura no mundo da missão derruba a missão.
+    if (ev.tipo === 'captura' && (m.condicoes || []).includes('semRastro')) {
+      encerrar(jogo, m, 'falhou');
+      msgs.push({ tipo: 'falha', missao: m, motivo: 'Leave no trace: houve uma captura no mundo da missão.' });
+      continue;
+    }
     for (const o of m.objetivos) {
       if (o.tipo !== 'flag' && !objetivoCumprido(o, jogo, m) && objetivoCombina(o, ev)) o.progresso++;
     }

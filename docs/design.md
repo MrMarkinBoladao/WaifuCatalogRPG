@@ -152,9 +152,14 @@ Quem é capturado entra na build como companion com `entrada captura`, e **o mot
 
 ## Missões da Company
 
-- O app oferece até três missões por vez, sorteadas dos modelos em [`dados/missoes/`](../dados/missoes/), que usam as mesmas condições das situações.
-- Objetivos contam eventos da partida: vencer lutas, capturar alguém (com filtro de tier ou obra), passar em testes de um tipo, marcar uma flag.
+Regras em `servicos-e-missoes.md#missões`; código em `fonte/missoes.js`.
+
+- O app mostra até nove ofertas, sorteadas dos modelos em [`dados/missoes/`](../dados/missoes/) (com as mesmas condições das situações). Aceitam-se até três ao mesmo tempo (a obrigatória da dívida não conta). A lista muda sozinha a cada 3 dias, e com uma vaga livre pode ser renovada até três vezes por dia.
+- Objetivos contam eventos da partida no mundo da missão: vencer lutas, capturar alguém, passar em testes, explorar, ver uma situação, marcar uma flag, treinar, fechar um capítulo da história.
 - Escopo e recompensa seguem o documento: **quick** até 100 créditos, **standard** até 500, **grand** sem teto e uma por vez. A recompensa cresce com o DR.
+- **Condições.** Toda missão tem prazo (Time Limit, hard). O modelo pode fixar outras, e 35% das ofertas ganham uma sorteada, que soma 20% à recompensa, só se a missão continuar possível: *Leave no trace* (captura no mundo da missão derruba a missão), *If you want it done right, do it yourself* (o contractor luta sozinho), *No personal involvement* (o séquito luta sem ele), *Nerf* (todo o séquito em tier 4 no mundo da missão; só em DR até 6) e *Forage* (só lutam o contractor e quem é daquele mundo). Inside Context e Surprise ficam para depois.
+- **Recompensa em item.** O modelo pode oferecer uma opção do catálogo ou uma pessoa do banco; standard e grand sem item têm 40% de chance de trazer alguém do mundo da missão. Concluída a missão, o item entra de graça (o Builder já sabe: `itens` na linha da missão), e em Missões dá para trocá-lo por 80% do preço em créditos.
+- **Categorias.** Há modelos para as oito: Interventions, Diversions (fechar um capítulo da história, só onde ela está em aberto), Retrievals (buscar uma pessoa), Incursions, Mantling (lutar sozinho e ser reconhecido; o pedaço do manto vem como item), Challenge Runs, Contractor Requests (treinar com outro contractor, sem capturas) e Other.
 - Concluída, a missão vira uma linha de `Mission Rewards` na build, e o motor do Builder soma o ganho. Missão standard ou grand concluída abre um mundo novo, como no documento.
 
 ## Viagem
@@ -300,6 +305,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 8 (feita, v0.8.0):** a casa e as Heritages. Pocket Apartment põe a casa em todo mundo (só situações da casa acontecem lá); Sweet Home e Grand Manor dobram o treino; Life's A Beach e Sanctuary curam mais à noite; Rainbow Bridge abre a sala de portais. As 44 expansões de Heritage têm efeito (menos as três sexuais). O Stronghold passou para a fase 3, junto com as relações (Devotion Points).
 
+**Etapa 9 (feita, v0.9.0):** missões oficiais. Até nove ofertas e três aceitas, renovar a lista três vezes por dia, condições (Leave no trace, sozinho, sem envolvimento, Nerf, Forage), recompensa em item (opção ou pessoa) com troca por 80%, objetivos de treino e de capítulo, modelos para as oito categorias. Figurantes, Template Stacking, Added Potential, Inside Context e Surprise passaram para a fase 5. **Com isso, a fase 1 está fechada**: o que falta do catálogo está em [`auditoria.md`](auditoria.md), com o motivo e a fase em que entra.
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -311,7 +318,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | 6. Bindings e treino | 0.6.0 | a mecânica de cada árvore (tatuagens, Shroud, Blackmail e Compliance, joias por dia, Ressonância), troca de binding, treino, Demoted e No Skill Framework | 4 | **feita** |
 | 7. Lures e afinidade | 0.7.0 | gatilho próprio de cada Lure (cuidar, ensinar, comer, primeiro encontro, social, derrota) | 6 | **feita** |
 | 8. Heritages e base | 0.8.0 | as expansões das quatro árvores; a casa com cômodos (descanso, treino, oficina, portais do Rainbow Bridge) | 6 | **feita** |
-| 9. Missões oficiais | 0.9.0 | Template Stacking e Added Potential; categorias com objetivos próprios, condições (Leave no trace, Nerf, Inside Context), recompensa em item ou 80% em crédito, mundo novo na conclusão, renovar ofertas, figurantes, minions e summons | 4 | cada categoria e condição tem pelo menos um modelo de missão |
+| 9. Missões oficiais | 0.9.0 | categorias com objetivos próprios, condições, recompensa em item ou 80% em crédito, renovar ofertas | 4 | **feita** |
 
 ### Fase 2 — Economia (etapa 10, 0.10.0)
 
