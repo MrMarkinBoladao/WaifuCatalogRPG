@@ -1,0 +1,26 @@
+{
+  "_sobre": "Tags de personagem (as siglas do banco, as mesmas do Defense Rebate) viram o tipo de poder da pessoa: uma habilidade de combate e bônus em testes. A Defense da mesma tag protege contra a habilidade. Ver docs/design.md#tags-de-personagem-viram-poderes.",
+  "tags": {
+    "st": { "nome": "Body", "poder": "venenos e doenças", "acao": "veneno", "testes": { "tecnico": 1 } },
+    "hr": { "nome": "Wild", "poder": "força bruta e instinto", "acao": "furia-selvagem", "testes": { "fisico": 1 } },
+    "hz": { "nome": "Environmental", "poder": "elementos e ambientes extremos", "acao": "furia-elemental", "testes": { "exploracao": 1 } },
+    "mt": { "nome": "Creature", "poder": "bichos e criaturas", "acao": "matilha", "testes": { "exploracao": 1 } },
+    "cl": { "nome": "Stress", "poder": "calma sob pressão", "acao": "sangue-frio", "testes": { "mental": 1 } },
+    "ml": { "nome": "Addiction", "poder": "vícios e tentações", "acao": "tentacao", "testes": { "social": 1 } },
+    "ps": { "nome": "Mind", "poder": "controle mental", "acao": "encanto", "testes": { "mental": 1, "social": 1 } },
+    "bj": { "nome": "Possession", "poder": "possessão e controle do corpo", "acao": "possuir", "testes": { "mistico": 1 } },
+    "dr": { "nome": "Drain", "poder": "dreno de vida, mana ou alma", "acao": "drenar", "testes": { "mistico": 1 } },
+    "id": { "nome": "Fatality", "poder": "morte instantânea", "acao": "golpe-fatal", "testes": { "combate": 1 } },
+    "pl": { "nome": "Polymorph", "poder": "transformação", "acao": "transformar", "testes": { "mistico": 1 } },
+    "ur": { "nome": "Wyldscape", "poder": "distorção do espaço", "acao": "distorcao", "testes": { "mistico": 1 } },
+    "cr": { "nome": "Corruption", "poder": "corrupção", "acao": "corromper", "testes": { "mistico": 1 } },
+    "sc": { "nome": "Information", "poder": "análise e informação", "acao": "analise", "testes": { "tecnico": 1, "mental": 1 } },
+    "di": { "nome": "Trace", "poder": "vidência", "acao": "videncia", "testes": { "mental": 1 } },
+    "fm": { "nome": "Destiny", "poder": "sorte e destino", "acao": "azar", "testes": { "mistico": 1 } },
+    "tm": { "nome": "Paradox", "poder": "tempo", "acao": "parar-o-tempo", "testes": { "mistico": 1 } },
+    "dg": { "nome": "Dragon", "poder": "dragão", "acao": "sopro-de-dragao", "testes": { "combate": 1 } },
+    "lu": { "nome": "Lunarian", "poder": "glamour feérico", "acao": "glamour", "testes": { "social": 1 } },
+    "mc": { "nome": "Machina", "poder": "corpo de máquina", "acao": "autorreparo", "testes": { "tecnico": 1 } },
+    "th": { "nome": "Theos", "poder": "divindade", "acao": "besta-sagrada", "testes": { "mistico": 1 } }
+  }
+}

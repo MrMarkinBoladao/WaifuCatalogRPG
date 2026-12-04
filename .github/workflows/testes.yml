@@ -1,0 +1,20 @@
+name: Testes
+on:
+  push:
+  pull_request:
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run validar
+      - run: node ferramentas/simular.mjs --partidas 2 --acoes 200
+      - run: npm run montar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: waifu-catalog-rpg
+          path: dist/index.html

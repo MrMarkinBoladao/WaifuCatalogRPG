@@ -1,0 +1,272 @@
+{
+  "_sobre": "Situações de qualquer mundo, sem personagem do banco. São o fundo do jogo: aparecem em toda build.",
+  "situacoes": [
+    {
+      "id": "emboscada",
+      "titulo": "Emboscada",
+      "peso": 12,
+      "texto": [
+        "O caminho estreita entre pedras e mato alto. Rápido demais para ser acaso, um grupo armado fecha a frente e as costas.",
+        "— Tudo o que for de valor, no chão. Devagar."
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar",
+          "resultado": {
+            "texto": ["Ninguém do grupo larga nada."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["Os assaltantes que ainda andam somem no mato. Um deles deixa cair uma bolsa com algum dinheiro local, que o app da Company aceita converter."], "efeitos": [{ "creditos": "dr" }] },
+                  "fuga": { "texto": ["O grupo abre caminho e corre até perder os assaltantes de vista."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Sumir no mato antes que fechem o cerco",
+          "teste": { "tipo": "furtivo", "dificuldade": "3 + dr/3" },
+          "sucesso": { "texto": ["Um passo para o lado, outro para trás, e o grupo já não está onde os assaltantes olham."], "efeitos": [{ "xp": 5 }] },
+          "falha": {
+            "texto": ["Um galho estala. Os assaltantes avançam."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "capanga", "quantidade": "2-3" }] } }]
+          }
+        },
+        {
+          "texto": "Convencer os assaltantes de que não vale a pena",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["{contractor} fala devagar, sem pressa, e deixa claro o que o séquito faria com quem insistisse. Os assaltantes trocam olhares e abrem caminho."], "efeitos": [{ "xp": 5 }] },
+          "falha": {
+            "texto": ["As palavras saem erradas. O chefe dos assaltantes ri e manda atacar."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "capanga", "quantidade": "2-3" }] } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fera-na-trilha",
+      "titulo": "Fera na trilha",
+      "texto": ["Rastros frescos, galhos quebrados e um cheiro forte de bicho. Alguma coisa grande está perto, e ela já sabe que o grupo está ali."],
+      "escolhas": [
+        {
+          "texto": "Seguir em frente, sem medo",
+          "quando": { "tem": "defenses/creature-defense" },
+          "dica": "Creature Defense: feras não atacam sem provocação.",
+          "resultado": { "texto": ["A fera sai do mato, fareja o ar na direção de {contractor} e recua, como se tivesse lembrado de um compromisso. A Creature Defense faz o trabalho em silêncio."], "efeitos": [{ "xp": 3 }] }
+        },
+        {
+          "texto": "Enfrentar a fera",
+          "resultado": {
+            "texto": ["Melhor escolher o terreno do que ser escolhido por ele."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "fera-grande" }], "vitoria": { "texto": ["A fera cai. A trilha fica livre."] } } }]
+          }
+        },
+        {
+          "texto": "Dar a volta pelo terreno difícil",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": { "texto": ["O desvio custa uma hora, mas a fera nunca chega perto."], "efeitos": [{ "xp": 4 }] },
+          "falha": { "texto": ["O desvio termina numa ribanceira e alguns arranhões. A fera não aparece, mas o grupo chega cansado."], "efeitos": [{ "dano": 15 }] }
+        }
+      ]
+    },
+    {
+      "id": "tempestade",
+      "titulo": "Tempestade",
+      "texto": ["O céu fecha em minutos. Vento, chuva grossa e raios cada vez mais perto."],
+      "escolhas": [
+        {
+          "texto": "Seguir sem se importar com o tempo",
+          "quando": { "tem": "defenses/environmental-defense" },
+          "dica": "Environmental Defense: o clima extremo não incomoda.",
+          "resultado": { "texto": ["Para o séquito, é só um dia molhado. A Environmental Defense mantém todo mundo confortável enquanto o mundo em volta se esconde."], "efeitos": [{ "xp": 3 }] }
+        },
+        {
+          "texto": "Procurar abrigo",
+          "teste": { "tipo": "exploracao", "dificuldade": "2 + dr/2" },
+          "sucesso": { "texto": ["Uma gruta seca, quase confortável. O grupo espera a tempestade passar e até descansa um pouco."], "efeitos": [{ "curar": 15 }] },
+          "falha": { "texto": ["O abrigo encontrado não abriga quase nada. O grupo passa a tempestade encharcado e batendo os dentes."], "efeitos": [{ "dano": 15 }] }
+        },
+        {
+          "texto": "Atravessar a tempestade à força",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Passo a passo, contra o vento, o grupo chega do outro lado antes do pior."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["Um raio cai perto demais. Ninguém se machuca feio, mas todos sentem."], "efeitos": [{ "dano": 25 }] }
+        }
+      ]
+    },
+    {
+      "id": "noite-tranquila",
+      "titulo": "Noite tranquila",
+      "peso": 6,
+      "texto": ["Um lugar bom para acampar, água por perto e nenhum barulho estranho. Raro, num mundo de DR {dr}."],
+      "escolhas": [
+        { "texto": "Descansar de verdade", "resultado": { "texto": ["O grupo dorme cedo e acorda melhor."], "efeitos": [{ "curar": 40 }] } },
+        {
+          "texto": "Treinar enquanto há luz",
+          "resultado": { "texto": ["Golpes, esquivas, um pouco de conversa sobre o que deu errado na última luta. Ninguém se cansa demais."], "efeitos": [{ "xp": 8 }, { "curar": 15 }] }
+        }
+      ]
+    },
+    {
+      "id": "ruinas",
+      "titulo": "Ruínas esquecidas",
+      "texto": ["Pedras cortadas por mãos antigas aparecem entre a vegetação: um lugar que alguém construiu e todo mundo esqueceu."],
+      "escolhas": [
+        {
+          "texto": "Explorar com cuidado",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Corredores, inscrições e uma câmara intacta. O Smart Device registra tudo, e a Company paga um bônus pelo mapeamento."],
+            "efeitos": [{ "creditos": "dr*2" }, { "xp": 8 }, { "flag": { "nome": "ruinas-mapeadas", "somar": 1 } }]
+          },
+          "falha": {
+            "texto": ["Um piso cede, uma passagem desaba, e alguma coisa que dormia ali acorda."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "monstro" }], "vitoria": { "texto": ["O guardião das ruínas não guarda mais nada."], "efeitos": [{ "xp": 5 }] } } }]
+          }
+        },
+        {
+          "texto": "Ler as inscrições",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["As inscrições contam a história de quem viveu ali, e de como tudo acabou. Vale a lição."], "efeitos": [{ "xp": 10 }] },
+          "falha": { "texto": ["Os símbolos não fazem sentido para ninguém do grupo."] }
+        },
+        { "texto": "Deixar as ruínas em paz", "resultado": { "texto": ["Nem todo mistério precisa ser resolvido hoje."] } }
+      ]
+    },
+    {
+      "id": "mercado-local",
+      "titulo": "Dia de feira",
+      "peso": 8,
+      "texto": ["Uma cidade pequena em dia de feira: barracas, cheiro de comida, gente falando alto e muita informação circulando de graça."],
+      "escolhas": [
+        {
+          "texto": "Ouvir as conversas",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": { "texto": ["Fofoca vale ouro para quem sabe ouvir. O grupo sai de lá sabendo quem manda na região e onde não pisar."], "efeitos": [{ "xp": 6 }, { "flag": { "nome": "informado", "somar": 1 } }] },
+          "falha": { "texto": ["Ninguém fala muito com forasteiros. O grupo só leva uma boa refeição."], "efeitos": [{ "curar": 10 }] }
+        },
+        {
+          "texto": "Oferecer serviço em troca de um pagamento",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": { "texto": ["Um comerciante precisa de escolta, outro de contas em ordem. O pagamento local vira créditos no app."], "efeitos": [{ "creditos": "2 + dr" }] },
+          "falha": { "texto": ["Ninguém confia o bastante em gente de fora para pagar adiantado."] }
+        },
+        { "texto": "Só aproveitar a comida", "resultado": { "texto": ["Às vezes o melhor é comer bem e seguir viagem."], "efeitos": [{ "curar": 20 }] } }
+      ]
+    },
+    {
+      "id": "monstro-forte",
+      "titulo": "Algo grande demais",
+      "peso": 5,
+      "quando": { "dr": { "min": 3 } },
+      "texto": ["O chão treme a cada passo de alguma coisa que ainda não apareceu. Os pássaros já foram embora."],
+      "escolhas": [
+        {
+          "texto": "Esperar e enfrentar",
+          "resultado": {
+            "texto": ["Se é para lutar com algo assim, melhor que seja no momento escolhido pelo grupo."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "gigante" }],
+                  "vitoria": { "texto": ["Uma luta para lembrar. A Company registra a vitória e paga um bônus por ameaça neutralizada."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 10 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Sair dali agora",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr/2 + 2" },
+          "sucesso": { "texto": ["O grupo se afasta sem ser notado."] },
+          "falha": {
+            "texto": ["Tarde demais: a coisa já viu o grupo."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "gigante" }] } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contrato-local",
+      "titulo": "Pedido de ajuda",
+      "peso": 7,
+      "texto": ["Uma pessoa da região aborda o grupo, nervosa. Alguma coisa anda atacando quem passa pela estrada velha, e ninguém dali dá conta."],
+      "escolhas": [
+        {
+          "texto": "Aceitar o trabalho",
+          "resultado": {
+            "texto": ["O app da Company vibra no bolso de {contractor}: o pedido virou missão oficial."],
+            "efeitos": [{ "missao": "limpeza-da-area" }]
+          }
+        },
+        { "texto": "Recusar com educação", "resultado": { "texto": ["Não dá para salvar todo mundo. Hoje, pelo menos, não."] } }
+      ]
+    },
+    {
+      "id": "patrulha",
+      "titulo": "Patrulha",
+      "quando": { "dr": { "min": 4 } },
+      "texto": ["Uma patrulha armada do poder local bloqueia a passagem e pede que o grupo se identifique."],
+      "escolhas": [
+        {
+          "texto": "Mostrar os documentos",
+          "quando": { "tem": "outros-perks/paper-trail" },
+          "dica": "Paper Trail: o séquito tem existência legal aqui.",
+          "resultado": { "texto": ["Os documentos do Paper Trail estão em ordem até a última vírgula. A patrulha acena e deixa passar."], "efeitos": [{ "xp": 3 }] }
+        },
+        {
+          "texto": "Explicar quem são",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["Uma história boa, contada com calma. A patrulha deixa o grupo seguir."], "efeitos": [{ "xp": 5 }] },
+          "falha": {
+            "texto": ["A história não convence. A patrulha decide levar todo mundo, e o séquito não pretende ir."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "soldado", "quantidade": "3" }], "vitoria": { "texto": ["A patrulha recua. Vai voltar com mais gente, mas não hoje."] } } }]
+          }
+        },
+        {
+          "texto": "Contornar a patrulha sem ser visto",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["O grupo passa por trás da patrulha sem que ninguém olhe duas vezes."], "efeitos": [{ "xp": 5 }] },
+          "falha": {
+            "texto": ["Alguém grita: \"Ali!\""],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "soldado", "quantidade": "2-3" }] } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "culto",
+      "titulo": "Velas no porão",
+      "quando": { "dr": { "min": 3 } },
+      "texto": ["Cantos baixos vêm de um porão. Velas, símbolos no chão e um grupo de cultistas no meio de um ritual que não deveria terminar."],
+      "escolhas": [
+        {
+          "texto": "Interromper o ritual",
+          "resultado": {
+            "texto": ["O grupo desce a escada de uma vez."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "cultista", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["O círculo se quebra e as velas apagam juntas. A Company paga um bônus pela intervenção."], "efeitos": [{ "creditos": "dr*2" }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Desfazer o círculo de longe",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Um símbolo apagado no lugar certo, e o ritual desmorona sozinho. Os cultistas fogem."], "efeitos": [{ "xp": 10 }, { "creditos": "dr" }] },
+          "falha": {
+            "texto": ["O círculo reage, e os cultistas percebem."],
+            "efeitos": [{ "dano": 10 }, { "combate": { "inimigos": [{ "inimigo": "cultista", "quantidade": "2-3" }] } }]
+          }
+        },
+        { "texto": "Não se meter", "resultado": { "texto": ["O grupo sai devagar. Alguém vai ter de lidar com aquilo, um dia."] } }
+      ]
+    }
+  ]
+}

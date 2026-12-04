@@ -1,0 +1,65 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.0.0
+
+## Resumo
+Contractor: Kenji Exemplo
+Mundo inicial: Mundo Exemplo [Canon]
+DR: 5
+Intensity: 4
+Budget inicial: 100
+Empréstimo na criação: 100
+Limite de empréstimo: 200
+
+## Intensity
+- 50%/50% | valor -1
+- Is There Anybody Out There? | valor -1
+- Hardcore | valor +3
+- Interesting Times | valor +1
+- Intact Weaknesses | valor +1
+Soma das cláusulas: +3
+Conta: 1 + 3 = 4
+
+## Origin
+- Possess [Mika Exemplo, tier 6] | custo 50 | saldo 150
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 150
+- Mystic Tattoo | custo 25 | saldo 125
+- Slave to Art | custo 50 | saldo 75
+Subtotal: 75
+
+## Lures
+- Sticky Fingers | custo 5 | saldo 70
+Subtotal: 5
+
+## Talents
+- Athletic Talent | custo 5 | saldo 65
+- Aesthetic Talent | custo 0 | gratis-de Mystic Tattoo | saldo 65
+Subtotal: 5
+
+## Defenses
+- Body Defense x2 | custo 30 | saldo 35
+- Mind Defense | custo 0 | gratis-de Slave to Art | saldo 35
+Subtotal: 30
+
+## Other Perks
+- Body Tune-Up | custo 5 | saldo 30
+Subtotal: 5
+
+## Companions
+- Sora Exemplo | obra Obra Exemplo | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 10
+- Taro Exemplo | obra Obra Exemplo | tier 4 | entrada captura | papel companion | estado vendida | ganho 3 | venda 3 | saldo 16
+Subtotal: gastos 20, ganhos 6
+
+## Conferência
+Budget inicial: 100
+Empréstimo: 100
+Ganhos: 6
+Gastos: 190
+Saldo final: 16
+Dívida: não
+
+## Avisos
+- nenhum

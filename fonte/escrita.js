@@ -1,0 +1,125 @@
+// Tudo o que o jogo muda na build passa por aqui: créditos ganhos ou gastos fora do catálogo,
+// capturas, vendas, compras, missões e mundos novos. Cada mudança vira uma linha que o Builder
+// entende, e o motor do Builder faz a conta (docs/design.md#princípios).
+import { normalizarNome } from '../vendor/builder/fonte/motor.js';
+import { resultadoDaBuild, chaveDaPessoa, acharNoBanco } from './leitura.js';
+
+export const PREFIXO_AJUSTE = 'RPG: ';
+
+function saldo(jogo, dados) {
+  return resultadoDaBuild(jogo, dados).conferencia.saldoFinal;
+}
+
+// Créditos ganhos (valor > 0) ou gastos (valor < 0) fora do catálogo: Specific credit modifiers.
+// Lançamentos seguidos com a mesma descrição se somam numa linha só.
+export function lancarCreditos(jogo, descricao, valor) {
+  const v = Math.round(Number(valor) || 0);
+  if (!v) return 0;
+  const desc = PREFIXO_AJUSTE + String(descricao || 'evento').replace(/[|\r\n]+/g, ' ').trim();
+  const aj = jogo.build.ajustes || (jogo.build.ajustes = []);
+  const ultimo = aj[aj.length - 1];
+  if (ultimo && ultimo.descricao === desc) ultimo.valor += v;
+  else aj.push({ descricao: desc, valor: v });
+  return v;
+}
+
+// A pessoa já está (ou esteve) no séquito?
+export function estaNaBuild(jogo, nome, obra) {
+  const n = normalizarNome(nome);
+  const o = normalizarNome(obra || '');
+  return (jogo.build.companions || []).some((c) => normalizarNome(c.nome) === n && (!o || !c.obra || normalizarNome(c.obra) === o));
+}
+
+export function estaNoSequito(jogo, nome, obra) {
+  const n = normalizarNome(nome);
+  const o = normalizarNome(obra || '');
+  return (jogo.build.companions || []).some(
+    (c) => (c.estado || 'no séquito') === 'no séquito' && normalizarNome(c.nome) === n && (!o || !c.obra || normalizarNome(c.obra) === o)
+  );
+}
+
+// Captura: a pessoa entra como companion com entrada `captura`. O motor do Builder paga o
+// valor de captura pela Intensity. Devolve { ok, ganho, motivo }.
+export function registrarCaptura(jogo, dados, { nome, obra, tier, papel = 'companion' }) {
+  if (estaNaBuild(jogo, nome, obra)) return { ok: false, motivo: nome + ' já está na build.' };
+  const b = acharNoBanco(dados, nome, obra);
+  const t = tier != null && tier !== '' ? tier : b ? b.tier : 1;
+  const antes = saldo(jogo, dados);
+  jogo.build.companions.push({ nome, obra: obra || (b ? b.obra : ''), tier: t, entrada: 'captura', papel, estado: 'no séquito' });
+  const ganho = saldo(jogo, dados) - antes;
+  const chave = chaveDaPessoa(nome, obra);
+  if (jogo.relacoes[chave]) jogo.relacoes[chave].capturada = true;
+  return { ok: true, ganho };
+}
+
+// Venda pelo app da Company: o estado vira `vendida` e o motor paga a venda.
+export function venderCompanion(jogo, dados, chave) {
+  const c = (jogo.build.companions || []).find((x) => chaveDaPessoa(x.nome, x.obra) === chave && (x.estado || 'no séquito') === 'no séquito');
+  if (!c) return { ok: false, motivo: 'Essa pessoa não está no séquito.' };
+  const antes = saldo(jogo, dados);
+  c.estado = 'vendida';
+  const ganho = saldo(jogo, dados) - antes;
+  delete jogo.membros[chave];
+  return { ok: true, ganho, nome: c.nome };
+}
+
+// Novo mundo: entra em Mundos visitados (o último é o atual).
+export function registrarMundo(jogo, { mundo, condicao, dr }) {
+  jogo.build.mundosVisitados = jogo.build.mundosVisitados || [];
+  jogo.build.mundosVisitados.push({ mundo, condicao: condicao || '', dr: Number(dr) || 1 });
+}
+
+// ---------------------------------------------------------------------------
+// Compras da loja. O preço é a diferença de saldo que o motor calcula com a compra.
+
+function avisosDeErro(r) {
+  return (r.avisos || []).filter((a) => a.etiqueta === 'ERRO').map((a) => a.texto);
+}
+
+function aplicarCompra(build, id, escolha) {
+  const esc = escolha == null || escolha === '' ? [] : Array.isArray(escolha) ? escolha : [escolha];
+  const existente = (build.compras || []).find((c) => c.id === id && JSON.stringify(c.escolha || []) === JSON.stringify(esc));
+  if (existente && !esc.length) existente.quantidade = (existente.quantidade || 1) + 1;
+  else build.compras.push(esc.length ? { id, escolha: esc } : { id });
+}
+
+// Simula a compra sem mexer na partida: { custo, saldoDepois, erros, pode }.
+export function simularCompra(jogo, dados, id, escolha) {
+  const antes = resultadoDaBuild(jogo, dados);
+  const errosAntes = new Set(avisosDeErro(antes));
+  const copia = { build: JSON.parse(JSON.stringify(jogo.build)) };
+  aplicarCompra(copia.build, id, escolha);
+  const depois = resultadoDaBuild(copia, dados);
+  const erros = avisosDeErro(depois).filter((t) => !errosAntes.has(t));
+  const posseAntes = (antes.posse && antes.posse[id]) || 0;
+  const posseDepois = (depois.posse && depois.posse[id]) || 0;
+  if (posseDepois <= posseAntes && !erros.length) erros.push('A compra não muda nada na build (limite de compras ou opção já incluída).');
+  const custo = antes.conferencia.saldoFinal - depois.conferencia.saldoFinal;
+  const saldoDepois = depois.conferencia.saldoFinal;
+  return { custo, saldoDepois, erros, pode: !erros.length && saldoDepois >= 0 };
+}
+
+export function comprarOpcao(jogo, dados, id, escolha) {
+  const s = simularCompra(jogo, dados, id, escolha);
+  if (!s.pode) return { ok: false, ...s };
+  aplicarCompra(jogo.build, id, escolha);
+  return { ok: true, ...s };
+}
+
+// Compra de uma pessoa do banco pelo preço do tier.
+export function simularCompraDePessoa(jogo, dados, { nome, obra, tier }) {
+  if (estaNaBuild(jogo, nome, obra)) return { pode: false, erros: [nome + ' já está na build.'], custo: 0 };
+  const antes = resultadoDaBuild(jogo, dados).conferencia.saldoFinal;
+  const copia = { build: JSON.parse(JSON.stringify(jogo.build)) };
+  copia.build.companions.push({ nome, obra, tier, entrada: 'compra', papel: 'companion', estado: 'no séquito' });
+  const depois = resultadoDaBuild(copia, dados).conferencia.saldoFinal;
+  const custo = antes - depois;
+  return { pode: depois >= 0, erros: depois >= 0 ? [] : ['Créditos insuficientes.'], custo, saldoDepois: depois };
+}
+
+export function comprarPessoa(jogo, dados, pessoa) {
+  const s = simularCompraDePessoa(jogo, dados, pessoa);
+  if (!s.pode) return { ok: false, ...s };
+  jogo.build.companions.push({ nome: pessoa.nome, obra: pessoa.obra, tier: pessoa.tier, entrada: 'compra', papel: 'companion', estado: 'no séquito' });
+  return { ok: true, ...s };
+}

@@ -1,0 +1,99 @@
+{
+  "_sobre": "Modelos de missão da Company. Formato em docs/situacoes.md#missões. recompensa é expressão (dr, intensity, dia) e tem teto pelo escopo: quick 100, standard 500.",
+  "missoes": [
+    {
+      "id": "limpeza-da-area",
+      "titulo": "Limpeza da área",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "descricao": ["Uma ameaça local está atrapalhando os planos de alguém que a Company quer agradar. Vença duas lutas em {mundo}."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 2, "descricao": "Vencer lutas" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 5
+    },
+    {
+      "id": "reconhecimento",
+      "titulo": "Reconhecimento",
+      "escopo": "quick",
+      "categoria": "Diversions",
+      "descricao": ["A Company quer dados frescos de {mundo}. Explore quatro vezes e deixe o Smart Device registrar tudo."],
+      "objetivos": [{ "tipo": "explorar", "quantidade": 4, "descricao": "Explorar" }],
+      "recompensa": "5 + dr*4",
+      "prazoDias": 4
+    },
+    {
+      "id": "recrutamento",
+      "titulo": "Recrutamento",
+      "escopo": "quick",
+      "categoria": "Retrievals",
+      "descricao": ["Um cliente da Company quer ver o séquito crescer. Traga alguém novo de {mundo}, por captura ou por afinidade."],
+      "objetivos": [{ "tipo": "capturar", "quantidade": 1, "descricao": "Capturar alguém" }],
+      "recompensa": "10 + dr*6",
+      "prazoDias": 7
+    },
+    {
+      "id": "boa-vizinhanca",
+      "titulo": "Boa vizinhança",
+      "escopo": "quick",
+      "categoria": "Contractor Requests",
+      "descricao": ["Outro contractor vai passar por {mundo} e pediu que o terreno estivesse amigável. Passe em dois testes sociais."],
+      "objetivos": [{ "tipo": "teste", "quantidade": 2, "filtro": { "tipo": "social" }, "descricao": "Passar em testes sociais" }],
+      "recompensa": "6 + dr*5",
+      "prazoDias": 6
+    },
+    {
+      "id": "prova-de-tecnica",
+      "titulo": "Prova de técnica",
+      "escopo": "quick",
+      "categoria": "Challenge Runs",
+      "descricao": ["Alguém apostou que o séquito não daria conta de um problema técnico em {mundo}. Prove o contrário."],
+      "objetivos": [{ "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "tecnico" }, "descricao": "Passar num teste técnico" }],
+      "recompensa": "6 + dr*4",
+      "prazoDias": 6
+    },
+    {
+      "id": "caca-de-prestigio",
+      "titulo": "Caça de prestígio",
+      "escopo": "standard",
+      "categoria": "Incursions",
+      "descricao": [
+        "Um cliente de peso quer alguém forte de {mundo} no séquito de um contractor — e quer ver o caminho até lá.",
+        "Capture alguém de tier 4 ou mais e vença três lutas."
+      ],
+      "quando": { "dr": { "min": 2 } },
+      "objetivos": [
+        { "tipo": "capturar", "quantidade": 1, "filtro": { "tierMin": 4 }, "descricao": "Capturar alguém de tier 4 ou mais" },
+        { "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }
+      ],
+      "recompensa": "40 + dr*30",
+      "prazoDias": 12
+    },
+    {
+      "id": "mundo-em-crise",
+      "titulo": "Mundo em crise",
+      "escopo": "standard",
+      "categoria": "Interventions",
+      "descricao": ["{mundo} está a um passo de piorar muito. A Company quer o séquito na linha de frente: vença cinco lutas e explore o bastante para saber o que está acontecendo."],
+      "quando": { "dr": { "min": 3 } },
+      "objetivos": [
+        { "tipo": "vencer", "quantidade": 5, "descricao": "Vencer lutas" },
+        { "tipo": "explorar", "quantidade": 6, "descricao": "Explorar" }
+      ],
+      "recompensa": "60 + dr*35",
+      "prazoDias": 14
+    },
+    {
+      "id": "aula-de-campo",
+      "titulo": "Aula de campo",
+      "escopo": "quick",
+      "categoria": "Contractor Requests",
+      "descricao": ["Um contractor novato quer ver como se faz. Passe em um teste de combate e um de exploração."],
+      "objetivos": [
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "combate" }, "descricao": "Passar num teste de combate" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "exploracao" }, "descricao": "Passar num teste de exploração" }
+      ],
+      "recompensa": "8 + dr*4",
+      "prazoDias": 6
+    }
+  ]
+}

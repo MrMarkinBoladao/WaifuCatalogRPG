@@ -1,0 +1,755 @@
+// A página: telas, botões e gravação automática. Toda regra mora nos módulos puros; aqui só se
+// desenha o estado e se chamam as funções de jogo.js.
+import {
+  lerBuild, novaPartida, resumoDaBase, explorar, escolherNaCena, continuar, acaoNoCombate, combateAutomatico,
+  descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
+  precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
+  exportarBuild, ErroDaPartida,
+} from './jogo.js';
+import { listarPartidas, gravarPartida, abrirPartidaGuardada, apagarPartida, ultimaPartida, codigoDaPartida, lerCodigoDaPartida, pareceCodigoDaPartida } from './gravacao.js';
+import { escolhasDaCena, contextoDoJogo } from './situacoes.js';
+import { acoesDoAtor, atorAtual, chanceDeCapturaDe, ESTADOS_DE_COMBATE } from './combate.js';
+import { descreverObjetivo } from './missoes.js';
+import { calcular } from '../vendor/builder/fonte/motor.js';
+import { VERSAO_JOGO, ATRIBUTOS, experienciaParaSubir, tierComoTexto, PROGRESSO_DO_PORTAL } from './regras.js';
+
+const ABAS = [
+  { id: 'jogo', nome: 'Jogo', ico: '✦' },
+  { id: 'sequito', nome: 'Séquito', ico: '♥' },
+  { id: 'loja', nome: 'Loja', ico: '◈' },
+  { id: 'missoes', nome: 'Missões', ico: '✉' },
+  { id: 'diario', nome: 'Diário', ico: '☰' },
+  { id: 'mais', nome: 'Mais', ico: '⋯' },
+];
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function pct(p) {
+  return Math.round(p * 100) + '%';
+}
+
+function abrirArmazem() {
+  try {
+    const t = '__wcrpg_teste';
+    window.localStorage.setItem(t, '1');
+    window.localStorage.removeItem(t);
+    return window.localStorage;
+  } catch (e) {
+    const m = new Map();
+    return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), temporario: true };
+  }
+}
+
+function barraDeVida(pv, max) {
+  const f = Math.max(0, Math.min(1, pv / Math.max(1, max)));
+  const cls = f < 0.3 ? ' pv-baixo' : f < 0.6 ? ' pv-medio' : '';
+  return '<div class="barra' + cls + '"><i style="width:' + Math.round(f * 100) + '%"></i></div>';
+}
+
+function chipsDeTags(tags, dados) {
+  const t = (dados.jogo.tags && dados.jogo.tags.tags) || {};
+  return (tags || []).map((s) => '<span class="chip" title="' + esc(t[s] ? t[s].poder : '') + '">' + esc(t[s] ? t[s].nome : s) + '</span>').join(' ');
+}
+
+export function iniciarInterface(doc, dados) {
+  const armazem = abrirArmazem();
+  const el = { topo: doc.getElementById('topo'), tela: doc.getElementById('tela'), abas: doc.getElementById('abas'), aviso: doc.getElementById('aviso') };
+  const ui = {
+    jogo: null,
+    tela: 'inicio',
+    leitura: null, // { estado, avisos, origem, texto }
+    msgsBase: [],
+    selecao: null, // combate: { acao, alvo: 'inimigo' | 'aliado' }
+    loja: { cat: 'talents', busca: '', sel: null, simulacao: null, escolha: '', pessoas: '', pessoaSel: null },
+    exportado: '',
+    codigo: '',
+  };
+  let avisoTimer = null;
+
+  function avisar(texto) {
+    el.aviso.textContent = texto;
+    el.aviso.hidden = false;
+    clearTimeout(avisoTimer);
+    avisoTimer = setTimeout(() => {
+      el.aviso.hidden = true;
+    }, 2600);
+  }
+
+  function gravar() {
+    if (!ui.jogo) return;
+    try {
+      gravarPartida(armazem, ui.jogo);
+    } catch (e) {
+      avisar('Não consegui gravar a partida neste navegador.');
+    }
+  }
+
+  function erro(e) {
+    console.error(e);
+    avisar(e instanceof ErroDaPartida ? e.message : 'Algo deu errado: ' + (e.message || e));
+  }
+
+  // -------------------------------------------------------------------------
+  // Topo e abas
+
+  function desenharTopo() {
+    if (!ui.jogo) {
+      el.topo.innerHTML = '<div class="topo-linha"><span class="marca">Waifu Catalog <b>RPG</b></span><span class="apagado">v' + esc(VERSAO_JOGO) + '</span></div>';
+      return;
+    }
+    const b = resumoDaBase(ui.jogo, dados);
+    el.topo.innerHTML =
+      '<div class="topo-linha"><span class="marca">' + esc(b.contractor) + '</span><span class="creditos">' + b.creditos + ' créditos</span></div>' +
+      '<div class="topo-sub"><span>' + esc(b.local.mundo) + (b.local.condicao ? ' · ' + esc(b.local.condicao) : '') + '</span><span>DR ' + b.local.dr + '</span><span>Dia ' + b.dia + '</span></div>';
+  }
+
+  function desenharAbas() {
+    if (!ui.jogo) {
+      el.abas.hidden = true;
+      return;
+    }
+    el.abas.hidden = false;
+    el.abas.innerHTML =
+      '<div class="abas-dentro">' +
+      ABAS.map((a) => '<button data-aba="' + a.id + '" aria-current="' + (ui.tela === a.id) + '"><span class="ico">' + a.ico + '</span>' + a.nome + '</button>').join('') +
+      '</div>';
+  }
+
+  // -------------------------------------------------------------------------
+  // Início
+
+  function telaInicio() {
+    const partidas = listarPartidas(armazem);
+    let h = '<h1>Jogue a sua build</h1><p class="sub">Cole a build do Waifu Catalog Builder e jogue com aquele contractor, aquele séquito, naquele mundo. Tudo o que acontecer volta para a build.</p>';
+    if (armazem.temporario) h += '<p class="apagado">Este navegador não deixa gravar: a partida some ao fechar a página. Use o código da partida (em Mais) para guardar.</p>';
+    if (partidas.length) {
+      h += '<h2>Continuar</h2>';
+      for (const p of partidas) {
+        h += '<div class="cartao fino linha entre"><div><div>' + esc(p.nome) + '</div><div class="apagado">' + esc(new Date(p.atualizadaEm).toLocaleString('pt-BR')) + '</div></div>' +
+          '<div class="linha"><button class="principal pequeno" data-acao="abrir" data-id="' + esc(p.id) + '">Continuar</button><button class="pequeno perigo" data-acao="apagar" data-id="' + esc(p.id) + '">Apagar</button></div></div>';
+      }
+    }
+    h += '<h2>Nova partida</h2><div class="cartao">';
+    if (!ui.leitura) {
+      h += '<label class="rotulo" for="build">Texto da build (o completo, o curto de "Copiar build" ou o código WCB1.)</label>' +
+        '<textarea id="build" spellcheck="false" placeholder="WAIFU CATALOG BUILD&#10;Formato: wcb/1&#10;…"></textarea>' +
+        '<div class="linha" style="margin-top:8px"><button class="principal" data-acao="ler-build">Ler a build</button></div>' +
+        '<hr><div class="apagado">Ou jogue com uma build de exemplo:</div><div class="linha" style="margin-top:6px">' +
+        (dados.exemplos || []).map((x) => '<button class="pequeno" data-acao="exemplo" data-id="' + esc(x.id) + '">' + esc(rotuloDoExemplo(x)) + '</button>').join('') +
+        '</div>';
+    } else {
+      h += desenharLeitura(ui.leitura);
+    }
+    h += '</div><h2>Código de partida</h2><div class="cartao"><label class="rotulo" for="codigo-partida">Cole um código WCRPG1. para continuar uma partida de outro aparelho</label><input type="text" id="codigo-partida" spellcheck="false"><div class="linha" style="margin-top:8px"><button data-acao="abrir-codigo">Abrir partida</button></div></div>';
+    return h;
+  }
+
+  function rotuloDoExemplo(x) {
+    const c = /^Contractor:\s*(.*)$/m.exec(x.texto);
+    const m = /^Starting World:\s*([^([]+)/m.exec(x.texto);
+    return (c ? c[1].trim() : x.id) + (m ? ' — ' + m[1].trim() : '');
+  }
+
+  function desenharLeitura(l) {
+    const r = calcular(l.estado, dados);
+    const comps = (l.estado.companions || []).filter((c) => (c.estado || 'no séquito') === 'no séquito');
+    const erros = (l.avisos || []).filter((a) => a.etiqueta === 'ERRO');
+    const outros = (l.avisos || []).filter((a) => a.etiqueta !== 'ERRO' && a.etiqueta !== 'INFO');
+    let h = '<h3>' + esc(l.estado.contractor || 'Contractor') + '</h3>' +
+      '<p class="sub">' + esc(l.estado.mundo || '?') + (l.estado.condicao ? ' · ' + esc(l.estado.condicao) : '') + ' · DR ' + esc(l.estado.dr) + ' · Intensity ' + r.resumo.intensity + '</p>' +
+      '<p>Lida do ' + esc(l.origem) + '. <span class="creditos">' + r.conferencia.saldoFinal + ' créditos</span> para começar, ' + (l.estado.compras || []).length + ' compras, ' + comps.length + ' no séquito.</p>';
+    if (comps.length) h += '<p class="sub">Séquito: ' + comps.map((c) => esc(c.nome) + ' (T' + esc(c.tier) + ')').join(', ') + '</p>';
+    if (erros.length) h += '<details open><summary class="erro">' + erros.length + ' erro(s) na build</summary><ul>' + erros.map((a) => '<li>' + esc(a.texto) + '</li>').join('') + '</ul><p class="apagado">Dá para jogar assim mesmo, mas vale corrigir no Builder.</p></details>';
+    if (outros.length) h += '<details><summary>' + outros.length + ' aviso(s)</summary><ul>' + outros.map((a) => '<li>' + esc(a.texto) + '</li>').join('') + '</ul></details>';
+    h += '<div class="linha" style="margin-top:10px"><button class="principal" data-acao="comecar">Começar a jornada</button><button data-acao="trocar-build">Outra build</button></div>';
+    return h;
+  }
+
+  // -------------------------------------------------------------------------
+  // Jogo: base, cena e combate
+
+  function telaJogo() {
+    const c = ui.jogo.cena;
+    if (!c) return telaBase();
+    if (c.tipo === 'combate') return telaCombate(c);
+    return telaCena(c);
+  }
+
+  function telaBase() {
+    const b = resumoDaBase(ui.jogo, dados);
+    let h = '';
+    if (ui.msgsBase.length) h += '<ul class="mudancas avisos-base">' + ui.msgsBase.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
+    h += '<div class="cartao"><h2>' + esc(b.local.mundo) + '</h2><p class="sub">' + (b.local.condicao ? esc(b.local.condicao) + ' · ' : '') + 'DR ' + b.local.dr + ' · dia ' + b.dia + ' · ' + b.acoesRestantes + ' de 3 explorações antes do anoitecer</p>';
+    if (b.divida) h += '<p class="erro">A build está com dívida: a Company não vende nada até o saldo voltar a zero.</p>';
+    h += '<div class="acoes-base"><button class="principal" data-acao="explorar">Explorar</button><button data-acao="descansar">Descansar</button></div>';
+    if (b.progressoPortal != null) h += '<p class="apagado" style="margin-top:10px">Exit Stage Left: ' + b.progressoPortal + '/' + PROGRESSO_DO_PORTAL + '</p><div class="barra xp"><i style="width:' + Math.round((b.progressoPortal / PROGRESSO_DO_PORTAL) * 100) + '%"></i></div>';
+    h += '</div>';
+    if (b.portal) {
+      h += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho' : 'Um portal se abriu') + '</h3><div class="pilha">' +
+        b.portal.opcoes.map((o, i) => '<button class="largo" data-acao="viajar" data-i="' + i + '">' + esc(o.mundo) + (o.condicao ? ' · ' + esc(o.condicao) : '') + ' <span class="chip">DR ' + o.dr + '</span>' + (o.visitado ? ' <span class="chip">já visitado</span>' : '') + '</button>').join('') +
+        '<button class="largo" data-acao="ficar">Ficar em ' + esc(b.local.mundo) + '</button></div></div>';
+    }
+    h += '<h3>Séquito</h3>';
+    for (const m of b.membros.filter((x) => x.ativo)) {
+      h += '<div class="cartao fino"><div class="linha entre"><span>' + esc(m.nome) + ' <span class="chip tier">T' + esc(tierComoTexto(m.tierNum)) + '</span> <span class="chip">nível ' + m.nivel + '</span></span><span class="apagado">' + m.pv + '/' + m.atributos.pvMax + ' PV</span></div>' + barraDeVida(m.pv, m.atributos.pvMax) + '</div>';
+    }
+    if (b.missoesAtivas.length) {
+      h += '<h3>Missões em andamento</h3>';
+      for (const m of b.missoesAtivas) h += '<div class="cartao fino"><div class="linha entre"><b>' + esc(m.titulo) + '</b><span class="preco">' + m.recompensa + '</span></div><div class="apagado">' + m.objetivos.map((o) => esc(descreverObjetivo(o, ui.jogo))).join(' · ') + ' · até o dia ' + m.prazo + '</div></div>';
+    }
+    return h;
+  }
+
+  function cartaoDoAlvo(alvo) {
+    if (!alvo) return '';
+    const rel = ui.jogo.relacoes[alvo.chave];
+    const af = rel ? rel.afinidade : 0;
+    return '<div class="cartao fino"><div class="linha entre"><b>' + esc(alvo.nome) + '</b><span class="chip tier">T' + esc(alvo.tier) + '</span></div>' +
+      '<div class="apagado">' + esc(alvo.sub || alvo.obra) + '</div>' +
+      (alvo.tags && alvo.tags.length ? '<div style="margin-top:6px">' + chipsDeTags(alvo.tags, dados) + '</div>' : '') +
+      '<div class="apagado" style="margin-top:6px">Afinidade ' + af + '/100</div><div class="barra afinidade"><i style="width:' + af + '%"></i></div></div>';
+  }
+
+  function telaCena(c) {
+    let h = '';
+    if (c.avisos && c.avisos.length) h += '<ul class="mudancas avisos-base">' + c.avisos.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
+    h += '<div class="cena-titulo">' + esc(c.titulo) + '</div>';
+    if (c.alvo) h += cartaoDoAlvo(c.alvo);
+    if (c.fase === 'escolha') {
+      h += '<div class="narrativa">' + c.paragrafos.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+      const es = escolhasDaCena(contextoDoJogo(ui.jogo, dados));
+      h += '<div class="escolhas">';
+      for (const e of es) {
+        let lado = '';
+        if (e.teste) lado = '<span class="chance">' + esc(e.teste.nome) + ' · ' + pct(e.teste.chance) + '<br>' + esc(e.teste.membro.nome) + '</span>';
+        h += '<button data-acao="escolher" data-i="' + e.indice + '"><span>' + esc(e.texto) + (e.dica ? '<span class="dica">' + esc(e.dica) + '</span>' : '') + '</span>' + lado + '</button>';
+      }
+      h += '</div>';
+      return h;
+    }
+    if (c.escolha) h += '<div class="escolha-feita">→ ' + esc(c.escolha) + '</div>';
+    if (c.teste) h += '<div class="teste-resultado ' + (c.teste.sucesso ? 'ok' : 'falha') + '">' + esc(c.teste.nome) + ' (' + esc(c.teste.membro) + ', ' + pct(c.teste.chance) + '): ' + (c.teste.sucesso ? 'sucesso' : 'falha') + '</div>';
+    if (c.fimDoCombate) h += '<div class="teste-resultado ' + (c.fimDoCombate === 'vitoria' ? 'ok' : 'falha') + '">' + ({ vitoria: 'Vitória', derrota: 'Derrota', fuga: 'Fuga' }[c.fimDoCombate] || '') + '</div>';
+    h += '<div class="narrativa">' + (c.paragrafos || []).map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+    if (c.mudancas && c.mudancas.length) h += '<ul class="mudancas">' + c.mudancas.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
+    if (c.logDoCombate && c.logDoCombate.length) h += '<details><summary>Como foi a luta</summary><div class="log">' + c.logDoCombate.map((l) => '<div>' + esc(l) + '</div>').join('') + '</div></details>';
+    const pend = c.pendente && c.pendente.tipo === 'combate';
+    h += '<div class="escolhas"><button class="principal" data-acao="continuar">' + (pend ? 'Lutar!' : 'Continuar') + '</button></div>';
+    return h;
+  }
+
+  function cartaoCombatente(x, comb, ator, selecionavel) {
+    const estados = Object.keys(x.estados || {}).map((k) => '<span class="chip ' + (ESTADOS_DE_COMBATE[k] && ESTADOS_DE_COMBATE[k].ruim ? 'ruim' : 'bom') + '">' + esc(ESTADOS_DE_COMBATE[k] ? ESTADOS_DE_COMBATE[k].nome : k) + '</span>').join(' ');
+    const cls = ['combatente'];
+    if (ator && ator.id === x.id) cls.push('vez');
+    if (x.fora || x.capturado) cls.push('fora');
+    if (selecionavel) cls.push('selecionavel');
+    let extra = '';
+    if (x.capturado) extra = ' <span class="chip rosa">capturado</span>';
+    else if (x.capturavel && comb.meiosDeCaptura.length && !x.fora) extra = ' <span class="chip rosa">captura ' + pct(chanceDeCapturaDe(comb, x)) + '</span>';
+    const tag = selecionavel ? 'button' : 'div';
+    return '<' + tag + ' class="' + cls.join(' ') + '"' + (selecionavel ? ' data-acao="alvo" data-id="' + x.id + '"' : '') + '>' +
+      '<div class="linha entre"><span class="nome">' + esc(x.nome) + ' <span class="chip tier">T' + esc(tierComoTexto(x.tier)) + '</span>' + extra + '</span><span class="pv">' + x.pv + '/' + x.pvMax + '</span></div>' +
+      barraDeVida(x.pv, x.pvMax) + (estados ? '<div style="margin-top:4px">' + estados + '</div>' : '') + '</' + tag + '>';
+  }
+
+  function telaCombate(c) {
+    const comb = c.combate;
+    const ator = atorAtual(comb);
+    const sel = ui.selecao;
+    let h = '<div class="cena-titulo">' + esc(c.titulo) + ' — luta</div>';
+    h += '<div class="lado-titulo">Inimigos</div>';
+    for (const x of comb.combatentes.filter((y) => y.lado === 'inimigos')) {
+      const pode = sel && sel.alvo === 'inimigo' && !x.fora && !x.capturado && (sel.acao !== 'capturar' || x.capturavel);
+      h += cartaoCombatente(x, comb, ator, pode);
+    }
+    h += '<div class="lado-titulo">Séquito</div>';
+    for (const x of comb.combatentes.filter((y) => y.lado === 'grupo')) {
+      const pode = sel && sel.alvo === 'aliado' && !x.fora;
+      h += cartaoCombatente(x, comb, ator, pode);
+    }
+    if (ator && ator.lado === 'grupo') {
+      const acoes = acoesDoAtor(comb, ator, dados);
+      h += '<div class="cartao fino"><div class="linha entre"><b>Vez de ' + esc(ator.nome) + '</b>' + (sel ? '<button class="pequeno" data-acao="cancelar-alvo">Cancelar</button>' : '') + '</div>';
+      if (sel) h += '<p class="apagado" style="margin:6px 0 0">Toque em ' + (sel.alvo === 'aliado' ? 'um aliado' : 'um inimigo') + ' para ' + esc((acoes.find((a) => a.id === sel.acao) || {}).nome || sel.acao).toLowerCase() + '.</p>';
+      h += '<div class="acoes-combate">';
+      for (const a of acoes) {
+        let rot = esc(a.nome);
+        if (a.recarga > 0) rot += ' (' + a.recarga + ')';
+        if (a.chance != null) rot += ' · ' + pct(a.chance);
+        h += '<button data-acao="agir" data-id="' + esc(a.id) + '"' + (a.pronta ? '' : ' disabled') + (sel && sel.acao === a.id ? ' class="marcada"' : '') + ' title="' + esc(a.descricao) + '">' + rot + '</button>';
+      }
+      h += '</div><button class="largo" style="margin-top:8px" data-acao="automatico">Automático até o fim</button></div>';
+    }
+    if (comb.log.length) h += '<div class="log">' + comb.log.slice(-10).map((l) => '<div>' + esc(l) + '</div>').join('') + '</div>';
+    return h;
+  }
+
+  // -------------------------------------------------------------------------
+  // Séquito
+
+  function telaSequito() {
+    const b = resumoDaBase(ui.jogo, dados);
+    const acoes = (dados.jogo.acoes && dados.jogo.acoes.acoes) || {};
+    let h = '<h1>Séquito</h1><p class="apagado">Até 4 lutam (o contractor sempre). Toque em "Luta" ou "Reserva" para trocar.</p>';
+    for (const m of b.membros) {
+      const xpMax = experienciaParaSubir(m.nivel);
+      h += '<div class="cartao"><div class="linha entre"><div><b>' + esc(m.nome) + '</b> <span class="chip tier">T' + esc(tierComoTexto(m.tierNum)) + '</span> <span class="chip">' + esc(m.ehContractor ? 'contractor' : m.papel) + '</span></div>' +
+        (m.ehContractor ? '' : '<button class="pequeno" data-acao="ativo" data-id="' + esc(m.chave) + '">' + (m.ativo ? 'Luta' : 'Reserva') + '</button>') + '</div>' +
+        '<div class="apagado">' + esc(m.ehContractor ? (m.corpo ? 'No corpo de ' + m.corpo : 'Contractor') : m.obra) + '</div>' +
+        '<div class="linha entre" style="margin-top:6px"><span class="apagado">Vida ' + m.pv + '/' + m.atributos.pvMax + '</span><span class="apagado">Nível ' + m.nivel + ' · ' + m.xp + '/' + xpMax + ' XP</span></div>' +
+        barraDeVida(m.pv, m.atributos.pvMax) +
+        '<div class="atributos">' + Object.entries(ATRIBUTOS).map(([k, n]) => '<div><b>' + m.atributos[k] + '</b><span>' + n + '</span></div>').join('') + '</div>';
+      if (m.tags.length) h += '<div style="margin-top:8px">' + chipsDeTags(m.tags, dados) + '</div>';
+      if (m.acoes.length) h += '<div class="apagado" style="margin-top:6px">Habilidades: ' + m.acoes.map((a) => esc(acoes[a] ? acoes[a].nome : a)).join(', ') + '</div>';
+      if (m.fontes.length) h += '<div class="apagado">' + m.fontes.map(esc).join(' · ') + '</div>';
+      if (!m.ehContractor) h += '<div style="margin-top:8px"><button class="pequeno perigo" data-acao="vender" data-id="' + esc(m.chave) + '">Vender para a Company</button></div>';
+      h += '</div>';
+    }
+    const g = b.grupo;
+    const t = (dados.jogo.tags && dados.jogo.tags.tags) || {};
+    h += '<h2>Proteções</h2><div class="cartao fino">';
+    const defs = Object.entries(g.defesas);
+    h += defs.length ? defs.map(([s, n]) => '<span class="chip ' + (n >= 2 ? 'bom' : '') + '">' + esc(t[s] ? t[s].nome : s) + ' · ' + (n >= 2 ? 'imune' : 'resiste') + '</span>').join(' ') : '<span class="apagado">Nenhuma Defense.</span>';
+    h += '<div class="apagado" style="margin-top:8px">Captura em combate: ' + (g.captura.length ? g.captura.map((c) => esc(c.nome)).join(', ') : 'nenhum meio (só por afinidade)') + '</div></div>';
+    h += '<h2>A build no jogo</h2><div class="cartao fino lista-opcoes">';
+    const r = contextoDoJogo(ui.jogo, dados).r;
+    const mapa = dados.jogo.efeitos.opcoes;
+    const cats = dados.jogo.efeitos.categorias || {};
+    for (const [id, q] of Object.entries(r.posse)) {
+      if (!(q > 0) || id.startsWith('intensity/')) continue;
+      const op = Object.values(dados.categorias).flatMap((c) => c.opcoes).find((o) => o.id === id);
+      const def = mapa[id] || cats[id.split('/')[0]];
+      h += '<div class="item"><b>' + esc(op ? op.nome : id) + '</b>' + (q > 1 ? ' x' + q : '') + '<div class="' + (def && def.descricao ? 'sub' : 'apagado') + '">' + esc(def && def.descricao ? def.descricao : 'Sem efeito de jogo ainda; vale para as situações.') + '</div></div>';
+    }
+    h += '</div>';
+    const rels = Object.values(ui.jogo.relacoes).filter((x) => !x.capturada).sort((a, b) => b.afinidade - a.afinidade);
+    if (rels.length) {
+      h += '<h2>Conhecidos</h2>';
+      for (const x of rels.slice(0, 30)) h += '<div class="cartao fino"><div class="linha entre"><span>' + esc(x.nome) + ' <span class="chip tier">T' + esc(x.tier) + '</span></span><span class="apagado">' + esc(x.obra) + '</span></div><div class="barra afinidade" style="margin-top:6px"><i style="width:' + x.afinidade + '%"></i></div><div class="apagado">Afinidade ' + x.afinidade + '/100 · ' + x.encontros + ' encontro(s)</div></div>';
+    }
+    return h;
+  }
+
+  // -------------------------------------------------------------------------
+  // Loja
+
+  function telaLoja() {
+    const L = ui.loja;
+    const b = resumoDaBase(ui.jogo, dados);
+    let h = '<h1>Loja da Company</h1><p class="sub">O preço sai do motor do Builder, com descontos e requisitos. Saldo: <span class="creditos">' + b.creditos + '</span></p>';
+    h += '<div class="grade2"><select id="loja-cat">' + categoriasDaLoja(dados).map((c) => '<option value="' + esc(c.id) + '"' + (c.id === L.cat ? ' selected' : '') + '>' + esc(c.titulo) + '</option>').join('') + '<option value="pessoas"' + (L.cat === 'pessoas' ? ' selected' : '') + '>Pessoas</option></select>' +
+      '<input type="search" id="loja-busca" placeholder="Buscar" value="' + esc(L.cat === 'pessoas' ? L.pessoas : L.busca) + '"></div>';
+    if (L.cat === 'pessoas') return h + listaDePessoas();
+    const ops = opcoesDaLoja(ui.jogo, dados, L.cat, L.busca);
+    h += '<div class="cartao fino lista-opcoes">';
+    if (!ops.length) h += '<p class="apagado">Nada encontrado.</p>';
+    for (const o of ops) {
+      const aberto = L.sel === o.id;
+      h += '<div class="item"><div class="linha entre"><b>' + esc(o.nome) + '</b><span class="preco">' + (o.precoDeLista == null ? '—' : o.precoDeLista) + '</span></div>' +
+        '<div class="apagado">' + (o.possui ? 'Tem ' + o.possui + (o.max > 1 ? ' de ' + o.max : '') + ' · ' : '') + esc(o.efeitoNoJogo || 'Sem efeito de jogo ainda') + '</div>';
+      if (aberto) {
+        h += '<p class="sub" style="margin-top:6px">' + esc(o.resumo) + '</p>';
+        if (o.escolha) {
+          const lista = o.escolha.opcoes || [];
+          h += '<label class="rotulo">' + esc(o.escolha.rotulo || 'Escolha') + '</label>' +
+            (lista.length ? '<select id="loja-escolha"><option value="">—</option>' + lista.map((a) => '<option' + (L.escolha === a.valor ? ' selected' : '') + '>' + esc(a.valor) + '</option>').join('') + '</select>' : '<input type="text" id="loja-escolha" value="' + esc(L.escolha) + '">');
+        }
+        const s = L.simulacao;
+        if (s) {
+          h += '<p style="margin-top:8px">' + (s.pode ? 'Custa <span class="preco">' + s.custo + '</span>; sobram ' + s.saldoDepois + '.' : '<span class="erro">' + esc(s.erros.length ? s.erros.join(' ') : 'Créditos insuficientes (faltam ' + -s.saldoDepois + ').') + '</span>') + '</p>';
+        }
+        h += '<div class="linha" style="margin-top:6px"><button class="pequeno" data-acao="ver-preco" data-id="' + esc(o.id) + '">Ver preço</button><button class="pequeno principal" data-acao="comprar" data-id="' + esc(o.id) + '"' + (s && s.pode ? '' : ' disabled') + '>Comprar</button><button class="pequeno" data-acao="fechar-opcao">Fechar</button></div>';
+      } else if (!o.esgotada) {
+        h += '<button class="pequeno" style="margin-top:6px" data-acao="abrir-opcao" data-id="' + esc(o.id) + '">Detalhes</button>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function listaDePessoas() {
+    const L = ui.loja;
+    const lista = buscarPessoas(ui.jogo, dados, L.pessoas);
+    let h = '<p class="apagado" style="margin-top:8px">Busque pelo nome ou pela obra (pelo menos 2 letras). Comprar uma pessoa custa o preço do tier.</p><div class="cartao fino lista-opcoes">';
+    if (!lista.length) h += '<p class="apagado">Nada para mostrar.</p>';
+    lista.forEach((p, i) => {
+      const sel = L.pessoaSel && L.pessoaSel.i === i;
+      h += '<div class="item"><div class="linha entre"><span><b>' + esc(p.nome) + '</b> <span class="chip tier">T' + p.tier + '</span></span><span class="preco">' + (p.preco == null ? '—' : p.preco) + '</span></div><div class="apagado">' + esc(p.sub || p.obra) + '</div>';
+      if (p.naBuild) h += '<div class="apagado">Já está na build.</div>';
+      else if (sel) {
+        const s = L.pessoaSel.sim;
+        h += '<p>' + (s.pode ? 'Custa <span class="preco">' + s.custo + '</span>; sobram ' + s.saldoDepois + '.' : '<span class="erro">' + esc(s.erros.join(' ')) + '</span>') + '</p>' +
+          '<div class="linha"><button class="pequeno principal" data-acao="comprar-pessoa" data-i="' + i + '"' + (s.pode ? '' : ' disabled') + '>Comprar</button></div>';
+      } else h += '<button class="pequeno" style="margin-top:6px" data-acao="ver-pessoa" data-i="' + i + '">Ver preço</button>';
+      h += '</div>';
+    });
+    return h + '</div>';
+  }
+
+  // -------------------------------------------------------------------------
+  // Missões, diário, mais
+
+  function telaMissoes() {
+    const ofertas = ofertasDeMissao(ui.jogo, dados);
+    const ativas = ui.jogo.missoes.filter((m) => m.situacao === 'andamento');
+    let h = '<h1>Missões da Company</h1>';
+    h += '<h2>Em andamento</h2>';
+    if (!ativas.length) h += '<p class="apagado">Nenhuma.</p>';
+    for (const m of ativas) {
+      h += '<div class="cartao"><div class="linha entre"><b>' + esc(m.titulo) + '</b><span class="preco">' + m.recompensa + '</span></div><div class="apagado">' + esc(m.escopo) + ' · ' + esc(m.categoria) + ' · ' + esc(m.local) + ' · até o dia ' + m.prazo + '</div>' +
+        m.descricao.map((p) => '<p class="sub" style="margin-top:6px">' + esc(p) + '</p>').join('') +
+        '<ul>' + m.objetivos.map((o) => '<li>' + esc(descreverObjetivo(o, ui.jogo)) + '</li>').join('') + '</ul>' +
+        '<button class="pequeno perigo" data-acao="desistir" data-id="' + esc(m.id) + '">Desistir</button></div>';
+    }
+    h += '<h2>No app</h2>';
+    if (!ofertas.length) h += '<p class="apagado">Nenhuma oferta agora. Volte em outro dia.</p>';
+    for (const m of ofertas) {
+      h += '<div class="cartao"><div class="linha entre"><b>' + esc(m.titulo) + '</b><span class="preco">' + m.recompensa + '</span></div><div class="apagado">' + esc(m.escopo) + ' · ' + esc(m.categoria) + ' · ' + m.prazoDias + ' dias</div>' +
+        m.descricao.map((p) => '<p class="sub" style="margin-top:6px">' + esc(p) + '</p>').join('') +
+        '<ul>' + m.objetivos.map((o) => '<li>' + esc(o.descricao || o.tipo) + ' (' + (o.quantidade || 1) + ')</li>').join('') + '</ul>' +
+        '<button class="pequeno principal" data-acao="aceitar" data-id="' + esc(m.id) + '">Aceitar</button></div>';
+    }
+    const fim = ui.jogo.missoes.filter((m) => m.situacao !== 'andamento');
+    if (fim.length) h += '<h2>Histórico</h2>' + fim.slice().reverse().map((m) => '<div class="cartao fino linha entre"><span>' + esc(m.titulo) + '</span><span class="' + (m.situacao === 'concluida' ? 'ok' : 'erro') + '">' + (m.situacao === 'concluida' ? '+' + m.recompensa : 'falhou') + '</span></div>').join('');
+    return h;
+  }
+
+  function telaDiario() {
+    let h = '<h1>Diário</h1>';
+    let dia = null;
+    for (const e of ui.jogo.diario.slice().reverse()) {
+      if (e.dia !== dia) {
+        if (dia !== null) h += '</div>';
+        h += '<h3>Dia ' + e.dia + '</h3><div class="cartao fino">';
+        dia = e.dia;
+      }
+      h += '<p>' + esc(e.texto) + '</p>';
+    }
+    if (dia !== null) h += '</div>';
+    return h;
+  }
+
+  function telaMais() {
+    const e = ui.jogo.estatisticas;
+    let h = '<h1>Mais</h1>';
+    h += '<div class="cartao"><h3>Levar a build para o Builder</h3><p class="sub">O texto completo, com capturas, vendas, missões, compras e mundos novos. Cole no Builder para ver tudo no Caderno.</p>' +
+      '<button data-acao="exportar">Gerar texto da build</button>' +
+      (ui.exportado ? '<textarea readonly id="exportado" style="margin-top:8px">' + esc(ui.exportado) + '</textarea><button class="pequeno" data-acao="copiar" data-alvo="exportado">Copiar</button>' : '') + '</div>';
+    h += '<div class="cartao"><h3>Levar a partida para outro aparelho</h3><p class="sub">Um código com a partida inteira. Cole na tela inicial do outro aparelho.</p>' +
+      '<button data-acao="gerar-codigo">Gerar código da partida</button>' +
+      (ui.codigo ? '<textarea readonly id="codigo" style="margin-top:8px;min-height:90px">' + esc(ui.codigo) + '</textarea><button class="pequeno" data-acao="copiar" data-alvo="codigo">Copiar</button>' : '') + '</div>';
+    h += '<div class="cartao"><h3>Números</h3><p class="sub">' + e.situacoes + ' situações · ' + e.lutas + ' lutas (' + e.vitorias + ' vitórias, ' + e.derrotas + ' derrotas) · ' + e.capturas + ' capturas</p></div>';
+    h += '<div class="cartao"><button class="largo" data-acao="sair">Voltar para o início</button><p class="apagado" style="margin-top:8px">A partida fica gravada neste navegador.</p></div>';
+    h += '<p class="apagado">Waifu Catalog RPG v' + esc(VERSAO_JOGO) + '. Projeto de fã, sem ligação oficial com o Waifu Catalog. Regras do Main Sourcebook; dados do Waifu Catalog Builder.</p>';
+    return h;
+  }
+
+  // -------------------------------------------------------------------------
+  // Desenhar
+
+  function desenhar() {
+    desenharTopo();
+    desenharAbas();
+    let h;
+    if (!ui.jogo) h = telaInicio();
+    else if (ui.tela === 'sequito') h = telaSequito();
+    else if (ui.tela === 'loja') h = telaLoja();
+    else if (ui.tela === 'missoes') h = telaMissoes();
+    else if (ui.tela === 'diario') h = telaDiario();
+    else if (ui.tela === 'mais') h = telaMais();
+    else h = telaJogo();
+    el.tela.innerHTML = h;
+  }
+
+  function depoisDaAcao({ topo = true } = {}) {
+    gravar();
+    desenhar();
+    if (topo) window.scrollTo({ top: 0 });
+  }
+
+  // -------------------------------------------------------------------------
+  // Ações
+
+  function comecarComEstado(estado) {
+    ui.jogo = novaPartida(estado, dados, { semente: (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0 });
+    ui.leitura = null;
+    ui.tela = 'jogo';
+    ui.msgsBase = ['A jornada começa. Explore para encontrar situações, pessoas e missões.'];
+    depoisDaAcao();
+  }
+
+  function agirNoCombate(acao, alvo) {
+    ui.selecao = null;
+    acaoNoCombate(ui.jogo, dados, { acao, alvo });
+    depoisDaAcao({ topo: false });
+  }
+
+  const ACOES = {
+    async 'ler-build'() {
+      const t = doc.getElementById('build').value;
+      try {
+        ui.leitura = { ...(await lerBuild(t, dados)), texto: t };
+        desenhar();
+      } catch (e) {
+        erro(e);
+      }
+    },
+    async exemplo(d) {
+      const x = (dados.exemplos || []).find((y) => y.id === d.id);
+      if (!x) return;
+      try {
+        ui.leitura = { ...(await lerBuild(x.texto, dados)), texto: x.texto };
+        desenhar();
+      } catch (e) {
+        erro(e);
+      }
+    },
+    'trocar-build'() {
+      ui.leitura = null;
+      desenhar();
+    },
+    comecar() {
+      comecarComEstado(ui.leitura.estado);
+    },
+    abrir(d) {
+      try {
+        ui.jogo = abrirPartidaGuardada(armazem, d.id);
+        ui.tela = 'jogo';
+        ui.msgsBase = [];
+        desenhar();
+      } catch (e) {
+        erro(e);
+      }
+    },
+    apagar(d) {
+      if (!window.confirm('Apagar esta partida? Não dá para desfazer.')) return;
+      apagarPartida(armazem, d.id);
+      desenhar();
+    },
+    async 'abrir-codigo'() {
+      const t = doc.getElementById('codigo-partida').value;
+      try {
+        if (!pareceCodigoDaPartida(t)) throw new ErroDaPartida('Isso não é um código de partida: ele começa com WCRPG1.');
+        ui.jogo = await lerCodigoDaPartida(t);
+        ui.tela = 'jogo';
+        ui.msgsBase = ['Partida aberta a partir do código.'];
+        depoisDaAcao();
+      } catch (e) {
+        erro(e);
+      }
+    },
+    explorar() {
+      ui.msgsBase = [];
+      explorar(ui.jogo, dados);
+      depoisDaAcao();
+    },
+    descansar() {
+      ui.msgsBase = descansar(ui.jogo, dados);
+      depoisDaAcao();
+    },
+    escolher(d) {
+      escolherNaCena(ui.jogo, dados, Number(d.i));
+      depoisDaAcao();
+    },
+    continuar() {
+      const r = continuar(ui.jogo, dados);
+      ui.msgsBase = r && r.tipo === 'base' ? r.mensagens : [];
+      ui.selecao = null;
+      depoisDaAcao();
+    },
+    agir(d) {
+      const comb = ui.jogo.cena.combate;
+      const ator = atorAtual(comb);
+      const a = acoesDoAtor(comb, ator, dados).find((x) => x.id === d.id);
+      if (!a || !a.pronta) return;
+      if (a.alvo === 'inimigo') {
+        const alvos = comb.combatentes.filter((x) => x.lado === 'inimigos' && !x.fora && !x.capturado && (a.id !== 'capturar' || x.capturavel));
+        if (alvos.length === 1) return agirNoCombate(a.id, alvos[0].id);
+        ui.selecao = { acao: a.id, alvo: 'inimigo' };
+        return desenhar();
+      }
+      if (a.alvo === 'aliado') {
+        ui.selecao = { acao: a.id, alvo: 'aliado' };
+        return desenhar();
+      }
+      agirNoCombate(a.id, ator.id);
+    },
+    alvo(d) {
+      if (!ui.selecao) return;
+      agirNoCombate(ui.selecao.acao, d.id);
+    },
+    'cancelar-alvo'() {
+      ui.selecao = null;
+      desenhar();
+    },
+    automatico() {
+      ui.selecao = null;
+      combateAutomatico(ui.jogo, dados);
+      depoisDaAcao();
+    },
+    viajar(d) {
+      const destino = viajarPeloPortal(ui.jogo, dados, Number(d.i));
+      ui.msgsBase = destino ? ['O grupo atravessa para ' + destino.mundo + (destino.condicao ? ' (' + destino.condicao + ')' : '') + '.'] : [];
+      depoisDaAcao();
+    },
+    ficar() {
+      ficarNoMundo(ui.jogo);
+      ui.msgsBase = ['O portal se fecha.'];
+      depoisDaAcao();
+    },
+    ativo(d) {
+      if (!alternarAtivo(ui.jogo, dados, d.id)) avisar('Já há 4 membros lutando. Tire alguém antes.');
+      depoisDaAcao({ topo: false });
+    },
+    vender(d) {
+      const m = resumoDaBase(ui.jogo, dados).membros.find((x) => x.chave === d.id);
+      if (!m || !window.confirm('Vender ' + m.nome + ' para a Company? Ela sai do séquito.')) return;
+      const r = venderMembro(ui.jogo, dados, d.id);
+      avisar(r.ok ? 'Venda feita: ' + m.nome + ' (+' + r.ganho + ' créditos).' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    'abrir-opcao'(d) {
+      ui.loja.sel = d.id;
+      ui.loja.simulacao = null;
+      ui.loja.escolha = '';
+      desenhar();
+    },
+    'fechar-opcao'() {
+      ui.loja.sel = null;
+      ui.loja.simulacao = null;
+      desenhar();
+    },
+    'ver-preco'(d) {
+      const e = doc.getElementById('loja-escolha');
+      ui.loja.escolha = e ? e.value : '';
+      ui.loja.simulacao = precoNaLoja(ui.jogo, dados, d.id, ui.loja.escolha || undefined);
+      desenhar();
+    },
+    comprar(d) {
+      const r = comprarNaLoja(ui.jogo, dados, d.id, ui.loja.escolha || undefined);
+      avisar(r.ok ? 'Comprado por ' + r.custo + ' créditos.' : 'Não deu para comprar.');
+      ui.loja.sel = null;
+      ui.loja.simulacao = null;
+      depoisDaAcao({ topo: false });
+    },
+    'ver-pessoa'(d) {
+      const p = buscarPessoas(ui.jogo, dados, ui.loja.pessoas)[Number(d.i)];
+      ui.loja.pessoaSel = { i: Number(d.i), p, sim: precoDePessoa(ui.jogo, dados, p) };
+      desenhar();
+    },
+    'comprar-pessoa'() {
+      const s = ui.loja.pessoaSel;
+      if (!s) return;
+      const r = comprarPessoaDoBanco(ui.jogo, dados, s.p);
+      avisar(r.ok ? s.p.nome + ' chega pela entrega da Company.' : 'Não deu para comprar.');
+      ui.loja.pessoaSel = null;
+      depoisDaAcao({ topo: false });
+    },
+    aceitar(d) {
+      const r = aceitarOferta(ui.jogo, d.id);
+      avisar(r.ok ? 'Missão aceita.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    desistir(d) {
+      if (!window.confirm('Desistir desta missão? Ela conta como falha.')) return;
+      desistirDaMissao(ui.jogo, d.id);
+      depoisDaAcao({ topo: false });
+    },
+    exportar() {
+      ui.exportado = exportarBuild(ui.jogo, dados);
+      desenhar();
+    },
+    async 'gerar-codigo'() {
+      ui.codigo = await codigoDaPartida(ui.jogo);
+      desenhar();
+    },
+    async copiar(d) {
+      const t = doc.getElementById(d.alvo);
+      if (!t) return;
+      try {
+        await navigator.clipboard.writeText(t.value);
+        avisar('Copiado.');
+      } catch (e) {
+        t.select();
+        avisar('Selecionado: copie com o menu do aparelho.');
+      }
+    },
+    sair() {
+      gravar();
+      ui.jogo = null;
+      ui.tela = 'inicio';
+      ui.exportado = '';
+      ui.codigo = '';
+      desenhar();
+    },
+  };
+
+  el.tela.addEventListener('click', async (ev) => {
+    const b = ev.target.closest('[data-acao]');
+    if (!b || b.disabled) return;
+    const f = ACOES[b.dataset.acao];
+    if (!f) return;
+    try {
+      await f({ ...b.dataset });
+    } catch (e) {
+      erro(e);
+      desenhar();
+    }
+  });
+
+  el.tela.addEventListener('change', (ev) => {
+    if (ev.target.id === 'loja-cat') {
+      ui.loja.cat = ev.target.value;
+      ui.loja.sel = null;
+      ui.loja.simulacao = null;
+      ui.loja.pessoaSel = null;
+      desenhar();
+    }
+  });
+
+  let buscaTimer = null;
+  el.tela.addEventListener('input', (ev) => {
+    if (ev.target.id !== 'loja-busca') return;
+    const v = ev.target.value;
+    clearTimeout(buscaTimer);
+    buscaTimer = setTimeout(() => {
+      if (ui.loja.cat === 'pessoas') {
+        ui.loja.pessoas = v;
+        ui.loja.pessoaSel = null;
+      } else ui.loja.busca = v;
+      desenhar();
+      const campo = doc.getElementById('loja-busca');
+      if (campo) {
+        campo.focus();
+        campo.setSelectionRange(campo.value.length, campo.value.length);
+      }
+    }, 250);
+  });
+
+  el.abas.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-aba]');
+    if (!b) return;
+    ui.tela = b.dataset.aba;
+    ui.exportado = '';
+    ui.codigo = '';
+    desenhar();
+    window.scrollTo({ top: 0 });
+  });
+
+  // Abre direto a última partida, se houver.
+  const ultima = ultimaPartida(armazem);
+  if (ultima) {
+    try {
+      ui.jogo = abrirPartidaGuardada(armazem, ultima);
+      ui.tela = 'jogo';
+    } catch (e) {
+      ui.jogo = null;
+    }
+  }
+  desenhar();
+  return ui;
+}

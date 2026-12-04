@@ -1,0 +1,186 @@
+{
+  "_sobre": "Habilidades de combate. Campos em docs/efeitos.md#ações. alvo: inimigo | inimigos | aliado | aliados | proprio. dano: múltiplo do ataque normal. tag: a Defense que protege (sigla).",
+  "acoes": {
+    "veneno": {
+      "nome": "Veneno",
+      "descricao": "Golpe que envenena: o alvo perde vida a cada vez dele.",
+      "alvo": "inimigo",
+      "recarga": 3,
+      "dano": 0.6,
+      "estado": { "id": "veneno", "turnos": 3 },
+      "tag": "st"
+    },
+    "furia-selvagem": {
+      "nome": "Fúria selvagem",
+      "descricao": "Um ataque bruto e instintivo, mais forte que o normal.",
+      "alvo": "inimigo",
+      "recarga": 3,
+      "dano": 1.5
+    },
+    "furia-elemental": {
+      "nome": "Fúria elemental",
+      "descricao": "Fogo, gelo, raio ou tempestade em todos os inimigos.",
+      "alvo": "inimigos",
+      "recarga": 3,
+      "dano": 0.6,
+      "tag": "hz"
+    },
+    "matilha": {
+      "nome": "Chamado das feras",
+      "descricao": "Bichos e criaturas atacam todos os inimigos.",
+      "alvo": "inimigos",
+      "recarga": 3,
+      "dano": 0.5,
+      "tag": "mt"
+    },
+    "sangue-frio": {
+      "nome": "Sangue-frio",
+      "descricao": "Acalma o grupo: tira os estados ruins de todos os aliados.",
+      "alvo": "aliados",
+      "recarga": 4,
+      "limpar": true
+    },
+    "tentacao": {
+      "nome": "Tentação",
+      "descricao": "Um vício oferecido na hora certa: o alvo fica enfraquecido.",
+      "alvo": "inimigo",
+      "recarga": 3,
+      "estado": { "id": "enfraquecido", "turnos": 3 },
+      "tag": "ml"
+    },
+    "encanto": {
+      "nome": "Encanto",
+      "descricao": "Controle mental: o alvo perde a próxima vez.",
+      "alvo": "inimigo",
+      "recarga": 3,
+      "estado": { "id": "atordoado", "turnos": 1 },
+      "tag": "ps"
+    },
+    "possuir": {
+      "nome": "Possessão",
+      "descricao": "Toma o corpo do alvo por um instante: ele ataca um aliado.",
+      "alvo": "inimigo",
+      "recarga": 4,
+      "estado": { "id": "confuso", "turnos": 1 },
+      "tag": "bj"
+    },
+    "drenar": {
+      "nome": "Drenar",
+      "descricao": "Tira vida do alvo e recupera metade do dano.",
+      "alvo": "inimigo",
+      "recarga": 2,
+      "dano": 1.0,
+      "dreno": 0.5,
+      "tag": "dr"
+    },
+    "golpe-fatal": {
+      "nome": "Golpe fatal",
+      "descricao": "Contra um alvo abaixo da metade da vida, pode derrubar de uma vez.",
+      "alvo": "inimigo",
+      "recarga": 5,
+      "dano": 0.8,
+      "fatal": 0.25,
+      "tag": "id"
+    },
+    "transformar": {
+      "nome": "Transformação",
+      "descricao": "Muda o corpo do alvo: ele fica enfraquecido.",
+      "alvo": "inimigo",
+      "recarga": 4,
+      "estado": { "id": "enfraquecido", "turnos": 2 },
+      "tag": "pl"
+    },
+    "distorcao": {
+      "nome": "Distorção",
+      "descricao": "O espaço em volta dos inimigos se dobra: todos ficam azarados.",
+      "alvo": "inimigos",
+      "recarga": 4,
+      "estado": { "id": "azar", "turnos": 2 }
+    },
+    "corromper": {
+      "nome": "Corrupção",
+      "descricao": "Contamina o alvo: dano e defesa reduzida.",
+      "alvo": "inimigo",
+      "recarga": 3,
+      "dano": 0.5,
+      "estado": { "id": "vulneravel", "turnos": 3 },
+      "tag": "cr"
+    },
+    "analise": {
+      "nome": "Análise",
+      "descricao": "Estuda o inimigo: o próximo ataque não erra e causa mais dano.",
+      "alvo": "proprio",
+      "recarga": 3,
+      "estado": { "id": "concentrado", "turnos": 2 }
+    },
+    "videncia": {
+      "nome": "Vidência",
+      "descricao": "Vê os golpes antes de virem: fica esquivo por duas vezes.",
+      "alvo": "proprio",
+      "recarga": 4,
+      "estado": { "id": "esquiva", "turnos": 2 }
+    },
+    "azar": {
+      "nome": "Mau agouro",
+      "descricao": "Mexe com o destino do alvo: ele erra mais.",
+      "alvo": "inimigo",
+      "recarga": 3,
+      "estado": { "id": "azar", "turnos": 3 },
+      "tag": "fm"
+    },
+    "parar-o-tempo": {
+      "nome": "Parar o tempo",
+      "descricao": "O tempo para para os inimigos: todos perdem a próxima vez.",
+      "alvo": "inimigos",
+      "recarga": 5,
+      "estado": { "id": "atordoado", "turnos": 1 },
+      "tag": "tm"
+    },
+    "sopro-de-dragao": {
+      "nome": "Sopro de dragão",
+      "descricao": "Um sopro elemental em todos os inimigos.",
+      "alvo": "inimigos",
+      "recarga": 3,
+      "dano": 0.9,
+      "tag": "hz"
+    },
+    "glamour": {
+      "nome": "Glamour",
+      "descricao": "A aura feérica amplifica o medo dos inimigos: todos ficam azarados.",
+      "alvo": "inimigos",
+      "recarga": 4,
+      "estado": { "id": "azar", "turnos": 2 },
+      "tag": "ps"
+    },
+    "autorreparo": {
+      "nome": "Autorreparo",
+      "descricao": "Recupera um quarto da vida.",
+      "alvo": "proprio",
+      "recarga": 4,
+      "cura": 0.25
+    },
+    "besta-sagrada": {
+      "nome": "Besta sagrada",
+      "descricao": "A besta do Domain ataca com força.",
+      "alvo": "inimigo",
+      "recarga": 3,
+      "dano": 1.3
+    },
+    "onda-psiquica": {
+      "nome": "Onda psíquica",
+      "descricao": "Um golpe mental: dano e o alvo perde a próxima vez.",
+      "alvo": "inimigo",
+      "recarga": 4,
+      "dano": 0.5,
+      "estado": { "id": "atordoado", "turnos": 1 },
+      "tag": "ps"
+    },
+    "cura-de-campo": {
+      "nome": "Primeiros socorros",
+      "descricao": "Cuida de um aliado: recupera um quinto da vida dele.",
+      "alvo": "aliado",
+      "recarga": 3,
+      "cura": 0.2
+    }
+  }
+}

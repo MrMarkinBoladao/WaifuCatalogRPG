@@ -1,0 +1,105 @@
+{
+  "_sobre": "Situações de Fairy Tail. Exemplo de como escrever por obra, com personagem fixo e com sorteio do banco.",
+  "comum": { "quando": { "obra": "Fairy Tail" } },
+  "situacoes": [
+    {
+      "id": "quadro-de-pedidos",
+      "titulo": "O quadro de pedidos",
+      "peso": 12,
+      "intervalo": 3,
+      "texto": ["Na guilda de Magnolia, o quadro de pedidos está lotado: monstros, escoltas, objetos perdidos, um pedido de ajuda com uma letra muito tremida. Os jewels pagos aqui o app da Company converte em créditos."],
+      "escolhas": [
+        {
+          "texto": "Pegar um pedido de caça",
+          "resultado": {
+            "texto": ["Um monstro anda atacando as plantações perto de Magnolia. Pagamento justo."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "monstro", "tier": "dr-1" }],
+                  "vitoria": { "texto": ["Trabalho feito. O cliente paga, e a guilda comemora como se a vitória fosse de todo mundo."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 6 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pegar um pedido de busca",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["O objeto estava onde ninguém pensou em olhar. Pagamento e elogios."], "efeitos": [{ "creditos": "dr + 3" }, { "xp": 6 }] },
+          "falha": { "texto": ["Três dias de busca e nada. O pedido volta para o quadro."], "efeitos": [{ "tempo": 1 }] }
+        },
+        {
+          "texto": "Aceitar o trabalho como missão da Company",
+          "resultado": { "texto": ["O app reconhece o pedido como oportunidade e o oficializa."], "efeitos": [{ "missao": "limpeza-da-area" }] }
+        }
+      ]
+    },
+    {
+      "id": "briga-na-guilda",
+      "titulo": "Briga na guilda",
+      "peso": 10,
+      "intervalo": 2,
+      "alvo": { "banco": { "tierMin": 4, "tierMax": "dr+1" } },
+      "texto": ["Uma cadeira voa, uma mesa vira, e de repente a guilda inteira está brigando — do jeito barulhento e quase carinhoso de Fairy Tail. {alvo} olha para {contractor} e estala os dedos."],
+      "escolhas": [
+        {
+          "texto": "Entrar na briga",
+          "resultado": {
+            "texto": ["Na Fairy Tail, é assim que se faz amigos."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["{alvo} ri, sentado no chão, e oferece a mão para um aperto."], "efeitos": [{ "afinidade": 18 }, { "xp": 6 }] },
+                  "derrota": { "texto": ["{alvo} vence, mas paga a bebida."], "efeitos": [{ "afinidade": 10 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ficar no balcão e assistir",
+          "resultado": { "texto": ["Do balcão, a vista é ótima. {alvo} acha graça na calma de {contractor}."], "efeitos": [{ "afinidade": 5 }, { "curar": 10 }] }
+        }
+      ]
+    },
+    {
+      "id": "titania",
+      "titulo": "Titania",
+      "peso": 8,
+      "intervalo": 4,
+      "alvo": { "nome": "Erza Scarlet", "obra": "Fairy Tail" },
+      "texto": ["{alvo} observa o grupo do outro lado do salão, de armadura, braços cruzados. Ela ouviu falar de {contractor} e quer ver com os próprios olhos."],
+      "escolhas": [
+        {
+          "texto": "Pedir um treino",
+          "quando": { "tem": "talents/martial-talent" },
+          "dica": "Martial Talent: Erza respeita quem leva a luta a sério.",
+          "teste": { "tipo": "combate", "dificuldade": 7 },
+          "sucesso": { "texto": ["Espada contra espada até o fim da tarde. {alvo} sorri pela primeira vez: \"Você aprende rápido.\""], "efeitos": [{ "afinidade": 25 }, { "xp": 15 }] },
+          "falha": { "texto": ["{alvo} vence todas as vezes, mas não deixa de notar o progresso."], "efeitos": [{ "afinidade": 12 }, { "xp": 10 }, { "dano": 15 }] }
+        },
+        {
+          "texto": "Oferecer um bolo de morango",
+          "resultado": { "texto": ["{alvo} hesita, cora e aceita. Há coisas que nem Titania recusa."], "efeitos": [{ "afinidade": 12 }] }
+        },
+        {
+          "texto": "Desafiar para um duelo",
+          "resultado": {
+            "texto": ["{alvo} troca de armadura sem dizer uma palavra."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["Pouca gente em Fiore pode dizer que venceu Titania. {alvo} aceita a derrota com respeito."], "efeitos": [{ "afinidade": 20 }, { "xp": 15 }] },
+                  "derrota": { "texto": ["{alvo} embainha a espada. \"Treine mais e volte.\""], "efeitos": [{ "afinidade": 5 }] }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+Contractor: ●●●●●
+Starting World: Touhou (Scarlet Mist Incident) [DR 7]
+Starting budget 225
+
+Intensity [5]
+Me and My Girlfriend(s) (PvE) 0
+Same-Day Shipping 0
+50%/50% -1
+Nah, I’d Win. +2
+Open Exploration -2
+Standard Bindings 0
+Only One Heritage +1
+Standard Demiplane 0
+Standard Defenses 0
+Close Enough 0
+Closer Than They Appear +1
+Standard Templates 0
+Standard Warranty 0
+Peril +2
+Manual Connection +1
+
+Origin
+Possess: Argento Vampir, tier 7 -100 [125]
+
+Bindings
+Seal of Approval free [125]
+
+Sanctuaries & Strongholds
+Pocket Space -5 [120]
+Pocket Apartment -10 [110]
+
+Talents
+Communication Talent -10 [100]
+
+Defenses
+Information Defense -20 [80]
+Destiny Defense -40 [40]
+
+Other Perks
+Memoria -5 [35]
+Body Tune-Up -5 [30]
+Everlasting Tune-Up -10 [20]
+
+Companions
+Kuzuha(T5)[buy] from The Reincarnated Vampire Wants an Afternoon Nap -20 [0]
+
+Final balance 0

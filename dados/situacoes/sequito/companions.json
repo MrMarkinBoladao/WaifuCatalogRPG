@@ -1,0 +1,86 @@
+{
+  "_sobre": "Situações movidas por quem está no séquito. O campo `companion` escolhe a companion da cena (filtro por tag, tier, obra ou nome), e {companion} no texto é ela.",
+  "situacoes": [
+    {
+      "id": "fogueira",
+      "titulo": "Conversa na fogueira",
+      "peso": 8,
+      "intervalo": 3,
+      "companion": {},
+      "texto": ["Noite, fogo baixo. {companion} senta perto de {contractor} e, sem aviso, começa a falar de casa — de {companion.obra}, das pessoas de lá, do que sente falta."],
+      "escolhas": [
+        {
+          "texto": "Ouvir com atenção",
+          "resultado": { "texto": ["Nem toda conversa precisa de resposta. {companion} termina mais leve, e o grupo inteiro dorme melhor."], "efeitos": [{ "curar": 25 }, { "xp": 4 }] }
+        },
+        {
+          "texto": "Contar da própria vida antes da Company",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": { "texto": ["{companion} ri nas horas certas e escuta em silêncio nas outras. Um laço que fica mais forte."], "efeitos": [{ "xp": 8 }, { "curar": 15 }] },
+          "falha": { "texto": ["A conversa morre num silêncio sem graça. Amanhã tem mais."], "efeitos": [{ "curar": 10 }] }
+        }
+      ]
+    },
+    {
+      "id": "leitura-de-intencoes",
+      "titulo": "{companion} percebe",
+      "intervalo": 4,
+      "companion": { "tag": ["ps", "sc", "di"] },
+      "texto": ["Num mercado movimentado, {companion} segura o braço de {contractor}: \"Aquele ali. Ele está mentindo para todo mundo, e vem atrás de nós.\""],
+      "escolhas": [
+        {
+          "texto": "Armar uma emboscada para ele",
+          "resultado": {
+            "texto": ["Graças a {companion}, desta vez é o séquito quem escolhe o terreno."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "assassino" }], "vitoria": { "texto": ["O assassino não vai contar a ninguém quem o mandou. Mas ele tinha uma bolsa cheia."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 8 }] } } }]
+          }
+        },
+        { "texto": "Sumir na multidão", "resultado": { "texto": ["O perseguidor perde a pista. Por enquanto."], "efeitos": [{ "xp": 4 }] } }
+      ]
+    },
+    {
+      "id": "treino-com-companion",
+      "titulo": "Treino com {companion}",
+      "intervalo": 3,
+      "companion": { "tierMin": 4 },
+      "texto": ["{companion} propõe uma luta de treino. \"Só para não enferrujar.\""],
+      "escolhas": [
+        {
+          "texto": "Aceitar",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Uma luta boa, das que ensinam. Todo o grupo para para assistir e aprende também."], "efeitos": [{ "xp": 14 }, { "dano": 10 }] },
+          "falha": { "texto": ["{companion} não pega leve. O grupo aprende — principalmente a doer."], "efeitos": [{ "xp": 8 }, { "dano": 20 }] }
+        },
+        { "texto": "Hoje não", "resultado": { "texto": ["{companion} dá de ombros e vai treinar por conta própria."] } }
+      ]
+    },
+    {
+      "id": "curandeira",
+      "titulo": "Cuidados",
+      "intervalo": 3,
+      "companion": { "tag": ["st", "dr"] },
+      "texto": ["{companion} entende de corpos — do que os faz adoecer e do que os faz sarar. Depois de dias difíceis, oferece cuidar de todo mundo."],
+      "escolhas": [
+        { "texto": "Aceitar", "resultado": { "texto": ["Ervas, compressas e uma paciência inesperada. O grupo acorda inteiro."], "efeitos": [{ "curar": 60 }] } },
+        { "texto": "Agradecer e recusar", "resultado": { "texto": ["{companion} guarda tudo de volta, sem insistir."] } }
+      ]
+    },
+    {
+      "id": "saudade-de-casa",
+      "titulo": "Um pedaço de casa",
+      "intervalo": 5,
+      "companion": {},
+      "quando": { "companion": { "min": 1 } },
+      "texto": ["Algo neste mundo lembra {companion.obra}: um cheiro, uma música, um jeito de falar. {companion} passa o resto do dia em silêncio."],
+      "escolhas": [
+        {
+          "texto": "Procurar aquele pedaço de casa juntos",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Um restaurante, uma praça, uma pessoa — o que for, é o bastante. {companion} volta a sorrir."], "efeitos": [{ "xp": 8 }, { "curar": 20 }] },
+          "falha": { "texto": ["Não era o que parecia. Mas a intenção conta, e {companion} sabe disso."], "efeitos": [{ "curar": 10 }] }
+        },
+        { "texto": "Dar espaço", "resultado": { "texto": ["Amanhã {companion} já está melhor."] } }
+      ]
+    }
+  ]
+}

@@ -1,1 +1,50 @@
-# WaifuCatalogRPG
+# Waifu Catalog RPG
+
+Um RPG de texto jogado no navegador em que **a sua build do Waifu Catalog é o personagem**. Cole a build do [Waifu Catalog Builder](https://github.com/MrMarkinBoladao/WaifuCatalogBuilder) e jogue com aquele contractor, aquele séquito, naquele mundo: explore, enfrente situações, lute, capture, cumpra missões da Company e compre perks novos. Tudo o que acontece volta para a build, e o jogo exporta o texto atualizado para abrir de novo no Builder.
+
+Não depende de LLM: toda situação, regra e texto está neste repositório.
+
+## Como jogar
+
+1. `npm run montar` gera `dist/index.html`. Abra no navegador (funciona offline, inclusive no celular).
+2. Cole a build: o texto completo do Builder (`WAIFU CATALOG BUILD`), o texto curto de "Copiar build" ou o código `WCB1.`. Ou use uma das builds de exemplo.
+3. Explore. A partida grava sozinha no navegador; em **Mais** dá para gerar o código da partida (para outro aparelho) e o texto da build atualizada (para o Builder).
+
+## O que o jogo faz com a build
+
+- **Tier** do contractor e de cada companion vira atributos (vida, ataque, defesa, velocidade, vontade), 1,5× por tier.
+- **Talents** dão bônus em testes e atributos; **Defenses** protegem o séquito dos poderes da tag certa; **Bindings** liberam a captura em combate; **Lures** aceleram a afinidade; raízes de **Heritage** dão habilidades.
+- As **tags** dos personagens (Mind, Body, Drain…) viram poderes em combate, para inimigos e para o séquito.
+- **Capturas, vendas, compras, missões e mundos novos** viram linhas da build, e o motor do Builder faz a conta: o jogo nunca recalcula preço por conta própria.
+- **Situações** são dados (`dados/situacoes/`), com condições sobre a build: duas builds veem jogos diferentes.
+
+Detalhes em [`docs/design.md`](docs/design.md).
+
+## Desenvolvimento
+
+Precisa de Node.js 22 ou mais novo. Não há nada para instalar.
+
+```sh
+npm test            # testes do motor, do combate, da partida, do conteúdo e da página
+npm run validar     # confere situações, missões, inimigos e efeitos
+npm run simular     # joga partidas inteiras ao acaso com as builds de testes/builds/
+npm run montar      # gera dist/index.html
+npm run atualizar-builder -- ../WaifuCatalogBuilder   # copia de novo o motor e os dados do Builder
+```
+
+| Pasta | O que tem |
+|---|---|
+| [`fonte/`](fonte/) | O jogo: motor puro (sem DOM) e a interface. |
+| [`dados/`](dados/) | O conteúdo: situações, missões, inimigos, efeitos das opções e das tags. |
+| [`docs/`](docs/) | [Design](docs/design.md), [como escrever situações](docs/situacoes.md), [efeitos](docs/efeitos.md). |
+| [`vendor/builder/`](vendor/builder/) | Cópia do Builder (motor, texto da build, dados, bancos). Não edite à mão. |
+| [`ferramentas/`](ferramentas/) | Montagem, validador, simulador, atualização do Builder. |
+| [`testes/`](testes/) | Testes e builds de exemplo. |
+
+## Escrever conteúdo
+
+O jeito de o jogo crescer é escrever situações. O formato, os valores de referência e um modelo para copiar estão em [`docs/situacoes.md`](docs/situacoes.md). Depois de escrever: `npm run validar`, `npm run simular` e `npm test`.
+
+## Aviso
+
+Projeto de fã, sem ligação oficial com o Waifu Catalog. As regras são do Main Sourcebook (SwiftRosenthal e equipe); os dados de opções, mundos e personagens vêm do Waifu Catalog Builder, que os tira da planilha oficial e do Waifu Catalog Interactive.

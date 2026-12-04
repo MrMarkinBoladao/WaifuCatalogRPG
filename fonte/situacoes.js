@@ -1,0 +1,359 @@
+// Situações: sorteio, escolhas, testes e efeitos. O formato dos dados está em
+// docs/situacoes.md; aqui só o motor que lê esses dados.
+//
+// A cena de situação fica em jogo.cena:
+//   { tipo: 'situacao', id, alvo, fase: 'escolha' | 'resultado', paragrafos, teste, mudancas, pendente }
+// `pendente` é o que vem depois do resultado: { tipo: 'combate', combate } ou { tipo: 'seguir', id }.
+import { avaliarCondicao, condicaoEspecifica, pessoaCombina } from './condicoes.js';
+import { membrosDaPartida, efeitosDoGrupo, curarGrupo, ferirGrupo, darExperiencia, bonusDeTeste } from './grupo.js';
+import { resultadoDaBuild, localAtual, acharNoBanco } from './leitura.js';
+import { paragrafos, variaveisDoTexto, calcularExpressao, trocarMarcadores } from './textos.js';
+import { sortearPorPeso, passouNaChance, sortearDaLista } from './sorte.js';
+import { TIPOS_DE_TESTE, chanceDoTeste, PESO_ESPECIFICA, tierComoNumero, MAX_DIARIO } from './regras.js';
+import { candidatosDoAlvo, sortearAlvo, alvoDoRegistro } from './inimigos.js';
+import { lancarCreditos, registrarCaptura, estaNaBuild } from './escrita.js';
+import { receberMissao, registrarEvento } from './missoes.js';
+import { abrirPortal } from './viagem.js';
+
+export function contextoDoJogo(jogo, dados, alvo = null) {
+  const r = resultadoDaBuild(jogo, dados);
+  return { jogo, dados, r, posse: r.posse, membros: membrosDaPartida(jogo, dados), local: localAtual(jogo.build), alvo };
+}
+
+export function anotar(jogo, texto) {
+  jogo.diario.push({ dia: jogo.dia, texto });
+  if (jogo.diario.length > MAX_DIARIO) jogo.diario.splice(0, jogo.diario.length - MAX_DIARIO);
+}
+
+function todasAsSituacoes(dados) {
+  return (dados.jogo && dados.jogo.situacoes) || [];
+}
+
+export function acharSituacao(dados, id) {
+  return todasAsSituacoes(dados).find((s) => s.id === id) || null;
+}
+
+export function variaveisDeExpressao(ctx) {
+  const contractor = ctx.membros.find((m) => m.ehContractor);
+  const tierAlvo = ctx.alvo ? tierComoNumero(ctx.alvo.tier) : ctx.local.dr;
+  return {
+    dr: ctx.local.dr,
+    intensity: ctx.r.resumo.intensity,
+    dia: ctx.jogo.dia,
+    tier: tierAlvo,
+    'alvo.tier': tierAlvo,
+    nivel: contractor ? contractor.nivel : 1,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Sorteio
+
+export function situacaoElegivel(sit, ctx) {
+  const jogo = ctx.jogo;
+  if (sit.unica && jogo.unicas[sit.id]) return false;
+  if (sit.encadeada) return false; // só aparece por `seguir`
+  const ultima = jogo.vistas[sit.id];
+  const intervalo = sit.intervalo != null ? sit.intervalo : 2;
+  if (ultima != null && jogo.dia - ultima < intervalo) return false;
+  if (!avaliarCondicao(sit.quando, ctx)) return false;
+  if (sit.alvo && !candidatosDoAlvo(sit.alvo, ctx, variaveisDeExpressao(ctx)).length) return false;
+  if (sit.companion && !companionsDaCena(sit.companion, ctx).length) return false;
+  return true;
+}
+
+// Companions ativas que servem para o campo `companion` da situação.
+function companionsDaCena(filtro, ctx) {
+  return ctx.membros.filter((m) => !m.ehContractor && m.ativo && pessoaCombina(m, filtro || {}));
+}
+
+export function pesoDaSituacao(sit, ctx, g) {
+  let p = sit.peso != null ? sit.peso : 10;
+  if (condicaoEspecifica(sit.quando)) p *= PESO_ESPECIFICA;
+  if (sit.alvo && g && g.exploracao.alvos) p *= 1 + g.exploracao.alvos / 100;
+  return p;
+}
+
+export function situacoesElegiveis(ctx) {
+  return todasAsSituacoes(ctx.dados).filter((s) => situacaoElegivel(s, ctx));
+}
+
+// Começa a situação. alvoFixo: o alvo que vem da situação anterior (em `seguir`).
+export function iniciarSituacao(ctx, sit, alvoFixo = null) {
+  const jogo = ctx.jogo;
+  let alvo = null;
+  const herda = alvoFixo && (!sit.alvo || sit.alvo.relacao);
+  if (herda) alvo = alvoFixo;
+  else if (sit.alvo) {
+    alvo = sortearAlvo(sit.alvo, ctx, variaveisDeExpressao(ctx));
+    if (!alvo) return null;
+  }
+  if (alvo) {
+    const rel = relacaoCom(jogo, alvo);
+    rel.encontros++;
+    rel.ultimoDia = jogo.dia;
+  }
+  let companion = null;
+  if (sit.companion) {
+    const lista = companionsDaCena(sit.companion, ctx);
+    if (!lista.length) return null;
+    const m = sortearDaLista(jogo.sorte, lista);
+    companion = { nome: m.nome, obra: m.obra, chave: m.chave };
+  }
+  jogo.vistas[sit.id] = jogo.dia;
+  if (sit.unica) jogo.unicas[sit.id] = true;
+  jogo.estatisticas.situacoes++;
+  const c = { ...ctx, alvo, companion };
+  const vars = variaveisDoTexto(c);
+  jogo.cena = {
+    tipo: 'situacao',
+    id: sit.id,
+    titulo: trocarMarcadores(sit.titulo, vars),
+    alvo,
+    companion,
+    fase: 'escolha',
+    paragrafos: paragrafos(sit.texto, vars),
+  };
+  return jogo.cena;
+}
+
+// Sorteia e começa uma situação. Sem nenhuma elegível, devolve null.
+export function sortearSituacao(ctx) {
+  const g = efeitosDoGrupo(ctx.jogo, ctx.dados);
+  const lista = situacoesElegiveis(ctx);
+  for (let tentativa = 0; tentativa < 5 && lista.length; tentativa++) {
+    const sit = sortearPorPeso(ctx.jogo.sorte, lista, (s) => pesoDaSituacao(s, ctx, g));
+    const cena = iniciarSituacao(ctx, sit);
+    if (cena) return cena;
+    lista.splice(lista.indexOf(sit), 1);
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Relações (afinidade com personagens do banco)
+
+export function relacaoCom(jogo, pessoa) {
+  if (!jogo.relacoes[pessoa.chave]) {
+    jogo.relacoes[pessoa.chave] = { nome: pessoa.nome, obra: pessoa.obra, tier: pessoa.tier, afinidade: 0, encontros: 0, ultimoDia: jogo.dia, capturada: false };
+  }
+  return jogo.relacoes[pessoa.chave];
+}
+
+// ---------------------------------------------------------------------------
+// Testes
+
+// Quem tenta e com que valor. Social e administrativo: o contractor. Os outros: o melhor ativo.
+export function quemTenta(ctx, tipo) {
+  const def = TIPOS_DE_TESTE[tipo];
+  if (!def) throw new Error('Tipo de teste desconhecido: ' + tipo);
+  const candidatos = def.quem === 'contractor' ? ctx.membros.filter((m) => m.ehContractor) : ctx.membros.filter((m) => m.ativo && m.pv > 0);
+  let melhor = null;
+  for (const m of candidatos.length ? candidatos : ctx.membros.filter((x) => x.ehContractor)) {
+    const base = def.base === 'tier' ? m.tierNum : def.base;
+    const valor = base + bonusDeTeste(m, tipo);
+    if (!melhor || valor > melhor.valor) melhor = { membro: m, valor };
+  }
+  return melhor;
+}
+
+export function infoDoTeste(ctx, teste) {
+  const dif = calcularExpressao(teste.dificuldade, variaveisDeExpressao(ctx));
+  const q = quemTenta(ctx, teste.tipo);
+  return { tipo: teste.tipo, nome: TIPOS_DE_TESTE[teste.tipo].nome, dificuldade: dif, membro: q.membro, valor: q.valor, chance: chanceDoTeste(q.valor, dif) };
+}
+
+// ---------------------------------------------------------------------------
+// Escolhas
+
+function contextoDaCena(ctx) {
+  const cena = ctx.jogo.cena;
+  if (!cena) return ctx;
+  return { ...ctx, alvo: cena.alvo || ctx.alvo || null, companion: cena.companion || ctx.companion || null };
+}
+
+export function escolhasDaCena(ctx) {
+  const cena = ctx.jogo.cena;
+  if (!cena || cena.tipo !== 'situacao' || cena.fase !== 'escolha') return [];
+  const sit = acharSituacao(ctx.dados, cena.id);
+  if (!sit) return [];
+  const c = contextoDaCena(ctx);
+  const vars = variaveisDoTexto(c);
+  const out = [];
+  sit.escolhas.forEach((e, indice) => {
+    if (!avaliarCondicao(e.quando, c)) return;
+    const item = { indice, texto: paragrafos(e.texto, vars).join(' ') };
+    if (e.teste) item.teste = infoDoTeste(c, e.teste);
+    if (e.dica) item.dica = paragrafos(e.dica, vars).join(' ');
+    out.push(item);
+  });
+  return out;
+}
+
+export function escolher(ctx, indice) {
+  const cena = ctx.jogo.cena;
+  const sit = acharSituacao(ctx.dados, cena.id);
+  const c = contextoDaCena(ctx);
+  const e = sit.escolhas[indice];
+  if (!e || !avaliarCondicao(e.quando, c)) throw new Error('Escolha indisponível.');
+  let ramo = e.resultado || {};
+  let teste = null;
+  if (e.teste) {
+    teste = infoDoTeste(c, e.teste);
+    teste.sucesso = passouNaChance(ctx.jogo.sorte, teste.chance);
+    ramo = (teste.sucesso ? e.sucesso : e.falha) || {};
+    const nomes = { [teste.membro.chave]: teste.membro.nome };
+    const niveis = darExperiencia(ctx.jogo, [teste.membro.chave], Math.max(1, Math.round(teste.dificuldade)) * (teste.sucesso ? 2 : 1), nomes);
+    const evs = registrarEvento(ctx.jogo, { tipo: 'teste', teste: teste.tipo, sucesso: teste.sucesso, local: c.local.mundo });
+    cena.extras = niveis.concat(mensagensDeEventos(ctx, evs));
+  } else cena.extras = [];
+  cena.escolha = paragrafos(e.texto, variaveisDoTexto(c)).join(' ');
+  if (teste) cena.teste = { nome: teste.nome, chance: teste.chance, sucesso: teste.sucesso, membro: teste.membro.nome };
+  aplicarRamo(c, ramo, { membro: teste ? teste.membro.nome : '' });
+  anotarResultado(ctx.jogo, cena);
+  return cena;
+}
+
+function anotarResultado(jogo, cena) {
+  const partes = [cena.titulo + ': ' + (cena.escolha || '')];
+  if (cena.teste) partes.push('(' + cena.teste.nome + ', ' + (cena.teste.sucesso ? 'sucesso' : 'falha') + ')');
+  if (cena.mudancas && cena.mudancas.length) partes.push('— ' + cena.mudancas.join('; '));
+  anotar(jogo, partes.join(' '));
+}
+
+// Aplica um ramo (sucesso, falha, resultado, vitória, derrota, fuga) na cena atual.
+export function aplicarRamo(ctx, ramo, extraTexto = {}) {
+  const cena = ctx.jogo.cena;
+  const vars = variaveisDoTexto(ctx, extraTexto);
+  cena.fase = 'resultado';
+  cena.paragrafos = paragrafos(ramo.texto, vars);
+  cena.mudancas = [];
+  cena.pendente = null;
+  for (const ef of ramo.efeitos || []) aplicarEfeito(ctx, ef, cena);
+  if (!cena.pendente && ramo.seguir) cena.pendente = { tipo: 'seguir', id: ramo.seguir };
+  if (cena.extras && cena.extras.length) {
+    cena.mudancas = cena.mudancas.concat(cena.extras);
+    cena.extras = [];
+  }
+  return cena;
+}
+
+export function mensagensDeEventos(ctx, evs) {
+  const msgs = [];
+  for (const ev of evs) {
+    if (ev.tipo === 'missao') {
+      const m = ev.missao;
+      msgs.push('Missão concluída: ' + m.titulo + ' (+' + m.recompensa + ' créditos).');
+      anotar(ctx.jogo, 'Missão concluída: ' + m.titulo + '.');
+      if (m.escopo !== 'quick') {
+        const g = efeitosDoGrupo(ctx.jogo, ctx.dados);
+        if (abrirPortal(ctx.jogo, ctx, g, 'missao')) msgs.push('A Company abre o caminho para um mundo novo.');
+      }
+    }
+  }
+  return msgs;
+}
+
+function pessoaDoEfeito(ctx, v) {
+  if (v && typeof v === 'object' && v.nome) {
+    const b = acharNoBanco(ctx.dados, v.nome, v.obra);
+    if (b) return alvoDoRegistro(b);
+    return { nome: v.nome, obra: v.obra || '', tier: v.tier || 1, tags: [], capturavel: true, chave: (v.nome + '|' + (v.obra || '')).toLowerCase() };
+  }
+  return ctx.alvo || null;
+}
+
+// Captura vinda de situação, de combate ou de afinidade. Devolve as mensagens.
+export function capturar(ctx, pessoa, como) {
+  if (!pessoa || estaNaBuild(ctx.jogo, pessoa.nome, pessoa.obra)) return [];
+  const r = registrarCaptura(ctx.jogo, ctx.dados, { nome: pessoa.nome, obra: pessoa.obra, tier: pessoa.tier });
+  if (!r.ok) return [r.motivo];
+  ctx.jogo.estatisticas.capturas++;
+  const msgs = [pessoa.nome + ' ' + como + ' e entra no séquito' + (r.ganho > 0 ? ' (+' + r.ganho + ' créditos de captura).' : '.')];
+  anotar(ctx.jogo, pessoa.nome + ' entrou no séquito (' + como + ').');
+  const evs = registrarEvento(ctx.jogo, { tipo: 'captura', tier: pessoa.tier, obra: pessoa.obra, local: ctx.local.mundo });
+  return msgs.concat(mensagensDeEventos(ctx, evs));
+}
+
+export const TIPOS_DE_EFEITO = ['creditos', 'curar', 'dano', 'xp', 'flag', 'tirarFlag', 'afinidade', 'capturar', 'combate', 'missao', 'tempo', 'portal', 'diario'];
+
+export function aplicarEfeito(ctx, ef, cena) {
+  const jogo = ctx.jogo;
+  const [tipo] = Object.keys(ef);
+  const v = ef[tipo];
+  const vars = variaveisDeExpressao(ctx);
+  const m = cena.mudancas;
+  switch (tipo) {
+    case 'creditos': {
+      const n = Math.round(calcularExpressao(v, vars));
+      lancarCreditos(jogo, cena.titulo || 'evento', n);
+      if (n) m.push((n > 0 ? '+' : '') + n + ' créditos.');
+      break;
+    }
+    case 'curar':
+      curarGrupo(jogo, ctx.dados, calcularExpressao(v, vars));
+      m.push('O grupo recupera vida.');
+      break;
+    case 'dano':
+      ferirGrupo(jogo, ctx.dados, calcularExpressao(v, vars));
+      m.push('O grupo sai ferido.');
+      break;
+    case 'xp': {
+      const ativos = ctx.membros.filter((x) => x.ativo);
+      const nomes = Object.fromEntries(ativos.map((x) => [x.chave, x.nome]));
+      const n = Math.round(calcularExpressao(v, vars));
+      m.push('+' + n + ' de experiência para quem estava lá.');
+      m.push(...darExperiencia(jogo, ativos.map((x) => x.chave), n, nomes));
+      break;
+    }
+    case 'flag': {
+      if (typeof v === 'string') jogo.flags[v] = Math.max(1, jogo.flags[v] || 0);
+      else if (v.somar != null) jogo.flags[v.nome] = (jogo.flags[v.nome] || 0) + v.somar;
+      else jogo.flags[v.nome] = v.valor != null ? v.valor : 1;
+      break;
+    }
+    case 'tirarFlag':
+      for (const f of Array.isArray(v) ? v : [v]) delete jogo.flags[f];
+      break;
+    case 'afinidade': {
+      const spec = typeof v === 'object' ? v : { valor: v };
+      const pessoa = pessoaDoEfeito(ctx, spec);
+      if (!pessoa || estaNaBuild(jogo, pessoa.nome, pessoa.obra)) break; // já é do séquito
+      const rel = relacaoCom(jogo, pessoa);
+      let delta = Math.round(calcularExpressao(spec.valor, vars));
+      if (delta > 0) delta += efeitosDoGrupo(jogo, ctx.dados).afinidade;
+      rel.afinidade = Math.max(0, Math.min(100, rel.afinidade + delta));
+      m.push('Afinidade com ' + pessoa.nome + ': ' + (delta >= 0 ? '+' : '') + delta + ' (' + rel.afinidade + '/100).');
+      if (rel.afinidade >= 100 && pessoa.capturavel && !rel.capturada) m.push(...capturar(ctx, pessoa, 'faz uma confissão sincera'));
+      break;
+    }
+    case 'capturar': {
+      const pessoa = pessoaDoEfeito(ctx, v === 'alvo' ? null : v);
+      if (pessoa && pessoa.capturavel !== false) m.push(...capturar(ctx, pessoa, 'aceita o vínculo'));
+      break;
+    }
+    case 'combate':
+      cena.pendente = { tipo: 'combate', combate: v };
+      break;
+    case 'missao': {
+      const g = efeitosDoGrupo(jogo, ctx.dados);
+      const mi = receberMissao(ctx, v, g.missao);
+      if (mi) m.push('Nova missão: ' + mi.titulo + ' (' + mi.recompensa + ' créditos).');
+      break;
+    }
+    case 'tempo':
+      jogo.diasPendentes = (jogo.diasPendentes || 0) + Math.max(0, Math.round(calcularExpressao(v, vars)));
+      m.push('O tempo passa.');
+      break;
+    case 'portal': {
+      const g = efeitosDoGrupo(jogo, ctx.dados);
+      if (abrirPortal(jogo, ctx, g, 'situacao')) m.push('Um caminho para outro mundo se abre.');
+      break;
+    }
+    case 'diario':
+      anotar(jogo, paragrafos(v, variaveisDoTexto(ctx)).join(' '));
+      break;
+    default:
+      throw new Error('Efeito desconhecido: ' + tipo);
+  }
+}

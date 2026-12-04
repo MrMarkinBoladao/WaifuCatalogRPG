@@ -1,0 +1,180 @@
+{
+  "_sobre": "Encontros com personagens do banco, da obra do mundo atual. É aqui que nasce a maior parte das capturas: por combate, ou por afinidade até a confissão sincera.",
+  "situacoes": [
+    {
+      "id": "encontro-casual",
+      "titulo": "Um rosto conhecido",
+      "peso": 14,
+      "intervalo": 0,
+      "alvo": { "banco": { "tierMin": "dr-3", "tierMax": "dr+1" } },
+      "texto": [
+        "{alvo} está ali, a poucos metros, como se tivesse saído direto de {alvo.sub}. O app da Company acende no bolso de {contractor}: tier {alvo.tier}."
+      ],
+      "escolhas": [
+        {
+          "texto": "Puxar conversa",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3" },
+          "sucesso": { "texto": ["A conversa flui melhor do que deveria entre desconhecidos. {alvo} até sorri antes de ir embora."], "efeitos": [{ "afinidade": 20 }] },
+          "falha": { "texto": ["{alvo} responde por educação e vai embora logo. Pelo menos agora conhece o rosto de {contractor}."], "efeitos": [{ "afinidade": 5 }] }
+        },
+        {
+          "texto": "Desafiar para uma luta",
+          "resultado": {
+            "texto": ["{alvo} aceita o desafio sem pensar duas vezes."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["{alvo} reconhece a derrota."], "efeitos": [{ "afinidade": 5 }] },
+                  "derrota": { "texto": ["{alvo} vence e vai embora sem olhar para trás."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Observar de longe",
+          "teste": { "tipo": "furtivo", "dificuldade": 3 },
+          "sucesso": { "texto": ["Algumas horas de observação ensinam muito sobre os hábitos de {alvo}. Da próxima vez, o grupo sabe por onde começar."], "efeitos": [{ "afinidade": 8 }, { "xp": 4 }] },
+          "falha": { "texto": ["{alvo} percebe que está sendo seguido e não gosta nada disso."], "efeitos": [{ "afinidade": -10 }] }
+        },
+        { "texto": "Deixar passar", "resultado": { "texto": ["Haverá outras chances."] } }
+      ]
+    },
+    {
+      "id": "alvo-em-apuros",
+      "titulo": "Cercado",
+      "peso": 10,
+      "alvo": { "banco": { "tierMin": 1, "tierMax": "dr" } },
+      "texto": ["Gritos adiante. {alvo} está cercado por inimigos demais para uma pessoa só."],
+      "escolhas": [
+        {
+          "texto": "Ajudar",
+          "resultado": {
+            "texto": ["O séquito entra na luta pelo lado de {alvo}."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "soldado", "quantidade": "2" }],
+                  "vitoria": { "texto": ["Os inimigos fogem. {alvo} olha para {contractor} de um jeito diferente agora."], "efeitos": [{ "afinidade": 35 }] },
+                  "derrota": { "texto": ["Nem o séquito deu conta. {alvo} escapa no meio da confusão, ao menos."], "efeitos": [{ "afinidade": 15 }] },
+                  "fuga": { "texto": ["O grupo recua e leva {alvo} junto."], "efeitos": [{ "afinidade": 20 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Criar uma distração para {alvo} escapar",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Um barulho no lugar certo, e os inimigos olham para o lado errado. {alvo} escapa e entende de onde veio a ajuda."], "efeitos": [{ "afinidade": 25 }, { "xp": 5 }] },
+          "falha": {
+            "texto": ["A distração chama atenção demais — para o grupo."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "soldado", "quantidade": "2" }], "vitoria": { "texto": ["No fim, a ajuda chegou do mesmo jeito."], "efeitos": [{ "afinidade": 25 }] } } }]
+          }
+        },
+        { "texto": "Não se meter", "resultado": { "texto": ["O grupo segue o caminho. Os gritos ficam para trás."] } }
+      ]
+    },
+    {
+      "id": "reencontro",
+      "titulo": "De novo, {alvo}",
+      "peso": 12,
+      "intervalo": 1,
+      "alvo": { "relacao": true },
+      "texto": ["{alvo} reconhece {contractor} de longe e, desta vez, é quem vem falar primeiro."],
+      "escolhas": [
+        {
+          "texto": "Conversar com calma",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/4" },
+          "sucesso": { "texto": ["Uma conversa longa, sobre tudo e nada. Quando {alvo} vai embora, promete voltar."], "efeitos": [{ "afinidade": 20 }] },
+          "falha": { "texto": ["Um assunto errado, um silêncio estranho. Nada grave."], "efeitos": [{ "afinidade": 5 }] }
+        },
+        {
+          "texto": "Treinar juntos",
+          "teste": { "tipo": "combate", "dificuldade": "alvo.tier" },
+          "sucesso": { "texto": ["Uma luta de treino, das boas. {alvo} sai impressionado."], "efeitos": [{ "afinidade": 15 }, { "xp": 10 }] },
+          "falha": { "texto": ["{alvo} vence o treino com folga, mas gostou de lutar."], "efeitos": [{ "afinidade": 10 }, { "xp": 6 }] }
+        },
+        {
+          "texto": "Ajudar no que {alvo} estiver fazendo",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["Mãos a mais fazem diferença. {alvo} agradece de verdade."], "efeitos": [{ "afinidade": 18 }, { "xp": 5 }] },
+          "falha": { "texto": ["A ajuda atrapalha um pouco, mas a intenção conta."], "efeitos": [{ "afinidade": 6 }] }
+        },
+        {
+          "texto": "Usar o vínculo da Company",
+          "quando": { "categoria": { "id": "bindings" }, "afinidade": { "min": 60 } },
+          "dica": "Com afinidade alta, a pessoa aceita o vínculo sem luta.",
+          "resultado": { "texto": ["{alvo} já confia em {contractor} o bastante para aceitar, de olhos abertos."], "efeitos": [{ "capturar": "alvo" }] }
+        }
+      ]
+    },
+    {
+      "id": "desafio",
+      "titulo": "Desafio",
+      "peso": 8,
+      "alvo": { "banco": { "tierMin": "dr-1", "tierMax": "dr+1" } },
+      "texto": ["{alvo} bloqueia o caminho. Ouviu falar do séquito e quer saber se a fama é merecida."],
+      "escolhas": [
+        {
+          "texto": "Aceitar a luta",
+          "resultado": {
+            "texto": ["Não há como recusar sem perder a cara."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["{alvo} cai de joelhos e ri. Faz tempo que ninguém vencia assim."], "efeitos": [{ "afinidade": 15 }, { "xp": 5 }] },
+                  "captura": { "texto": ["No fim da luta, {alvo} já não está do outro lado. O vínculo está feito, e a fama do séquito acaba de ganhar mais um motivo."], "efeitos": [{ "xp": 5 }] },
+                  "derrota": { "texto": ["{alvo} vence, ajuda o grupo a levantar e vai embora satisfeito."], "efeitos": [{ "afinidade": 5 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Recusar",
+          "resultado": { "texto": ["{alvo} dá de ombros, decepcionado."], "efeitos": [{ "afinidade": -5 }] }
+        },
+        {
+          "texto": "Propor outro tipo de disputa",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Uma corrida, uma aposta, um jogo de esperteza. {alvo} aceita, e o grupo ganha."], "efeitos": [{ "afinidade": 15 }, { "xp": 5 }] },
+          "falha": {
+            "texto": ["{alvo} não quer saber de jogo. Quer luta."],
+            "efeitos": [{ "combate": { "inimigos": ["alvo"], "vitoria": { "texto": ["No fim, foi luta mesmo."], "efeitos": [{ "afinidade": 10 }] } } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pedido",
+      "titulo": "Um favor",
+      "peso": 8,
+      "alvo": { "banco": { "tierMin": 1, "tierMax": "dr+1" } },
+      "texto": ["{alvo} precisa de ajuda com um problema que não resolve sem gente de fora, e o séquito parece a gente certa."],
+      "escolhas": [
+        {
+          "texto": "Resolver na força",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Problema resolvido do jeito mais direto."], "efeitos": [{ "afinidade": 20 }, { "xp": 6 }] },
+          "falha": { "texto": ["Não deu certo, e alguém saiu machucado."], "efeitos": [{ "afinidade": 5 }, { "dano": 10 }] }
+        },
+        {
+          "texto": "Resolver com conhecimento",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["Um pouco de engenho e o problema some. {alvo} fica impressionado."], "efeitos": [{ "afinidade": 22 }, { "xp": 6 }] },
+          "falha": { "texto": ["Ninguém do grupo entende do assunto o bastante."], "efeitos": [{ "afinidade": 3 }] }
+        },
+        {
+          "texto": "Resolver com magia ou energia espiritual",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["O que parecia impossível vira uma questão de técnica. {alvo} não esquece."], "efeitos": [{ "afinidade": 22 }, { "xp": 6 }] },
+          "falha": { "texto": ["A energia não responde como deveria."], "efeitos": [{ "afinidade": 3 }] }
+        },
+        { "texto": "Dizer que não dá", "resultado": { "texto": ["{alvo} entende. Ou finge entender."], "efeitos": [{ "afinidade": -5 }] } }
+      ]
+    }
+  ]
+}

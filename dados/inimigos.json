@@ -1,0 +1,23 @@
+{
+  "_sobre": "Inimigos genéricos, sem nome no banco (não são capturáveis). tier pode ser número ou expressão com dr (\"dr-1\"). tags dão a habilidade da tag; acoes acrescenta habilidades de dados/efeitos/acoes.json.",
+  "inimigos": {
+    "bandido": { "nome": "Bandido", "tier": 2, "descricao": "Gente armada que vive de assalto." },
+    "capanga": { "nome": "Capanga", "tier": "dr-2", "descricao": "Músculo contratado por alguém mais importante." },
+    "soldado": { "nome": "Soldado", "tier": "dr-1", "descricao": "Treinado, equipado e em grupo." },
+    "veterano": { "nome": "Veterano", "tier": "dr", "descricao": "Lutador experiente do mundo atual." },
+    "fera": { "nome": "Fera", "tier": "dr-2", "tags": ["mt"], "descricao": "Um bicho selvagem com fome." },
+    "fera-grande": { "nome": "Fera grande", "tier": "dr", "tags": ["mt"], "acoes": ["furia-selvagem"], "descricao": "Uma criatura grande e territorial." },
+    "monstro": { "nome": "Monstro", "tier": "dr", "descricao": "Uma ameaça típica deste mundo." },
+    "monstro-venenoso": { "nome": "Monstro venenoso", "tier": "dr-1", "tags": ["st"], "descricao": "Presas, ferrões ou esporos." },
+    "espectro": { "nome": "Espectro", "tier": "dr", "tags": ["dr"], "descricao": "Algo que se alimenta de vida." },
+    "cultista": { "nome": "Cultista", "tier": "dr-1", "tags": ["cr"], "descricao": "Seguidor de um poder que corrompe." },
+    "feiticeiro": { "nome": "Feiticeiro", "tier": "dr", "tags": ["ps"], "descricao": "Usa magia para dobrar mentes." },
+    "assassino": { "nome": "Assassino", "tier": "dr", "tags": ["st", "id"], "descricao": "Mata por profissão." },
+    "automato": { "nome": "Autômato", "tier": "dr-1", "tags": ["sc"], "descricao": "Máquina de guarda ou de guerra." },
+    "demonio-menor": { "nome": "Demônio menor", "tier": "dr", "tags": ["cr", "dr"], "descricao": "Uma criatura de outro plano." },
+    "elemental": { "nome": "Elemental", "tier": "dr", "tags": ["hz"], "descricao": "Um espírito de fogo, gelo, raio ou tempestade." },
+    "gigante": { "nome": "Gigante", "tier": "dr+1", "acoes": ["furia-selvagem"], "descricao": "Grande demais para ser ignorado." },
+    "dragao-jovem": { "nome": "Dragão jovem", "tier": "dr+1", "tags": ["dg"], "descricao": "Jovem para um dragão. Enorme para todo o resto." },
+    "mestre-de-dojo": { "nome": "Mestre do dojo", "tier": "dr", "acoes": ["analise"], "descricao": "Luta para ensinar, não para matar." }
+  }
+}

@@ -1,0 +1,141 @@
+// Condições: a linguagem que decide em que build e em que momento uma situação, uma escolha
+// ou uma missão aparece. Formato completo em docs/situacoes.md#condições.
+//
+// Uma condição é um objeto; várias chaves no mesmo objeto valem todas juntas (E).
+// O contexto (ctx) vem de contextoDoJogo em jogo.js: { jogo, dados, r, posse, membros, local, alvo }.
+import { normalizarNome } from '../vendor/builder/fonte/motor.js';
+import { indicesDaObra } from './leitura.js';
+import { tierComoNumero } from './regras.js';
+
+function faixa(v, f) {
+  if (f == null) return true;
+  if (typeof f === 'number') return v >= f;
+  if (f.min != null && v < f.min) return false;
+  if (f.max != null && v > f.max) return false;
+  return true;
+}
+
+function comoLista(v) {
+  return Array.isArray(v) ? v : [v];
+}
+
+function quantidadeDe(ctx, id) {
+  return (ctx.posse && ctx.posse[id]) || 0;
+}
+
+// A obra do mundo atual combina com o nome dado? (mesmo nome, apelido ou obra do banco igual)
+export function obraCombina(ctx, nome) {
+  const mundo = ctx.local.mundo;
+  if (normalizarNome(mundo) === normalizarNome(nome)) return true;
+  const a = indicesDaObra(ctx.dados, mundo);
+  const b = indicesDaObra(ctx.dados, nome);
+  return a.some((i) => b.includes(i));
+}
+
+export function pessoaCombina(p, f) {
+  if (f.nome && !comoLista(f.nome).some((n) => normalizarNome(n) === normalizarNome(p.nome))) return false;
+  if (f.obra && !comoLista(f.obra).some((o) => normalizarNome(o) === normalizarNome(p.obra))) return false;
+  const t = tierComoNumero(p.tier);
+  if (f.tierMin != null && t < f.tierMin) return false;
+  if (f.tierMax != null && t > f.tierMax) return false;
+  if (f.tag && !comoLista(f.tag).some((x) => (p.tags || []).includes(x))) return false;
+  if (f.papel && !comoLista(f.papel).includes(p.papel)) return false;
+  if (f.ativo != null && !!p.ativo !== !!f.ativo) return false;
+  return true;
+}
+
+const AVALIADORES = {
+  // Opções da build (ids do Builder). Lista: todas.
+  tem: (v, ctx) => comoLista(v).every((id) => quantidadeDe(ctx, id) > 0),
+  temAlguma: (v, ctx) => comoLista(v).some((id) => quantidadeDe(ctx, id) > 0),
+  quantidade: (v, ctx) => faixa(quantidadeDe(ctx, v.id), v),
+  categoria: (v, ctx) => {
+    let n = 0;
+    for (const [id, q] of Object.entries(ctx.posse || {})) if (id.startsWith(v.id + '/') && q > 0 && id !== 'bindings/empty-hand') n++;
+    return faixa(n, v.min == null && v.max == null ? { min: 1 } : v);
+  },
+  origem: (v, ctx) => {
+    const o = ctx.jogo.build.origem && ctx.jogo.build.origem.id;
+    return comoLista(v).some((x) => o === x || o === 'origens/' + x);
+  },
+  // Mundo atual
+  obra: (v, ctx) => comoLista(v).some((n) => obraCombina(ctx, n)),
+  condicaoDoMundo: (v, ctx) => comoLista(v).some((c) => normalizarNome(ctx.local.condicao).includes(normalizarNome(c))),
+  dr: (v, ctx) => faixa(ctx.local.dr, v),
+  intensity: (v, ctx) => faixa(ctx.r.resumo.intensity, v),
+  // Partida
+  creditos: (v, ctx) => faixa(ctx.r.conferencia.saldoFinal, v),
+  dia: (v, ctx) => faixa(ctx.jogo.dia, v),
+  flag: (v, ctx) => {
+    if (typeof v === 'string') return (ctx.jogo.flags[v] || 0) > 0;
+    return faixa(ctx.jogo.flags[v.nome] || 0, v.min == null && v.max == null ? { min: 1 } : v);
+  },
+  semFlag: (v, ctx) => comoLista(v).every((f) => !(ctx.jogo.flags[f] > 0)),
+  missaoAtiva: (v, ctx) => comoLista(v).some((id) => (ctx.jogo.missoes || []).some((m) => m.modelo === id && m.situacao === 'andamento')),
+  missaoConcluida: (v, ctx) => comoLista(v).some((id) => (ctx.jogo.missoes || []).some((m) => m.modelo === id && m.situacao === 'concluida')),
+  // Séquito (o contractor fica de fora de `companion`)
+  companion: (v, ctx) => {
+    const f = v === true ? {} : v;
+    const n = ctx.membros.filter((p) => !p.ehContractor && pessoaCombina(p, f)).length;
+    return faixa(n, { min: f.min != null ? f.min : 1, max: f.max });
+  },
+  membros: (v, ctx) => faixa(ctx.membros.length, v),
+  tag: (v, ctx) => comoLista(v).some((t) => ctx.membros.some((p) => (p.tags || []).includes(t))),
+  tierContractor: (v, ctx) => {
+    const c = ctx.membros.find((p) => p.ehContractor);
+    return faixa(c ? tierComoNumero(c.tier) : 1, v);
+  },
+  // Alvo da situação (personagem sorteado do banco)
+  alvo: (v, ctx) => {
+    if (!ctx.alvo) return false;
+    if (v === true) return true;
+    if (v.capturavel != null && !!ctx.alvo.capturavel !== !!v.capturavel) return false;
+    return pessoaCombina(ctx.alvo, v);
+  },
+  afinidade: (v, ctx) => {
+    const chave = v.chave || (ctx.alvo && ctx.alvo.chave);
+    const rel = chave && ctx.jogo.relacoes[chave];
+    return faixa(rel ? rel.afinidade : 0, v);
+  },
+  // Combinações
+  todas: (v, ctx) => v.every((c) => avaliarCondicao(c, ctx)),
+  alguma: (v, ctx) => v.some((c) => avaliarCondicao(c, ctx)),
+  nao: (v, ctx) => !avaliarCondicao(v, ctx),
+};
+
+export const CHAVES_DE_CONDICAO = Object.keys(AVALIADORES);
+
+export function avaliarCondicao(cond, ctx) {
+  if (cond == null) return true;
+  if (Array.isArray(cond)) return cond.every((c) => avaliarCondicao(c, ctx));
+  for (const [k, v] of Object.entries(cond)) {
+    const f = AVALIADORES[k];
+    if (!f) throw new Error('Condição desconhecida: ' + k);
+    if (!f(v, ctx)) return false;
+  }
+  return true;
+}
+
+// A condição depende da build (opção, origem, companion, tag, obra)? Situações assim
+// recebem peso extra no sorteio, para a build aparecer no jogo.
+const CHAVES_ESPECIFICAS = new Set(['tem', 'temAlguma', 'quantidade', 'categoria', 'origem', 'obra', 'companion', 'tag']);
+export function condicaoEspecifica(cond) {
+  if (cond == null || typeof cond !== 'object') return false;
+  if (Array.isArray(cond)) return cond.some(condicaoEspecifica);
+  for (const [k, v] of Object.entries(cond)) {
+    if (CHAVES_ESPECIFICAS.has(k)) return true;
+    if ((k === 'todas' || k === 'alguma') && v.some(condicaoEspecifica)) return true;
+  }
+  return false;
+}
+
+// Percorre uma condição e chama f(chave, valor) em cada pedaço (para o validador).
+export function percorrerCondicao(cond, f) {
+  if (cond == null) return;
+  if (Array.isArray(cond)) return cond.forEach((c) => percorrerCondicao(c, f));
+  for (const [k, v] of Object.entries(cond)) {
+    f(k, v);
+    if (k === 'todas' || k === 'alguma') v.forEach((c) => percorrerCondicao(c, f));
+    if (k === 'nao') percorrerCondicao(v, f);
+  }
+}

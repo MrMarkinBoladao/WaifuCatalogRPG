@@ -1,0 +1,249 @@
+{
+  "_sobre": "O que cada opção do Builder faz no jogo. A chave é o id da opção no Builder. Tipos de efeito em docs/efeitos.md. Opção sem entrada aqui usa o padrão da categoria (em `categorias`), se houver, e sempre vale para as condições das situações.",
+  "categorias": {
+    "lures": {
+      "descricao": "Lure: toda afinidade ganha sobe 3 a mais.",
+      "efeitos": [{ "tipo": "afinidade", "bonus": 3 }]
+    }
+  },
+  "opcoes": {
+    "talents/athletic-talent": {
+      "descricao": "+10% de velocidade; +2 em testes físicos e +1 em exploração.",
+      "efeitos": [
+        { "tipo": "atributo", "atributo": "velocidade", "percentual": 10, "alcance": "talento" },
+        { "tipo": "teste", "teste": "fisico", "bonus": 2, "alcance": "talento" },
+        { "tipo": "teste", "teste": "exploracao", "bonus": 1, "alcance": "talento" }
+      ]
+    },
+    "talents/martial-talent": {
+      "descricao": "+15% de ataque; +2 em testes de combate e +1 nos físicos.",
+      "efeitos": [
+        { "tipo": "atributo", "atributo": "ataque", "percentual": 15, "alcance": "talento" },
+        { "tipo": "teste", "teste": "combate", "bonus": 2, "alcance": "talento" },
+        { "tipo": "teste", "teste": "fisico", "bonus": 1, "alcance": "talento" }
+      ]
+    },
+    "talents/exploration-talent": {
+      "descricao": "+2 em testes de exploração; a barra do Exit Stage Left enche 50% mais rápido.",
+      "efeitos": [
+        { "tipo": "teste", "teste": "exploracao", "bonus": 2, "alcance": "talento" },
+        { "tipo": "exploracao", "portal": 50 }
+      ]
+    },
+    "talents/aesthetic-talent": {
+      "descricao": "+1 em testes sociais; afinidade ganha sobe 1 a mais.",
+      "efeitos": [
+        { "tipo": "teste", "teste": "social", "bonus": 1, "alcance": "talento" },
+        { "tipo": "afinidade", "bonus": 1 }
+      ]
+    },
+    "talents/communication-talent": {
+      "descricao": "+2 em testes sociais e +1 nos administrativos; afinidade ganha sobe 2 a mais.",
+      "efeitos": [
+        { "tipo": "teste", "teste": "social", "bonus": 2, "alcance": "talento" },
+        { "tipo": "teste", "teste": "administrativo", "bonus": 1, "alcance": "talento" },
+        { "tipo": "afinidade", "bonus": 2 }
+      ]
+    },
+    "talents/performance-talent": {
+      "descricao": "+1 em testes sociais; afinidade ganha sobe 1 a mais.",
+      "efeitos": [
+        { "tipo": "teste", "teste": "social", "bonus": 1, "alcance": "talento" },
+        { "tipo": "afinidade", "bonus": 1 }
+      ]
+    },
+    "talents/covert-talent": {
+      "descricao": "+2 em testes furtivos; +5% de velocidade; fugir fica 15% mais fácil.",
+      "efeitos": [
+        { "tipo": "teste", "teste": "furtivo", "bonus": 2, "alcance": "talento" },
+        { "tipo": "atributo", "atributo": "velocidade", "percentual": 5, "alcance": "talento" },
+        { "tipo": "fuga", "bonus": 15 }
+      ]
+    },
+    "talents/algorithm-talent": {
+      "descricao": "+2 em testes técnicos e +1 nos mentais.",
+      "efeitos": [
+        { "tipo": "teste", "teste": "tecnico", "bonus": 2, "alcance": "talento" },
+        { "tipo": "teste", "teste": "mental", "bonus": 1, "alcance": "talento" }
+      ]
+    },
+    "talents/engineering-talent": {
+      "descricao": "+2 em testes técnicos.",
+      "efeitos": [{ "tipo": "teste", "teste": "tecnico", "bonus": 2, "alcance": "talento" }]
+    },
+    "talents/soul-talent": {
+      "descricao": "+2 em testes místicos; +5% de ataque e +10% de vontade.",
+      "efeitos": [
+        { "tipo": "teste", "teste": "mistico", "bonus": 2, "alcance": "talento" },
+        { "tipo": "atributo", "atributo": "ataque", "percentual": 5, "alcance": "talento" },
+        { "tipo": "atributo", "atributo": "vontade", "percentual": 10, "alcance": "talento" }
+      ]
+    },
+    "talents/blessed-talent": {
+      "descricao": "+1 em testes místicos e sociais; +10% de defesa.",
+      "efeitos": [
+        { "tipo": "teste", "teste": "mistico", "bonus": 1, "alcance": "talento" },
+        { "tipo": "teste", "teste": "social", "bonus": 1, "alcance": "talento" },
+        { "tipo": "atributo", "atributo": "defesa", "percentual": 10, "alcance": "talento" }
+      ]
+    },
+    "talents/land-talent": {
+      "descricao": "+1 em testes místicos e de exploração.",
+      "efeitos": [
+        { "tipo": "teste", "teste": "mistico", "bonus": 1, "alcance": "talento" },
+        { "tipo": "teste", "teste": "exploracao", "bonus": 1, "alcance": "talento" }
+      ]
+    },
+    "talents/psychic-talent": {
+      "descricao": "+2 em testes mentais e +1 nos místicos; libera a Onda psíquica.",
+      "efeitos": [
+        { "tipo": "teste", "teste": "mental", "bonus": 2, "alcance": "talento" },
+        { "tipo": "teste", "teste": "mistico", "bonus": 1, "alcance": "talento" },
+        { "tipo": "acao", "acao": "onda-psiquica", "alcance": "talento" }
+      ]
+    },
+    "talents/administrative-talent": {
+      "descricao": "+2 em testes administrativos; missões pagam 10% a mais.",
+      "efeitos": [
+        { "tipo": "teste", "teste": "administrativo", "bonus": 2, "alcance": "talento" },
+        { "tipo": "missao", "percentual": 10 }
+      ]
+    },
+
+    "defenses/body-defense": { "descricao": "Protege o séquito de venenos e doenças (tag Body).", "efeitos": [{ "tipo": "defesa", "tag": "st" }] },
+    "defenses/environmental-defense": { "descricao": "Protege de ataques elementais e de ambiente (tag Environmental).", "efeitos": [{ "tipo": "defesa", "tag": "hz" }] },
+    "defenses/creature-defense": { "descricao": "Feras e criaturas não atacam o séquito (tag Creature).", "efeitos": [{ "tipo": "defesa", "tag": "mt" }] },
+    "defenses/stress-defense": { "descricao": "Protege de efeitos de calma e pressão (tag Stress).", "efeitos": [{ "tipo": "defesa", "tag": "cl" }] },
+    "defenses/addiction-defense": { "descricao": "Protege de vícios e tentações (tag Addiction).", "efeitos": [{ "tipo": "defesa", "tag": "ml" }] },
+    "defenses/mind-defense": { "descricao": "Protege de controle mental (tag Mind).", "efeitos": [{ "tipo": "defesa", "tag": "ps" }] },
+    "defenses/possession-defense": { "descricao": "Protege de possessão (tag Possession).", "efeitos": [{ "tipo": "defesa", "tag": "bj" }] },
+    "defenses/drain-defense": { "descricao": "Protege de dreno de vida (tag Drain).", "efeitos": [{ "tipo": "defesa", "tag": "dr" }] },
+    "defenses/fatality-defense": { "descricao": "Protege de golpes fatais (tag Fatality).", "efeitos": [{ "tipo": "defesa", "tag": "id" }] },
+    "defenses/polymorph-defense": { "descricao": "Protege de transformações (tag Polymorph).", "efeitos": [{ "tipo": "defesa", "tag": "pl" }] },
+    "defenses/corruption-defense": { "descricao": "Protege de corrupção (tag Corruption).", "efeitos": [{ "tipo": "defesa", "tag": "cr" }] },
+    "defenses/information-defense": { "descricao": "Protege de análise e leitura (tag Information).", "efeitos": [{ "tipo": "defesa", "tag": "sc" }] },
+    "defenses/trace-defense": { "descricao": "Protege de vidência (tag Trace).", "efeitos": [{ "tipo": "defesa", "tag": "di" }] },
+    "defenses/destiny-defense": { "descricao": "Protege de efeitos de sorte e destino (tag Destiny).", "efeitos": [{ "tipo": "defesa", "tag": "fm" }] },
+    "defenses/paradox-defense": { "descricao": "Protege de parada do tempo (tag Paradox).", "efeitos": [{ "tipo": "defesa", "tag": "tm" }] },
+
+    "bindings/seal-of-approval": {
+      "descricao": "Captura em combate: o pincel marca o alvo enfraquecido (+10% de chance).",
+      "efeitos": [{ "tipo": "captura", "nome": "Seal of Approval", "bonus": 10 }]
+    },
+    "bindings/mystic-tattoo": {
+      "descricao": "Captura em combate com a tatuagem mais forte: +20% de chance (no lugar dos +10% do Seal of Approval).",
+      "efeitos": [{ "tipo": "captura", "nome": "Mystic Tattoo", "bonus": 20 }]
+    },
+    "bindings/shroud-of-power": {
+      "descricao": "Captura em combate (+20%); o contractor fica no mínimo em tier 5.",
+      "efeitos": [
+        { "tipo": "captura", "nome": "Shroud of Power", "bonus": 20 },
+        { "tipo": "tierMinimo", "tier": 5, "alcance": "contractor" }
+      ]
+    },
+    "bindings/tormentors-toolbox": {
+      "descricao": "Captura em combate com material de chantagem (+5%).",
+      "efeitos": [{ "tipo": "captura", "nome": "Tormentor's Toolbox", "bonus": 5 }]
+    },
+    "bindings/tempest-jewelry": {
+      "descricao": "Captura em combate com uma joia (+10%).",
+      "efeitos": [{ "tipo": "captura", "nome": "Tempest Jewelry", "bonus": 10 }]
+    },
+    "bindings/tantric-arts": {
+      "descricao": "Captura em combate com um feitiço de amarração (+15%).",
+      "efeitos": [{ "tipo": "captura", "nome": "Tantric Arts", "bonus": 15 }]
+    },
+
+    "outros-controles/apportation": {
+      "descricao": "Teletransporte até o séquito: fugir fica 40% mais fácil.",
+      "efeitos": [{ "tipo": "fuga", "bonus": 40 }]
+    },
+    "outros-controles/conjunction": {
+      "descricao": "Mente coletiva: +5% de ataque e de velocidade em todo o séquito.",
+      "efeitos": [
+        { "tipo": "atributo", "atributo": "ataque", "percentual": 5 },
+        { "tipo": "atributo", "atributo": "velocidade", "percentual": 5 }
+      ]
+    },
+
+    "lures/zenryoku-zenkai": {
+      "descricao": "Quem o grupo vence em combate ganha 15 de afinidade.",
+      "efeitos": [{ "tipo": "derrota", "afinidade": 15 }, { "tipo": "afinidade", "bonus": 3 }]
+    },
+
+    "heritages/dragon-heart": {
+      "descricao": "Forma de dragão: o contractor ganha +30% de vida e o Sopro de dragão.",
+      "efeitos": [
+        { "tipo": "atributo", "atributo": "pvMax", "percentual": 30, "alcance": "contractor" },
+        { "tipo": "acao", "acao": "sopro-de-dragao", "alcance": "contractor" }
+      ]
+    },
+    "heritages/the-threefold-path": {
+      "descricao": "Glamour: o contractor ganha a aura que amedronta inimigos; afinidade ganha sobe 2 a mais.",
+      "efeitos": [
+        { "tipo": "acao", "acao": "glamour", "alcance": "contractor" },
+        { "tipo": "afinidade", "bonus": 2 }
+      ]
+    },
+    "heritages/its-alive": {
+      "descricao": "Corpo de máquina: +20% de defesa, regenera 5% da vida a cada vez e ganha Autorreparo.",
+      "efeitos": [
+        { "tipo": "atributo", "atributo": "defesa", "percentual": 20, "alcance": "contractor" },
+        { "tipo": "regeneracao", "percentual": 5, "alcance": "contractor" },
+        { "tipo": "acao", "acao": "autorreparo", "alcance": "contractor" }
+      ]
+    },
+    "heritages/ascension": {
+      "descricao": "Semideus: +20% de vontade e a Besta sagrada.",
+      "efeitos": [
+        { "tipo": "atributo", "atributo": "vontade", "percentual": 20, "alcance": "contractor" },
+        { "tipo": "acao", "acao": "besta-sagrada", "alcance": "contractor" }
+      ]
+    },
+
+    "outros-perks/body-tune-up": {
+      "descricao": "Corpo em forma: +20% de vida no contractor; o descanso natural cura 10% a mais; libera Primeiros socorros.",
+      "efeitos": [
+        { "tipo": "atributo", "atributo": "pvMax", "percentual": 20, "alcance": "contractor" },
+        { "tipo": "descanso", "percentual": 10 },
+        { "tipo": "acao", "acao": "cura-de-campo", "alcance": "contractor" }
+      ]
+    },
+    "outros-perks/everlasting-tune-up": {
+      "descricao": "Juventude eterna: todo o séquito regenera 3% da vida a cada vez em combate.",
+      "efeitos": [{ "tipo": "regeneracao", "percentual": 3 }]
+    },
+    "outros-perks/inexhaustible": {
+      "descricao": "Energia que não acaba: as habilidades do contractor recarregam uma vez mais rápido.",
+      "efeitos": [{ "tipo": "recarga", "turnos": 1, "alcance": "contractor" }]
+    },
+    "outros-perks/mapper": {
+      "descricao": "App de mapas: +1 em testes de exploração para todo o séquito.",
+      "efeitos": [{ "tipo": "teste", "teste": "exploracao", "bonus": 1 }]
+    },
+    "outros-perks/hearts-compass": {
+      "descricao": "A bússola aponta para alvos de captura: situações com personagens do mundo aparecem 50% mais.",
+      "efeitos": [{ "tipo": "exploracao", "alvos": 50 }]
+    },
+    "outros-perks/bounty-tracker": {
+      "descricao": "Alvos de captura no mapa: situações com personagens do mundo aparecem 100% mais.",
+      "efeitos": [{ "tipo": "exploracao", "alvos": 100 }]
+    },
+    "outros-perks/exit-stage-left": {
+      "descricao": "Explorar enche uma barra; cheia, abre um portal para um mundo novo de DR parecido.",
+      "efeitos": [{ "tipo": "viagem", "modo": "portal" }]
+    },
+    "outros-perks/we-will-meet-again": {
+      "descricao": "O portal também oferece os mundos já visitados.",
+      "efeitos": [{ "tipo": "viagem", "modo": "voltar" }]
+    },
+    "outros-perks/pursued-by-a-bear": {
+      "descricao": "O portal oferece sete mundos para escolher.",
+      "efeitos": [{ "tipo": "viagem", "modo": "escolher7" }]
+    },
+    "outros-perks/talent-sharing": {
+      "descricao": "O Talent escolhido passa a valer para todo o séquito.",
+      "efeitos": []
+    }
+  }
+}

@@ -1,0 +1,133 @@
+// Simulador: joga partidas inteiras sozinho, escolhendo ao acaso, para achar erros e becos sem
+// saída no conteúdo. Não substitui jogar de verdade, mas pega o que quebra.
+//
+// Uso: node ferramentas/simular.mjs [--build testes/builds/alvin.txt] [--partidas 5] [--acoes 200] [--semente 1] [--verbose]
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { carregarTudo, raiz } from './dados.mjs';
+import {
+  lerBuild, novaPartida, explorar, escolherNaCena, continuar, acaoNoCombate, combateAutomatico, descansar,
+  ofertasDeMissao, aceitarOferta, viajarPeloPortal, ficarNoMundo, exportarBuild, resumoDaBase,
+} from '../fonte/jogo.js';
+import { escolhasDaCena, contextoDoJogo } from '../fonte/situacoes.js';
+import { acoesDoAtor, atorAtual } from '../fonte/combate.js';
+import { novaSorte, sortearDaLista, sortear } from '../fonte/sorte.js';
+import { lerPartida } from '../fonte/jogo.js';
+
+function arg(nome, padrao) {
+  const i = process.argv.indexOf('--' + nome);
+  if (i < 0) return padrao;
+  const v = process.argv[i + 1];
+  return v === undefined || v.startsWith('--') ? true : v;
+}
+
+// Joga uma partida. Devolve { jogo, erros, contagem }.
+export async function simularPartida(textoDaBuild, dados, { semente = 1, acoes = 200, verbose = false } = {}) {
+  const { estado } = await lerBuild(textoDaBuild, dados);
+  const jogo = novaPartida(estado, dados, { semente, agora: new Date('2026-12-01T12:00:00Z') });
+  const escolhaSorte = novaSorte(semente * 7919 + 1);
+  const contagem = { situacoes: {}, combates: 0, capturas: 0, viagens: 0, missoes: 0 };
+  const erros = [];
+  const log = (t) => verbose && console.log(t);
+  for (let passo = 0; passo < acoes; passo++) {
+    try {
+      const cena = jogo.cena;
+      if (!cena) {
+        // Na base: às vezes aceita missão, descansa ou viaja; quase sempre explora.
+        if (jogo.portal.aberto) {
+          if (sortear(escolhaSorte) < 0.5) {
+            const d = viajarPeloPortal(jogo, dados, 0);
+            contagem.viagens++;
+            log('  viagem para ' + d.mundo);
+          } else ficarNoMundo(jogo);
+          continue;
+        }
+        const ofertas = ofertasDeMissao(jogo, dados);
+        if (ofertas.length && jogo.missoes.filter((m) => m.situacao === 'andamento').length < 2 && sortear(escolhaSorte) < 0.15) {
+          aceitarOferta(jogo, ofertas[0].id);
+          contagem.missoes++;
+          continue;
+        }
+        const base = resumoDaBase(jogo, dados);
+        const ferido = base.membros.some((m) => m.ativo && m.pv < m.atributos.pvMax * 0.35);
+        if (ferido && sortear(escolhaSorte) < 0.7) {
+          descansar(jogo, dados);
+          continue;
+        }
+        const c = explorar(jogo, dados);
+        if (c.id) contagem.situacoes[c.id] = (contagem.situacoes[c.id] || 0) + 1;
+        log('Dia ' + jogo.dia + ' — ' + c.titulo);
+        continue;
+      }
+      if (cena.tipo === 'combate') {
+        contagem.combates++;
+        if (sortear(escolhaSorte) < 0.5) {
+          combateAutomatico(jogo, dados);
+        } else {
+          const ator = atorAtual(cena.combate);
+          const acoes = acoesDoAtor(cena.combate, ator, dados).filter((a) => a.pronta && a.id !== 'fugir');
+          const a = sortearDaLista(escolhaSorte, acoes);
+          const inimigos = cena.combate.combatentes.filter((x) => x.lado === 'inimigos' && !x.fora && !x.capturado);
+          acaoNoCombate(jogo, dados, { acao: a.id, alvo: inimigos.length ? sortearDaLista(escolhaSorte, inimigos).id : null });
+        }
+        if (jogo.cena && jogo.cena.tipo !== 'combate') log('  luta: ' + jogo.cena.fimDoCombate);
+        continue;
+      }
+      if (cena.fase === 'escolha') {
+        const es = escolhasDaCena(contextoDoJogo(jogo, dados));
+        if (!es.length) throw new Error('Situação sem escolha disponível: ' + cena.id);
+        const e = sortearDaLista(escolhaSorte, es);
+        const antes = jogo.estatisticas.capturas;
+        escolherNaCena(jogo, dados, e.indice);
+        contagem.capturas += jogo.estatisticas.capturas - antes;
+        log('  → ' + e.texto + (jogo.cena.mudancas && jogo.cena.mudancas.length ? ' [' + jogo.cena.mudancas.join(' ') + ']' : ''));
+        continue;
+      }
+      const antes = jogo.estatisticas.capturas;
+      continuar(jogo, dados);
+      contagem.capturas += jogo.estatisticas.capturas - antes;
+    } catch (e) {
+      erros.push({ passo, cena: jogo.cena && jogo.cena.id, erro: e.stack || String(e) });
+      jogo.cena = null;
+    }
+  }
+  // A partida tem de sobreviver a gravar e reabrir, e a build tem de exportar.
+  try {
+    lerPartida(JSON.stringify(jogo));
+    exportarBuild(jogo, dados);
+  } catch (e) {
+    erros.push({ passo: 'fim', erro: e.stack || String(e) });
+  }
+  return { jogo, erros, contagem };
+}
+
+if (process.argv[1] && process.argv[1].endsWith('simular.mjs')) {
+  const dados = carregarTudo();
+  const builds = arg('build', null) ? [arg('build')] : readdirSync(join(raiz, 'testes', 'builds')).filter((f) => f.endsWith('.txt')).map((f) => join('testes', 'builds', f));
+  const partidas = Number(arg('partidas', 3));
+  const acoes = Number(arg('acoes', 200));
+  const semente0 = Number(arg('semente', 1));
+  const verbose = !!arg('verbose', false);
+  let totalErros = 0;
+  const vistas = {};
+  for (const b of builds) {
+    const texto = readFileSync(join(raiz, b), 'utf8');
+    for (let k = 0; k < partidas; k++) {
+      const { jogo, erros, contagem } = await simularPartida(texto, dados, { semente: semente0 + k, acoes, verbose });
+      totalErros += erros.length;
+      for (const [id, n] of Object.entries(contagem.situacoes)) vistas[id] = (vistas[id] || 0) + n;
+      const r = resumoDaBase(jogo, dados);
+      console.log(
+        b + ' #' + (k + 1) + ': dia ' + jogo.dia + ', ' + r.local.mundo + ', créditos ' + r.creditos + ', séquito ' + r.membros.length +
+        ', lutas ' + jogo.estatisticas.lutas + ' (' + jogo.estatisticas.vitorias + ' vitórias), capturas ' + jogo.estatisticas.capturas +
+        ', missões ' + jogo.missoes.filter((m) => m.situacao === 'concluida').length + '/' + jogo.missoes.length + ', viagens ' + contagem.viagens +
+        (erros.length ? ', ERROS ' + erros.length : '')
+      );
+      for (const e of erros.slice(0, 3)) console.log('  ERRO no passo ' + e.passo + ' (' + e.cena + '): ' + e.erro.split('\n').slice(0, 3).join(' | '));
+    }
+  }
+  const nunca = dados.jogo.situacoes.map((s) => s.id).filter((id) => !vistas[id]);
+  console.log('\nSituações vistas: ' + Object.keys(vistas).length + ' de ' + dados.jogo.situacoes.length + '.');
+  if (nunca.length) console.log('Nunca apareceram (podem depender de build, obra ou flag): ' + nunca.join(', '));
+  process.exit(totalErros ? 1 : 0);
+}

@@ -1,0 +1,282 @@
+# Como escrever situações e missões
+
+Situação é a unidade de conteúdo do jogo: um texto, algumas escolhas e o que cada escolha faz. Esta página é o formato completo e o guia de escrita. Para o porquê das regras, veja [`design.md`](design.md).
+
+**Antes de commitar conteúdo:** `npm run validar`, `npm run simular` e `npm test`. O validador pega id repetido, opção que não existe, marcador errado, expressão quebrada e escolha impossível; o simulador joga partidas inteiras escolhendo ao acaso e pega o que quebra em jogo.
+
+---
+
+## Onde ficam
+
+```
+dados/situacoes/
+├── geral/       → qualquer build, qualquer mundo (o fundo do jogo)
+├── build/       → dependem de uma opção da build (Talent, Defense, origem, perk…)
+├── sequito/     → movidas por quem está no séquito
+└── obras/       → de um mundo específico (um arquivo por obra)
+```
+
+Cada arquivo é um JSON assim:
+
+```json
+{
+  "_sobre": "Para que serve este arquivo.",
+  "comum": { "quando": { "obra": "RWBY" } },
+  "situacoes": [ { … }, { … } ]
+}
+```
+
+- `comum.quando` vale para todas as situações do arquivo (somado ao `quando` de cada uma). É o jeito de dizer "tudo aqui é de RWBY" uma vez só.
+- **O id final** é o caminho do arquivo mais o id local: `"id": "emboscada"` em `geral/estrada.json` vira `geral/estrada/emboscada`. O id local usa só minúsculas, números e hífen.
+- Arquivo que começa com `_` é ignorado (rascunho).
+
+## A situação
+
+```json
+{
+  "id": "fera-na-trilha",
+  "titulo": "Fera na trilha",
+  "quando": { "dr": { "min": 2 } },
+  "peso": 10,
+  "intervalo": 2,
+  "texto": ["Primeiro parágrafo.", "Segundo parágrafo."],
+  "escolhas": [ … ]
+}
+```
+
+| Campo | Obrigatório | O que faz |
+|---|---|---|
+| `id` | sim | Id local, único no arquivo. |
+| `titulo` | sim | Aparece no alto da cena e no diário. Aceita marcadores. |
+| `texto` | sim | Lista de parágrafos (ou um texto só). Aceita marcadores. |
+| `escolhas` | sim | Pelo menos uma, e pelo menos uma **sem** `quando` (para nunca travar). |
+| `quando` | não | Condição para a situação poder ser sorteada ([Condições](#condições)). Não aceita `alvo` nem `afinidade`: o alvo ainda não existe na hora do sorteio. |
+| `peso` | não | Chance relativa no sorteio. Padrão 10. Situação cujo `quando` depende da build (opção, origem, companion, tag, obra) tem o peso **triplicado** sozinha. |
+| `intervalo` | não | Dias até poder repetir. Padrão 2; 0 deixa repetir no mesmo dia. |
+| `unica` | não | `true`: acontece uma vez por partida. |
+| `encadeada` | não | `true`: nunca é sorteada; só aparece por `seguir`. |
+| `alvo` | não | Um personagem do banco para a cena ([Alvo](#alvo)). |
+| `companion` | não | Escolhe uma companion ativa para a cena ([Companion da cena](#companion-da-cena)). |
+
+## Escolhas
+
+```json
+{
+  "texto": "Dar a volta pelo terreno difícil",
+  "quando": { "tem": "talents/exploration-talent" },
+  "dica": "Exploration Talent: você conhece esse tipo de terreno.",
+  "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+  "sucesso": { "texto": ["…"], "efeitos": [ … ] },
+  "falha": { "texto": ["…"], "efeitos": [ … ] }
+}
+```
+
+- **Sem teste:** use `resultado` (um ramo só).
+- **Com teste:** use `sucesso` e `falha`. A tela mostra o tipo, a chance e quem tenta antes de a pessoa escolher.
+- `quando` na escolha: ela só aparece se a condição valer. É **o principal jeito de personalizar**: a mesma situação ganha uma saída a mais para quem tem a Defense, o Talent ou a companion certa.
+- `dica`: uma linha em verde embaixo da escolha, dizendo por que ela apareceu. Use sempre que a escolha vem de uma opção da build.
+
+### Ramos
+
+Um ramo (`resultado`, `sucesso`, `falha` e os ramos de combate) é:
+
+```json
+{ "texto": ["…"], "efeitos": [ { "xp": 5 }, { "creditos": "dr" } ], "seguir": "outra-situacao" }
+```
+
+- `seguir`: depois do "Continuar", começa outra situação. Sem barra, é do mesmo arquivo; com barra, é o id completo (`geral/encontros/reencontro`). A situação seguinte herda o alvo, a menos que tenha um `alvo` próprio (com `banco` ou `nome`).
+
+## Testes
+
+| Tipo | Quem tenta | Base |
+|---|---|---|
+| `fisico`, `combate`, `mistico`, `exploracao` | o melhor membro ativo | o tier dele |
+| `furtivo`, `tecnico`, `mental` | o melhor membro ativo | 3 |
+| `social`, `administrativo` | o contractor | 3 |
+
+Valor = base + bônus (Talents, opções, tags). Chance = 50% + 15% × (valor − dificuldade), entre 5% e 95%.
+
+**Dificuldades de referência:**
+
+- Testes de base 3: **3** fácil, **4** normal, **5** difícil, **6** muito difícil. Sem Talent, 4 dá 35%; com o Talent certo (+2), 65%.
+- Testes de base tier: **`dr - 1`** fácil, **`dr`** normal, **`dr + 1`** difícil. Um séquito de tier igual ao DR passa em `dr` metade das vezes.
+- Contra um personagem: `alvo.tier`, ou uma fração (`2 + alvo.tier/3`) em testes sociais.
+
+## Efeitos
+
+Cada efeito é um objeto de **uma chave**. Números aceitam [expressões](#expressões).
+
+| Efeito | Exemplo | O que faz |
+|---|---|---|
+| `creditos` | `{ "creditos": "dr*2" }` | Ganha (ou perde, se negativo) créditos. Vira uma linha `RPG: título` em Specific credit modifiers na build. |
+| `xp` | `{ "xp": 8 }` | Experiência para os membros ativos. |
+| `curar` | `{ "curar": 40 }` | Cura essa porcentagem da vida máxima de todos. |
+| `dano` | `{ "dano": 15 }` | Fere os ativos nessa porcentagem. Fora de combate ninguém cai (fica com 1 PV). |
+| `afinidade` | `{ "afinidade": 20 }` | Afinidade com o alvo (o total fica entre 0 e 100). Ganho positivo soma o bônus de Lures e Talents. **Em 100, o alvo faz a confissão sincera e entra no séquito.** Para outra pessoa: `{ "afinidade": { "valor": 10, "nome": "Erza Scarlet", "obra": "Fairy Tail" } }`. |
+| `capturar` | `{ "capturar": "alvo" }` | Captura direta (o motor do Builder paga a captura). Use quando o texto justifica, como num vínculo aceito. |
+| `combate` | ver [Combate](#combate) | Depois do texto, o botão vira "Lutar!". |
+| `flag` | `"nome"`, `{ "nome": "x", "valor": 3 }`, `{ "nome": "x", "somar": 1 }` | Marca da história, para condições e cadeias. |
+| `tirarFlag` | `"nome"` ou lista | Apaga flags. |
+| `missao` | `{ "missao": "limpeza-da-area" }` | Dá uma missão da Company, já aceita. |
+| `tempo` | `{ "tempo": 1 }` | Passa dias a mais ao fim da cena. |
+| `portal` | `{ "portal": true }` | Abre um caminho para outro mundo. |
+| `diario` | `{ "diario": "Texto" }` | Uma linha a mais no diário. |
+
+### Valores de referência (por situação, num mundo de DR 5)
+
+- **Créditos:** de `dr` a `dr*2` (5 a 10). Créditos vêm sobretudo de missões e capturas; o validador avisa acima de 60. Créditos de situação sempre têm um motivo no texto: a Company paga um bônus, um pagamento local que o app converte.
+- **Experiência:** 3 a 6 numa cena comum, 8 a 12 numa cena trabalhosa, até 20 num clímax.
+- **Afinidade:** 5 a 10 por um gesto, 15 a 25 por uma boa conversa ou um favor, 30 a 35 por salvar a pessoa. Negativa quando a pessoa se ofende (−5 a −10).
+- **Cura e dano:** 10 a 25 é sentido; 40 ou mais é muito.
+
+## Combate
+
+```json
+{
+  "combate": {
+    "inimigos": [ { "inimigo": "capanga", "quantidade": "2-3" } ],
+    "podeFugir": true,
+    "vitoria": { "texto": ["…"], "efeitos": [ … ] },
+    "derrota": { "texto": ["…"] },
+    "fuga": { "texto": ["…"] },
+    "captura": { "texto": ["…"] }
+  }
+}
+```
+
+Formas de inimigo, que podem se misturar na lista:
+
+| Forma | Exemplo |
+|---|---|
+| O alvo da situação | `"alvo"` |
+| Genérico de `dados/inimigos.json` | `{ "inimigo": "soldado", "quantidade": 2 }`, com `"tier"` para trocar o tier |
+| Escrito na hora | `{ "nome": "Beowolf", "tier": "dr-2", "tags": ["mt"], "acoes": ["furia-selvagem"], "quantidade": "1-3" }` |
+| Sorteado do banco | `{ "banco": { "tierMin": "dr-1", "tierMax": "dr" } }` (capturáveis) |
+
+- `captura` (opcional): o ramo usado quando o contractor captura o alvo da situação durante a luta. Sem ele, vale o da vitória.
+- Ramo que falta usa um texto padrão. **Derrota** sempre custa um dia e deixa todo mundo com 1 PV.
+- Afinidade com quem já entrou no séquito não muda nada (o efeito é ignorado).
+- Só personagens do banco são capturáveis. Inimigos genéricos e escritos na hora não são.
+
+## Alvo
+
+O personagem da cena: aparece num cartão com tier, poderes e afinidade, e serve para `{alvo}`, combate e afinidade.
+
+| Forma | O que sorteia |
+|---|---|
+| `{ "banco": { "tierMin": "dr-3", "tierMax": "dr+1", "tag": "ps" } }` | Alguém da obra do mundo atual, nessa faixa de tier (e com a tag, se pedir). |
+| `{ "nome": "Erza Scarlet", "obra": "Fairy Tail" }` | Essa pessoa (a situação some se ela já está na build). |
+| `{ "relacao": true }` | Alguém do mundo atual que o grupo já conhece (afinidade acima de 0). |
+
+Quem já está na build nunca é sorteado como alvo. Se não houver ninguém, a situação não é sorteada.
+
+## Companion da cena
+
+`"companion": { "tag": ["ps", "sc"] }` escolhe uma companion ativa que combine, e `{companion}` passa a ser ela. Filtros: `nome`, `obra`, `tierMin`, `tierMax`, `tag`, `papel`. `"companion": {}` serve qualquer uma. Sem ninguém que combine, a situação não é sorteada.
+
+## Condições
+
+Várias chaves no mesmo objeto valem todas juntas. Lista de valores numa chave como `tem` exige todos; em `obra`, `origem` e `tag`, basta um.
+
+| Condição | Exemplo | Vale quando |
+|---|---|---|
+| `tem` | `"talents/martial-talent"` ou lista | A build tem a opção (ids do Builder, como em `vendor/builder/dados/`). |
+| `temAlguma` | `["defenses/mind-defense", "defenses/trace-defense"]` | Tem pelo menos uma. |
+| `quantidade` | `{ "id": "defenses/mind-defense", "min": 2 }` | Comprou ao menos tantas vezes (2 numa Defense é imunidade). |
+| `categoria` | `{ "id": "bindings" }` | Tem alguma opção da categoria (Empty Hand não conta). |
+| `origem` | `"possess"` ou `["possess", "substitute"]` | A origem é uma dessas. |
+| `obra` | `"Touhou"` | O mundo atual é dessa obra. |
+| `condicaoDoMundo` | `"Tenrou"` | A condição do mundo contém esse texto. |
+| `dr` | `{ "min": 3, "max": 7 }` ou `5` (mínimo) | DR do mundo atual. |
+| `intensity` | `{ "min": 5 }` | Intensity da build. |
+| `creditos` | `{ "min": 50 }` | Saldo atual. |
+| `dia` | `{ "min": 10 }` | Dia da partida. |
+| `flag` | `"nome"` ou `{ "nome": "x", "min": 2, "max": 2 }` | Valor da flag. |
+| `semFlag` | `"nome"` ou lista | A flag não está marcada. |
+| `missaoAtiva`, `missaoConcluida` | `"caca-de-prestigio"` | Missão desse modelo em andamento ou concluída. |
+| `companion` | `{ "tag": "ps", "tierMin": 6, "min": 1 }` | Há companions no séquito com o filtro (o contractor fica de fora). |
+| `membros` | `{ "min": 3 }` | Tamanho do séquito, com o contractor. |
+| `tag` | `"dg"` | Alguém do séquito tem a tag. |
+| `tierContractor` | `{ "min": 5 }` | Tier do contractor. |
+| `alvo` | `{ "tierMin": 7, "tag": "ps" }` ou `true` | Só em escolha: o alvo da cena combina. |
+| `afinidade` | `{ "min": 60 }` | Só em escolha: afinidade com o alvo. |
+| `todas`, `alguma`, `nao` | `{ "nao": { "tem": "outros-perks/paper-trail" } }` | Combinações. |
+
+Siglas de tag: `st` Body, `hr` Wild, `hz` Environmental, `mt` Creature, `cl` Stress, `ml` Addiction, `ps` Mind, `bj` Possession, `dr` Drain, `id` Fatality, `pl` Polymorph, `ur` Wyldscape, `cr` Corruption, `sc` Information, `di` Trace, `fm` Destiny, `tm` Paradox, `dg` Dragon, `lu` Lunarian, `mc` Machina, `th` Theos.
+
+## Marcadores
+
+`{contractor}`, `{mundo}`, `{condicao}`, `{dr}`, `{dia}`, `{alvo}`, `{alvo.obra}`, `{alvo.tier}`, `{alvo.sub}` (o grupo dentro da obra, ou a obra), `{companion}`, `{companion.obra}`, `{membro}` (quem fez o teste; só nos ramos de teste).
+
+Escreva sem gênero quando o texto fala de `{alvo}` ou `{companion}` sorteados: "fica em silêncio", e não "fica quieta". Situação com personagem fixo pode usar o gênero dele.
+
+## Expressões
+
+Números em efeitos, dificuldades e tiers aceitam contas com `+ - * /` e parênteses, sem nada além disso: `"dr*2"`, `"2 + alvo.tier/3"`, `"dr - 1"`. Variáveis: `dr`, `intensity`, `dia`, `tier` e `alvo.tier` (o do alvo, ou o DR se não houver), `nivel` (do contractor). Tier de inimigo fica entre 1 e 10.
+
+---
+
+## Missões
+
+Modelos em `dados/missoes/*.json`, em `{ "missoes": [ … ] }`:
+
+```json
+{
+  "id": "caca-de-prestigio",
+  "titulo": "Caça de prestígio",
+  "escopo": "standard",
+  "categoria": "Incursions",
+  "descricao": ["Texto com {mundo}."],
+  "quando": { "dr": { "min": 2 } },
+  "objetivos": [
+    { "tipo": "capturar", "quantidade": 1, "filtro": { "tierMin": 4 }, "descricao": "Capturar alguém de tier 4 ou mais" },
+    { "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }
+  ],
+  "recompensa": "40 + dr*30",
+  "prazoDias": 12,
+  "unica": false
+}
+```
+
+- `escopo`: `quick` (teto de 100 créditos), `standard` (500) ou `grand` (sem teto, uma por vez). Standard e grand concluídas abrem um mundo novo.
+- `categoria`: uma das do documento (Interventions, Diversions, Retrievals, Incursions, Mantling, Challenge Runs, Contractor Requests, Other).
+- Objetivos: `vencer` (filtro `tierMin` do inimigo mais forte), `capturar` (filtros `tierMin`, `obra`), `teste` (filtro `tipo`, só os que passaram), `explorar`, `situacao` (filtro `id`: situação vista), `flag` (`"flag": "nome"`, com `quantidade` como valor mínimo).
+- Só contam eventos no mundo da missão.
+
+---
+
+## Guia de escrita
+
+1. **Comece pela pergunta: em que build isso aparece?** Uma situação de `geral/` serve todo mundo e por isso é mais genérica. A personalização vem das escolhas com `quando` e das situações de `build/`, `sequito/` e `obras/`.
+2. **A build tem de ser vista.** Quando uma opção muda a cena, diga no texto: "A Body Defense faz o trabalho em silêncio." A pessoa comprou aquilo; o jogo reconhece.
+3. **Toda escolha tem custo ou risco**, menos a de sair. A saída sem teste ("Seguir em frente", "Recusar") quase sempre existe.
+4. **O mundo, só o que a obra estabelece.** Em `obras/`, nada de inventar fatos do cânone; use lugares e pessoas conhecidos e deixe o resto vago.
+5. **Curto.** Dois a quatro parágrafos curtos no texto, um a três nos ramos. A tela é de celular.
+6. **Cadeias com flags.** Uma história em partes usa uma flag com valor (1, 2, 3…), cada parte com `quando: { flag: { nome, min: N, max: N } }` e `unica` ou `intervalo` curto. Veja `obras/touhou.json`.
+7. **Tom:** sem cenas sexuais e sem romance explícito; vínculo é afinidade, confiança e lealdade ([design.md#tom-do-conteúdo](design.md#tom-do-conteúdo)).
+
+### Modelo para copiar
+
+```json
+{
+  "id": "nome-da-situacao",
+  "titulo": "Título",
+  "quando": { },
+  "texto": ["O que acontece."],
+  "escolhas": [
+    {
+      "texto": "Uma saída que usa a build",
+      "quando": { "tem": "id/da-opcao" },
+      "dica": "Nome da opção: por que ajuda.",
+      "resultado": { "texto": ["…"], "efeitos": [{ "xp": 5 }] }
+    },
+    {
+      "texto": "Uma saída arriscada",
+      "teste": { "tipo": "fisico", "dificuldade": "dr" },
+      "sucesso": { "texto": ["…"], "efeitos": [{ "xp": 6 }] },
+      "falha": { "texto": ["…"], "efeitos": [{ "dano": 15 }] }
+    },
+    { "texto": "Ir embora", "resultado": { "texto": ["…"] } }
+  ]
+}
+```
