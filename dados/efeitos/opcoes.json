@@ -485,8 +485,36 @@
       "efeitos": [{ "tipo": "casa", "comodo": "portais" }]
     },
     "sanctuaries-e-strongholds/sanctuary": {
-      "descricao": "O demiplane vira um Sanctuary: a noite em casa cura tudo.",
+      "descricao": "O demiplane vira um Sanctuary: a noite em casa cura tudo, e quem ataca o grupo lá dentro perde um tier de força.",
       "efeitos": [{ "tipo": "casa", "comodo": "santuario" }]
+    },
+    "sanctuaries-e-strongholds/laws-of-man": {
+      "descricao": "Em casa, todo invasor sente dor a cada golpe proibido: -15% de ataque.",
+      "efeitos": [{ "tipo": "lei", "lei": "man" }]
+    },
+    "sanctuaries-e-strongholds/laws-of-the-jungle": {
+      "descricao": "Em casa, criaturas (Creature, Wild) que atacam o grupo ficam com -30% de vida, ataque e defesa.",
+      "efeitos": [{ "tipo": "lei", "lei": "jungle" }]
+    },
+    "sanctuaries-e-strongholds/laws-of-science": {
+      "descricao": "Em casa, a tecnologia proibida falha: inimigos Information ou Machina com -25% de ataque e defesa.",
+      "efeitos": [{ "tipo": "lei", "lei": "science" }]
+    },
+    "sanctuaries-e-strongholds/laws-of-magic": {
+      "descricao": "Em casa, a magia proibida custa caro: inimigos Drain, Corruption, Theos, Wyldscape, Environmental ou Destiny com -25% de ataque.",
+      "efeitos": [{ "tipo": "lei", "lei": "magic" }]
+    },
+    "sanctuaries-e-strongholds/laws-of-cognition": {
+      "descricao": "Em casa, a psiônica proibida pesa: inimigos Mind, Possession, Addiction ou Stress com -25% de ataque e de vontade.",
+      "efeitos": [{ "tipo": "lei", "lei": "cognition" }]
+    },
+    "sanctuaries-e-strongholds/tax-laws": {
+      "descricao": "Quem invade a casa e perde paga multa: 5 créditos por Danger Rating.",
+      "efeitos": [{ "tipo": "lei", "lei": "tax" }]
+    },
+    "sanctuaries-e-strongholds/laws-of-reality": {
+      "descricao": "A física da casa obedece: invasores com -10% em tudo, e o treino em casa rende o dobro (tempo acelerado).",
+      "efeitos": [{ "tipo": "lei", "lei": "reality" }]
     },
     "heritages/power-overwhelming": {
       "descricao": "Coração-reator: +15% de ataque no contractor, e as habilidades dele recarregam 1 turno mais rápido.",

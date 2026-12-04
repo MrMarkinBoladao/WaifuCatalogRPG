@@ -26,7 +26,7 @@ function concluidoCumprivel(c) {
 }
 
 const VARS_TESTE = { dr: 5, intensity: 5, dia: 3, tier: 5, 'alvo.tier': 5, nivel: 2 };
-const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 'afinidade', 'acao', 'exploracao', 'viagem', 'descanso', 'missao', 'defesa', 'regeneracao', 'recarga', 'fuga', 'derrota', 'clausula', 'tatuagem', 'joias', 'ressonancia', 'chantagem', 'convivio', 'primeiroEncontro', 'casa'];
+const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 'afinidade', 'acao', 'exploracao', 'viagem', 'descanso', 'missao', 'defesa', 'regeneracao', 'recarga', 'fuga', 'derrota', 'clausula', 'tatuagem', 'joias', 'ressonancia', 'chantagem', 'convivio', 'primeiroEncontro', 'casa', 'lei'];
 const ALCANCES = ['contractor', 'sequito', 'companions', 'talento'];
 const ALVOS_DE_ACAO = ['inimigo', 'inimigos', 'aliado', 'aliados', 'proprio'];
 const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7'];
@@ -559,6 +559,7 @@ export function validar(dados) {
       if (ef.alcance === 'talento' && !onde.includes('talents/')) avisos.push(onde + ': alcance "talento" fora de um Talent.');
       if (ef.tipo === 'captura' && ef.metodo && !METODOS_DE_CAPTURA.includes(ef.metodo)) erros.push(onde + ': método de captura desconhecido "' + ef.metodo + '".');
       if (ef.tipo === 'casa' && !['apartamento', 'dojo', 'mansao', 'praia', 'portais', 'santuario'].includes(ef.comodo)) erros.push(onde + ': cômodo desconhecido "' + ef.comodo + '".');
+      if (ef.tipo === 'lei' && !['man', 'jungle', 'science', 'magic', 'cognition', 'tax', 'reality'].includes(ef.lei)) erros.push(onde + ': Law desconhecida "' + ef.lei + '".');
       if (ef.tipo === 'convivio' && !['comer', 'cuidar', 'ensinar'].includes(ef.acao)) erros.push(onde + ': convívio desconhecido "' + ef.acao + '".');
       if (ef.tipo === 'clausula') {
         const vals = CHAVES_DE_CLAUSULA[ef.chave];

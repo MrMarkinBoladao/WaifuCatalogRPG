@@ -314,6 +314,7 @@ export function iniciarInterface(doc, dados) {
       x += '<div class="cartao"><h3>Melhorias da casa</h3><p class="sub">Valem para cada noite passada em casa. Pagas em créditos.</p>' + b.casa.melhorias.map((m) => '<div class="item" style="margin-top:8px"><div class="linha entre"><b>' + esc(m.nome) + '</b><span class="preco">' + (m.feita ? 'feito' : m.preco + ' créditos') + '</span></div><div class="apagado">' + esc(m.descricao) + ' ' + esc(textoDaNoite(m.noite)) + '</div>' +
         (m.feita ? '' : m.disponivel ? '<button class="pequeno" style="margin-top:6px" data-acao="melhoria" data-id="' + esc(m.id) + '">Fazer</button>' : '<p class="apagado" style="margin:4px 0 0">Pede uma casa maior (Sweet Home ou mais).</p>') + '</div>').join('') + '</div>';
     }
+    if (!b.morte.rip && b.casa && b.casa.santuario) x += '<div class="cartao"><h3>Sanctuary</h3><p class="sub">Quem ataca o grupo aqui dentro perde um tier de força.</p>' + (b.casa.leis.length ? '<p>Laws em vigor: ' + esc(b.casa.leis.join(', ')) + '.</p>' : '<p class="apagado">Nenhuma Law comprada.</p>') + '</div>';
     if (!b.morte.rip && b.stronghold) x += cartaoDoStronghold(b);
     const recursos = [];
     if (vin.joias != null) recursos.push('Joias: ' + vin.joias + '/' + vin.joiasMax);

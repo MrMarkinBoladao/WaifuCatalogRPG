@@ -47,7 +47,7 @@ import { estadoDoSalario, pagarSalario, servicosAqui, usarServico } from './serv
 import {
   estadoDasRelacoes, mudarRelacao, recusaLutar, depoisDaVitoria, depoisDaDerrota, perfilDoMembro, mudarLaco, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
 } from './relacoes.js';
-import { lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa, melhoriasDaCasa, registrarMelhoria, efeitoDaNoiteEmCasa } from './casa.js';
+import { lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa, melhoriasDaCasa, registrarMelhoria, efeitoDaNoiteEmCasa, aplicarLeisDaCasa, multaDaCasa, treinoAceleradoEmCasa, leisDaCasa, LEIS_DA_CASA } from './casa.js';
 import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
   mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
@@ -549,6 +549,8 @@ function comecarCombate(jogo, dados, cena, spec) {
     aplicarRamo(ctx, retorno.vitoria || { texto: ['Não há ninguém para enfrentar.'] });
     return jogo.cena;
   }
+  // Dentro de casa, o Sanctuary e as Laws enfraquecem quem ataca o grupo (casa.js).
+  const leis = ctx.lugar.casa && !spec.amistoso ? aplicarLeisDaCasa(jogo, dados, inimigos) : [];
   const { lutam, fora } = separarLutadores(jogo, dados, ctx.membros, ctx.local.mundo);
   const grupo = lutam.map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
   const g = efeitosDoGrupo(jogo, dados);
@@ -561,6 +563,10 @@ function comecarCombate(jogo, dados, cena, spec) {
   combate.letal = combate.chanceDeMorte > 0;
   combate.amistoso = !!spec.amistoso; // treino, duelo, torneio: não mexe na reputação
   combate.foraDaLuta = fora; // quem está no grupo ativo mas não luta aqui, e por quê
+  if (leis.length) {
+    combate.emCasa = true;
+    combate.log.push(...leis);
+  }
   jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, companion: cena.companion, combate, retorno, gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo, pvp: cena.pvp };
   jogo.estatisticas.lutas++;
   avancar(combate, dados, jogo.sorte);
@@ -641,6 +647,12 @@ function terminarCombate(jogo, dados) {
         aplicarEfeito(contextoDoJogo(jogo, dados, d.ref), { afinidade: { valor: g.afinidadeDerrota, nome: d.ref.nome, obra: d.ref.obra } }, cenaTmp);
         resumo.push(...cenaTmp.mudancas);
       }
+    }
+    // Tax Laws: quem invadiu a casa e perdeu paga a multa.
+    const multa = c.emCasa ? multaDaCasa(jogo, dados, ctx.local.dr) : 0;
+    if (multa > 0) {
+      lancarCreditos(jogo, 'Tax Laws: multa de invasores', multa);
+      resumo.push('Tax Laws: os invasores pagam ' + multa + ' créditos de multa.');
     }
     const tierMax = Math.max(0, ...c.combatentes.filter((x) => x.lado === 'inimigos').map((x) => x.tier));
     resumo.push(...mensagensDeEventos(ctx, registrarEvento(jogo, { tipo: 'vitoria', tierMax, local: ctx.local.mundo })));
@@ -1214,9 +1226,10 @@ export function treinar(jogo, dados) {
   const ctx = contextoDoJogo(jogo, dados);
   const lugarDeTreino = (ctx.lugar.tags || []).some((t) => TAGS_DE_TREINO.includes(t));
   const salaoDoStronghold = ctx.lugar.casa && comodosDoStronghold(jogo).has('treino');
-  const xp = experienciaDoTreino(ctx.local.dr) * (salaoDoStronghold ? 3 : lugarDeTreino ? 2 : 1);
+  const acelerado = ctx.lugar.casa && treinoAceleradoEmCasa(jogo, dados); // Laws of Reality
+  const xp = experienciaDoTreino(ctx.local.dr) * (salaoDoStronghold ? 3 : lugarDeTreino ? 2 : 1) * (acelerado ? 2 : 1);
   const ativos = ctx.membros.filter((m) => m.ativo);
-  const msgs = ['O séquito treina em ' + ctx.lugar.nome + (lugarDeTreino ? ', um bom lugar para isso' : '') + ': +' + xp + ' de experiência.'];
+  const msgs = ['O séquito treina em ' + ctx.lugar.nome + (lugarDeTreino ? ', um bom lugar para isso' : '') + (acelerado ? ', com o tempo acelerado pelas Laws of Reality' : '') + ': +' + xp + ' de experiência.'];
   msgs.push(...darExperiencia(jogo, ativos.map((m) => m.chave), xp, Object.fromEntries(ativos.map((m) => [m.chave, m.nome]))));
   depoisDoTreino(jogo, dados, ativos.map((m) => m.chave));
   anotar(jogo, msgs[0]);
@@ -1418,7 +1431,9 @@ export function conquistasDaPartida(jogo, dados) {
 
 export function resumoDaCasa(jogo, dados) {
   if (!lugarDaCasa(jogo, dados)) return null;
-  return { melhorias: melhoriasDaCasa(jogo, dados) };
+  const leis = leisDaCasa(jogo, dados);
+  const nomes = [...leis].map((id) => (LEIS_DA_CASA[id] ? LEIS_DA_CASA[id].nome : id === 'tax' ? 'Tax Laws' : null)).filter(Boolean);
+  return { melhorias: melhoriasDaCasa(jogo, dados), santuario: comodosDaCasa(jogo, dados).has('santuario'), leis: nomes };
 }
 
 export function comprarMelhoriaDaCasa(jogo, dados, id) {

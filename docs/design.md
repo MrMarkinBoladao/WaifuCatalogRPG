@@ -285,7 +285,8 @@ O demiplane do contractor (sanctuaries-e-strongholds/demiplane.md e sanctuary.md
 - **Life's A Beach:** a noite em casa cura 20% a mais. **Sanctuary:** a noite em casa cura tudo.
 - **Rainbow Bridge:** em casa, a *Sala de portais* abre para o mundo de partida e todo mundo já visitado, sem Exit Stage Left.
 - **Melhorias** (`dados/casa.json`, compradas com créditos no card da casa): quartos individuais (cada noite em casa, amizade e confiança +1 com todo o séquito), cozinha equipada (+10% de cura e amizade +1), sala de convivência (laços de amizade do séquito +1) e área de lazer, que pede Sweet Home (+20% de cura e rivalidades -1). Valem na noite passada em casa e no "Dormir até amanhã" em casa.
-- Ficam para depois: o Stronghold (Devotion Points dependem das relações da fase 3), as Laws do Sanctuary, os planetas e o Shipwright.
+- **Sanctuary e Laws** (0.35.0): toda luta não amistosa dentro de casa (em geral, uma contra-invasão que pega o grupo lá) é Infraction. O Sanctuary tira um tier de força de quem ataca. Cada Law soma a sua Consequence a quem cai na Jurisdiction, lida pelas tags de defesa do inimigo: Laws of Man (todos, -15% de ataque, a dor), of the Jungle (Creature e Wild, -30% em vida, ataque e defesa), of Science (Information e Machina, -25% em ataque e defesa), of Magic (Drain, Corruption, Theos, Wyldscape, Environmental, Destiny, -25% de ataque), of Cognition (Mind, Possession, Addiction, Stress, -25% em ataque e vontade), of Reality (todos, -10% em tudo, e treino em casa em dobro pelo tempo acelerado). Tax Laws cobram multa de quem invadiu e perdeu (5 créditos por DR). Rewards and Lobbying e Persistent Corruption ficam só na build: dar perks a terceiros e tornar mudanças permanentes não têm peça no jogo.
+- Ficam para depois: os planetas.
 
 ## Heritages
 
@@ -484,6 +485,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 33 (feita, v0.33.0) — compras de pessoa:** na loja, Slightly Used (30% a menos; a pessoa chega mais desconfiada) e follower de alguém do séquito (mesma obra, tier menor, metade do preço, pelo motor do Builder). Próximas: figurantes e o resto das regras do catálogo.
 
 **Etapa 34 (feita, v0.34.0) — figurantes:** inimigos genéricos de gente comum (`figurante: true` em `dados/inimigos.json`) podem ser capturados com o meio do grupo; entram como figurantes (5% do preço, sem venda). Próximas: Sanctuary Laws e o resto das regras do catálogo.
+
+**Etapa 35 (feita, v0.35.0) — Sanctuary e Laws:** quem ataca o grupo dentro de casa perde um tier; seis Laws enfraquecem invasores pela Jurisdiction (tags de defesa), Tax Laws cobram multa e Laws of Reality aceleram o treino em casa; card do Sanctuary na casa. Próximas: Stronghold (Bastions, Tunnels, temas, Corruption) e o sistema elemental.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

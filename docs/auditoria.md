@@ -139,7 +139,7 @@ Regras gerais: raiz que se ativa, árvores Dragon, Lunarian, Machina e Theos, de
 |---|---|---|---|
 | Demiplane (Pocket Space ... Grand Manor, Rainbow Bridge) | casa, treino, oficina, portais para mundos visitados | feito (0.8.0); Warehouse District e os planetas ainda não | 20 |
 | Shipwright (7) | Rides | feito (0.23.0): pedir Ride pelo app, prazos por grade, instalações próprias, forjas, tripulação, Ride inicial; o molde icônico de cada subject ainda não (o banco não tem veículos) | — |
-| Sanctuary e Laws | Jurisdiction, Consequences | parcial (0.8.0): o Sanctuary cura à noite; as Laws ainda não | 13 |
+| Sanctuary e Laws | Jurisdiction, Consequences | feito (0.35.0): invasor em casa perde um tier; seis Laws por tag de defesa, Tax Laws com multa, Reality acelera o treino; Rewards and Lobbying e Persistent Corruption ficam só na build | — |
 | Stronghold (Citadel, Bastions, Devotion Points, temas) | base que cresce com a devoção do séquito | parcial (0.14.0): Devotion, Commander, Layers como cômodos, Gateways; Bastions, Tunnels, temas e Corruption ainda não | 20 |
 
 ## 9. Outros perks

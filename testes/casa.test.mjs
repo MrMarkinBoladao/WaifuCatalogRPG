@@ -116,3 +116,43 @@ test('aniversário: a data da obra cai no dia proporcional da estação', async 
   jogo.dia = sakura;
   assert.deepEqual(rb(jogo, dados).aniversarios, ['Haruno Sakura']);
 });
+
+// Sanctuary e Laws direto na build (o preço não importa aqui).
+function comSanctuary(jogo, leis) {
+  jogo.build.compras.push({ id: 'sanctuaries-e-strongholds/pocket-apartment' }, { id: 'sanctuaries-e-strongholds/sweet-home' }, { id: 'sanctuaries-e-strongholds/sanctuary', escolha: ['teste'] });
+  for (const l of leis) jogo.build.compras.push({ id: 'sanctuaries-e-strongholds/' + l });
+}
+
+test('Sanctuary e Laws: invasor em casa perde um tier; cada Law pesa na sua Jurisdiction', async () => {
+  const { aplicarLeisDaCasa, leisDaCasa, multaDaCasa } = await import('../fonte/casa.js');
+  const { atributosDoTier } = await import('../fonte/regras.js');
+  const jogo = await comCasa();
+  lancarCreditos(jogo, 'teste', 1000);
+  const base = () => [{ nome: 'Robô', tags: ['mc'], atributos: atributosDoTier(5) }, { nome: 'Fera', tags: ['mt'], atributos: atributosDoTier(5) }];
+  assert.deepEqual(aplicarLeisDaCasa(jogo, dados, base()), [], 'sem Sanctuary, nada');
+  comSanctuary(jogo, ['laws-of-man', 'laws-of-science', 'tax-laws']);
+  assert.deepEqual([...leisDaCasa(jogo, dados)].sort(), ['man', 'science', 'tax']);
+  const ini = base();
+  const linhas = aplicarLeisDaCasa(jogo, dados, ini);
+  assert.ok(linhas.some((l) => /Sanctuary/.test(l)) && linhas.some((l) => /Laws of Man/.test(l)) && linhas.some((l) => /Laws of Science/.test(l)));
+  const t4 = atributosDoTier(4);
+  // Fera: um tier a menos e a dor das Laws of Man.
+  assert.ok(Math.abs(ini[1].atributos.ataque - Math.round(Math.round(atributosDoTier(5).ataque / 1.5) * 0.85)) <= 1);
+  assert.ok(Math.abs(ini[1].atributos.pvMax - t4.pvMax) <= 1);
+  // Robô: além disso, a tecnologia proibida falha.
+  assert.ok(ini[0].atributos.defesa < ini[1].atributos.defesa);
+  assert.equal(multaDaCasa(jogo, dados, 3), 15);
+});
+
+test('contra-invasão em casa: a luta começa com as Laws no registro', async () => {
+  const { estadoDoPvp, gerarContractor } = await import('../fonte/pvp.js');
+  const jogo = await comCasa();
+  lancarCreditos(jogo, 'teste', 1000);
+  comSanctuary(jogo, ['laws-of-man']);
+  irPara(jogo, dados, 'casa');
+  estadoDoPvp(jogo).contraPendente = gerarContractor(jogo, dados, 50);
+  const c = explorar(jogo, dados);
+  const log = (c.combate ? c.combate.log : c.logDoCombate || []).join(' ');
+  assert.match(log, /Sanctuary pune/);
+  assert.match(log, /Laws of Man/);
+});
