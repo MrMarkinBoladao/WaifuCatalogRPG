@@ -336,6 +336,18 @@
       "descricao": "Como Brave New Worlds, e explorar lugares remotos pode levar a um mundo novo.",
       "efeitos": [{ "tipo": "clausula", "chave": "dimensoes", "valor": "kansas" }]
     },
+    "intensity/is-there-anybody-out-there": {
+      "descricao": "Nenhum outro contractor cai por acaso nos mundos do grupo.",
+      "efeitos": [{ "tipo": "clausula", "chave": "encontros", "valor": "protegido" }]
+    },
+    "intensity/so-youre-telling-me-theres-a-chance": {
+      "descricao": "Raramente, explorando, o grupo cruza com outro contractor de poder parecido. Ele não chega hostil.",
+      "efeitos": [{ "tipo": "clausula", "chave": "encontros", "valor": "chance" }]
+    },
+    "intensity/nah-id-win": {
+      "descricao": "Os encontros por acaso podem ser hostis, e o mundo do grupo é sempre alvo de PvP: às vezes alguém invade sem aviso de Red Eye Orb.",
+      "efeitos": [{ "tipo": "clausula", "chave": "encontros", "valor": "nah" }]
+    },
     "intensity/hardcore": {
       "descricao": "Sem R.I.P.: se o contractor morrer, o contrato acaba.",
       "efeitos": [{ "tipo": "clausula", "chave": "morte", "valor": "hardcore" }]

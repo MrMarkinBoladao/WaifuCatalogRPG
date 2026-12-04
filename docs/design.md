@@ -219,6 +219,12 @@ Regras em `servicos-e-missoes.md#eye-orbs`; código em `fonte/pvp.js`, codinomes
 
 Não se captura gente do séquito de outro contractor, e as trocas e as partidas combinadas ficam de fora. Os números são escolha do RPG.
 
+**Contractor Encounters** (cláusula `encontros` do contrato; sem escolha, vale So You’re Telling Me):
+
+- **Is There Anybody Out There?** (`protegido`): ninguém cai por acaso nos mundos do grupo.
+- **So You’re Telling Me There’s A Chance!** (`chance`): cada exploração fora de lugar seguro tem 2% de chance de cruzar com outro contractor de poder parecido. Ele não chega hostil: conversa e vira contato (o mesmo dos Eye Orbs).
+- **Nah, I’d Win.** (`nah`): metade desses encontros é hostil, uma luta de verdade (risco de morte comum; perder custa 5% do valor do rival). E o mundo do grupo é sempre alvo de PvP: 2% por dia de uma invasão sem aviso de Red Eye Orb, que aparece na próxima exploração, como a contra-invasão.
+
 ## Morte e garantia
 
 Regras em `regras-adicionais.md#rip`, `negociacoes-intensity.md#death`, `outros-perks.md#warranty-plan` e `defenses.md#fatality-defense`; código em `fonte/morte.js`.
@@ -429,6 +435,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 23 (feita, v0.23.0) — fase 5, Shipwright e Rides:** Garagem no Séquito, pedido pelo app com prazo por grade, instalações do Personal Shipwright, Orbital e Ring Forge, Roger Roger, Ride inicial e One-Time Access; a Ride deixa andar pelo mapa sem gastar período, ajuda a fugir e a explorar. Próximas: PvP e Eye Orbs (24), polimento geral.
 
 **Etapa 24 (feita, v0.24.0) — fase 5, PvP e Eye Orbs:** outros contractors gerados; clube (Green), duelo (Blue), invasão com contra-invasão (Red) e chamados de ajuda com Gold (White), em Mais. Próxima: polimento geral dos sistemas. Depois, os mundos um por vez, na ordem que o Marcos escolher.
+
+**Etapa 25 (feita, v0.25.0) — polimento, Contractor Encounters:** as três opções de Intensity viram a cláusula `encontros`: encontros por acaso explorando (amigáveis ou, com Nah, I’d Win, hostis) e invasões sem aviso. Próxima: os mundos um por vez, na ordem que o Marcos escolher.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

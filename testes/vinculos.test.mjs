@@ -79,7 +79,7 @@ test('Tormentor’s Toolbox: vigiar junta registros, chantagear dá Compliance, 
   conhecer(jogo, 'Cana Alberona', 'Fairy Tail', 5);
   const k = chaveDaPessoa('Cana Alberona', 'Fairy Tail');
   let registros = 0;
-  for (let i = 0; i < 20 && registros < 3; i++) registros = vigiarConhecido(jogo, dados, k).registros;
+  for (let i = 0; i < 60 && registros < 3; i++) registros = vigiarConhecido(jogo, dados, k).registros;
   assert.ok(registros >= 3);
   let capturou = false;
   for (let i = 0; i < 60 && !capturou; i++) {

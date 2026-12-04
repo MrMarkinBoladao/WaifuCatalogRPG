@@ -20,7 +20,7 @@ import { avancarPortal, viajar, fecharPortal, abrirPortal, barraDoPortalAtiva, p
 import { variacoesDoMundo, sortearRessonancia, NIVEL_DA_VARIANCIA } from './variancia.js';
 import {
   estadoDoPvp, orbesDaBuild, valorDoGrupo, gerarContractor, dentroDaMargem, inimigosDoRival, textoDoRival, lembrarContractor, ehGold,
-  conferirPvpNoDia, espolioDaInvasao, pagamentoDoChamado, DIAS_ENTRE_INVASOES, DIAS_DE_CONTRA_INVASAO,
+  conferirPvpNoDia, sortearEncontro, espolioDaInvasao, pagamentoDoChamado, DIAS_ENTRE_INVASOES, DIAS_DE_CONTRA_INVASAO,
 } from './pvp.js';
 import { conferirRides, viagemDeRide, bonusDeFugaDaRide, pedirRide, resumoDasRides, ridesDoComeco } from './rides.js';
 import {
@@ -422,7 +422,8 @@ export function explorar(jogo, dados) {
   const contra = estadoDoPvp(jogo).contraPendente;
   if (contra) {
     estadoDoPvp(jogo).contraPendente = null;
-    const t = textosDoPvpNoJogo(dados).contraInvasao;
+    const tp = textosDoPvpNoJogo(dados);
+    const t = contra.semAviso ? Object.assign({}, tp.contraInvasao, tp.semAviso) : tp.contraInvasao;
     const perda = Math.max(5, Math.round(contra.valor * 0.05));
     const c = comecarCombate(jogo, dados, { titulo: textoDoRival(t.titulo, contra), gastaPeriodo: true, pvp: 'contra' }, {
       inimigos: inimigosDoRival(contra),
@@ -431,6 +432,9 @@ export function explorar(jogo, dados) {
     });
     return c;
   }
+  // Contractor Encounters: outro contractor cruza o caminho do grupo.
+  const encontro = sortearEncontro(jogo, g.contrato.encontros, ctx.lugar);
+  if (encontro) return encontroComContractor(jogo, dados, ctx, encontro, avisos);
   const sitInvasao = invasao ? acharSituacao(dados, 'geral/ressonancia/invasao-dimensional') : null;
   let cena = sitInvasao ? iniciarSituacao(ctx, sitInvasao) : sortearSituacao(ctx);
   if (!cena) {
@@ -691,8 +695,37 @@ function rivalPara(jogo, dados, valor) {
 
 function pvpDoDia(jogo, dados) {
   const orbes = orbesDoJogo(jogo, dados);
-  if (!orbes.branco && estadoDoPvp(jogo).contraAte == null) return [];
-  return conferirPvpNoDia(jogo, orbes, (v) => rivalPara(jogo, dados, v), valorDeQuemLuta(jogo, dados), dados);
+  const encontros = efeitosDoGrupo(jogo, dados).contrato.encontros;
+  if (!orbes.branco && estadoDoPvp(jogo).contraAte == null && encontros !== 'nah') return [];
+  return conferirPvpNoDia(jogo, orbes, (v) => rivalPara(jogo, dados, v), valorDeQuemLuta(jogo, dados), dados, encontros);
+}
+
+// Encontro por acaso (Contractor Encounters). Amigável: conversa e contato novo. Hostil (Nah, I'd Win):
+// luta comum, com o risco de morte de sempre; perder custa créditos.
+function encontroComContractor(jogo, dados, ctx, tipo, avisos) {
+  const t = textosDoPvpNoJogo(dados).encontro;
+  const rival = rivalPara(jogo, dados, valorDeQuemLuta(jogo, dados));
+  const vars = variaveisDoTexto(ctx);
+  const titulo = textoDoRival(t.titulo, rival);
+  if (tipo === 'hostil') {
+    const perda = Math.max(5, Math.round(rival.valor * 0.05));
+    const c = comecarCombate(jogo, dados, { titulo, gastaPeriodo: true, pvp: 'encontro' }, {
+      inimigos: inimigosDoRival(rival),
+      vitoria: { texto: [textoDoRival(t.vitoria, rival)], efeitos: [{ xp: '10 + dr' }] },
+      derrota: { texto: [textoDoRival(t.derrota, rival)], efeitos: [{ creditos: -perda }] },
+    });
+    c.combate.log.unshift(...avisos, ...paragrafos(textoDoRival(t.hostil, rival), vars, ctx));
+    anotar(jogo, 'Encontro hostil com ' + rival.nome + ' em ' + ctx.lugar.nome + '.');
+    return c;
+  }
+  lembrarContractor(jogo, rival);
+  anotar(jogo, 'Cruzou com ' + rival.nome + ' em ' + ctx.lugar.nome + '.');
+  jogo.cena = {
+    tipo: 'situacao', id: null, titulo, fase: 'resultado', gastaPeriodo: true, avisos,
+    paragrafos: paragrafos(textoDoRival(sortearDaLista(jogo.sorte, t.amigavel), rival), vars, ctx),
+    mudancas: ['Novo contato: ' + rival.nome + ' (PvP Asset Value ' + rival.valor + ').'],
+  };
+  return jogo.cena;
 }
 
 export function resumoDoPvp(jogo, dados) {

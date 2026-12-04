@@ -77,7 +77,7 @@ O Builder já conta o valor de cada opção, o budget, o pagamento de captura e 
 | Delivery Speed: Same-Day / Neither Rain (1 dia) / Snail Mail (1 semana) | compra chega depois | feito (0.4.0); Snail Mail usa Yeet até haver Dominion | 13 |
 | Intensity Buybacks (180 dias, 500 por ponto em escada) | a cláusula deixa de valer | feito (0.4.0) para as cláusulas que o RPG aplica | — |
 | Payment (100/0 ... 0/100) | divisão captura/venda | feito pelo Builder | — |
-| Contractor Encounters | outros contractors no mundo | ausente | 20 |
+| Contractor Encounters | outros contractors no mundo | feito (0.25.0): encontros por acaso e, com Nah, I’d Win, hostis e invasões sem aviso | — |
 | New Worlds: Open / Delayed / Limited Exploration | como se destrava mundo novo | feito (0.4.0) | — |
 | General Binding Rules: Only Followers / No Loyalty / No Bindings | captura vira follower; sem lealdade; sem binding | feito (0.4.0 e 0.11.0): follower, sem binding, e a lealdade que se conquista | — |
 | Heritages (Open, Ancestral, Only One, Banned) | o que se pode comprar | feito pelo Builder (requisitos) | — |

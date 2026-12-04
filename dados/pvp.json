@@ -1,9 +1,24 @@
 {
   "_sobre": "Outros contractors (PvP e Eye Orbs, servicos-e-missoes.md#eye-orbs). Os contractors são gerados: um codinome daqui e um séquito do banco com valor parecido com o do grupo. Textos das cenas do clube, do duelo, da invasão e do chamado. Regras em docs/design.md#pvp-e-eye-orbs.",
   "codinomes": [
-    "Corvo de Prata", "Lady Ametista", "O Colecionador", "Raposa Cinzenta", "Mestre Ferrugem", "Viúva de Cobalto",
-    "Capitão Nimbo", "A Jardineira", "Sombra de Âmbar", "O Arquivista", "Duquesa Lua-Nova", "Cavaleiro de Sal",
-    "Pequeno Trovão", "A Cartógrafa", "Velho Lince", "Rei dos Becos", "Senhora das Marés", "O Relojoeiro"
+    "Corvo de Prata",
+    "Lady Ametista",
+    "O Colecionador",
+    "Raposa Cinzenta",
+    "Mestre Ferrugem",
+    "Viúva de Cobalto",
+    "Capitão Nimbo",
+    "A Jardineira",
+    "Sombra de Âmbar",
+    "O Arquivista",
+    "Duquesa Lua-Nova",
+    "Cavaleiro de Sal",
+    "Pequeno Trovão",
+    "A Cartógrafa",
+    "Velho Lince",
+    "Rei dos Becos",
+    "Senhora das Marés",
+    "O Relojoeiro"
   ],
   "clube": [
     "O Green Eye Orb leva o grupo a um salão sem janelas, com música baixa e mesas de jogo. Contractors de todo o multiverso bebem, apostam e se medem com os olhos. As Laws do lugar não deixam ninguém levantar a mão.",
@@ -32,5 +47,19 @@
     "aviso": "O White Eye Orb brilha: {rival} está sendo invadido e pede ajuda.",
     "vitoria": "A invasão contra {rival} desmorona. A Company paga a ajuda.",
     "derrota": "Os invasores vencem mesmo assim. {rival} agradece a tentativa."
+  },
+  "semAviso": {
+    "titulo": "Invasão de {rival}",
+    "aviso": "O Smart Device apita: {rival} escolheu o mundo do grupo como alvo de PvP. A força dele vai aparecer na próxima exploração."
+  },
+  "encontro": {
+    "titulo": "Outro contractor: {rival}",
+    "amigavel": [
+      "No meio do caminho, o grupo cruza com gente que não é deste mundo: {rival} e o séquito ({sequito}). Os dois lados se medem por um instante. {rival} levanta a mão em cumprimento, troca algumas palavras sobre o mundo e deixa um contato no Smart Device antes de seguir.",
+      "Um grupo estranho atravessa {lugar}: {rival}, outro contractor, com o séquito ({sequito}). Ninguém tem pressa de brigar. {rival} conta o que já viu por aqui e combina de se falar de novo."
+    ],
+    "hostil": "O grupo dá de cara com {rival}, outro contractor, e o séquito ({sequito}). {rival} sorri: \"Mundo bom este. Acho que vou ficar com ele.\" O séquito avança.",
+    "vitoria": "{rival} recua com o séquito e some por onde veio.",
+    "derrota": "{rival} leva o que o grupo carregava e vai embora rindo."
   }
 }

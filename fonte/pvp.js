@@ -21,6 +21,10 @@ export const CHANCE_DE_CHAMADO = 0.15; // por dia, com White Eye Orb
 export const MARGEM_DO_PVP = 0.25;
 export const CHAMADOS_PARA_GOLD = 20;
 export const MAX_CONHECIDOS_PVP = 10;
+// Contractor Encounters (Intensity): encontro por acaso explorando, e (Nah, I'd Win) invasão sem aviso.
+export const CHANCE_DE_ENCONTRO = 0.02; // por exploração fora de lugar seguro
+export const CHANCE_DE_ENCONTRO_HOSTIL = 0.5; // só com Nah, I'd Win
+export const CHANCE_DE_INVASAO_SEM_ORBE = 0.02; // por dia, só com Nah, I'd Win
 
 export function estadoDoPvp(jogo) {
   if (!jogo.pvp) jogo.pvp = { conhecidos: [], ultimaInvasao: null, contraAte: null, contraPendente: null, chamado: null, chamados: 0, vitoriasEmChamados: 0, clubeNoDia: null };
@@ -99,9 +103,17 @@ export function ehGold(pvp) {
   return pvp.chamados >= CHAMADOS_PARA_GOLD && pvp.vitoriasEmChamados / pvp.chamados >= 0.9;
 }
 
+// Encontro por acaso explorando: null, 'amigavel' ou 'hostil'.
+export function sortearEncontro(jogo, modo, lugar) {
+  if (modo !== 'chance' && modo !== 'nah') return null;
+  if (!lugar || (lugar.tags || []).includes('seguro') || lugar.casa) return null;
+  if (!passouNaChance(jogo.sorte, CHANCE_DE_ENCONTRO)) return null;
+  return modo === 'nah' && passouNaChance(jogo.sorte, CHANCE_DE_ENCONTRO_HOSTIL) ? 'hostil' : 'amigavel';
+}
+
 // No começo de cada dia: chamado de ajuda (White) e contra-invasão (depois de um Red).
 // gerar: (valorAlvo) => rival. Devolve mensagens.
-export function conferirPvpNoDia(jogo, orbes, gerar, valorDoSequito, dados) {
+export function conferirPvpNoDia(jogo, orbes, gerar, valorDoSequito, dados, encontros) {
   const pvp = estadoDoPvp(jogo);
   const t = textosDoPvp(dados);
   const msgs = [];
@@ -115,6 +127,9 @@ export function conferirPvpNoDia(jogo, orbes, gerar, valorDoSequito, dados) {
     pvp.contraPendente = gerar(valorDoSequito);
     pvp.contraAte = null;
     msgs.push(textoDoRival(t.contraInvasao.aviso, pvp.contraPendente));
+  } else if (encontros === 'nah' && !pvp.contraPendente && passouNaChance(jogo.sorte, CHANCE_DE_INVASAO_SEM_ORBE)) {
+    pvp.contraPendente = Object.assign(gerar(valorDoSequito), { semAviso: true });
+    msgs.push(textoDoRival(t.semAviso.aviso, pvp.contraPendente));
   }
   return msgs;
 }
