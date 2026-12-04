@@ -62,7 +62,7 @@
             ],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": [
                     {
                       "inimigo": "mestre-de-dojo"

@@ -161,7 +161,8 @@ Formas de inimigo, que podem se misturar na lista:
 
 - `captura` (opcional): o ramo usado quando o contractor captura o alvo da situação durante a luta. Sem ele, vale o da vitória.
 - Ramo que falta usa um texto padrão. **Derrota** custa um dia e deixa todo mundo com 1 PV.
-- `letal: true` marca uma luta em que se morre de verdade (um assassino, um chefe que mata): numa derrota, cada um que caiu morre com 35% de chance, e o contractor também (aí começa o R.I.P.). A tag Fatality (`id`) sozinha não torna a luta letal: marque só a luta em que o inimigo quer matar de verdade, e nunca um duelo, um treino ou uma briga de bar. Imunidade a Fatality tira o risco. A tela avisa antes, e luta letal sempre deixa fugir (o validador recusa `letal` com `podeFugir: false`). Use pouco: a morte de uma companion sem garantia é para sempre. Regras em [`design.md`](design.md#morte-e-garantia).
+- **Risco de morte.** Toda luta que não é `amistoso` pode matar (20% para cada um que caiu, numa derrota). `letal: true` marca a luta em que o inimigo quer matar de verdade (um assassino, um chefe que mata) e sobe para 35%; use pouco. `letal: false` tira o risco de uma luta que não é amistosa mas não mata: duelo de spell cards em Gensokyo, briga de guilda, polícia que prende (a reputação continua contando, ao contrário de `amistoso`). Luta sem fuga (`podeFugir: false`) nunca mata, e o validador recusa `letal: true` sem fuga. A tag Fatality (`id`) sozinha não muda nada. Regras em [`design.md`](design.md#morte-e-garantia).
+- **Texto de captura.** Cada luta com alvo que tem ramo `captura` precisa de texto próprio, que fale daquela pessoa e daquela cena; o validador recusa um texto igual ao de outra situação.
 - Afinidade com quem já entrou no séquito não muda nada (o efeito é ignorado).
 - Só personagens do banco são capturáveis. Inimigos genéricos e escritos na hora não são.
 

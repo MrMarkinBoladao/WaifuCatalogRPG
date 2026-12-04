@@ -2,7 +2,7 @@
 // desenha o estado e se chamam as funções de jogo.js.
 import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
-  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
+  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
@@ -16,7 +16,7 @@ import { separarFala } from './textos.js';
 import { mundoEhDaObra } from './leitura.js';
 import { estaNaBuild, estaNoSequito } from './escrita.js';
 import { resumoDoContrato, opcoesDevolviveis, devolucaoDePessoa } from './contrato.js';
-import { NOME_DA_DIMENSAO, CHANCE_DE_MORTE, custoDaAmarracao, COMPLIANCES_PARA_CAPTURA, CONDICOES_DE_MISSAO, MAX_MISSOES_ATIVAS } from './regras.js';
+import { NOME_DA_DIMENSAO, MAX_ATIVOS, CHANCE_DE_MORTE, custoDaAmarracao, COMPLIANCES_PARA_CAPTURA, CONDICOES_DE_MISSAO, MAX_MISSOES_ATIVAS } from './regras.js';
 import { listarPartidas, gravarPartida, abrirPartidaGuardada, apagarPartida, ultimaPartida, codigoDaPartida, lerCodigoDaPartida, pareceCodigoDaPartida } from './gravacao.js';
 import { escolhasDaCena, contextoDoJogo } from './situacoes.js';
 import { acoesDoAtor, atorAtual, chanceDeCapturaDe, ESTADOS_DE_COMBATE } from './combate.js';
@@ -214,7 +214,7 @@ export function iniciarInterface(doc, dados) {
   function cartaoDaMorte(b) {
     const m = b.morte;
     if (m.encerrada) {
-      return '<div class="cartao historia"><div class="rotulo-historia">Fim do contrato · dia ' + m.encerrada.dia + '</div><h2>O contrato acabou</h2><p>' + esc(m.encerrada.motivo) + '</p><p class="apagado">O diário e a build continuam aqui: em Mais, dá para levar a build para o Builder. Para jogar de novo, volte para o início.</p></div>';
+      return '<div class="cartao historia"><div class="rotulo-historia">Fim do contrato · dia ' + m.encerrada.dia + '</div><h2>Fim de jogo: o contrato acabou</h2><p>' + esc(m.encerrada.motivo) + '</p><p class="apagado">O diário e a build continuam aqui: em Mais, dá para levar a build para o Builder. Para jogar de novo, volte para o início.</p></div>';
     }
     if (!m.rip) return '';
     let x = '<div class="cartao historia"><div class="rotulo-historia">R.I.P.</div><h2>' + esc(b.contractor) + ' morreu</h2>' +
@@ -386,7 +386,7 @@ export function iniciarInterface(doc, dados) {
     const ator = atorAtual(comb);
     const sel = ui.selecao;
     let h = '<div class="cena-titulo">' + esc(c.titulo) + ' — luta</div>';
-    if (comb.letal) h += '<p class="erro letal">Luta letal: se o grupo perder, cada um que caiu pode morrer (' + Math.round(CHANCE_DE_MORTE * 100) + '%), o contractor também.' + (comb.podeFugir ? ' Fugir ainda é possível.' : '') + '</p>';
+    if (comb.letal) h += '<p class="erro letal">Luta de verdade: se o grupo perder, cada um que caiu pode morrer (' + Math.round((comb.chanceDeMorte != null ? comb.chanceDeMorte : CHANCE_DE_MORTE) * 100) + '%). Se o contractor morrer e ninguém trouxer de volta, é fim de jogo. Fugir ainda é possível.</p>';
     h += '<div class="lado-titulo">Inimigos</div>';
     for (const x of comb.combatentes.filter((y) => y.lado === 'inimigos')) {
       const pode = sel && sel.alvo === 'inimigo' && !x.fora && !x.capturado && (sel.acao !== 'capturar' || x.capturavel);
@@ -401,13 +401,23 @@ export function iniciarInterface(doc, dados) {
       const acoes = acoesDoAtor(comb, ator, dados);
       h += '<div class="cartao fino"><div class="linha entre"><b>Vez de ' + esc(ator.nome) + '</b>' + (sel ? '<button class="pequeno" data-acao="cancelar-alvo">Cancelar</button>' : '') + '</div>';
       if (sel) h += '<p class="apagado" style="margin:6px 0 0">Toque em ' + (sel.alvo === 'aliado' ? 'um aliado' : 'um inimigo') + ' para ' + esc((acoes.find((a) => a.id === sel.acao) || {}).nome || sel.acao).toLowerCase() + '.</p>';
-      h += '<div class="acoes-combate">';
-      for (const a of acoes) {
+      // Botões fixos: Atacar, Defender, Capturar e Fugir ficam sempre no mesmo lugar, para qualquer
+      // membro (desligados quando não valem). As habilidades de cada um vêm embaixo, separadas.
+      const botao = (a, rotuloFixo) => {
+        if (!a) return '<button disabled>' + esc(rotuloFixo) + '</button>';
         let rot = esc(a.nome);
         if (a.recarga > 0) rot += ' (' + a.recarga + ')';
         if (a.chance != null) rot += ' · ' + pct(a.chance);
-        h += '<button data-acao="agir" data-id="' + esc(a.id) + '"' + (a.pronta ? '' : ' disabled') + (sel && sel.acao === a.id ? ' class="marcada"' : '') + ' title="' + esc(a.descricao) + '">' + rot + '</button>';
+        return '<button data-acao="agir" data-id="' + esc(a.id) + '"' + (a.pronta ? '' : ' disabled') + (sel && sel.acao === a.id ? ' class="marcada"' : '') + ' title="' + esc(a.descricao) + '">' + rot + '</button>';
+      };
+      const FIXAS = [['atacar', 'Atacar'], ['defender', 'Defender'], ['capturar', 'Capturar'], ['fugir', 'Fugir']];
+      h += '<div class="acoes-fixas">' + FIXAS.map(([id, rot]) => botao(acoes.find((a) => a.id === id), rot)).join('') + '</div>';
+      const habilidades = acoes.filter((a) => !FIXAS.some(([id]) => id === a.id));
+      if (habilidades.length) {
+        h += '<div class="lado-titulo" style="margin-top:10px">Habilidades de ' + esc(ator.nome) + '</div><div class="acoes-combate">';
+        for (const a of habilidades) h += botao(a);
       }
+      else h += '<div>';
       h += '</div><button class="largo" style="margin-top:8px" data-acao="automatico">Automático até o fim</button></div>';
     }
     if (comb.log.length) h += '<div class="log">' + comb.log.slice(-10).map((l) => '<div>' + esc(l) + '</div>').join('') + '</div>';
@@ -421,11 +431,33 @@ export function iniciarInterface(doc, dados) {
     const b = resumoDaBase(ui.jogo, dados);
     const acoes = (dados.jogo.acoes && dados.jogo.acoes.acoes) || {};
     const rels = resumoDasRelacoes(ui.jogo, dados);
-    let h = '<h1>Séquito</h1><p class="apagado">Até 4 lutam (o contractor sempre). Toque em "Luta" ou "Reserva" para trocar.</p>';
-    for (const m of b.membros) {
+    const noGrupo = b.membros.filter((m) => m.ativo);
+    const naReserva = b.membros.filter((m) => !m.ativo);
+    const cheio = noGrupo.length >= MAX_ATIVOS;
+    let h = '<h1>Séquito</h1>';
+    // Quem luta, num relance: 4 vagas, o contractor sempre na primeira.
+    h += '<div class="cartao fino"><div class="linha entre"><b>Grupo ativo</b><span class="chip grupo">' + noGrupo.length + '/' + MAX_ATIVOS + '</span></div><div class="vagas">';
+    for (let i = 0; i < MAX_ATIVOS; i++) {
+      const m = noGrupo[i];
+      h += m ? '<div class="vaga"><b>' + esc(m.nome) + '</b><span class="apagado">T' + esc(tierComoTexto(m.tierNum)) + '</span></div>' : '<div class="vaga vazia">vaga livre</div>';
+    }
+    h += '</div><p class="apagado" style="margin:4px 0 0">Só quem está no grupo luta. ' + (cheio ? 'Grupo cheio: na reserva, toque em "Trocar com…" para pôr alguém no lugar de outro.' : 'Na reserva, toque em "Pôr no grupo".') + '</p></div>';
+    const secao = (titulo, lista) => (lista.length ? '<h2>' + titulo + ' <span class="apagado" style="font-size:.85rem">(' + lista.length + ')</span></h2>' : '');
+    const cartoes = [];
+    for (const m of noGrupo.concat(naReserva)) {
+      if (m === noGrupo[0]) cartoes.push(secao('No grupo', noGrupo));
+      if (m === naReserva[0]) cartoes.push(secao('Na reserva', naReserva));
+      let botoes = '';
+      if (!m.ehContractor && m.ativo) botoes = '<button class="pequeno" data-acao="ativo" data-id="' + esc(m.chave) + '">Mandar para a reserva</button>';
+      else if (!m.ehContractor && !m.dedicado) {
+        if (!cheio) botoes = '<button class="pequeno principal" data-acao="ativo" data-id="' + esc(m.chave) + '">Pôr no grupo</button>';
+        else botoes = '<div class="trocas">' + noGrupo.filter((x) => !x.ehContractor).map((x) => '<button class="pequeno" data-acao="trocar-grupo" data-id="' + esc(m.chave) + '" data-sai="' + esc(x.chave) + '">Trocar com ' + esc(x.nome) + '</button>').join('') + '</div>';
+      }
       const xpMax = experienciaParaSubir(m.nivel);
-      h += '<div class="cartao"><div class="linha entre"><div><b>' + esc(m.nome) + '</b> <span class="chip tier">T' + esc(tierComoTexto(m.tierNum)) + '</span> <span class="chip">' + esc(m.ehContractor ? 'contractor' : m.papel) + '</span></div>' +
-        (m.ehContractor ? '' : '<button class="pequeno" data-acao="ativo" data-id="' + esc(m.chave) + '">' + (m.ativo ? 'Luta' : 'Reserva') + '</button>') + '</div>' +
+      let h = '';
+      h += '<div class="cartao ' + (m.ativo ? 'sequito-grupo' : 'sequito-reserva') + '"><div class="linha entre"><div><b>' + esc(m.nome) + '</b> <span class="chip tier">T' + esc(tierComoTexto(m.tierNum)) + '</span> <span class="chip">' + esc(m.ehContractor ? 'contractor' : m.papel) + '</span></div>' +
+        (m.ativo ? '<span class="chip grupo">no grupo</span>' : '<span class="chip">' + (m.dedicado ? 'na Citadel' : 'reserva') + '</span>') + '</div>' +
+        (botoes ? (botoes.startsWith('<div') ? botoes : '<div class="trocas">' + botoes + '</div>') : '') +
         '<div class="apagado">' + esc(m.ehContractor ? (m.corpo ? 'No corpo de ' + m.corpo : 'Contractor') : m.obra) + '</div>' +
         '<div class="linha entre" style="margin-top:6px"><span class="apagado">Vida ' + m.pv + '/' + m.atributos.pvMax + '</span><span class="apagado">Nível ' + m.nivel + ' · ' + m.xp + '/' + xpMax + ' XP</span></div>' +
         barraDeVida(m.pv, m.atributos.pvMax) +
@@ -456,7 +488,9 @@ export function iniciarInterface(doc, dados) {
           (dv && dv.pode ? '<button class="pequeno" data-acao="devolver-pessoa" data-id="' + esc(m.chave) + '">Devolver (' + dv.reembolso + (dv.cheio ? ', preço cheio' : ', 80%') + ')</button>' : '') + '</div>';
       }
       h += '</div>';
+      cartoes.push(h);
     }
+    h += cartoes.join('');
     for (const e of b.morte.espiritos) h += '<div class="cartao fino"><b>' + esc(e.nome) + '</b> <span class="chip">espírito</span><div class="apagado">Sem corpo, segura pela Fatality Defense. Volta no dia ' + e.ate + '.</div></div>';
     for (const r of b.morte.renascimentos) h += '<div class="cartao fino"><b>' + esc(r.nome) + '</b> <span class="chip">morta</span><div class="apagado">A garantia da Company entrega um corpo novo no dia ' + r.dia + '.</div></div>';
     const g = b.grupo;
@@ -543,8 +577,12 @@ export function iniciarInterface(doc, dados) {
         h += '<p class="sub" style="margin-top:6px">' + esc(o.resumo) + '</p>';
         if (o.escolha) {
           const lista = o.escolha.opcoes || [];
-          h += '<label class="rotulo">' + esc(o.escolha.rotulo || 'Escolha') + '</label>' +
-            (lista.length ? '<select id="loja-escolha"><option value="">—</option>' + lista.map((a) => '<option' + (L.escolha === a.valor ? ' selected' : '') + '>' + esc(a.valor) + '</option>').join('') + '</select>' : '<input type="text" id="loja-escolha" value="' + esc(L.escolha) + '">');
+          h += '<label class="rotulo">' + esc(o.escolha.rotulo || 'Escolha') + '</label>';
+          if (o.escolha.vazia != null && !lista.length) h += '<p class="apagado">' + esc(o.escolha.vazia) + '</p>';
+          else if (o.escolha.vazia != null) {
+            // Lista para tocar: cada item mostra o que faz, e tocar já mostra o preço.
+            h += '<div class="lista-escolha">' + lista.map((a) => '<button class="escolha-item' + (L.escolha === a.valor ? ' marcada' : '') + '" data-acao="escolher-opcao" data-id="' + esc(o.id) + '" data-valor="' + esc(a.valor) + '"><b>' + esc(a.valor) + '</b>' + (a.resumo ? '<span>' + esc(a.resumo) + '</span>' : '') + '</button>').join('') + '</div>';
+          } else h += (lista.length ? '<select id="loja-escolha"><option value="">—</option>' + lista.map((a) => '<option' + (L.escolha === a.valor ? ' selected' : '') + '>' + esc(a.valor) + '</option>').join('') + '</select>' : '<input type="text" id="loja-escolha" value="' + esc(L.escolha) + '">');
         }
         const s = L.simulacao;
         if (s) {
@@ -852,8 +890,12 @@ export function iniciarInterface(doc, dados) {
       ui.msgsBase = ['O portal se fecha.'];
       depoisDaAcao();
     },
+    'trocar-grupo'(d) {
+      if (!trocarNoGrupo(ui.jogo, dados, d.id, d.sai)) avisar('Não deu para trocar agora.');
+      depoisDaAcao({ topo: false });
+    },
     ativo(d) {
-      if (!alternarAtivo(ui.jogo, dados, d.id)) avisar('Já há 4 membros lutando. Tire alguém antes.');
+      if (!alternarAtivo(ui.jogo, dados, d.id)) avisar('Não deu: o grupo já tem 4, ou ela ainda não confia para lutar.');
       depoisDaAcao({ topo: false });
     },
     vender(d) {
@@ -874,9 +916,14 @@ export function iniciarInterface(doc, dados) {
       ui.loja.simulacao = null;
       desenhar();
     },
+    'escolher-opcao'(d) {
+      ui.loja.escolha = d.valor;
+      ui.loja.simulacao = precoNaLoja(ui.jogo, dados, d.id, d.valor);
+      desenhar();
+    },
     'ver-preco'(d) {
       const e = doc.getElementById('loja-escolha');
-      ui.loja.escolha = e ? e.value : '';
+      if (e) ui.loja.escolha = e.value;
       ui.loja.simulacao = precoNaLoja(ui.jogo, dados, d.id, ui.loja.escolha || undefined);
       desenhar();
     },

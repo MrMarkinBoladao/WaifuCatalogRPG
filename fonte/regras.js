@@ -1,6 +1,6 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.19.0';
+export const VERSAO_JOGO = '0.20.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
@@ -163,8 +163,10 @@ export const CASTIGO_DO_DIALOGO = 2;
 // ---------------------------------------------------------------------------
 // Morte e garantia (docs/design.md#morte-e-garantia)
 
-// Numa luta letal perdida, cada um que caiu morre com esta chance (escolha do RPG).
+// Numa luta marcada como letal perdida, cada um que caiu morre com esta chance (escolha do RPG).
 export const CHANCE_DE_MORTE = 0.35;
+// Numa luta de verdade sem marca (emboscada, monstro, vilão), a chance é menor.
+export const CHANCE_DE_MORTE_COMUM = 0.2;
 // Fatality Defense: a alma fica como espírito "até se forçar a ressuscitar depois de um tempo";
 // o RPG usa 7 dias.
 export const DIAS_COMO_ESPIRITO = 7;

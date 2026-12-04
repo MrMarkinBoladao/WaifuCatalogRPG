@@ -11,7 +11,7 @@ import { resultadoDaBuild, localAtual, mundoEhDaObra } from './leitura.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, darExperiencia, estadoDoMembro, marcarAtivo } from './grupo.js';
 import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } from './combate.js';
 import { resolverInimigos } from './inimigos.js';
-import { venderCompanion, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild } from './escrita.js';
+import { venderCompanion, preencherRebates, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild } from './escrita.js';
 import {
   atualizarOfertas, aceitarMissao, abandonarMissao, conferirPrazos, registrarEvento, condicoesNoMundo, renovarOfertas, recusarItem,
   renovacoesRestantes, missoesAtivas,
@@ -22,7 +22,7 @@ import {
   buscarEntregasAqui, entregasPendentes, pegarEmprestimo, pagarEmprestimo, devolverOpcao, devolverPessoa, recomprarClausula,
 } from './contrato.js';
 import {
-  estadoDaMorte, combateLetal, resolverMortes, conferirRip, conferirRenascimentos, tentarRessurreicao, resumoDaMorte,
+  estadoDaMorte, chanceDeMorteNaLuta, resolverMortes, conferirRip, conferirRenascimentos, tentarRessurreicao, resumoDaMorte,
 } from './morte.js';
 import {
   estadoDosVinculos, meiosDisponiveis, comecarCaptura, capturasCompletas, joiasDoDia, tatuar, vigiar, chantagear,
@@ -299,7 +299,24 @@ function concluirCapturas(jogo, dados) {
   return msgs;
 }
 
+// Defense Rebates que faltam na build (partida antiga, ou alguém que chegou por outro caminho).
+function conferirRebates(jogo, dados) {
+  const antes = resultadoDaBuild(jogo, dados).conferencia.saldoFinal;
+  const novos = preencherRebates(jogo.build, dados);
+  if (!novos.length) return [];
+  const ganho = resultadoDaBuild(jogo, dados).conferencia.saldoFinal - antes;
+  const msg = 'Desconto de Defense: ' + novos.map((n) => n.nome + ' (' + n.defesa + ')').join(', ') + (ganho > 0 ? '. +' + ganho + ' créditos.' : '.');
+  anotar(jogo, msg);
+  return [msg];
+}
+
 function passarPeriodo(jogo, dados) {
+  const rebates = conferirRebates(jogo, dados);
+  if (rebates.length) return rebates.concat(passarPeriodoSemRebates(jogo, dados));
+  return passarPeriodoSemRebates(jogo, dados);
+}
+
+function passarPeriodoSemRebates(jogo, dados) {
   jogo.periodo = (jogo.periodo || 0) + 1;
   if (jogo.periodo < PERIODOS.length) {
     const fim = conferirRip(jogo).concat(concluirCapturas(jogo, dados));
@@ -458,7 +475,8 @@ function comecarCombate(jogo, dados, cena, spec) {
   }
   grupo = lutam;
   const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: meiosDisponiveis(jogo, dados, g.captura), podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga });
-  combate.letal = combateLetal(spec, inimigos, g);
+  combate.chanceDeMorte = chanceDeMorteNaLuta(spec, g);
+  combate.letal = combate.chanceDeMorte > 0;
   combate.amistoso = !!spec.amistoso; // treino, duelo, torneio: não mexe na reputação
   jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, companion: cena.companion, combate, retorno, gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo };
   jogo.estatisticas.lutas++;
@@ -575,6 +593,19 @@ export function alternarAtivo(jogo, dados, chave) {
   return marcarAtivo(jogo, dados, chave, !m.ativo);
 }
 
+// Troca direta: `entra` (da reserva) assume a vaga de `sai` (do grupo). Devolve false sem mudar nada
+// se a troca não puder acontecer.
+export function trocarNoGrupo(jogo, dados, entra, sai) {
+  const membros = membrosDaPartida(jogo, dados);
+  const e = membros.find((x) => x.chave === entra);
+  const s = membros.find((x) => x.chave === sai);
+  if (!e || !s || e.ativo || !s.ativo || s.ehContractor || recusaLutar(jogo, dados, e)) return false;
+  if (!marcarAtivo(jogo, dados, sai, false)) return false;
+  if (marcarAtivo(jogo, dados, entra, true)) return true;
+  marcarAtivo(jogo, dados, sai, true);
+  return false;
+}
+
 export function venderMembro(jogo, dados, chave) {
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de vender alguém.');
   const vendida = membrosDaPartida(jogo, dados).find((x) => x.chave === chave);
@@ -635,11 +666,26 @@ export function opcoesDaLoja(jogo, dados, categoria, busca = '') {
         possui,
         max,
         esgotada: possui >= max && !(op.escolha && op.escolha.multipla),
-        escolha: op.escolha || null,
+        escolha: op.id === TALENT_SHARING ? escolhaDoTalentSharing(jogo, dados, r) : op.escolha || null,
       });
     }
   }
   return out;
+}
+
+// Talent Sharing: a escolha é uma lista dos Talents que a build tem e que ainda não são de todos.
+const TALENT_SHARING = 'outros-perks/talent-sharing';
+function escolhaDoTalentSharing(jogo, dados, r) {
+  const ja = new Set();
+  for (const c of jogo.build.compras || []) {
+    if (c.id !== TALENT_SHARING) continue;
+    for (const e of [].concat(c.escolha || [])) ja.add(normalizarNome(e));
+  }
+  const talents = (dados.categorias.talents && dados.categorias.talents.opcoes) || [];
+  const opcoes = talents
+    .filter((t) => ((r.posse && r.posse[t.id]) || 0) > 0 && !ja.has(normalizarNome(t.nome)))
+    .map((t) => ({ valor: t.nome, resumo: t.resumo || '' }));
+  return { rotulo: 'Talent compartilhado', tipo: 'opcao', opcoes, vazia: opcoes.length ? '' : (ja.size ? 'Todos os Talents da build já são compartilhados.' : 'A build ainda não tem nenhum Talent para compartilhar.') };
 }
 
 export function precoNaLoja(jogo, dados, id, escolha) {

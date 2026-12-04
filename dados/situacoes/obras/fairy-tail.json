@@ -125,7 +125,7 @@
             ],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": [
                     "alvo"
                   ],
@@ -260,7 +260,7 @@
             ],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": [
                     "alvo"
                   ],
@@ -351,7 +351,7 @@
             ],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": [
                     {
                       "inimigo": "mestre-de-dojo"

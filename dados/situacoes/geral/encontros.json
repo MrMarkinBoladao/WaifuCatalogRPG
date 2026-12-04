@@ -52,7 +52,7 @@
             ],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": [
                     "alvo"
                   ],

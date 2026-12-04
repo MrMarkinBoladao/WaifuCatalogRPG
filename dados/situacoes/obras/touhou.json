@@ -43,7 +43,7 @@
             "texto": ["O ar congela em volta dela."],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": [{ "alvo": true }, { "inimigo": "capanga", "quantidade": 2 }],
                   "vitoria": { "texto": ["{alvo} cai na água, emburrada, e jura que deixou vocês ganharem. A margem de lá fica livre."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 2 } }, { "afinidade": 10 }, { "xp": 8 }] },
                   "captura": { "texto": ["O vínculo prende {alvo} no meio de uma pose de vitória. Ela demora a entender o que aconteceu, e decide que foi ideia dela."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 2 } }, { "xp": 8 }] },
@@ -77,7 +77,7 @@
             "texto": ["{alvo} abre um olho só. \"Nem pensar.\""],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": ["alvo"],
                   "vitoria": { "texto": ["{alvo} cai sentada na grama, rindo. \"Tá bom, tá bom. Entra.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 3 } }, { "afinidade": 10 }] }
                 }
@@ -91,7 +91,7 @@
             "texto": ["As regras de Gensokyo valem para todos: um duelo bonito, ninguém morre."],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": ["alvo"],
                   "vitoria": { "texto": ["{alvo} reconhece a derrota com um sorriso e abre o portão."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 3 } }, { "afinidade": 15 }] }
                 }
@@ -127,7 +127,7 @@
             "texto": ["Livros voam das estantes: a biblioteca não gosta de visitas apressadas."],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": ["alvo"],
                   "vitoria": { "texto": ["{alvo} tosse, guarda o grimório e aponta uma porta. \"Por ali. Vão logo.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 4 } }, { "afinidade": 5 }] }
                 }
@@ -155,7 +155,7 @@
             "texto": ["O tempo para. Quando volta, há facas no ar por todo lado."],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": [{ "alvo": true, "acoes": ["parar-o-tempo"] }],
                   "vitoria": { "texto": ["{alvo} recolhe as facas, ajeita o avental e abre a última porta. \"A senhora vai recebê-los à noite.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 5 } }, { "afinidade": 10 }, { "xp": 12 }] },
                   "captura": { "texto": ["O vínculo alcança {alvo} entre um segundo e outro. Ela olha a marca com uma calma impecável. \"Vou precisar avisar a senhora.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 5 } }, { "xp": 12 }] }
@@ -193,7 +193,7 @@
             "texto": ["{alvo} sorri, e as asas se abrem."],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": [{ "alvo": true, "acoes": ["drenar", "azar"] }],
                   "vitoria": {
                     "texto": ["A névoa se desfaz com a última spell card. {alvo} cruza os braços e admite a derrota com muita dignidade e algum mau humor. A Company paga a intervenção."],
@@ -317,7 +317,7 @@
           "texto": "Aceitar um duelo amistoso",
           "resultado": {
             "texto": ["\"Master Spark!\" grita {alvo}, e a floresta se ilumina."],
-            "efeitos": [{ "combate": { "inimigos": ["alvo"], "vitoria": { "texto": ["{alvo} limpa a fuligem do chapéu e ri. \"Da próxima, eu ganho.\""], "efeitos": [{ "afinidade": 15 }] } } }]
+            "efeitos": [{ "combate": { "letal": false, "inimigos": ["alvo"], "vitoria": { "texto": ["{alvo} limpa a fuligem do chapéu e ri. \"Da próxima, eu ganho.\""], "efeitos": [{ "afinidade": 15 }] } } }]
           }
         }
       ]
@@ -420,7 +420,7 @@
                   },
                   "captura": {
                     "texto": [
-                      "O vínculo fecha sobre {alvo} no fim do duelo, e a primavera que ela guardava escapa por entre os dedos, subindo para as nuvens."
+                      "O vínculo fecha sobre {alvo} no meio da nevasca, e o vento para de rodar. Ela olha a marca, dá de ombros e sorri: \"Que seja. Mas não sou eu quem segura o inverno. Alguém anda juntando a primavera e levando para cima, vi as pétalas subindo para as nuvens.\""
                     ],
                     "efeitos": [
                       {
@@ -610,7 +610,7 @@
                   },
                   "captura": {
                     "texto": [
-                      "O vínculo fecha sobre {alvo} no fim do duelo, e a primavera que ela guardava escapa por entre os dedos, subindo para as nuvens."
+                      "O vínculo fecha sobre {alvo} no meio de um giro, e ela cai sentada no chão, as duas caudas eriçadas. \"A Ran-sama vai ficar brava...\" Onde ela caiu fica uma pétala de cerejeira que brilha sozinha, presa no caminho para o céu."
                     ],
                     "efeitos": [
                       {
@@ -769,7 +769,7 @@
                   },
                   "captura": {
                     "texto": [
-                      "O vínculo fecha sobre {alvo} no fim do duelo, e a primavera que ela guardava escapa por entre os dedos, subindo para as nuvens."
+                      "As bonecas caem uma a uma, e o vínculo fecha sobre {alvo}. Ela examina a marca com interesse de pesquisadora, entrega o vidro de pétalas e aponta para cima: \"O fluxo sobe até a fronteira do Mundo dos Mortos. Já que vou junto, vamos logo.\""
                     ],
                     "efeitos": [
                       {
@@ -925,7 +925,7 @@
                   },
                   "captura": {
                     "texto": [
-                      "O vínculo fecha sobre {alvo} no fim do duelo, e a primavera que ela guardava escapa por entre os dedos, subindo para as nuvens."
+                      "O vínculo fecha sobre {alvo} com a última espada ainda no ar. Ela embainha devagar, séria, e faz uma reverência. \"Então agora sirvo a duas pessoas. A senhora está no jardim, esperando a noite. Eu mostro o caminho.\""
                     ],
                     "efeitos": [
                       {
@@ -1102,7 +1102,7 @@
                   },
                   "captura": {
                     "texto": [
-                      "O vínculo fecha sobre {alvo} no fim do duelo, e a primavera que ela guardava escapa por entre os dedos, subindo para as nuvens."
+                      "O vínculo fecha sobre {alvo}, e ela abana o leque, achando graça. A primavera que girava em volta da árvore se solta de uma vez e desce sobre Gensokyo, como neve ao contrário. \"Ora. Então vou ver as flores de outro jardim.\""
                     ],
                     "efeitos": [
                       {

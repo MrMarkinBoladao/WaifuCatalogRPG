@@ -4,13 +4,13 @@ import { dados, partidaDe, flags } from './ajuda.mjs';
 import {
   explorar, escolherNaCena, continuar, comecarSituacao, combateAutomatico, descansar, resumoDaBase, venderMembro,
   precoNaLoja, comprarNaLoja, ofertasDeMissao, aceitarOferta, exportarBuild, lerPartida, viajarPeloPortal, comprarPessoaDoBanco,
-  irPara, seguirHistoria, resumoDaHistoria, migrarPartida,
+  irPara, seguirHistoria, resumoDaHistoria, migrarPartida, opcoesDaLoja, trocarNoGrupo,
 } from '../fonte/jogo.js';
 import { registrarCaptura, lancarCreditos } from '../fonte/escrita.js';
 import { registrarEvento } from '../fonte/missoes.js';
 import { abrirPortal } from '../fonte/viagem.js';
 import { contextoDoJogo, escolhasDaCena, situacoesElegiveis } from '../fonte/situacoes.js';
-import { efeitosDoGrupo } from '../fonte/grupo.js';
+import { efeitosDoGrupo, membrosDaPartida } from '../fonte/grupo.js';
 import { VERSAO_DO_FORMATO } from '../fonte/regras.js';
 import { calcular } from '../vendor/builder/fonte/motor.js';
 import { importarEConferir } from '../vendor/builder/fonte/texto.js';
@@ -53,10 +53,54 @@ test('loja: o preço é o do motor, e sem créditos não compra', async () => {
   // Comprar de novo um Talent de compra única não muda nada.
   assert.equal(precoNaLoja(jogo, dados, 'talents/athletic-talent').pode, false);
   // Pessoa do banco pelo preço do tier.
+  // Pessoa do banco pelo preço do tier (20), menos o Defense Rebate automático: Levy tem a tag
+  // Stress, e a build tem Stress Defense (2 créditos de volta).
   const p = comprarPessoaDoBanco(jogo, dados, { nome: 'Levy McGarden', obra: 'Fairy Tail', tier: 5 });
   assert.ok(p.ok);
+  assert.equal(p.custo, 18);
+  assert.equal(saldo(jogo), 7);
+  assert.ok(jogo.build.compras.find((c) => c.id === 'defenses/stress-defense').rebates.includes('Levy McGarden'));
+});
+
+test('Defense Rebates: entram sozinhos pelas tags; quem foi tirado à mão fica de fora', async () => {
+  const jogo = await partidaDe('alvin');
+  const linha = jogo.build.compras.find((c) => c.id === 'defenses/stress-defense');
+  linha.rebatesTirados = ['Levy McGarden'];
+  lancarCreditos(jogo, 'teste', 30);
+  const p = comprarPessoaDoBanco(jogo, dados, { nome: 'Levy McGarden', obra: 'Fairy Tail', tier: 5 });
   assert.equal(p.custo, 20);
-  assert.equal(saldo(jogo), 5);
+  assert.ok(!(linha.rebates || []).includes('Levy McGarden'));
+  // Sem Stress, ninguém entra no desconto.
+  const j2 = await partidaDe('alvin');
+  lancarCreditos(j2, 'teste', 30);
+  const p2 = comprarPessoaDoBanco(j2, dados, { nome: 'Lucy Heartfilia', obra: 'Fairy Tail', tier: 5 });
+  assert.ok(p2.ok);
+});
+
+test('Talent Sharing: a loja lista os Talents da build que ainda não são de todos', async () => {
+  const jogo = await partidaDe('alvin');
+  lancarCreditos(jogo, 'teste', 100);
+  const ts = () => opcoesDaLoja(jogo, dados, 'outros-perks').find((o) => o.id === 'outros-perks/talent-sharing');
+  const antes = ts().escolha.opcoes.map((o) => o.valor);
+  comprarNaLoja(jogo, dados, 'talents/athletic-talent');
+  const depois = ts().escolha.opcoes.map((o) => o.valor);
+  assert.ok(depois.includes('Athletic Talent') && !antes.includes('Athletic Talent'));
+  assert.ok(comprarNaLoja(jogo, dados, 'outros-perks/talent-sharing', 'Athletic Talent').ok);
+  assert.ok(!ts().escolha.opcoes.some((o) => o.valor === 'Athletic Talent'));
+});
+
+test('séquito: trocar direto quem está no grupo por quem está na reserva', async () => {
+  const jogo = await partidaDe('alvin');
+  lancarCreditos(jogo, 'teste', 500);
+  for (const nome of ['Levy McGarden', 'Lucy Heartfilia', 'Wendy Marvell', 'Cana Alberona']) comprarPessoaDoBanco(jogo, dados, { nome, obra: 'Fairy Tail', tier: 5 });
+  const ms = () => membrosDaPartida(jogo, dados);
+  const grupo = ms().filter((m) => m.ativo && !m.ehContractor);
+  const reserva = ms().filter((m) => !m.ativo);
+  assert.ok(reserva.length && grupo.length);
+  assert.ok(trocarNoGrupo(jogo, dados, reserva[0].chave, grupo[0].chave));
+  assert.ok(ms().find((m) => m.chave === reserva[0].chave).ativo);
+  assert.ok(!ms().find((m) => m.chave === grupo[0].chave).ativo);
+  assert.ok(!trocarNoGrupo(jogo, dados, grupo[0].chave, 'contractor'));
 });
 
 test('missão: aceita vira andamento na build; concluída, o Builder paga', async () => {

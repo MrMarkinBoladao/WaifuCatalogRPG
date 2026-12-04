@@ -714,7 +714,7 @@
             ],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": [
                     {
                       "inimigo": "guarda",
@@ -753,7 +753,7 @@
             ],
             "efeitos": [
               {
-                "combate": {
+                "combate": { "letal": false,
                   "inimigos": [
                     {
                       "inimigo": "guarda",

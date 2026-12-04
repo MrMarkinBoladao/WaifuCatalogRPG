@@ -2,10 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dados, partidaDe } from './ajuda.mjs';
 import { descansar, explorar, comprarPessoaDoBanco, lerPartida, resumoDaBase, irPara } from '../fonte/jogo.js';
-import { combateLetal, resolverMortes, diasDeRenascimento, periodoAbsoluto, ressuscitadores } from '../fonte/morte.js';
+import { combateLetal, chanceDeMorteNaLuta, resolverMortes, diasDeRenascimento, periodoAbsoluto, ressuscitadores } from '../fonte/morte.js';
 import { registrarCaptura, lancarCreditos } from '../fonte/escrita.js';
 import { efeitosDoGrupo, membrosDaPartida } from '../fonte/grupo.js';
-import { VERSAO_DO_FORMATO } from '../fonte/regras.js';
+import { VERSAO_DO_FORMATO, CHANCE_DE_MORTE, CHANCE_DE_MORTE_COMUM } from '../fonte/regras.js';
 
 // Uma luta perdida de mentira: todos os membros ativos caíram.
 function lutaPerdida(jogo, quem = null) {
@@ -17,15 +17,28 @@ function lutaPerdida(jogo, quem = null) {
 
 const morrer = (jogo, quem) => resolverMortes(jogo, dados, lutaPerdida(jogo, quem), { chance: 1 });
 
-test('luta letal: só a marcada no dado; imunidade a Fatality tira o risco', async () => {
+test('risco de morte: letal 35%, luta de verdade 20%; amistosa, letal: false e sem fuga não matam', async () => {
   const jogo = await partidaDe('alvin');
   const g = efeitosDoGrupo(jogo, dados);
-  assert.equal(combateLetal({ letal: true }, [], g), true);
-  assert.equal(combateLetal({}, [{ tags: ['id'] }], g), false);
+  assert.equal(chanceDeMorteNaLuta({ letal: true }, g), CHANCE_DE_MORTE);
+  assert.equal(chanceDeMorteNaLuta({}, g), CHANCE_DE_MORTE_COMUM);
+  assert.equal(chanceDeMorteNaLuta({ amistoso: true }, g), 0);
+  assert.equal(chanceDeMorteNaLuta({ letal: false }, g), 0);
+  assert.equal(chanceDeMorteNaLuta({ podeFugir: false }, g), 0);
   assert.equal(combateLetal({ letal: true }, [], { ...g, defesas: { id: 2 } }), false);
   // As lutas letais do conteúdo deixam fugir.
   const letais = dados.jogo.situacoes.filter((s) => JSON.stringify(s).includes('"letal":true'));
   assert.ok(letais.length >= 3);
+});
+
+test('companion morta com alguém que ressuscita no séquito: volta na hora, sem garantia', async () => {
+  const jogo = await partidaDe('alvin');
+  lancarCreditos(jogo, 'teste', 2000);
+  const aqua = ressuscitadores(dados).find((p) => p.nome === 'Aqua');
+  assert.ok(comprarPessoaDoBanco(jogo, dados, { nome: 'Aqua', obra: aqua.obra, tier: aqua.tier }).ok);
+  const msgs = morrer(jogo, ['yui|sword art online']);
+  assert.ok(msgs.some((m) => /Yui volta a respirar/.test(m)), msgs.join(' | '));
+  assert.equal(jogo.build.companions.find((c) => c.nome === 'Yui').estado, 'no séquito');
 });
 
 test('companion morre sem garantia: a linha vira `morta` e ela sai do séquito', async () => {

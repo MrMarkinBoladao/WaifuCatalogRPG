@@ -7,7 +7,7 @@ import { efeitosDoGrupo, membrosDaPartida, estadoDoMembro } from './grupo.js';
 import { passouNaChance } from './sorte.js';
 import { trocarMarcadores } from './textos.js';
 import {
-  PERIODOS, CHANCE_DE_MORTE, DIAS_COMO_ESPIRITO, PRAZO_DO_RIP, GARANTIA_PADRAO, GARANTIA_EXPRESSA, GARANTIA_MINIMA,
+  PERIODOS, CHANCE_DE_MORTE, CHANCE_DE_MORTE_COMUM, DIAS_COMO_ESPIRITO, PRAZO_DO_RIP, GARANTIA_PADRAO, GARANTIA_EXPRESSA, GARANTIA_MINIMA,
 } from './regras.js';
 
 const TAG_FATAL = 'id'; // Fatality: morte instantânea
@@ -17,12 +17,20 @@ export function periodoAbsoluto(jogo) {
   return (jogo.dia - 1) * PERIODOS.length + (jogo.periodo || 0);
 }
 
-// Luta letal: só a marcada no dado (`letal: true`). A tag Fatality sozinha não basta: um duelo de
-// spell cards ou um treino com quem mata com um olhar continua sendo duelo. Imunidade a Fatality
-// (Defense comprada duas vezes) tira o risco.
+// Risco de morte de uma luta: a chance de cada um que caiu morrer, se o grupo perder.
+//   - `letal: true` no dado (o demônio renegado, o general do Rei Demônio): CHANCE_DE_MORTE.
+//   - luta de verdade sem marca (emboscada, monstro, vilão): CHANCE_DE_MORTE_COMUM.
+//   - sem risco: luta amistosa (treino, duelo, torneio), `letal: false` (duelo de spell cards,
+//     polícia que prende) e luta sem fuga (o jogo nunca mata sem deixar fugir).
+// A tag Fatality sozinha não muda nada; imunidade a Fatality (Defense comprada duas vezes) tira o risco.
+export function chanceDeMorteNaLuta(spec, g) {
+  if (!spec || spec.amistoso || spec.letal === false || spec.podeFugir === false) return 0;
+  if ((g.defesas[TAG_FATAL] || 0) >= 2) return 0;
+  return spec.letal ? CHANCE_DE_MORTE : CHANCE_DE_MORTE_COMUM;
+}
+
 export function combateLetal(spec, inimigos, g) {
-  if (!spec || !spec.letal) return false;
-  return (g.defesas[TAG_FATAL] || 0) < 2;
+  return chanceDeMorteNaLuta(spec, g) > 0;
 }
 
 function temFatalityDefense(g) {
@@ -50,8 +58,16 @@ function linhaNoSequito(jogo, chave) {
 }
 
 // Uma companion morre: a linha vira `morta`; com garantia, o renascimento fica marcado.
-function morrerCompanion(jogo, dados, x, g) {
+function morrerCompanion(jogo, dados, x, g, mortos) {
   const msgs = [];
+  // Alguém do séquito que ressuscita (e não morreu junto) traz de volta na hora.
+  const quem = ressuscitadorNoSequito(jogo, dados, mortos);
+  if (quem && quem.chave !== x.chave) {
+    const est = jogo.membros[x.chave];
+    if (est) est.pv = 1;
+    msgs.push(x.nome + ' morre. ' + trocarMarcadores(quem.como, { contractor: x.nome }) + ' ' + x.nome + ' volta a respirar.');
+    return msgs;
+  }
   if (temFatalityDefense(g)) {
     jogo.ausentes[x.chave] = { ate: jogo.dia + DIAS_COMO_ESPIRITO, nome: x.nome, motivo: 'espirito' };
     msgs.push(x.nome + ' caiu, mas a Fatality Defense segura a alma: fica como espírito sem corpo até o dia ' + (jogo.dia + DIAS_COMO_ESPIRITO) + '.');
@@ -69,19 +85,17 @@ function morrerCompanion(jogo, dados, x, g) {
   return msgs;
 }
 
-// Fim de uma luta letal perdida: quem caiu pode morrer (35% cada, pela sorte da partida).
-export function resolverMortes(jogo, dados, combate, { chance = CHANCE_DE_MORTE } = {}) {
+// Fim de uma luta perdida com risco: quem caiu pode morrer (pela sorte da partida). Ordem: quem
+// ressuscita no séquito, Fatality Defense, Warranty Plan (Express Delivery encurta); o contractor
+// sem nada disso entra em R.I.P., e no fim do prazo o contrato acaba (fim de jogo).
+export function resolverMortes(jogo, dados, combate, { chance = combate.chanceDeMorte != null ? combate.chanceDeMorte : CHANCE_DE_MORTE } = {}) {
   estadoDaMorte(jogo);
   const msgs = [];
   const g = efeitosDoGrupo(jogo, dados);
-  let contractorMorreu = false;
-  for (const x of combate.combatentes) {
-    if (x.lado !== 'grupo' || !x.chave || !x.fora) continue;
-    if (!passouNaChance(jogo.sorte, chance)) continue;
-    if (x.ehContractor) contractorMorreu = true;
-    else msgs.push(...morrerCompanion(jogo, dados, x, g));
-  }
-  if (contractorMorreu) msgs.push(...morrerContractor(jogo, dados, g));
+  const mortos = combate.combatentes.filter((x) => x.lado === 'grupo' && x.chave && x.fora && passouNaChance(jogo.sorte, chance));
+  const chaves = new Set(mortos.map((x) => x.chave));
+  for (const x of mortos) if (!x.ehContractor) msgs.push(...morrerCompanion(jogo, dados, x, g, chaves));
+  if (mortos.some((x) => x.ehContractor)) msgs.push(...morrerContractor(jogo, dados, g, chaves));
   return msgs;
 }
 
@@ -95,11 +109,12 @@ export function ressuscitadores(dados) {
   });
 }
 
-function ressuscitadorNoSequito(jogo, dados) {
+// Quem ressuscita e está no séquito, vivo: fora quem acabou de morrer na mesma luta.
+function ressuscitadorNoSequito(jogo, dados, mortos = null) {
   const lista = ressuscitadores(dados);
   const membros = membrosDaPartida(jogo, dados);
   for (const p of lista) {
-    const m = membros.find((x) => !x.ehContractor && x.chave === p.chave && x.pv > 0);
+    const m = membros.find((x) => !x.ehContractor && x.chave === p.chave && (mortos ? !mortos.has(x.chave) : x.pv > 0));
     if (m) return p;
   }
   return null;
@@ -112,7 +127,7 @@ function trazerDeVolta(jogo, dados, p) {
   return trocarMarcadores(p.como, { contractor: jogo.build.contractor || 'o contractor' }) + ' ' + (jogo.build.contractor || 'O contractor') + ' volta a respirar.';
 }
 
-function morrerContractor(jogo, dados, g) {
+function morrerContractor(jogo, dados, g, mortos = null) {
   const nome = jogo.build.contractor || 'O contractor';
   // Fatality Defense: a alma se agarra à vida e volta depois de um tempo (ressurreição automática).
   if (temFatalityDefense(g)) {
@@ -120,7 +135,7 @@ function morrerContractor(jogo, dados, g) {
     return [nome + ' cai, mas a Fatality Defense segura a alma. O séquito espera ' + DIAS_COMO_ESPIRITO + ' dias até ' + nome + ' se forçar de volta à vida.'];
   }
   // Alguém do séquito que ressuscita: o R.I.P. nem começa.
-  const quem = ressuscitadorNoSequito(jogo, dados);
+  const quem = ressuscitadorNoSequito(jogo, dados, mortos);
   if (quem) return [nome + ' morre. ' + trazerDeVolta(jogo, dados, quem)];
   if (g.contrato.morte === 'hardcore') return encerrarContrato(jogo, nome + ' morreu. Com Hardcore, não há R.I.P.: o contrato acabou.');
   const prazo = PRAZO_DO_RIP[g.contrato.morte] != null ? PRAZO_DO_RIP[g.contrato.morte] : PRAZO_DO_RIP.padrao;

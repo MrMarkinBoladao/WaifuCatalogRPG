@@ -3,7 +3,7 @@
 // entende, e o motor do Builder faz a conta (docs/design.md#princípios).
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { resultadoDaBuild, chaveDaPessoa, acharNoBanco } from './leitura.js';
-import { efeitosDoGrupo } from './grupo.js';
+import { efeitosDoGrupo, pessoasDaBuild } from './grupo.js';
 import { vinculoAoMenos } from './regras.js';
 
 // Only Followers (e as cláusulas mais restritas): todo subject entra como follower.
@@ -53,6 +53,7 @@ export function registrarCaptura(jogo, dados, { nome, obra, tier, papel = 'compa
   const t = tier != null && tier !== '' ? tier : b ? b.tier : 1;
   const antes = saldo(jogo, dados);
   jogo.build.companions.push({ nome, obra: obra || (b ? b.obra : ''), tier: t, entrada: 'captura', papel: papelDeEntrada(jogo, dados, papel), estado: 'no séquito' });
+  preencherRebates(jogo.build, dados);
   const ganho = saldo(jogo, dados) - antes;
   const chave = chaveDaPessoa(nome, obra);
   if (jogo.relacoes[chave]) jogo.relacoes[chave].capturada = true;
@@ -83,6 +84,44 @@ function avisosDeErro(r) {
   return (r.avisos || []).filter((a) => a.etiqueta === 'ERRO').map((a) => a.texto);
 }
 
+// ---------------------------------------------------------------------------
+// Defense Rebates automáticos: cada pessoa do séquito com a tag de uma Defense dá o desconto nela
+// (a mesma regra que a interface do Builder marca pelas tags; o motor faz a conta e respeita os
+// tetos). Quem o jogador tirou de propósito (`rebatesTirados`) fica de fora. Devolve as pessoas
+// adicionadas: [{ nome, defesa }].
+export function preencherRebates(build, dados) {
+  if ((build.intensity || []).includes('intensity/defense-rebates-disabled')) return [];
+  const tags = (dados.jogo && dados.jogo.tags && dados.jogo.tags.tags) || {};
+  const defesas = (dados.categorias.defenses && dados.categorias.defenses.opcoes) || [];
+  const siglaDa = {};
+  for (const op of defesas) {
+    const s = Object.keys(tags).find((k) => tags[k].nome + ' Defense' === op.nome);
+    if (s && (op.descontos || []).some((d) => d.tipo === 'porMembro')) siglaDa[op.id] = s;
+  }
+  const naBuild = new Set((build.companions || []).filter((c) => (c.estado || 'no séquito') === 'no séquito' && (c.papel || 'companion') !== 'figurante').map((c) => normalizarNome(c.nome)));
+  const origem = build.origem && build.origem.id;
+  const contractorDa = origem !== 'origens/walk-in' && (build.tierContractor || ['origens/possess', 'origens/substitute'].includes(origem));
+  const pessoas = pessoasDaBuild(build, dados).filter((p) => (p.ehContractor ? contractorDa : naBuild.has(normalizarNome(p.nome))));
+  const novos = [];
+  for (const c of build.compras || []) {
+    const sigla = siglaDa[c.id];
+    if (!sigla) continue;
+    const ja = new Set([].concat(c.rebates || []).map((n) => normalizarNome(n)));
+    const tirados = new Set([].concat(c.rebatesTirados || []).map((n) => normalizarNome(n)));
+    const op = defesas.find((o) => o.id === c.id);
+    for (const p of pessoas) {
+      if (!(p.tags || []).includes(sigla)) continue;
+      const nome = p.ehContractor ? 'contractor' : p.nome;
+      const n = normalizarNome(nome);
+      if (ja.has(n) || tirados.has(n) || (p.ehContractor && tirados.has(normalizarNome(p.nome)))) continue;
+      c.rebates = [].concat(c.rebates || [], nome);
+      ja.add(n);
+      novos.push({ nome: p.nome, defesa: op.nome });
+    }
+  }
+  return novos;
+}
+
 function aplicarCompra(build, id, escolha) {
   const esc = escolha == null || escolha === '' ? [] : Array.isArray(escolha) ? escolha : [escolha];
   const existente = (build.compras || []).find((c) => c.id === id && JSON.stringify(c.escolha || []) === JSON.stringify(esc));
@@ -96,6 +135,7 @@ export function simularCompra(jogo, dados, id, escolha) {
   const errosAntes = new Set(avisosDeErro(antes));
   const copia = { build: JSON.parse(JSON.stringify(jogo.build)) };
   aplicarCompra(copia.build, id, escolha);
+  preencherRebates(copia.build, dados);
   const depois = resultadoDaBuild(copia, dados);
   const erros = avisosDeErro(depois).filter((t) => !errosAntes.has(t));
   const posseAntes = (antes.posse && antes.posse[id]) || 0;
@@ -110,6 +150,7 @@ export function comprarOpcao(jogo, dados, id, escolha) {
   const s = simularCompra(jogo, dados, id, escolha);
   if (!s.pode) return { ok: false, ...s };
   aplicarCompra(jogo.build, id, escolha);
+  preencherRebates(jogo.build, dados);
   return { ok: true, ...s };
 }
 
@@ -128,6 +169,7 @@ export function simularCompraDePessoa(jogo, dados, pessoa, { yeet = false } = {}
   const antes = r.conferencia.saldoFinal;
   const copia = { build: JSON.parse(JSON.stringify(jogo.build)) };
   copia.build.companions.push(linhaDaPessoaComprada(jogo, dados, pessoa, yeet));
+  preencherRebates(copia.build, dados);
   const depois = resultadoDaBuild(copia, dados).conferencia.saldoFinal;
   const custo = antes - depois;
   return { pode: depois >= 0, erros: depois >= 0 ? [] : ['Créditos insuficientes.'], custo, saldoDepois: depois, yeet };
@@ -137,5 +179,6 @@ export function comprarPessoa(jogo, dados, pessoa, { yeet = false } = {}) {
   const s = simularCompraDePessoa(jogo, dados, pessoa, { yeet });
   if (!s.pode) return { ok: false, ...s };
   jogo.build.companions.push(linhaDaPessoaComprada(jogo, dados, pessoa, yeet));
+  preencherRebates(jogo.build, dados);
   return { ok: true, ...s, chave: chaveDaPessoa(pessoa.nome, pessoa.obra) };
 }

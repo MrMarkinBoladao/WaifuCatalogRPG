@@ -15,6 +15,8 @@ const SITUACOES_DE_ATALHO = [SITUACAO_DE_QUEM_ESTA_NO_SEQUITO, SITUACAO_DE_QUEM_
 import { normalizarNome, CATEGORIAS_MISSAO } from '../vendor/builder/fonte/motor.js';
 
 // O atalho da campanha (fonte/campanha.js) sabe cumprir `flag` e `todas` de flags.
+const TEXTOS_DE_CAPTURA = new Map();
+
 function concluidoCumprivel(c) {
   if (!c) return false;
   if (Array.isArray(c)) return c.every(concluidoCumprivel);
@@ -194,6 +196,13 @@ export function validar(dados) {
         if (v.letal != null && typeof v.letal !== 'boolean') erros.push(onde + ': letal é true ou false.');
         if (v.letal && v.amistoso) erros.push(onde + ': luta amistosa não pode ser letal.');
         for (const f of ['vitoria', 'derrota', 'fuga', 'captura']) ramo(onde + ' → ' + f, v[f], temAlvo, sit);
+        // Texto de captura copiado de outra cena quase sempre fala da pessoa errada.
+        if (v.captura && v.captura.texto && sit && sit.alvo) {
+          const t = JSON.stringify(v.captura.texto);
+          const outro = TEXTOS_DE_CAPTURA.get(t);
+          if (outro && outro !== sit.id) erros.push(onde + ': texto de captura igual ao de "' + outro + '"; escreva um próprio para ' + (sit.alvo.nome || 'o alvo') + '.');
+          else TEXTOS_DE_CAPTURA.set(t, sit.id);
+        }
       }
       if (k === 'xp' || k === 'creditos') {
         try {
