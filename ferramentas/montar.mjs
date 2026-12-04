@@ -35,6 +35,7 @@ export const MODULOS = [
   'fonte/variancia.js',
   'fonte/stronghold.js',
   'fonte/rides.js',
+  'fonte/pvp.js',
   'fonte/viagem.js',
   'fonte/combate.js',
   'fonte/situacoes.js',

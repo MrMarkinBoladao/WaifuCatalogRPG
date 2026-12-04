@@ -2,7 +2,8 @@
 // desenha o estado e se chamam as funções de jogo.js.
 import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
-  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
+  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp,
+  resumoDoPvp, irAoClube, desafiarContractor, invadirMundo, atenderChamado, recusarChamado, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
@@ -737,6 +738,22 @@ export function iniciarInterface(doc, dados) {
     h += '<div class="cartao"><h3>Levar a partida para outro aparelho</h3><p class="sub">Um código com a partida inteira. Cole na tela inicial do outro aparelho.</p>' +
       '<button data-acao="gerar-codigo">Gerar código da partida</button>' +
       (ui.codigo ? '<textarea readonly id="codigo" style="margin-top:8px;min-height:90px">' + esc(ui.codigo) + '</textarea><button class="pequeno" data-acao="copiar" data-alvo="codigo">Copiar</button>' : '') + '</div>';
+    const pv = resumoDoPvp(ui.jogo, dados);
+    if (pv.algum) {
+      h += '<div class="cartao"><h3>Outros contractors (Eye Orbs)</h3><p class="sub">PvP Asset Value de quem luta: ' + pv.valor + '.</p>';
+      if (pv.orbes.verde) h += '<button class="largo" data-acao="pvp-clube"' + (pv.clubeHoje ? ' disabled' : '') + '>' + (pv.clubeHoje ? 'O grupo já foi ao clube hoje' : 'Ir ao clube (Green Eye Orb)') + '</button>';
+      if (pv.orbes.azul) {
+        h += '<p class="apagado" style="margin:10px 0 4px">Duelo amistoso (Blue Eye Orb):</p>';
+        h += pv.conhecidos.length ? '<div class="trocas">' + pv.conhecidos.map((c) => '<button class="pequeno" data-acao="pvp-duelo" data-id="' + esc(c.id) + '">' + esc(c.nome) + ' · ' + c.valor + '</button>').join('') + '</div>' : '<p class="apagado" style="margin:0">Ninguém conhecido ainda: o clube (Green Eye Orb) apresenta outros contractors.</p>';
+      }
+      if (pv.orbes.vermelho) h += '<button class="largo" style="margin-top:10px" data-acao="pvp-invadir"' + (pv.esperaInvasao > 0 ? ' disabled' : '') + '>' + (pv.esperaInvasao > 0 ? 'Próxima invasão em ' + pv.esperaInvasao + ' dias' : 'Invadir outro mundo (Red Eye Orb)') + '</button><p class="apagado" style="margin:4px 0 0">Luta de verdade. Depois, uma semana de risco de contra-invasão.</p>';
+      if (pv.orbes.branco) {
+        h += '<p class="apagado" style="margin:10px 0 4px">Chamados (White Eye Orb): ' + pv.chamados + ' atendidos, ' + pv.vitoriasEmChamados + ' vitórias' + (pv.gold ? ' · Gold' : '') + '.</p>';
+        if (pv.chamado) h += '<div class="trocas"><button class="pequeno principal" data-acao="pvp-atender">Atender ' + esc(pv.chamado.quem) + '</button>' + (pv.gold ? '' : '<button class="pequeno" data-acao="pvp-recusar">Recusar</button>') + '</div>';
+        else h += '<p class="apagado" style="margin:0">Nenhum chamado hoje.</p>';
+      }
+      h += '</div>';
+    }
     h += '<div class="cartao"><h3>Romance</h3><p class="sub">Opcional, consensual e nunca explícito. Mesmo ligado, só vale para quem está na lista de elegíveis (<code>dados/elegibilidade.json</code>), que diz quem a obra estabelece como adulto. O banco de personagens não traz idade, e o jogo não supõe.</p>' +
       '<button class="pequeno" data-acao="romance">' + (ui.jogo.opcoes && ui.jogo.opcoes.romance ? 'Desligar o romance' : 'Ligar o romance') + '</button></div>';
     h += '<div class="cartao"><h3>Números</h3><p class="sub">' + e.situacoes + ' situações · ' + e.lutas + ' lutas (' + e.vitorias + ' vitórias, ' + e.derrotas + ' derrotas) · ' + e.capturas + ' capturas</p></div>';
@@ -906,6 +923,26 @@ export function iniciarInterface(doc, dados) {
       ficarNoMundo(ui.jogo);
       ui.msgsBase = ['O portal se fecha.'];
       depoisDaAcao();
+    },
+    'pvp-clube'() {
+      try { irAoClube(ui.jogo, dados); ui.tela = 'jogo'; } catch (e) { erro(e); }
+      depoisDaAcao();
+    },
+    'pvp-duelo'(d) {
+      try { desafiarContractor(ui.jogo, dados, d.id); ui.tela = 'jogo'; } catch (e) { erro(e); }
+      depoisDaAcao();
+    },
+    'pvp-invadir'() {
+      try { invadirMundo(ui.jogo, dados); ui.tela = 'jogo'; } catch (e) { erro(e); }
+      depoisDaAcao();
+    },
+    'pvp-atender'() {
+      try { atenderChamado(ui.jogo, dados); ui.tela = 'jogo'; } catch (e) { erro(e); }
+      depoisDaAcao();
+    },
+    'pvp-recusar'() {
+      try { recusarChamado(ui.jogo); } catch (e) { erro(e); }
+      depoisDaAcao({ topo: false });
     },
     'pedir-ride'() {
       const e = doc.getElementById('ride-modelo');

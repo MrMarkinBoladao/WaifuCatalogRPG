@@ -22,7 +22,7 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Other Perks | 34 | 10 | parcial |
 | Intensity | 67 | 19 | parcial: 19 cláusulas mudam o jogo (0.4.0 e 0.5.0); o Builder conta preço e pagamento |
 | Origens | 5 | 0 | parcial: Possess e Substitute definem o corpo |
-| Serviços (Eye Orbs) | 4 | 0 | ausente (PvP) |
+| Serviços (Eye Orbs) | 4 | 4 | feito (0.24.0): clube, duelo, invasão com contra-invasão, chamados e Gold |
 
 ---
 
@@ -163,7 +163,7 @@ Regras gerais: raiz que se ativa, árvores Dragon, Lunarian, Machina e Theos, de
 | R.I.P. (72 horas para reviver o contractor) | feito (0.5.0): prazo, lista de quem ressuscita, ressurreição automática; o Executor de Only Followers fica de fora | — |
 | Filhos (Offspring) | fora (tom) | — |
 | Sistema elemental (12 elementos) | ausente; entra com Shroud, Dragon e Stronghold Themes | 20 |
-| PvP e Eye Orbs | ausente | 20 |
+| PvP e Eye Orbs | feito (0.24.0): outros contractors gerados, com séquito do banco e valor dentro da margem; sem trocas de séquito nem partidas combinadas | — |
 
 ---
 

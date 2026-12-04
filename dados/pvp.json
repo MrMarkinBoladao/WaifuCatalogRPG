@@ -1,0 +1,36 @@
+{
+  "_sobre": "Outros contractors (PvP e Eye Orbs, servicos-e-missoes.md#eye-orbs). Os contractors são gerados: um codinome daqui e um séquito do banco com valor parecido com o do grupo. Textos das cenas do clube, do duelo, da invasão e do chamado. Regras em docs/design.md#pvp-e-eye-orbs.",
+  "codinomes": [
+    "Corvo de Prata", "Lady Ametista", "O Colecionador", "Raposa Cinzenta", "Mestre Ferrugem", "Viúva de Cobalto",
+    "Capitão Nimbo", "A Jardineira", "Sombra de Âmbar", "O Arquivista", "Duquesa Lua-Nova", "Cavaleiro de Sal",
+    "Pequeno Trovão", "A Cartógrafa", "Velho Lince", "Rei dos Becos", "Senhora das Marés", "O Relojoeiro"
+  ],
+  "clube": [
+    "O Green Eye Orb leva o grupo a um salão sem janelas, com música baixa e mesas de jogo. Contractors de todo o multiverso bebem, apostam e se medem com os olhos. As Laws do lugar não deixam ninguém levantar a mão.",
+    "O clube desta noite parece um bar à beira-mar que não existe em mundo nenhum. Séquitos inteiros dividem mesas, contando histórias de mundos que ninguém mais visitou."
+  ],
+  "conhecer": "{rival} puxa conversa no balcão, apresenta o séquito ({sequito}) e propõe que os dois se encontrem de novo, \"de preferência num duelo\".",
+  "duelo": {
+    "titulo": "Duelo com {rival}",
+    "vitoria": "{rival} ri, levanta as mãos e reconhece a derrota. \"Revanche um dia desses.\"",
+    "derrota": "{rival} vence e pede uma rodada para todo mundo, por conta do perdedor."
+  },
+  "invasao": {
+    "titulo": "Invasão: o mundo de {rival}",
+    "texto": "O Red Eye Orb rasga a fronteira, e a força de ataque aparece no mundo de {rival}. O séquito dele já está esperando.",
+    "vitoria": "O séquito de {rival} recua. A Company registra a invasão como bem-sucedida e transfere o espólio.",
+    "derrota": "O séquito de {rival} expulsa os invasores de volta pela fronteira."
+  },
+  "contraInvasao": {
+    "titulo": "Contra-invasão de {rival}",
+    "aviso": "O Smart Device apita: {rival} usou um Red Eye Orb contra o mundo do grupo, em retaliação. A força dele vai aparecer na próxima exploração.",
+    "vitoria": "A força de {rival} volta pela fronteira, de mãos vazias.",
+    "derrota": "A força de {rival} leva o que pode antes de voltar pela fronteira."
+  },
+  "chamado": {
+    "titulo": "Chamado de ajuda de {rival}",
+    "aviso": "O White Eye Orb brilha: {rival} está sendo invadido e pede ajuda.",
+    "vitoria": "A invasão contra {rival} desmorona. A Company paga a ajuda.",
+    "derrota": "Os invasores vencem mesmo assim. {rival} agradece a tentativa."
+  }
+}

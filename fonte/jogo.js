@@ -4,7 +4,7 @@ import { normalizarNome, calcular, precoDoTier, normalizarTier, ehTierImaginario
 import { importarEConferir, exportarTexto } from '../vendor/builder/fonte/texto.js';
 import { pareceCodigoDaBuild, lerCodigoDaBuild } from '../vendor/builder/fonte/saves.js';
 import { pareceTextoDoInteractive, importarDoInteractive } from '../vendor/builder/fonte/interactive.js';
-import { novaSorte } from './sorte.js';
+import { novaSorte, sortearDaLista } from './sorte.js';
 import { pareceBuildCurta, lerBuildCurta } from './build-curta.js';
 import { FORMATO_PARTIDA, VERSAO_JOGO, VERSAO_DO_FORMATO, PERIODOS } from './regras.js';
 import { resultadoDaBuild, localAtual, mundoEhDaObra } from './leitura.js';
@@ -18,6 +18,10 @@ import {
 } from './missoes.js';
 import { avancarPortal, viajar, fecharPortal, abrirPortal, barraDoPortalAtiva, progressoDoPortal, abrirPonte } from './viagem.js';
 import { variacoesDoMundo, sortearRessonancia, NIVEL_DA_VARIANCIA } from './variancia.js';
+import {
+  estadoDoPvp, orbesDaBuild, valorDoGrupo, gerarContractor, dentroDaMargem, inimigosDoRival, textoDoRival, lembrarContractor, ehGold,
+  conferirPvpNoDia, espolioDaInvasao, pagamentoDoChamado, DIAS_ENTRE_INVASOES, DIAS_DE_CONTRA_INVASAO,
+} from './pvp.js';
 import { conferirRides, viagemDeRide, bonusDeFugaDaRide, pedirRide, resumoDasRides, ridesDoComeco } from './rides.js';
 import {
   estadoDoContrato, aplicarDinheiroManda, diaDoContrato, conferirDivida, castigarObrigatoria, registrarEntrega,
@@ -39,7 +43,7 @@ import {
 } from './stronghold.js';
 import { estadoDoSalario, pagarSalario, servicosAqui, usarServico } from './servicos.js';
 import {
-  estadoDasRelacoes, recusaLutar, depoisDaVitoria, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
+  estadoDasRelacoes, mudarRelacao, recusaLutar, depoisDaVitoria, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
 } from './relacoes.js';
 import { lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa } from './casa.js';
 import {
@@ -266,7 +270,7 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     curarGrupo(jogo, dados, cura);
     if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0; // morto não se cura dormindo
     joiasDoDia(jogo, dados);
-    for (const m of voltou.concat(pagarSalario(jogo, dados), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados), conferirRides(jogo))) {
+    for (const m of voltou.concat(pagarSalario(jogo, dados), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados), conferirRides(jogo), pvpDoDia(jogo, dados))) {
       msgs.push(m);
       anotar(jogo, m);
     }
@@ -414,6 +418,19 @@ export function explorar(jogo, dados) {
     }
     for (const a of avisos.slice(-1)) if (/portal|passagem/.test(a)) anotar(jogo, a);
   }
+  // PvP: a contra-invasão avisada no começo do dia aparece na exploração.
+  const contra = estadoDoPvp(jogo).contraPendente;
+  if (contra) {
+    estadoDoPvp(jogo).contraPendente = null;
+    const t = textosDoPvpNoJogo(dados).contraInvasao;
+    const perda = Math.max(5, Math.round(contra.valor * 0.05));
+    const c = comecarCombate(jogo, dados, { titulo: textoDoRival(t.titulo, contra), gastaPeriodo: true, pvp: 'contra' }, {
+      inimigos: inimigosDoRival(contra),
+      vitoria: { texto: [textoDoRival(t.vitoria, contra)], efeitos: [{ xp: '10 + dr' }] },
+      derrota: { texto: [textoDoRival(t.derrota, contra)], efeitos: [{ creditos: -perda }] },
+    });
+    return c;
+  }
   const sitInvasao = invasao ? acharSituacao(dados, 'geral/ressonancia/invasao-dimensional') : null;
   let cena = sitInvasao ? iniciarSituacao(ctx, sitInvasao) : sortearSituacao(ctx);
   if (!cena) {
@@ -508,7 +525,7 @@ function comecarCombate(jogo, dados, cena, spec) {
   combate.letal = combate.chanceDeMorte > 0;
   combate.amistoso = !!spec.amistoso; // treino, duelo, torneio: não mexe na reputação
   combate.foraDaLuta = fora; // quem está no grupo ativo mas não luta aqui, e por quê
-  jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, companion: cena.companion, combate, retorno, gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo };
+  jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, companion: cena.companion, combate, retorno, gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo, pvp: cena.pvp };
   jogo.estatisticas.lutas++;
   avancar(combate, dados, jogo.sorte);
   if (combate.fim) return terminarCombate(jogo, dados);
@@ -541,6 +558,7 @@ function terminarCombate(jogo, dados) {
   const c = cena.combate;
   const fim = c.fim;
   const resumo = [];
+  if (cena.pvp === 'chamado' && fim === 'vitoria') estadoDoPvp(jogo).vitoriasEmChamados++;
   // Vida de volta para os membros
   for (const x of c.combatentes) {
     if (x.lado !== 'grupo' || !x.chave) continue;
@@ -646,6 +664,144 @@ export function pedirRideNoApp(jogo, dados, id) {
   const r = pedirRide(jogo, dados, id);
   if (r.ok) for (const m of r.mensagens) anotar(jogo, m);
   return r;
+}
+
+// ---------------------------------------------------------------------------
+// PvP e Eye Orbs (pvp.js)
+
+function textosDoPvpNoJogo(dados) {
+  return dados.jogo.pvp;
+}
+
+function orbesDoJogo(jogo, dados) {
+  return orbesDaBuild(resultadoDaBuild(jogo, dados).posse);
+}
+
+function valorDeQuemLuta(jogo, dados) {
+  const ctx = contextoDoJogo(jogo, dados);
+  return valorDoGrupo(dados, separarLutadores(jogo, dados, ctx.membros, ctx.local.mundo).lutam);
+}
+
+// Rival com valor dentro da margem do PvP (algumas tentativas).
+function rivalPara(jogo, dados, valor) {
+  let r = gerarContractor(jogo, dados, valor);
+  for (let i = 0; i < 6 && !dentroDaMargem(r.valor, valor); i++) r = gerarContractor(jogo, dados, valor);
+  return r;
+}
+
+function pvpDoDia(jogo, dados) {
+  const orbes = orbesDoJogo(jogo, dados);
+  if (!orbes.branco && estadoDoPvp(jogo).contraAte == null) return [];
+  return conferirPvpNoDia(jogo, orbes, (v) => rivalPara(jogo, dados, v), valorDeQuemLuta(jogo, dados), dados);
+}
+
+export function resumoDoPvp(jogo, dados) {
+  const pvp = estadoDoPvp(jogo);
+  const orbes = orbesDoJogo(jogo, dados);
+  const espera = pvp.ultimaInvasao != null ? Math.max(0, pvp.ultimaInvasao + DIAS_ENTRE_INVASOES - jogo.dia) : 0;
+  return {
+    orbes,
+    algum: orbes.verde || orbes.azul || orbes.vermelho || orbes.branco,
+    valor: valorDeQuemLuta(jogo, dados),
+    conhecidos: pvp.conhecidos,
+    clubeHoje: pvp.clubeNoDia === jogo.dia,
+    esperaInvasao: espera,
+    chamado: pvp.chamado,
+    chamados: pvp.chamados,
+    vitoriasEmChamados: pvp.vitoriasEmChamados,
+    gold: ehGold(pvp),
+    contraPendente: !!pvp.contraPendente,
+  };
+}
+
+function exigirPvpLivre(jogo) {
+  exigirContractorVivo(jogo);
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes.');
+}
+
+// Green Eye Orb: o clube. Até três do grupo vão junto (amizade e confiança sobem), e o grupo conhece
+// alguém.
+export function irAoClube(jogo, dados) {
+  exigirPvpLivre(jogo);
+  if (!orbesDoJogo(jogo, dados).verde) throw new ErroDaPartida('Sem Green Eye Orb.');
+  const pvp = estadoDoPvp(jogo);
+  if (pvp.clubeNoDia === jogo.dia) throw new ErroDaPartida('O grupo já foi ao clube hoje.');
+  pvp.clubeNoDia = jogo.dia;
+  const ctx = contextoDoJogo(jogo, dados);
+  const t = textosDoPvpNoJogo(dados);
+  const levados = ctx.membros.filter((m) => !m.ehContractor && m.ativo).slice(0, 3);
+  for (const m of levados) mudarRelacao(jogo, dados, m, { amizade: 4, confianca: 2 });
+  const rival = rivalPara(jogo, dados, valorDeQuemLuta(jogo, dados));
+  lembrarContractor(jogo, rival);
+  const mudancas = [];
+  if (levados.length) mudancas.push(levados.map((m) => m.nome).join(', ') + ': amizade +4, confiança +2.');
+  mudancas.push('Novo contato: ' + rival.nome + ' (PvP Asset Value ' + rival.valor + ').');
+  anotar(jogo, 'Clube da Company: conheceu ' + rival.nome + '.');
+  jogo.cena = {
+    tipo: 'situacao', id: null, titulo: 'O clube da Company', fase: 'resultado', gastaPeriodo: true,
+    paragrafos: paragrafos([sortearDaLista(jogo.sorte, t.clube), textoDoRival(t.conhecer, rival)], variaveisDoTexto(ctx), ctx),
+    mudancas,
+  };
+  return jogo.cena;
+}
+
+// Blue Eye Orb: duelo amistoso com um contractor já conhecido.
+export function desafiarContractor(jogo, dados, id) {
+  exigirPvpLivre(jogo);
+  if (!orbesDoJogo(jogo, dados).azul) throw new ErroDaPartida('Sem Blue Eye Orb.');
+  const rival = estadoDoPvp(jogo).conhecidos.find((c) => c.id === id);
+  if (!rival) throw new ErroDaPartida('O grupo ainda não conhece esse contractor.');
+  const t = textosDoPvpNoJogo(dados).duelo;
+  return comecarCombate(jogo, dados, { titulo: textoDoRival(t.titulo, rival), gastaPeriodo: true, pvp: 'duelo' }, {
+    amistoso: true,
+    inimigos: inimigosDoRival(rival),
+    vitoria: { texto: [textoDoRival(t.vitoria, rival)], efeitos: [{ xp: '10 + dr' }] },
+    derrota: { texto: [textoDoRival(t.derrota, rival)] },
+  });
+}
+
+// Red Eye Orb: invasão. Depois, uma semana de risco de contra-invasão.
+export function invadirMundo(jogo, dados) {
+  exigirPvpLivre(jogo);
+  if (!orbesDoJogo(jogo, dados).vermelho) throw new ErroDaPartida('Sem Red Eye Orb.');
+  const pvp = estadoDoPvp(jogo);
+  if (pvp.ultimaInvasao != null && jogo.dia - pvp.ultimaInvasao < DIAS_ENTRE_INVASOES) throw new ErroDaPartida('A Company só abre outra invasão ' + DIAS_ENTRE_INVASOES + ' dias depois da última.');
+  const valor = valorDeQuemLuta(jogo, dados);
+  const rival = rivalPara(jogo, dados, valor);
+  pvp.ultimaInvasao = jogo.dia;
+  pvp.contraAte = jogo.dia + DIAS_DE_CONTRA_INVASAO;
+  const t = textosDoPvpNoJogo(dados).invasao;
+  anotar(jogo, 'Red Eye Orb: invasão do mundo de ' + rival.nome + '.');
+  return comecarCombate(jogo, dados, { titulo: textoDoRival(t.titulo, rival), gastaPeriodo: true, pvp: 'invasao' }, {
+    inimigos: inimigosDoRival(rival),
+    vitoria: { texto: [textoDoRival(t.vitoria, rival)], efeitos: [{ creditos: espolioDaInvasao(rival) }, { xp: '15 + dr' }] },
+    derrota: { texto: [textoDoRival(t.derrota, rival)] },
+  });
+}
+
+// White Eye Orb: atender ou recusar o chamado do dia.
+export function atenderChamado(jogo, dados) {
+  exigirPvpLivre(jogo);
+  const pvp = estadoDoPvp(jogo);
+  if (!pvp.chamado) throw new ErroDaPartida('Não há chamado agora.');
+  const { quem, invasor } = pvp.chamado;
+  pvp.chamado = null;
+  pvp.chamados++;
+  const t = textosDoPvpNoJogo(dados).chamado;
+  const vars = { nome: quem, valor: 0, sequito: [] };
+  return comecarCombate(jogo, dados, { titulo: textoDoRival(t.titulo, vars), gastaPeriodo: true, pvp: 'chamado' }, {
+    inimigos: inimigosDoRival(invasor),
+    vitoria: { texto: [textoDoRival(t.vitoria, vars)], efeitos: [{ creditos: pagamentoDoChamado(invasor) }, { xp: '10 + dr' }] },
+    derrota: { texto: [textoDoRival(t.derrota, vars)] },
+  });
+}
+
+export function recusarChamado(jogo) {
+  const pvp = estadoDoPvp(jogo);
+  if (!pvp.chamado) return false;
+  if (ehGold(pvp)) throw new ErroDaPartida('Séquito Gold não pode recusar chamados.');
+  pvp.chamado = null;
+  return true;
 }
 
 // ---------------------------------------------------------------------------

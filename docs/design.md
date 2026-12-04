@@ -208,6 +208,17 @@ Regras em `sanctuaries-e-strongholds.md#shipwright`; código em `fonte/rides.js`
 
 **No jogo.** Com uma Ride de Grade 1 para cima, ir de um lugar a outro do mapa não gasta período (barco, só entre lugares com a tag `agua`; nada anda em lugar `subterraneo`). Fugir fica 4% mais fácil por grade (o dobro com a tripulação do Roger Roger). De Grade 2 para cima, +1 nos testes de exploração. Os números são escolha do RPG.
 
+## PvP e Eye Orbs
+
+Regras em `servicos-e-missoes.md#eye-orbs`; código em `fonte/pvp.js`, codinomes e textos em `dados/pvp.json`. O jogo é offline, então os outros contractors são gerados: um codinome e um séquito de 2 a 4 pessoas do banco, de obras ao acaso, cujo valor (soma do preço de tier, o "PvP Asset Value") fica dentro de 25% do valor de quem luta no grupo. As ações ficam em Mais.
+
+- **Green Eye Orb:** ir ao clube, uma vez por dia (gasta um período). Até três do grupo vão junto (amizade +4, confiança +2), e o grupo conhece um contractor (até 10 guardados).
+- **Blue Eye Orb:** duelo amistoso com um contractor conhecido. Rende experiência; ninguém morre.
+- **Red Eye Orb:** invadir o mundo de outro contractor, uma vez a cada 7 dias. Luta de verdade (risco de morte comum). Vencer rende 15% do valor do séquito invadido em créditos. Nos 7 dias seguintes, 25% por dia de contra-invasão, que aparece na próxima exploração; perder custa 5% do valor do invasor.
+- **White Eye Orb:** a cada dia, 15% de chance de um chamado de ajuda, que some no dia seguinte. Atender é uma luta de verdade e paga 10% do valor do invasor. Com 20 chamados e 90% de vitórias, o séquito vira Gold e não pode mais recusar.
+
+Não se captura gente do séquito de outro contractor, e as trocas e as partidas combinadas ficam de fora. Os números são escolha do RPG.
+
 ## Morte e garantia
 
 Regras em `regras-adicionais.md#rip`, `negociacoes-intensity.md#death`, `outros-perks.md#warranty-plan` e `defenses.md#fatality-defense`; código em `fonte/morte.js`.
@@ -416,6 +427,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 22 (feita, v0.22.0) — fase 5, World Variance e Dimensional Resonance:** diferenças do cânone por mundo, sorteadas por partida e por mundo (reputação, preços, inimigos, versões locais de outras obras), mostradas na tela do jogo; portais de volta (Closer Than They Appear), portais ao acaso com invasão (Brave New Worlds) e mundo novo explorando (Not in Kansas Anymore). Próximas: Shipwright e Rides (23), PvP e Eye Orbs (24), polimento geral. Depois disso, os mundos um por vez, na ordem que o Marcos escolher.
 
 **Etapa 23 (feita, v0.23.0) — fase 5, Shipwright e Rides:** Garagem no Séquito, pedido pelo app com prazo por grade, instalações do Personal Shipwright, Orbital e Ring Forge, Roger Roger, Ride inicial e One-Time Access; a Ride deixa andar pelo mapa sem gastar período, ajuda a fugir e a explorar. Próximas: PvP e Eye Orbs (24), polimento geral.
+
+**Etapa 24 (feita, v0.24.0) — fase 5, PvP e Eye Orbs:** outros contractors gerados; clube (Green), duelo (Blue), invasão com contra-invasão (Red) e chamados de ajuda com Gold (White), em Mais. Próxima: polimento geral dos sistemas. Depois, os mundos um por vez, na ordem que o Marcos escolher.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
