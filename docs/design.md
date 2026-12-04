@@ -303,7 +303,8 @@ Código em `fonte/perks.js`; efeitos simples em `dados/efeitos/opcoes.json`.
 - **Bifurcation:** membros com forma alternativa (tags Dragon ou Polymorph) ganham *Duas formas* (meio golpe em todos os inimigos); uma pessoa por compra, dez compras valem para todas.
 - **Help Desk Hotline:** *Ligar para o suporte*, de graça e sem gastar período: o atendente sugere saídas (o próximo passo da história, a dívida, quem está ferido, lugares escondidos que faltam).
 - **Clientes da Company:** com alguém vendido, 2% por dia de cruzar com um cliente e o clone dela, com as tatuagens da Company.
-- Ficam só na build: Pattern Collection (o banco não tem veículos icônicos) e a troca de IMG por créditos (pede uma linha de IMG nos ajustes do Builder).
+- **IMG:** o saldo de IMG aparece no topo quando há algum. Na Loja, *Trocar IMG por créditos* lança a troca nos ajustes da build (1 IMG = 1.000 créditos, sem volta); o motor do Builder (1.1.0) confere o câmbio e o saldo.
+- Fica só na build: Pattern Collection (o banco não tem veículos icônicos).
 
 ## Heritages
 
@@ -519,6 +520,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 36 (feita, v0.36.0) — Stronghold e elementos:** Bastions em qualquer mundo, Tunnels sem gastar período, Dungeon Core, temas elementais com perigo para invasores, Spawning Pits, Commerce Room, Icon of Corruption, My Precious Temptation e Broadcast Room; os doze Catalog Elements com opostos na luta. Próximas: Template Stacking, Power Swap, Added Potential e o resto das Other Perks.
 
 **Etapa 37 (feita, v0.37.0) — Other Perks e serviços:** Template Stacking I e II, Power Swap, Added Potential, Universal Calibration, Meta Shift, Blank Slate, Target Tracker, Paper Trail, Bifurcation, Help Desk Hotline e os clientes da Company. Com isso, o plano de evolução está fechado: o que sobra depende de dado que o banco não tem (fraquezas, veículos icônicos) ou de mudança no Builder (IMG nos ajustes). Próximo: mundos novos, na ordem que o Marcos escolher.
+
+**Etapa 38 (feita, v0.38.0) — IMG:** o Builder (1.1.0) passou a aceitar IMG nos ajustes e a troca de IMG por créditos; o RPG mostra o saldo de IMG no topo e troca IMG na Loja. Próximo: mundos novos.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

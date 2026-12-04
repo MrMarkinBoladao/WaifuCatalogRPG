@@ -40,7 +40,7 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Tier efetivo (passos 1 a 5) | regras-basicas.md#tier-efetivo | parcial | parcial: tier do catálogo, nível, Shroud, Demoted e Nerf (0.6.0 e 0.9.0) | 20 |
 | Followers e familiars (sem romance de binding) | regras-basicas.md#followers | papel na linha | feito (0.11.0): follower na linha; romance só com a opção ligada e lista de elegíveis | — |
 | Minions e summons (50% de desconto, captura junto) | regras-basicas.md#followers | conta o desconto | feito (0.33.0): na loja, quem é da obra de alguém do séquito e de tier menor vem como follower pela metade | — |
-| Tiers imaginários e IMG | regras-basicas.md#tiers-imaginários | conta | parcial: X/Y/Z são capturáveis e o motor paga em IMG; trocar IMG por 1.000 créditos pede uma linha de IMG nos ajustes do Builder, que ainda não existe | Builder |
+| Tiers imaginários e IMG | regras-basicas.md#tiers-imaginários | conta (Builder 1.1.0: IMG nos ajustes e troca) | feito (0.38.0): X/Y/Z capturáveis, pagos em IMG pelo motor; saldo de IMG no topo; troca de IMG por 1.000 créditos na Loja | — |
 | Fraquezas categóricas (Intact Weaknesses) | regras-basicas.md#compras | — | fora: o banco de personagens não traz fraquezas | dado |
 
 ## 2. Serviços da Company

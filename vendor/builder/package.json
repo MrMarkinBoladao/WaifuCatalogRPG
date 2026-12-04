@@ -9,5 +9,5 @@
     "vigiar": "node ferramentas/vigiar-documento.mjs",
     "montar": "node ferramentas/montar.mjs"
   },
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

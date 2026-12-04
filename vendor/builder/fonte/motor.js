@@ -3,7 +3,7 @@
 // Roda em Node (testes) e dentro da página (montada por ferramentas/montar.mjs).
 // Contrato dos dados: docs/esquema-de-dados.md. Formato do texto: docs/formato-da-build.md.
 
-export const VERSAO_BUILDER = '1.0.0';
+export const VERSAO_BUILDER = '1.1.0';
 
 // Ordem fixa dos blocos de opção no texto (blocos 2 a 13 do formato).
 export const BLOCOS = [
@@ -484,6 +484,13 @@ export function limparTagsPessoas(t) {
     out[normalizarNome(nome) || k] = { nome, mais, menos };
   }
   return out;
+}
+
+// Linha de ajuste da troca de IMG por créditos (1 IMG = creditosPorImg, sem volta).
+export function trocaDeImg(dados, quantidade, descricao = 'Troca de IMG por créditos') {
+  const n = Math.max(0, Math.trunc(Number(quantidade) || 0));
+  const cambio = (dados.economia.tiersImaginarios && dados.economia.tiersImaginarios.creditosPorImg) || 1000;
+  return { descricao, valor: n * cambio, img: -n, troca: true };
 }
 
 export function calcular(estadoBruto, dados) {
@@ -1203,16 +1210,32 @@ export function calcular(estadoBruto, dados) {
   if (devedor < 0) aviso('AVISO', 'Os pagamentos passam do que foi emprestado (saldo devedor ' + devedor + ').');
   if (limiteAtual != null && devedor > limiteAtual) aviso('AVISO', 'Saldo devedor (' + devedor + ') acima do limite de empréstimo (' + limiteAtual + '): o excesso de juros vira dívida.');
 
-  // Ajustes de crédito fora do catálogo
-  const ajustes = (estado.ajustes || []).filter((a) => a && String(a.descricao || '').trim() && Math.trunc(Number(a.valor) || 0) !== 0);
+  // Ajustes de crédito (e de IMG) fora do catálogo. `img` > 0 é IMG ganho, < 0 é IMG gasto.
+  // Troca de IMG (regras-basicas.md#tiers-imaginários): depois da build inicial, IMG que sobra pode
+  // virar créditos pelo câmbio (1 IMG = 1000), sem volta. A linha leva `troca: true`, valor e img.
+  const cambioImg = (eco.tiersImaginarios && eco.tiersImaginarios.creditosPorImg) || 1000;
+  const ajustes = (estado.ajustes || []).filter((a) => a && String(a.descricao || '').trim() && (Math.trunc(Number(a.valor) || 0) !== 0 || Math.trunc(Number(a.img) || 0) !== 0));
+  let temTrocaDeImg = false;
   if (ajustes.length) {
     let sg = 0;
     let sn = 0;
     const ls = ajustes.map((a) => {
-      const v = Math.trunc(Number(a.valor));
+      const v = Math.trunc(Number(a.valor) || 0);
+      const im = Math.trunc(Number(a.img) || 0);
       saldo += v;
       if (v > 0) { ganhos += v; sn += v; } else { gastos -= v; sg -= v; }
-      return { tipo: 'ajuste', nome: String(a.descricao).trim(), valor: v, saldo };
+      if (im > 0) imgGanhos += im;
+      else imgGastos -= im;
+      const nome = String(a.descricao).trim();
+      const l = { tipo: 'ajuste', nome, valor: v, saldo };
+      if (im) l.img = im;
+      if (a.troca) {
+        l.troca = true;
+        temTrocaDeImg = true;
+        if (!(im < 0) || v !== -im * cambioImg) aviso('ERRO', 'Troca de IMG "' + nome + '": cada IMG vale ' + cambioImg + ' créditos (' + -im + ' IMG dariam ' + -im * cambioImg + ').');
+        if (!estado.chargenEncerrado) aviso('ERRO', 'Troca de IMG "' + nome + '": a troca só vale depois da build inicial (marque "Chargen encerrado" no Caderno).');
+      }
+      return l;
     });
     blocos.push({ categoria: 'ajustes', titulo: 'Specific credit modifiers', linhas: ls, subtotal: { gastos: sg, ganhos: sn } });
   }
@@ -1230,6 +1253,7 @@ export function calcular(estadoBruto, dados) {
     if (String(f.mundo || '') !== String(estado.mundo || '') || (f.dr || 1) !== (estado.dr || 1)) mudou.push('mundo inicial');
     if (mudou.length) aviso('AVISO', 'Mudou depois do chargen, e só vale na criação: ' + mudou.join(', ') + '. Desfaça ou refaça a foto do chargen no Caderno.');
   }
+  if (temTrocaDeImg && imgGanhos - imgGastos < 0) aviso('ERRO', 'Saldo de IMG negativo (' + (imgGanhos - imgGastos) + '): a troca usa mais IMG do que há.');
   const dividas = saldo < 0;
   if (dividas) aviso('ERRO', 'Saldo final negativo (' + saldo + '): com dívida não há compras.');
 

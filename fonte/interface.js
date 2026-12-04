@@ -4,7 +4,7 @@ import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp, resumoDaEquipe, definirFormacao, comprarMelhoriaDaCasa, perfilDaCompanion, enciclopedia, conquistasDaPartida,
   resumoDoPvp, irAoClube, desafiarContractor, invadirMundo, atenderChamado, recusarChamado, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
-  precoDePessoa, comprarPessoaDoBanco, mestresPossiveis, erguerBastionAqui, abrirTunelDoStronghold, atravessarTunel, trocarPoder, fazerMetaShift, abrirParaleloNovo, ligarParaOSuporte, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
+  precoDePessoa, comprarPessoaDoBanco, mestresPossiveis, trocarImgPorCreditos, erguerBastionAqui, abrirTunelDoStronghold, atravessarTunel, trocarPoder, fazerMetaShift, abrirParaleloNovo, ligarParaOSuporte, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
   construirNoStronghold, atravessarGateway, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
@@ -31,6 +31,7 @@ import { VERSAO_JOGO, ATRIBUTOS, experienciaParaSubir, tierComoTexto, PROGRESSO_
 const SERVICOS = [
   ['emprestimo', 'Empréstimo'],
   ['devolucao', 'Devolver compras'],
+  ['img', 'Trocar IMG por créditos'],
   ['contrato', 'Contrato e Intensity'],
 ];
 
@@ -124,7 +125,7 @@ export function iniciarInterface(doc, dados) {
     }
     const b = resumoDaBase(ui.jogo, dados);
     el.topo.innerHTML =
-      '<div class="topo-linha"><span class="marca">' + esc(b.contractor) + '</span><span class="creditos">' + b.creditos + ' créditos</span></div>' +
+      '<div class="topo-linha"><span class="marca">' + esc(b.contractor) + '</span><span class="creditos">' + b.creditos + ' créditos' + (b.img ? ' · ' + b.img + ' IMG' : '') + '</span></div>' +
       '<div class="topo-sub"><span>' + esc(b.lugar.nome) + '</span><span>' + esc(b.local.mundo) + ' · DR ' + b.local.dr + '</span><span>Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '</span></div>';
   }
 
@@ -658,13 +659,14 @@ export function iniciarInterface(doc, dados) {
   function telaLoja() {
     const L = ui.loja;
     const b = resumoDaBase(ui.jogo, dados);
-    let h = '<h1>Loja da Company</h1><p class="sub">O preço sai do motor do Builder, com descontos e requisitos. Saldo: <span class="creditos">' + b.creditos + '</span></p>';
+    let h = '<h1>Loja da Company</h1><p class="sub">O preço sai do motor do Builder, com descontos e requisitos. Saldo: <span class="creditos">' + b.creditos + (b.img ? ' · ' + b.img + ' IMG' : '') + '</span></p>';
     h += '<div class="grade2"><select id="loja-cat">' + categoriasDaLoja(dados).map((c) => '<option value="' + esc(c.id) + '"' + (c.id === L.cat ? ' selected' : '') + '>' + esc(c.titulo) + '</option>').join('') + '<option value="pessoas"' + (L.cat === 'pessoas' ? ' selected' : '') + '>Pessoas</option>' +
       '<optgroup label="Serviços da Company">' + SERVICOS.map(([id, nome]) => '<option value="' + id + '"' + (L.cat === id ? ' selected' : '') + '>' + nome + '</option>').join('') + '</optgroup></select>' +
       '<input type="search" id="loja-busca" placeholder="Buscar" value="' + esc(L.cat === 'pessoas' ? L.pessoas : L.busca) + '"></div>';
     if (L.cat === 'pessoas') return h + listaDePessoas();
     if (L.cat === 'emprestimo') return h + telaEmprestimo();
     if (L.cat === 'devolucao') return h + telaDevolucao();
+    if (L.cat === 'img') return h + telaTrocaDeImg(b);
     if (L.cat === 'contrato') return h + telaContrato();
     const ops = opcoesDaLoja(ui.jogo, dados, L.cat, L.busca);
     h += '<div class="cartao fino lista-opcoes">';
@@ -708,6 +710,14 @@ export function iniciarInterface(doc, dados) {
       '<label class="rotulo" for="valor-emprestimo">Valor</label><input type="number" id="valor-emprestimo" min="1" inputmode="numeric" value="' + Math.min(50, e.disponivel || e.devedor || 50) + '">' +
       '<div class="linha" style="margin-top:8px"><button class="pequeno principal" data-acao="emprestimo"' + (e.disponivel ? '' : ' disabled') + '>Pegar</button><button class="pequeno" data-acao="pagar-emprestimo"' + (e.devedor ? '' : ' disabled') + '>Pagar</button></div></div>';
     return h;
+  }
+
+  function telaTrocaDeImg(b) {
+    let h = '<div class="cartao"><h3>Trocar IMG por créditos</h3><p class="sub">IMG (Imaginary Tickets) vem de capturar ou vender gente de tier X, Y ou Z e de algumas missões. O que sobra pode virar créditos: cada IMG vale 1.000. Não tem volta.</p>' +
+      '<div class="atributos"><div><b>' + b.img + '</b><span>IMG</span></div><div><b>' + b.img * 1000 + '</b><span>Créditos possíveis</span></div></div>';
+    if (b.img > 0) h += '<label class="rotulo" for="valor-img">Quantos IMG</label><input type="number" id="valor-img" min="1" max="' + b.img + '" inputmode="numeric" value="1"><div class="linha" style="margin-top:8px"><button class="pequeno principal" data-acao="trocar-img">Trocar</button></div>';
+    else h += '<p class="apagado">Não há IMG para trocar.</p>';
+    return h + '</div>';
   }
 
   function telaDevolucao() {
@@ -1158,6 +1168,12 @@ export function iniciarInterface(doc, dados) {
       else if (r.entrega) avisar(s.p.nome + ' chega no dia ' + r.entrega.chega + '.');
       else avisar(s.p.nome + ' chega pela entrega da Company.');
       ui.loja.pessoaSel = null;
+      depoisDaAcao({ topo: false });
+    },
+    'trocar-img'() {
+      const n = Number((doc.getElementById('valor-img') || {}).value);
+      const r = trocarImgPorCreditos(ui.jogo, dados, n);
+      avisar(r.ok ? n + ' IMG viraram ' + r.creditos + ' créditos.' : r.motivo);
       depoisDaAcao({ topo: false });
     },
     emprestimo() {

@@ -93,3 +93,19 @@ test('clientes da Company: com alguém vendido, às vezes aparece um clone com a
   for (let i = 0; i < 400 && !viu; i++) viu = descansar(jogo, dados).some((m) => /clone de Lucy/.test(m));
   assert.ok(viu);
 });
+
+test('IMG: a troca vai para os ajustes da build; o motor do Builder converte a 1000 créditos', async () => {
+  const { trocarImgPorCreditos } = await import('../fonte/jogo.js');
+  const { resultadoDaBuild } = await import('../fonte/leitura.js');
+  const jogo = await partidaDe('alvin');
+  assert.equal(trocarImgPorCreditos(jogo, dados, 1).ok, false, 'sem IMG');
+  jogo.build.ajustes.push({ descricao: 'IMG de teste', valor: 0, img: 2 });
+  const antes = resultadoDaBuild(jogo, dados).conferencia;
+  assert.equal(antes.img.saldo, 2);
+  assert.ok(trocarImgPorCreditos(jogo, dados, 2).ok);
+  const depois = resultadoDaBuild(jogo, dados);
+  assert.equal(depois.conferencia.img.saldo, 0);
+  assert.equal(depois.conferencia.saldoFinal, antes.saldoFinal + 2000);
+  assert.ok(!depois.avisos.some((a) => a.etiqueta === 'ERRO' && /IMG/.test(a.texto)));
+  assert.equal(resumoDaBase(jogo, dados).img, 0);
+});

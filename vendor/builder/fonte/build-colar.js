@@ -110,7 +110,7 @@ export function gerarBuildColar(r) {
       } else if (l.tipo === 'emprestimo') {
         out.push(l.nome + ' ' + comSinalColar(l.valor) + ' [' + l.saldo + '] (owed ' + l.devedor + ')');
       } else if (l.tipo === 'ajuste') {
-        out.push(l.nome + ' ' + comSinalColar(l.valor) + ' [' + l.saldo + ']');
+        out.push(l.nome + ' ' + comSinalColar(l.valor) + (l.img ? ' ' + (l.img > 0 ? '+' : '') + l.img + ' IMG' : '') + ' [' + l.saldo + ']');
       } else out.push(l.tipo === 'companion' ? linhaCompanionColar(l) : linhaOpcaoColar(l));
     }
     out.push('');

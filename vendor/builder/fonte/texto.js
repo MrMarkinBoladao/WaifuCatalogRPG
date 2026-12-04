@@ -131,7 +131,11 @@ export function linhaDeEmprestimo(l) {
 }
 
 export function linhaDeAjuste(l) {
-  return ['- ' + limparTexto(l.nome), 'valor ' + sinalTxt(l.valor), 'saldo ' + l.saldo].join(' | ');
+  const campos = ['- ' + limparTexto(l.nome), 'valor ' + sinalTxt(l.valor)];
+  if (l.img) campos.push('img ' + sinalTxt(l.img));
+  if (l.troca) campos.push('troca de IMG');
+  campos.push('saldo ' + l.saldo);
+  return campos.join(' | ');
 }
 
 export function exportarTexto(estado, dados) {
@@ -497,7 +501,10 @@ export function importarTexto(texto, dados) {
   for (const l of blocos.get('Specific credit modifiers') || []) {
     if (!l.startsWith('- ')) continue;
     const c = camposDe(l);
-    estado.ajustes.push({ descricao: c.nome, valor: numero(c.valor) || 0 });
+    const aj = { descricao: c.nome, valor: numero(c.valor) || 0 };
+    if (numero(c.img)) aj.img = numero(c.img);
+    if (c.troca != null) aj.troca = true;
+    estado.ajustes.push(aj);
   }
   if (estado.desconhecidas.length === 0) delete estado.desconhecidas;
   return { estado, avisos };

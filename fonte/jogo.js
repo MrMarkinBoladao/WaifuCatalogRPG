@@ -1,6 +1,6 @@
 // A partida: criar a partir da build, as ações da base, a loja, o combate das situações,
 // a viagem e a exportação. Puro: sem DOM. A interface (interface.js) só chama estas funções.
-import { normalizarNome, calcular, precoDoTier, normalizarTier, ehTierImaginario } from '../vendor/builder/fonte/motor.js';
+import { normalizarNome, calcular, precoDoTier, normalizarTier, ehTierImaginario, trocaDeImg } from '../vendor/builder/fonte/motor.js';
 import { importarEConferir, exportarTexto } from '../vendor/builder/fonte/texto.js';
 import { pareceCodigoDaBuild, lerCodigoDaBuild } from '../vendor/builder/fonte/saves.js';
 import { pareceTextoDoInteractive, importarDoInteractive } from '../vendor/builder/fonte/interactive.js';
@@ -241,6 +241,7 @@ export function resumoDaBase(jogo, dados) {
     dia: jogo.dia,
     periodo: ctx.periodo,
     creditos: ctx.r.conferencia.saldoFinal,
+    img: ctx.r.conferencia.img.saldo,
     divida: ctx.r.conferencia.divida,
     intensity: ctx.r.resumo.intensity,
     membros: ctx.membros,
@@ -1131,6 +1132,20 @@ export function comprarPessoaDoBanco(jogo, dados, pessoa, { yeet = false, usado 
 
 // ---------------------------------------------------------------------------
 // Serviços da Company (contrato.js)
+
+// Troca de IMG por créditos (regras-basicas.md#tiers-imaginários): IMG que sobra vira 1000
+// créditos cada, sem volta. A linha vai para os ajustes da build e o motor do Builder confere.
+export function trocarImgPorCreditos(jogo, dados, quantidade) {
+  exigirContrato(jogo);
+  const n = Math.trunc(Number(quantidade) || 0);
+  const tem = resultadoDaBuild(jogo, dados).conferencia.img.saldo;
+  if (n < 1) return { ok: false, motivo: 'Escolha quantos IMG trocar.' };
+  if (n > tem) return { ok: false, motivo: 'Só há ' + tem + ' IMG.' };
+  const linha = trocaDeImg(dados, n, 'Troca de ' + n + ' IMG por créditos');
+  (jogo.build.ajustes = jogo.build.ajustes || []).push(linha);
+  anotar(jogo, 'Troca de ' + n + ' IMG por ' + linha.valor + ' créditos.');
+  return { ok: true, creditos: linha.valor, img: n };
+}
 
 export function pedirEmprestimo(jogo, dados, valor) {
   exigirContrato(jogo);
