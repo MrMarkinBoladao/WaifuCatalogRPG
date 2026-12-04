@@ -4,12 +4,13 @@
 // A cena de situação fica em jogo.cena:
 //   { tipo: 'situacao', id, alvo, fase: 'escolha' | 'resultado', paragrafos, teste, mudancas, pendente }
 // `pendente` é o que vem depois do resultado: { tipo: 'combate', combate } ou { tipo: 'seguir', id }.
-import { avaliarCondicao, condicaoEspecifica, pessoaCombina } from './condicoes.js';
+import { avaliarCondicao, condicaoEspecifica, pessoaCombina, dentroDosLimites } from './condicoes.js';
+import { lacoAtual, mudarLaco, mudarRelacao } from './relacoes.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, ferirGrupo, darExperiencia, bonusDeTeste } from './grupo.js';
 import { resultadoDaBuild, localAtual, acharNoBanco } from './leitura.js';
 import { paragrafos, variaveisDoTexto, calcularExpressao, trocarMarcadores } from './textos.js';
 import { sortearPorPeso, passouNaChance, sortearDaLista } from './sorte.js';
-import { TIPOS_DE_TESTE, chanceDoTeste, PESO_ESPECIFICA, tierComoNumero, MAX_DIARIO } from './regras.js';
+import { TIPOS_DE_TESTE, chanceDoTeste, PESO_ESPECIFICA, tierComoNumero, MAX_DIARIO, NOME_DA_DIMENSAO } from './regras.js';
 import { candidatosDoAlvo, sortearAlvo, alvoDoRegistro } from './inimigos.js';
 import { lancarCreditos, registrarCaptura, estaNaBuild } from './escrita.js';
 import { receberMissao, registrarEvento } from './missoes.js';
@@ -91,7 +92,22 @@ export function situacaoElegivel(sit, ctx) {
   if (!avaliarCondicao(sit.quando, ctx)) return false;
   if (sit.alvo && !candidatosDoAlvo(sit.alvo, ctx, variaveisDeExpressao(ctx)).length) return false;
   if (sit.companion && !companionsDaCena(sit.companion, ctx).length) return false;
+  if (sit.dupla && !duplasDaCena(sit, ctx).length) return false;
   return true;
+}
+
+// Duplas de companions ativas para o campo `dupla`: a primeira segue o filtro `companion` (se houver),
+// a segunda o filtro `dupla.outra`, e o laço entre as duas fica nos limites de `dupla.laco`.
+function duplasDaCena(sit, ctx) {
+  const primeiras = companionsDaCena(sit.companion, ctx);
+  const segundas = companionsDaCena(sit.dupla.outra, ctx);
+  const duplas = [];
+  for (const a of primeiras) for (const b of segundas) {
+    if (a.chave === b.chave) continue;
+    if (sit.dupla.laco && !dentroDosLimites(lacoAtual(ctx.jogo, a, b), sit.dupla.laco)) continue;
+    duplas.push([a, b]);
+  }
+  return duplas;
 }
 
 // Companions ativas que servem para o campo `companion` da situação.
@@ -130,7 +146,14 @@ export function iniciarSituacao(ctx, sit, alvoFixo = null) {
     rel.ultimoDia = jogo.dia;
   }
   let companion = null;
-  if (sit.companion) {
+  let companion2 = null;
+  if (sit.dupla) {
+    const duplas = duplasDaCena(sit, ctx);
+    if (!duplas.length) return null;
+    const [a, b] = sortearDaLista(jogo.sorte, duplas);
+    companion = { nome: a.nome, obra: a.obra, chave: a.chave };
+    companion2 = { nome: b.nome, obra: b.obra, chave: b.chave };
+  } else if (sit.companion) {
     const lista = companionsDaCena(sit.companion, ctx);
     if (!lista.length) return null;
     const m = sortearDaLista(jogo.sorte, lista);
@@ -139,7 +162,7 @@ export function iniciarSituacao(ctx, sit, alvoFixo = null) {
   jogo.vistas[sit.id] = jogo.dia;
   if (sit.unica) jogo.unicas[sit.id] = true;
   jogo.estatisticas.situacoes++;
-  const c = { ...ctx, alvo, companion };
+  const c = { ...ctx, alvo, companion, companion2 };
   const vars = variaveisDoTexto(c);
   jogo.cena = {
     tipo: 'situacao',
@@ -147,6 +170,7 @@ export function iniciarSituacao(ctx, sit, alvoFixo = null) {
     titulo: trocarMarcadores(sit.titulo, vars),
     alvo,
     companion,
+    companion2,
     fase: 'escolha',
     paragrafos: paragrafos(sit.texto, vars, c, { falas: true }),
   };
@@ -208,7 +232,7 @@ export function infoDoTeste(ctx, teste) {
 function contextoDaCena(ctx) {
   const cena = ctx.jogo.cena;
   if (!cena) return ctx;
-  return { ...ctx, alvo: cena.alvo || ctx.alvo || null, companion: cena.companion || ctx.companion || null };
+  return { ...ctx, alvo: cena.alvo || ctx.alvo || null, companion: cena.companion || ctx.companion || null, companion2: cena.companion2 || ctx.companion2 || null };
 }
 
 export function escolhasDaCena(ctx) {
@@ -337,7 +361,9 @@ export function cumprirCondicaoDeFlag(cond, fl) {
   else if (f && f.nome) fl[f.nome] = Math.max(fl[f.nome] || 0, f.min != null ? f.min : 1);
 }
 
-export const TIPOS_DE_EFEITO = ['creditos', 'curar', 'dano', 'xp', 'flag', 'tirarFlag', 'afinidade', 'capturar', 'combate', 'missao', 'tempo', 'portal', 'diario', 'reputacao', 'concluirCapitulo'];
+export const TIPOS_DE_EFEITO = ['creditos', 'curar', 'dano', 'xp', 'flag', 'tirarFlag', 'afinidade', 'capturar', 'combate', 'missao', 'tempo', 'portal', 'diario', 'reputacao', 'concluirCapitulo', 'relacao', 'laco'];
+// Quem o efeito `relacao` alcança.
+export const QUEM_DA_RELACAO = ['companion', 'companion2', 'sequito'];
 
 export function aplicarEfeito(ctx, ef, cena) {
   const jogo = ctx.jogo;
@@ -420,6 +446,25 @@ export function aplicarEfeito(ctx, ef, cena) {
     case 'portal': {
       const g = efeitosDoGrupo(jogo, ctx.dados);
       if (abrirPortal(jogo, ctx, g, 'situacao')) m.push('Um caminho para outro mundo se abre.');
+      break;
+    }
+    case 'relacao': {
+      // O que companions do séquito sentem pelo contractor: { quem, amizade, confianca, ... }.
+      const { quem = 'companion', ...mud } = v;
+      const alvos = quem === 'sequito' ? ctx.membros.filter((x) => !x.ehContractor && x.ativo) : [ctx[quem]].filter(Boolean).map((p) => ctx.membros.find((x) => x.chave === p.chave)).filter(Boolean);
+      for (const p of alvos) {
+        mudarRelacao(jogo, ctx.dados, p, mud);
+        m.push(p.nome + ': ' + Object.entries(mud).map(([k, n]) => NOME_DA_DIMENSAO[k] + ' ' + (n >= 0 ? '+' : '') + n).join(', ') + '.');
+      }
+      break;
+    }
+    case 'laco': {
+      // O laço entre as duas companions da `dupla`.
+      const a = ctx.companion && ctx.membros.find((x) => x.chave === ctx.companion.chave);
+      const b = ctx.companion2 && ctx.membros.find((x) => x.chave === ctx.companion2.chave);
+      if (!a || !b) break;
+      mudarLaco(jogo, a, b, v);
+      m.push(a.nome + ' e ' + b.nome + ': ' + Object.entries(v).map(([k, n]) => NOME_DA_DIMENSAO[k] + ' ' + (n >= 0 ? '+' : '') + n).join(', ') + '.');
       break;
     }
     case 'diario':

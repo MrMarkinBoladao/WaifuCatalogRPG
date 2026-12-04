@@ -307,6 +307,8 @@ O que cada companion sente pelo contractor, em dimensões de 0 a 100, e o laço 
 - **O que mexe.** Vitória: +2 de respeito, +1 de confiança e de lealdade para quem lutou, e +1 de amizade entre as companions que lutaram juntas. Treino: +2 de amizade e +1 de respeito. *Conversar* (uma vez por dia, no Séquito): +3 de amizade e +2 de confiança (e +3 de lealdade com No Loyalty). Uma semana na reserva: a pessoa sente falta, e amizade e confiança caem 1 por dia.
 - **Venda.** Quem fica perde confiança (5, mais 1 a cada 10 de amizade com a vendida) e lealdade; amiga próxima (amizade 40+) fica sem falar com o contractor; rival quase não se abala.
 - **Laços.** Duas companions da mesma obra começam com amizade 30; de obras diferentes, 10. A tela mostra os laços fortes.
+- **Convívio** (`dados/situacoes/sequito/convivio.json`, campo `dupla`). Cenas entre duas companions, escolhidas pelo laço: conversa na fogueira (amizade 35+), briga sobre o caminho (amizade até 45), ciúme de atenção quando o contractor passa o dia com outra (as duas com amizade 45+ pelo contractor), uma defende a outra na cidade, fazer as pazes (rivalidade 25+), treino em dupla e o pedido de atenção de quem ainda se sente de fora (amizade até 50). As escolhas mexem no laço e no que cada uma sente pelo contractor: deixar o ciúme passar cria rivalidade; mediar a briga desfaz.
+- **Fim da luta.** Uma companion que lutou comenta o resultado do jeito do traço dela (`reacoes` em `dados/personalidades.json`; quem fala gira pelo dia, sem sorteio). Na derrota, quem lutou perde 1 de confiança, menos quem é leal.
 - **Romance.** Opcional, desligado por padrão (Mais → Romance), consensual e nunca explícito. Mesmo ligado, só existe para quem está em `dados/elegibilidade.json`, a lista de quem a própria obra estabelece como adulto; ela começa vazia, porque o banco de personagens não traz idade. Com a pessoa na lista e amizade 50+, conversar faz o romance crescer devagar.
 
 ## Personalidade
@@ -436,7 +438,9 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 24 (feita, v0.24.0) — fase 5, PvP e Eye Orbs:** outros contractors gerados; clube (Green), duelo (Blue), invasão com contra-invasão (Red) e chamados de ajuda com Gold (White), em Mais. Próxima: polimento geral dos sistemas. Depois, os mundos um por vez, na ordem que o Marcos escolher.
 
-**Etapa 25 (feita, v0.25.0) — polimento, Contractor Encounters:** as três opções de Intensity viram a cláusula `encontros`: encontros por acaso explorando (amigáveis ou, com Nah, I’d Win, hostis) e invasões sem aviso. Próxima: os mundos um por vez, na ordem que o Marcos escolher.
+**Etapa 25 (feita, v0.25.0) — polimento, Contractor Encounters:** as três opções de Intensity viram a cláusula `encontros`: encontros por acaso explorando (amigáveis ou, com Nah, I’d Win, hostis) e invasões sem aviso.
+
+**Etapa 26 (feita, v0.26.0) — lacunas do plano, convívio entre companions:** o motor ganhou `dupla` (duas companions por laço), os filtros `traco` e `relacao`, os efeitos `relacao` e `laco` e `{companion2}`; sete cenas de convívio (fogueira, ciúme, briga, pazes, defesa, treino em dupla, pedido de atenção) e a fala de fim de luta pelo traço. Próximas, na ordem combinada com o Marcos: vida cotidiana (interesses e celebrações), romance (lista de elegíveis), combate em equipe, perfil e histórico na interface, base e calendário, exploração e social, e as regras do catálogo ainda ausentes. Só depois, mundos novos.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

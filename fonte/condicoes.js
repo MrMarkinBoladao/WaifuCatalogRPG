@@ -7,7 +7,7 @@
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { mundoEhDaObra } from './leitura.js';
 import { lugarCombina, periodoCombina } from './mundo.js';
-import { tierComoNumero } from './regras.js';
+import { tierComoNumero, RELACAO_INICIAL } from './regras.js';
 import { eventosHoje, reputacaoCom } from './reputacao.js';
 
 function faixa(v, f) {
@@ -42,10 +42,32 @@ export function pessoaCombina(p, f, ctx) {
   if (f.tag && !comoLista(f.tag).some((x) => (p.tags || []).includes(x))) return false;
   if (f.papel && !comoLista(f.papel).includes(p.papel)) return false;
   if (f.ativo != null && !!p.ativo !== !!f.ativo) return false;
+  // Traço de personalidade (dados/personalidades.json) e relação com o contractor (só companions).
+  if (f.traco && ctx && !comoLista(f.traco).some((t) => tracosDaPessoa(ctx.dados, p).includes(t))) return false;
+  if (f.relacao && ctx) {
+    const r = (p.chave && ctx.jogo.membros[p.chave] && ctx.jogo.membros[p.chave].relacao) || RELACAO_INICIAL;
+    if (!dentroDosLimites(r, f.relacao)) return false;
+  }
   if ((f.emCasa != null || f.foraDeCasa != null) && ctx) {
     const emCasa = !!p.obra && obraCombina(ctx, p.obra);
     if (f.emCasa != null && emCasa !== !!f.emCasa) return false;
     if (f.foraDeCasa != null && emCasa === !!f.foraDeCasa) return false;
+  }
+  return true;
+}
+
+function tracosDaPessoa(dados, p) {
+  const lista = (dados && dados.jogo && dados.jogo.personalidades && dados.jogo.personalidades.pessoas) || [];
+  const x = lista.find((y) => normalizarNome(y.nome) === normalizarNome(p.nome) && normalizarNome(y.obra) === normalizarNome(p.obra || ''));
+  return x ? x.tracos : [];
+}
+
+// { amizade: { min, max }, ... } contra os valores (relação ou laço).
+export function dentroDosLimites(valores, limites) {
+  for (const [k, lim] of Object.entries(limites || {})) {
+    const v = valores[k] || 0;
+    if (lim.min != null && v < lim.min) return false;
+    if (lim.max != null && v > lim.max) return false;
   }
   return true;
 }

@@ -2,7 +2,8 @@
 // Rode antes de todo commit que mexe em dados/: npm run validar
 import { carregarTudo } from './dados.mjs';
 import { CHAVES_DE_CONDICAO, percorrerCondicao } from '../fonte/condicoes.js';
-import { TIPOS_DE_EFEITO } from '../fonte/situacoes.js';
+import { TIPOS_DE_EFEITO, QUEM_DA_RELACAO } from '../fonte/situacoes.js';
+import { DIMENSOES } from '../fonte/regras.js';
 import { TIPOS_DE_OBJETIVO } from '../fonte/missoes.js';
 import { MARCADORES, calcularExpressao } from '../fonte/textos.js';
 import { TIPOS_DE_TESTE, ATRIBUTOS, ESCOPOS, PERIODOS, CHAVES_DE_CLAUSULA, METODOS_DE_CAPTURA, CONDICOES_DE_MISSAO } from '../fonte/regras.js';
@@ -28,7 +29,8 @@ const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 
 const ALCANCES = ['contractor', 'sequito', 'companions', 'talento'];
 const ALVOS_DE_ACAO = ['inimigo', 'inimigos', 'aliado', 'aliados', 'proprio'];
 const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7'];
-const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa'];
+const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa', 'traco', 'relacao'];
+const CHAVES_DE_DUPLA = ['outra', 'laco'];
 // Vocabulário das tags de lugar (docs/mundos.md#tags-de-lugar).
 export const TAGS_DE_LUGAR = ['cidade', 'povoado', 'mercado', 'taverna', 'lei', 'tecnologia', 'seguro', 'estrada', 'ermo', 'floresta', 'montanha', 'agua', 'ruinas', 'ceu-aberto', 'academia', 'treino', 'guilda', 'templo', 'sobrenatural', 'subterraneo', 'grimm', 'casa'];
 const CHAVES_DE_PERSONAGENS = ['criaturas', 'subsDeCriaturas', 'padroesDeCriaturas', 'foraDosEncontros', 'subsForaDosEncontros', 'grupos', 'rotinas', 'elencoDaEpoca'];
@@ -180,6 +182,16 @@ export function validar(dados) {
         expr(onde + ' (afinidade)', spec.valor);
         if (!spec.nome && !temAlvo) erros.push(onde + ': afinidade sem alvo e sem nome.');
         if (spec.nome && !acharNoBanco(dados, spec.nome, spec.obra)) avisos.push(onde + ': "' + spec.nome + '" não está no banco.');
+      }
+      if (k === 'relacao') {
+        const { quem = 'companion', ...mud } = v || {};
+        if (!QUEM_DA_RELACAO.includes(quem)) erros.push(onde + ': relacao.quem tem de ser ' + QUEM_DA_RELACAO.join(', ') + '.');
+        if (quem !== 'sequito' && !(sit && (quem === 'companion2' ? sit.dupla : sit.companion || sit.dupla))) erros.push(onde + ': relacao com ' + quem + ' numa situação sem esse campo.');
+        for (const [d, n] of Object.entries(mud)) if (!DIMENSOES.includes(d) || d === 'romance' || typeof n !== 'number') erros.push(onde + ': relacao "' + d + '" inválida (dimensões: amizade, confianca, respeito, lealdade, rivalidade; valor numérico).');
+      }
+      if (k === 'laco') {
+        if (!(sit && sit.dupla)) erros.push(onde + ': laco só serve em situação com `dupla`.');
+        for (const [d, n] of Object.entries(v || {})) if (!['amizade', 'rivalidade'].includes(d) || typeof n !== 'number') erros.push(onde + ': laco "' + d + '" inválido (amizade ou rivalidade, valor numérico).');
       }
       if (k === 'capturar' && v === 'alvo' && !temAlvo) erros.push(onde + ': capturar "alvo" numa situação sem alvo.');
       if (k === 'missao' && !idsMissao.has(v)) erros.push(onde + ': missão desconhecida "' + v + '".');
@@ -345,6 +357,12 @@ export function validar(dados) {
         if (!acharNoBanco(dados, a.nome, a.obra)) erros.push(onde + ': alvo "' + a.nome + '" não está no banco.');
       } else if (!a.relacao) erros.push(onde + ': alvo precisa de `banco`, `nome` ou `relacao`.');
     }
+    if (s.dupla) {
+      for (const k of Object.keys(s.dupla)) if (!CHAVES_DE_DUPLA.includes(k)) erros.push(onde + ': campo de dupla desconhecido "' + k + '".');
+      for (const k of Object.keys(s.dupla.outra || {})) if (!CHAVES_DE_PESSOA.includes(k)) erros.push(onde + ': filtro de dupla.outra desconhecido "' + k + '".');
+      for (const k of Object.keys(s.dupla.laco || {})) if (!['amizade', 'rivalidade'].includes(k)) erros.push(onde + ': dupla.laco só olha amizade e rivalidade.');
+    }
+    if (JSON.stringify([s.titulo, s.texto, s.escolhas]).includes('{companion2') && !s.dupla) erros.push(onde + ': usa {companion2} sem `dupla`.');
     if (s.companion) {
       for (const k of Object.keys(s.companion)) if (!CHAVES_DE_PESSOA.includes(k)) erros.push(onde + ': filtro de companion desconhecido "' + k + '".');
       if (s.companion.tag) sigla(onde, s.companion.tag);
@@ -464,6 +482,12 @@ export function validar(dados) {
     const onde = 'personalidades.json › ' + p.nome;
     for (const t of p.tracos || []) if (!pers.tracos[t]) erros.push(onde + ': traço desconhecido "' + t + '".');
     if (!acharNoBanco(dados, p.nome, p.obra)) erros.push(onde + ': não está no banco de personagens (' + p.obra + ').');
+  }
+  for (const [res, porTraco] of Object.entries(pers.reacoes || {})) {
+    if (res === '_sobre') continue;
+    if (!['vitoria', 'derrota'].includes(res)) erros.push('personalidades.json › reacoes: resultado desconhecido "' + res + '".');
+    for (const t of Object.keys(porTraco)) if (t !== 'padrao' && !pers.tracos[t]) erros.push('personalidades.json › reacoes.' + res + ': traço desconhecido "' + t + '".');
+    if (!porTraco.padrao) erros.push('personalidades.json › reacoes.' + res + ': falta a fala padrao.');
   }
   for (const p of (dados.jogo.elegibilidade && dados.jogo.elegibilidade.pessoas) || []) {
     if (!p.fonte) erros.push('elegibilidade.json › ' + p.nome + ': diga a fonte que estabelece a idade adulta.');

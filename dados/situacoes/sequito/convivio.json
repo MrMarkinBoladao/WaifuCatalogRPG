@@ -1,0 +1,627 @@
+{
+  "_sobre": "A vida entre as companions: duas do séquito (campo `dupla`) conversam, brigam, se defendem e fazem as pazes, e uma pede atenção. {companion} e {companion2} são as duas pessoas da cena (o texto não supõe gênero); `laco` mexe no laço entre elas e `relacao` no que sentem pelo contractor (docs/situacoes.md#dupla).",
+  "situacoes": [
+    {
+      "id": "duas-na-fogueira",
+      "titulo": "{companion} e {companion2} na fogueira",
+      "lugar": {
+        "tags": [
+          "ermo",
+          "estrada",
+          "floresta",
+          "montanha"
+        ],
+        "semTags": [
+          "seguro"
+        ]
+      },
+      "periodo": "noite",
+      "peso": 7,
+      "intervalo": 4,
+      "dupla": {
+        "laco": {
+          "amizade": {
+            "min": 35
+          }
+        }
+      },
+      "texto": [
+        "O fogo estala. {companion} e {companion2} dividem o mesmo tronco e conversam baixo, rindo de alguma piada interna do grupo.",
+        {
+          "fala": "companion2",
+          "texto": "Senta aí, {contractor}. A gente estava falando de você."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Sentar junto",
+          "resultado": {
+            "texto": [
+              "A conversa vai longe. No fim, {companion} e {companion2} disputam a última fatia de pão, e o grupo inteiro dorme rindo."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 2
+                }
+              },
+              {
+                "relacao": {
+                  "quem": "companion2",
+                  "amizade": 2
+                }
+              },
+              {
+                "laco": {
+                  "amizade": 3
+                }
+              },
+              {
+                "curar": 15
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar a conversa correr",
+          "resultado": {
+            "texto": [
+              "{contractor} fica de vigia. Do outro lado do fogo, a conversa de {companion} e {companion2} segue até tarde."
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "amizade": 6
+                }
+              },
+              {
+                "curar": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "atencao-dividida",
+      "titulo": "Atenção dividida",
+      "lugar": "qualquer",
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "peso": 6,
+      "intervalo": 5,
+      "companion": {
+        "relacao": {
+          "amizade": {
+            "min": 45
+          }
+        }
+      },
+      "dupla": {
+        "outra": {
+          "relacao": {
+            "amizade": {
+              "min": 45
+            }
+          }
+        }
+      },
+      "texto": [
+        "{contractor} passou o dia inteiro resolvendo coisas com {companion2}. {companion} acompanhou tudo de longe, de braços cruzados.",
+        {
+          "fala": "companion",
+          "texto": "Tudo bem. Eu também sei me virar sem ninguém, sabe."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Chamar {companion} para o próximo passo do plano",
+          "resultado": {
+            "texto": [
+              "{companion} finge que não liga, mas topa na hora. {companion2} ri e cede o lugar."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "confianca": 3,
+                  "amizade": 2
+                }
+              },
+              {
+                "laco": {
+                  "rivalidade": -2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Explicar que era só trabalho",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "{companion} escuta, suspira e aceita. Fica a promessa de que o próximo dia é de {companion}."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "confianca": 2
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A explicação soa como desculpa. {companion} passa o resto do dia mais perto de qualquer um que não seja {companion2}."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -2
+                }
+              },
+              {
+                "laco": {
+                  "rivalidade": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar passar",
+          "resultado": {
+            "texto": [
+              "Ninguém toca no assunto. Mas {companion} não esquece."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -3
+                }
+              },
+              {
+                "laco": {
+                  "rivalidade": 5
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "discussao-no-grupo",
+      "titulo": "{companion} contra {companion2}",
+      "lugar": "qualquer",
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 6,
+      "intervalo": 5,
+      "dupla": {
+        "laco": {
+          "amizade": {
+            "max": 45
+          }
+        }
+      },
+      "texto": [
+        "O grupo para para decidir o caminho, e {companion} e {companion2} discordam. Em dois minutos, a discussão já não é sobre o caminho.",
+        {
+          "fala": "companion2",
+          "texto": "Você sempre acha que sabe mais que todo mundo."
+        },
+        {
+          "fala": "companion",
+          "texto": "Eu não acho. Eu sei."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Mediar a discussão",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "{contractor} separa o que é plano do que é orgulho. No fim, {companion} e {companion2} admitem, a contragosto, que cada lado tinha um ponto."
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "rivalidade": -5,
+                  "amizade": 3
+                }
+              },
+              {
+                "relacao": {
+                  "quem": "sequito",
+                  "respeito": 1
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Cada uma ouve só a parte que quer. A discussão acaba sem ninguém dar o braço a torcer."
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "rivalidade": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Dar razão a {companion}",
+          "resultado": {
+            "texto": [
+              "{companion} abre um sorriso de vitória. {companion2} não diz mais nada o resto do caminho."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "respeito": 2
+                }
+              },
+              {
+                "relacao": {
+                  "quem": "companion2",
+                  "confianca": -3
+                }
+              },
+              {
+                "laco": {
+                  "rivalidade": 5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar que se resolvam",
+          "resultado": {
+            "texto": [
+              "{contractor} segue na frente. Atrás, a discussão vira uma competição para ver quem chega primeiro."
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "rivalidade": 3,
+                  "amizade": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fazer-as-pazes",
+      "titulo": "Bandeira branca",
+      "lugar": "qualquer",
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "peso": 8,
+      "intervalo": 4,
+      "dupla": {
+        "laco": {
+          "rivalidade": {
+            "min": 25
+          }
+        }
+      },
+      "texto": [
+        "{companion} aparece com duas xícaras e para, sem jeito, diante de {companion2}. Depois de tanta implicância, é estranho ver tanto silêncio entre {companion} e {companion2}.",
+        {
+          "fala": "companion",
+          "texto": "Eu… exagerei. Naquela hora. Toma."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Incentivar {companion2} a aceitar",
+          "resultado": {
+            "texto": [
+              "{companion2} pega a xícara. Não é amizade ainda, mas é um começo."
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "rivalidade": -10,
+                  "amizade": 5
+                }
+              },
+              {
+                "relacao": {
+                  "quem": "sequito",
+                  "confianca": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Não se meter",
+          "resultado": {
+            "texto": [
+              "{companion} e {companion2} conversam a sós. Pelo tom, terminam empatadas, o que já é muito."
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "rivalidade": -5,
+                  "amizade": 2
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "uma-defende-a-outra",
+      "titulo": "{companion} toma as dores",
+      "lugar": {
+        "tags": [
+          "cidade",
+          "taverna",
+          "mercado",
+          "povoado"
+        ]
+      },
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "peso": 6,
+      "intervalo": 5,
+      "dupla": {
+        "laco": {
+          "amizade": {
+            "min": 25
+          }
+        }
+      },
+      "texto": [
+        "Um grupo de desconhecidos em {lugar} faz piada com {companion2}, alto o bastante para ser ouvida por todo o grupo. Antes que {companion2} responda, {companion} já está de pé.",
+        {
+          "fala": "companion",
+          "texto": "Repete. Mais alto, para eu ouvir direito."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar ao lado de {companion}",
+          "resultado": {
+            "texto": [
+              "Os desconhecidos medem o grupo inteiro e decidem que a piada não era tão boa assim. {companion2} agradece com um olhar que diz mais que qualquer palavra."
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "amizade": 6,
+                  "rivalidade": -2
+                }
+              },
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "respeito": 2
+                }
+              },
+              {
+                "relacao": {
+                  "quem": "companion2",
+                  "confianca": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Acalmar os ânimos e ir embora",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "{contractor} tira o grupo dali sem confusão. Lá fora, {companion2} cutuca {companion}: \"Não precisava, mas valeu.\""
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "amizade": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Saem dali, mas {companion} passa o resto do dia achando que {contractor} devia ter deixado a briga com quem começou."
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "amizade": 3
+                }
+              },
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "respeito": -2
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "treino-em-dupla",
+      "titulo": "Treino em dupla",
+      "lugar": {
+        "tags": [
+          "treino",
+          "guilda",
+          "academia",
+          "casa"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 6,
+      "intervalo": 4,
+      "dupla": {},
+      "texto": [
+        "{companion} desafia {companion2} para uma rodada de treino. Em pouco tempo, o resto do grupo está assistindo e fazendo apostas."
+      ],
+      "escolhas": [
+        {
+          "texto": "Torcer pelos dois lados",
+          "resultado": {
+            "texto": [
+              "A rodada termina com {companion} e {companion2} no chão, sem fôlego, rindo. Ninguém sabe dizer quem ganhou."
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "amizade": 3,
+                  "rivalidade": 2
+                }
+              },
+              {
+                "xp": 6
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ensinar uma jogada",
+          "teste": {
+            "tipo": "combate",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "A dica muda o treino: {companion} e {companion2} passam a lutar em dupla contra {contractor}, e quase ganham."
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "amizade": 4
+                }
+              },
+              {
+                "relacao": {
+                  "quem": "sequito",
+                  "respeito": 2
+                }
+              },
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A jogada não sai como devia. {companion} e {companion2} se olham e caem na risada às custas de {contractor}."
+            ],
+            "efeitos": [
+              {
+                "laco": {
+                  "amizade": 3
+                }
+              },
+              {
+                "xp": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pedido-de-atencao",
+      "titulo": "{companion} quer conversar",
+      "lugar": "qualquer",
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "peso": 6,
+      "intervalo": 5,
+      "companion": {
+        "relacao": {
+          "amizade": {
+            "max": 50
+          }
+        }
+      },
+      "texto": [
+        "{companion} anda o dia inteiro meio de lado, sempre perto de {contractor}, sem dizer nada. Até que finalmente fala.",
+        {
+          "fala": "companion",
+          "texto": "Você tem um tempo? Não é nada importante. Quer dizer… mais ou menos."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Parar tudo e ouvir",
+          "resultado": {
+            "texto": [
+              "Não era nada importante, e era tudo: {companion} só queria saber se tem lugar de verdade no grupo. Tem."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 4,
+                  "confianca": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir para deixar para depois",
+          "resultado": {
+            "texto": [
+              "{companion} diz que tudo bem. Não parece tudo bem."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -2,
+                  "confianca": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

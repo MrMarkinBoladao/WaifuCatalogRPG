@@ -11,30 +11,286 @@
     "calculista": "Venda de outra pessoa quase não pesa."
   },
   "pessoas": [
-    { "nome": "Erza Scarlet", "obra": "Fairy Tail", "tracos": ["seria", "leal", "competitiva"] },
-    { "nome": "Lucy Heartfilia", "obra": "Fairy Tail", "tracos": ["gentil", "alegre"] },
-    { "nome": "Wendy Marvell", "obra": "Fairy Tail", "tracos": ["gentil", "timida"] },
-    { "nome": "Aqua", "obra": "KonoSuba", "tracos": ["orgulhosa", "alegre"] },
-    { "nome": "Megumin", "obra": "KonoSuba", "tracos": ["orgulhosa", "competitiva"] },
-    { "nome": "Darkness", "obra": "KonoSuba", "tracos": ["leal", "seria"] },
-    { "nome": "Rias Gremory", "obra": "High School DxD", "tracos": ["orgulhosa", "leal"] },
-    { "nome": "Himejima Akeno", "obra": "High School DxD", "tracos": ["gentil", "leal"] },
-    { "nome": "Weiss Schnee", "obra": "RWBY", "tracos": ["orgulhosa", "seria"] },
-    { "nome": "Ruby Rose", "obra": "RWBY", "tracos": ["alegre", "gentil"] },
-    { "nome": "Blake Belladonna", "obra": "RWBY", "tracos": ["timida", "seria"] },
-    { "nome": "Yang Xiao Long", "obra": "RWBY", "tracos": ["alegre", "competitiva"] },
-    { "nome": "Pyrrha Nikos", "obra": "RWBY", "tracos": ["gentil", "seria"] },
-    { "nome": "Hyuuga Hinata", "obra": "Naruto", "tracos": ["timida", "gentil"] },
-    { "nome": "Haruno Sakura", "obra": "Naruto", "tracos": ["competitiva", "leal"] },
-    { "nome": "Tsunade", "obra": "Naruto", "tracos": ["orgulhosa", "competitiva"] },
-    { "nome": "Bulma", "obra": "Dragonball series", "tracos": ["orgulhosa", "calculista"] },
-    { "nome": "Android 18", "obra": "Dragonball series", "tracos": ["calculista", "seria"] },
-    { "nome": "Hakurei Reimu", "obra": "Touhou", "tracos": ["seria", "orgulhosa"] },
-    { "nome": "Kirisame Marisa", "obra": "Touhou", "tracos": ["competitiva", "alegre"] },
-    { "nome": "Izayoi Sakuya", "obra": "Touhou", "tracos": ["seria", "leal"] },
-    { "nome": "Remilia Scarlet", "obra": "Touhou", "tracos": ["orgulhosa", "calculista"] },
-    { "nome": "Cirno", "obra": "Touhou", "tracos": ["orgulhosa", "alegre", "competitiva"] },
-    { "nome": "Patchouli Knowledge", "obra": "Touhou", "tracos": ["seria", "timida"] },
-    { "nome": "Hong Meiling", "obra": "Touhou", "tracos": ["alegre", "leal"] }
-  ]
+    {
+      "nome": "Erza Scarlet",
+      "obra": "Fairy Tail",
+      "tracos": [
+        "seria",
+        "leal",
+        "competitiva"
+      ]
+    },
+    {
+      "nome": "Lucy Heartfilia",
+      "obra": "Fairy Tail",
+      "tracos": [
+        "gentil",
+        "alegre"
+      ]
+    },
+    {
+      "nome": "Wendy Marvell",
+      "obra": "Fairy Tail",
+      "tracos": [
+        "gentil",
+        "timida"
+      ]
+    },
+    {
+      "nome": "Aqua",
+      "obra": "KonoSuba",
+      "tracos": [
+        "orgulhosa",
+        "alegre"
+      ]
+    },
+    {
+      "nome": "Megumin",
+      "obra": "KonoSuba",
+      "tracos": [
+        "orgulhosa",
+        "competitiva"
+      ]
+    },
+    {
+      "nome": "Darkness",
+      "obra": "KonoSuba",
+      "tracos": [
+        "leal",
+        "seria"
+      ]
+    },
+    {
+      "nome": "Rias Gremory",
+      "obra": "High School DxD",
+      "tracos": [
+        "orgulhosa",
+        "leal"
+      ]
+    },
+    {
+      "nome": "Himejima Akeno",
+      "obra": "High School DxD",
+      "tracos": [
+        "gentil",
+        "leal"
+      ]
+    },
+    {
+      "nome": "Weiss Schnee",
+      "obra": "RWBY",
+      "tracos": [
+        "orgulhosa",
+        "seria"
+      ]
+    },
+    {
+      "nome": "Ruby Rose",
+      "obra": "RWBY",
+      "tracos": [
+        "alegre",
+        "gentil"
+      ]
+    },
+    {
+      "nome": "Blake Belladonna",
+      "obra": "RWBY",
+      "tracos": [
+        "timida",
+        "seria"
+      ]
+    },
+    {
+      "nome": "Yang Xiao Long",
+      "obra": "RWBY",
+      "tracos": [
+        "alegre",
+        "competitiva"
+      ]
+    },
+    {
+      "nome": "Pyrrha Nikos",
+      "obra": "RWBY",
+      "tracos": [
+        "gentil",
+        "seria"
+      ]
+    },
+    {
+      "nome": "Hyuuga Hinata",
+      "obra": "Naruto",
+      "tracos": [
+        "timida",
+        "gentil"
+      ]
+    },
+    {
+      "nome": "Haruno Sakura",
+      "obra": "Naruto",
+      "tracos": [
+        "competitiva",
+        "leal"
+      ]
+    },
+    {
+      "nome": "Tsunade",
+      "obra": "Naruto",
+      "tracos": [
+        "orgulhosa",
+        "competitiva"
+      ]
+    },
+    {
+      "nome": "Bulma",
+      "obra": "Dragonball series",
+      "tracos": [
+        "orgulhosa",
+        "calculista"
+      ]
+    },
+    {
+      "nome": "Android 18",
+      "obra": "Dragonball series",
+      "tracos": [
+        "calculista",
+        "seria"
+      ]
+    },
+    {
+      "nome": "Hakurei Reimu",
+      "obra": "Touhou",
+      "tracos": [
+        "seria",
+        "orgulhosa"
+      ]
+    },
+    {
+      "nome": "Kirisame Marisa",
+      "obra": "Touhou",
+      "tracos": [
+        "competitiva",
+        "alegre"
+      ]
+    },
+    {
+      "nome": "Izayoi Sakuya",
+      "obra": "Touhou",
+      "tracos": [
+        "seria",
+        "leal"
+      ]
+    },
+    {
+      "nome": "Remilia Scarlet",
+      "obra": "Touhou",
+      "tracos": [
+        "orgulhosa",
+        "calculista"
+      ]
+    },
+    {
+      "nome": "Cirno",
+      "obra": "Touhou",
+      "tracos": [
+        "orgulhosa",
+        "alegre",
+        "competitiva"
+      ]
+    },
+    {
+      "nome": "Patchouli Knowledge",
+      "obra": "Touhou",
+      "tracos": [
+        "seria",
+        "timida"
+      ]
+    },
+    {
+      "nome": "Hong Meiling",
+      "obra": "Touhou",
+      "tracos": [
+        "alegre",
+        "leal"
+      ]
+    }
+  ],
+  "reacoes": {
+    "_sobre": "Fala de uma companion que lutou, no fim da luta. Uma lista por traço; quem não tem traço com fala usa `padrao`. {companion} é quem fala, {contractor} o contractor.",
+    "vitoria": {
+      "competitiva": [
+        "{companion} conta nos dedos quantos derrubou e anuncia o placar, mesmo sem ninguém perguntar.",
+        "{companion} já quer saber quando vai ser a próxima luta."
+      ],
+      "seria": [
+        "{companion} repassa em voz baixa o que o grupo fez de errado, mesmo tendo vencido.",
+        "{companion} só acena para {contractor}: foi bem feito."
+      ],
+      "gentil": [
+        "{companion} confere se todo mundo está inteiro antes de comemorar.",
+        "{companion} oferece a mão para quem ainda está no chão, até do outro lado."
+      ],
+      "timida": [
+        "{companion} cora quando {contractor} elogia o que {companion} fez.",
+        "{companion} sorri de leve e não diz nada, mas fica perto do grupo."
+      ],
+      "orgulhosa": [
+        "{companion} deixa bem claro que a vitória foi graças a {companion}.",
+        "\"Óbvio\", diz {companion}, como se nunca tivesse havido dúvida."
+      ],
+      "alegre": [
+        "{companion} comemora alto o bastante para o mundo inteiro ouvir.",
+        "{companion} já está propondo uma comemoração."
+      ],
+      "calculista": [
+        "{companion} anota o que aprendeu sobre o inimigo para a próxima vez.",
+        "{companion} comenta que a luta saiu mais barata do que o previsto."
+      ],
+      "leal": [
+        "{companion} se coloca de novo ao lado de {contractor}, de prontidão para o que vier.",
+        "{companion} diz que vai onde {contractor} for."
+      ],
+      "padrao": [
+        "{companion} respira fundo e solta uma risada curta de alívio.",
+        "{companion} troca um olhar com {contractor}: deu certo."
+      ]
+    },
+    "derrota": {
+      "competitiva": [
+        "{companion} soca o chão: da próxima vez, não perde.",
+        "{companion} pede revanche antes mesmo de levantar."
+      ],
+      "seria": [
+        "{companion} não fala nada, mas já está pensando no que mudar no treino.",
+        "{companion} diz, seca, que perderam por descuido."
+      ],
+      "gentil": [
+        "{companion} ajuda os outros a levantar antes de olhar os próprios machucados.",
+        "{companion} diz a {contractor} que ninguém tem culpa."
+      ],
+      "timida": [
+        "{companion} pede desculpas baixinho, como se a culpa fosse toda sua.",
+        "{companion} fica em silêncio, perto do grupo."
+      ],
+      "orgulhosa": [
+        "{companion} se recusa a admitir que perdeu: \"foi um empate\".",
+        "{companion} jura que o inimigo trapaceou."
+      ],
+      "alegre": [
+        "{companion} ri da própria cara de derrota e diz que amanhã é outro dia.",
+        "{companion} tenta animar o grupo com uma piada ruim."
+      ],
+      "calculista": [
+        "{companion} lista, friamente, os três erros que custaram a luta.",
+        "{companion} diz que já sabe como ganhar da próxima vez."
+      ],
+      "leal": [
+        "{companion} fica ao lado de {contractor} sem dizer uma palavra de reclamação.",
+        "{companion} diz que segue com {contractor} mesmo assim."
+      ],
+      "padrao": [
+        "{companion} geme ao levantar, mas levanta.",
+        "{companion} olha para {contractor}, esperando o que fazer agora."
+      ]
+    }
+  }
 }

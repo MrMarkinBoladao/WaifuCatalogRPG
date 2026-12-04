@@ -126,6 +126,8 @@ Cada efeito é um objeto de **uma chave**. Números aceitam [expressões](#expre
 | `portal` | `{ "portal": true }` | Abre um caminho para outro mundo. |
 | `diario` | `{ "diario": "Texto" }` | Uma linha a mais no diário. |
 | `reputacao` | `{ "reputacao": { "faccao": "vila-humana", "valor": 6 } }` | Muda a reputação com uma facção do mundo ([`mundos.md`](mundos.md#facções-e-eventos)); os rivais sentem o contrário, pela metade. |
+| `relacao` | `{ "relacao": { "quem": "companion", "amizade": 3, "confianca": -1 } }` | Muda o que companions sentem pelo contractor. `quem`: `companion`, `companion2` (só com `dupla`) ou `sequito` (todas as ativas). Dimensões: amizade, confianca, respeito, lealdade, rivalidade. |
+| `laco` | `{ "laco": { "amizade": 5, "rivalidade": -3 } }` | Só com `dupla`: muda o laço entre `{companion}` e `{companion2}`. |
 | `concluirCapitulo` | `{ "concluirCapitulo": true }` | Só nas cenas de atalho da campanha (`geral/campanha/…`): cumpre o `concluido` do capítulo cuja pessoa já está na build ([`mundos.md`](mundos.md#campanha)). |
 
 ### Valores de referência (por situação, num mundo de DR 5)
@@ -184,7 +186,11 @@ Quem já está na build nunca é sorteado como alvo. Se não houver ninguém, a 
 
 ## Companion da cena
 
-`"companion": { "tag": ["ps", "sc"] }` escolhe uma companion ativa que combine, e `{companion}` passa a ser ela. Filtros: `nome`, `obra`, `tierMin`, `tierMax`, `tag`, `papel`, `emCasa` (a companion é da obra deste mundo), `foraDeCasa` (não é). `"companion": {}` serve qualquer uma. Sem ninguém que combine, a situação não é sorteada.
+`"companion": { "tag": ["ps", "sc"] }` escolhe uma companion ativa que combine, e `{companion}` passa a ser ela. Filtros: `nome`, `obra`, `tierMin`, `tierMax`, `tag`, `papel`, `emCasa` (a companion é da obra deste mundo), `foraDeCasa` (não é), `traco` (traço de `dados/personalidades.json`, um ou lista) e `relacao` (o que sente pelo contractor, em faixas: `{ "amizade": { "min": 45 }, "confianca": { "max": 30 } }`). `"companion": {}` serve qualquer uma. Sem ninguém que combine, a situação não é sorteada.
+
+### Dupla
+
+`"dupla": { "outra": { …filtro… }, "laco": { "amizade": { "min": 35 }, "rivalidade": { "max": 20 } } }` escolhe duas companions ativas: a primeira segue o `companion` (se houver) e vira `{companion}`; a segunda segue `outra` e vira `{companion2}` (também `{companion2.obra}` e `fala: "companion2"`). O laço entre as duas tem de ficar nas faixas de `laco`. `"dupla": {}` serve qualquer par. O efeito `laco` mexe no laço entre as duas, e `relacao` no que cada uma sente pelo contractor. Cena de dupla não supõe gênero: escreva os dois nomes em vez de "as duas" ou "ela". `{companion2}` sem `dupla` é erro.
 
 **Regra:** cena que fala da casa da companion (`{companion.obra}`, saudade, "lembra o mundo dela") tem de dizer `emCasa` ou `foraDeCasa`. O validador cobra.
 
@@ -227,7 +233,7 @@ Siglas de tag: `st` Body, `hr` Wild, `hz` Environmental, `mt` Creature, `cl` Str
 
 ## Marcadores
 
-`{contractor}`, `{mundo}`, `{condicao}`, `{dr}`, `{dia}`, `{lugar}` (o nome do lugar atual), `{periodo}` ("de manhã", "à tarde", "à noite"), `{alvo}`, `{alvo.obra}`, `{alvo.tier}`, `{companion}`, `{companion.obra}`, `{membro}` (quem fez o teste; só nos ramos de teste).
+`{contractor}`, `{mundo}`, `{condicao}`, `{dr}`, `{dia}`, `{lugar}` (o nome do lugar atual), `{periodo}` ("de manhã", "à tarde", "à noite"), `{alvo}`, `{alvo.obra}`, `{alvo.tier}`, `{companion}`, `{companion.obra}`, `{companion2}`, `{companion2.obra}` (só com `dupla`), `{membro}` (quem fez o teste; só nos ramos de teste).
 
 Escreva sem gênero quando o texto fala de `{alvo}` ou `{companion}` sorteados: "fica em silêncio", e não "fica quieta". Situação com personagem fixo pode usar o gênero dele.
 
@@ -239,7 +245,7 @@ Números em efeitos, dificuldades e tiers aceitam contas com `+ - * /` e parênt
 
 ## Falas (cenas no estilo visual novel)
 
-Num `texto` de situação ou de ramo, um item `{ "fala": "alvo", "texto": "Ninguém passa!" }` vira um balão com o nome de quem fala. `fala` pode ser `alvo`, `companion`, `contractor` ou um nome escrito (com marcadores, se precisar: `"Makarov"`). O texto vai sem aspas e sem travessão: a tela põe o nome em cima. Fala do alvo numa situação sem alvo é erro; fala sem nome resolvido some, em vez de aparecer sem dono. Fora das cenas (diário, escolhas), a fala vira `Nome: “texto”`. Aceita `quando`, como qualquer parágrafo condicional.
+Num `texto` de situação ou de ramo, um item `{ "fala": "alvo", "texto": "Ninguém passa!" }` vira um balão com o nome de quem fala. `fala` pode ser `alvo`, `companion`, `companion2`, `contractor` ou um nome escrito (com marcadores, se precisar: `"Makarov"`). O texto vai sem aspas e sem travessão: a tela põe o nome em cima. Fala do alvo numa situação sem alvo é erro; fala sem nome resolvido some, em vez de aparecer sem dono. Fora das cenas (diário, escolhas), a fala vira `Nome: “texto”`. Aceita `quando`, como qualquer parágrafo condicional.
 
 Use fala quando a pessoa diz algo que importa para a cena; narração continua sendo narração. Escreva a fala no jeito da personagem, mas com palavras suas: nada de copiar falas da obra.
 

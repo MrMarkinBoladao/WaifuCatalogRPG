@@ -7,11 +7,11 @@ import { NO_PERIODO } from './regras.js';
 export const MARCADORES = [
   'contractor', 'mundo', 'condicao', 'dr', 'dia', 'lugar', 'periodo',
   'alvo', 'alvo.obra', 'alvo.tier',
-  'membro', 'companion', 'companion.obra', 'valor',
+  'membro', 'companion', 'companion.obra', 'companion2', 'companion2.obra', 'valor',
 ];
 
 export function trocarMarcadores(texto, vars) {
-  return String(texto == null ? '' : texto).replace(/\{([a-z]+(?:\.[a-z]+)?)\}/g, (inteiro, nome) => {
+  return String(texto == null ? '' : texto).replace(/\{([a-z]+2?(?:\.[a-z]+)?)\}/g, (inteiro, nome) => {
     const v = vars[nome];
     return v == null || v === '' ? inteiro : String(v);
   });
@@ -28,6 +28,7 @@ export const MARCA_DE_FALA = '\u2063';
 export function quemFala(fala, vars) {
   if (fala === 'alvo') return vars.alvo || '';
   if (fala === 'companion') return vars.companion || '';
+  if (fala === 'companion2') return vars.companion2 || '';
   if (fala === 'contractor') return vars.contractor || '';
   return trocarMarcadores(fala, vars);
 }
@@ -74,6 +75,8 @@ export function variaveisDoTexto(ctx, extra = {}) {
     dia: ctx.jogo.dia,
     companion: companion ? companion.nome : '',
     'companion.obra': companion ? companion.obra : '',
+    companion2: ctx.companion2 ? ctx.companion2.nome : '',
+    'companion2.obra': ctx.companion2 ? ctx.companion2.obra : '',
     lugar: ctx.lugar ? ctx.lugar.nome : '',
     periodo: ctx.periodo ? NO_PERIODO[ctx.periodo] : '',
   };

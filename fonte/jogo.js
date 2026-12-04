@@ -43,7 +43,7 @@ import {
 } from './stronghold.js';
 import { estadoDoSalario, pagarSalario, servicosAqui, usarServico } from './servicos.js';
 import {
-  estadoDasRelacoes, mudarRelacao, recusaLutar, depoisDaVitoria, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
+  estadoDasRelacoes, mudarRelacao, recusaLutar, depoisDaVitoria, depoisDaDerrota, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
 } from './relacoes.js';
 import { lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa } from './casa.js';
 import {
@@ -581,10 +581,11 @@ function terminarCombate(jogo, dados) {
       anotar(jogo, inicio.mensagem);
     }
   }
+  if (fim === 'derrota') resumo.push(...depoisDaDerrota(jogo, dados, c.combatentes.filter((x) => x.lado === 'grupo' && x.chave).map((x) => x.chave)));
   if (fim === 'vitoria') {
     jogo.estatisticas.vitorias++;
     const vivos = c.combatentes.filter((x) => x.lado === 'grupo' && !x.fora && x.chave);
-    depoisDaVitoria(jogo, dados, c.combatentes.filter((x) => x.lado === 'grupo' && x.chave).map((x) => x.chave));
+    resumo.push(...depoisDaVitoria(jogo, dados, c.combatentes.filter((x) => x.lado === 'grupo' && x.chave).map((x) => x.chave)));
     // Vencer gente de uma facção do mundo mexe na reputação (reputacao.js).
     if (!c.amistoso) resumo.push(...depoisDeVencerPessoas(ctx, c.combatentes.filter((x) => x.lado === 'inimigos' && x.fora && !x.capturado && x.ref).map((x) => x.ref)));
     const xp = experienciaDoCombate(c);

@@ -8,6 +8,7 @@
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { resultadoDaBuild } from './leitura.js';
 import { membrosDaPartida } from './grupo.js';
+import { trocarMarcadores } from './textos.js';
 import { DIMENSOES, RELACAO_INICIAL, LEALDADE_MINIMA_PARA_LUTAR, DIAS_ATE_SENTIR_FALTA } from './regras.js';
 
 // Traços de personalidade de quem a obra define (dados/personalidades.json). Sem sorteio.
@@ -90,6 +91,20 @@ function chaveDoLaco(a, b) {
   return a < b ? a + '|' + b : b + '|' + a;
 }
 
+// O laço sem criar (para conferir condições sem mexer na partida).
+export function lacoAtual(jogo, a, b) {
+  const l = (jogo.lacos || {})[chaveDoLaco(a.chave, b.chave)];
+  if (l) return l;
+  const mesmaObra = normalizarNome(a.obra || '') && normalizarNome(a.obra || '') === normalizarNome(b.obra || '');
+  return { amizade: mesmaObra ? 30 : 10, rivalidade: 0 };
+}
+
+export function mudarLaco(jogo, a, b, mudancas) {
+  const l = lacoEntre(jogo, a, b);
+  for (const k of ['amizade', 'rivalidade']) if (mudancas[k]) l[k] = limitar(l[k] + mudancas[k]);
+  return l;
+}
+
 export function lacoEntre(jogo, a, b) {
   estadoDasRelacoes(jogo);
   const k = chaveDoLaco(a.chave, b.chave);
@@ -115,7 +130,27 @@ export function depoisDaVitoria(jogo, dados, chavesQueLutaram) {
     const l = lacoEntre(jogo, ms[i], ms[j]);
     l.amizade = limitar(l.amizade + 1);
   }
-  return [];
+  return reacaoAoCombate(jogo, dados, ms, 'vitoria');
+}
+
+// Derrota: quem lutou perde um pouco de confiança, menos quem é leal; a reação vem igual.
+export function depoisDaDerrota(jogo, dados, chavesQueLutaram) {
+  const ms = companions(jogo, dados).filter((m) => chavesQueLutaram.includes(m.chave));
+  for (const m of ms) if (!tem(dados, m, 'leal')) mudarRelacao(jogo, dados, m, { confianca: -1 });
+  return reacaoAoCombate(jogo, dados, ms, 'derrota');
+}
+
+// Uma companion que lutou comenta o resultado, do jeito do traço dela (dados/personalidades.json,
+// `reacoes`). Quem fala gira pelo dia, sem sorteio; quem não tem traço usa a fala padrão.
+export function reacaoAoCombate(jogo, dados, ms, resultado) {
+  const reacoes = ((dados.jogo && dados.jogo.personalidades && dados.jogo.personalidades.reacoes) || {})[resultado];
+  if (!reacoes || !ms.length) return [];
+  const m = ms[jogo.dia % ms.length];
+  const traco = tracosDe(dados, m).find((t) => reacoes[t]);
+  const lista = reacoes[traco || 'padrao'] || [];
+  if (!lista.length) return [];
+  const texto = lista[(jogo.dia + ms.length) % lista.length];
+  return [trocarMarcadores(texto, { companion: m.nome, contractor: jogo.build.contractor || 'o contractor' })];
 }
 
 // Treino junto: amizade.
