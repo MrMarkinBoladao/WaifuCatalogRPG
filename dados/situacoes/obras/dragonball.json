@@ -1,5 +1,5 @@
 {
-  "_sobre": "Dragonball (Classic Adventure). Capítulos da campanha das Esferas do Dragão (flags esferas, red-ribbon, desejo e campeao-do-torneio; ver dados/mundos/dragonball.json) e a vida em cada lugar.",
+  "_sobre": "Dragonball (Classic Adventure). Capítulos das campanhas (as Esferas do Dragão: flags esferas, red-ribbon, desejo e campeao-do-torneio; o Rei Demônio Piccolo: flag rei-demonio, de 1 a 5; ver dados/mundos/dragonball.json) e a vida em cada lugar.",
   "comum": {
     "quando": {
       "obra": "Dragonball"
@@ -504,6 +504,979 @@
           "resultado": {
             "texto": [
               "Algumas torres não são para hoje."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "caca-aos-lutadores",
+      "titulo": "O demônio que caça lutadores",
+      "capitulo": true,
+      "lugar": "ilha-papaya",
+      "periodo": "noite",
+      "alvo": {
+        "nome": "Tambourine",
+        "obra": "Dragonball"
+      },
+      "texto": [
+        "O estádio da Ilha Papaya está vazio e escuro. Atrás do ringue, um lutador do torneio caído, e ao lado dele um papel com o ideograma de demônio.",
+        "Do alto da arquibancada, uma criatura de asas e pele verde ri baixinho.",
+        {
+          "fala": "alvo",
+          "texto": "Mais um que sabe lutar? Melhor. O Rei Piccolo não quer nenhum de pé."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar {alvo}",
+          "resultado": {
+            "texto": [
+              "{alvo} mergulha da arquibancada como um gavião."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "letal": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-selvagem"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "{alvo} cai no meio do ringue e não se levanta mais. No bolso dele, outra lista de nomes de lutadores, e um mapa marcado nas montanhas de Karin."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "rei-demonio",
+                          "valor": 1
+                        }
+                      },
+                      {
+                        "creditos": "dr*3"
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "escola-da-tartaruga",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "xp": 14
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo} no meio do salto. Preso, o demônio conta o que sabe: o Rei Piccolo voltou, e quer todos os lutadores mortos antes de tomar o mundo. O próximo alvo está nas montanhas de Karin."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "rei-demonio",
+                          "valor": 1
+                        }
+                      },
+                      {
+                        "xp": 14
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} some no céu escuro, rindo. Ainda há lutadores na lista dele."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Avisar os outros lutadores e tirá-los da ilha",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Pensões, barcos e porões: o grupo acorda cada lutador da ilha e põe todos no primeiro barco. Ninguém mais cai esta noite. {alvo} voa embora irritado, e o grupo vê para onde: as montanhas de Karin."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "rei-demonio",
+                  "valor": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "escola-da-tartaruga",
+                  "valor": 3
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "escola-do-grou",
+                  "valor": 3
+                }
+              },
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A ilha é grande demais, e a noite curta demais. {alvo} acha mais um antes do grupo."
+            ],
+            "efeitos": []
+          }
+        },
+        {
+          "texto": "Seguir {alvo} de longe",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "{alvo} voa baixo, sem pressa, e não olha para trás. Ao amanhecer, ele pousa na floresta das montanhas de Karin, ao pé de uma torre branca que some nas nuvens."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "rei-demonio",
+                  "valor": 1
+                }
+              },
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Asas são mais rápidas do que pernas. O grupo perde {alvo} de vista sobre o mar."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "terra-sagrada",
+      "titulo": "A Terra Sagrada de Karin",
+      "capitulo": true,
+      "lugar": "torre-de-korin",
+      "alvo": {
+        "nome": "Yajirobe",
+        "obra": "Dragonball"
+      },
+      "texto": [
+        "Na floresta ao pé da Torre de Korin, um samurai baixinho e gordo assa um peixe enorme na fogueira: {alvo}. Ele nem olha para o grupo.",
+        "Do céu, desce outro demônio de asas, maior que o da ilha, farejando o ar.",
+        {
+          "fala": "alvo",
+          "texto": "Se vieram pelo meu peixe, podem voltar. Se vieram por causa daquele bicho, fiquem longe da minha fogueira."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar o demônio",
+          "resultado": {
+            "texto": [
+              "O demônio pousa entre o grupo e a fogueira."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "nome": "Cymbal",
+                      "tier": "dr - 1",
+                      "acoes": [
+                        "furia-selvagem"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "O demônio cai no meio da clareira. {alvo} levanta os olhos do peixe pela primeira vez.",
+                      {
+                        "fala": "alvo",
+                        "texto": "Nada mal. Querem subir a torre? O gato lá de cima gosta de gente teimosa."
+                      }
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "rei-demonio",
+                          "valor": 2
+                        }
+                      },
+                      {
+                        "afinidade": 10
+                      },
+                      {
+                        "xp": 14
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O demônio derruba o grupo e sobe, procurando outra presa. {alvo} continua comendo."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Oferecer comida a {alvo} em troca de ajuda",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Dois pacotes de comida depois, {alvo} se levanta, limpa a boca, e corta o demônio com um golpe só, sem nem largar o peixe.",
+              {
+                "fala": "alvo",
+                "texto": "Pronto. A torre é por ali. O gato lá em cima tem uma água que deixa a gente mais forte, dizem."
+              }
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "rei-demonio",
+                  "valor": 2
+                }
+              },
+              {
+                "afinidade": 20
+              },
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} aceita a comida e não ajuda em nada. O demônio passa por cima do grupo e some na floresta."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 5
+              },
+              {
+                "dano": 10
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Esconder-se na mata até o demônio passar",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "O demônio fareja, rosna e passa direto pelo grupo, até a fogueira. Pelo barulho, {alvo} não gostou nada da visita, e o demônio não volta. O caminho até a torre fica livre."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "rei-demonio",
+                  "valor": 2
+                }
+              },
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um galho estala. O grupo foge mata adentro, e perde o caminho da torre até o fim do dia."
+            ],
+            "efeitos": [
+              {
+                "dano": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "agua-sagrada",
+      "titulo": "A Água Sagrada",
+      "capitulo": true,
+      "lugar": "torre-de-korin",
+      "alvo": {
+        "nome": "Korin",
+        "obra": "Dragonball"
+      },
+      "texto": [
+        "No alto da torre, acima das nuvens, um gato branco de bengala segura um vaso pequeno: {alvo}, o guardião da torre.",
+        {
+          "fala": "alvo",
+          "texto": "Querem a Água Sagrada? É só tirar o vaso da minha mão. Já tentaram muitos. Vocês têm o tempo que quiserem."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Tentar tirar o vaso de {alvo}",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": "dr + 1"
+          },
+          "sucesso": {
+            "texto": [
+              "Dias de tentativa. Um dia, a mão alcança o vaso antes de {alvo} sair do lugar. A água tem gosto de água.",
+              {
+                "fala": "alvo",
+                "texto": "Não tem nada de sagrado aí. A força veio da caçada. Vocês agora são outros."
+              }
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "rei-demonio",
+                  "valor": 3
+                }
+              },
+              {
+                "afinidade": 10
+              },
+              {
+                "xp": 30
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} desvia sem esforço, rindo. Amanhã tem mais."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Estudar como {alvo} se move",
+          "teste": {
+            "tipo": "combate",
+            "dificuldade": "alvo.tier"
+          },
+          "sucesso": {
+            "texto": [
+              "Em vez de correr atrás, o grupo assiste. No terceiro dia, vê o padrão: {alvo} sempre desvia pela esquerda. Na quarta tentativa, o vaso troca de mão.",
+              {
+                "fala": "alvo",
+                "texto": "Esperto. A água é água comum. O que valeu foi isso aí que vocês fizeram."
+              }
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "rei-demonio",
+                  "valor": 3
+                }
+              },
+              {
+                "afinidade": 10
+              },
+              {
+                "xp": 30
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O padrão some assim que alguém acha que viu. {alvo} boceja."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ler os movimentos de {alvo} pelo treino",
+          "quando": {
+            "tem": "talents/martial-talent"
+          },
+          "dica": "Martial Talent",
+          "resultado": {
+            "texto": [
+              "Quem treinou artes marciais sabe que todo mestre tem um hábito. Em duas tardes, o vaso troca de mão.",
+              {
+                "fala": "alvo",
+                "texto": "Hum. Faz tempo que alguém não me pega tão rápido. A água é água. A força é sua."
+              }
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "rei-demonio",
+                  "valor": 3
+                }
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "xp": 30
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "castelo-do-rei",
+      "titulo": "O castelo do rei",
+      "capitulo": true,
+      "lugar": "capital-central",
+      "alvo": {
+        "nome": "Drum",
+        "obra": "Dragonball"
+      },
+      "texto": [
+        "A Capital Central está em silêncio. Nas janelas, gente escondida; no castelo, a bandeira do Rei Demônio no lugar da do rei.",
+        "No portão, de braços cruzados, um demônio enorme, de pele roxa: {alvo}."
+      ],
+      "escolhas": [
+        {
+          "texto": "Abrir caminho por {alvo}",
+          "resultado": {
+            "texto": [
+              "{alvo} descruza os braços."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-selvagem"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "{alvo} cai de costas no portão, que se abre com o peso dele. Lá dentro, uma escadaria leva à sala do trono."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "rei-demonio",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "reino",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "xp": 16
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo}, e o portão fica sem guarda. Lá dentro, uma escadaria leva à sala do trono."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "rei-demonio",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "xp": 16
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} joga o grupo de volta para a avenida. O portão continua fechado."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Entrar pelos jardins enquanto {alvo} vigia o portão",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 6
+          },
+          "sucesso": {
+            "texto": [
+              "Muro, jardim, cozinha, escada de serviço. {alvo} nunca vira a cabeça. O grupo chega à porta da sala do trono."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "rei-demonio",
+                  "valor": 4
+                }
+              },
+              {
+                "xp": 14
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um cachorro do jardim late. O grupo volta para a avenida antes que {alvo} chegue."
+            ],
+            "efeitos": []
+          }
+        },
+        {
+          "texto": "Tirar os moradores do caminho primeiro",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Casa por casa, a avenida do castelo esvazia. Quando {alvo} percebe, não há mais ninguém para usar de escudo, e um guarda do rei mostra ao grupo a passagem dos fundos."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "rei-demonio",
+                  "valor": 4
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "reino",
+                  "valor": 8
+                }
+              },
+              {
+                "xp": 14
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Os moradores têm medo demais para sair de casa. Amanhã, talvez."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rei-demonio",
+      "titulo": "O Rei Demônio",
+      "capitulo": true,
+      "lugar": "capital-central",
+      "alvo": {
+        "nome": "Piccolo (Maou)",
+        "obra": "Dragonball"
+      },
+      "texto": [
+        "No trono do Rei do Mundo, um velho demônio de pele verde e antenas na testa: o Rei Demônio Piccolo. Ele sorri como quem já ganhou.",
+        {
+          "fala": "Rei Demônio Piccolo",
+          "texto": "Vieram me tirar do trono? Então venham. Faz trezentos anos que ninguém tenta."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar contra o Rei Demônio",
+          "resultado": {
+            "texto": [
+              "O chão da sala do trono racha sob os pés dele."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "letal": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-elemental",
+                        "golpe-fatal"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "O último golpe atravessa a guarda do Rei Demônio. Ele cai do trono, e, antes do fim, cospe alguma coisa pela janela, longe, sobre os telhados da capital."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "rei-demonio",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "creditos": "dr*5"
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "reino",
+                          "valor": 10
+                        }
+                      },
+                      {
+                        "xp": 30
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo} no meio de um grito. O demônio mais temido do mundo encolhe, preso, e a capital inteira ouve o silêncio."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "rei-demonio",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "reino",
+                          "valor": 6
+                        }
+                      },
+                      {
+                        "xp": 30
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O Rei Demônio ri do trono. O grupo é jogado pela janela, para a avenida lá embaixo. Ainda dá para voltar."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Mafuba: prender o demônio num pote",
+          "teste": {
+            "tipo": "mistico",
+            "dificuldade": "dr + 1"
+          },
+          "sucesso": {
+            "texto": [
+              "A técnica antiga puxa o Rei Demônio num redemoinho de vento para dentro de um pote de arroz, e a tampa fecha. O preço é o fôlego de todos: o grupo cai de joelhos.",
+              "Antes de sumir no pote, ele ainda consegue cuspir alguma coisa pela janela, longe, sobre os telhados."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "rei-demonio",
+                  "valor": 5
+                }
+              },
+              {
+                "dano": 30
+              },
+              {
+                "reputacao": {
+                  "faccao": "reino",
+                  "valor": 8
+                }
+              },
+              {
+                "xp": 25
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O vento da técnica erra o pote, e o Rei Demônio ri enquanto o grupo tenta respirar."
+            ],
+            "efeitos": [
+              {
+                "dano": 30
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Recuar e voltar mais forte",
+          "resultado": {
+            "texto": [
+              "O grupo desce a escadaria. O Rei Demônio não persegue: ele tem certeza de que eles voltam."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "feira-de-capsulas",
+      "titulo": "Feira de cápsulas",
+      "lugar": "capital-do-oeste",
+      "quando": {
+        "evento": "feira-de-capsulas"
+      },
+      "peso": 40,
+      "intervalo": 6,
+      "texto": [
+        "Na praça da Capital do Oeste, a Corporação Cápsula montou um palco: casas que cabem no bolso, motos que viram cápsula, uma geladeira que voa.",
+        "Meio mundo veio ver, e a outra metade veio vender comida para quem veio ver."
+      ],
+      "escolhas": [
+        {
+          "texto": "Assistir às demonstrações",
+          "resultado": {
+            "texto": [
+              "Uma casa inteira sai de uma cápsula do tamanho de uma bala, e o público aplaude como se fosse mágica. Talvez seja."
+            ],
+            "efeitos": [
+              {
+                "curar": 20
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar a equipe com um modelo que travou",
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Um fio solto, uma mola fora do lugar. O modelo abre no palco, na hora certa, e a equipe da Corporação Cápsula anota o nome de {contractor}."
+            ],
+            "efeitos": [
+              {
+                "reputacao": {
+                  "faccao": "corporacao-capsula",
+                  "valor": 6
+                }
+              },
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O modelo abre do lado errado e derruba um toldo. A plateia acha que era parte do show."
+            ],
+            "efeitos": [
+              {
+                "reputacao": {
+                  "faccao": "corporacao-capsula",
+                  "valor": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Mostrar a engenharia de {contractor} à equipe",
+          "quando": {
+            "tem": "talents/engineering-talent"
+          },
+          "dica": "Engineering Talent",
+          "resultado": {
+            "texto": [
+              "Dez minutos de conversa com os engenheiros e um rascunho num guardanapo. Eles ficam com o guardanapo, e com o nome de {contractor}."
+            ],
+            "efeitos": [
+              {
+                "reputacao": {
+                  "faccao": "corporacao-capsula",
+                  "valor": 10
+                }
+              },
+              {
+                "xp": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "treino-da-tartaruga",
+      "titulo": "O treino da tartaruga",
+      "lugar": "kame-house",
+      "peso": 8,
+      "intervalo": 5,
+      "alvo": {
+        "nome": "Muten Rōshi",
+        "obra": "Dragonball"
+      },
+      "texto": [
+        "Na areia da Kame House, {alvo}, o velho mestre de óculos escuros e casco de tartaruga nas costas, olha o grupo de cima a baixo.",
+        {
+          "fala": "alvo",
+          "texto": "Querem treinar? Primeiro, entreguem o leite. Todas as casas da ilha. Correndo. Com isto nas costas."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entregar o leite com um casco de tartaruga nas costas",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Uma manhã inteira correndo com vinte quilos nas costas. No fim, {alvo} acena com a cabeça, e isso vale mais que um elogio."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 10
+              },
+              {
+                "reputacao": {
+                  "faccao": "escola-da-tartaruga",
+                  "valor": 3
+                }
+              },
+              {
+                "xp": 14
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Metade do leite chega. A outra metade, o grupo bebeu no caminho. {alvo} ri."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 4
+              },
+              {
+                "xp": 6
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir uma demonstração do Kamehameha",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "{alvo} suspira, tira os óculos, junta as mãos. Uma onda de luz azul atravessa o mar e abre um buraco nas nuvens.",
+              {
+                "fala": "alvo",
+                "texto": "Cinquenta anos de treino. Querem tentar? Comecem pelo leite."
+              }
+            ],
+            "efeitos": [
+              {
+                "afinidade": 12
+              },
+              {
+                "xp": 6
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} finge que não ouviu e volta a ler o jornal."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "audiencia-com-o-rei",
+      "titulo": "Audiência com o rei",
+      "lugar": "capital-central",
+      "unica": true,
+      "peso": 20,
+      "quando": {
+        "flag": {
+          "nome": "rei-demonio",
+          "min": 5
+        }
+      },
+      "alvo": {
+        "nome": "King Furry",
+        "obra": "Dragonball"
+      },
+      "texto": [
+        "O castelo da Capital Central tem a bandeira certa de novo. {alvo}, o Rei do Mundo, recebe o grupo na sala do trono que ainda tem rachaduras no chão.",
+        {
+          "fala": "alvo",
+          "texto": "O mundo deve muito a vocês. Peçam o que quiserem, dentro do que um rei pode dar."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar a recompensa do rei",
+          "resultado": {
+            "texto": [
+              "Um baú de zenis, uma medalha e uma carta com o selo real que abre qualquer porta do reino."
+            ],
+            "efeitos": [
+              {
+                "creditos": "dr*3"
+              },
+              {
+                "reputacao": {
+                  "faccao": "reino",
+                  "valor": 5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir que o dinheiro vá para reconstruir a capital",
+          "resultado": {
+            "texto": [
+              "{alvo} fica em silêncio um instante, depois manda tocar os sinos. A capital inteira fica sabendo quem pediu."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 15
+              },
+              {
+                "reputacao": {
+                  "faccao": "reino",
+                  "valor": 15
+                }
+              }
             ]
           }
         }

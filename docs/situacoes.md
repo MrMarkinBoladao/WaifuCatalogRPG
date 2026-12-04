@@ -103,7 +103,7 @@ Valor = base + bônus (Talents, opções, tags). Chance = 50% + 15% × (valor �
 **Dificuldades de referência:**
 
 - Testes de base 3: **3** fácil, **4** normal, **5** difícil, **6** muito difícil. Sem Talent, 4 dá 35%; com o Talent certo (+2), 65%.
-- Testes de base tier: **`dr - 1`** fácil, **`dr`** normal, **`dr + 1`** difícil. Um séquito de tier igual ao DR passa em `dr` metade das vezes.
+- Testes de base tier: **`dr - 1`** fácil, **`dr`** normal, **`dr + 1`** difícil. Um séquito de tier igual ao DR passa em `dr` metade das vezes. Físico, combate, místico e exploração são de base tier: a dificuldade é sempre uma expressão com `dr` ou `alvo.tier`, nunca um número fixo (o validador recusa), porque o mesmo número é fácil demais num mundo de DR 9 e impossível num de DR 2.
 - Contra um personagem: `alvo.tier`, ou uma fração (`2 + alvo.tier/3`) em testes sociais.
 
 ## Efeitos
@@ -171,7 +171,7 @@ O personagem da cena: aparece num cartão com tier, poderes e afinidade, e serve
 
 | Forma | O que sorteia |
 |---|---|
-| `{ "banco": { "tierMin": "dr-3", "tierMax": "dr+1", "tag": "ps" } }` | Uma **pessoa** da obra do mundo atual, nessa faixa de tier (e com a tag, se pedir). Criaturas e quem está fora dos encontros ficam de fora ([`mundos.md`](mundos.md#personagens)). |
+| `{ "banco": { "tierMin": "dr-3", "tierMax": "dr+1", "tag": "ps" } }` | Uma **pessoa** da obra do mundo atual, nessa faixa de tier (e com a tag, se pedir). Criaturas e quem está fora dos encontros ficam de fora ([`mundos.md`](mundos.md#personagens)); num mapa com [elenco da época](mundos.md#elenco-da-época), só o elenco. |
 | `{ "banco": { …, "grupo": "huntsmen" } }` | Só quem é do grupo, no mapa do mundo. Use quando a cena supõe um papel. |
 | `{ "banco": { …, "sub": "Pro Heroes" } }` | Só quem tem esse sub-grupo no banco. |
 | `{ "banco": { …, "tipo": "criatura" } }` | Só criaturas (Grimm, bijuus, dragões). `"qualquer"` mistura os dois. |

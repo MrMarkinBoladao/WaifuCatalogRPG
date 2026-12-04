@@ -78,6 +78,20 @@ O banco não diz quem é pessoa e quem é bicho, nem quem é herói ou vilão. O
 
 **Regra:** toda cena com alvo sorteado do banco supõe alguma coisa sobre quem aparece. Se supõe um papel, use `grupo` ou `sub`; se supõe uma pessoa, o padrão já garante.
 
+### Elenco da época
+
+Num mundo com várias épocas no banco (Dragonball traz da Classic Adventure ao Super, e outros universos), a lista do que **não** aparece ficaria enorme. O elenco diz o contrário: quem **pode** aparecer, naquela condição do mundo.
+
+```json
+"elencoDaEpoca": [
+  { "condicao": "Classic", "nomes": ["Bulma", "Muten Rōshi", "Krillin", "Tambourine"] }
+]
+```
+
+- Vale o primeiro item cuja `condicao` está contida na condição do mundo (sem `condicao`, vale sempre). Fora dele, só `foraDosEncontros` e companhia.
+- Só quem está no elenco é sorteado (encontros, lutas com gente do banco, recompensa de missão). A cena que pede alguém pelo nome passa.
+- O validador confere os nomes no banco.
+
 ### Rotinas
 
 Quem mora no mundo tem lugar certo a cada hora. A rotina diz onde a pessoa costuma estar de manhã, à tarde e à noite:

@@ -309,7 +309,7 @@
       "escolhas": [
         {
           "texto": "Trocar histórias de magia",
-          "teste": { "tipo": "mistico", "dificuldade": 5 },
+          "teste": { "tipo": "mistico", "dificuldade": "alvo.tier - 1" },
           "sucesso": { "texto": ["{alvo} anota tudo num caderno surrado e jura que vai \"pegar emprestado\" uma ideia ou duas."], "efeitos": [{ "afinidade": 20 }, { "xp": 8 }] },
           "falha": { "texto": ["{alvo} ri da teoria do grupo. Com carinho, mas ri."], "efeitos": [{ "afinidade": 8 }] }
         },
@@ -484,7 +484,7 @@
           "texto": "Ajudar a vila a tirar a neve",
           "teste": {
             "tipo": "fisico",
-            "dificuldade": 3
+            "dificuldade": "dr - 2"
           },
           "sucesso": {
             "texto": [
@@ -797,7 +797,7 @@
           "texto": "Propor uma troca: ajuda com a pesquisa dela",
           "teste": {
             "tipo": "mistico",
-            "dificuldade": 5
+            "dificuldade": "dr"
           },
           "sucesso": {
             "texto": [
@@ -1306,7 +1306,7 @@
           "texto": "Treinar espada com {alvo}",
           "teste": {
             "tipo": "combate",
-            "dificuldade": 6
+            "dificuldade": "dr + 1"
           },
           "sucesso": {
             "texto": [
@@ -1339,7 +1339,7 @@
           "texto": "Ajudar com o jardim",
           "teste": {
             "tipo": "exploracao",
-            "dificuldade": 4
+            "dificuldade": "dr - 1"
           },
           "sucesso": {
             "texto": [

@@ -65,12 +65,103 @@
         "mercado",
         "treino"
       ]
+    },
+    {
+      "id": "capital-central",
+      "nome": "Capital Central",
+      "descricao": "A cidade do Rei do Mundo: avenidas largas, prédios redondos de cápsula e, no centro, o castelo do rei.",
+      "tags": [
+        "cidade",
+        "mercado",
+        "lei",
+        "tecnologia"
+      ],
+      "calmo": "Carros voadores, vendedores de rua e guardas na frente do castelo. A Capital Central segue a vida {periodo}."
     }
   ],
   "personagens": {
     "padroesDeCriaturas": [
       "Shenron"
-    ]
+    ],
+    "elencoDaEpoca": [
+      {
+        "condicao": "Classic",
+        "nomes": [
+          "Son Goku",
+          "Bulma",
+          "Dr. Briefs",
+          "Chi-Chi",
+          "Ox-King/Gyū Maō",
+          "Launch",
+          "Mai",
+          "Yamcha",
+          "Pu'ar/Pūaru",
+          "Muten Rōshi",
+          "Krillin",
+          "Mercenary Tao (Tao Pai Pai)",
+          "Master Shen",
+          "Tenshinhan",
+          "Chiaotzu",
+          "Uranai Baba",
+          "Korin",
+          "Yajirobe",
+          "Ran-Fan/Ran Fuan",
+          "Nam",
+          "General Blue",
+          "Colonel Violet",
+          "Suno",
+          "Android 8",
+          "Annin",
+          "King Furry",
+          "Tambourine",
+          "Cymbal",
+          "Drum",
+          "Piccolo (Maou)",
+          "Piccolo (Kami)"
+        ]
+      }
+    ],
+    "rotinas": {
+      "Muten Rōshi": {
+        "manha": "kame-house",
+        "tarde": "kame-house",
+        "noite": "kame-house"
+      },
+      "Launch": {
+        "manha": "kame-house",
+        "tarde": "kame-house",
+        "noite": "kame-house"
+      },
+      "Bulma": {
+        "manha": "capital-do-oeste",
+        "tarde": "capital-do-oeste",
+        "noite": "capital-do-oeste"
+      },
+      "Dr. Briefs": {
+        "manha": "capital-do-oeste",
+        "tarde": "capital-do-oeste",
+        "noite": "capital-do-oeste"
+      },
+      "Korin": {
+        "manha": "torre-de-korin",
+        "tarde": "torre-de-korin",
+        "noite": "torre-de-korin"
+      },
+      "Yajirobe": {
+        "tarde": "torre-de-korin",
+        "noite": "torre-de-korin"
+      },
+      "King Furry": {
+        "manha": "capital-central",
+        "tarde": "capital-central",
+        "noite": "capital-central"
+      },
+      "Suno": {
+        "manha": "vila-das-montanhas",
+        "tarde": "vila-das-montanhas",
+        "noite": "vila-das-montanhas"
+      }
+    }
   },
   "inimigos": {
     "capanga": {
@@ -115,7 +206,65 @@
   },
   "faccoes": {
     "red-ribbon": {
-      "nome": "Exército Red Ribbon"
+      "nome": "Exército Red Ribbon",
+      "nomes": [
+        "General Blue",
+        "Colonel Violet",
+        "Mercenary Tao (Tao Pai Pai)",
+        "Android 8"
+      ]
+    },
+    "escola-da-tartaruga": {
+      "nome": "Escola da Tartaruga",
+      "nomes": [
+        "Muten Rōshi",
+        "Krillin",
+        "Son Goku",
+        "Yamcha"
+      ],
+      "rivais": [
+        "escola-do-grou"
+      ]
+    },
+    "escola-do-grou": {
+      "nome": "Escola do Grou",
+      "nomes": [
+        "Master Shen",
+        "Tenshinhan",
+        "Chiaotzu",
+        "Mercenary Tao (Tao Pai Pai)"
+      ],
+      "rivais": [
+        "escola-da-tartaruga"
+      ]
+    },
+    "corporacao-capsula": {
+      "nome": "Corporação Cápsula",
+      "nomes": [
+        "Bulma",
+        "Dr. Briefs"
+      ]
+    },
+    "rei-demonio": {
+      "nome": "Exército do Rei Demônio",
+      "nomes": [
+        "Piccolo (Maou)",
+        "Tambourine",
+        "Cymbal",
+        "Drum"
+      ],
+      "rivais": [
+        "reino"
+      ]
+    },
+    "reino": {
+      "nome": "O Reino do Rei do Mundo",
+      "nomes": [
+        "King Furry"
+      ],
+      "rivais": [
+        "rei-demonio"
+      ]
     }
   },
   "campanhas": [
@@ -216,6 +365,109 @@
         }
       ],
       "fim": "Desejo feito, torneio jogado, Red Ribbon em fuga. As esferas viraram pedra e vão levar um ano para voltar — e o mundo, por enquanto, é dos lutadores."
+    },
+    {
+      "id": "rei-demonio",
+      "titulo": "O Rei Demônio Piccolo",
+      "depoisDeDias": 10,
+      "quando": {
+        "todas": [
+          {
+            "condicaoDoMundo": "Classic"
+          },
+          {
+            "flag": {
+              "nome": "campeao-do-torneio",
+              "min": 1
+            }
+          }
+        ]
+      },
+      "capitulos": [
+        {
+          "titulo": "O demônio que caça lutadores",
+          "objetivo": "Lutadores do torneio estão sendo mortos, um por um, e ao lado de cada corpo fica um papel com o ideograma de demônio. Vá à Ilha Papaya, à noite, quando o estádio esvazia.",
+          "lugar": "ilha-papaya",
+          "periodo": "noite",
+          "situacoes": [
+            "obras/dragonball/caca-aos-lutadores"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "rei-demonio",
+              "min": 1
+            }
+          }
+        },
+        {
+          "titulo": "A Terra Sagrada de Karin",
+          "objetivo": "O demônio era só um mensageiro. Quem o mandou caça quem sabe lutar, e a floresta em volta da Torre de Korin é o próximo alvo. Vá até lá.",
+          "lugar": "torre-de-korin",
+          "situacoes": [
+            "obras/dragonball/terra-sagrada"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "rei-demonio",
+              "min": 2
+            }
+          }
+        },
+        {
+          "titulo": "A Água Sagrada",
+          "objetivo": "No alto da torre, Korin guarda uma água que desperta a força escondida de quem a bebe. Contra o Rei Demônio, é preciso mais do que se tem. Suba.",
+          "lugar": "torre-de-korin",
+          "situacoes": [
+            "obras/dragonball/agua-sagrada"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "rei-demonio",
+              "min": 3
+            }
+          }
+        },
+        {
+          "titulo": "O castelo do rei",
+          "objetivo": "O Rei Demônio Piccolo tomou o castelo da Capital Central e se declarou rei do mundo. Vá até a capital.",
+          "lugar": "capital-central",
+          "situacoes": [
+            "obras/dragonball/castelo-do-rei"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "rei-demonio",
+              "min": 4
+            }
+          }
+        },
+        {
+          "titulo": "O Rei Demônio",
+          "objetivo": "No trono, o Rei Demônio Piccolo espera quem tiver coragem de subir. Termine com isso.",
+          "lugar": "capital-central",
+          "situacoes": [
+            "obras/dragonball/rei-demonio"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "rei-demonio",
+              "min": 5
+            }
+          }
+        }
+      ],
+      "fim": "O Rei Demônio cai, e o mundo respira de novo. Só que, antes do fim, ele cuspiu um ovo para longe, e ninguém viu onde caiu. Em alguns anos, alguém com o rosto dele vai aparecer num torneio. Por enquanto, o rei volta ao castelo, e as escolas de luta voltam a treinar."
+    }
+  ],
+  "eventos": [
+    {
+      "id": "feira-de-capsulas",
+      "nome": "Feira de cápsulas",
+      "descricao": "Domingo na Capital do Oeste: a Corporação Cápsula mostra os modelos novos na praça, e meio mundo vem ver.",
+      "dias": {
+        "semana": 7
+      },
+      "lugar": "capital-do-oeste"
     }
   ]
 }

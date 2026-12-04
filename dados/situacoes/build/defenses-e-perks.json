@@ -317,7 +317,7 @@
           "texto": "Sair correndo",
           "teste": {
             "tipo": "fisico",
-            "dificuldade": 3
+            "dificuldade": "dr - 2"
           },
           "sucesso": {
             "texto": [

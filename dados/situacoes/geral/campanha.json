@@ -41,7 +41,7 @@
       "escolhas": [
         {
           "texto": "Procurar outro caminho",
-          "teste": { "tipo": "exploracao", "dificuldade": "3 + dr/3" },
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
           "sucesso": {
             "texto": ["Leva tempo, mas o grupo junta as pontas soltas, e a história segue em frente sem {alvo}."],
             "efeitos": [{ "concluirCapitulo": true }, { "xp": 8 }]

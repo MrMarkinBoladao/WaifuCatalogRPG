@@ -664,7 +664,7 @@
           "texto": "Ajudar com o que {alvo} estiver fazendo",
           "teste": {
             "tipo": "exploracao",
-            "dificuldade": "2 + alvo.tier/3"
+            "dificuldade": "alvo.tier - 1"
           },
           "sucesso": {
             "texto": [

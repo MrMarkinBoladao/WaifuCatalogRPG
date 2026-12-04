@@ -203,7 +203,7 @@
           "dica": "Martial Talent: Erza respeita quem leva a luta a sério.",
           "teste": {
             "tipo": "combate",
-            "dificuldade": 7
+            "dificuldade": "alvo.tier"
           },
           "sucesso": {
             "texto": [
@@ -1128,7 +1128,7 @@
           "texto": "Remar por conta própria",
           "teste": {
             "tipo": "fisico",
-            "dificuldade": 5
+            "dificuldade": "dr"
           },
           "sucesso": {
             "texto": [
@@ -1164,7 +1164,7 @@
           "texto": "Esperar a maré e o vento certos",
           "teste": {
             "tipo": "exploracao",
-            "dificuldade": 4
+            "dificuldade": "dr - 1"
           },
           "sucesso": {
             "texto": [
@@ -1381,7 +1381,7 @@
           "texto": "Tirar os escravos da torre antes do disparo",
           "teste": {
             "tipo": "exploracao",
-            "dificuldade": 5
+            "dificuldade": "dr"
           },
           "sucesso": {
             "texto": [
@@ -1415,7 +1415,7 @@
           "texto": "Correr para o alto antes do disparo",
           "teste": {
             "tipo": "fisico",
-            "dificuldade": 6
+            "dificuldade": "dr + 1"
           },
           "sucesso": {
             "texto": [
@@ -1627,7 +1627,7 @@
           "texto": "Quebrar o coração de cristal do R-System",
           "teste": {
             "tipo": "mistico",
-            "dificuldade": 7
+            "dificuldade": "dr + 1"
           },
           "sucesso": {
             "texto": [
@@ -1775,7 +1775,7 @@
           "texto": "Mostrar Akane a {alvo}",
           "teste": {
             "tipo": "exploracao",
-            "dificuldade": 3
+            "dificuldade": "dr - 2"
           },
           "sucesso": {
             "texto": [
@@ -1837,7 +1837,7 @@
           "texto": "Ajudar a guilda a montar um carro alegórico",
           "teste": {
             "tipo": "exploracao",
-            "dificuldade": 4
+            "dificuldade": "dr - 1"
           },
           "sucesso": {
             "texto": [
@@ -1986,7 +1986,7 @@
           "texto": "Ajudar no bar na hora do movimento",
           "teste": {
             "tipo": "fisico",
-            "dificuldade": 3
+            "dificuldade": "dr - 2"
           },
           "sucesso": {
             "texto": [

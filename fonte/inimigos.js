@@ -46,6 +46,15 @@ function noGrupo(p, mapa, grupos) {
 
 // Candidatos do banco para um filtro { tierMin, tierMax, tag, obra, nome, tipo, grupo, sub }.
 // tipo: "pessoa" (padrão), "criatura" ou "qualquer".
+// Os nomes que podem aparecer nesta condição do mundo (mundos.md#elenco-da-época), ou null.
+export function elencoDaEpoca(mapa, local) {
+  const cond = normalizarNome((local && local.condicao) || '');
+  for (const e of (mapa && mapa.personagens && mapa.personagens.elencoDaEpoca) || []) {
+    if (!e.condicao || cond.includes(normalizarNome(e.condicao))) return new Set((e.nomes || []).map(normalizarNome));
+  }
+  return null;
+}
+
 export function candidatosDoBanco(filtro, ctx, vars) {
   const obra = filtro.obra || ctx.local.mundo;
   const tierMin = filtro.tierMin != null ? valorDoTier(filtro.tierMin, vars) : 1;
@@ -68,6 +77,10 @@ export function candidatosDoBanco(filtro, ctx, vars) {
   if (fora.length || subsFora.length) {
     lista = lista.filter((p) => !fora.includes(normalizarNome(p.nome)) && !subsFora.includes(normalizarNome(p.sub || '')));
   }
+  // Elenco da época: num mundo cuja condição tem elenco (Dragonball na Classic Adventure), só
+  // essas pessoas cruzam o caminho do grupo. Quem a cena pede pelo nome passa.
+  const elenco = elencoDaEpoca(ctx.mapa, ctx.local);
+  if (elenco && !filtro.nome) lista = lista.filter((p) => elenco.has(normalizarNome(p.nome)));
   if (filtro.tag) {
     const tags = Array.isArray(filtro.tag) ? filtro.tag : [filtro.tag];
     lista = lista.filter((p) => tags.some((t) => p.tags.includes(t)));

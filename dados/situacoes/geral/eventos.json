@@ -17,7 +17,7 @@
       "escolhas": [
         {
           "texto": "Entrar na briga do salão",
-          "teste": { "tipo": "fisico", "dificuldade": 4 },
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
           "sucesso": {
             "texto": ["Duas mesas quebradas depois, o grupo ainda está de pé, e a guilda inteira aplaude do jeito que só a Fairy Tail aplaude: jogando mais coisa."],
             "efeitos": [{ "reputacao": { "faccao": "fairy-tail", "valor": 6 } }, { "afinidade": 6 }, { "xp": 4 }]
@@ -88,7 +88,7 @@
         },
         {
           "texto": "Tentar a sorte no tiro ao alvo",
-          "teste": { "tipo": "combate", "dificuldade": 3 },
+          "teste": { "tipo": "combate", "dificuldade": "dr - 2" },
           "sucesso": {
             "texto": ["Três acertos seguidos. O dono da barraca entrega o prêmio de cara fechada, e o app da Company compra o prêmio por uma ninharia."],
             "efeitos": [{ "creditos": "dr" }]
@@ -134,7 +134,7 @@
         },
         {
           "texto": "Aceitar a disputa de queda de braço",
-          "teste": { "tipo": "fisico", "dificuldade": 4 },
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
           "sucesso": {
             "texto": ["A mesa racha, o adversário cai, e a guilda inteira grita o nome de {contractor}."],
             "efeitos": [{ "reputacao": { "faccao": "aventureiros", "valor": 5 } }, { "xp": 4 }]
@@ -173,7 +173,7 @@
         },
         {
           "texto": "Ajudar a patrulhar a feira",
-          "teste": { "tipo": "exploracao", "dificuldade": 4 },
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
           "sucesso": {
             "texto": ["O grupo pega um batedor de carteiras e afasta uma confusão antes que vire notícia. Os Huntsmen de serviço anotam o nome do grupo."],
             "efeitos": [{ "reputacao": { "faccao": "huntsmen", "valor": 6 } }, { "xp": 3 }]

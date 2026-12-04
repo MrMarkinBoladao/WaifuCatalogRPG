@@ -122,7 +122,7 @@
           "texto": "Pegar repolhos",
           "teste": {
             "tipo": "fisico",
-            "dificuldade": 4
+            "dificuldade": "dr - 1"
           },
           "sucesso": {
             "texto": [
@@ -219,7 +219,7 @@
           "texto": "Dar nota à explosão",
           "teste": {
             "tipo": "mistico",
-            "dificuldade": 4
+            "dificuldade": "dr - 1"
           },
           "sucesso": {
             "texto": [

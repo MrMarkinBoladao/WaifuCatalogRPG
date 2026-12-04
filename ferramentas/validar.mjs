@@ -29,7 +29,7 @@ const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7'];
 const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa'];
 // Vocabulário das tags de lugar (docs/mundos.md#tags-de-lugar).
 export const TAGS_DE_LUGAR = ['cidade', 'povoado', 'mercado', 'taverna', 'lei', 'tecnologia', 'seguro', 'estrada', 'ermo', 'floresta', 'montanha', 'agua', 'ruinas', 'ceu-aberto', 'academia', 'treino', 'guilda', 'templo', 'sobrenatural', 'subterraneo', 'grimm', 'casa'];
-const CHAVES_DE_PERSONAGENS = ['criaturas', 'subsDeCriaturas', 'padroesDeCriaturas', 'foraDosEncontros', 'subsForaDosEncontros', 'grupos', 'rotinas'];
+const CHAVES_DE_PERSONAGENS = ['criaturas', 'subsDeCriaturas', 'padroesDeCriaturas', 'foraDosEncontros', 'subsForaDosEncontros', 'grupos', 'rotinas', 'elencoDaEpoca'];
 const CHAVES_DE_BANCO = ['tierMin', 'tierMax', 'tag', 'obra', 'nome', 'tipo', 'grupo', 'sub', 'rotina'];
 
 export function validar(dados) {
@@ -242,6 +242,10 @@ export function validar(dados) {
     const nomes = (pers.criaturas || []).concat(pers.foraDosEncontros || [], ...Object.values(pers.grupos || {}));
     for (const n of nomes) if (m.obra && !acharNoBanco(dados, n, m.obra)) avisos.push(onde + ': "' + n + '" não está no banco.');
     // Rotinas: pessoa do banco, período válido e lugar do mapa.
+    for (const e of pers.elencoDaEpoca || []) {
+      if (!Array.isArray(e.nomes) || !e.nomes.length) erros.push(onde + ' › elencoDaEpoca: sem nomes.');
+      for (const n of e.nomes || []) if (!acharNoBanco(dados, n, m.obra)) erros.push(onde + ' › elencoDaEpoca: "' + n + '" não está no banco.');
+    }
     for (const [n, r] of Object.entries(pers.rotinas || {})) {
       if (!acharNoBanco(dados, n, m.obra)) erros.push(onde + ' › rotina: "' + n + '" não está no banco.');
       for (const [per, l] of Object.entries(r)) {
@@ -363,6 +367,10 @@ export function validar(dados) {
       condicao(oe, e.quando);
       if (e.teste) {
         if (!TIPOS_DE_TESTE[e.teste.tipo]) erros.push(oe + ': tipo de teste desconhecido "' + e.teste.tipo + '".');
+        // Teste de base tier com número fixo fica fácil demais num DR alto e impossível num baixo.
+        if (TIPOS_DE_TESTE[e.teste.tipo] && TIPOS_DE_TESTE[e.teste.tipo].base === 'tier' && typeof e.teste.dificuldade === 'number') {
+          erros.push(oe + ': teste de ' + e.teste.tipo + ' usa a escala de tier; escreva a dificuldade com dr ou alvo.tier ("dr - 1", "dr", "alvo.tier"), não um número fixo.');
+        }
         expr(oe + ' (dificuldade)', e.teste.dificuldade);
         if (!e.sucesso && !e.falha) erros.push(oe + ': teste sem `sucesso` nem `falha`.');
         if (e.resultado) erros.push(oe + ': com teste, use `sucesso` e `falha`, não `resultado`.');
