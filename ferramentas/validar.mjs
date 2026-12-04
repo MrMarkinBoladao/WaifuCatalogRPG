@@ -122,7 +122,9 @@ export function validar(dados) {
       if (k === 'companion' && typeof v === 'object') {
         for (const kk of Object.keys(v)) if (!CHAVES_DE_PESSOA.includes(kk)) erros.push(onde + ': filtro de companion desconhecido "' + kk + '".');
         if (v.tag) sigla(onde, v.tag);
+        for (const n of v.nome ? (Array.isArray(v.nome) ? v.nome : [v.nome]) : []) if (!acharNoBanco(dados, n, v.obra)) avisos.push(onde + ': companion "' + n + '" não está no banco.');
       }
+      if (k === 'naBuild') for (const n of Array.isArray(v) ? v : [v]) if (typeof n !== 'string' || !acharNoBanco(dados, n)) erros.push(onde + ': naBuild pede o nome de alguém do banco ("' + n + '").');
       if (k === 'evento') for (const id of Array.isArray(v) ? v : [v]) if (!todosOsEventos.has(id)) erros.push(onde + ': evento desconhecido "' + id + '".');
       if (k === 'reputacao' && !todasAsFaccoes.has(v.faccao)) erros.push(onde + ': facção desconhecida "' + v.faccao + '".');
       if (k === 'missaoAtiva' || k === 'missaoConcluida') for (const id of Array.isArray(v) ? v : [v]) if (!idsMissao.has(id)) erros.push(onde + ': missão desconhecida "' + id + '".');

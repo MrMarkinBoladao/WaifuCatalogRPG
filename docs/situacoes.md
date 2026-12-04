@@ -209,6 +209,7 @@ Várias chaves no mesmo objeto valem todas juntas. Lista de valores numa chave c
 | `missaoAtiva`, `missaoConcluida` | `"caca-de-prestigio"` | Missão desse modelo em andamento ou concluída. |
 | `companion` | `{ "tag": "ps", "tierMin": 6, "min": 1 }` | Há companions no séquito com o filtro (o contractor fica de fora). |
 | `membros` | `{ "min": 3 }` | Tamanho do séquito, com o contractor. |
+| `naBuild` | `"Erza Scarlet"` ou lista | A pessoa está na build, em qualquer estado (no séquito, vendida, morta). Com `companion`, separa quem viaja com o grupo de quem saiu da história. |
 | `tag` | `"dg"` | Alguém do séquito tem a tag. |
 | `tierContractor` | `{ "min": 5 }` | Tier do contractor. |
 | `corpoDaObra` | `true` | O contractor está num corpo (Possess, Substitute) que é da obra deste mundo. Toda cena para Possess ou Substitute tem de dizer isso (o validador cobra): ninguém em Gensokyo reconhece um corpo de outra obra. |

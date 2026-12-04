@@ -1,5 +1,5 @@
 {
-  "_sobre": "Fiore, no começo do cânone (X777, antes da Ilha Tenrou). Magnolia e a guilda Fairy Tail.",
+  "_sobre": "Fiore, no começo do cânone (X784, antes da Ilha Tenrou). Magnolia, a guilda Fairy Tail e o caminho até a Torre do Paraíso.",
   "id": "fairy-tail",
   "obra": "Fairy Tail",
   "lugares": [
@@ -55,6 +55,35 @@
         "ermo",
         "ceu-aberto"
       ]
+    },
+    {
+      "id": "akane",
+      "nome": "Akane",
+      "descricao": "Um balneário de hotéis e cassino à beira-mar, a um dia de trem de Magnolia, onde os magos de Fiore gastam a recompensa.",
+      "tags": [
+        "cidade",
+        "mercado",
+        "taverna",
+        "agua"
+      ],
+      "calmo": "Ondas, música do cassino e turistas queimados de sol. Akane não tem pressa {periodo}."
+    },
+    {
+      "id": "torre-do-paraiso",
+      "nome": "Torre do Paraíso",
+      "descricao": "No meio do mar, a oeste de Akane, a torre de pedra e lacrima que escravos ergueram durante anos, ou o que sobrou dela.",
+      "tags": [
+        "ruinas",
+        "agua",
+        "sobrenatural"
+      ],
+      "quando": {
+        "flag": {
+          "nome": "torre-do-paraiso",
+          "min": 2
+        }
+      },
+      "calmo": "O vento do mar assobia pelas frestas da torre. Lá dentro, só pedra, cristal e eco."
     }
   ],
   "personagens": {
@@ -83,7 +112,8 @@
       "Ur",
       "Mard Geer Tartaros",
       "Kyouka",
-      "Seilah"
+      "Seilah",
+      "Lisanna Strauss"
     ],
     "grupos": {
       "fairy-tail": [
@@ -109,6 +139,83 @@
         "Gildarts Clive",
         "Kinana"
       ]
+    },
+    "subsForaDosEncontros": [
+      "Edolas",
+      "Alveraz Empire",
+      "Alvarez Empire",
+      "Elentir",
+      "Earthland Guiltina",
+      "Diabolos",
+      "Avatar",
+      "Celestial Spirit"
+    ],
+    "rotinas": {
+      "Mirajane Strauss": {
+        "manha": "guilda",
+        "tarde": "guilda",
+        "noite": "guilda"
+      },
+      "Makarov Dreyar": {
+        "manha": "guilda",
+        "tarde": "guilda",
+        "noite": "guilda"
+      },
+      "Cana Alberona": {
+        "manha": "guilda",
+        "tarde": "guilda",
+        "noite": "guilda"
+      },
+      "Erza Scarlet": {
+        "manha": "guilda",
+        "tarde": "guilda",
+        "noite": "magnolia"
+      },
+      "Lucy Heartfilia": {
+        "manha": "magnolia",
+        "tarde": "guilda",
+        "noite": "magnolia"
+      },
+      "Levy McGarden": {
+        "manha": "guilda",
+        "tarde": "guilda",
+        "noite": "magnolia"
+      },
+      "Gray Fullbuster": {
+        "manha": "guilda",
+        "tarde": "guilda"
+      },
+      "Natsu Dragneel": {
+        "manha": "guilda",
+        "tarde": "guilda"
+      },
+      "Elfman Strauss": {
+        "manha": "guilda",
+        "tarde": "guilda"
+      },
+      "Laxus Dreyar": {
+        "tarde": "guilda"
+      },
+      "Evergreen": {
+        "tarde": "guilda"
+      },
+      "Bickslow": {
+        "tarde": "guilda"
+      },
+      "Fried Justine": {
+        "tarde": "guilda"
+      },
+      "Kinana": {
+        "manha": "guilda",
+        "tarde": "guilda"
+      },
+      "Max Alors": {
+        "manha": "guilda",
+        "tarde": "guilda"
+      },
+      "Laki Olietta": {
+        "tarde": "guilda"
+      }
     }
   },
   "inimigos": {
@@ -185,6 +292,16 @@
         "semana": 6
       },
       "lugar": "guilda"
+    },
+    {
+      "id": "fantasia",
+      "nome": "Fantasia",
+      "descricao": "O desfile da Fairy Tail no Festival da Colheita: carros alegóricos, magia e luzes pelas ruas de Magnolia até tarde da noite.",
+      "dias": {
+        "cada": 120,
+        "deslocamento": 80
+      },
+      "lugar": "magnolia"
     }
   ],
   "campanhas": [
@@ -250,6 +367,91 @@
         }
       ],
       "fim": "A Phantom Lord recua, a guilda é reconstruída mais barulhenta do que antes, e o grupo tem lugar cativo no bar. Para Fairy Tail, quem luta junto é família."
+    },
+    {
+      "id": "torre-do-paraiso",
+      "titulo": "A Torre do Paraíso",
+      "depoisDeDias": 6,
+      "quando": {
+        "flag": {
+          "nome": "fairy-tail",
+          "min": 4
+        }
+      },
+      "capitulos": [
+        {
+          "titulo": "Férias em Akane",
+          "objetivo": "Depois da guerra com a Phantom Lord, meia guilda tira uns dias de folga no balneário de Akane. Vá até lá e aproveite a noite no cassino.",
+          "lugar": "akane",
+          "periodo": "noite",
+          "situacoes": [
+            "obras/fairy-tail/cassino-de-akane"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "torre-do-paraiso",
+              "min": 1
+            }
+          }
+        },
+        {
+          "titulo": "O mar até a torre",
+          "objetivo": "A torre fica no meio do mar, a oeste de Akane, e nenhum barco de aluguel quer ir até lá. Ache um jeito de atravessar, saindo do píer de Akane.",
+          "lugar": "akane",
+          "situacoes": [
+            "obras/fairy-tail/mar-ate-a-torre"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "torre-do-paraiso",
+              "min": 2
+            }
+          }
+        },
+        {
+          "titulo": "Os portões da torre",
+          "objetivo": "Na Torre do Paraíso, escravos carregam pedra sob o chicote dos guardas. Entre.",
+          "lugar": "torre-do-paraiso",
+          "situacoes": [
+            "obras/fairy-tail/portoes-da-torre"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "torre-do-paraiso",
+              "min": 3
+            }
+          }
+        },
+        {
+          "titulo": "O Etherion",
+          "objetivo": "O Conselho Mágico decidiu apagar a torre do mapa com o Etherion, e há gente demais lá dentro. Suba.",
+          "lugar": "torre-do-paraiso",
+          "situacoes": [
+            "obras/fairy-tail/etherion"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "torre-do-paraiso",
+              "min": 4
+            }
+          }
+        },
+        {
+          "titulo": "Jellal",
+          "objetivo": "No alto da torre, agora de cristal, espera quem construiu tudo isso. Termine o que começou em Akane.",
+          "lugar": "torre-do-paraiso",
+          "situacoes": [
+            "obras/fairy-tail/jellal"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "torre-do-paraiso",
+              "min": 5
+            }
+          }
+        }
+      ],
+      "fim": "A Torre do Paraíso se desfaz em cristal e afunda no mar. Os escravos chegam à costa de Akane livres pela primeira vez em anos, e os velhos amigos de Erza ganham uma vida que não é a da torre. Em Magnolia, a guilda recebe todo mundo com uma festa de três dias."
     }
   ]
 }

@@ -120,6 +120,10 @@ const AVALIADORES = {
     return faixa(n, { min: f.min != null ? f.min : 1, max: f.max });
   },
   membros: (v, ctx) => faixa(ctx.membros.length, v),
+  // A pessoa está na build em qualquer estado (no séquito, vendida, morta). Junto com `companion`,
+  // separa "viaja com o grupo" de "saiu da história" (a Torre do Paraíso precisa da Erza).
+  naBuild: (v, ctx) =>
+    comoLista(v).some((n) => (ctx.jogo.build.companions || []).some((c) => normalizarNome(c.nome) === normalizarNome(n))),
   tag: (v, ctx) => comoLista(v).some((t) => ctx.membros.some((p) => (p.tags || []).includes(t))),
   tierContractor: (v, ctx) => {
     const c = ctx.membros.find((p) => p.ehContractor);

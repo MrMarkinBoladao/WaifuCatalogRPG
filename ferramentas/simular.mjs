@@ -161,7 +161,11 @@ export async function simularPartida(textoDaBuild, dados, { semente = 1, acoes =
 
 function historiaTexto(jogo, dados) {
   const partes = [];
-  for (const [mundo, c] of Object.entries(jogo.campanhas || {})) partes.push(mundo.split('|')[0] + ' ' + (c.concluida ? 'fim' : 'cap. ' + (c.capitulo + 1)));
+  // Mundo, arco atual (e quantos arcos já acabaram antes dele) e onde o arco está.
+  for (const [mundo, c] of Object.entries(jogo.campanhas || {})) {
+    const antes = (c.concluidas || []).length;
+    partes.push(mundo.split('|')[0] + ' ' + c.id + (antes ? ' (+' + antes + ')' : '') + ' ' + (c.concluida ? 'fim' : 'cap. ' + (c.capitulo + 1)));
+  }
   return partes.length ? partes.join(', ') : '—';
 }
 

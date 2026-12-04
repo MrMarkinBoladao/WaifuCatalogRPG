@@ -383,6 +383,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 15 (feita, v0.15.0) — fase 4, Touhou:** mundos vivos no motor (rotinas por período no mapa, lugares e eventos com condição, vários arcos por mundo com dias entre eles, atalho para o capítulo cuja pessoa já está na build, nos oito mundos de campanha) e Gensokyo mais fundo: segundo arco, *A Primavera Roubada* (Letty, Chen, Alice, Youmu e Yuyuko, em cinco capítulos, com Mayohiga e Hakugyokurou no mapa), rotinas de 20 personagens, facções novas (Hakugyokurou, os Yakumo, Eientei, Mokou), o hanami depois do incidente e cenas que lembram o que aconteceu. Próxima: Fairy Tail (16).
 
+**Etapa 16 (feita, v0.16.0) — fase 4, Fairy Tail:** segundo arco, *A Torre do Paraíso* (o cassino de Akane, a travessia, os portões, o Etherion e o Jellal, numa luta letal com saídas sem luta), escrito para os três casos da Erza: no séquito (com falas e saída própria), ainda em Fiore, ou fora da história; Akane e a Torre do Paraíso no mapa; rotinas da guilda (a Mirajane no balcão, a Erza à noite em Magnolia); o Fantasia no outono; Lisanna, Edolas, Alvarez e os espíritos celestiais fora dos encontros do começo do cânone; condição `naBuild`. Próxima: Dragon Ball (17).
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -411,8 +413,8 @@ Aprofundar Touhou, Fairy Tail, Dragon Ball, My Hero Academia e High School DxD: 
 | Etapa | Versão | Mundo | Situação |
 |---|---|---|---|
 | 15 | 0.15.0 | Touhou: A Primavera Roubada; rotinas, arcos em sequência, lugares e eventos com condição, atalho de capítulo | **feita** |
-| 16 | 0.16.0 | Fairy Tail | próxima |
-| 17 | 0.17.0 | Dragon Ball | — |
+| 16 | 0.16.0 | Fairy Tail: A Torre do Paraíso; Akane, rotinas da guilda, Fantasia, quem fica fora dos encontros | **feita** |
+| 17 | 0.17.0 | Dragon Ball | próxima |
 | 18 | 0.18.0 | My Hero Academia | — |
 | 19 | 0.19.0 | High School DxD | — |
 

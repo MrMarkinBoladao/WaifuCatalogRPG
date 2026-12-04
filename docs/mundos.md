@@ -150,6 +150,7 @@ A linha da história do mundo, em capítulos, seguindo os arcos da obra. A pesso
 3. Cada cena de capítulo com pelo menos duas saídas, e pelo menos uma que use a build (`quando: { tem: … }` com `dica`).
 4. Lute quando a obra luta, converse quando a obra conversa. Capturar quem importa para a história é sempre uma saída possível (ramo `captura`), e a história segue.
 5. Depois do fim, o mundo continua: escreva situações livres que lembrem o que aconteceu (parágrafos condicionais com a flag da campanha).
+6. Arco que gira em torno de alguém que pode estar na build (a Torre do Paraíso e a Erza) tem três versões de cada parágrafo que fala dessa pessoa: com o grupo (`{ "companion": { "nome": "Erza Scarlet" } }`), ainda no mundo (`{ "nao": { "naBuild": "Erza Scarlet" } }`) e fora da história, vendida ou morta (`{ "todas": [{ "naBuild": "Erza Scarlet" }, { "nao": { "companion": { "nome": "Erza Scarlet" } } }] }`). Escolha própria para quem está no séquito, com `quando` e `dica`. Não ponha essa condição no `quando` da situação do capítulo: o capítulo travaria se ela mudasse no meio do arco.
 
 ## Facções e eventos
 

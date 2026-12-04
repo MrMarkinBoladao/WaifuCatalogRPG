@@ -1,5 +1,5 @@
 {
-  "_sobre": "Fiore (Fairy Tail). Capítulos da campanha (flag fairy-tail, de 1 a 4; ver dados/mundos/fairy-tail.json) e a vida em Magnolia e na guilda.",
+  "_sobre": "Fiore (Fairy Tail). Capítulos da campanha (flags fairy-tail, de 1 a 4, e torre-do-paraiso, de 1 a 5; ver dados/mundos/fairy-tail.json) e a vida em Magnolia, na guilda e em Akane.",
   "comum": {
     "quando": {
       "obra": "Fairy Tail"
@@ -208,7 +208,10 @@
           "sucesso": {
             "texto": [
               "Espada contra espada até o fim da tarde. {alvo} sorri pela primeira vez.",
-              { "fala": "alvo", "texto": "Você aprende rápido." }
+              {
+                "fala": "alvo",
+                "texto": "Você aprende rápido."
+              }
             ],
             "efeitos": [
               {
@@ -277,7 +280,10 @@
                   "derrota": {
                     "texto": [
                       "{alvo} embainha a espada.",
-                      { "fala": "alvo", "texto": "Treine mais e volte." }
+                      {
+                        "fala": "alvo",
+                        "texto": "Treine mais e volte."
+                      }
                     ],
                     "efeitos": [
                       {
@@ -773,6 +779,1238 @@
             "efeitos": [
               {
                 "afinidade": 5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cassino-de-akane",
+      "titulo": "Férias em Akane",
+      "capitulo": true,
+      "lugar": "akane",
+      "periodo": "noite",
+      "alvo": {
+        "nome": "Millianna",
+        "obra": "Fairy Tail"
+      },
+      "texto": [
+        "O cassino de Akane brilha a noite inteira. Entre as mesas, três pessoas que não vieram jogar: um rapaz que embaralha cartas sem olhar, um homem de rosto quadrado e {alvo}, uma garota de orelhas de gato que sorri como se tudo fosse brincadeira.",
+        {
+          "quando": {
+            "companion": {
+              "nome": "Erza Scarlet"
+            }
+          },
+          "texto": "Os três olham direto para Erza Scarlet, ao lado de {contractor}. Erza fica pálida."
+        },
+        {
+          "quando": {
+            "nao": {
+              "naBuild": "Erza Scarlet"
+            }
+          },
+          "texto": "Numa mesa perto, Erza Scarlet, da Fairy Tail, larga as fichas e fica pálida ao ver os três."
+        },
+        {
+          "quando": {
+            "todas": [
+              {
+                "naBuild": "Erza Scarlet"
+              },
+              {
+                "nao": {
+                  "companion": {
+                    "nome": "Erza Scarlet"
+                  }
+                }
+              }
+            ]
+          },
+          "texto": "Os três percorrem o salão com os olhos, procurando alguém que não está ali."
+        },
+        {
+          "quando": {
+            "alguma": [
+              {
+                "companion": {
+                  "nome": "Erza Scarlet"
+                }
+              },
+              {
+                "nao": {
+                  "naBuild": "Erza Scarlet"
+                }
+              }
+            ]
+          },
+          "fala": "alvo",
+          "texto": "Achamos você, Erza! O Jellal quer você de volta na torre."
+        },
+        {
+          "quando": {
+            "todas": [
+              {
+                "naBuild": "Erza Scarlet"
+              },
+              {
+                "nao": {
+                  "companion": {
+                    "nome": "Erza Scarlet"
+                  }
+                }
+              }
+            ]
+          },
+          "fala": "alvo",
+          "texto": "Cadê a Erza? Disseram que ela andava com gente como vocês."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar os três",
+          "resultado": {
+            "texto": [
+              "O rapaz das cartas sorri, e o salão inteiro vira mesa de jogo."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "encanto"
+                      ]
+                    },
+                    {
+                      "nome": "Wally Buchanan",
+                      "tier": "dr-2",
+                      "acoes": [
+                        "analise"
+                      ]
+                    },
+                    {
+                      "nome": "Sho",
+                      "tier": "dr-2",
+                      "acoes": [
+                        "encanto"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Os três recuam até o píer e pulam num barco que já esperava por eles.",
+                      {
+                        "quando": {
+                          "companion": {
+                            "nome": "Erza Scarlet"
+                          }
+                        },
+                        "fala": "Erza Scarlet",
+                        "texto": "São meus amigos de infância, da torre onde eu fui escrava. Se o Jellal mandou buscar alguém, o plano dele está pronto."
+                      },
+                      {
+                        "quando": {
+                          "nao": {
+                            "naBuild": "Erza Scarlet"
+                          }
+                        },
+                        "texto": "No meio da luta, alguém apagou as luzes. Quando elas voltam, Erza sumiu, e o barco já vai longe."
+                      },
+                      {
+                        "quando": {
+                          "todas": [
+                            {
+                              "naBuild": "Erza Scarlet"
+                            },
+                            {
+                              "nao": {
+                                "companion": {
+                                  "nome": "Erza Scarlet"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "texto": "Na fuga, o rapaz das cartas grita o nome do lugar como quem ameaça: a Torre do Paraíso."
+                      }
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "torre-do-paraiso",
+                          "valor": 1
+                        }
+                      },
+                      {
+                        "afinidade": 5
+                      },
+                      {
+                        "xp": 12
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo}. Os outros dois fogem sem ela, e {alvo} conta tudo: uma torre no meio do mar, anos carregando pedra, e o Jellal esperando lá no alto."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "torre-do-paraiso",
+                          "valor": 1
+                        }
+                      },
+                      {
+                        "xp": 12
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "Os três somem na noite de Akane. Vão voltar, e o grupo vai estar esperando."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar a {alvo} o que está acontecendo",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "{alvo} fala como quem conta uma história de criança: uma torre no meio do mar, anos carregando pedra, e o Jellal, que prometeu o paraíso a todos eles.",
+              {
+                "fala": "alvo",
+                "texto": "Quando a torre ficar pronta, todo mundo vai ser livre. Vem ver!"
+              }
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 1
+                }
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} ri, mia e some no meio da multidão com os outros dois."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir os três até o píer",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Os três não olham para trás. No píer, um barco espera, e o grupo ouve para onde vão: uma torre no meio do mar, a oeste de Akane."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 1
+                }
+              },
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um tubo de pano se enrosca no pé de {contractor}. Quando o pano se solta, o píer está vazio."
+            ],
+            "efeitos": []
+          }
+        },
+        {
+          "texto": "Deixar Erza falar com eles",
+          "quando": {
+            "companion": {
+              "nome": "Erza Scarlet"
+            }
+          },
+          "dica": "Erza Scarlet no séquito",
+          "resultado": {
+            "texto": [
+              {
+                "fala": "Erza Scarlet",
+                "texto": "Eu nunca abandonei vocês. O Jellal me pôs para fora da torre e jurou que vocês pagariam se eu voltasse."
+              },
+              "{alvo} hesita. Os outros dois, não: puxam {alvo} para o barco. Mas o recado ficou, e o caminho também: a torre, no meio do mar."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 1
+                }
+              },
+              {
+                "afinidade": 10
+              },
+              {
+                "xp": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mar-ate-a-torre",
+      "titulo": "O mar até a torre",
+      "capitulo": true,
+      "lugar": "akane",
+      "texto": [
+        "Do píer de Akane, com uma luneta alugada, dá para ver a ponta de uma torre no horizonte, onde os mapas só mostram mar. Nenhum barqueiro aceita levar o grupo até lá.",
+        {
+          "quando": {
+            "companion": {
+              "nome": "Erza Scarlet"
+            }
+          },
+          "fala": "Erza Scarlet",
+          "texto": "Eu sei o caminho. Só preciso chegar até a água certa."
+        },
+        {
+          "quando": {
+            "nao": {
+              "naBuild": "Erza Scarlet"
+            }
+          },
+          "texto": "Erza está naquela torre, em algum lugar."
+        },
+        {
+          "quando": {
+            "todas": [
+              {
+                "naBuild": "Erza Scarlet"
+              },
+              {
+                "nao": {
+                  "companion": {
+                    "nome": "Erza Scarlet"
+                  }
+                }
+              }
+            ]
+          },
+          "texto": "Seja o que for que o Jellal está construindo, os três falaram dele como de um deus."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Remar por conta própria",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Horas de remo contra o vento, com o sal queimando as mãos. A torre cresce no horizonte até ocupar o céu inteiro."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 2
+                }
+              },
+              {
+                "dano": 10
+              },
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O mar devolve o grupo à praia, molhado e com os braços doendo."
+            ],
+            "efeitos": [
+              {
+                "dano": 10
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Esperar a maré e o vento certos",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Um velho pescador conhece as correntes e empresta um bote em troca de uma história. Na maré da tarde, o mar empurra o grupo até a torre."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 2
+                }
+              },
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O vento não vira hoje. Talvez amanhã."
+            ],
+            "efeitos": []
+          }
+        },
+        {
+          "texto": "Deixar Juvia levar o bote",
+          "quando": {
+            "companion": {
+              "nome": "Juvia Lockser"
+            }
+          },
+          "dica": "Juvia Lockser no séquito",
+          "resultado": {
+            "texto": [
+              "A água obedece a Juvia como um bicho manso. O bote corre sobre as ondas sem remo nem vela, e chega à torre antes do anoitecer."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 2
+                }
+              },
+              {
+                "xp": 10
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Acalmar o mar",
+          "quando": {
+            "tag": "hz"
+          },
+          "dica": "Alguém do séquito com a tag Environmental",
+          "resultado": {
+            "texto": [
+              "Quem domina o ambiente no séquito alisa o mar à frente do bote. A travessia vira passeio."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 2
+                }
+              },
+              {
+                "xp": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "portoes-da-torre",
+      "titulo": "Os portões da torre",
+      "capitulo": true,
+      "lugar": "torre-do-paraiso",
+      "texto": [
+        "De perto, a torre é pior do que de longe: pedra escura, lacrima brilhando nas frestas e, lá embaixo, gente magra carregando pedra sob o chicote de guardas mascarados.",
+        "No portão, de baralho na mão, o mesmo rapaz do cassino.",
+        {
+          "fala": "Sho",
+          "texto": "Ninguém sobe sem a permissão do Jellal."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Derrubar os guardas e libertar os escravos",
+          "resultado": {
+            "texto": [
+              "Sho espalha as cartas no ar, e os guardas fecham o portão."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "nome": "Guarda da torre",
+                      "tier": "dr-2",
+                      "quantidade": 2
+                    },
+                    {
+                      "nome": "Sho",
+                      "tier": "dr-1",
+                      "acoes": [
+                        "encanto"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Os guardas fogem pelas escadas. Os escravos largam as pedras, sem acreditar.",
+                      "Sho fica de joelhos no meio das cartas espalhadas. Atrás dele aparece um homem alto, de rosto calmo, que diz o que ninguém queria ouvir: o Jellal mentiu para todos eles. O nome dele é Simon, e ele nunca acreditou no paraíso."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "torre-do-paraiso",
+                          "valor": 3
+                        }
+                      },
+                      {
+                        "xp": 14
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "Os guardas empurram o grupo de volta ao mar. A torre continua de pé."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Entrar no meio dos escravos, carregando pedra",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Ninguém olha para quem carrega pedra. Lá dentro, um homem alto e de rosto calmo percebe que o grupo não é dali e, em vez de dar o alarme, puxa todos para um canto: é Simon, amigo de infância de Erza, e o único dos quatro que nunca acreditou no Jellal."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 3
+                }
+              },
+              {
+                "xp": 12
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um guarda nota mãos macias demais para a pedra. O grupo foge antes do alarme."
+            ],
+            "efeitos": [
+              {
+                "dano": 10
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar a Sho o que o Jellal prometeu",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 6
+          },
+          "sucesso": {
+            "texto": [
+              "A cada resposta, Sho tem menos certeza. Quando ele joga as cartas no chão, um homem alto aparece atrás dele: Simon, que sempre soube que o paraíso era mentira, e agora pode dizer isso em voz alta."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 3
+                }
+              },
+              {
+                "xp": 12
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Sho não quer ouvir. O portão continua fechado."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "etherion",
+      "titulo": "O Etherion",
+      "capitulo": true,
+      "lugar": "torre-do-paraiso",
+      "texto": [
+        "Lá fora, o céu muda de cor. Simon traz a notícia que ninguém queria: o Conselho Mágico aprovou o Etherion, a magia que apaga um lugar do mapa. A torre vai ser atingida em pouco tempo, com quem estiver dentro.",
+        "E quem mais insistiu no disparo foi Siegrain, o conselheiro mais jovem, que tem o rosto do Jellal."
+      ],
+      "escolhas": [
+        {
+          "texto": "Tirar os escravos da torre antes do disparo",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Botes, cordas, gente carregada nas costas. Quando a luz cai do céu, a maioria já está no mar.",
+              "O Etherion acerta a torre em cheio, e a torre bebe a luz inteira: a pedra vira cristal azul. Era isso que o Jellal queria desde o começo."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 4
+                }
+              },
+              {
+                "xp": 14
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Há gente demais e escadas de menos. O grupo volta para buscar o resto."
+            ],
+            "efeitos": [
+              {
+                "dano": 10
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Correr para o alto antes do disparo",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": 6
+          },
+          "sucesso": {
+            "texto": [
+              "O grupo sobe correndo enquanto o céu brilha. A luz cai, e a torre vira cristal debaixo dos pés: o Etherion não destruiu nada, só deu ao Jellal o que faltava."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 4
+                }
+              },
+              {
+                "dano": 15
+              },
+              {
+                "xp": 14
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Escadas demais. O grupo para no meio do caminho, sem fôlego."
+            ],
+            "efeitos": [
+              {
+                "dano": 10
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ligar o conselheiro à torre",
+          "quando": {
+            "tag": "sc"
+          },
+          "dica": "Alguém do séquito com a tag Information",
+          "resultado": {
+            "texto": [
+              "Quem lê informação no séquito segue o fio da magia de Siegrain até o alto da torre: o conselheiro e o Jellal são a mesma vontade. É tarde para impedir o disparo, mas não para o Conselho saber quem o enganou.",
+              "A luz cai, e a torre vira cristal."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 4
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "conselho-magico",
+                  "valor": 8
+                }
+              },
+              {
+                "xp": 14
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jellal",
+      "titulo": "Jellal",
+      "capitulo": true,
+      "lugar": "torre-do-paraiso",
+      "alvo": {
+        "nome": "Jellal Fernandes",
+        "obra": "Fairy Tail"
+      },
+      "texto": [
+        "No alto, a torre virou um cristal azul que pulsa como um coração. No meio do salão, um homem de cabelo azul e uma marca vermelha no rosto espera, sorrindo.",
+        {
+          "quando": {
+            "companion": {
+              "nome": "Erza Scarlet"
+            }
+          },
+          "fala": "alvo",
+          "texto": "Erza. Você veio sozinha até mim. O R-System só precisava de você."
+        },
+        {
+          "quando": {
+            "nao": {
+              "naBuild": "Erza Scarlet"
+            }
+          },
+          "texto": "Diante do cristal, Erza está presa em correntes de magia, de olhos fechados."
+        },
+        {
+          "quando": {
+            "nao": {
+              "naBuild": "Erza Scarlet"
+            }
+          },
+          "fala": "alvo",
+          "texto": "Vieram assistir? Com a Erza, o R-System está completo."
+        },
+        {
+          "quando": {
+            "todas": [
+              {
+                "naBuild": "Erza Scarlet"
+              },
+              {
+                "nao": {
+                  "companion": {
+                    "nome": "Erza Scarlet"
+                  }
+                }
+              }
+            ]
+          },
+          "fala": "alvo",
+          "texto": "A Erza escapou de mim para sempre, então. Não importa. O R-System vai funcionar com o que eu tiver."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar {alvo}",
+          "resultado": {
+            "texto": [
+              "Estrelas caem do teto do salão."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "letal": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-elemental",
+                        "analise"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "{alvo} cai sobre o cristal, e o cristal racha junto. Com Etherion demais dentro, a torre começa a se desfazer.",
+                      {
+                        "quando": {
+                          "companion": {
+                            "nome": "Erza Scarlet"
+                          }
+                        },
+                        "fala": "Erza Scarlet",
+                        "texto": "Acabou. Vamos sair daqui, todos."
+                      },
+                      {
+                        "quando": {
+                          "nao": {
+                            "naBuild": "Erza Scarlet"
+                          }
+                        },
+                        "texto": "As correntes da Erza somem. Ela se levanta, cambaleando, viva."
+                      }
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "torre-do-paraiso",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "creditos": "dr*5"
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "fairy-tail",
+                          "valor": 6
+                        }
+                      },
+                      {
+                        "xp": 25
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo} no meio do cristal que racha. Sem ele, o R-System se apaga, e a torre começa a cair."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "torre-do-paraiso",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "xp": 25
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} joga o grupo para longe com uma chuva de estrelas. A torre continua pulsando, e o tempo está acabando."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Quebrar o coração de cristal do R-System",
+          "teste": {
+            "tipo": "mistico",
+            "dificuldade": 7
+          },
+          "sucesso": {
+            "texto": [
+              "A magia guardada no cristal vaza de uma vez. {alvo} some num clarão, e a torre começa a cair aos pedaços, com o grupo correndo escada abaixo.",
+              {
+                "quando": {
+                  "nao": {
+                    "naBuild": "Erza Scarlet"
+                  }
+                },
+                "texto": "No caminho, as correntes da Erza se partem. Ela desce junto, viva."
+              }
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 5
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fairy-tail",
+                  "valor": 4
+                }
+              },
+              {
+                "xp": 20
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O cristal devolve o golpe, e {alvo} ri."
+            ],
+            "efeitos": [
+              {
+                "dano": 20
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar Erza falar com {alvo}",
+          "quando": {
+            "companion": {
+              "nome": "Erza Scarlet"
+            }
+          },
+          "dica": "Erza Scarlet no séquito",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 6
+          },
+          "sucesso": {
+            "texto": [
+              {
+                "fala": "Erza Scarlet",
+                "texto": "Você não era assim, Jellal. Alguém pôs isso na sua cabeça."
+              },
+              "Por um instante, {alvo} parece outra pessoa: um menino assustado numa torre de pedra. O instante basta. O R-System perde o controle, e a torre começa a se desmontar."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "torre-do-paraiso",
+                  "valor": 5
+                }
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "reputacao": {
+                  "faccao": "fairy-tail",
+                  "valor": 6
+                }
+              },
+              {
+                "xp": 20
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} ri, e não ouve."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "praia-de-akane",
+      "titulo": "A praia de Akane",
+      "lugar": "akane",
+      "quando": {
+        "flag": {
+          "nome": "torre-do-paraiso",
+          "min": 5
+        }
+      },
+      "peso": 10,
+      "intervalo": 6,
+      "alvo": {
+        "nome": "Millianna",
+        "obra": "Fairy Tail"
+      },
+      "texto": [
+        "Na praia de Akane, {alvo} olha o mar no lugar onde a torre afundou. Os pés estão na água, e ela parece não acreditar que pode ficar ali o tempo que quiser.",
+        {
+          "fala": "alvo",
+          "texto": "Tanto tempo carregando pedra, e o mundo era isso aqui."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Sentar com {alvo}",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "{alvo} fala dos anos na torre como quem tira pedra do bolso, uma de cada vez. No fim, ri de alguma coisa boba, e parece mais leve."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 15
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} prefere ficar em silêncio hoje. Tudo bem."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 5
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Mostrar Akane a {alvo}",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "Sorvete, jogos de feira, um gato de rua que ela adota na hora. Para quem saiu de uma torre, cada coisa é a primeira."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 12
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A multidão do balneário assusta {alvo}, e o passeio acaba cedo."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fantasia",
+      "titulo": "Fantasia",
+      "lugar": "magnolia",
+      "periodo": "noite",
+      "quando": {
+        "evento": "fantasia"
+      },
+      "peso": 40,
+      "intervalo": 10,
+      "alvo": {
+        "banco": {
+          "grupo": "fairy-tail"
+        }
+      },
+      "texto": [
+        "As ruas de Magnolia viram um rio de luz: carros alegóricos, fogos e magia de todo tipo, e a cidade inteira na calçada.",
+        "Em cima de um dos carros, {alvo} acena para a multidão."
+      ],
+      "escolhas": [
+        {
+          "texto": "Assistir ao desfile",
+          "resultado": {
+            "texto": [
+              "Por uma noite, ninguém em Magnolia pensa em trabalho, em guerra ou em dívida."
+            ],
+            "efeitos": [
+              {
+                "curar": 30
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar a guilda a montar um carro alegórico",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "O carro de última hora sai melhor que os outros. A guilda inteira comemora como se fosse dela, e é."
+            ],
+            "efeitos": [
+              {
+                "reputacao": {
+                  "faccao": "fairy-tail",
+                  "valor": 5
+                }
+              },
+              {
+                "xp": 6
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O carro desmonta na primeira esquina. Ninguém se importa: na Fairy Tail, isso também é festa."
+            ],
+            "efeitos": [
+              {
+                "reputacao": {
+                  "faccao": "fairy-tail",
+                  "valor": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Aplaudir {alvo} da calçada",
+          "resultado": {
+            "texto": [
+              "{alvo} vê o aplauso e responde com um aceno só para o grupo."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "balcao-da-guilda",
+      "titulo": "No balcão",
+      "lugar": "guilda",
+      "peso": 8,
+      "intervalo": 4,
+      "alvo": {
+        "nome": "Mirajane Strauss",
+        "obra": "Fairy Tail"
+      },
+      "texto": [
+        "Atrás do balcão, {alvo} seca copos e sorri para quem chega.",
+        {
+          "fala": "alvo",
+          "texto": "Bem-vindos! Querem beber alguma coisa, ou vieram pelo quadro de pedidos?"
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Conversar com {alvo}",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "{alvo} sabe a história de todo mundo na guilda e conta as melhores, com um sorriso que não deixa ninguém ficar bravo."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 12
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O bar enche de repente, e {alvo} só tem tempo para um aceno."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 4
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar das novidades",
+          "resultado": {
+            "texto": [
+              {
+                "quando": {
+                  "flag": {
+                    "nome": "torre-do-paraiso",
+                    "min": 5
+                  }
+                },
+                "texto": "Todo mundo só fala de Akane e da torre que afundou no mar. Já tem três versões diferentes da história circulando, e nenhuma é a verdadeira."
+              },
+              {
+                "quando": {
+                  "todas": [
+                    {
+                      "flag": {
+                        "nome": "fairy-tail",
+                        "min": 4
+                      }
+                    },
+                    {
+                      "nao": {
+                        "flag": {
+                          "nome": "torre-do-paraiso",
+                          "min": 5
+                        }
+                      }
+                    }
+                  ]
+                },
+                "texto": "Ainda se fala da Phantom Lord, e das marcas de ferro que sobraram nas paredes."
+              },
+              {
+                "quando": {
+                  "nao": {
+                    "flag": {
+                      "nome": "fairy-tail",
+                      "min": 4
+                    }
+                  }
+                },
+                "texto": "O de sempre: quem brigou com quem, quem quebrou a mesa e quem vai pagar."
+              }
+            ],
+            "efeitos": [
+              {
+                "afinidade": 4
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar no bar na hora do movimento",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "Bandejas, canecas e uma briga apartada no meio do caminho. No fim, {alvo} agradece, e a guilda inteira sabe quem ajudou."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 8
+              },
+              {
+                "reputacao": {
+                  "faccao": "fairy-tail",
+                  "valor": 3
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Três canecas no chão. {alvo} ri e manda descansar."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 3
               }
             ]
           }
