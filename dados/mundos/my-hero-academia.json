@@ -56,6 +56,41 @@
         "lei",
         "tecnologia"
       ]
+    },
+    {
+      "id": "campo-de-treino",
+      "nome": "Campo de treinamento",
+      "descricao": "Uma pousada nas montanhas, cercada de floresta, onde as Wild Wild Pussycats recebem estagiários para um verão de treino.",
+      "tags": [
+        "floresta",
+        "montanha",
+        "treino",
+        "ermo"
+      ],
+      "quando": {
+        "flag": {
+          "nome": "liga",
+          "min": 1
+        }
+      },
+      "calmo": "Cigarras, vento nas árvores e o grito distante de alguém treinando além do limite {periodo}."
+    },
+    {
+      "id": "kamino",
+      "nome": "Kamino",
+      "descricao": "Um bairro de Yokohama de ruas estreitas e armazéns velhos, onde a polícia acha que a Liga dos Vilões se esconde.",
+      "tags": [
+        "cidade",
+        "lei",
+        "tecnologia"
+      ],
+      "quando": {
+        "flag": {
+          "nome": "liga",
+          "min": 3
+        }
+      },
+      "calmo": "Kamino parece um bairro qualquer {periodo}. É justamente o problema."
     }
   ],
   "personagens": {
@@ -71,7 +106,38 @@
       "Cathleen Bate/Stars and Stripes",
       "Christopher Skyline/Captain Celebrity",
       "Ikoma Komari"
-    ]
+    ],
+    "rotinas": {
+      "Naomasa Tsukauchi": {
+        "manha": "musutafu",
+        "tarde": "musutafu"
+      },
+      "Sosaki Shino/Mandalay": {
+        "manha": "campo-de-treino",
+        "tarde": "campo-de-treino",
+        "noite": "campo-de-treino"
+      },
+      "Shiretoko Tomoko/Ragdoll": {
+        "manha": "campo-de-treino",
+        "tarde": "campo-de-treino",
+        "noite": "campo-de-treino"
+      },
+      "Tsuchikwa Ryuko/Pixie-Bob": {
+        "manha": "campo-de-treino",
+        "tarde": "campo-de-treino",
+        "noite": "campo-de-treino"
+      },
+      "Yawara Chatora/Tiger": {
+        "manha": "campo-de-treino",
+        "tarde": "campo-de-treino",
+        "noite": "campo-de-treino"
+      },
+      "Kota Izumi": {
+        "manha": "campo-de-treino",
+        "tarde": "campo-de-treino",
+        "noite": "campo-de-treino"
+      }
+    }
   },
   "inimigos": {
     "capanga": {
@@ -157,6 +223,19 @@
       "rivais": [
         "herois"
       ]
+    },
+    "liga": {
+      "nome": "Liga dos Vilões",
+      "sub": [
+        "League of Villains",
+        "League of Vilains"
+      ],
+      "nomes": [
+        "Toga Himiko"
+      ],
+      "rivais": [
+        "herois"
+      ]
     }
   },
   "campanhas": [
@@ -223,6 +302,105 @@
         }
       ],
       "fim": "Stain sai de Hosu algemado ou convencido, e o nome do grupo aparece nos telões de Musutafu. Licença no bolso, agência na porta: heróis, de verdade."
+    },
+    {
+      "id": "liga-dos-viloes",
+      "titulo": "A Liga dos Vilões",
+      "depoisDeDias": 7,
+      "quando": {
+        "flag": {
+          "nome": "stain",
+          "min": 1
+        }
+      },
+      "capitulos": [
+        {
+          "titulo": "O vídeo de Hosu",
+          "objetivo": "O vídeo do assassino de heróis em Hosu roda a internet, e gente com raiva dos heróis anda saindo à noite em Musutafu. Patrulhe a cidade.",
+          "lugar": "musutafu",
+          "periodo": "noite",
+          "situacoes": [
+            "obras/my-hero-academia/video-de-hosu"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "liga",
+              "min": 1
+            }
+          }
+        },
+        {
+          "titulo": "O campo de treinamento",
+          "objetivo": "A agência mandou o grupo reforçar a segurança de um campo de treinamento nas montanhas, onde as Wild Wild Pussycats recebem estagiários. A Liga dos Vilões sabe onde ele fica.",
+          "lugar": "campo-de-treino",
+          "situacoes": [
+            "obras/my-hero-academia/campo-de-treino"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "liga",
+              "min": 2
+            }
+          }
+        },
+        {
+          "titulo": "Fogo azul",
+          "objetivo": "À noite, a floresta do campo pega fogo, e o fogo é azul. A Liga veio buscar alguém.",
+          "lugar": "campo-de-treino",
+          "periodo": "noite",
+          "situacoes": [
+            "obras/my-hero-academia/fogo-azul"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "liga",
+              "min": 3
+            }
+          }
+        },
+        {
+          "titulo": "O bar",
+          "objetivo": "A polícia achou o esconderijo da Liga: um bar em Kamino. Os heróis vão entrar juntos, e a agência quer o grupo lá.",
+          "lugar": "kamino",
+          "situacoes": [
+            "obras/my-hero-academia/o-bar"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "liga",
+              "min": 4
+            }
+          }
+        },
+        {
+          "titulo": "Kamino",
+          "objetivo": "Do outro lado de Kamino, num armazém, está o aluno sequestrado e quem manda na Liga. Vá antes que o mandante chegue, à noite.",
+          "lugar": "kamino",
+          "periodo": "noite",
+          "situacoes": [
+            "obras/my-hero-academia/kamino"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "liga",
+              "min": 5
+            }
+          }
+        }
+      ],
+      "fim": "All For One sai de Kamino algemado, a caminho da prisão mais funda do Japão, e o aluno sequestrado volta para casa. Naquela noite acabou uma era: daqui em diante, os heróis que ficaram sabem que é com eles. A agência põe o nome do grupo na porta."
+    }
+  ],
+  "eventos": [
+    {
+      "id": "festival-esportivo",
+      "nome": "Festival Esportivo da U.A.",
+      "descricao": "O Japão inteiro para diante dos telões para ver os alunos da U.A. competirem, e as agências anotam nomes.",
+      "dias": {
+        "cada": 120,
+        "deslocamento": 40
+      },
+      "lugar": "musutafu"
     }
   ]
 }

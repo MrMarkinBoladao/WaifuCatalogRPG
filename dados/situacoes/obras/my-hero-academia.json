@@ -621,6 +621,1035 @@
           }
         }
       ]
+    },
+    {
+      "id": "video-de-hosu",
+      "titulo": "O vídeo de Hosu",
+      "capitulo": true,
+      "lugar": "musutafu",
+      "periodo": "noite",
+      "alvo": {
+        "nome": "Shuichi Iguchi/Spinner",
+        "obra": "My Hero Academia"
+      },
+      "texto": [
+        "Numa rua de Musutafu, um herói de patrulha está caído no chão, vivo, mas com a capa rasgada. Em cima dele, um rapaz de cara de lagarto, com um monte de facas presas num cinto de pano: {alvo}.",
+        {
+          "fala": "alvo",
+          "texto": "Vocês viram o vídeo? Heróis de verdade são poucos. O resto é falso. Alguém tem que limpar."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar {alvo}",
+          "resultado": {
+            "texto": [
+              "{alvo} saca a espada de lâminas amarradas."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-selvagem"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "{alvo} cai, e no bolso dele tem um cartão com um endereço e um nome: Liga dos Vilões. Eles estão recrutando."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "liga",
+                          "valor": 1
+                        }
+                      },
+                      {
+                        "xp": 12
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo}. Preso, ele fala da Liga dos Vilões, que recruta quem viu o vídeo e ficou com raiva. Ele ia se juntar a ela amanhã."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "liga",
+                          "valor": 1
+                        }
+                      },
+                      {
+                        "xp": 12
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} foge pelos telhados. O herói caído, pelo menos, vai para o hospital."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar a {alvo} o que ele viu no vídeo",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "{alvo} fala de heróis que só querem fama, de gente como ele que nunca teve lugar. No fim, larga a espada e conta quem anda chamando os revoltados: a Liga dos Vilões."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "liga",
+                  "valor": 1
+                }
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} cospe no chão e some no escuro."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Rastrear quem está recrutando",
+          "quando": {
+            "tag": "sc"
+          },
+          "dica": "Alguém do séquito com a tag Information",
+          "resultado": {
+            "texto": [
+              "Quem lê informação no séquito segue os fóruns, as mensagens, os cartões com endereço. Todos levam ao mesmo lugar: a Liga dos Vilões está juntando gente."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "liga",
+                  "valor": 1
+                }
+              },
+              {
+                "xp": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "campo-de-treino",
+      "titulo": "O campo de treinamento",
+      "capitulo": true,
+      "lugar": "campo-de-treino",
+      "alvo": {
+        "nome": "Goto Imasuji/Muscular",
+        "obra": "My Hero Academia"
+      },
+      "texto": [
+        "No terceiro dia de treino, uma fumaça estranha sobe da floresta, e a pousada fica sem sinal. Um menino da pousada, sobrinho de uma das heroínas, corre para o penhasco onde costuma se esconder.",
+        "No penhasco, alguém já espera por ele: um homem de capuz, com músculos que saem da pele como cabos.",
+        {
+          "fala": "alvo",
+          "texto": "Uma criança? Que sorte. Eu queria esquentar antes do trabalho de verdade."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar entre {alvo} e o menino",
+          "resultado": {
+            "texto": [
+              "Os músculos de {alvo} crescem até virar armadura."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "letal": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-selvagem",
+                        "golpe-fatal"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "{alvo} cai do penhasco de costas, inconsciente. O menino, que viu tudo de trás de uma pedra, não chora: só segura a mão de quem chegar perto."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "liga",
+                          "valor": 2
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "herois",
+                          "valor": 6
+                        }
+                      },
+                      {
+                        "xp": 16
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo} no meio de um soco. O menino sai de trás da pedra devagar, sem acreditar."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "liga",
+                          "valor": 2
+                        }
+                      },
+                      {
+                        "xp": 16
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} joga o grupo longe. Antes que ele chegue ao menino, uma das heroínas da pousada aparece e o tira dali: ganhou tempo, mas a luta não acabou."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pegar o menino e correr",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Um salto, o menino no colo, e a trilha abaixo. {alvo} desce o penhasco atrás, e cai direto nas mãos das heroínas da pousada, que já tinham voltado."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "liga",
+                  "valor": 2
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "herois",
+                  "valor": 4
+                }
+              },
+              {
+                "xp": 12
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} é mais rápido que parece. O grupo protege o menino, mas fica sem saída no penhasco."
+            ],
+            "efeitos": [
+              {
+                "dano": 15
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Chamar as heroínas com um sinal no céu",
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Um sinal improvisado sobe acima das árvores. Em minutos, as Wild Wild Pussycats chegam pela floresta, e {alvo} recua para dentro da fumaça."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "liga",
+                  "valor": 2
+                }
+              },
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A fumaça engole o sinal. Ninguém vem."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "fogo-azul",
+      "titulo": "Fogo azul",
+      "capitulo": true,
+      "lugar": "campo-de-treino",
+      "periodo": "noite",
+      "alvo": {
+        "nome": "Atsuhiro Sako/Mr. Compress",
+        "obra": "My Hero Academia"
+      },
+      "texto": [
+        "A floresta queima em azul. No meio da fumaça, um homem de cartola e máscara de teatro faz uma reverência: {alvo}. Na palma da mão dele, uma bolinha de gude que brilha.",
+        {
+          "fala": "alvo",
+          "texto": "Senhoras e senhores, o número da noite: um aluno da U.A. que cabe no bolso. Aplausos, por favor."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Tomar a bolinha de {alvo}",
+          "resultado": {
+            "texto": [
+              "{alvo} joga a bolinha para cima, e a luta começa antes de ela cair."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "encanto",
+                        "distorcao"
+                      ]
+                    },
+                    {
+                      "inimigo": "cultista",
+                      "quantidade": 1
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "A bolinha cai na mão de {contractor}, e é falsa: o aluno de verdade já tinha passado por um portal de fumaça negra. Mas o portal deixou um rastro, e a polícia sabe ler rastros: Kamino."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "liga",
+                          "valor": 3
+                        }
+                      },
+                      {
+                        "xp": 16
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo}, e as bolinhas do bolso dele rolam pelo chão. Nenhuma é o aluno. Preso, ele ri e conta onde a Liga se esconde: um bar em Kamino."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "liga",
+                          "valor": 3
+                        }
+                      },
+                      {
+                        "xp": 16
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} some na fumaça com uma reverência. O fogo azul continua."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir o rastro do portal de fumaça",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "A fumaça negra deixa cheiro e um frio estranho no ar. O grupo segue até a estrada, e acha o que a Liga esqueceu: um recibo de um bar em Kamino."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "liga",
+                  "valor": 3
+                }
+              },
+              {
+                "xp": 12
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O rastro some com o vento. Quando o grupo volta, a fumaça já baixou e o aluno não está."
+            ],
+            "efeitos": []
+          }
+        },
+        {
+          "texto": "Apagar o fogo azul antes que chegue à pousada",
+          "teste": {
+            "tipo": "mistico",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "A pousada fica de pé, e todos os estagiários também, menos um. No chão queimado, uma pista: um recibo de um bar em Kamino."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "liga",
+                  "valor": 3
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "herois",
+                  "valor": 6
+                }
+              },
+              {
+                "xp": 12
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O fogo azul não obedece. O grupo recua com a pousada."
+            ],
+            "efeitos": [
+              {
+                "dano": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-bar",
+      "titulo": "O bar",
+      "capitulo": true,
+      "lugar": "kamino",
+      "alvo": {
+        "nome": "Kurogiri",
+        "obra": "My Hero Academia"
+      },
+      "texto": [
+        "Um bar pequeno, de luz fraca, com copos limpos e garrafas em ordem. Atrás do balcão, um homem feito de névoa negra, de terno e colete: {alvo}. Lá fora, os heróis esperam o sinal.",
+        {
+          "fala": "alvo",
+          "texto": "Não servimos heróis. Mas posso mandar vocês para bem longe."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Segurar {alvo} antes que ele abra um portal",
+          "resultado": {
+            "texto": [
+              "A névoa de {alvo} se espalha pelo bar."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "distorcao",
+                        "encanto"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "{alvo} desaba no balcão, e a névoa some. Sem ele, a Liga não tem como fugir. Num caderno atrás do balcão, um endereço: um armazém do outro lado de Kamino."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "liga",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "herois",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "xp": 16
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo}, e as portas de névoa se fecham com ele. A Liga fica sem saída. Num caderno atrás do balcão, um endereço: um armazém do outro lado de Kamino."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "liga",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "xp": 16
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} manda o grupo para a rua por um portal. Os heróis entram sem o grupo, e o bar já está vazio."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Entrar pelos fundos enquanto os heróis batem na frente",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 6
+          },
+          "sucesso": {
+            "texto": [
+              "Quando a parede da frente cai, o grupo já está na despensa, e acha o que a Liga escondia: o endereço de um armazém do outro lado de Kamino."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "liga",
+                  "valor": 4
+                }
+              },
+              {
+                "xp": 14
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Uma porta range. {alvo} abre um portal, e a Liga some antes do sinal."
+            ],
+            "efeitos": []
+          }
+        },
+        {
+          "texto": "Ligar o bar ao resto da rede",
+          "quando": {
+            "tag": "sc"
+          },
+          "dica": "Alguém do séquito com a tag Information",
+          "resultado": {
+            "texto": [
+              "Contas, entregas, telefonemas. Quem lê informação no séquito acha o fio que liga o bar a um armazém do outro lado de Kamino, e a quem paga as contas dos dois."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "liga",
+                  "valor": 4
+                }
+              },
+              {
+                "xp": 14
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kamino",
+      "titulo": "Kamino",
+      "capitulo": true,
+      "lugar": "kamino",
+      "periodo": "noite",
+      "alvo": {
+        "nome": "All-For-One",
+        "obra": "My Hero Academia"
+      },
+      "texto": [
+        "O armazém explode por dentro. No meio da poeira, um homem de terno e máscara de metal, sem rosto, ergue a mão, e os prédios em volta caem como papel: {alvo}.",
+        "Atrás dele, preso em correntes, o aluno sequestrado.",
+        {
+          "quando": {
+            "companion": {
+              "nome": "Toshinori Yagi/All Might"
+            }
+          },
+          "fala": "Toshinori Yagi/All Might",
+          "texto": "Fiquem atrás de mim. Esse aí é meu."
+        },
+        {
+          "quando": {
+            "nao": {
+              "naBuild": "Toshinori Yagi/All Might"
+            }
+          },
+          "texto": "Do céu, como um meteoro, chega o Símbolo da Paz, All Might. A luta dos dois vai derrubar o bairro."
+        },
+        {
+          "quando": {
+            "todas": [
+              {
+                "naBuild": "Toshinori Yagi/All Might"
+              },
+              {
+                "nao": {
+                  "companion": {
+                    "nome": "Toshinori Yagi/All Might"
+                  }
+                }
+              }
+            ]
+          },
+          "texto": "Não há Símbolo da Paz para vir ajudar. Os heróis que chegaram se olham: é com eles, e com o grupo."
+        },
+        {
+          "fala": "alvo",
+          "texto": "Que gente corajosa. Lembra o meu velho amigo."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Tirar o aluno do meio da luta",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Enquanto o ar treme, o grupo corre pelos escombros, solta as correntes e some com o aluno.",
+              {
+                "quando": {
+                  "companion": {
+                    "nome": "Toshinori Yagi/All Might"
+                  }
+                },
+                "texto": "Com as mãos livres, All Might luta sem se conter. Quando a poeira baixa, {alvo} está no chão."
+              },
+              {
+                "quando": {
+                  "nao": {
+                    "naBuild": "Toshinori Yagi/All Might"
+                  }
+                },
+                "texto": "Com o aluno a salvo, All Might luta sem se conter. Quando a poeira baixa, {alvo} está no chão, e All Might está de pé, magro e cansado, com o punho para o alto."
+              },
+              {
+                "quando": {
+                  "todas": [
+                    {
+                      "naBuild": "Toshinori Yagi/All Might"
+                    },
+                    {
+                      "nao": {
+                        "companion": {
+                          "nome": "Toshinori Yagi/All Might"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "texto": "Sem refém, os heróis que restam atacam juntos, um atrás do outro, até {alvo} cair."
+              }
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "liga",
+                  "valor": 5
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "herois",
+                  "valor": 10
+                }
+              },
+              {
+                "creditos": "dr*5"
+              },
+              {
+                "xp": 30
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um prédio cai entre o grupo e o aluno. Ainda dá para tentar."
+            ],
+            "efeitos": [
+              {
+                "dano": 20
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Enfrentar {alvo}",
+          "resultado": {
+            "texto": [
+              "{alvo} vira a cabeça devagar, como quem nota um inseto."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "letal": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-elemental",
+                        "drenar",
+                        "golpe-fatal"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Contra tudo o que parecia possível, {alvo} cai de joelhos no meio da cratera. A polícia chega com algemas feitas para ele, e o aluno sai das correntes."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "liga",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "herois",
+                          "valor": 15
+                        }
+                      },
+                      {
+                        "creditos": "dr*6"
+                      },
+                      {
+                        "xp": 35
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo}, e o homem mais perigoso do Japão some da cratera. Os heróis olham para {contractor} sem saber o que dizer. O aluno sai das correntes."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "liga",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "xp": 35
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} joga o grupo para longe com uma onda de ar. Ainda dá para voltar, se ainda houver de pé."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Tirar os civis dos prédios em volta",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Escadas, janelas, gente carregada nos ombros. Quando o último prédio cai, está vazio, e quem luta já não precisa ter medo de acertar ninguém.",
+              {
+                "quando": {
+                  "companion": {
+                    "nome": "Toshinori Yagi/All Might"
+                  }
+                },
+                "texto": "All Might olha para trás uma vez, vê a rua vazia, e luta sem se conter. Quando a poeira baixa, {alvo} está no chão, e o aluno sai das correntes."
+              },
+              {
+                "quando": {
+                  "nao": {
+                    "naBuild": "Toshinori Yagi/All Might"
+                  }
+                },
+                "texto": "All Might vê a rua vazia e luta sem se conter. Quando a poeira baixa, {alvo} está no chão, e All Might está de pé, magro e cansado, com o punho para o alto. O aluno sai das correntes."
+              },
+              {
+                "quando": {
+                  "todas": [
+                    {
+                      "naBuild": "Toshinori Yagi/All Might"
+                    },
+                    {
+                      "nao": {
+                        "companion": {
+                          "nome": "Toshinori Yagi/All Might"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "texto": "Com a rua vazia, os heróis que restam atacam juntos, um atrás do outro, até {alvo} cair. O aluno sai das correntes."
+              }
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "liga",
+                  "valor": 5
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "herois",
+                  "valor": 12
+                }
+              },
+              {
+                "creditos": "dr*4"
+              },
+              {
+                "xp": 28
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Há gente demais. O grupo salva quem consegue."
+            ],
+            "efeitos": [
+              {
+                "dano": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "telao-do-festival",
+      "titulo": "O Festival Esportivo",
+      "lugar": "musutafu",
+      "quando": {
+        "evento": "festival-esportivo"
+      },
+      "peso": 40,
+      "intervalo": 10,
+      "texto": [
+        "Os telões de Musutafu mostram o estádio da U.A.: alunos voando, explodindo, congelando a arena. Na praça, todo mundo torce por alguém."
+      ],
+      "escolhas": [
+        {
+          "texto": "Assistir com a multidão",
+          "resultado": {
+            "texto": [
+              "Por uma tarde, ninguém em Musutafu fala de vilão."
+            ],
+            "efeitos": [
+              {
+                "curar": 20
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Estudar os Quirks dos alunos",
+          "teste": {
+            "tipo": "combate",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "Cada luta ensina alguma coisa sobre como um Quirk pode ser usado. O grupo sai da praça com ideias."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Rápido demais para acompanhar pelo telão. Mas foi bonito."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar a polícia a organizar a multidão",
+          "resultado": {
+            "texto": [
+              "Ninguém se perde, ninguém se machuca, e um policial anota o nome de {contractor}."
+            ],
+            "efeitos": [
+              {
+                "reputacao": {
+                  "faccao": "herois",
+                  "valor": 3
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cafe-com-o-detetive",
+      "titulo": "Café com o detetive",
+      "lugar": "musutafu",
+      "peso": 8,
+      "intervalo": 5,
+      "alvo": {
+        "nome": "Naomasa Tsukauchi",
+        "obra": "My Hero Academia"
+      },
+      "texto": [
+        "Numa cafeteria perto da delegacia, {alvo}, o detetive de terno e chapéu, lê relatórios com um café que já esfriou.",
+        {
+          "fala": "alvo",
+          "texto": "Vocês de novo. Sentem. Meu Quirk diz se alguém mente, então nem tentem."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Contar a verdade sobre o grupo",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "{alvo} ouve tudo sem piscar. No fim, fecha o caderno: não é crime ser estranho. Ele paga o café."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 15
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} anota alguma coisa e não diz o quê."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 4
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar do que a polícia anda atrás",
+          "resultado": {
+            "texto": [
+              {
+                "quando": {
+                  "flag": {
+                    "nome": "liga",
+                    "min": 5
+                  }
+                },
+                "texto": "Agora é limpar o que sobrou da Liga. Sem o mandante, eles brigam entre si."
+              },
+              {
+                "quando": {
+                  "todas": [
+                    {
+                      "flag": {
+                        "nome": "stain",
+                        "min": 1
+                      }
+                    },
+                    {
+                      "nao": {
+                        "flag": {
+                          "nome": "liga",
+                          "min": 5
+                        }
+                      }
+                    }
+                  ]
+                },
+                "texto": "Gente demais imitando o assassino de heróis. E alguém organizando essa gente."
+              },
+              {
+                "quando": {
+                  "nao": {
+                    "flag": {
+                      "nome": "stain",
+                      "min": 1
+                    }
+                  }
+                },
+                "texto": "Vigilantes sem licença, vilões de rua, o de sempre. A cidade é grande."
+              }
+            ],
+            "efeitos": [
+              {
+                "afinidade": 5
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

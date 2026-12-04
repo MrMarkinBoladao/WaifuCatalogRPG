@@ -387,6 +387,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 17 (feita, v0.17.0) — fase 4, Dragon Ball:** elenco da época no mapa (na Classic Adventure, só quem é daquela época cruza o caminho do grupo, e não mais o Raditz ou a Videl), segundo arco, *O Rei Demônio Piccolo* (Tambourine na Ilha Papaya, a Terra Sagrada de Karin, a Água Sagrada de Korin, o castelo da Capital Central e o trono, com o Mafuba como saída sem luta), a Capital Central no mapa, facções (escolas da Tartaruga e do Grou, rivais; Corporação Cápsula; o reino e o Exército do Rei Demônio), rotinas, a feira de cápsulas aos domingos, o treino da tartaruga e a audiência com o rei. Testes de base tier passam a exigir dificuldade com `dr` ou `alvo.tier` (nove cenas antigas corrigidas). Próxima: My Hero Academia (18).
 
+**Etapa 18 (feita, v0.18.0) — fase 4, My Hero Academia:** segundo arco, *A Liga dos Vilões* (o vídeo de Hosu e o Spinner, o Muscular no campo de treinamento, o fogo azul e o Mr. Compress, o bar do Kurogiri e Kamino, com o All For One), escrito para os três casos do All Might (no Japão, no séquito, fora da história), com duas saídas sem luta no fim; o campo de treinamento e Kamino abrem no mapa quando a história chega lá; facção da Liga; rotinas das Wild Wild Pussycats e do detetive; o Festival Esportivo nos telões. Próxima: High School DxD (19).
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -417,8 +419,8 @@ Aprofundar Touhou, Fairy Tail, Dragon Ball, My Hero Academia e High School DxD: 
 | 15 | 0.15.0 | Touhou: A Primavera Roubada; rotinas, arcos em sequência, lugares e eventos com condição, atalho de capítulo | **feita** |
 | 16 | 0.16.0 | Fairy Tail: A Torre do Paraíso; Akane, rotinas da guilda, Fantasia, quem fica fora dos encontros | **feita** |
 | 17 | 0.17.0 | Dragon Ball: O Rei Demônio Piccolo; elenco da época, Capital Central, escolas de luta, feira de cápsulas | **feita** |
-| 18 | 0.18.0 | My Hero Academia | próxima |
-| 19 | 0.19.0 | High School DxD | — |
+| 18 | 0.18.0 | My Hero Academia: A Liga dos Vilões; campo de treinamento, Kamino, Festival Esportivo | **feita** |
+| 19 | 0.19.0 | High School DxD | próxima |
 
 ### Fase 5 — Expansão e refinamento
 
