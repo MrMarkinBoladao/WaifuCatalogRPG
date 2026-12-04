@@ -37,6 +37,7 @@ export const MODULOS = [
   'fonte/rides.js',
   'fonte/pvp.js',
   'fonte/equipe.js',
+  'fonte/registro.js',
   'fonte/viagem.js',
   'fonte/combate.js',
   'fonte/situacoes.js',

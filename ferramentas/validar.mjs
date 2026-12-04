@@ -4,6 +4,7 @@ import { carregarTudo } from './dados.mjs';
 import { CHAVES_DE_CONDICAO, percorrerCondicao } from '../fonte/condicoes.js';
 import { TIPOS_DE_EFEITO, QUEM_DA_RELACAO } from '../fonte/situacoes.js';
 import { DIMENSOES } from '../fonte/regras.js';
+import { CHAVES_DO_PLACAR } from '../fonte/registro.js';
 import { TIPOS_DE_OBJETIVO } from '../fonte/missoes.js';
 import { MARCADORES, calcularExpressao } from '../fonte/textos.js';
 import { TIPOS_DE_TESTE, ATRIBUTOS, ESCOPOS, PERIODOS, CHAVES_DE_CLAUSULA, METODOS_DE_CAPTURA, CONDICOES_DE_MISSAO } from '../fonte/regras.js';
@@ -490,6 +491,19 @@ export function validar(dados) {
     for (const t of p.tracos || []) if (!pers.tracos[t]) erros.push(onde + ': traço desconhecido "' + t + '".');
     for (const t of p.interesses || []) if (!(pers.interesses || {})[t]) erros.push(onde + ': interesse desconhecido "' + t + '".');
     if (!acharNoBanco(dados, p.nome, p.obra)) erros.push(onde + ': não está no banco de personagens (' + p.obra + ').');
+  }
+  // Conquistas: id único e faixas sobre chaves do placar.
+  const idsDeConquista = new Set();
+  for (const c of (dados.jogo.conquistas && dados.jogo.conquistas.conquistas) || []) {
+    const onde = 'conquistas.json › ' + c.id;
+    if (idsDeConquista.has(c.id)) erros.push(onde + ': id repetido.');
+    idsDeConquista.add(c.id);
+    if (!c.nome || !c.descricao) erros.push(onde + ': falta nome ou descrição.');
+    for (const [k, f] of Object.entries(c.placar || {})) {
+      if (!CHAVES_DO_PLACAR.includes(k)) erros.push(onde + ': placar desconhecido "' + k + '".');
+      if (!f || (f.min == null && f.max == null)) erros.push(onde + ': a faixa de "' + k + '" precisa de min ou max.');
+    }
+    if (!Object.keys(c.placar || {}).length) erros.push(onde + ': falta o placar.');
   }
   for (const [res, porTraco] of Object.entries(pers.reacoes || {})) {
     if (res === '_sobre') continue;

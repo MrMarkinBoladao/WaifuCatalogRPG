@@ -55,6 +55,10 @@ export function mudarDeLugar(jogo, dados, id) {
   if (!lugar) return null;
   jogo.lugares = jogo.lugares || {};
   jogo.lugares[chaveDoMundo(local)] = lugar.id;
+  // Lugares já visitados, para a enciclopédia (registro.js).
+  const vistos = (jogo.lugaresVistos = jogo.lugaresVistos || {});
+  const lista = (vistos[chaveDoMundo(local)] = vistos[chaveDoMundo(local)] || []);
+  if (!lista.includes(lugar.id)) lista.push(lugar.id);
   return lugar;
 }
 

@@ -2,7 +2,7 @@
 // desenha o estado e se chamam as funções de jogo.js.
 import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
-  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp, resumoDaEquipe, definirFormacao,
+  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp, resumoDaEquipe, definirFormacao, perfilDaCompanion, enciclopedia, conquistasDaPartida,
   resumoDoPvp, irAoClube, desafiarContractor, invadirMundo, atenderChamado, recusarChamado, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
@@ -86,6 +86,8 @@ export function iniciarInterface(doc, dados) {
     loja: { cat: 'talents', busca: '', sel: null, simulacao: null, escolha: '', pessoas: '', pessoaSel: null },
     exportado: '',
     codigo: '',
+    perfil: null, // chave da companion cujo perfil está aberto no Séquito
+    diarioAba: 'diario', // 'diario' | 'enciclopedia' | 'conquistas'
   };
   let avisoTimer = null;
 
@@ -438,7 +440,30 @@ export function iniciarInterface(doc, dados) {
   // -------------------------------------------------------------------------
   // Séquito
 
+  function telaPerfil(p) {
+    const INT = (dados.jogo.personalidades && dados.jogo.personalidades.interesses) || {};
+    let h = '<button class="pequeno" data-acao="fechar-perfil">← Séquito</button>';
+    h += '<h1 style="margin-top:10px">' + esc(p.nome) + '</h1><p class="sub">' + esc(p.obra) + ' · T' + esc(tierComoTexto(p.tier)) + ' · ' + esc(p.papel) + '</p>';
+    h += '<div class="cartao fino">';
+    h += p.tracos.length ? '<p style="margin:0"><b>Jeito:</b> ' + p.tracos.map((t) => '<span class="chip">' + esc(t) + '</span>').join(' ') + '</p>' : '<p class="apagado" style="margin:0">Sem traço de personalidade registrado: reage do jeito padrão.</p>';
+    if (p.interesses.length) h += '<p style="margin:6px 0 0"><b>Gosta de:</b> ' + p.interesses.map((t) => esc(t) + (INT[t] ? ' <span class="apagado">(' + esc(INT[t].descricao) + ')</span>' : '')).join(', ') + '</p>';
+    h += '</div><h2>O que sente por ' + esc(ui.jogo.build.contractor || 'você') + '</h2><div class="cartao fino">';
+    const dims = ['amizade', 'confianca', 'respeito', 'lealdade'].concat(p.relacao.rivalidade ? ['rivalidade'] : [], p.romancePossivel ? ['romance'] : []);
+    for (const k of dims) h += '<div class="linha entre"><span>' + esc(NOME_DA_DIMENSAO[k]) + '</span><span>' + (p.relacao[k] || 0) + '</span></div><div class="barra afinidade"><i style="width:' + (p.relacao[k] || 0) + '%"></i></div>';
+    h += '</div>';
+    if (p.lacos.length) {
+      h += '<h2>Com o resto do séquito</h2><div class="cartao fino">' + p.lacos.map((l) => '<div class="linha entre"><span>' + esc(l.nome) + '</span><span class="apagado">' + (l.rivalidade > l.amizade ? 'rival · ' + l.rivalidade : 'amizade ' + l.amizade + (l.rivalidade ? ' · rivalidade ' + l.rivalidade : '')) + '</span></div>').join('') + '</div>';
+    }
+    h += '<h2>Histórico</h2><div class="cartao fino">' + (p.ficha.length ? p.ficha.map((f) => '<p style="margin:4px 0"><span class="apagado">Dia ' + f.dia + ':</span> ' + esc(f.texto) + '</p>').join('') : '<p class="apagado" style="margin:0">Nada marcante ainda. Conversas, presentes e cenas juntos ficam aqui.</p>') + '</div>';
+    return h;
+  }
+
   function telaSequito() {
+    if (ui.perfil) {
+      const p = perfilDaCompanion(ui.jogo, dados, ui.perfil);
+      if (p) return telaPerfil(p);
+      ui.perfil = null;
+    }
     const b = resumoDaBase(ui.jogo, dados);
     const acoes = (dados.jogo.acoes && dados.jogo.acoes.acoes) || {};
     const rels = resumoDasRelacoes(ui.jogo, dados);
@@ -484,6 +509,7 @@ export function iniciarInterface(doc, dados) {
         if (rel.tracos.length) h += '<div style="margin-top:6px">' + rel.tracos.map((t) => '<span class="chip">' + esc(t) + '</span>').join(' ') + '</div>';
         h += '<div class="apagado" style="margin-top:6px">' + dims.map((k) => esc(NOME_DA_DIMENSAO[k]) + ' ' + rel.relacao[k]).join(' · ') + '</div>';
         if (rel.recusa) h += '<p class="erro">Ainda não confia em ' + esc(ui.jogo.build.contractor || 'você') + ' para lutar junto (lealdade baixa: use Conversar).</p>';
+        h += '<button class="pequeno" style="margin-top:6px;margin-right:6px" data-acao="perfil" data-id="' + esc(m.chave) + '">Perfil</button>';
         if (!b.morte.rip) h += '<button class="pequeno" style="margin-top:6px" data-acao="conversar" data-id="' + esc(m.chave) + '"' + (rel.conversouHoje ? ' disabled' : '') + '>' + (rel.conversouHoje ? 'Já conversaram hoje' : 'Conversar') + '</button>';
         if (b.stronghold) {
           const sh = b.stronghold;
@@ -730,7 +756,10 @@ export function iniciarInterface(doc, dados) {
   }
 
   function telaDiario() {
-    let h = '<h1>Diário</h1>';
+    const ABAS_DO_DIARIO = [['diario', 'Diário'], ['enciclopedia', 'Enciclopédia'], ['conquistas', 'Conquistas']];
+    let h = '<h1>Diário</h1><div class="linha" style="gap:6px;margin-bottom:10px">' + ABAS_DO_DIARIO.map(([id, n]) => '<button class="pequeno' + (ui.diarioAba === id ? ' principal' : '') + '" data-acao="diario-aba" data-id="' + id + '">' + n + '</button>').join('') + '</div>';
+    if (ui.diarioAba === 'enciclopedia') return h + telaEnciclopedia();
+    if (ui.diarioAba === 'conquistas') return h + telaConquistas();
     let dia = null;
     for (const e of ui.jogo.diario.slice().reverse()) {
       if (e.dia !== dia) {
@@ -741,6 +770,29 @@ export function iniciarInterface(doc, dados) {
       h += '<p>' + esc(e.texto) + '</p>';
     }
     if (dia !== null) h += '</div>';
+    return h;
+  }
+
+  function telaEnciclopedia() {
+    let h = '';
+    for (const w of enciclopedia(ui.jogo, dados)) {
+      h += '<details class="cartao fino"' + (w.atual ? ' open' : '') + '><summary><b>' + esc(w.mundo) + '</b>' + (w.condicao ? ' <span class="apagado">· ' + esc(w.condicao) + '</span>' : '') + ' <span class="chip">DR ' + w.dr + '</span>' + (w.atual ? ' <span class="chip grupo">aqui</span>' : '') + '</summary>';
+      h += '<h3>Lugares (' + w.lugares.filter((l) => l.visto).length + '/' + w.lugares.length + ')</h3>' + w.lugares.map((l) => l.visto ? '<p style="margin:4px 0"><b>' + esc(l.nome) + '</b><br><span class="apagado">' + esc(l.descricao) + '</span></p>' : '<p class="apagado" style="margin:4px 0">' + esc(l.nome) + ' (ainda não visitado)</p>').join('');
+      if (w.historias.length) h += '<h3>Histórias</h3>' + w.historias.map((s) => '<p style="margin:4px 0">' + esc(s.titulo) + ' <span class="apagado">· ' + (s.concluida ? 'concluída' : s.emAndamento ? 'em andamento' : 'ainda não começou') + '</span></p>').join('');
+      if (w.faccoes.length) h += '<h3>Facções</h3>' + w.faccoes.map((f) => '<div class="linha entre"><span>' + esc(f.nome) + '</span><span class="' + (f.reputacao > 0 ? 'ok' : f.reputacao < 0 ? 'erro' : 'apagado') + '">' + (f.reputacao > 0 ? '+' : '') + f.reputacao + '</span></div>').join('');
+      h += '<h3>Gente conhecida (' + w.conhecidos.length + ')</h3>' + (w.conhecidos.length ? '<p class="apagado" style="margin:4px 0">' + w.conhecidos.map((c) => esc(c.nome) + (c.capturada ? ' (no séquito)' : ' (' + c.afinidade + ')')).join(', ') + '</p>' : '<p class="apagado">Ninguém ainda.</p>');
+      h += '</details>';
+    }
+    return h;
+  }
+
+  function telaConquistas() {
+    const lista = conquistasDaPartida(ui.jogo, dados);
+    const feitas = lista.filter((c) => c.dia != null);
+    let h = '<p class="sub">' + feitas.length + ' de ' + lista.length + '.</p>';
+    for (const c of feitas.concat(lista.filter((x) => x.dia == null))) {
+      h += '<div class="cartao fino"' + (c.dia == null ? ' style="opacity:.6"' : '') + '><div class="linha entre"><b>' + esc(c.nome) + '</b><span class="apagado">' + (c.dia != null ? 'dia ' + c.dia : 'a conquistar') + '</span></div><div class="apagado">' + esc(c.descricao) + '</div></div>';
+    }
     return h;
   }
 
@@ -975,6 +1027,19 @@ export function iniciarInterface(doc, dados) {
         avisar(e.message);
       }
       depoisDaAcao({ topo: false });
+    },
+    perfil(d) {
+      ui.perfil = d.id;
+      desenhar();
+      window.scrollTo({ top: 0 });
+    },
+    'fechar-perfil'() {
+      ui.perfil = null;
+      desenhar();
+    },
+    'diario-aba'(d) {
+      ui.diarioAba = d.id;
+      desenhar();
     },
     'trocar-grupo'(d) {
       if (!trocarNoGrupo(ui.jogo, dados, d.id, d.sai)) avisar('Não deu para trocar agora.');
@@ -1257,6 +1322,7 @@ export function iniciarInterface(doc, dados) {
     const b = ev.target.closest('[data-aba]');
     if (!b) return;
     ui.tela = b.dataset.aba;
+    ui.perfil = null;
     ui.exportado = '';
     ui.codigo = '';
     desenhar();

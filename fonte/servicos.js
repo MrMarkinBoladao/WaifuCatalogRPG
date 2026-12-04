@@ -10,7 +10,7 @@ import { lugarCombina, mapaDoMundo } from './mundo.js';
 import { fatorDePrecoDoMundo } from './variancia.js';
 import { calcularExpressao } from './textos.js';
 import { interessesDaPessoa } from './condicoes.js';
-import { mudarRelacao } from './relacoes.js';
+import { mudarRelacao, anotarNaFicha } from './relacoes.js';
 
 export const BONUS_DO_PRESENTE_CERTO = 4;
 
@@ -106,6 +106,7 @@ export function usarServico(jogo, dados, lugar, id, opcoes = {}) {
       if (!m) return { ok: false, motivo: 'Escolha alguém do séquito.' };
       const certo = interessesDaPessoa(dados, m)[0];
       const r = mudarRelacao(jogo, dados, m, { amizade: certo ? 6 : 3, confianca: 1 });
+      anotarNaFicha(jogo, m.chave, 'Ganhou ' + (certo ? presenteDoInteresse(dados, certo) : 'um presente') + '.');
       msgs.push(m.nome + ' recebe ' + (certo ? presenteDoInteresse(dados, certo) + ', bem o que queria' : 'o presente') + '. Amizade: ' + r.amizade + '.');
     } else {
       const x = jogo.relacoes[alvo];

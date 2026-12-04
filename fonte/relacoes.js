@@ -85,6 +85,40 @@ export function recusaLutar(jogo, dados, membro) {
 }
 
 // ---------------------------------------------------------------------------
+// Ficha: o histórico do relacionamento de cada companion (o que aconteceu entre os dois), para o perfil.
+
+export const MAX_DA_FICHA = 40;
+
+export function anotarNaFicha(jogo, chave, texto) {
+  if (!chave || !texto) return;
+  const est = jogo.membros[chave] || (jogo.membros[chave] = {});
+  const f = est.ficha || (est.ficha = []);
+  if (f.length && f[f.length - 1].dia === jogo.dia && f[f.length - 1].texto === texto) return;
+  f.push({ dia: jogo.dia, texto });
+  if (f.length > MAX_DA_FICHA) f.splice(0, f.length - MAX_DA_FICHA);
+}
+
+// Perfil de uma companion: quem é, o que sente, com quem se dá e o que já viveu com o contractor.
+export function perfilDoMembro(jogo, dados, chave) {
+  estadoDasRelacoes(jogo);
+  const cs = companions(jogo, dados);
+  const m = cs.find((x) => x.chave === chave);
+  if (!m) return null;
+  const ficha = ((jogo.membros[chave] || {}).ficha || []).slice().reverse();
+  const pessoas = (dados.jogo && dados.jogo.personalidades && dados.jogo.personalidades.pessoas) || [];
+  const p = pessoas.find((x) => normalizarNome(x.nome) === normalizarNome(m.nome) && normalizarNome(x.obra) === normalizarNome(m.obra || ''));
+  return {
+    chave, nome: m.nome, obra: m.obra, tier: m.tierNum, papel: m.papel,
+    tracos: p ? p.tracos || [] : [],
+    interesses: p ? p.interesses || [] : [],
+    relacao: { ...relacaoDoMembro(jogo, dados, m) },
+    romancePossivel: podeTerRomance(jogo, dados, m),
+    lacos: cs.filter((x) => x.chave !== chave).map((x) => ({ nome: x.nome, ...lacoAtual(jogo, m, x) })).sort((a, b) => b.amizade + b.rivalidade - (a.amizade + a.rivalidade)),
+    ficha,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Laços entre companions
 
 function chaveDoLaco(a, b) {
@@ -170,6 +204,7 @@ export function depoisDaVenda(jogo, dados, vendida) {
     if (tem(dados, m, 'leal')) golpe = Math.round(golpe * 1.5);
     if (tem(dados, m, 'calculista')) golpe = Math.round(golpe / 2);
     mudarRelacao(jogo, dados, m, { confianca: -golpe, lealdade: -Math.ceil(golpe / 2) });
+    if (l.amizade >= 40) anotarNaFicha(jogo, m.chave, 'Sentiu muito a venda de ' + vendida.nome + '.');
     if (l.amizade >= 40) msgs.push(m.nome + ' não fala com ' + (jogo.build.contractor || 'o contractor') + ' pelo resto do dia: ' + vendida.nome + ' era amiga.');
     else if (l.rivalidade > l.amizade && l.rivalidade >= 30) msgs.push(m.nome + ' não parece sentir falta de ' + vendida.nome + '.');
   }
@@ -216,6 +251,7 @@ export function conversar(jogo, dados, chave) {
   const r = mudarRelacao(jogo, dados, m, mud);
   if (r.lealdade < 100 && semLealdadeDeBinding(jogo, dados)) r.lealdade = limitar(r.lealdade + 3);
   const tom = r.amizade >= 70 ? 'como velhos amigos' : r.amizade >= 40 ? 'à vontade' : 'ainda medindo as palavras';
+  anotarNaFicha(jogo, chave, 'Conversaram, ' + tom + '.');
   return { ok: true, nome: m.nome, relacao: r, mensagens: [(jogo.build.contractor || 'O contractor') + ' e ' + m.nome + ' conversam um tempo, ' + tom + '.'] };
 }
 

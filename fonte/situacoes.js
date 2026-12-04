@@ -5,7 +5,7 @@
 //   { tipo: 'situacao', id, alvo, fase: 'escolha' | 'resultado', paragrafos, teste, mudancas, pendente }
 // `pendente` é o que vem depois do resultado: { tipo: 'combate', combate } ou { tipo: 'seguir', id }.
 import { avaliarCondicao, condicaoEspecifica, pessoaCombina, dentroDosLimites } from './condicoes.js';
-import { lacoAtual, mudarLaco, mudarRelacao } from './relacoes.js';
+import { lacoAtual, mudarLaco, mudarRelacao, anotarNaFicha } from './relacoes.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, ferirGrupo, darExperiencia, bonusDeTeste } from './grupo.js';
 import { resultadoDaBuild, localAtual, acharNoBanco } from './leitura.js';
 import { paragrafos, variaveisDoTexto, calcularExpressao, trocarMarcadores } from './textos.js';
@@ -454,6 +454,7 @@ export function aplicarEfeito(ctx, ef, cena) {
       const alvos = quem === 'sequito' ? ctx.membros.filter((x) => !x.ehContractor && x.ativo) : [ctx[quem]].filter(Boolean).map((p) => ctx.membros.find((x) => x.chave === p.chave)).filter(Boolean);
       for (const p of alvos) {
         mudarRelacao(jogo, ctx.dados, p, mud);
+        anotarNaFicha(jogo, p.chave, (cena.titulo || 'Uma cena') + ': ' + Object.entries(mud).map(([k, n]) => NOME_DA_DIMENSAO[k].toLowerCase() + ' ' + (n >= 0 ? '+' : '') + n).join(', ') + '.');
         m.push(p.nome + ': ' + Object.entries(mud).map(([k, n]) => NOME_DA_DIMENSAO[k] + ' ' + (n >= 0 ? '+' : '') + n).join(', ') + '.');
       }
       break;
@@ -464,6 +465,8 @@ export function aplicarEfeito(ctx, ef, cena) {
       const b = ctx.companion2 && ctx.membros.find((x) => x.chave === ctx.companion2.chave);
       if (!a || !b) break;
       mudarLaco(jogo, a, b, v);
+      anotarNaFicha(jogo, a.chave, (cena.titulo || 'Uma cena') + ', com ' + b.nome + '.');
+      anotarNaFicha(jogo, b.chave, (cena.titulo || 'Uma cena') + ', com ' + a.nome + '.');
       m.push(a.nome + ' e ' + b.nome + ': ' + Object.entries(v).map(([k, n]) => NOME_DA_DIMENSAO[k] + ' ' + (n >= 0 ? '+' : '') + n).join(', ') + '.');
       break;
     }

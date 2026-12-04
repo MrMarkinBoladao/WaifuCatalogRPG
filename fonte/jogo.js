@@ -22,6 +22,7 @@ import {
   estadoDoPvp, orbesDaBuild, valorDoGrupo, gerarContractor, dentroDaMargem, inimigosDoRival, textoDoRival, lembrarContractor, ehGold,
   conferirPvpNoDia, sortearEncontro, espolioDaInvasao, pagamentoDoChamado, DIAS_ENTRE_INVASOES, DIAS_DE_CONTRA_INVASAO,
 } from './pvp.js';
+import { conferirConquistas, enciclopediaDaPartida, resumoDasConquistas } from './registro.js';
 import { aplicarEquipe, escolherFormacao, formacaoDoJogo, FORMACOES, paresDaEquipe } from './equipe.js';
 import { conferirRides, viagemDeRide, bonusDeFugaDaRide, pedirRide, resumoDasRides, ridesDoComeco } from './rides.js';
 import {
@@ -44,7 +45,7 @@ import {
 } from './stronghold.js';
 import { estadoDoSalario, pagarSalario, servicosAqui, usarServico } from './servicos.js';
 import {
-  estadoDasRelacoes, mudarRelacao, recusaLutar, depoisDaVitoria, depoisDaDerrota, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
+  estadoDasRelacoes, mudarRelacao, recusaLutar, depoisDaVitoria, depoisDaDerrota, perfilDoMembro, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
 } from './relacoes.js';
 import { lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa } from './casa.js';
 import {
@@ -296,6 +297,10 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     anotar(jogo, m);
   }
   atualizarOfertas(contextoDoJogo(jogo, dados), efeitosDoGrupo(jogo, dados).missao);
+  for (const m of conferirConquistas(jogo, dados)) {
+    msgs.push(m);
+    anotar(jogo, m);
+  }
   return msgs;
 }
 
@@ -332,8 +337,10 @@ function conferirRebates(jogo, dados) {
 
 function passarPeriodo(jogo, dados) {
   const rebates = conferirRebates(jogo, dados).concat(conferirVariacoes(jogo, dados));
-  if (rebates.length) return rebates.concat(passarPeriodoSemRebates(jogo, dados));
-  return passarPeriodoSemRebates(jogo, dados);
+  const msgs = rebates.concat(passarPeriodoSemRebates(jogo, dados));
+  const conquistas = conferirConquistas(jogo, dados);
+  for (const m of conquistas) anotar(jogo, m);
+  return msgs.concat(conquistas);
 }
 
 function passarPeriodoSemRebates(jogo, dados) {
@@ -1348,4 +1355,19 @@ export function resumoDaEquipe(jogo, dados) {
   const ctx = contextoDoJogo(jogo, dados);
   const { lutam } = separarLutadores(jogo, dados, ctx.membros, ctx.local.mundo);
   return { formacao: formacaoDoJogo(jogo), formacoes: FORMACOES, pares: paresDaEquipe(jogo, lutam) };
+}
+
+// ---------------------------------------------------------------------------
+// Perfil, enciclopédia e conquistas (relacoes.js, registro.js)
+
+export function perfilDaCompanion(jogo, dados, chave) {
+  return perfilDoMembro(jogo, dados, chave);
+}
+
+export function enciclopedia(jogo, dados) {
+  return enciclopediaDaPartida(jogo, dados);
+}
+
+export function conquistasDaPartida(jogo, dados) {
+  return resumoDasConquistas(jogo, dados);
 }

@@ -348,6 +348,14 @@ Regras em `sanctuaries-e-strongholds/stronghold.md`; código em `fonte/stronghol
 - **Fundo.** O DP não se gasta: fica alocado. Se ele cai (alguém volta ao séquito, é vendida ou morre), no dia seguinte o que passou do fundo desaba, o Gateway em formação primeiro, depois a Layer mais nova.
 - Ficam para depois: Bastions em outros mundos, Tunnels, Size Increase, temas elementais, Corruption, Dungeon Core e as salas especiais (Commerce, Broadcast, Spawning Pits).
 
+## Registro
+
+Código em `fonte/registro.js` e, para o perfil, em `fonte/relacoes.js`.
+
+- **Perfil da companion** (Séquito → Perfil): jeito (traços), gostos (interesses), o que sente pelo contractor em barras, o laço com cada uma do séquito e o **histórico** do relacionamento: conversas, presentes, cenas com efeito na relação ou no laço e a venda de uma amiga ficam anotados com o dia (as 40 mais recentes).
+- **Enciclopédia** (Diário → Enciclopédia): cada mundo por onde o grupo passou, com os lugares (os visitados com descrição; os outros só pelo nome, para dar vontade de ir), as histórias (concluída, em andamento, ainda não começou), as facções com a reputação e quem o grupo conhece de lá. Os lugares visitados ficam em `jogo.lugaresVistos`.
+- **Conquistas** (Diário → Conquistas): `dados/conquistas.json`, cada uma com faixas sobre o placar da partida (vitórias, capturas, mundos, lugares, histórias concluídas, laços, reputação, dias, contatos de PvP…). São conferidas a cada período e a cada dia, entram no diário e ficam com o dia em que vieram.
+
 ## Gravação e exportação
 
 - A partida grava sozinha no navegador depois de cada ação (`localStorage`), com várias partidas lado a lado.
@@ -457,7 +465,9 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 28 (feita, v0.28.0) — romance:** a lista branca de adultas conferidas ganhou 27 nomes com fonte (o validador confere o banco), duas cenas de romance não explícito e a lista em Mais. 
 
-**Etapa 29 (feita, v0.29.0) — combate em equipe:** formações (equilibrada, ofensiva, defensiva, escolta), sinergia de duplas afinadas e de rivais, e o ataque conjunto pelo laço, uma vez por luta. Próximas: perfil e histórico na interface, base e calendário, exploração e social, e as regras do catálogo ainda ausentes. Só depois, mundos novos.
+**Etapa 29 (feita, v0.29.0) — combate em equipe:** formações (equilibrada, ofensiva, defensiva, escolta), sinergia de duplas afinadas e de rivais, e o ataque conjunto pelo laço, uma vez por luta.
+
+**Etapa 30 (feita, v0.30.0) — registro:** perfil da companion com o histórico do relacionamento, enciclopédia dos mundos visitados e 17 conquistas em dados. Próximas: base e calendário (quartos, lazer, aniversários), exploração e social (tesouros, descoberta de lugares, persuasão) e as regras do catálogo ainda ausentes. Só depois, mundos novos.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

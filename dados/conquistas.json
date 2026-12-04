@@ -1,0 +1,22 @@
+{
+  "_sobre": "Conquistas da partida (docs/design.md#registro). Cada uma vale quando o placar fica nas faixas de `placar` (chaves em fonte/registro.js, CHAVES_DO_PLACAR). Ficam no Diário, com o dia em que vieram.",
+  "conquistas": [
+    { "id": "primeira-vitoria", "nome": "Primeira vitória", "descricao": "Vencer a primeira luta.", "placar": { "vitorias": { "min": 1 } } },
+    { "id": "veterano", "nome": "Veterano", "descricao": "Vencer 25 lutas.", "placar": { "vitorias": { "min": 25 } } },
+    { "id": "lenda-de-batalha", "nome": "Lenda de batalha", "descricao": "Vencer 100 lutas.", "placar": { "vitorias": { "min": 100 } } },
+    { "id": "primeira-captura", "nome": "Primeira captura", "descricao": "Trazer alguém para o séquito.", "placar": { "capturas": { "min": 1 } } },
+    { "id": "colecionador", "nome": "Colecionador", "descricao": "Dez capturas.", "placar": { "capturas": { "min": 10 } } },
+    { "id": "sequito-cheio", "nome": "Casa cheia", "descricao": "Oito pessoas no séquito.", "placar": { "sequito": { "min": 8 } } },
+    { "id": "turista", "nome": "Turista do multiverso", "descricao": "Pisar em três mundos.", "placar": { "mundos": { "min": 3 } } },
+    { "id": "andarilho", "nome": "Andarilho", "descricao": "Conhecer 15 lugares.", "placar": { "lugares": { "min": 15 } } },
+    { "id": "conhecido", "nome": "Rosto conhecido", "descricao": "Conhecer 20 pessoas.", "placar": { "conhecidos": { "min": 20 } } },
+    { "id": "fim-de-historia", "nome": "Fim de história", "descricao": "Terminar uma história de mundo.", "placar": { "campanhas": { "min": 1 } } },
+    { "id": "cronista", "nome": "Cronista", "descricao": "Terminar cinco histórias.", "placar": { "campanhas": { "min": 5 } } },
+    { "id": "inseparaveis", "nome": "Inseparáveis", "descricao": "Duas companions com laço de amizade 80.", "placar": { "maiorLaco": { "min": 80 } } },
+    { "id": "confianca-total", "nome": "Amizade de verdade", "descricao": "Uma companion com amizade 90 pelo contractor.", "placar": { "maiorAmizade": { "min": 90 } } },
+    { "id": "heroi-local", "nome": "Herói local", "descricao": "Reputação 50 com alguma facção.", "placar": { "maiorReputacao": { "min": 50 } } },
+    { "id": "mes-de-contrato", "nome": "Um mês de contrato", "descricao": "Chegar ao dia 30.", "placar": { "dias": { "min": 30 } } },
+    { "id": "um-ano", "nome": "Um ano de contrato", "descricao": "Chegar ao dia 360.", "placar": { "dias": { "min": 360 } } },
+    { "id": "rede-de-contatos", "nome": "Rede de contatos", "descricao": "Conhecer cinco outros contractors.", "placar": { "contatosPvp": { "min": 5 } } }
+  ]
+}
