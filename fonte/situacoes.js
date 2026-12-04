@@ -19,6 +19,7 @@ import { marcarCaptura } from './vinculos.js';
 import { anotarCapturaNoSalario } from './servicos.js';
 import { bonusDeReputacao, mudarReputacao, depoisDeVencerPessoas } from './reputacao.js';
 import { comodosDoStronghold } from './stronghold.js';
+import { bonusDeExploracaoDaRide } from './rides.js';
 
 // Biblioteca e oficina da Citadel (stronghold.js).
 function bonusDoStronghold(jogo, tipo) {
@@ -189,7 +190,7 @@ export function quemTenta(ctx, tipo) {
   let melhor = null;
   for (const m of candidatos.length ? candidatos : ctx.membros.filter((x) => x.ehContractor)) {
     const base = def.base === 'tier' ? m.tierNum : def.base;
-    const valor = base + bonusDeTeste(m, tipo) - castigoDeDialogo(ctx.jogo, ctx.dados, contrato, m, tipo) + bonusDeReputacao(ctx, tipo) + bonusDoStronghold(ctx.jogo, tipo);
+    const valor = base + bonusDeTeste(m, tipo) - castigoDeDialogo(ctx.jogo, ctx.dados, contrato, m, tipo) + bonusDeReputacao(ctx, tipo) + bonusDoStronghold(ctx.jogo, tipo) + (tipo === 'exploracao' ? bonusDeExploracaoDaRide(ctx.jogo, ctx.lugar) : 0);
     if (!melhor || valor > melhor.valor) melhor = { membro: m, valor };
   }
   return melhor;

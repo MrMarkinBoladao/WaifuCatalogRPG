@@ -18,6 +18,7 @@ import {
 } from './missoes.js';
 import { avancarPortal, viajar, fecharPortal, abrirPortal, barraDoPortalAtiva, progressoDoPortal, abrirPonte } from './viagem.js';
 import { variacoesDoMundo, sortearRessonancia, NIVEL_DA_VARIANCIA } from './variancia.js';
+import { conferirRides, viagemDeRide, bonusDeFugaDaRide, pedirRide, resumoDasRides, ridesDoComeco } from './rides.js';
 import {
   estadoDoContrato, aplicarDinheiroManda, diaDoContrato, conferirDivida, castigarObrigatoria, registrarEntrega,
   buscarEntregasAqui, entregasPendentes, pegarEmprestimo, pagarEmprestimo, devolverOpcao, devolverPessoa, recomprarClausula,
@@ -150,6 +151,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
   aplicarDinheiroManda(jogo, dados);
   for (const m of pagarSalario(jogo, dados)) anotar(jogo, m);
   conferirVariacoes(jogo, dados);
+  ridesDoComeco(jogo, dados);
   const ctx = contextoDoJogo(jogo, dados);
   anotar(jogo, (build.contractor || 'O contractor') + ' começa a jornada em ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.');
   atualizarOfertas(ctx, efeitosDoGrupo(jogo, dados).missao, { forcar: true });
@@ -251,6 +253,7 @@ export function resumoDaBase(jogo, dados) {
     devedor: Math.max(0, ctx.r.resumo.saldoDevedor || 0),
     missoesAtivas: jogo.missoes.filter((m) => m.situacao === 'andamento'),
     variacoes: (jogo.variacoes || {})[chaveDoMundo(ctx.local)] || [],
+    rides: resumoDasRides(jogo, dados),
   };
 }
 
@@ -263,7 +266,7 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     curarGrupo(jogo, dados, cura);
     if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0; // morto não se cura dormindo
     joiasDoDia(jogo, dados);
-    for (const m of voltou.concat(pagarSalario(jogo, dados), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados))) {
+    for (const m of voltou.concat(pagarSalario(jogo, dados), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados), conferirRides(jogo))) {
       msgs.push(m);
       anotar(jogo, m);
     }
@@ -331,7 +334,7 @@ function passarPeriodo(jogo, dados) {
 function passarPeriodoSemRebates(jogo, dados) {
   jogo.periodo = (jogo.periodo || 0) + 1;
   if (jogo.periodo < PERIODOS.length) {
-    const fim = conferirRip(jogo).concat(concluirCapturas(jogo, dados));
+    const fim = conferirRip(jogo).concat(concluirCapturas(jogo, dados), conferirRides(jogo));
     for (const m of fim) anotar(jogo, m);
     return fim;
   }
@@ -361,9 +364,12 @@ export function irPara(jogo, dados, id) {
   if (!destino) throw new ErroDaPartida('Esse lugar não existe neste mundo.');
   anotar(jogo, 'O grupo vai de ' + atual.nome + ' para ' + destino.nome + '.');
   // Transporte pago (servicos.js): a ida não gasta período, uma vez.
-  const deCarona = jogo.transporte === jogo.dia;
+  // Ride do Shipwright (rides.js): a ida também não gasta período.
+  const ride = viagemDeRide(jogo, atual, destino);
+  const deCarona = !ride && jogo.transporte === jogo.dia;
   if (deCarona) jogo.transporte = null;
-  const msgs = ['O grupo chega a ' + destino.nome + (deCarona ? ', de carona.' : '.')].concat(deCarona ? [] : passarPeriodo(jogo, dados));
+  const como = ride ? ', de ' + ride.nome + '.' : deCarona ? ', de carona.' : '.';
+  const msgs = ['O grupo chega a ' + destino.nome + como].concat(ride || deCarona ? [] : passarPeriodo(jogo, dados));
   for (const m of buscarEntregasAqui(jogo, localAtual(jogo.build), destino.id).concat(tentarRessurreicao(jogo, dados))) {
     msgs.push(m);
     anotar(jogo, m);
@@ -497,7 +503,7 @@ function comecarCombate(jogo, dados, cena, spec) {
   const { lutam, fora } = separarLutadores(jogo, dados, ctx.membros, ctx.local.mundo);
   const grupo = lutam.map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
   const g = efeitosDoGrupo(jogo, dados);
-  const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: meiosDisponiveis(jogo, dados, g.captura), podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga });
+  const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: meiosDisponiveis(jogo, dados, g.captura), podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga + bonusDeFugaDaRide(jogo, dados, ctx.lugar) });
   combate.chanceDeMorte = chanceDeMorteNaLuta(spec, g);
   combate.letal = combate.chanceDeMorte > 0;
   combate.amistoso = !!spec.amistoso; // treino, duelo, torneio: não mexe na reputação
@@ -632,6 +638,14 @@ function separarLutadores(jogo, dados, membros, mundo) {
 export function quemFicaForaDaLuta(jogo, dados) {
   const membros = membrosDaPartida(jogo, dados);
   return separarLutadores(jogo, dados, membros, localAtual(jogo.build).mundo).fora;
+}
+
+// Shipwright: pedir uma Ride pelo app.
+export function pedirRideNoApp(jogo, dados, id) {
+  exigirContrato(jogo);
+  const r = pedirRide(jogo, dados, id);
+  if (r.ok) for (const m of r.mensagens) anotar(jogo, m);
+  return r;
 }
 
 // ---------------------------------------------------------------------------

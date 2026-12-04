@@ -18,7 +18,7 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Lures | 36 | 16 | feito (0.7.0): cada Lure com gatilho; as sexuais, as de idade e Space Truckin' ficam só na build |
 | Other Controls | 2 | 2 | feito |
 | Heritages | 48 | 45 | feito (0.8.0): raízes e expansões com efeito; as três sexuais ficam fora; formas trocáveis em combate ainda não |
-| Sanctuaries & Strongholds | 43 | 8 | parcial (0.8.0 e 0.14.0): a casa, os cômodos, o Stronghold e o Commander; Laws, planetas, temas e Shipwright ainda não |
+| Sanctuaries & Strongholds | 43 | 8 | parcial (0.8.0 e 0.14.0): a casa, os cômodos, o Stronghold e o Commander; Shipwright (0.23.0); Laws, planetas e temas ainda não |
 | Other Perks | 34 | 10 | parcial |
 | Intensity | 67 | 19 | parcial: 19 cláusulas mudam o jogo (0.4.0 e 0.5.0); o Builder conta preço e pagamento |
 | Origens | 5 | 0 | parcial: Possess e Substitute definem o corpo |
@@ -138,7 +138,7 @@ Regras gerais: raiz que se ativa, árvores Dragon, Lunarian, Machina e Theos, de
 | Parte | Mecânica oficial | RPG | Etapa |
 |---|---|---|---|
 | Demiplane (Pocket Space ... Grand Manor, Rainbow Bridge) | casa, treino, oficina, portais para mundos visitados | feito (0.8.0); Warehouse District e os planetas ainda não | 20 |
-| Shipwright (7) | Rides | ausente | 20 |
+| Shipwright (7) | Rides | feito (0.23.0): pedir Ride pelo app, prazos por grade, instalações próprias, forjas, tripulação, Ride inicial; o molde icônico de cada subject ainda não (o banco não tem veículos) | — |
 | Sanctuary e Laws | Jurisdiction, Consequences | parcial (0.8.0): o Sanctuary cura à noite; as Laws ainda não | 13 |
 | Stronghold (Citadel, Bastions, Devotion Points, temas) | base que cresce com a devoção do séquito | parcial (0.14.0): Devotion, Commander, Layers como cômodos, Gateways; Bastions, Tunnels, temas e Corruption ainda não | 20 |
 

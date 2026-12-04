@@ -200,6 +200,14 @@ Regras em `negociacoes-intensity.md#world-variance` e `#dimensional-resonance`; 
 
 **Dimensional Resonance.** So Far Away (o padrão) não muda nada. Closer Than They Appear: todo portal também oferece voltar a qualquer mundo visitado. Brave New Worlds: além disso, explorar um lugar remoto (sem a tag `seguro`) tem 4% de chance de abrir sozinho um portal para um mundo visitado, e 30% desses trazem uma invasão (`geral/ressonancia/invasao-dimensional`). Not in Kansas Anymore: além disso, 3% de chance de achar a passagem para um mundo novo. Os números são escolha do RPG.
 
+## Shipwright e Rides
+
+Regras em `sanctuaries-e-strongholds.md#shipwright`; código em `fonte/rides.js`, modelos em `dados/rides.json` (genéricos: terra, ar, água e espaço, Grade 0 a 5; o molde icônico de cada subject fica para quando o banco tiver veículos).
+
+**Pedir.** Com Shipwright Access, o Séquito mostra a Garagem: escolhe-se um modelo e pede-se. Uma Ride por vez (a nova substitui a antiga quando chega), 12 horas (2 períodos) entre pedidos. Grade 3 para baixo chega em 12 horas; High-Level Access libera Grade 4 (30 dias) e 5 (180 dias). Personal Shipwright constrói na hora o tipo das suas instalações (Garage terra, Hangar ar, Drydock água, Spaceport espaço) até Grade 3; com Orbital Forge, Grade 4 em 2 dias e 5 em 9. Ring Forge faz tudo na hora. Na partida nova, a primeira Ride (até Grade 3, ou 4 com High-Level Access) chega na hora, e One-Time Access traz uma moto.
+
+**No jogo.** Com uma Ride de Grade 1 para cima, ir de um lugar a outro do mapa não gasta período (barco, só entre lugares com a tag `agua`; nada anda em lugar `subterraneo`). Fugir fica 4% mais fácil por grade (o dobro com a tripulação do Roger Roger). De Grade 2 para cima, +1 nos testes de exploração. Os números são escolha do RPG.
+
 ## Morte e garantia
 
 Regras em `regras-adicionais.md#rip`, `negociacoes-intensity.md#death`, `outros-perks.md#warranty-plan` e `defenses.md#fatality-defense`; código em `fonte/morte.js`.
@@ -406,6 +414,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 21 (feita, v0.21.0) — fase 5, revisão de texto e interface (primeira parte):** dinheiro de cada mundo (`moeda` no mapa: ienes em Gensokyo, jewels em Fiore, lien em Vale, ryō, zeni, eris; dólares só no mapa genérico); estados de combate e avisos sem gênero (o banco não diz se é ele ou ela: "entra em concentração", "fica sem reação"); a loja esconde "Ver preço" quando a escolha é uma lista de tocar. Próximas da fase 5: World Variance e Dimensional Resonance (22), Shipwright e Rides (23), PvP e Eye Orbs (24), mundos novos (25 em diante).
 
 **Etapa 22 (feita, v0.22.0) — fase 5, World Variance e Dimensional Resonance:** diferenças do cânone por mundo, sorteadas por partida e por mundo (reputação, preços, inimigos, versões locais de outras obras), mostradas na tela do jogo; portais de volta (Closer Than They Appear), portais ao acaso com invasão (Brave New Worlds) e mundo novo explorando (Not in Kansas Anymore). Próximas: Shipwright e Rides (23), PvP e Eye Orbs (24), polimento geral. Depois disso, os mundos um por vez, na ordem que o Marcos escolher.
+
+**Etapa 23 (feita, v0.23.0) — fase 5, Shipwright e Rides:** Garagem no Séquito, pedido pelo app com prazo por grade, instalações do Personal Shipwright, Orbital e Ring Forge, Roger Roger, Ride inicial e One-Time Access; a Ride deixa andar pelo mapa sem gastar período, ajuda a fugir e a explorar. Próximas: PvP e Eye Orbs (24), polimento geral.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

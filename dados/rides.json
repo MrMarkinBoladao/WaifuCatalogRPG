@@ -1,0 +1,24 @@
+{
+  "_sobre": "Modelos de Ride que o Shipwright da Company entrega (sanctuaries-e-strongholds.md#shipwright). Genéricos de propósito: o molde icônico de cada subject ainda não está no banco. `tipo`: terra, ar, agua ou espaco (no chão de um mundo, a nave vale como aeronave). `grade`: 0 a 5. Efeito em docs/design.md#shipwright-e-rides.",
+  "rides": [
+    { "id": "bicicleta", "nome": "Bicicleta reforçada", "tipo": "terra", "grade": 0, "descricao": "Leve, silenciosa e quase indestrutível." },
+    { "id": "moto", "nome": "Moto de trilha", "tipo": "terra", "grade": 1, "descricao": "Dois lugares, qualquer terreno." },
+    { "id": "picape", "nome": "Picape off-road", "tipo": "terra", "grade": 2, "descricao": "Cabe o séquito inteiro e a bagagem." },
+    { "id": "blindado", "nome": "Blindado leve", "tipo": "terra", "grade": 3, "descricao": "Aguenta tiro, garra e feitiço de pouca monta." },
+    { "id": "tanque", "nome": "Tanque de assalto", "tipo": "terra", "grade": 4, "descricao": "Uma muralha que anda." },
+    { "id": "fortaleza-movel", "nome": "Fortaleza móvel", "tipo": "terra", "grade": 5, "descricao": "Uma base sobre esteiras." },
+    { "id": "asa-delta", "nome": "Asa-delta motorizada", "tipo": "ar", "grade": 1, "descricao": "Para uma pessoa, e só com tempo bom." },
+    { "id": "helicoptero", "nome": "Helicóptero leve", "tipo": "ar", "grade": 2, "descricao": "Pousa em qualquer clareira." },
+    { "id": "vtol", "nome": "Aeronave VTOL de transporte", "tipo": "ar", "grade": 3, "descricao": "Decola na vertical com o séquito a bordo." },
+    { "id": "caca", "nome": "Caça de interceptação", "tipo": "ar", "grade": 4, "descricao": "Rápido demais para quase tudo que voa." },
+    { "id": "aeronave-fortaleza", "nome": "Aeronave-fortaleza", "tipo": "ar", "grade": 5, "descricao": "Um porta-aviões que nunca pousa." },
+    { "id": "bote", "nome": "Bote a motor", "tipo": "agua", "grade": 1, "descricao": "Rios, lagos e costa." },
+    { "id": "lancha", "nome": "Lancha", "tipo": "agua", "grade": 2, "descricao": "Rápida e com cabine." },
+    { "id": "iate-armado", "nome": "Iate armado", "tipo": "agua", "grade": 3, "descricao": "Conforto por fora, canhões por dentro." },
+    { "id": "corveta", "nome": "Corveta", "tipo": "agua", "grade": 4, "descricao": "Navio de guerra de pequeno porte." },
+    { "id": "submarino", "nome": "Submarino de ataque", "tipo": "agua", "grade": 5, "descricao": "Ninguém vê chegar." },
+    { "id": "nave-auxiliar", "nome": "Nave auxiliar", "tipo": "espaco", "grade": 3, "descricao": "Sai da atmosfera e volta." },
+    { "id": "fragata", "nome": "Fragata estelar", "tipo": "espaco", "grade": 4, "descricao": "Uma tripulação pequena e muito alcance." },
+    { "id": "cruzador", "nome": "Cruzador estelar", "tipo": "espaco", "grade": 5, "descricao": "Uma cidade entre as estrelas." }
+  ]
+}

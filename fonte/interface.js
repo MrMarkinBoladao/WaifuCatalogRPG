@@ -2,7 +2,7 @@
 // desenha o estado e se chamam as funções de jogo.js.
 import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
-  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
+  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
@@ -500,6 +500,18 @@ export function iniciarInterface(doc, dados) {
     for (const r of b.morte.renascimentos) h += '<div class="cartao fino"><b>' + esc(r.nome) + '</b> <span class="chip">sem corpo</span><div class="apagado">A garantia da Company entrega um corpo novo no dia ' + r.dia + '.</div></div>';
     const g = b.grupo;
     const t = (dados.jogo.tags && dados.jogo.tags.tags) || {};
+    const rd = b.rides;
+    if (rd.acesso || rd.atual) {
+      const TIPO = { terra: 'terra', ar: 'ar', agua: 'água', espaco: 'espaço' };
+      h += '<h2>Garagem (Shipwright)</h2><div class="cartao fino">';
+      h += rd.atual ? '<p style="margin:0"><b>' + esc(rd.atual.nome) + '</b> <span class="chip">' + TIPO[rd.atual.tipo] + ' · Grade ' + rd.atual.grade + '</span></p><p class="apagado" style="margin:4px 0 0">Ir de um lugar a outro não gasta período' + (rd.atual.tipo === 'agua' ? ' (entre lugares com água)' : '') + '; fugir fica ' + rd.atual.grade * 4 * (rd.tripulacao ? 2 : 1) + '% mais fácil' + (rd.atual.grade >= 2 ? '; +1 nos testes de exploração' : '') + '.</p>' : '<p class="apagado" style="margin:0">Nenhuma Ride ainda.</p>';
+      if (rd.pedido) h += '<p class="apagado" style="margin:6px 0 0">A caminho: ' + esc(rd.pedido.nome) + '.</p>';
+      else if (rd.acesso) {
+        h += '<div class="linha" style="margin-top:8px"><select id="ride-modelo">' + rd.modelos.map((m) => '<option value="' + esc(m.id) + '">' + esc(m.nome) + ' (' + TIPO[m.tipo] + ', G' + m.grade + (m.prazo === 0 ? ', na hora' : m.prazo <= 2 ? ', 12 h' : ', ' + Math.ceil(m.prazo / 3) + ' dias') + ')</option>').join('') + '</select><button class="pequeno" data-acao="pedir-ride"' + (rd.espera > 0 ? ' disabled' : '') + '>Pedir</button></div>';
+        if (rd.espera > 0) h += '<p class="apagado" style="margin:4px 0 0">Próximo pedido em 12 horas desde o último.</p>';
+      }
+      h += '</div>';
+    }
     h += '<h2>Proteções</h2><div class="cartao fino">';
     const defs = Object.entries(g.defesas);
     h += defs.length ? defs.map(([s, n]) => '<span class="chip ' + (n >= 2 ? 'bom' : '') + '">' + esc(t[s] ? t[s].nome : s) + ' · ' + (n >= 2 ? 'imune' : 'resiste') + '</span>').join(' ') : '<span class="apagado">Nenhuma Defense.</span>';
@@ -894,6 +906,12 @@ export function iniciarInterface(doc, dados) {
       ficarNoMundo(ui.jogo);
       ui.msgsBase = ['O portal se fecha.'];
       depoisDaAcao();
+    },
+    'pedir-ride'() {
+      const e = doc.getElementById('ride-modelo');
+      const r = pedirRideNoApp(ui.jogo, dados, e ? e.value : '');
+      avisar(r.ok ? r.mensagens.join(' ') : r.motivo);
+      depoisDaAcao({ topo: false });
     },
     'trocar-grupo'(d) {
       if (!trocarNoGrupo(ui.jogo, dados, d.id, d.sai)) avisar('Não deu para trocar agora.');
