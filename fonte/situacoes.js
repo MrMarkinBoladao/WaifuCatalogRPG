@@ -107,7 +107,10 @@ export function iniciarSituacao(ctx, sit, alvoFixo = null) {
     if (!alvo) return null;
   }
   if (alvo) {
+    const nova = !jogo.relacoes[alvo.chave];
     const rel = relacaoCom(jogo, alvo);
+    // Love Spot: quem vê a pinta pela primeira vez já chega gostando.
+    if (nova && !estaNaBuild(jogo, alvo.nome, alvo.obra)) rel.afinidade = Math.min(99, rel.afinidade + efeitosDoGrupo(jogo, ctx.dados).primeiroEncontro);
     rel.encontros++;
     rel.ultimoDia = jogo.dia;
   }

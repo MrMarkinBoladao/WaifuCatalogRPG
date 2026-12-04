@@ -1,6 +1,6 @@
 # Levantamento: o Waifu Catalog oficial no RPG
 
-Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.6.0) do [roteiro](design.md#roteiro).
+Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.7.0) do [roteiro](design.md#roteiro).
 
 **Como ler.** Em cada linha:
 
@@ -15,7 +15,7 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Talents | 14 | 14 | feito (testes, atributos, afinidade, exploração) |
 | Defenses | 15 | 15 | feito: bloqueiam tags, seguem Resistance Only e No Defenses (0.4.0); Fatality Defense segura a alma (0.5.0) |
 | Bindings | 62 | 17 | parcial: cada raiz prende do seu jeito e 11 expansões têm efeito (0.6.0); o resto é narrativo |
-| Lures | 36 | 1 | parcial: bônus de afinidade genérico para a categoria |
+| Lures | 36 | 16 | feito (0.7.0): cada Lure com gatilho; as sexuais, as de idade e Space Truckin' ficam só na build |
 | Other Controls | 2 | 2 | feito |
 | Heritages | 48 | 4 | parcial: só as raízes, com atributo e uma ação |
 | Sanctuaries & Strongholds | 43 | 0 | ausente |
@@ -38,7 +38,7 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Figurantes (Capturing Extras, 5% do preço) | regras-basicas.md#figurantes | conta | ausente: só se captura gente do banco | 9 |
 | Venda (tier no passo 3) | regras-basicas.md#venda | conta | feito (linha `vendida`) | — |
 | Tier efetivo (passos 1 a 5) | regras-basicas.md#tier-efetivo | parcial | parcial: tier do catálogo + nível | 6 |
-| Followers e familiars (sem romance de binding) | regras-basicas.md#followers | papel na linha | parcial: Only Followers põe `follower` na linha; o resto da diferença vem com as relações | 7 |
+| Followers e familiars (sem romance de binding) | regras-basicas.md#followers | papel na linha | parcial: Only Followers põe `follower` na linha; o resto da diferença vem com as relações | 11 |
 | Minions e summons (50% de desconto, captura junto) | regras-basicas.md#followers | conta o desconto | ausente | 9 |
 | Tiers imaginários e IMG | regras-basicas.md#tiers-imaginários | conta | parcial: o banco tem X/Y/Z, sem regra própria | 9 |
 | Fraquezas categóricas (Intact Weaknesses) | regras-basicas.md#compras | — | ausente: o banco de personagens não traz fraquezas | 11 |
@@ -79,7 +79,7 @@ O Builder já conta o valor de cada opção, o budget, o pagamento de captura e 
 | Payment (100/0 ... 0/100) | divisão captura/venda | feito pelo Builder | — |
 | Contractor Encounters | outros contractors no mundo | ausente | 10 |
 | New Worlds: Open / Delayed / Limited Exploration | como se destrava mundo novo | feito (0.4.0) | — |
-| General Binding Rules: Only Followers / No Loyalty / No Bindings | captura vira follower; sem lealdade; sem binding | parcial (0.4.0): follower e sem binding feitos; a lealdade vem com as relações | 7 |
+| General Binding Rules: Only Followers / No Loyalty / No Bindings | captura vira follower; sem lealdade; sem binding | parcial (0.4.0): follower e sem binding feitos; a lealdade vem com as relações | 11 |
 | Heritages (Open, Ancestral, Only One, Banned) | o que se pode comprar | feito pelo Builder (requisitos) | — |
 | Demiplane (Nomad, Lawless) | o que se pode comprar | feito pelo Builder | — |
 | Defenses: Resistance Only / No Defenses | imunidade e resistência | feito (0.4.0) | — |
@@ -117,8 +117,8 @@ Regras gerais (`bindings/regras-gerais.md`): toda binding dá lealdade e amizade
 
 | Grupo | Mecânica oficial | RPG | Etapa |
 |---|---|---|---|
-| Sensory Lures (5) e expansões | gatilhos por toque, comida, cheiro, voz, olhar | parcial: +3 de afinidade genérico | 7 |
-| Other Lures (Bad Medicine, Don’t Stand So Close...) | gatilho por cuidar, ensinar, segredo, derrota | parcial: Zenryoku Zenkai feito | 7 |
+| Sensory Lures (5) e expansões | gatilhos por toque, comida, cheiro, voz, olhar | feito (0.7.0); expansões sexuais ficam fora | — |
+| Other Lures (Bad Medicine, Don’t Stand So Close...) | gatilho por cuidar, ensinar, segredo, derrota | feito (0.7.0); Arlo e Stacy's Dad ficam fora (idade) | — |
 | Space Truckin’ (14) | captura por atropelamento e isekai | fora (tom e escala); fica só na build | — |
 | Apportation, Conjunction | — | feito | — |
 

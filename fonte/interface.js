@@ -5,8 +5,9 @@ import {
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
-  abrirPortalAgora, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar,
+  abrirPortalAgora, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
 } from './jogo.js';
+import { CONVIVIOS, conviviosDaBuild } from './lures.js';
 import { resumoDosVinculos } from './vinculos.js';
 import { mundoEhDaObra } from './leitura.js';
 import { resumoDoContrato, opcoesDevolviveis, devolucaoDePessoa } from './contrato.js';
@@ -429,6 +430,14 @@ export function iniciarInterface(doc, dados) {
           acoesDoConhecido += '<button class="pequeno" data-acao="vigiar" data-id="' + esc(chave) + '">Vigiar (' + (vin.registros[chave] || 0) + ' registros)</button>' +
             '<button class="pequeno" data-acao="chantagear" data-id="' + esc(chave) + '">Chantagear (' + (vin.compliances[chave] || 0) + '/' + COMPLIANCES_PARA_CAPTURA + ')</button>';
         }
+        if (aqui) {
+          const conv = conviviosDaBuild(ui.jogo, dados);
+          for (const [acao, def] of Object.entries(CONVIVIOS)) {
+            if (!conv[acao]) continue;
+            const feito = (ui.jogo.convivio || {})[chave + '|' + acao] === ui.jogo.dia;
+            acoesDoConhecido += '<button class="pequeno" data-acao="conviver" data-conv="' + acao + '" data-id="' + esc(chave) + '"' + (feito ? ' disabled' : '') + '>' + esc(def.nome) + '</button>';
+          }
+        }
         if (aqui && vin.recursos.ressonancia) {
           const custo = custoDaAmarracao(x.tier);
           acoesDoConhecido += '<button class="pequeno" data-acao="amarrar" data-id="' + esc(chave) + '"' + (vin.ressonancia >= custo ? '' : ' disabled') + '>Amarração (' + custo + ' de Ressonância)</button>';
@@ -844,6 +853,11 @@ export function iniciarInterface(doc, dados) {
       if (!it || !window.confirm('Recomprar ' + it.nome + ' por ' + it.preco + ' créditos? A cláusula deixa de valer.')) return;
       const r = recomprarIntensity(ui.jogo, dados, d.id);
       avisar(r.ok ? 'Recompra feita: ' + r.nome + '.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    conviver(d) {
+      const r = conviverCom(ui.jogo, dados, d.id, d.conv);
+      avisar(r.ok ? r.mensagens.slice(0, 2).join(' ') : r.motivo);
       depoisDaAcao({ topo: false });
     },
     tatuar(d) {

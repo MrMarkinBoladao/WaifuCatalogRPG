@@ -155,6 +155,8 @@ export function efeitosDoGrupo(jogo, dados) {
     fuga: 0,
     afinidadeDerrota: 0,
     contrato: { ...CONTRATO_PADRAO },
+    convivio: {}, // Lures de convívio: ação -> afinidade (lures.js)
+    primeiroEncontro: 0, // Love Spot: afinidade no primeiro encontro
     lista,
   };
   for (const { opcao, nome, quantidade, efeito: ef } of lista) {
@@ -186,6 +188,12 @@ export function efeitosDoGrupo(jogo, dados) {
         break;
       case 'derrota':
         g.afinidadeDerrota += ef.afinidade || 0;
+        break;
+      case 'convivio':
+        g.convivio[ef.acao] = (g.convivio[ef.acao] || 0) + (ef.afinidade || 0);
+        break;
+      case 'primeiroEncontro':
+        g.primeiroEncontro += ef.afinidade || 0;
         break;
       case 'clausula':
         g.contrato[ef.chave] = ef.valor;

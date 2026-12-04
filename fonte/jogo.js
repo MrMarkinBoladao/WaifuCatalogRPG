@@ -26,6 +26,7 @@ import {
   prepararRitual, amarrar,
 } from './vinculos.js';
 import { TAGS_DE_TREINO, experienciaDoTreino } from './regras.js';
+import { conviver } from './lures.js';
 import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
   mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
@@ -123,6 +124,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
     rip: null, // contractor morto: { inicio, limite } em períodos
     encerrada: null, // fim do contrato: { motivo, dia }
     vinculos: {}, // capturas em andamento, joias, Ressonância, chantagem (vinculos.js)
+    convivio: {}, // Lures de convívio feitas hoje: "chave|ação" -> dia (lures.js)
   };
   estadoDoContrato(jogo);
   aplicarDinheiroManda(jogo, dados);
@@ -777,6 +779,16 @@ export function amarrarConhecido(jogo, dados, chave) {
   if (!r.ok) return r;
   r.mensagens = ['A Arte da amarração gasta ' + r.custo + ' de Ressonância.']
     .concat(capturar(contextoDoJogo(jogo, dados), r.pessoa, 'sente a amarração se fechar', 'imediato'), passarPeriodo(jogo, dados));
+  return r;
+}
+
+// Lures de convívio (lures.js): cozinhar, cuidar, ensinar. Gastam um período.
+export function conviverCom(jogo, dados, chave, acao) {
+  acaoDeBase(jogo);
+  const r = conviver(jogo, dados, chave, acao);
+  if (!r.ok) return r;
+  anotar(jogo, r.mensagens.join(' '));
+  r.mensagens = r.mensagens.concat(passarPeriodo(jogo, dados));
   return r;
 }
 

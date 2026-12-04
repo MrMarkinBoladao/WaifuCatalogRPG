@@ -1,11 +1,6 @@
 {
   "_sobre": "O que cada opção do Builder faz no jogo. A chave é o id da opção no Builder. Tipos de efeito em docs/efeitos.md. Opção sem entrada aqui usa o padrão da categoria (em `categorias`), se houver, e sempre vale para as condições das situações.",
-  "categorias": {
-    "lures": {
-      "descricao": "Lure: toda afinidade ganha sobe 3 a mais.",
-      "efeitos": [{ "tipo": "afinidade", "bonus": 3 }]
-    }
-  },
+  "categorias": {},
   "opcoes": {
     "talents/athletic-talent": {
       "descricao": "+10% de velocidade; +2 em testes físicos e +1 em exploração.",
@@ -364,6 +359,66 @@
     "bindings/magic-focus": {
       "descricao": "Itens de foco: preparar o ritual rende mais 1 de Ressonância.",
       "efeitos": [{ "tipo": "ressonancia", "porPreparo": 1 }]
+    },
+    "lures/faerie-feast": {
+      "descricao": "Cozinhar para um conhecido deste mundo (uma vez por dia, um período): +10 de afinidade.",
+      "efeitos": [{ "tipo": "convivio", "acao": "comer", "afinidade": 10 }]
+    },
+    "lures/faerie-feast-master-chef": {
+      "descricao": "A cozinha inteira passa a ter o efeito: cozinhar rende mais 5 de afinidade.",
+      "efeitos": [{ "tipo": "convivio", "acao": "comer", "afinidade": 5 }]
+    },
+    "lures/faerie-feast-the-secret-ingredient-is-love": {
+      "descricao": "Quem cozinha bem no séquito também passa o efeito: cozinhar rende mais 5 de afinidade.",
+      "efeitos": [{ "tipo": "convivio", "acao": "comer", "afinidade": 5 }]
+    },
+    "lures/bad-medicine": {
+      "descricao": "Cuidar de um conhecido deste mundo (uma vez por dia, um período): +8 de afinidade.",
+      "efeitos": [{ "tipo": "convivio", "acao": "cuidar", "afinidade": 8 }]
+    },
+    "lures/dont-stand-so-close-to-me": {
+      "descricao": "Ensinar um conhecido deste mundo (uma vez por dia, um período): +8 de afinidade, e o contractor aprende também (+5 de experiência).",
+      "efeitos": [{ "tipo": "convivio", "acao": "ensinar", "afinidade": 8 }]
+    },
+    "lures/alluring-whisper": {
+      "descricao": "Voz sedutora: +2 nos testes sociais.",
+      "efeitos": [{ "tipo": "teste", "teste": "social", "bonus": 2, "alcance": "contractor" }]
+    },
+    "lures/alluring-whisper-sirens-song": {
+      "descricao": "A voz ordena e empolga multidões: mais +2 nos testes sociais.",
+      "efeitos": [{ "tipo": "teste", "teste": "social", "bonus": 2, "alcance": "contractor" }]
+    },
+    "lures/potpourri": {
+      "descricao": "Aromas que mudam o humor: +1 nos testes sociais.",
+      "efeitos": [{ "tipo": "teste", "teste": "social", "bonus": 1, "alcance": "contractor" }]
+    },
+    "lures/potpourri-smells-like-teen-spirit": {
+      "descricao": "Cheiro mais forte: mais +1 nos testes sociais.",
+      "efeitos": [{ "tipo": "teste", "teste": "social", "bonus": 1, "alcance": "contractor" }]
+    },
+    "lures/love-spot": {
+      "descricao": "Quem vê a pinta pela primeira vez já chega com 10 de afinidade.",
+      "efeitos": [{ "tipo": "primeiroEncontro", "afinidade": 10 }]
+    },
+    "lures/love-spot-your-wings-are-beautiful": {
+      "descricao": "A revelação da pinta pesa mais: mais 5 de afinidade no primeiro encontro.",
+      "efeitos": [{ "tipo": "primeiroEncontro", "afinidade": 5 }]
+    },
+    "lures/open-secret": {
+      "descricao": "Quem gosta de segredos se aproxima: toda afinidade ganha sobe 2 a mais.",
+      "efeitos": [{ "tipo": "afinidade", "bonus": 2 }]
+    },
+    "lures/other-people-s-prize": {
+      "descricao": "O afeto pelo séquito desperta ciúme e interesse: toda afinidade ganha sobe 2 a mais.",
+      "efeitos": [{ "tipo": "afinidade", "bonus": 2 }]
+    },
+    "lures/sticky-fingers": {
+      "descricao": "Toque eletrizante: toda afinidade ganha sobe 3 a mais. O RPG não mostra a parte sexual.",
+      "efeitos": [{ "tipo": "afinidade", "bonus": 3 }]
+    },
+    "lures/tsundere-service": {
+      "descricao": "Agressão vira implicância: quem perde para o grupo ganha 5 de afinidade.",
+      "efeitos": [{ "tipo": "derrota", "afinidade": 5 }]
     }
   }
 }

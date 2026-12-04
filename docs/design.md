@@ -211,6 +211,17 @@ Cada árvore prende do seu jeito (bindings/*.md da referência; código em `font
 - **Uma binding por vez.** Comprar outra raiz devolve a árvore antiga (expansões a 80%), e os efeitos dela somem; a loja mostra a troca antes.
 - **Demoted e treino.** Com Demoted, quem é capturado acima de tier 4 entra em tier 4 e volta um tier a cada 2 níveis (3 com No Skill Framework). *Treinar* gasta um período e dá experiência a quem luta (5 + DR; o dobro em lugar de treino, academia ou guilda).
 
+## Lures
+
+Cada Lure tem o seu gatilho (lures-e-outros-controles.md; código em `fonte/lures.js` e `dados/efeitos/opcoes.json`). Não há mais bônus genérico para a categoria.
+
+- **Convívio:** Faerie Feast (cozinhar, +10), Bad Medicine (cuidar, +8) e Don't Stand So Close to Me (ensinar, +8, e o contractor ganha 5 de experiência) viram ações em Conhecidos, com quem vive no mundo atual, uma de cada por dia, gastando um período. Master Chef e The Secret Ingredient somam +5 cada a cozinhar.
+- **Primeiro encontro:** Love Spot (+10; Your Wings Are Beautiful, +5) dá afinidade a quem o grupo encontra pela primeira vez.
+- **Testes sociais:** Alluring Whisper (+2; Siren's Song, +2) e Potpourri (+1; Smells Like Teen Spirit, +1).
+- **Toda afinidade:** Sticky Fingers (+3), Open Secret (+2), Other People's Prize (+2).
+- **Derrota:** Zenryoku Zenkai (+15) e Tsundere Service (+5) para quem perde para o grupo.
+- **Fora do jogo:** as expansões sexuais (Brown Sugar, Under My Thumb, Dirty Minds, Private Affairs), as que dependem de idade ou aparência de idade (Arlo, Stacy's Dad Has Me Down Bad: o banco não traz idade, e o jogo não supõe) e Space Truckin' ficam só na build.
+
 ## Gravação e exportação
 
 - A partida grava sozinha no navegador depois de cada ação (`localStorage`), com várias partidas lado a lado.
@@ -251,6 +262,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `contrato.js` | O contrato com a Company: empréstimo, juros, dívida, devolução, recompra de Intensity, entregas e Yeet. |
 | `morte.js` | Luta letal, morte de companion, garantia, Fatality Defense, R.I.P. e fim do contrato. |
 | `vinculos.js` | As Bindings em jogo: selo, joia e Shroud na luta, chantagem e ritual fora dela, tatuagens, joias e Ressonância. |
+| `lures.js` | As Lures de convívio (cozinhar, cuidar, ensinar) com conhecidos do mundo atual. |
 | `missoes.js` | Ofertas, progresso e conclusão das missões. |
 | `jogo.js` | A partida: criar a partir da build, ações da base, loja, viagem, exportar. |
 | `gravacao.js` | Gravar, listar e levar partidas. |
@@ -270,6 +282,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 6 (feita, v0.6.0):** bindings e treino. Cada árvore prende do seu jeito: selo em 72 horas, Shroud na hora (e puxa o tier), joia em 3 dias com estoque diário, chantagem com 5 Compliances, amarração com Ressonância; tatuagens da Mystic Tattoo; troca de binding com devolução; Demoted com volta pelo treino; ação *Treinar*. Template Stacking e Added Potential passaram para a etapa 9. Formato de partida 5.
 
+**Etapa 7 (feita, v0.7.0):** Lures com gatilho próprio: convívio em Conhecidos (cozinhar, cuidar, ensinar), primeiro encontro (Love Spot), testes sociais (Alluring Whisper, Potpourri), afinidade geral e derrota; as Lures sexuais, as que dependem de idade e Space Truckin' ficam só na build. As dimensões da relação (confiança, respeito, lealdade, rivalidade) e a lealdade de No Loyalty passaram para a fase 3, junto com as relações.
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -279,7 +293,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | 4. O contrato | 0.4.0 | Serviços da Company (empréstimo, juros a cada 30 dias, dívida com castigo e missão obrigatória, devolução a 80%); cláusulas de Intensity que mudam o jogo: Delivery Speed, New Worlds, General Binding Rules (followers), Defenses (Resistance Only, No Defenses), Interesting Times, Cash Still Rules, Interest Enforced, Dialogue Randomizer, Submissive and Yeetable | — | **feita** |
 | 5. Morte e garantia | 0.5.0 | combate letal, membro caído e morto (`morta` na build), R.I.P. com prazo (Standard, Hustle, Peril, Hardcore), Warranty Plan e Express Delivery (renascimento), ressurreição | 4 | **feita** |
 | 6. Bindings e treino | 0.6.0 | a mecânica de cada árvore (tatuagens, Shroud, Blackmail e Compliance, joias por dia, Ressonância), troca de binding, treino, Demoted e No Skill Framework | 4 | **feita** |
-| 7. Lures e afinidade | 0.7.0 | gatilho próprio de cada Lure (curar, ensinar, comer, derrota, segredo); afinidade com dimensões (fase 3 completa o resto) | 6 | cada Lure fora de Space Truckin’ tem gatilho testado |
+| 7. Lures e afinidade | 0.7.0 | gatilho próprio de cada Lure (cuidar, ensinar, comer, primeiro encontro, social, derrota) | 6 | **feita** |
 | 8. Heritages e base | 0.8.0 | formas, ações e progressão das quatro árvores; Demiplane, Sanctuary e Stronghold como base com cômodos e melhorias (descanso, treino, oficina, portais do Rainbow Bridge, Devotion Points) | 6 | as 48 opções de Heritage e as 43 de base têm efeito ou motivo para não ter |
 | 9. Missões oficiais | 0.9.0 | Template Stacking e Added Potential; categorias com objetivos próprios, condições (Leave no trace, Nerf, Inside Context), recompensa em item ou 80% em crédito, mundo novo na conclusão, renovar ofertas, figurantes, minions e summons | 4 | cada categoria e condição tem pelo menos um modelo de missão |
 

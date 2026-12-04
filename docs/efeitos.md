@@ -60,6 +60,8 @@ Toda opção da build vale para as **condições** das situações, tenha ou nã
 | `joias` | `porDia`, `estoque` | Tempest Jewelry: joias novas por dia e estoque máximo (mais uma por companion). A captura por joia gasta uma. |
 | `ressonancia` | `porPreparo`, `maximo` | Tantric Arts: o que cada período de ritual rende, e o teto. |
 | `chantagem` | `porVigia`, `bonus` | Tormentor's Toolbox: registros por vigia bem-sucedida e bônus na chantagem. |
+| `convivio` | `acao` (`comer`, `cuidar`, `ensinar`), `afinidade` | Lures de convívio: libera a ação com um conhecido do mundo atual (uma vez por dia, um período) e diz quanta afinidade ela dá. |
+| `primeiroEncontro` | `afinidade` | Love Spot: quem o grupo encontra pela primeira vez já chega com essa afinidade. |
 
 ### Cláusulas do contrato (`clausula`)
 

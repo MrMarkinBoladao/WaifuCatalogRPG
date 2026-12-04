@@ -12,7 +12,7 @@ import { lugarCombina } from '../fonte/mundo.js';
 import { normalizarNome, CATEGORIAS_MISSAO } from '../vendor/builder/fonte/motor.js';
 
 const VARS_TESTE = { dr: 5, intensity: 5, dia: 3, tier: 5, 'alvo.tier': 5, nivel: 2 };
-const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 'afinidade', 'acao', 'exploracao', 'viagem', 'descanso', 'missao', 'defesa', 'regeneracao', 'recarga', 'fuga', 'derrota', 'clausula', 'tatuagem', 'joias', 'ressonancia', 'chantagem'];
+const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 'afinidade', 'acao', 'exploracao', 'viagem', 'descanso', 'missao', 'defesa', 'regeneracao', 'recarga', 'fuga', 'derrota', 'clausula', 'tatuagem', 'joias', 'ressonancia', 'chantagem', 'convivio', 'primeiroEncontro'];
 const ALCANCES = ['contractor', 'sequito', 'companions', 'talento'];
 const ALVOS_DE_ACAO = ['inimigo', 'inimigos', 'aliado', 'aliados', 'proprio'];
 const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7'];
@@ -388,6 +388,7 @@ export function validar(dados) {
       if (ef.tipo === 'viagem' && !MODOS_DE_VIAGEM.includes(ef.modo)) erros.push(onde + ': modo de viagem desconhecido "' + ef.modo + '".');
       if (ef.alcance === 'talento' && !onde.includes('talents/')) avisos.push(onde + ': alcance "talento" fora de um Talent.');
       if (ef.tipo === 'captura' && ef.metodo && !METODOS_DE_CAPTURA.includes(ef.metodo)) erros.push(onde + ': método de captura desconhecido "' + ef.metodo + '".');
+      if (ef.tipo === 'convivio' && !['comer', 'cuidar', 'ensinar'].includes(ef.acao)) erros.push(onde + ': convívio desconhecido "' + ef.acao + '".');
       if (ef.tipo === 'clausula') {
         const vals = CHAVES_DE_CLAUSULA[ef.chave];
         if (!vals) erros.push(onde + ': cláusula desconhecida "' + ef.chave + '".');
