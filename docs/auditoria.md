@@ -1,6 +1,6 @@
 # Levantamento: o Waifu Catalog oficial no RPG
 
-Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.11.0) do [roteiro](design.md#roteiro).
+Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.14.0) do [roteiro](design.md#roteiro).
 
 **Como ler.** Em cada linha:
 
@@ -18,7 +18,7 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Lures | 36 | 16 | feito (0.7.0): cada Lure com gatilho; as sexuais, as de idade e Space Truckin' ficam só na build |
 | Other Controls | 2 | 2 | feito |
 | Heritages | 48 | 45 | feito (0.8.0): raízes e expansões com efeito; as três sexuais ficam fora; formas trocáveis em combate ainda não |
-| Sanctuaries & Strongholds | 43 | 6 | parcial (0.8.0): a casa e os cômodos; Stronghold, Laws, planetas e Shipwright ainda não |
+| Sanctuaries & Strongholds | 43 | 8 | parcial (0.8.0 e 0.14.0): a casa, os cômodos, o Stronghold e o Commander; Laws, planetas, temas e Shipwright ainda não |
 | Other Perks | 34 | 10 | parcial |
 | Intensity | 67 | 19 | parcial: 19 cláusulas mudam o jogo (0.4.0 e 0.5.0); o Builder conta preço e pagamento |
 | Origens | 5 | 0 | parcial: Possess e Substitute definem o corpo |
@@ -140,7 +140,7 @@ Regras gerais: raiz que se ativa, árvores Dragon, Lunarian, Machina e Theos, de
 | Demiplane (Pocket Space ... Grand Manor, Rainbow Bridge) | casa, treino, oficina, portais para mundos visitados | feito (0.8.0); Warehouse District e os planetas ainda não | 15 |
 | Shipwright (7) | Rides | ausente | 15 |
 | Sanctuary e Laws | Jurisdiction, Consequences | parcial (0.8.0): o Sanctuary cura à noite; as Laws ainda não | 13 |
-| Stronghold (Citadel, Bastions, Devotion Points, temas) | base que cresce com a devoção do séquito | ausente: depende das relações | 13 |
+| Stronghold (Citadel, Bastions, Devotion Points, temas) | base que cresce com a devoção do séquito | parcial (0.14.0): Devotion, Commander, Layers como cômodos, Gateways; Bastions, Tunnels, temas e Corruption ainda não | 15 |
 
 ## 9. Outros perks
 
