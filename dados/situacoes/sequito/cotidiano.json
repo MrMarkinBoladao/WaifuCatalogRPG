@@ -1,0 +1,730 @@
+{
+  "_sobre": "O dia a dia do séquito: cada companion com interesse conhecido (dados/personalidades.json) chama o contractor para o que gosta de fazer, no lugar certo. E, depois de cinco vitórias, alguém puxa uma comemoração.",
+  "situacoes": [
+    {
+      "id": "livraria",
+      "titulo": "Entre livros",
+      "lugar": {
+        "tags": [
+          "academia",
+          "templo",
+          "casa",
+          "cidade"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 6,
+      "intervalo": 4,
+      "companion": {
+        "interesse": "leitura"
+      },
+      "texto": [
+        "Em {lugar}, {companion} some por um tempo e reaparece com uma pilha de livros nos braços.",
+        {
+          "fala": "companion",
+          "texto": "Achei uma coisa que você precisa ler. Ou, pelo menos, que eu preciso te contar."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir junto",
+          "resultado": {
+            "texto": [
+              "{companion} passa a tarde lendo trechos em voz alta. Alguns são úteis; todos são ditos com uma empolgação difícil de não acompanhar."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 3,
+                  "confianca": 1
+                }
+              },
+              {
+                "xp": 5
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": {
+            "texto": [
+              "{companion} guarda os livros sem reclamar, mas fica com aquele ar de quem tinha muito a dizer."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "treino-por-conta",
+      "titulo": "Treino por conta própria",
+      "lugar": {
+        "tags": [
+          "treino",
+          "guilda",
+          "academia",
+          "casa",
+          "ceu-aberto"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 6,
+      "intervalo": 4,
+      "companion": {
+        "interesse": "treino"
+      },
+      "texto": [
+        "{companion} acorda antes de todo mundo e já está suando quando {contractor} chega em {lugar}.",
+        {
+          "fala": "companion",
+          "texto": "Chegou na hora. Me ajuda com uma série? Treinar sem ninguém não tem graça."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir junto",
+          "resultado": {
+            "texto": [
+              "A série vira duas, depois três. No fim, {companion} se joga no chão, com o cansaço de quem treinou bem, e {contractor} também."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 3,
+                  "confianca": 1
+                }
+              },
+              {
+                "xp": 8
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": {
+            "texto": [
+              "{companion} dá de ombros e volta ao treino sem companhia."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "comer-fora",
+      "titulo": "Uma mesa em {lugar}",
+      "lugar": {
+        "tags": [
+          "taverna",
+          "mercado"
+        ]
+      },
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "peso": 6,
+      "intervalo": 4,
+      "companion": {
+        "interesse": "comida"
+      },
+      "texto": [
+        "{companion} para na frente de {lugar} e fica olhando o cardápio por tempo demais para ser só curiosidade.",
+        {
+          "fala": "companion",
+          "texto": "A gente come aqui. Eu pago. Quer dizer… você paga e eu escolho."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir junto",
+          "resultado": {
+            "texto": [
+              "{companion} pede metade do cardápio e divide tudo com o grupo. É a refeição mais barulhenta da semana."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 3,
+                  "confianca": 1
+                }
+              },
+              {
+                "curar": 20
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": {
+            "texto": [
+              "{companion} lança um último olhar para o cardápio e segue o grupo, em silêncio."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "voltinha-no-mercado",
+      "titulo": "Uma volta no mercado",
+      "lugar": {
+        "tags": [
+          "mercado"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 6,
+      "intervalo": 4,
+      "companion": {
+        "interesse": "compras"
+      },
+      "texto": [
+        "Em {lugar}, {companion} desacelera a cada barraca, examinando cada coisa como se fosse um tesouro.",
+        {
+          "fala": "companion",
+          "texto": "Só uma olhadinha. Cinco minutos. Dez, no máximo."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir junto",
+          "resultado": {
+            "texto": [
+              "Os dez minutos viram uma hora. {companion} volta com uma peça pequena e uma história sobre cada vendedor do lugar."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 3,
+                  "confianca": 1
+                }
+              },
+              {
+                "diario": "{companion} passou a tarde no mercado de {lugar} com {contractor}."
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": {
+            "texto": [
+              "{companion} solta a peça na barraca e alcança o grupo, olhando para trás uma vez só."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "passeio-ao-ar-livre",
+      "titulo": "Ar livre",
+      "lugar": {
+        "tags": [
+          "floresta",
+          "agua",
+          "ceu-aberto",
+          "montanha"
+        ],
+        "semTags": [
+          "grimm"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 6,
+      "intervalo": 4,
+      "companion": {
+        "interesse": "natureza"
+      },
+      "texto": [
+        "{companion} para no meio do caminho em {lugar} só para olhar em volta, respirando fundo.",
+        {
+          "fala": "companion",
+          "texto": "Espera. Olha isso. Não dá para passar correndo por um lugar desses."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir junto",
+          "resultado": {
+            "texto": [
+              "O grupo faz uma pausa longa. {companion} mostra cada coisa que vê, e todo mundo volta à estrada mais descansado."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 3,
+                  "confianca": 1
+                }
+              },
+              {
+                "curar": 15
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": {
+            "texto": [
+              "{companion} concorda e segue, mas vai olhando para os lados até o lugar sumir de vista."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cantoria",
+      "titulo": "Música em {lugar}",
+      "lugar": {
+        "tags": [
+          "taverna",
+          "cidade"
+        ]
+      },
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "peso": 6,
+      "intervalo": 4,
+      "companion": {
+        "interesse": "musica"
+      },
+      "texto": [
+        "Alguém toca em {lugar}, e {companion} começa a marcar o ritmo sem perceber.",
+        {
+          "fala": "companion",
+          "texto": "Essa eu conheço. Mais ou menos. Vem ouvir de perto."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir junto",
+          "resultado": {
+            "texto": [
+              "{companion} acaba cantando junto, e por uma noite o grupo inteiro esquece o contrato."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 3,
+                  "confianca": 1
+                }
+              },
+              {
+                "relacao": {
+                  "quem": "sequito",
+                  "amizade": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": {
+            "texto": [
+              "{companion} para de marcar o ritmo e segue o grupo para fora."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "noite-de-festa",
+      "titulo": "Noite de festa",
+      "lugar": {
+        "tags": [
+          "taverna"
+        ]
+      },
+      "periodo": "noite",
+      "peso": 6,
+      "intervalo": 4,
+      "companion": {
+        "interesse": "festa"
+      },
+      "texto": [
+        "O salão de {lugar} está cheio e barulhento, e {companion} já arrastou uma cadeira para o meio da confusão.",
+        {
+          "fala": "companion",
+          "texto": "Hoje ninguém fala de trabalho. É regra."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir junto",
+          "resultado": {
+            "texto": [
+              "A noite vai longe. {companion} conhece metade do salão antes do fim, e o grupo volta rindo das histórias."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 3,
+                  "confianca": 1
+                }
+              },
+              {
+                "curar": 10
+              },
+              {
+                "relacao": {
+                  "quem": "sequito",
+                  "amizade": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": {
+            "texto": [
+              "{companion} revira os olhos, mas vai embora junto."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "estudo-de-magia",
+      "titulo": "Um experimento",
+      "lugar": {
+        "tags": [
+          "sobrenatural",
+          "templo",
+          "casa",
+          "academia"
+        ]
+      },
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "peso": 6,
+      "intervalo": 4,
+      "companion": {
+        "interesse": "magia"
+      },
+      "texto": [
+        "Em {lugar}, {companion} desenha um círculo no chão e confere três vezes cada linha.",
+        {
+          "fala": "companion",
+          "texto": "Fica aqui do lado. Se der errado, é bom ter alguém para contar como foi."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir junto",
+          "resultado": {
+            "texto": [
+              "Não dá errado, ou quase. O círculo brilha, {companion} anota tudo, e o grupo aprende mais do que esperava."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 3,
+                  "confianca": 1
+                }
+              },
+              {
+                "xp": 6
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": {
+            "texto": [
+              "{companion} apaga o círculo com o pé e diz que fica para outra vez."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "conserto",
+      "titulo": "Mãos à obra",
+      "lugar": {
+        "tags": [
+          "tecnologia",
+          "cidade",
+          "casa"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "peso": 6,
+      "intervalo": 4,
+      "companion": {
+        "interesse": "tecnologia"
+      },
+      "texto": [
+        "{companion} desmontou alguma coisa em {lugar} e agora tem peças espalhadas por todo lado.",
+        {
+          "fala": "companion",
+          "texto": "Não está quebrado. Está sendo melhorado. Segura isso aqui."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir junto",
+          "resultado": {
+            "texto": [
+              "Depois de uma tarde de ferramentas e palpites, a coisa volta a funcionar, e melhor do que antes."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 3,
+                  "confianca": 1
+                }
+              },
+              {
+                "xp": 5
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": {
+            "texto": [
+              "{companion} junta as peças num canto, prometendo terminar mais tarde."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hora-do-cha",
+      "titulo": "Hora do chá",
+      "lugar": {
+        "tags": [
+          "casa",
+          "templo",
+          "povoado",
+          "cidade"
+        ]
+      },
+      "periodo": "tarde",
+      "peso": 6,
+      "intervalo": 4,
+      "companion": {
+        "interesse": "descanso"
+      },
+      "texto": [
+        "{companion} achou um canto sossegado em {lugar} e preparou chá para dois.",
+        {
+          "fala": "companion",
+          "texto": "Senta. O mundo não acaba se a gente parar meia hora."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir junto",
+          "resultado": {
+            "texto": [
+              "Meia hora vira uma tarde inteira de conversa mole. O grupo volta ao trabalho descansado."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 3,
+                  "confianca": 1
+                }
+              },
+              {
+                "curar": 25
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": {
+            "texto": [
+              "{companion} toma o chá sem companhia, olhando o movimento."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": -1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "comemoracao",
+      "titulo": "Comemoração",
+      "lugar": {
+        "tags": [
+          "taverna",
+          "casa"
+        ]
+      },
+      "periodo": "noite",
+      "peso": 5,
+      "intervalo": 10,
+      "quando": {
+        "estatistica": {
+          "vitorias": {
+            "min": 5
+          }
+        }
+      },
+      "companion": {},
+      "texto": [
+        "Depois de tantas lutas vencidas, {companion} decide que já passou da hora de comemorar, e ninguém do grupo discorda.",
+        {
+          "fala": "companion",
+          "texto": "Hoje a gente brinda a cada vitória. Uma por uma."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Comemorar com todo mundo",
+          "resultado": {
+            "texto": [
+              "A noite em {lugar} é longa e barulhenta. Cada um conta a sua versão das lutas, e todas ficam mais heroicas a cada vez."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "sequito",
+                  "amizade": 2,
+                  "lealdade": 1
+                }
+              },
+              {
+                "curar": 20
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Fazer um brinde rápido e descansar",
+          "resultado": {
+            "texto": [
+              "Um brinde, um obrigado de {contractor} a cada um, e cama cedo. Ninguém reclama."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "sequito",
+                  "respeito": 1
+                }
+              },
+              {
+                "curar": 30
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

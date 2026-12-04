@@ -1,5 +1,5 @@
 {
-  "_sobre": "Traços de personalidade de quem a obra define com clareza (docs/design.md#personalidade). Ninguém ganha traço por sorteio: quem não está aqui não tem traço, e reage do jeito padrão. Cada traço muda um pouco como a relação com o contractor anda.",
+  "_sobre": "Traços e interesses de quem a obra define com clareza (docs/design.md#personalidade). Ninguém ganha traço ou interesse por sorteio: quem não está aqui reage do jeito padrão. Cada traço muda um pouco como a relação com o contractor anda; cada interesse abre cenas do dia a dia (dados/situacoes/sequito/cotidiano.json) e faz o presente certo valer mais.",
   "tracos": {
     "leal": "Venda de amiga dói mais; a lealdade nunca cai abaixo de 60.",
     "competitiva": "Vitória dá mais respeito.",
@@ -10,209 +10,77 @@
     "seria": "Treino dá mais respeito.",
     "calculista": "Venda de outra pessoa quase não pesa."
   },
+  "interesses": {
+    "leitura": { "descricao": "Livros, estudo, histórias.", "presente": "um livro raro" },
+    "treino": { "descricao": "Treinar, lutar, se superar.", "presente": "equipamento de treino" },
+    "comida": { "descricao": "Comer bem, cozinhar, doces.", "presente": "um doce caprichado" },
+    "compras": { "descricao": "Lojas, feiras, coleções.", "presente": "uma peça de coleção" },
+    "natureza": { "descricao": "Ar livre, flores, bichos, água.", "presente": "um vaso de flores" },
+    "musica": { "descricao": "Cantar, tocar, ouvir música.", "presente": "uma partitura antiga" },
+    "festa": { "descricao": "Festas, bebida, jogo, barulho.", "presente": "convites para uma festa" },
+    "magia": { "descricao": "Estudar e praticar magia.", "presente": "um grimório" },
+    "tecnologia": { "descricao": "Máquinas, invenções, aparelhos.", "presente": "uma peça de máquina" },
+    "descanso": { "descricao": "Chá, sossego, cochilos.", "presente": "um chá raro" }
+  },
   "pessoas": [
-    {
-      "nome": "Erza Scarlet",
-      "obra": "Fairy Tail",
-      "tracos": [
-        "seria",
-        "leal",
-        "competitiva"
-      ]
-    },
-    {
-      "nome": "Lucy Heartfilia",
-      "obra": "Fairy Tail",
-      "tracos": [
-        "gentil",
-        "alegre"
-      ]
-    },
-    {
-      "nome": "Wendy Marvell",
-      "obra": "Fairy Tail",
-      "tracos": [
-        "gentil",
-        "timida"
-      ]
-    },
-    {
-      "nome": "Aqua",
-      "obra": "KonoSuba",
-      "tracos": [
-        "orgulhosa",
-        "alegre"
-      ]
-    },
-    {
-      "nome": "Megumin",
-      "obra": "KonoSuba",
-      "tracos": [
-        "orgulhosa",
-        "competitiva"
-      ]
-    },
-    {
-      "nome": "Darkness",
-      "obra": "KonoSuba",
-      "tracos": [
-        "leal",
-        "seria"
-      ]
-    },
-    {
-      "nome": "Rias Gremory",
-      "obra": "High School DxD",
-      "tracos": [
-        "orgulhosa",
-        "leal"
-      ]
-    },
-    {
-      "nome": "Himejima Akeno",
-      "obra": "High School DxD",
-      "tracos": [
-        "gentil",
-        "leal"
-      ]
-    },
-    {
-      "nome": "Weiss Schnee",
-      "obra": "RWBY",
-      "tracos": [
-        "orgulhosa",
-        "seria"
-      ]
-    },
-    {
-      "nome": "Ruby Rose",
-      "obra": "RWBY",
-      "tracos": [
-        "alegre",
-        "gentil"
-      ]
-    },
-    {
-      "nome": "Blake Belladonna",
-      "obra": "RWBY",
-      "tracos": [
-        "timida",
-        "seria"
-      ]
-    },
-    {
-      "nome": "Yang Xiao Long",
-      "obra": "RWBY",
-      "tracos": [
-        "alegre",
-        "competitiva"
-      ]
-    },
-    {
-      "nome": "Pyrrha Nikos",
-      "obra": "RWBY",
-      "tracos": [
-        "gentil",
-        "seria"
-      ]
-    },
-    {
-      "nome": "Hyuuga Hinata",
-      "obra": "Naruto",
-      "tracos": [
-        "timida",
-        "gentil"
-      ]
-    },
-    {
-      "nome": "Haruno Sakura",
-      "obra": "Naruto",
-      "tracos": [
-        "competitiva",
-        "leal"
-      ]
-    },
-    {
-      "nome": "Tsunade",
-      "obra": "Naruto",
-      "tracos": [
-        "orgulhosa",
-        "competitiva"
-      ]
-    },
-    {
-      "nome": "Bulma",
-      "obra": "Dragonball series",
-      "tracos": [
-        "orgulhosa",
-        "calculista"
-      ]
-    },
-    {
-      "nome": "Android 18",
-      "obra": "Dragonball series",
-      "tracos": [
-        "calculista",
-        "seria"
-      ]
-    },
-    {
-      "nome": "Hakurei Reimu",
-      "obra": "Touhou",
-      "tracos": [
-        "seria",
-        "orgulhosa"
-      ]
-    },
-    {
-      "nome": "Kirisame Marisa",
-      "obra": "Touhou",
-      "tracos": [
-        "competitiva",
-        "alegre"
-      ]
-    },
-    {
-      "nome": "Izayoi Sakuya",
-      "obra": "Touhou",
-      "tracos": [
-        "seria",
-        "leal"
-      ]
-    },
-    {
-      "nome": "Remilia Scarlet",
-      "obra": "Touhou",
-      "tracos": [
-        "orgulhosa",
-        "calculista"
-      ]
-    },
-    {
-      "nome": "Cirno",
-      "obra": "Touhou",
-      "tracos": [
-        "orgulhosa",
-        "alegre",
-        "competitiva"
-      ]
-    },
-    {
-      "nome": "Patchouli Knowledge",
-      "obra": "Touhou",
-      "tracos": [
-        "seria",
-        "timida"
-      ]
-    },
-    {
-      "nome": "Hong Meiling",
-      "obra": "Touhou",
-      "tracos": [
-        "alegre",
-        "leal"
-      ]
-    }
+    { "nome": "Erza Scarlet", "obra": "Fairy Tail", "tracos": ["seria", "leal", "competitiva"], "interesses": ["treino", "comida"] },
+    { "nome": "Lucy Heartfilia", "obra": "Fairy Tail", "tracos": ["gentil", "alegre"], "interesses": ["leitura", "compras"] },
+    { "nome": "Wendy Marvell", "obra": "Fairy Tail", "tracos": ["gentil", "timida"], "interesses": ["natureza", "magia"] },
+    { "nome": "Aqua", "obra": "KonoSuba", "tracos": ["orgulhosa", "alegre"], "interesses": ["festa"] },
+    { "nome": "Megumin", "obra": "KonoSuba", "tracos": ["orgulhosa", "competitiva"], "interesses": ["magia"] },
+    { "nome": "Darkness", "obra": "KonoSuba", "tracos": ["leal", "seria"], "interesses": ["treino"] },
+    { "nome": "Rias Gremory", "obra": "High School DxD", "tracos": ["orgulhosa", "leal"], "interesses": ["leitura"] },
+    { "nome": "Himejima Akeno", "obra": "High School DxD", "tracos": ["gentil", "leal"], "interesses": ["descanso"] },
+    { "nome": "Weiss Schnee", "obra": "RWBY", "tracos": ["orgulhosa", "seria"], "interesses": ["musica", "compras"] },
+    { "nome": "Ruby Rose", "obra": "RWBY", "tracos": ["alegre", "gentil"], "interesses": ["comida", "tecnologia"] },
+    { "nome": "Blake Belladonna", "obra": "RWBY", "tracos": ["timida", "seria"], "interesses": ["leitura"] },
+    { "nome": "Yang Xiao Long", "obra": "RWBY", "tracos": ["alegre", "competitiva"], "interesses": ["festa", "treino"] },
+    { "nome": "Pyrrha Nikos", "obra": "RWBY", "tracos": ["gentil", "seria"], "interesses": ["treino"] },
+    { "nome": "Hyuuga Hinata", "obra": "Naruto", "tracos": ["timida", "gentil"], "interesses": ["natureza"] },
+    { "nome": "Haruno Sakura", "obra": "Naruto", "tracos": ["competitiva", "leal"], "interesses": ["treino"] },
+    { "nome": "Tsunade", "obra": "Naruto", "tracos": ["orgulhosa", "competitiva"], "interesses": ["festa"] },
+    { "nome": "Bulma", "obra": "Dragonball series", "tracos": ["orgulhosa", "calculista"], "interesses": ["tecnologia", "compras"] },
+    { "nome": "Android 18", "obra": "Dragonball series", "tracos": ["calculista", "seria"], "interesses": ["compras"] },
+    { "nome": "Hakurei Reimu", "obra": "Touhou", "tracos": ["seria", "orgulhosa"], "interesses": ["descanso"] },
+    { "nome": "Kirisame Marisa", "obra": "Touhou", "tracos": ["competitiva", "alegre"], "interesses": ["magia", "compras"] },
+    { "nome": "Izayoi Sakuya", "obra": "Touhou", "tracos": ["seria", "leal"], "interesses": ["descanso"] },
+    { "nome": "Remilia Scarlet", "obra": "Touhou", "tracos": ["orgulhosa", "calculista"], "interesses": ["festa"] },
+    { "nome": "Cirno", "obra": "Touhou", "tracos": ["orgulhosa", "alegre", "competitiva"], "interesses": ["natureza"] },
+    { "nome": "Patchouli Knowledge", "obra": "Touhou", "tracos": ["seria", "timida"], "interesses": ["leitura", "magia"] },
+    { "nome": "Hong Meiling", "obra": "Touhou", "tracos": ["alegre", "leal"], "interesses": ["treino", "descanso"] },
+    { "nome": "Tenten", "obra": "Naruto", "tracos": ["competitiva", "alegre"], "interesses": ["treino", "compras"] },
+    { "nome": "Temari", "obra": "Naruto", "tracos": ["orgulhosa", "seria"], "interesses": ["treino", "natureza"] },
+    { "nome": "Yamanaka Ino", "obra": "Naruto", "tracos": ["orgulhosa", "alegre"], "interesses": ["compras", "natureza"] },
+    { "nome": "Mitarashi Anko", "obra": "Naruto", "tracos": ["alegre", "competitiva"], "interesses": ["comida", "treino"] },
+    { "nome": "Yuuhi Kurenai", "obra": "Naruto", "tracos": ["gentil", "seria"], "interesses": ["natureza"] },
+    { "nome": "Yunyun", "obra": "KonoSuba", "tracos": ["timida", "gentil"], "interesses": ["leitura", "magia"] },
+    { "nome": "Wiz", "obra": "KonoSuba", "tracos": ["gentil"], "interesses": ["compras", "magia"] },
+    { "nome": "Rumi Usagiyama/Mirko", "obra": "My Hero Academia", "tracos": ["competitiva", "orgulhosa"], "interesses": ["treino", "comida"] },
+    { "nome": "Yaoyorozu Momo/Creati", "obra": "My Hero Academia", "tracos": ["seria", "gentil"], "interesses": ["leitura"] },
+    { "nome": "Jiro Kyouka/Earphone Jack", "obra": "My Hero Academia", "tracos": ["timida"], "interesses": ["musica"] },
+    { "nome": "Ashido Mina/Pinky", "obra": "My Hero Academia", "tracos": ["alegre"], "interesses": ["festa", "musica"] },
+    { "nome": "Asui Tsuyu/Froppy", "obra": "My Hero Academia", "tracos": ["gentil", "seria"], "interesses": ["natureza"] },
+    { "nome": "Kendo Itsuka/Battle Fist", "obra": "My Hero Academia", "tracos": ["leal", "seria"], "interesses": ["treino"] },
+    { "nome": "Asia Argento", "obra": "High School DxD", "tracos": ["gentil", "timida"], "interesses": ["natureza"] },
+    { "nome": "Xenovia Quarta", "obra": "High School DxD", "tracos": ["seria", "competitiva"], "interesses": ["treino", "comida"] },
+    { "nome": "Shidou Irina", "obra": "High School DxD", "tracos": ["alegre", "leal"], "interesses": ["festa", "treino"] },
+    { "nome": "Toujou Shirone (\"Koneko\")", "obra": "High School DxD", "tracos": ["timida", "seria"], "interesses": ["comida"] },
+    { "nome": "Ravel Phenex", "obra": "High School DxD", "tracos": ["orgulhosa", "calculista"], "interesses": ["leitura"] },
+    { "nome": "Rossweisse", "obra": "High School DxD", "tracos": ["seria", "calculista"], "interesses": ["compras", "leitura"] },
+    { "nome": "Chi-Chi", "obra": "Dragonball series", "tracos": ["orgulhosa", "leal"], "interesses": ["comida"] },
+    { "nome": "Videl", "obra": "Dragonball series", "tracos": ["competitiva", "seria"], "interesses": ["treino"] },
+    { "nome": "Mavis Vermillion", "obra": "Fairy Tail", "tracos": ["calculista", "alegre"], "interesses": ["leitura", "natureza"] },
+    { "nome": "Juvia Lockser", "obra": "Fairy Tail", "tracos": ["leal", "timida"], "interesses": ["natureza"] },
+    { "nome": "Levy McGarden", "obra": "Fairy Tail", "tracos": ["gentil", "alegre"], "interesses": ["leitura"] },
+    { "nome": "Mirajane Strauss", "obra": "Fairy Tail", "tracos": ["gentil", "alegre"], "interesses": ["comida", "festa"] },
+    { "nome": "Cana Alberona", "obra": "Fairy Tail", "tracos": ["alegre", "competitiva"], "interesses": ["festa"] },
+    { "nome": "Alice Margatroid", "obra": "Touhou", "tracos": ["seria", "calculista"], "interesses": ["magia", "leitura"] },
+    { "nome": "Konpaku Youmu", "obra": "Touhou", "tracos": ["seria", "leal"], "interesses": ["treino"] },
+    { "nome": "Saigyouji Yuyuko", "obra": "Touhou", "tracos": ["alegre", "calculista"], "interesses": ["comida"] },
+    { "nome": "Kochiya Sanae", "obra": "Touhou", "tracos": ["alegre", "competitiva"], "interesses": ["festa", "tecnologia"] },
+    { "nome": "Shameimaru Aya", "obra": "Touhou", "tracos": ["calculista", "competitiva"], "interesses": ["tecnologia"] },
+    { "nome": "Nora Valkyrie", "obra": "RWBY", "tracos": ["alegre", "competitiva"], "interesses": ["comida"] },
+    { "nome": "Glynda Goodwitch", "obra": "RWBY", "tracos": ["seria"], "interesses": ["leitura"] }
   ],
   "reacoes": {
     "_sobre": "Fala de uma companion que lutou, no fim da luta. Uma lista por traço; quem não tem traço com fala usa `padrao`. {companion} é quem fala, {contractor} o contractor.",

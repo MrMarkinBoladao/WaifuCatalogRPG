@@ -9,6 +9,16 @@ import { curarGrupo, darExperiencia, estadoDoMembro, membrosDaPartida } from './
 import { lugarCombina, mapaDoMundo } from './mundo.js';
 import { fatorDePrecoDoMundo } from './variancia.js';
 import { calcularExpressao } from './textos.js';
+import { interessesDaPessoa } from './condicoes.js';
+import { mudarRelacao } from './relacoes.js';
+
+export const BONUS_DO_PRESENTE_CERTO = 4;
+
+// O presente certo para o interesse (dados/personalidades.json, `interesses`).
+function presenteDoInteresse(dados, k) {
+  const i = (dados.jogo && dados.jogo.personalidades && dados.jogo.personalidades.interesses || {})[k];
+  return (i && i.presente) || 'algo do gosto';
+}
 import { experienciaDoTreino, SALARIO_MENSAL, PERIODO_DE_SALARIO, DOLARES_POR_CREDITO, MAX_EQUIPAMENTOS } from './regras.js';
 
 export function estadoDoSalario(jogo) {
@@ -88,10 +98,23 @@ export function usarServico(jogo, dados, lugar, id, opcoes = {}) {
   const ef = s.efeito || {};
   const msgs = [];
   if (ef.presente) {
-    const x = jogo.relacoes[opcoes.alvo];
-    if (!x || x.capturada || !mundoEhDaObra(dados, localAtual(jogo.build).mundo, x.obra)) return { ok: false, motivo: 'Escolha alguém que o grupo conhece neste mundo.' };
-    x.afinidade = Math.min(99, x.afinidade + ef.presente);
-    msgs.push(x.nome + ' recebe o presente. Afinidade: +' + ef.presente + ' (' + x.afinidade + '/100).');
+    // Para alguém do séquito ("membro:<chave>") ou para um conhecido deste mundo. Quem tem interesse
+    // conhecido (dados/personalidades.json) ganha o presente certo, que vale mais.
+    const alvo = String(opcoes.alvo || '');
+    if (alvo.startsWith('membro:')) {
+      const m = membrosDaPartida(jogo, dados).find((y) => !y.ehContractor && y.chave === alvo.slice(7));
+      if (!m) return { ok: false, motivo: 'Escolha alguém do séquito.' };
+      const certo = interessesDaPessoa(dados, m)[0];
+      const r = mudarRelacao(jogo, dados, m, { amizade: certo ? 6 : 3, confianca: 1 });
+      msgs.push(m.nome + ' recebe ' + (certo ? presenteDoInteresse(dados, certo) + ', bem o que queria' : 'o presente') + '. Amizade: ' + r.amizade + '.');
+    } else {
+      const x = jogo.relacoes[alvo];
+      if (!x || x.capturada || !mundoEhDaObra(dados, localAtual(jogo.build).mundo, x.obra)) return { ok: false, motivo: 'Escolha alguém que o grupo conhece neste mundo.' };
+      const certo = interessesDaPessoa(dados, x)[0];
+      const n = ef.presente + (certo ? BONUS_DO_PRESENTE_CERTO : 0);
+      x.afinidade = Math.min(99, x.afinidade + n);
+      msgs.push(x.nome + ' recebe ' + (certo ? presenteDoInteresse(dados, certo) + ', bem o que queria' : 'o presente') + '. Afinidade: +' + n + ' (' + x.afinidade + '/100).');
+    }
   }
   if (ef.equipamento) {
     const m = membrosDaPartida(jogo, dados).find((y) => y.chave === opcoes.membro);

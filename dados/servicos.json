@@ -24,7 +24,7 @@
     {
       "id": "presente",
       "nome": "Presente",
-      "descricao": "Comprar um presente para alguém que o grupo conhece neste mundo: +6 de afinidade.",
+      "descricao": "Comprar um presente para alguém do séquito (amizade) ou que o grupo conhece neste mundo (+6 de afinidade). Para quem tem gosto conhecido, o presente certo vale mais.",
       "lugar": { "tags": ["mercado", "cidade"] },
       "moeda": "salario",
       "preco": "100 + dr*50",

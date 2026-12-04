@@ -36,7 +36,7 @@ test('serviços pagos com o salário: curandeiro (uma vez por dia), presente, tr
   const k = chaveDaPessoa('Cana Alberona', 'Fairy Tail');
   relacaoCom(jogo, { chave: k, nome: 'Cana Alberona', obra: 'Fairy Tail', tier: 5 });
   assert.ok(usarServicoAqui(jogo, dados, 'presente', { alvo: k }).ok);
-  assert.equal(jogo.relacoes[k].afinidade, 6);
+  assert.equal(jogo.relacoes[k].afinidade, 10); // Cana gosta de festa: o presente certo vale +4
   assert.ok(usarServicoAqui(jogo, dados, 'transporte').ok);
   const periodo = jogo.periodo;
   irPara(jogo, dados, 'guilda');
@@ -83,4 +83,19 @@ test('economia: o ganho semanal fica na faixa combinada', async () => {
     const preco = dados.economia.precoPorTier.tier[String(dr)];
     assert.ok(ganho >= 10 && ganho <= 10 + preco * 6, id + ': ' + ganho + ' por semana (DR ' + dr + ', preço ' + preco + ')');
   }
+});
+
+test('presente para alguém do séquito: amizade; com gosto conhecido, o presente certo vale mais', async () => {
+  const jogo = await partidaDe('naruto');
+  const ms = membrosDaPartida(jogo, dados).filter((m) => !m.ehContractor);
+  const sakura = ms.find((m) => m.nome === 'Haruno Sakura');
+  jogo.salario.saldo = 1e6;
+  const { relacaoDoMembro } = await import('../fonte/relacoes.js');
+  const antes = relacaoDoMembro(jogo, dados, sakura).amizade;
+  const lugar = resumoDaBase(jogo, dados).servicos.find((s) => s.id === 'presente');
+  assert.ok(lugar, 'Konoha tem mercado');
+  const r = usarServicoAqui(jogo, dados, 'presente', { alvo: 'membro:' + sakura.chave });
+  assert.ok(r.ok, r.motivo);
+  assert.equal(relacaoDoMembro(jogo, dados, sakura).amizade, antes + 6);
+  assert.ok(r.mensagens.some((m) => m.includes('equipamento de treino')));
 });

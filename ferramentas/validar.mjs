@@ -29,7 +29,7 @@ const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 
 const ALCANCES = ['contractor', 'sequito', 'companions', 'talento'];
 const ALVOS_DE_ACAO = ['inimigo', 'inimigos', 'aliado', 'aliados', 'proprio'];
 const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7'];
-const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa', 'traco', 'relacao'];
+const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa', 'traco', 'relacao', 'interesse'];
 const CHAVES_DE_DUPLA = ['outra', 'laco'];
 // Vocabulário das tags de lugar (docs/mundos.md#tags-de-lugar).
 export const TAGS_DE_LUGAR = ['cidade', 'povoado', 'mercado', 'taverna', 'lei', 'tecnologia', 'seguro', 'estrada', 'ermo', 'floresta', 'montanha', 'agua', 'ruinas', 'ceu-aberto', 'academia', 'treino', 'guilda', 'templo', 'sobrenatural', 'subterraneo', 'grimm', 'casa'];
@@ -363,6 +363,10 @@ export function validar(dados) {
       for (const k of Object.keys(s.dupla.laco || {})) if (!['amizade', 'rivalidade'].includes(k)) erros.push(onde + ': dupla.laco só olha amizade e rivalidade.');
     }
     if (JSON.stringify([s.titulo, s.texto, s.escolhas]).includes('{companion2') && !s.dupla) erros.push(onde + ': usa {companion2} sem `dupla`.');
+    for (const filtro of [s.companion, s.dupla && s.dupla.outra]) {
+      for (const t of [].concat((filtro && filtro.interesse) || [])) if (!((dados.jogo.personalidades || {}).interesses || {})[t]) erros.push(onde + ': interesse desconhecido "' + t + '".');
+      for (const t of [].concat((filtro && filtro.traco) || [])) if (!((dados.jogo.personalidades || {}).tracos || {})[t]) erros.push(onde + ': traço desconhecido "' + t + '".');
+    }
     if (s.companion) {
       for (const k of Object.keys(s.companion)) if (!CHAVES_DE_PESSOA.includes(k)) erros.push(onde + ': filtro de companion desconhecido "' + k + '".');
       if (s.companion.tag) sigla(onde, s.companion.tag);
@@ -481,6 +485,7 @@ export function validar(dados) {
   for (const p of pers.pessoas || []) {
     const onde = 'personalidades.json › ' + p.nome;
     for (const t of p.tracos || []) if (!pers.tracos[t]) erros.push(onde + ': traço desconhecido "' + t + '".');
+    for (const t of p.interesses || []) if (!(pers.interesses || {})[t]) erros.push(onde + ': interesse desconhecido "' + t + '".');
     if (!acharNoBanco(dados, p.nome, p.obra)) erros.push(onde + ': não está no banco de personagens (' + p.obra + ').');
   }
   for (const [res, porTraco] of Object.entries(pers.reacoes || {})) {

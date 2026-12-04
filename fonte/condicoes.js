@@ -44,6 +44,7 @@ export function pessoaCombina(p, f, ctx) {
   if (f.ativo != null && !!p.ativo !== !!f.ativo) return false;
   // Traço de personalidade (dados/personalidades.json) e relação com o contractor (só companions).
   if (f.traco && ctx && !comoLista(f.traco).some((t) => tracosDaPessoa(ctx.dados, p).includes(t))) return false;
+  if (f.interesse && ctx && !comoLista(f.interesse).some((t) => interessesDaPessoa(ctx.dados, p).includes(t))) return false;
   if (f.relacao && ctx) {
     const r = (p.chave && ctx.jogo.membros[p.chave] && ctx.jogo.membros[p.chave].relacao) || RELACAO_INICIAL;
     if (!dentroDosLimites(r, f.relacao)) return false;
@@ -56,10 +57,19 @@ export function pessoaCombina(p, f, ctx) {
   return true;
 }
 
-function tracosDaPessoa(dados, p) {
+function fichaDaPessoa(dados, p) {
   const lista = (dados && dados.jogo && dados.jogo.personalidades && dados.jogo.personalidades.pessoas) || [];
-  const x = lista.find((y) => normalizarNome(y.nome) === normalizarNome(p.nome) && normalizarNome(y.obra) === normalizarNome(p.obra || ''));
-  return x ? x.tracos : [];
+  return lista.find((y) => normalizarNome(y.nome) === normalizarNome(p.nome) && normalizarNome(y.obra) === normalizarNome(p.obra || '')) || null;
+}
+
+function tracosDaPessoa(dados, p) {
+  const x = fichaDaPessoa(dados, p);
+  return x ? x.tracos || [] : [];
+}
+
+export function interessesDaPessoa(dados, p) {
+  const x = fichaDaPessoa(dados, p);
+  return x ? x.interesses || [] : [];
 }
 
 // { amizade: { min, max }, ... } contra os valores (relação ou laço).
@@ -87,6 +97,8 @@ function campanhaEmAberto(ctx) {
 }
 
 const AVALIADORES = {
+  // Contadores da partida (lutas, vitorias, derrotas, capturas, situacoes) em faixas.
+  estatistica: (v, ctx) => dentroDosLimites(ctx.jogo.estatisticas || {}, v),
   campanhaEmAberto: (v, ctx) => campanhaEmAberto(ctx) === !!v,
   // Evento do calendário do mundo ativo hoje (docs/mundos.md#eventos).
   evento: (v, ctx) => {

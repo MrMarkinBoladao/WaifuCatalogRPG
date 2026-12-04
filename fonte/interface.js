@@ -255,15 +255,18 @@ export function iniciarInterface(doc, dados) {
     for (const sv of b.servicos) {
       const preco = sv.moeda === 'creditos' ? sv.custo + ' créditos' : dinheiro(sv.custo, moeda);
       let extra = '';
+      const doSequito = b.membros.filter((m) => !m.ehContractor);
       if (sv.efeito.presente) {
-        if (!conhecidos.length) extra = '<p class="apagado">Ninguém conhecido neste mundo ainda.</p>';
-        else extra = '<select id="sv-' + sv.id + '-alvo">' + conhecidos.map(([k, r]) => '<option value="' + esc(k) + '">' + esc(r.nome) + ' (' + r.afinidade + ')</option>').join('') + '</select>';
+        if (!conhecidos.length && !doSequito.length) extra = '<p class="apagado">Ninguém para presentear ainda.</p>';
+        else extra = '<select id="sv-' + sv.id + '-alvo">' +
+          (doSequito.length ? '<optgroup label="Séquito">' + doSequito.map((m) => '<option value="membro:' + esc(m.chave) + '">' + esc(m.nome) + '</option>').join('') + '</optgroup>' : '') +
+          (conhecidos.length ? '<optgroup label="Conhecidos">' + conhecidos.map(([k, r]) => '<option value="' + esc(k) + '">' + esc(r.nome) + ' (' + r.afinidade + ')</option>').join('') + '</optgroup>' : '') + '</select>';
       }
       if (sv.efeito.equipamento) {
         extra = '<div class="linha"><select id="sv-' + sv.id + '-membro">' + b.membros.map((m) => '<option value="' + esc(m.chave) + '">' + esc(m.nome) + '</option>').join('') + '</select>' +
           '<select id="sv-' + sv.id + '-atributo">' + Object.entries(ATRIBUTOS).map(([k, n]) => '<option value="' + k + '">' + esc(n) + '</option>').join('') + '</select></div>';
       }
-      const bloqueado = sv.usadoHoje || (sv.efeito.presente && !conhecidos.length);
+      const bloqueado = sv.usadoHoje || (sv.efeito.presente && !conhecidos.length && !doSequito.length);
       x += '<div class="item" style="margin-top:8px"><div class="linha entre"><b>' + esc(sv.nome) + '</b><span class="preco">' + esc(preco) + '</span></div><div class="apagado">' + esc(sv.descricao) + (sv.gastaPeriodo ? ' Gasta um período.' : '') + '</div>' + extra +
         '<button class="pequeno" style="margin-top:6px" data-acao="servico" data-id="' + esc(sv.id) + '"' + (bloqueado ? ' disabled' : '') + '>' + (sv.usadoHoje ? 'Já usado hoje' : 'Usar') + '</button></div>';
     }

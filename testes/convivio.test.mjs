@@ -52,3 +52,19 @@ test('reação ao fim da luta: fala de quem lutou, pelo traço, sem sorteio', as
   assert.ok(d.includes('Tenten'));
   assert.deepEqual(reacaoAoCombate(jogo, dados, [sakura], 'vitoria'), [v]);
 });
+
+test('cotidiano: interesse escolhe quem chama o contractor; comemoração pede 5 vitórias', async () => {
+  const { acharSituacao } = await import('../fonte/situacoes.js');
+  const jogo = await partidaDe('naruto');
+  const cena = comecarSituacao(jogo, dados, 'sequito/cotidiano/treino-por-conta');
+  assert.ok(['Haruno Sakura', 'Tenten', 'Temari'].includes(cena.companion.nome), cena.companion.nome);
+  jogo.cena = null;
+  assert.equal(comecarSituacao(jogo, dados, 'sequito/cotidiano/livraria'), null); // ninguém do séquito gosta de leitura
+  jogo.cena = null;
+  const sit = acharSituacao(dados, 'sequito/cotidiano/comemoracao');
+  const { avaliarCondicao } = await import('../fonte/condicoes.js');
+  const ctx = { jogo, dados };
+  assert.equal(avaliarCondicao(sit.quando, ctx), false);
+  jogo.estatisticas.vitorias = 5;
+  assert.equal(avaliarCondicao(sit.quando, ctx), true);
+});

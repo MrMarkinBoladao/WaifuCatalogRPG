@@ -186,7 +186,7 @@ Quem já está na build nunca é sorteado como alvo. Se não houver ninguém, a 
 
 ## Companion da cena
 
-`"companion": { "tag": ["ps", "sc"] }` escolhe uma companion ativa que combine, e `{companion}` passa a ser ela. Filtros: `nome`, `obra`, `tierMin`, `tierMax`, `tag`, `papel`, `emCasa` (a companion é da obra deste mundo), `foraDeCasa` (não é), `traco` (traço de `dados/personalidades.json`, um ou lista) e `relacao` (o que sente pelo contractor, em faixas: `{ "amizade": { "min": 45 }, "confianca": { "max": 30 } }`). `"companion": {}` serve qualquer uma. Sem ninguém que combine, a situação não é sorteada.
+`"companion": { "tag": ["ps", "sc"] }` escolhe uma companion ativa que combine, e `{companion}` passa a ser ela. Filtros: `nome`, `obra`, `tierMin`, `tierMax`, `tag`, `papel`, `emCasa` (a companion é da obra deste mundo), `foraDeCasa` (não é), `traco` (traço de `dados/personalidades.json`, um ou lista), `interesse` (idem, para os interesses) e `relacao` (o que sente pelo contractor, em faixas: `{ "amizade": { "min": 45 }, "confianca": { "max": 30 } }`). `"companion": {}` serve qualquer uma. Sem ninguém que combine, a situação não é sorteada.
 
 ### Dupla
 
@@ -224,6 +224,7 @@ Várias chaves no mesmo objeto valem todas juntas. Lista de valores numa chave c
 | `periodo` | `"noite"` | O período atual. |
 | `evento` | `"hanami"` | Um evento do mapa acontece hoje ([`mundos.md`](mundos.md#facções-e-eventos)). |
 | `reputacao` | `{ "faccao": "vila-humana", "min": 20 }` | Reputação com a facção do mundo atual nessa faixa. |
+| `estatistica` | `{ "vitorias": { "min": 5 } }` | Contadores da partida (lutas, vitorias, derrotas, capturas, situacoes) nessas faixas. |
 | `campanhaEmAberto` | `true` | A campanha do mundo tem capítulo por fazer. |
 | `alvo` | `{ "tierMin": 7, "tag": "ps" }` ou `true` | Só em escolha: o alvo da cena combina. |
 | `afinidade` | `{ "min": 60 }` | Só em escolha: afinidade com o alvo. |
