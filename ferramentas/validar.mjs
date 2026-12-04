@@ -29,7 +29,7 @@ const VARS_TESTE = { dr: 5, intensity: 5, dia: 3, tier: 5, 'alvo.tier': 5, nivel
 const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 'afinidade', 'acao', 'exploracao', 'viagem', 'descanso', 'missao', 'defesa', 'regeneracao', 'recarga', 'fuga', 'derrota', 'clausula', 'tatuagem', 'joias', 'ressonancia', 'chantagem', 'convivio', 'primeiroEncontro', 'casa', 'lei'];
 const ALCANCES = ['contractor', 'sequito', 'companions', 'talento'];
 const ALVOS_DE_ACAO = ['inimigo', 'inimigos', 'aliado', 'aliados', 'proprio'];
-const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7'];
+const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7', 'calibracao', 'calibracao2'];
 const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa', 'traco', 'relacao', 'interesse', 'aniversario'];
 const CHAVES_DE_DUPLA = ['outra', 'laco'];
 // Vocabulário das tags de lugar (docs/mundos.md#tags-de-lugar).

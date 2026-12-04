@@ -288,6 +288,23 @@ O demiplane do contractor (sanctuaries-e-strongholds/demiplane.md e sanctuary.md
 - **Sanctuary e Laws** (0.35.0): toda luta não amistosa dentro de casa (em geral, uma contra-invasão que pega o grupo lá) é Infraction. O Sanctuary tira um tier de força de quem ataca. Cada Law soma a sua Consequence a quem cai na Jurisdiction, lida pelas tags de defesa do inimigo: Laws of Man (todos, -15% de ataque, a dor), of the Jungle (Creature e Wild, -30% em vida, ataque e defesa), of Science (Information e Machina, -25% em ataque e defesa), of Magic (Drain, Corruption, Theos, Wyldscape, Environmental, Destiny, -25% de ataque), of Cognition (Mind, Possession, Addiction, Stress, -25% em ataque e vontade), of Reality (todos, -10% em tudo, e treino em casa em dobro pelo tempo acelerado). Tax Laws cobram multa de quem invadiu e perdeu (5 créditos por DR). Rewards and Lobbying e Persistent Corruption ficam só na build: dar perks a terceiros e tornar mudanças permanentes não têm peça no jogo.
 - Ficam para depois: os planetas.
 
+## Other Perks
+
+Código em `fonte/perks.js`; efeitos simples em `dados/efeitos/opcoes.json`.
+
+- **Template Stacking I** (cada cópia): o contractor luta pelo menos como tier 4 e ganha +5% de ataque. **II:** pelo menos tier 5.
+- **Power Swap:** no Séquito, cada membro (e o contractor) tem *Power Swap*: escolhe o tier do dono do poder novo; a compra vai para a build com o tier antigo e o novo, e o motor do Builder cobra a diferença (em quem já está no séquito, mais 20% do tier antigo; pode devolver crédito). O tier novo fica guardado no estado do membro.
+- **Added Potential:** cada compra é uma habilidade local adormecida; 5 treinos a despertam (+5% de ataque no contractor por habilidade desperta).
+- **Universal Calibration I e II:** cada um põe mais um mundo nas escolhas do portal e +2 de afinidade no primeiro encontro (os alvos mais no gosto dele).
+- **Meta Shift:** uma vez por semana em cada mundo, *Sacrificar material* desfaz a diferença do cânone que mais atrapalha (preço alto, inimigos fortes, reputação negativa, que volta); sem nenhuma, os preços ficam 10% menores.
+- **Blank Slate:** *Paralelo novo* abre o app com os mundos visitados; o escolhido volta intocado (história, flags, diferenças, lugares descobertos e reputação do zero, com diferenças novas sorteadas).
+- **Target Tracker:** um quadro mostra onde estão agora os conhecidos do mundo que têm rotina no mapa.
+- **Paper Trail:** +1 nos testes sociais e administrativos.
+- **Bifurcation:** membros com forma alternativa (tags Dragon ou Polymorph) ganham *Duas formas* (meio golpe em todos os inimigos); uma pessoa por compra, dez compras valem para todas.
+- **Help Desk Hotline:** *Ligar para o suporte*, de graça e sem gastar período: o atendente sugere saídas (o próximo passo da história, a dívida, quem está ferido, lugares escondidos que faltam).
+- **Clientes da Company:** com alguém vendido, 2% por dia de cruzar com um cliente e o clone dela, com as tatuagens da Company.
+- Ficam só na build: Pattern Collection (o banco não tem veículos icônicos) e a troca de IMG por créditos (pede uma linha de IMG nos ajustes do Builder).
+
 ## Heritages
 
 As 44 expansões das quatro árvores viraram efeitos com os tipos que já existem (`dados/efeitos/opcoes.json`): atributos e habilidades do contractor, bônus nas companions (os campeões da Lunarian, os vasos do Holy Symbol), captura (Dragon Thrall, pela mordida, na hora), viagem (Dragon Break e Hexennacht enchem a barra do portal em qualquer mundo; Need Faith, Will Travel volta a mundos visitados), descanso, missões e afinidade. Family Bonds, "Not" Blood-Related e Head of the Pantheon ficam só na build (são sexuais). Formas que se trocam no meio da luta (a forma de dragão, Mechashift, as formas Maiden/Mother/Crone) ficam para um refinamento do combate.
@@ -500,6 +517,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 35 (feita, v0.35.0) — Sanctuary e Laws:** quem ataca o grupo dentro de casa perde um tier; seis Laws enfraquecem invasores pela Jurisdiction (tags de defesa), Tax Laws cobram multa e Laws of Reality aceleram o treino em casa; card do Sanctuary na casa. Próximas: Stronghold (Bastions, Tunnels, temas, Corruption) e o sistema elemental.
 
 **Etapa 36 (feita, v0.36.0) — Stronghold e elementos:** Bastions em qualquer mundo, Tunnels sem gastar período, Dungeon Core, temas elementais com perigo para invasores, Spawning Pits, Commerce Room, Icon of Corruption, My Precious Temptation e Broadcast Room; os doze Catalog Elements com opostos na luta. Próximas: Template Stacking, Power Swap, Added Potential e o resto das Other Perks.
+
+**Etapa 37 (feita, v0.37.0) — Other Perks e serviços:** Template Stacking I e II, Power Swap, Added Potential, Universal Calibration, Meta Shift, Blank Slate, Target Tracker, Paper Trail, Bifurcation, Help Desk Hotline e os clientes da Company. Com isso, o plano de evolução está fechado: o que sobra depende de dado que o banco não tem (fraquezas, veículos icônicos) ou de mudança no Builder (IMG nos ajustes). Próximo: mundos novos, na ordem que o Marcos escolher.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

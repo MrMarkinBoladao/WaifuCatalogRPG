@@ -1,6 +1,7 @@
 // O séquito: quem são os membros, com que atributos, poderes e bônus, a partir da build.
 // Os efeitos de cada opção vêm de dados/efeitos/opcoes.json; os poderes das tags, de
 // dados/efeitos/tags.json (docs/design.md#como-as-opções-viram-mecânica).
+import { estadoDoPotencial, membrosBifurcados, BONUS_DO_POTENCIAL } from './perks.js';
 import { normalizarNome, recompensasDeMissoes } from '../vendor/builder/fonte/motor.js';
 import { acharNoBanco, chaveDaPessoa, resultadoDaBuild, localAtual } from './leitura.js';
 import { hashDoTexto } from './sorte.js';
@@ -257,15 +258,20 @@ export function membrosDaPartida(jogo, dados) {
   const mundoAtual = localAtual(jogo.build).mundo;
   const nerf = (jogo.missoes || []).some((m) => m.situacao === 'andamento' && m.local === mundoAtual && (m.condicoes || []).includes('nerf')) ? TIER_DO_NERF : null;
   const pctTatuagem = Math.max(0, ...efeitos.filter((e) => e.efeito.tipo === 'tatuagem').map((e) => e.efeito.percentual || 0));
+  const potencial = estadoDoPotencial(jogo, dados).despertas;
+  const bifurcados = membrosBifurcados(jogo, dados, pessoas);
   const membros = pessoas.map((p) => {
     const est = estadoDoMembro(jogo, p.chave);
-    let tierNum = p.ehContractor ? tierComoNumero(p.tier) : tierNoSequito(est, tierComoNumero(p.tier), est.nivel, regraDeTier);
+    // Power Swap (perks.js): o tier do poder novo substitui o do catálogo.
+    const tierBase = est.tierSwap || tierComoNumero(p.tier);
+    let tierNum = p.ehContractor ? tierBase : tierNoSequito(est, tierBase, est.nivel, regraDeTier);
     if (nerf && tierNum > nerf) tierNum = nerf;
     const pct = { pvMax: 0, ataque: 0, defesa: 0, velocidade: 0, vontade: 0 };
     const bonusTeste = {};
     const acoes = [];
     const fontes = []; // texto: o que muda neste membro
-    if (!p.ehContractor && tierNum !== tierComoNumero(p.tier)) fontes.push(est.vinculo === 'manto' && tierNum > tierComoNumero(p.tier) ? 'Shroud of Power: tier ' + tierNum : 'Demoted: tier ' + tierNum + ' até voltar pelo treino');
+    if (est.tierSwap) fontes.push('Power Swap: poder de tier ' + est.tierSwap);
+    if (!p.ehContractor && tierNum !== tierBase) fontes.push(est.vinculo === 'manto' && tierNum > tierComoNumero(p.tier) ? 'Shroud of Power: tier ' + tierNum : 'Demoted: tier ' + tierNum + ' até voltar pelo treino');
     if ((est.equipamento || []).length) {
       for (const e of est.equipamento) pct[e.atributo] = (pct[e.atributo] || 0) + e.percentual;
       fontes.push('Equipamento: ' + est.equipamento.map((e) => '+' + e.percentual + '% ' + (ATRIBUTOS[e.atributo] || e.atributo).toLowerCase()).join(', '));
@@ -274,6 +280,11 @@ export function membrosDaPartida(jogo, dados) {
       for (const a of est.tatuagens) pct[a] = (pct[a] || 0) + pctTatuagem;
       fontes.push('Tatuagens: ' + est.tatuagens.map((a) => '+' + pctTatuagem + '% ' + (ATRIBUTOS[a] || a).toLowerCase()).join(', '));
     }
+    if (p.ehContractor && potencial > 0) {
+      pct.ataque += potencial * BONUS_DO_POTENCIAL;
+      fontes.push('Added Potential: ' + potencial + ' habilidade(s) desperta(s), +' + potencial * BONUS_DO_POTENCIAL + '% de ataque');
+    }
+    if (bifurcados.has(p.chave)) acoes.push('duas-formas');
     let regeneracao = 0;
     let recarga = 0;
     for (const { nome, efeito: ef } of efeitos) {

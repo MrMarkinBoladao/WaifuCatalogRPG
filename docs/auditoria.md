@@ -34,14 +34,14 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Preço por tier, arredondamento, teto de desconto | regras-basicas.md | conta | feito (a loja usa `calcular`) | — |
 | Captura por Binding, Other Control ou confissão | regras-basicas.md#captura | — | feito: captura em combate (Binding/Control) e confissão com afinidade 100 | — |
 | Pagamento da captura (tier no passo 1a, Intensity, Payment) | regras-basicas.md#captura | conta | feito (linha `entrada: 'captura'`) | — |
-| Captura cedo e base de habilidades (skill framework) | regras-basicas.md#captura | — | parcial (0.6.0): treino e Demoted; captura cedo não existe | 20 |
+| Captura cedo e base de habilidades (skill framework) | regras-basicas.md#captura | — | feito no que o banco permite (0.6.0): a base de habilidades é o treino (Demoted, No Skill Framework); o banco dá um tier só por pessoa, então não há versão "antes do potencial" para capturar | — |
 | Figurantes (Capturing Extras, 5% do preço) | regras-basicas.md#figurantes | conta | feito (0.34.0): genéricos de gente comum capturáveis, papel figurante | — |
 | Venda (tier no passo 3) | regras-basicas.md#venda | conta | feito (linha `vendida`) | — |
 | Tier efetivo (passos 1 a 5) | regras-basicas.md#tier-efetivo | parcial | parcial: tier do catálogo, nível, Shroud, Demoted e Nerf (0.6.0 e 0.9.0) | 20 |
 | Followers e familiars (sem romance de binding) | regras-basicas.md#followers | papel na linha | feito (0.11.0): follower na linha; romance só com a opção ligada e lista de elegíveis | — |
 | Minions e summons (50% de desconto, captura junto) | regras-basicas.md#followers | conta o desconto | feito (0.33.0): na loja, quem é da obra de alguém do séquito e de tier menor vem como follower pela metade | — |
-| Tiers imaginários e IMG | regras-basicas.md#tiers-imaginários | conta | parcial: o banco tem X/Y/Z, sem regra própria | 20 |
-| Fraquezas categóricas (Intact Weaknesses) | regras-basicas.md#compras | — | ausente: o banco de personagens não traz fraquezas | 11 |
+| Tiers imaginários e IMG | regras-basicas.md#tiers-imaginários | conta | parcial: X/Y/Z são capturáveis e o motor paga em IMG; trocar IMG por 1.000 créditos pede uma linha de IMG nos ajustes do Builder, que ainda não existe | Builder |
+| Fraquezas categóricas (Intact Weaknesses) | regras-basicas.md#compras | — | fora: o banco de personagens não traz fraquezas | dado |
 
 ## 2. Serviços da Company
 
@@ -52,8 +52,8 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Dívida: sem compras, perks desligados, missão obrigatória | servicos-e-missoes.md#dívida | marca `divida` | feito (0.4.0): Bindings, Lures e Other Controls desligados; castigo de 10% é escolha do RPG | — |
 | Devolução: perks a 80%, subjects a 100% em 14 dias, depois 80% | servicos-e-missoes.md#reembolso | — (o RPG lança a linha) | feito (0.4.0); aluguel (60%) e Waifu Perks ficam de fora | — |
 | Salário de 10.000 dólares por mês | servicos-e-missoes.md#salário | — | feito (0.10.0): dinheiro do mundo, com bônus pelas capturas; paga os serviços dos lugares | — |
-| Help Desk Hotline | servicos-e-missoes.md#suporte | — | ausente | 20 |
-| Clientes que compram clones | servicos-e-missoes.md#clientes | — | ausente (cena rara) | 20 |
+| Help Desk Hotline | servicos-e-missoes.md#suporte | — | feito (0.37.0): ligação grátis que sugere saídas (história, dívida, feridos, lugares escondidos) | — |
+| Clientes que compram clones | servicos-e-missoes.md#clientes | — | feito (0.37.0): com alguém vendido, 2% por dia de cruzar com um cliente e o clone | — |
 
 ## 3. Missões
 
@@ -91,7 +91,7 @@ O Builder já conta o valor de cada opção, o budget, o pagamento de captura e 
 | Global Leveling Systems | sistema de nível do mundo | fora por enquanto | 20 |
 | Interesting Times / Calming Up | DR de mundo novo = maior DR visitado | feito (0.4.0); Calming Up é só narrativo | — |
 | Cash Still Rules | budget inicial vira empréstimo, juros de 20% | feito (0.4.0) | — |
-| Intact Weaknesses | fraquezas categóricas valem | ausente: o banco não traz fraquezas | 11 |
+| Intact Weaknesses | fraquezas categóricas valem | fora: o banco não traz fraquezas | dado |
 | No Skill Framework / Demoted | capturas fracas que treinam | feito (0.6.0) | — |
 | Interest Enforced | juros sem isenção | feito (0.4.0) | — |
 | Twilight Zone, What You See..., Power Swap Banned | compra | feito pelo Builder | — |
@@ -151,9 +151,9 @@ Regras gerais: raiz que se ativa, árvores Dragon, Lunarian, Machina e Theos, de
 | Mapper, Heart’s Compass, Bounty Tracker | feito (testes e exploração) | — |
 | Warranty Plan, Express Delivery | feito (0.5.0) | — |
 | Yeet, Yoink, Slightly Used | Yeet feito (0.4.0); Yoink é só de chargen; Slightly Used feito (0.33.0): 30% a menos, relação começa fria | — |
-| Template Stacking I e II, Power Swap, Added Potential | ausente | 20 |
-| Universal Calibration, Meta Shift, Blank Slate | ausente | 20 |
-| Target Tracker, Paper Trail, Memoria, Bifurcation, Pattern Collection | ausente | 20 |
+| Template Stacking I e II, Power Swap, Added Potential | feito (0.37.0): tier mínimo 4 e 5 no contractor; Power Swap no Séquito, com o preço pelo motor; habilidade local desperta com 5 treinos | — |
+| Universal Calibration, Meta Shift, Blank Slate | feito (0.37.0): mais mundos no portal e primeiro encontro melhor; sacrifício semanal que desfaz a pior diferença do cânone; paralelo intocado de mundo visitado | — |
+| Target Tracker, Paper Trail, Memoria, Bifurcation, Pattern Collection | feito (0.37.0): rastreio dos conhecidos com rotina, +1 em testes sociais e administrativos, Duas formas para Dragon e Polymorph; Memoria não se descreve; Pattern Collection fica na build (o banco não tem veículos icônicos) | — |
 | Calibrations de sexo e fertilidade, Pregnant Pause, Eugenic, Adoption | fora (tom) | — |
 
 ## 10. Regras adicionais

@@ -137,6 +137,13 @@
       "estado": { "id": "atordoado", "turnos": 1 },
       "tag": "tm"
     },
+    "duas-formas": {
+      "nome": "Duas formas",
+      "descricao": "A forma humanoide e a alternativa lutam juntas, cada uma com metade da força: meio golpe em todos os inimigos.",
+      "alvo": "inimigos",
+      "recarga": 1,
+      "dano": 0.5
+    },
     "sopro-de-dragao": {
       "elemental": true,
       "nome": "Sopro de dragão",

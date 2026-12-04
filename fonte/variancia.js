@@ -33,7 +33,9 @@ const TIPOS_DE_VARIACAO = [
 ];
 
 function sorteDoMundo(jogo, local) {
-  return novaSorte(hashDoTexto(String(jogo.semente || 1) + '|' + chaveDoMundo(local)));
+  // Blank Slate (perks.js): cada paralelo novo do mesmo mundo sorteia diferenças novas.
+  const paralelo = ((jogo.paralelos || {})[chaveDoMundo(local)]) || 0;
+  return novaSorte(hashDoTexto(String(jogo.semente || 1) + '|' + chaveDoMundo(local) + (paralelo ? '|' + paralelo : '')));
 }
 
 // Pessoas de outras obras que vivem aqui como versões locais (Wild Shot: "elencos refeitos com

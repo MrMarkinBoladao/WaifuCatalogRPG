@@ -4,7 +4,7 @@ import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp, resumoDaEquipe, definirFormacao, comprarMelhoriaDaCasa, perfilDaCompanion, enciclopedia, conquistasDaPartida,
   resumoDoPvp, irAoClube, desafiarContractor, invadirMundo, atenderChamado, recusarChamado, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
-  precoDePessoa, comprarPessoaDoBanco, mestresPossiveis, erguerBastionAqui, abrirTunelDoStronghold, atravessarTunel, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
+  precoDePessoa, comprarPessoaDoBanco, mestresPossiveis, erguerBastionAqui, abrirTunelDoStronghold, atravessarTunel, trocarPoder, fazerMetaShift, abrirParaleloNovo, ligarParaOSuporte, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
   construirNoStronghold, atravessarGateway, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
@@ -322,6 +322,16 @@ export function iniciarInterface(doc, dados) {
     if (!b.morte.rip) {
       x += '<div class="acoes-base" style="margin-top:8px"><button data-acao="treinar">Treinar</button>' + (vin.recursos.ressonancia ? '<button data-acao="ritual">Preparar o ritual</button>' : '') + (b.ponte && !b.portal ? '<button data-acao="ponte">Sala de portais</button>' : '') + '</div>';
     }
+    if (!b.morte.rip) {
+      const extras = [];
+      if (b.metaShift) extras.push('<button data-acao="meta-shift"' + (b.metaShift.pode ? '' : ' disabled title="' + esc(b.metaShift.motivo) + '"') + '>Sacrificar material (Meta Shift)</button>');
+      if (b.blankSlate && !b.portal) extras.push('<button data-acao="paralelo">Paralelo novo (Blank Slate)</button>');
+      extras.push('<button data-acao="suporte">Ligar para o suporte</button>');
+      if (extras.length) x += '<div class="acoes-base" style="margin-top:8px">' + extras.join('') + '</div>';
+      if (b.metaShift && !b.metaShift.pode) x += '<p class="apagado">' + esc(b.metaShift.motivo) + '</p>';
+      if (b.potencial && b.potencial.compradas) x += '<p class="apagado">Added Potential: ' + b.potencial.despertas + ' de ' + b.potencial.compradas + ' habilidade(s) desperta(s)' + (b.potencial.faltam ? '; a próxima desperta em ' + b.potencial.faltam + ' treino(s)' : '') + '.</p>';
+      if (b.rastreio && b.rastreio.length) x += '<div class="cartao fino"><div class="rotulo-historia">Target Tracker</div>' + b.rastreio.map((r) => '<p>' + esc(r.nome) + ': ' + (r.lugar ? esc(r.lugar) : '<span class="apagado">sem paradeiro fixo agora</span>') + '</p>').join('') + '</div>';
+    }
     if (!b.morte.rip && b.servicos.length) x += cartaoDeServicos(b);
     if (!b.morte.rip && b.casa && b.casa.melhorias.length) {
       x += '<div class="cartao"><h3>Melhorias da casa</h3><p class="sub">Valem para cada noite passada em casa. Pagas em créditos.</p>' + b.casa.melhorias.map((m) => '<div class="item" style="margin-top:8px"><div class="linha entre"><b>' + esc(m.nome) + '</b><span class="preco">' + (m.feita ? 'feito' : m.preco + ' créditos') + '</span></div><div class="apagado">' + esc(m.descricao) + ' ' + esc(textoDaNoite(m.noite)) + '</div>' +
@@ -340,7 +350,7 @@ export function iniciarInterface(doc, dados) {
     if (b.variacoes.length) x += '<details style="margin-top:10px"><summary>Como este mundo difere do cânone (' + b.variacoes.length + ')</summary>' + b.variacoes.map((d) => '<p class="apagado" style="margin:6px 0 0">' + esc(d.texto) + '</p>').join('') + '</details>';
     x += '</div>';
     if (b.portal) {
-      x += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho para outro mundo' : b.portal.motivo === 'ponte' ? 'A sala de portais (Rainbow Bridge)' : b.portal.motivo === 'gateway' ? 'O Gateway da Citadel' : b.portal.motivo === 'ressonancia' ? 'Um portal de ressonância' : 'Um portal se abriu') + '</h3><div class="pilha">' +
+      x += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho para outro mundo' : b.portal.motivo === 'ponte' ? 'A sala de portais (Rainbow Bridge)' : b.portal.motivo === 'paralelo' ? 'Paralelos intocados (Blank Slate)' : b.portal.motivo === 'gateway' ? 'O Gateway da Citadel' : b.portal.motivo === 'ressonancia' ? 'Um portal de ressonância' : 'Um portal se abriu') + '</h3><div class="pilha">' +
         b.portal.opcoes.map((o, i) => '<button class="largo" data-acao="viajar" data-i="' + i + '">' + esc(o.mundo) + (o.condicao ? ' · ' + esc(o.condicao) : '') + ' <span class="chip">DR ' + o.dr + '</span>' + (o.visitado ? ' <span class="chip">já visitado</span>' : '') + '</button>').join('') +
         '<button class="largo" data-acao="ficar">Ficar em ' + esc(b.local.mundo) + '</button></div></div>';
     }
@@ -548,6 +558,9 @@ export function iniciarInterface(doc, dados) {
       const feitas = ((ui.jogo.membros[m.chave] || {}).tatuagens || []).length;
       if (tat && feitas < tat.vagas && !b.morte.rip) {
         h += '<div class="linha" style="margin-top:8px"><select id="tat-' + esc(m.chave) + '">' + Object.entries(ATRIBUTOS).map(([k, n]) => '<option value="' + k + '">' + esc(n) + ' +' + tat.percentual + '%</option>').join('') + '</select><button class="pequeno" data-acao="tatuar" data-id="' + esc(m.chave) + '">Tatuar (' + (tat.vagas - feitas) + ')</button></div>';
+      }
+      if (!b.morte.rip) {
+        h += '<details style="margin-top:8px"><summary class="apagado">Power Swap</summary><p class="apagado">Troca o poder pelo de outra pessoa: o tier passa a ser o do dono original. A Company cobra a diferença de preço' + (m.ehContractor ? '' : ', mais 20% do tier antigo') + '.</p><div class="linha"><select id="ps-' + esc(m.chave) + '">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((t) => '<option value="' + t + '">Tier ' + t + '</option>').join('') + '</select><button class="pequeno" data-acao="power-swap" data-id="' + esc(m.chave) + '">Trocar</button></div></details>';
       }
       if (!m.ehContractor) {
         const dv = m.entrada === 'compra' ? devolucaoDePessoa(ui.jogo, dados, m.chave) : null;
@@ -1247,6 +1260,25 @@ export function iniciarInterface(doc, dados) {
     },
     gateway() {
       atravessarGateway(ui.jogo, dados);
+      depoisDaAcao();
+    },
+    'power-swap'(d) {
+      const para = Number((doc.getElementById('ps-' + d.id) || {}).value);
+      const r = trocarPoder(ui.jogo, dados, d.id, para);
+      avisar(r.ok ? r.mensagens[0] : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    suporte() {
+      ui.msgsBase = ligarParaOSuporte(ui.jogo, dados).mensagens;
+      desenhar();
+    },
+    'meta-shift'() {
+      const r = fazerMetaShift(ui.jogo, dados);
+      avisar(r.ok ? r.mensagens[0] : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    paralelo() {
+      abrirParaleloNovo(ui.jogo, dados);
       depoisDaAcao();
     },
     bastion() {

@@ -236,6 +236,50 @@
       "descricao": "O portal oferece sete mundos para escolher.",
       "efeitos": [{ "tipo": "viagem", "modo": "escolher7" }]
     },
+    "outros-perks/template-stacking-i": {
+      "descricao": "Um conjunto de poderes copiado, reduzido a tier 4: o contractor luta pelo menos como tier 4, e cada cópia dá +5% de ataque.",
+      "efeitos": [{ "tipo": "tierMinimo", "tier": 4, "alcance": "contractor" }, { "tipo": "atributo", "atributo": "ataque", "percentual": 5, "alcance": "contractor" }]
+    },
+    "outros-perks/template-stacking-ii": {
+      "descricao": "O template sobe para tier 5: o contractor luta pelo menos como tier 5.",
+      "efeitos": [{ "tipo": "tierMinimo", "tier": 5, "alcance": "contractor" }]
+    },
+    "outros-perks/power-swap": {
+      "descricao": "No Séquito, troca o tier de um membro (ou do contractor) pelo do dono do poder; o motor cobra a diferença.",
+      "efeitos": []
+    },
+    "outros-perks/added-potential": {
+      "descricao": "Uma habilidade local adormecida por compra: 5 treinos a despertam, e cada uma desperta dá +5% de ataque ao contractor.",
+      "efeitos": []
+    },
+    "outros-perks/universal-calibration-i": {
+      "descricao": "O algoritmo de mira da Company: o portal oferece um mundo a mais, e quem o grupo conhece chega com +2 de afinidade.",
+      "efeitos": [{ "tipo": "viagem", "modo": "calibracao" }, { "tipo": "primeiroEncontro", "afinidade": 2 }]
+    },
+    "outros-perks/universal-calibration-ii": {
+      "descricao": "Mais acesso ao algoritmo: o portal oferece mais um mundo, e o primeiro encontro dá mais +2 de afinidade.",
+      "efeitos": [{ "tipo": "viagem", "modo": "calibracao2" }, { "tipo": "primeiroEncontro", "afinidade": 2 }]
+    },
+    "outros-perks/meta-shift": {
+      "descricao": "Uma vez por semana em cada mundo, sacrificar material de ficção desfaz a diferença do cânone que mais atrapalha.",
+      "efeitos": []
+    },
+    "outros-perks/blank-slate": {
+      "descricao": "De casa ou com o portal aberto, dá para ir a um paralelo intocado de um mundo visitado: história, diferenças e descobertas do zero.",
+      "efeitos": []
+    },
+    "outros-perks/target-tracker": {
+      "descricao": "O app mostra onde estão agora os conhecidos deste mundo que têm rotina.",
+      "efeitos": []
+    },
+    "outros-perks/paper-trail": {
+      "descricao": "Identidade legal em todo mundo novo: +1 nos testes sociais e administrativos.",
+      "efeitos": [{ "tipo": "teste", "teste": "social", "bonus": 1 }, { "tipo": "teste", "teste": "administrativo", "bonus": 1 }]
+    },
+    "outros-perks/bifurcation": {
+      "descricao": "Membros com forma alternativa (Dragon ou Polymorph) lutam com as duas formas ao mesmo tempo: ação Duas formas. Uma pessoa por compra; dez compras, todas.",
+      "efeitos": []
+    },
     "outros-perks/talent-sharing": {
       "descricao": "O Talent escolhido passa a valer para todo o séquito.",
       "efeitos": []

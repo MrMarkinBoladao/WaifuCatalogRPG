@@ -148,6 +148,22 @@ export function simularCompra(jogo, dados, id, escolha) {
   return { custo, saldoDepois, erros, pode: !erros.length && saldoDepois >= 0 };
 }
 
+// Power Swap (perks.js): a compra leva o tier antigo e o novo; o motor do Builder cobra a diferença
+// (em quem já está no séquito, mais 20% do preço do tier antigo). Pode devolver crédito.
+export function comprarPowerSwap(jogo, dados, { poder, de, para, situacao }) {
+  const linha = { id: 'outros-perks/power-swap', escolha: [poder], swap: { de, para, situacao } };
+  const antes = resultadoDaBuild(jogo, dados);
+  const errosAntes = new Set(avisosDeErro(antes));
+  const copia = { build: JSON.parse(JSON.stringify(jogo.build)) };
+  copia.build.compras.push(linha);
+  const depois = resultadoDaBuild(copia, dados);
+  const erros = avisosDeErro(depois).filter((t) => !errosAntes.has(t));
+  const custo = antes.conferencia.saldoFinal - depois.conferencia.saldoFinal;
+  if (erros.length || depois.conferencia.saldoFinal < 0) return { ok: false, erros: erros.length ? erros : ['Créditos insuficientes.'], custo };
+  jogo.build.compras.push(linha);
+  return { ok: true, custo };
+}
+
 export function comprarOpcao(jogo, dados, id, escolha) {
   const s = simularCompra(jogo, dados, id, escolha);
   if (!s.pode) return { ok: false, ...s };

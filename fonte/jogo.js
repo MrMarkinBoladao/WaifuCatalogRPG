@@ -4,14 +4,14 @@ import { normalizarNome, calcular, precoDoTier, normalizarTier, ehTierImaginario
 import { importarEConferir, exportarTexto } from '../vendor/builder/fonte/texto.js';
 import { pareceCodigoDaBuild, lerCodigoDaBuild } from '../vendor/builder/fonte/saves.js';
 import { pareceTextoDoInteractive, importarDoInteractive } from '../vendor/builder/fonte/interactive.js';
-import { novaSorte, sortearDaLista } from './sorte.js';
+import { novaSorte, sortearDaLista, passouNaChance } from './sorte.js';
 import { pareceBuildCurta, lerBuildCurta } from './build-curta.js';
 import { FORMATO_PARTIDA, VERSAO_JOGO, VERSAO_DO_FORMATO, PERIODOS, RELACAO_INICIAL, tierComoNumero } from './regras.js';
 import { resultadoDaBuild, localAtual, mundoEhDaObra } from './leitura.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, darExperiencia, estadoDoMembro, marcarAtivo } from './grupo.js';
 import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } from './combate.js';
 import { resolverInimigos } from './inimigos.js';
-import { registrarMundo, venderCompanion, preencherRebates, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild, lancarCreditos } from './escrita.js';
+import { comprarPowerSwap, registrarMundo, venderCompanion, preencherRebates, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild, lancarCreditos } from './escrita.js';
 import {
   atualizarOfertas, aceitarMissao, abandonarMissao, conferirPrazos, registrarEvento, condicoesNoMundo, renovarOfertas, recusarItem,
   renovacoesRestantes, missoesAtivas,
@@ -23,6 +23,7 @@ import {
   conferirPvpNoDia, sortearEncontro, espolioDaInvasao, pagamentoDoChamado, DIAS_ENTRE_INVASOES, DIAS_DE_CONTRA_INVASAO,
 } from './pvp.js';
 import { conferirConquistas, enciclopediaDaPartida, resumoDasConquistas } from './registro.js';
+import { treinarPotencial, estadoDoPotencial, podeMetaShift, sacrificarMaterial, temBlankSlate, zerarMundo, rastrearConhecidos } from './perks.js';
 import { elementosDoContractor, temasDoStronghold, definicaoDoElemento } from './elementos.js';
 import { aplicarEquipe, escolherFormacao, formacaoDoJogo, FORMACOES, paresDaEquipe } from './equipe.js';
 import { conferirRides, viagemDeRide, bonusDeFugaDaRide, pedirRide, resumoDasRides, ridesDoComeco } from './rides.js';
@@ -39,7 +40,7 @@ import {
 } from './vinculos.js';
 import { TAGS_DE_TREINO, experienciaDoTreino } from './regras.js';
 import { conviver } from './lures.js';
-import { calendario, eventosHoje, resumoDaReputacao, depoisDeVencerPessoas } from './reputacao.js';
+import { calendario, eventosHoje, resumoDaReputacao, depoisDeVencerPessoas, mudarReputacao } from './reputacao.js';
 import {
   estadoDoStronghold, dedicar, nomearComandante, construirCamada, construirGateway, gatewayPronto, usarGateway, acertarFundo,
   comodosDoStronghold, resumoDoStronghold, erguerBastion, abrirTunel, bastiaoEm, bastioesProntos, temNoStronghold, devotionPoints,
@@ -258,6 +259,10 @@ export function resumoDaBase(jogo, dados) {
     stronghold: resumoDoStronghold(jogo, dados),
     gatewayPronto: !!ctx.lugar.casa && !!gatewayPronto(jogo),
     emCasa: !!ctx.lugar.casa,
+    metaShift: temOpcaoNaBuild(ctx, 'outros-perks/meta-shift') ? podeMetaShift(jogo, dados, ctx.local) : null,
+    blankSlate: temBlankSlate(jogo, dados),
+    potencial: estadoDoPotencial(jogo, dados),
+    rastreio: rastrearConhecidos(jogo, dados, ctx.mapa, ctx.periodo, (obra) => mundoEhDaObra(dados, ctx.local.mundo, obra)),
     bastiaoAqui: ctx.lugar.casa ? null : bastiaoEm(jogo, chaveDoMundo(ctx.local), ctx.lugar.id),
     temas: temasDoStronghold(jogo, dados).map((t) => (definicaoDoElemento(dados, t) || {}).nome),
     devedor: Math.max(0, ctx.r.resumo.saldoDevedor || 0),
@@ -278,7 +283,7 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     curarGrupo(jogo, dados, cura);
     if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0; // morto não se cura dormindo
     joiasDoDia(jogo, dados);
-    for (const m of voltou.concat(pagarSalario(jogo, dados), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados), conferirRides(jogo), pvpDoDia(jogo, dados), corrupcaoDoDia(jogo, dados))) {
+    for (const m of voltou.concat(pagarSalario(jogo, dados), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados), conferirRides(jogo), pvpDoDia(jogo, dados), corrupcaoDoDia(jogo, dados), clienteDoDia(jogo, dados))) {
       msgs.push(m);
       anotar(jogo, m);
     }
@@ -1240,6 +1245,7 @@ export function treinar(jogo, dados) {
   const msgs = ['O séquito treina em ' + ctx.lugar.nome + (lugarDeTreino ? ', um bom lugar para isso' : '') + (acelerado ? ', com o tempo acelerado pelas Laws of Reality' : '') + ': +' + xp + ' de experiência.'];
   msgs.push(...darExperiencia(jogo, ativos.map((m) => m.chave), xp, Object.fromEntries(ativos.map((m) => [m.chave, m.nome]))));
   depoisDoTreino(jogo, dados, ativos.map((m) => m.chave));
+  msgs.push(...treinarPotencial(jogo, dados)); // Added Potential
   anotar(jogo, msgs[0]);
   msgs.push(...mensagensDeEventos(ctx, registrarEvento(jogo, { tipo: 'treino', local: ctx.local.mundo })));
   return msgs.concat(passarPeriodo(jogo, dados));
@@ -1288,6 +1294,87 @@ export function dedicarAoStronghold(jogo, dados, chave, sim) {
 
 export function comandanteDoStronghold(jogo, dados, chave) {
   return nomearComandante(jogo, dados, chave);
+}
+
+// ---------------------------------------------------------------------------
+// Help Desk Hotline (servicos-e-missoes.md#suporte): de graça, a qualquer hora. O atendente vê a
+// última semana do grupo e sugere saídas: o próximo passo da história, a dívida, quem está fraco,
+// e se ainda há lugar escondido neste mundo.
+export function ligarParaOSuporte(jogo, dados) {
+  exigirContrato(jogo);
+  const ctx = contextoDoJogo(jogo, dados);
+  const dicas = [];
+  const h = resumoDaHistoria(jogo, dados);
+  if (h && !h.concluida) {
+    dicas.push('A história deste mundo segue em ' + (h.lugares.map((l) => l.nome).join(' ou ') || 'algum lugar do mapa') + (h.periodoCerto ? ', ' + (NOME_DO_PERIODO_NO_SUPORTE[h.periodoCerto] || h.periodoCerto) : '') + ': "' + h.capitulo + '".');
+  }
+  if (ctx.r.conferencia.divida) dicas.push('Com dívida, a Company corta quase tudo: a missão obrigatória em Missões resolve.');
+  const fracos = ctx.membros.filter((m) => m.ativo && m.pv < m.pvMax * 0.4).map((m) => m.nome);
+  if (fracos.length) dicas.push(fracos.join(', ') + (fracos.length > 1 ? ' estão' : ' está') + ' muito ferido(s): descansar, ou um curandeiro antes de outra luta.');
+  const escondidos = escondidosPorDescobrir(jogo, ctx.local, ctx.mapa).length;
+  if (escondidos) dicas.push('Os registros da Company mostram ' + (escondidos > 1 ? escondidos + ' lugares' : 'um lugar') + ' neste mundo que o grupo ainda não achou. Trilhas e rumores costumam levar até lá.');
+  if (!dicas.length) dicas.push('Nada de urgente na sua semana. As missões do app e explorar continuam sendo o melhor caminho.');
+  anotar(jogo, 'Ligação para o suporte da Company.');
+  return { ok: true, mensagens: ['O atendente do suporte revê a sua última semana.'].concat(dicas) };
+}
+
+const NOME_DO_PERIODO_NO_SUPORTE = { manha: 'de manhã', tarde: 'à tarde', noite: 'à noite' };
+
+// Clientes da Company (servicos-e-missoes.md#clientes): quem compra clones dos subjects revendidos.
+// Raro: com alguém vendido, 2% por dia de cruzar com um cliente e o clone, com as tatuagens da Company.
+export const CHANCE_DE_CLIENTE = 0.02;
+function clienteDoDia(jogo, dados) {
+  const vendidas = (jogo.build.companions || []).filter((c) => c.estado === 'vendida' && c.papel !== 'figurante');
+  if (!vendidas.length || !passouNaChance(jogo.sorte, CHANCE_DE_CLIENTE)) return [];
+  const v = sortearDaLista(jogo.sorte, vendidas);
+  return ['Um cliente da Company cruza o caminho do grupo. Ao lado dele vem um clone de ' + v.nome + ', com as tatuagens da Company ligadas ao novo dono. O clone não reconhece ninguém.'];
+}
+
+// ---------------------------------------------------------------------------
+// Other Perks com peça própria (perks.js)
+
+// Power Swap: o membro (ou o contractor) troca de poder; o tier muda, e o motor cobra a diferença.
+export function trocarPoder(jogo, dados, chave, para, poder) {
+  exigirContrato(jogo);
+  const m = membrosDaPartida(jogo, dados).find((x) => x.chave === chave);
+  if (!m) throw new ErroDaPartida('Essa pessoa não está no séquito.');
+  const novo = tierComoNumero(para);
+  const est = estadoDoMembro(jogo, chave);
+  const de = est.tierSwap || tierComoNumero(m.tier);
+  if (!(novo >= 1 && novo <= 10) || novo === de) return { ok: false, motivo: 'Escolha um tier diferente, de 1 a 10.' };
+  const r = comprarPowerSwap(jogo, dados, { poder: (poder || 'poder de tier ' + novo) + ', em ' + m.nome, de, para: novo, situacao: m.ehContractor ? 'nova' : 'comprada' });
+  if (!r.ok) return { ok: false, motivo: r.erros.join(' ') };
+  est.tierSwap = novo;
+  const msg = 'Power Swap: ' + m.nome + ' troca de poder e passa a lutar como tier ' + novo + ' (' + (r.custo >= 0 ? r.custo + ' créditos' : 'devolve ' + -r.custo + ' créditos') + ').';
+  anotar(jogo, msg);
+  return { ok: true, custo: r.custo, mensagens: [msg] };
+}
+
+// Meta Shift: o sacrifício de material de ficção no mundo atual.
+export function fazerMetaShift(jogo, dados) {
+  exigirContrato(jogo);
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes.');
+  const ctx = contextoDoJogo(jogo, dados);
+  const r = sacrificarMaterial(jogo, dados, ctx.local, (faccao, valor) => mudarReputacao(jogo, ctx.local, ctx.mapa, faccao, valor, { comRivais: false }));
+  if (r.ok) for (const m of r.mensagens) anotar(jogo, m);
+  return r;
+}
+
+// Blank Slate: abre o app com os mundos visitados, cada um como um paralelo intocado.
+export function abrirParaleloNovo(jogo, dados) {
+  exigirContractorVivo(jogo);
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes.');
+  if (!temBlankSlate(jogo, dados)) throw new ErroDaPartida('Isso pede Blank Slate.');
+  const ctx = contextoDoJogo(jogo, dados);
+  const p = abrirPonte(jogo, ctx);
+  if (!p) throw new ErroDaPartida('Ainda não há outro mundo visitado.');
+  p.motivo = 'paralelo';
+  for (const o of p.opcoes) o.paralelo = true;
+  return p;
+}
+
+function temOpcaoNaBuild(ctx, id) {
+  return ((ctx.r.posse || {})[id] || 0) > 0;
 }
 
 // O grupo está num Dominion: em casa ou num Bastion pronto.
@@ -1454,6 +1541,8 @@ export function desistirDaMissao(jogo, id) {
 
 export function viajarPeloPortal(jogo, dados, indice) {
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de viajar.');
+  const escolhido = jogo.portal.aberto && jogo.portal.aberto.opcoes[indice];
+  if (escolhido && escolhido.paralelo) zerarMundo(jogo, escolhido); // Blank Slate
   const destino = viajar(jogo, indice);
   if (!destino) return null;
   anotar(jogo, 'Viagem para ' + destino.mundo + (destino.condicao ? ' (' + destino.condicao + ')' : '') + ', DR ' + destino.dr + '.');
