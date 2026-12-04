@@ -300,9 +300,10 @@ export function iniciarInterface(doc, dados) {
     if (recursos.length) x += '<p class="apagado" style="margin-top:8px">' + recursos.map(esc).join(' · ') + '</p>';
     if (b.progressoPortal != null) x += '<p class="apagado" style="margin-top:10px">' + (b.grupo.viagem.includes('portal') ? 'Exit Stage Left' : 'Barra para um mundo novo') + ': ' + b.progressoPortal + '/' + PROGRESSO_DO_PORTAL + '</p><div class="barra xp"><i style="width:' + Math.round((b.progressoPortal / PROGRESSO_DO_PORTAL) * 100) + '%"></i></div>';
     if (b.portalAVontade && !b.portal) x += '<button class="largo" style="margin-top:10px" data-acao="abrir-portal">Abrir o portal (Open Exploration)</button>';
+    if (b.variacoes.length) x += '<details style="margin-top:10px"><summary>Como este mundo difere do cânone (' + b.variacoes.length + ')</summary>' + b.variacoes.map((d) => '<p class="apagado" style="margin:6px 0 0">' + esc(d.texto) + '</p>').join('') + '</details>';
     x += '</div>';
     if (b.portal) {
-      x += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho para outro mundo' : b.portal.motivo === 'ponte' ? 'A sala de portais (Rainbow Bridge)' : b.portal.motivo === 'gateway' ? 'O Gateway da Citadel' : 'Um portal se abriu') + '</h3><div class="pilha">' +
+      x += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho para outro mundo' : b.portal.motivo === 'ponte' ? 'A sala de portais (Rainbow Bridge)' : b.portal.motivo === 'gateway' ? 'O Gateway da Citadel' : b.portal.motivo === 'ressonancia' ? 'Um portal de ressonância' : 'Um portal se abriu') + '</h3><div class="pilha">' +
         b.portal.opcoes.map((o, i) => '<button class="largo" data-acao="viajar" data-i="' + i + '">' + esc(o.mundo) + (o.condicao ? ' · ' + esc(o.condicao) : '') + ' <span class="chip">DR ' + o.dr + '</span>' + (o.visitado ? ' <span class="chip">já visitado</span>' : '') + '</button>').join('') +
         '<button class="largo" data-acao="ficar">Ficar em ' + esc(b.local.mundo) + '</button></div></div>';
     }

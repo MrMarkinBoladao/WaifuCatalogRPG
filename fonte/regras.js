@@ -1,6 +1,6 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.21.0';
+export const VERSAO_JOGO = '0.22.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
@@ -112,6 +112,8 @@ export const CONTRATO_PADRAO = {
   dialogo: false, // Dialogue Randomizer
   morte: 'padrao', // 'hustle', 'peril', 'hardcore' (Death)
   garantia: 'padrao', // 'tijolo' (Brick and Mortar), 'desligada' (Disabled Warranty)
+  variancia: 'perto', // World Variance: 'fiel' (Pinpoint Lock), 'perto' (Close Enough), 'longe' (Wild Shot), 'caos' (Spray and Pray)
+  dimensoes: 'distante', // Dimensional Resonance: 'distante' (So Far Away), 'perto' (Closer Than They Appear), 'portais' (Brave New Worlds), 'kansas' (Not in Kansas Anymore)
 };
 export const CHAVES_DE_CLAUSULA = {
   entrega: [0, 1, 7],
@@ -125,6 +127,8 @@ export const CHAVES_DE_CLAUSULA = {
   dialogo: [true, false],
   morte: ['padrao', 'hustle', 'peril', 'hardcore'],
   garantia: ['padrao', 'tijolo', 'desligada'],
+  variancia: ['fiel', 'perto', 'longe', 'caos'],
+  dimensoes: ['distante', 'perto', 'portais', 'kansas'],
 };
 // Cada nível de General Binding Rules inclui o anterior.
 export function vinculoAoMenos(contrato, nivel) {

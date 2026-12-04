@@ -7,6 +7,7 @@ import { sortearDaLista, sortearInteiro, hashDoTexto } from './sorte.js';
 import { atributosDoTier, tierComoNumero, VARIACAO_PESSOAL } from './regras.js';
 import { estaNaBuild } from './escrita.js';
 import { inimigoLocal, ondeEstaPelaRotina, periodoAtual } from './mundo.js';
+import { residentesDoMundo, fatorDeInimigosDoMundo } from './variancia.js';
 
 function limitarTier(t) {
   return Math.min(10, Math.max(1, Math.round(t)));
@@ -81,6 +82,11 @@ export function candidatosDoBanco(filtro, ctx, vars) {
   // essas pessoas cruzam o caminho do grupo. Quem a cena pede pelo nome passa.
   const elenco = elencoDaEpoca(ctx.mapa, ctx.local);
   if (elenco && !filtro.nome) lista = lista.filter((p) => elenco.has(normalizarNome(p.nome)));
+  // World Variance (Wild Shot, Spray and Pray): versões locais de gente de outras obras entram nos
+  // encontros com qualquer pessoa do mundo; nunca em cena que pede obra, nome, grupo ou sub.
+  if (!filtro.obra && !filtro.nome && !filtro.grupo && !filtro.sub && tipo === 'pessoa') {
+    lista = lista.concat(residentesDoMundo(ctx.jogo, ctx.dados, ctx.local, { tierMin, tierMax }));
+  }
   if (filtro.tag) {
     const tags = Array.isArray(filtro.tag) ? filtro.tag : [filtro.tag];
     lista = lista.filter((p) => tags.some((t) => p.tags.includes(t)));
@@ -191,7 +197,11 @@ export function resolverInimigos(lista, ctx, vars) {
     const tier = valorDoTier(d.tier != null ? d.tier : 'dr', vars);
     for (let i = 0; i < n; i++) {
       const nome = n > 1 ? d.nome + ' ' + String.fromCharCode(65 + i) : d.nome;
-      out.push(baseDoInimigo({ nome, obra: '', tier, tags: d.tags || [], acoes: d.acoes || [], capturavel: false }, ctx));
+      const base = baseDoInimigo({ nome, obra: '', tier, tags: d.tags || [], acoes: d.acoes || [], capturavel: false }, ctx);
+      // World Variance: inimigos comuns um pouco mais duros ou mais fracos neste mundo.
+      const fator = fatorDeInimigosDoMundo(ctx.jogo, ctx.local);
+      if (fator !== 1) for (const k of Object.keys(base.atributos)) base.atributos[k] = Math.max(1, Math.round(base.atributos[k] * fator));
+      out.push(base);
     }
   }
   return out;

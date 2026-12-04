@@ -17,6 +17,7 @@ import {
   renovacoesRestantes, missoesAtivas,
 } from './missoes.js';
 import { avancarPortal, viajar, fecharPortal, abrirPortal, barraDoPortalAtiva, progressoDoPortal, abrirPonte } from './viagem.js';
+import { variacoesDoMundo, sortearRessonancia, NIVEL_DA_VARIANCIA } from './variancia.js';
 import {
   estadoDoContrato, aplicarDinheiroManda, diaDoContrato, conferirDivida, castigarObrigatoria, registrarEntrega,
   buscarEntregasAqui, entregasPendentes, pegarEmprestimo, pagarEmprestimo, devolverOpcao, devolverPessoa, recomprarClausula,
@@ -148,6 +149,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
   estadoDoContrato(jogo);
   aplicarDinheiroManda(jogo, dados);
   for (const m of pagarSalario(jogo, dados)) anotar(jogo, m);
+  conferirVariacoes(jogo, dados);
   const ctx = contextoDoJogo(jogo, dados);
   anotar(jogo, (build.contractor || 'O contractor') + ' começa a jornada em ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.');
   atualizarOfertas(ctx, efeitosDoGrupo(jogo, dados).missao, { forcar: true });
@@ -248,6 +250,7 @@ export function resumoDaBase(jogo, dados) {
     gatewayPronto: !!ctx.lugar.casa && !!gatewayPronto(jogo),
     devedor: Math.max(0, ctx.r.resumo.saldoDevedor || 0),
     missoesAtivas: jogo.missoes.filter((m) => m.situacao === 'andamento'),
+    variacoes: (jogo.variacoes || {})[chaveDoMundo(ctx.local)] || [],
   };
 }
 
@@ -299,6 +302,15 @@ function concluirCapturas(jogo, dados) {
   return msgs;
 }
 
+// World Variance: as diferenças do mundo atual (sorteadas na primeira vez que o grupo chega).
+function conferirVariacoes(jogo, dados) {
+  const local = localAtual(jogo.build);
+  const nivel = NIVEL_DA_VARIANCIA[efeitosDoGrupo(jogo, dados).contrato.variancia] || 0;
+  const { novas } = variacoesDoMundo(jogo, dados, local, mapaDoMundo(dados, local), nivel);
+  for (const m of novas) anotar(jogo, m);
+  return novas;
+}
+
 // Defense Rebates que faltam na build (partida antiga, ou alguém que chegou por outro caminho).
 function conferirRebates(jogo, dados) {
   const antes = resultadoDaBuild(jogo, dados).conferencia.saldoFinal;
@@ -311,7 +323,7 @@ function conferirRebates(jogo, dados) {
 }
 
 function passarPeriodo(jogo, dados) {
-  const rebates = conferirRebates(jogo, dados);
+  const rebates = conferirRebates(jogo, dados).concat(conferirVariacoes(jogo, dados));
   if (rebates.length) return rebates.concat(passarPeriodoSemRebates(jogo, dados));
   return passarPeriodoSemRebates(jogo, dados);
 }
@@ -382,7 +394,22 @@ export function explorar(jogo, dados) {
     anotar(jogo, portal);
   }
   avisos.push(...mensagensDeEventos(ctx, registrarEvento(jogo, { tipo: 'exploracao', local: ctx.local.mundo })));
-  let cena = sortearSituacao(ctx);
+  // Dimensional Resonance: em lugar remoto, um portal pode se abrir sozinho (Brave New Worlds) ou
+  // levar a um mundo novo (Not in Kansas Anymore).
+  let invasao = false;
+  if (!jogo.portal.aberto) {
+    const res = sortearRessonancia(jogo, g.contrato.dimensoes, ctx.lugar);
+    if (res && res.tipo === 'mundo-novo' && abrirPortal(jogo, ctx, g, 'ressonancia')) {
+      avisos.push('O ar de ' + ctx.lugar.nome + ' se dobra: uma passagem leva a um lugar que ninguém do grupo conhece.');
+    } else if (res && res.tipo === 'portal' && abrirPonte(jogo, ctx)) {
+      jogo.portal.aberto.motivo = 'ressonancia';
+      avisos.push('Um portal se abre sozinho em ' + ctx.lugar.nome + ', ligando este mundo a outro que o grupo já visitou.');
+      invasao = res.invasao;
+    }
+    for (const a of avisos.slice(-1)) if (/portal|passagem/.test(a)) anotar(jogo, a);
+  }
+  const sitInvasao = invasao ? acharSituacao(dados, 'geral/ressonancia/invasao-dimensional') : null;
+  let cena = sitInvasao ? iniciarSituacao(ctx, sitInvasao) : sortearSituacao(ctx);
   if (!cena) {
     const vars = variaveisDoTexto(ctx);
     cena = jogo.cena = {
@@ -393,6 +420,10 @@ export function explorar(jogo, dados) {
       paragrafos: paragrafos(ctx.lugar.calmo || 'Nada de especial acontece em {lugar} {periodo}.', vars, ctx),
       mudancas: [],
     };
+  }
+  // World Variance: alguém de outra obra que vive aqui como versão local.
+  if (cena.alvo && cena.alvo.obra && !mundoEhDaObra(dados, ctx.local.mundo, cena.alvo.obra)) {
+    avisos.push('Neste mundo, ' + cena.alvo.nome + ' existe como versão local (no cânone, é de ' + cena.alvo.obra + ').');
   }
   cena.avisos = avisos.concat(cena.avisos || []);
   cena.gastaPeriodo = true;
@@ -1066,6 +1097,7 @@ export function viajarPeloPortal(jogo, dados, indice) {
   const destino = viajar(jogo, indice);
   if (!destino) return null;
   anotar(jogo, 'Viagem para ' + destino.mundo + (destino.condicao ? ' (' + destino.condicao + ')' : '') + ', DR ' + destino.dr + '.');
+  destino.mensagens = conferirVariacoes(jogo, dados);
   atualizarOfertas(contextoDoJogo(jogo, dados), efeitosDoGrupo(jogo, dados).missao, { forcar: true });
   return destino;
 }

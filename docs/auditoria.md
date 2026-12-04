@@ -83,8 +83,8 @@ O Builder já conta o valor de cada opção, o budget, o pagamento de captura e 
 | Heritages (Open, Ancestral, Only One, Banned) | o que se pode comprar | feito pelo Builder (requisitos) | — |
 | Demiplane (Nomad, Lawless) | o que se pode comprar | feito pelo Builder | — |
 | Defenses: Resistance Only / No Defenses | imunidade e resistência | feito (0.4.0) | — |
-| World Variance | mundos diferentes do cânone | ausente | 20 |
-| Dimensional Resonance | mundos ligados, portais ao acaso | ausente | 20 |
+| World Variance | mundos diferentes do cânone | feito (0.22.0): diferenças por mundo (reputação, preços, inimigos, versões locais de outras obras) | — |
+| Dimensional Resonance | mundos ligados, portais ao acaso | feito (0.22.0): voltar a mundos visitados, portais ao acaso com invasão, mundo novo explorando | — |
 | Template Stacking (One Each, No Templates) | compra | feito pelo Builder | — |
 | Warranty Plan (Brick and Mortar ... Disabled) | renascimento de subjects | feito (0.5.0); À la carte e Expiring valem como o padrão (o Builder não vende por pessoa) | — |
 | Death: R.I.P. / Hustle / Peril / Hardcore | prazo para reviver o contractor | feito (0.5.0) | — |

@@ -304,6 +304,38 @@
       "descricao": "O prazo do R.I.P. cai para 1 hora: só o que se faz sem passar o tempo salva o contractor.",
       "efeitos": [{ "tipo": "clausula", "chave": "morte", "valor": "peril" }]
     },
+    "intensity/pinpoint-lock": {
+      "descricao": "Todo mundo novo é uma cópia fiel da obra: nenhuma diferença do cânone.",
+      "efeitos": [{ "tipo": "clausula", "chave": "variancia", "valor": "fiel" }]
+    },
+    "intensity/close-enough": {
+      "descricao": "Cada mundo tem uma diferença pequena do cânone (reputação, preços ou inimigos), sem mudar a força do mundo.",
+      "efeitos": [{ "tipo": "clausula", "chave": "variancia", "valor": "perto" }]
+    },
+    "intensity/wild-shot": {
+      "descricao": "Cada mundo tem duas diferenças do cânone, e pode ter versões locais de gente de outras obras no elenco.",
+      "efeitos": [{ "tipo": "clausula", "chave": "variancia", "valor": "longe" }]
+    },
+    "intensity/spray-and-pray": {
+      "descricao": "Cada mundo tem três diferenças fortes do cânone: mais gente de outras obras, preços e reputação bem diferentes, inimigos mais duros.",
+      "efeitos": [{ "tipo": "clausula", "chave": "variancia", "valor": "caos" }]
+    },
+    "intensity/so-far-away": {
+      "descricao": "Mundos distantes não se ligam: só os meios da Company levam de volta.",
+      "efeitos": [{ "tipo": "clausula", "chave": "dimensoes", "valor": "distante" }]
+    },
+    "intensity/closer-than-they-appear": {
+      "descricao": "Os mundos visitados viram um multiverso só: todo portal também volta a qualquer mundo já visitado.",
+      "efeitos": [{ "tipo": "clausula", "chave": "dimensoes", "valor": "perto" }]
+    },
+    "intensity/brave-new-worlds": {
+      "descricao": "Como Closer Than They Appear, e portais se abrem sozinhos em lugares remotos, às vezes com uma invasão do outro lado.",
+      "efeitos": [{ "tipo": "clausula", "chave": "dimensoes", "valor": "portais" }]
+    },
+    "intensity/not-in-kansas-anymore": {
+      "descricao": "Como Brave New Worlds, e explorar lugares remotos pode levar a um mundo novo.",
+      "efeitos": [{ "tipo": "clausula", "chave": "dimensoes", "valor": "kansas" }]
+    },
     "intensity/hardcore": {
       "descricao": "Sem R.I.P.: se o contractor morrer, o contrato acaba.",
       "efeitos": [{ "tipo": "clausula", "chave": "morte", "valor": "hardcore" }]

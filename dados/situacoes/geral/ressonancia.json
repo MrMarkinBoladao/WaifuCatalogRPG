@@ -1,0 +1,39 @@
+{
+  "_sobre": "Cenas da Dimensional Resonance (fonte/variancia.js). Só começam pelo motor, quando um portal de ressonância se abre com invasão (Brave New Worlds, Not in Kansas Anymore); nunca são sorteadas.",
+  "situacoes": [
+    {
+      "id": "invasao-dimensional",
+      "titulo": "Invasão pelo portal",
+      "encadeada": true,
+      "lugar": "qualquer",
+      "texto": [
+        "O portal mal termina de se abrir e alguma coisa já atravessa do outro lado: um bando armado, desorientado e hostil, que não esperava encontrar ninguém em {lugar}.",
+        "Eles olham para o grupo, depois para o portal atrás deles, e decidem que a melhor defesa é atacar primeiro."
+      ],
+      "escolhas": [
+        {
+          "texto": "Segurar a invasão",
+          "resultado": {
+            "texto": ["O grupo se põe entre o portal e o resto de {lugar}."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "soldado", "quantidade": "2-3" }, { "inimigo": "veterano" }],
+                  "vitoria": { "texto": ["O último invasor recua pelo portal, que continua aberto, agora em silêncio. Do outro lado, um mundo que o grupo já conhece."], "efeitos": [{ "xp": "10 + dr" }] },
+                  "derrota": { "texto": ["Os invasores passam pelo grupo e se espalham por {lugar}. Quando o grupo se levanta, só o portal continua ali."] },
+                  "fuga": { "texto": ["O grupo recua. Os invasores somem pela região, e o portal continua aberto."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Sair do caminho e deixar passarem",
+          "resultado": {
+            "texto": ["O grupo sai da frente. Os invasores passam correndo, mais assustados que perigosos, e somem na direção oposta. O portal continua aberto."]
+          }
+        }
+      ]
+    }
+  ]
+}

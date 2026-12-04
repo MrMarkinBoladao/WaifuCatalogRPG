@@ -202,6 +202,8 @@ export function efeitosDoGrupo(jogo, dados) {
         break;
     }
   }
+  // Dimensional Resonance: com os mundos ligados, todo portal também volta aos mundos visitados.
+  if (g.contrato.dimensoes && g.contrato.dimensoes !== 'distante') g.viagem.add('voltar');
   g.viagem = [...g.viagem];
   // Defenses (negociacoes-intensity.md#defenses): Resistance Only deixa só a resistência;
   // No Defenses desliga todas.

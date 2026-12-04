@@ -192,6 +192,14 @@ As cláusulas de Intensity e os serviços da Company (`fonte/contrato.js`; regra
 - *Cash Still Rules.* No começo da partida, o que se gastou do budget inicial vira empréstimo (a sobra fica como crédito comum: o crédito não guarda de onde veio).
 - *Dialogue Randomizer.* Teste social de quem não é da obra do mundo sofre −2, até a barra de progresso daquele mundo encher uma vez.
 
+## Variância e ressonância
+
+Regras em `negociacoes-intensity.md#world-variance` e `#dimensional-resonance`; código em `fonte/variancia.js`.
+
+**World Variance.** Na primeira vez que o grupo chega a um mundo (e no mundo de partida), o jogo sorteia as diferenças dele em relação ao cânone, com uma sorte própria daquele mundo naquela partida: a mesma partida sempre gera as mesmas diferenças. Pinpoint Lock: nenhuma. Close Enough (o padrão): uma, pequena, que não mexe na força do mundo. Wild Shot: duas, e pode entrar *versões locais* de gente de outras obras. Spray and Pray: três e mais fortes. Tipos: reputação inicial com uma facção (±15; ±30), preço dos serviços pagos com salário (×1,25 ou ×0,8; ×1,5 ou ×0,6), inimigos comuns (±10%; +25%) e residentes de outras obras (3; 6), que só aparecem em encontros que aceitam qualquer pessoa do mundo, nunca em cena que pede obra, nome, grupo ou sub. A tela do jogo mostra as diferenças em "Como este mundo difere do cânone", e a cena avisa quando alguém é versão local.
+
+**Dimensional Resonance.** So Far Away (o padrão) não muda nada. Closer Than They Appear: todo portal também oferece voltar a qualquer mundo visitado. Brave New Worlds: além disso, explorar um lugar remoto (sem a tag `seguro`) tem 4% de chance de abrir sozinho um portal para um mundo visitado, e 30% desses trazem uma invasão (`geral/ressonancia/invasao-dimensional`). Not in Kansas Anymore: além disso, 3% de chance de achar a passagem para um mundo novo. Os números são escolha do RPG.
+
 ## Morte e garantia
 
 Regras em `regras-adicionais.md#rip`, `negociacoes-intensity.md#death`, `outros-perks.md#warranty-plan` e `defenses.md#fatality-defense`; código em `fonte/morte.js`.
@@ -396,6 +404,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 20 (feita, v0.20.0) — pedidos de quem joga:** a luta e o Séquito dizem quem do grupo ativo fica de fora no mundo atual, e por quê (condições de missão como No personal involvement, No Loyalty); botões fixos na luta (Atacar, Defender, Capturar e Fugir sempre no mesmo lugar, desligados quando não valem; as habilidades vêm embaixo, separadas); Séquito com o grupo ativo em 4 vagas no topo, seções "No grupo" e "Na reserva" e troca direta ("Trocar com…"); Defense Rebates automáticos pelas tags (`preencherRebates`, respeita `rebatesTirados`); Talent Sharing escolhido numa lista dos Talents da build; risco de morte em toda luta de verdade (20%; 35% nas marcadas `letal`) e fim de jogo quando o contractor morre sem volta; quem ressuscita no séquito também traz companions de volta antes da garantia; textos de captura próprios na campanha da primavera de Touhou, e o validador recusa texto de captura copiado de outra cena.
 
 **Etapa 21 (feita, v0.21.0) — fase 5, revisão de texto e interface (primeira parte):** dinheiro de cada mundo (`moeda` no mapa: ienes em Gensokyo, jewels em Fiore, lien em Vale, ryō, zeni, eris; dólares só no mapa genérico); estados de combate e avisos sem gênero (o banco não diz se é ele ou ela: "entra em concentração", "fica sem reação"); a loja esconde "Ver preço" quando a escolha é uma lista de tocar. Próximas da fase 5: World Variance e Dimensional Resonance (22), Shipwright e Rides (23), PvP e Eye Orbs (24), mundos novos (25 em diante).
+
+**Etapa 22 (feita, v0.22.0) — fase 5, World Variance e Dimensional Resonance:** diferenças do cânone por mundo, sorteadas por partida e por mundo (reputação, preços, inimigos, versões locais de outras obras), mostradas na tela do jogo; portais de volta (Closer Than They Appear), portais ao acaso com invasão (Brave New Worlds) e mundo novo explorando (Not in Kansas Anymore). Próximas: Shipwright e Rides (23), PvP e Eye Orbs (24), polimento geral. Depois disso, os mundos um por vez, na ordem que o Marcos escolher.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

@@ -7,6 +7,7 @@ import { lancarCreditos } from './escrita.js';
 import { resultadoDaBuild, mundoEhDaObra, localAtual } from './leitura.js';
 import { curarGrupo, darExperiencia, estadoDoMembro, membrosDaPartida } from './grupo.js';
 import { lugarCombina, mapaDoMundo } from './mundo.js';
+import { fatorDePrecoDoMundo } from './variancia.js';
 import { calcularExpressao } from './textos.js';
 import { experienciaDoTreino, SALARIO_MENSAL, PERIODO_DE_SALARIO, DOLARES_POR_CREDITO, MAX_EQUIPAMENTOS } from './regras.js';
 
@@ -63,7 +64,7 @@ export function servicosAqui(jogo, dados, lugar) {
   const usados = jogo.servicosUsados || {};
   return servicosDosDados(dados).filter((s) => lugarCombina(s.lugar, lugar)).map((s) => ({
     ...s,
-    custo: precoDoServico(s, local),
+    custo: s.moeda === 'creditos' ? precoDoServico(s, local) : Math.round(precoDoServico(s, local) * fatorDePrecoDoMundo(jogo, local)),
     usadoHoje: usados[s.id] === jogo.dia,
   }));
 }
