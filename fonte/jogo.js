@@ -463,21 +463,14 @@ function comecarCombate(jogo, dados, cena, spec) {
     aplicarRamo(ctx, retorno.vitoria || { texto: ['Não há ninguém para enfrentar.'] });
     return jogo.cena;
   }
-  let grupo = ctx.membros.filter((m) => m.ativo && !recusaLutar(jogo, dados, m)).map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
+  const { lutam, fora } = separarLutadores(jogo, dados, ctx.membros, ctx.local.mundo);
+  const grupo = lutam.map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
   const g = efeitosDoGrupo(jogo, dados);
-  // Condições de missão no mundo atual: quem pode lutar.
-  const cond = condicoesNoMundo(jogo, ctx.local.mundo);
-  let lutam = grupo;
-  if (cond.has('sozinho')) lutam = grupo.filter((m) => m.ehContractor);
-  else if (cond.has('semEnvolvimento') && grupo.some((m) => !m.ehContractor)) lutam = grupo.filter((m) => !m.ehContractor);
-  if (cond.has('forage')) {
-    lutam = lutam.filter((m) => m.ehContractor || mundoEhDaObra(dados, ctx.local.mundo, m.obra));
-  }
-  grupo = lutam;
   const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: meiosDisponiveis(jogo, dados, g.captura), podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga });
   combate.chanceDeMorte = chanceDeMorteNaLuta(spec, g);
   combate.letal = combate.chanceDeMorte > 0;
   combate.amistoso = !!spec.amistoso; // treino, duelo, torneio: não mexe na reputação
+  combate.foraDaLuta = fora; // quem está no grupo ativo mas não luta aqui, e por quê
   jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, companion: cena.companion, combate, retorno, gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo };
   jogo.estatisticas.lutas++;
   avancar(combate, dados, jogo.sorte);
@@ -581,6 +574,33 @@ function terminarCombate(jogo, dados) {
   jogo.cena.mudancas = resumo.concat(jogo.cena.mudancas);
   anotar(jogo, cena.titulo + ': luta (' + ({ vitoria: 'vitória', derrota: 'derrota', fuga: 'fuga' }[fim] || fim) + ')' + (resumo.length ? ' — ' + resumo.join('; ') : ''));
   return jogo.cena;
+}
+
+// Quem do grupo ativo luta aqui e quem fica de fora (e por quê): No Loyalty e condições de missão
+// no mundo atual (sozinho, sem envolvimento do contractor, Forage).
+function separarLutadores(jogo, dados, membros, mundo) {
+  const ativos = membros.filter((m) => m.ativo);
+  const fora = [];
+  let lutam = [];
+  for (const m of ativos) {
+    if (recusaLutar(jogo, dados, m)) fora.push({ nome: m.nome, motivo: 'ainda não confia para lutar junto (No Loyalty)' });
+    else lutam.push(m);
+  }
+  const cond = condicoesNoMundo(jogo, mundo);
+  const tirar = (filtro, motivo) => {
+    for (const m of lutam) if (!filtro(m)) fora.push({ nome: m.nome, motivo });
+    lutam = lutam.filter(filtro);
+  };
+  if (cond.has('sozinho')) tirar((m) => m.ehContractor, 'missão com "do it yourself": o contractor luta sozinho neste mundo');
+  else if (cond.has('semEnvolvimento') && lutam.some((m) => !m.ehContractor)) tirar((m) => !m.ehContractor, 'missão com No personal involvement: o contractor não luta neste mundo');
+  if (cond.has('forage')) tirar((m) => m.ehContractor || mundoEhDaObra(dados, mundo, m.obra), 'missão com Forage: só quem é deste mundo luta');
+  return { lutam, fora };
+}
+
+// Para a tela do séquito: quem do grupo ativo não vai lutar no mundo atual.
+export function quemFicaForaDaLuta(jogo, dados) {
+  const membros = membrosDaPartida(jogo, dados);
+  return separarLutadores(jogo, dados, membros, localAtual(jogo.build).mundo).fora;
 }
 
 // ---------------------------------------------------------------------------

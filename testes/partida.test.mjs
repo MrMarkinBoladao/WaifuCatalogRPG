@@ -307,3 +307,14 @@ test('gravação: guardar, listar, abrir, apagar e levar por código', async () 
   assert.equal(listarPartidas(armazem).length, 0);
   assert.throws(() => lerPartida('{"formato":"outro"}'), /não é uma partida/);
 });
+
+test('missão sem envolvimento: o contractor fica fora da luta, e a tela sabe dizer por quê', async () => {
+  const { quemFicaForaDaLuta } = await import('../fonte/jogo.js');
+  const { localAtual } = await import('../fonte/leitura.js');
+  const jogo = await partidaDe('alvin');
+  assert.deepEqual(quemFicaForaDaLuta(jogo, dados), []);
+  jogo.missoes = (jogo.missoes || []).concat({ id: 'x', situacao: 'andamento', local: localAtual(jogo.build).mundo, condicoes: ['semEnvolvimento'] });
+  const fora = quemFicaForaDaLuta(jogo, dados);
+  assert.equal(fora.length, 1);
+  assert.match(fora[0].motivo, /No personal involvement/);
+});

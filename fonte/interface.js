@@ -2,7 +2,7 @@
 // desenha o estado e se chamam as funções de jogo.js.
 import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
-  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
+  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
@@ -386,6 +386,7 @@ export function iniciarInterface(doc, dados) {
     const ator = atorAtual(comb);
     const sel = ui.selecao;
     let h = '<div class="cena-titulo">' + esc(c.titulo) + ' — luta</div>';
+    if (comb.foraDaLuta && comb.foraDaLuta.length) h += '<p class="apagado letal">Fora desta luta: ' + comb.foraDaLuta.map((f) => esc(f.nome) + ' (' + esc(f.motivo) + ')').join('; ') + '.</p>';
     if (comb.letal) h += '<p class="erro letal">Luta de verdade: se o grupo perder, cada um que caiu pode morrer (' + Math.round((comb.chanceDeMorte != null ? comb.chanceDeMorte : CHANCE_DE_MORTE) * 100) + '%). Se o contractor morrer e ninguém trouxer de volta, é fim de jogo. Fugir ainda é possível.</p>';
     h += '<div class="lado-titulo">Inimigos</div>';
     for (const x of comb.combatentes.filter((y) => y.lado === 'inimigos')) {
@@ -441,6 +442,8 @@ export function iniciarInterface(doc, dados) {
       const m = noGrupo[i];
       h += m ? '<div class="vaga"><b>' + esc(m.nome) + '</b><span class="apagado">T' + esc(tierComoTexto(m.tierNum)) + '</span></div>' : '<div class="vaga vazia">vaga livre</div>';
     }
+    const foraAqui = quemFicaForaDaLuta(ui.jogo, dados);
+    if (foraAqui.length) h += '</div><p class="erro" style="margin:6px 0 0">Neste mundo não lutam: ' + foraAqui.map((f) => esc(f.nome) + ' (' + esc(f.motivo) + ')').join('; ') + '. Veja em Missões.</p><div>';
     h += '</div><p class="apagado" style="margin:4px 0 0">Só quem está no grupo luta. ' + (cheio ? 'Grupo cheio: na reserva, toque em "Trocar com…" para pôr alguém no lugar de outro.' : 'Na reserva, toque em "Pôr no grupo".') + '</p></div>';
     const secao = (titulo, lista) => (lista.length ? '<h2>' + titulo + ' <span class="apagado" style="font-size:.85rem">(' + lista.length + ')</span></h2>' : '');
     const cartoes = [];
