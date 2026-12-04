@@ -31,6 +31,9 @@ import {
 import { TAGS_DE_TREINO, experienciaDoTreino } from './regras.js';
 import { conviver } from './lures.js';
 import { estadoDoSalario, pagarSalario, servicosAqui, usarServico } from './servicos.js';
+import {
+  estadoDasRelacoes, recusaLutar, depoisDaVitoria, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
+} from './relacoes.js';
 import { lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa } from './casa.js';
 import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
@@ -131,6 +134,9 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
     vinculos: {}, // capturas em andamento, joias, Ressonância, chantagem (vinculos.js)
     convivio: {}, // Lures de convívio feitas hoje: "chave|ação" -> dia (lures.js)
     salario: { saldo: 0, ultimoPagamento: 0, capturasDoMes: 0 }, // dinheiro do mundo (servicos.js)
+    lacos: {}, // laços entre companions (relacoes.js)
+    conversas: {}, // chave -> dia da última conversa
+    opcoes: { romance: false }, // romance opcional, desligado por padrão
   };
   estadoDoContrato(jogo);
   aplicarDinheiroManda(jogo, dados);
@@ -148,6 +154,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
 //   formato 3 → 4: morte, R.I.P. e garantia.
 //   formato 4 → 5: bindings (capturas em andamento, joias, Ressonância, chantagem).
 //   formato 5 → 6: salário (o primeiro cai no dia seguinte).
+//   formato 6 → 7: relações (dimensões, laços, romance desligado).
 export function migrarPartida(jogo) {
   const versao = jogo.versaoDoFormato || 1;
   if (versao >= VERSAO_DO_FORMATO) return jogo;
@@ -165,6 +172,7 @@ export function migrarPartida(jogo) {
   estadoDaMorte(jogo);
   estadoDosVinculos(jogo);
   estadoDoSalario(jogo);
+  estadoDasRelacoes(jogo);
   jogo.versaoDoFormato = VERSAO_DO_FORMATO;
   return jogo;
 }
@@ -236,7 +244,7 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     curarGrupo(jogo, dados, cura);
     if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0; // morto não se cura dormindo
     joiasDoDia(jogo, dados);
-    for (const m of voltou.concat(pagarSalario(jogo), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados))) {
+    for (const m of voltou.concat(pagarSalario(jogo), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados))) {
       msgs.push(m);
       anotar(jogo, m);
     }
@@ -420,7 +428,7 @@ function comecarCombate(jogo, dados, cena, spec) {
     aplicarRamo(ctx, retorno.vitoria || { texto: ['Não há ninguém para enfrentar.'] });
     return jogo.cena;
   }
-  let grupo = ctx.membros.filter((m) => m.ativo).map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
+  let grupo = ctx.membros.filter((m) => m.ativo && !recusaLutar(jogo, dados, m)).map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
   const g = efeitosDoGrupo(jogo, dados);
   // Condições de missão no mundo atual: quem pode lutar.
   const cond = condicoesNoMundo(jogo, ctx.local.mundo);
@@ -487,6 +495,7 @@ function terminarCombate(jogo, dados) {
   if (fim === 'vitoria') {
     jogo.estatisticas.vitorias++;
     const vivos = c.combatentes.filter((x) => x.lado === 'grupo' && !x.fora && x.chave);
+    depoisDaVitoria(jogo, dados, c.combatentes.filter((x) => x.lado === 'grupo' && x.chave).map((x) => x.chave));
     const xp = experienciaDoCombate(c);
     if (xp > 0) {
       resumo.push('+' + xp + ' de experiência.');
@@ -541,13 +550,19 @@ function terminarCombate(jogo, dados) {
 export function alternarAtivo(jogo, dados, chave) {
   const m = membrosDaPartida(jogo, dados).find((x) => x.chave === chave);
   if (!m) return false;
+  if (!m.ativo && recusaLutar(jogo, dados, m)) return false; // No Loyalty: ainda não confia
   return marcarAtivo(jogo, dados, chave, !m.ativo);
 }
 
 export function venderMembro(jogo, dados, chave) {
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de vender alguém.');
+  const vendida = membrosDaPartida(jogo, dados).find((x) => x.chave === chave);
   const r = venderCompanion(jogo, dados, chave);
-  if (r.ok) anotar(jogo, 'Venda para a Company: ' + r.nome + (r.ganho > 0 ? ' (+' + r.ganho + ' créditos).' : '.'));
+  if (r.ok) {
+    anotar(jogo, 'Venda para a Company: ' + r.nome + (r.ganho > 0 ? ' (+' + r.ganho + ' créditos).' : '.'));
+    r.reacoes = vendida ? depoisDaVenda(jogo, dados, vendida) : [];
+    for (const m of r.reacoes) anotar(jogo, m);
+  }
   return r;
 }
 
@@ -827,6 +842,7 @@ export function treinar(jogo, dados) {
   const ativos = ctx.membros.filter((m) => m.ativo);
   const msgs = ['O séquito treina em ' + ctx.lugar.nome + (lugarDeTreino ? ', um bom lugar para isso' : '') + ': +' + xp + ' de experiência.'];
   msgs.push(...darExperiencia(jogo, ativos.map((m) => m.chave), xp, Object.fromEntries(ativos.map((m) => [m.chave, m.nome]))));
+  depoisDoTreino(jogo, dados, ativos.map((m) => m.chave));
   anotar(jogo, msgs[0]);
   msgs.push(...mensagensDeEventos(ctx, registrarEvento(jogo, { tipo: 'treino', local: ctx.local.mundo })));
   return msgs.concat(passarPeriodo(jogo, dados));
@@ -840,6 +856,19 @@ export function usarServicoAqui(jogo, dados, id, opcoes = {}) {
   anotar(jogo, r.servico.nome + ': ' + r.mensagens.join(' '));
   if (r.gastaPeriodo) r.mensagens = r.mensagens.concat(passarPeriodo(jogo, dados));
   return r;
+}
+
+// Relações (relacoes.js): conversar com um membro, uma vez por dia; ligar o romance opcional.
+export function conversarCom(jogo, dados, chave) {
+  exigirContractorVivo(jogo);
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes.');
+  const r = conversar(jogo, dados, chave);
+  if (r.ok) anotar(jogo, r.mensagens[0]);
+  return r;
+}
+
+export function definirRomance(jogo, ligado) {
+  return ligarRomance(jogo, ligado);
 }
 
 // Missões: renovar a lista do app e recusar o item de uma concluída.

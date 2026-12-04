@@ -264,6 +264,16 @@ O motor do Builder continua dono de todo preço e de todo saldo em créditos; o 
 
 Os pagos em créditos viram linha de ajuste na build (`RPG: serviço: …`).
 
+## Relações
+
+O que cada companion sente pelo contractor, em dimensões de 0 a 100, e o laço entre duas companions (`fonte/relacoes.js`). A afinidade com quem ainda não é do séquito continua sendo a de antes (a da confissão).
+
+- **Começo.** Toda binding dá lealdade e amizade (bindings/regras-gerais.md): lealdade 100, amizade 30, confiança 40, respeito 30. Com No Loyalty (ou No Bindings), a lealdade começa na afinidade que a pessoa tinha, e quem tem menos de 40 recusa lutar até confiar mais.
+- **O que mexe.** Vitória: +2 de respeito, +1 de confiança e de lealdade para quem lutou, e +1 de amizade entre as companions que lutaram juntas. Treino: +2 de amizade e +1 de respeito. *Conversar* (uma vez por dia, no Séquito): +3 de amizade e +2 de confiança (e +3 de lealdade com No Loyalty). Uma semana na reserva: a pessoa sente falta, e amizade e confiança caem 1 por dia.
+- **Venda.** Quem fica perde confiança (5, mais 1 a cada 10 de amizade com a vendida) e lealdade; amiga próxima (amizade 40+) fica sem falar com o contractor; rival quase não se abala.
+- **Laços.** Duas companions da mesma obra começam com amizade 30; de obras diferentes, 10. A tela mostra os laços fortes.
+- **Romance.** Opcional, desligado por padrão (Mais → Romance), consensual e nunca explícito. Mesmo ligado, só existe para quem está em `dados/elegibilidade.json`, a lista de quem a própria obra estabelece como adulto; ela começa vazia, porque o banco de personagens não traz idade. Com a pessoa na lista e amizade 50+, conversar faz o romance crescer devagar.
+
 ## Gravação e exportação
 
 - A partida grava sozinha no navegador depois de cada ação (`localStorage`), com várias partidas lado a lado.
@@ -307,6 +317,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `lures.js` | As Lures de convívio (cozinhar, cuidar, ensinar) com conhecidos do mundo atual. |
 | `casa.js` | A casa (demiplane): o lugar a mais em todo mundo e os cômodos. |
 | `servicos.js` | O salário da Company e os serviços dos lugares. |
+| `relacoes.js` | Relações do séquito: dimensões com o contractor, laços entre companions, reações a venda e ausência, romance opcional. |
 | `missoes.js` | Ofertas, progresso e conclusão das missões. |
 | `jogo.js` | A partida: criar a partir da build, ações da base, loja, viagem, exportar. |
 | `gravacao.js` | Gravar, listar e levar partidas. |
@@ -333,6 +344,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 9 (feita, v0.9.0):** missões oficiais. Até nove ofertas e três aceitas, renovar a lista três vezes por dia, condições (Leave no trace, sozinho, sem envolvimento, Nerf, Forage), recompensa em item (opção ou pessoa) com troca por 80%, objetivos de treino e de capítulo, modelos para as oito categorias. Figurantes, Template Stacking, Added Potential, Inside Context e Surprise passaram para a fase 5. **Com isso, a fase 1 está fechada**: o que falta do catálogo está em [`auditoria.md`](auditoria.md), com o motivo e a fase em que entra.
 
 **Etapa 10 (feita, v0.10.0) — fase 2, economia:** medidor (`ferramentas/economia.mjs`) e faixa combinada com teste; recompensa de missão escalada pelo preço do tier do mundo; salário da Company em dinheiro do mundo; serviços nos lugares (curandeiro, refeição, presente, transporte, informante, aula com mestre, equipamento). O simulador passou a jogar missões como um jogador. Formato de partida 6. Melhorias da base pagas ficam com o Stronghold (fase 3).
+
+**Etapa 11 (feita, v0.11.0) — fase 3, relações:** dimensões (amizade, confiança, respeito, lealdade, rivalidade e romance opcional), laços entre companions, reações a venda e a ausência, *Conversar*, lealdade de No Loyalty (quem não confia não luta), romance só com lista de elegíveis. Formato de partida 7. Próximas da fase 3: cenas com fala por personagem e personalidade (etapa 12), reputação por facção e calendário (13), Stronghold com Devotion Points (14).
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

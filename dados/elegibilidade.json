@@ -1,0 +1,4 @@
+{
+  "_sobre": "Quem pode ter romance no jogo (docs/design.md#relações). O romance é opcional (desligado por padrão em Mais), consensual e nunca explícito, e só vale para personagens que a própria obra estabelece como adultos. O banco de personagens não traz idade, então esta lista começa vazia: inclua só quem você conferiu na obra, com a fonte em `fonte`.",
+  "pessoas": []
+}

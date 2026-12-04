@@ -1,6 +1,6 @@
 # Levantamento: o Waifu Catalog oficial no RPG
 
-Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.10.0) do [roteiro](design.md#roteiro).
+Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.11.0) do [roteiro](design.md#roteiro).
 
 **Como ler.** Em cada linha:
 
@@ -38,7 +38,7 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Figurantes (Capturing Extras, 5% do preço) | regras-basicas.md#figurantes | conta | ausente: só se captura gente do banco | 15 |
 | Venda (tier no passo 3) | regras-basicas.md#venda | conta | feito (linha `vendida`) | — |
 | Tier efetivo (passos 1 a 5) | regras-basicas.md#tier-efetivo | parcial | parcial: tier do catálogo, nível, Shroud, Demoted e Nerf (0.6.0 e 0.9.0) | 15 |
-| Followers e familiars (sem romance de binding) | regras-basicas.md#followers | papel na linha | parcial: Only Followers põe `follower` na linha; o resto da diferença vem com as relações | 11 |
+| Followers e familiars (sem romance de binding) | regras-basicas.md#followers | papel na linha | feito (0.11.0): follower na linha; romance só com a opção ligada e lista de elegíveis | — |
 | Minions e summons (50% de desconto, captura junto) | regras-basicas.md#followers | conta o desconto | ausente | 15 |
 | Tiers imaginários e IMG | regras-basicas.md#tiers-imaginários | conta | parcial: o banco tem X/Y/Z, sem regra própria | 15 |
 | Fraquezas categóricas (Intact Weaknesses) | regras-basicas.md#compras | — | ausente: o banco de personagens não traz fraquezas | 11 |
@@ -79,7 +79,7 @@ O Builder já conta o valor de cada opção, o budget, o pagamento de captura e 
 | Payment (100/0 ... 0/100) | divisão captura/venda | feito pelo Builder | — |
 | Contractor Encounters | outros contractors no mundo | ausente | 15 |
 | New Worlds: Open / Delayed / Limited Exploration | como se destrava mundo novo | feito (0.4.0) | — |
-| General Binding Rules: Only Followers / No Loyalty / No Bindings | captura vira follower; sem lealdade; sem binding | parcial (0.4.0): follower e sem binding feitos; a lealdade vem com as relações | 11 |
+| General Binding Rules: Only Followers / No Loyalty / No Bindings | captura vira follower; sem lealdade; sem binding | feito (0.4.0 e 0.11.0): follower, sem binding, e a lealdade que se conquista | — |
 | Heritages (Open, Ancestral, Only One, Banned) | o que se pode comprar | feito pelo Builder (requisitos) | — |
 | Demiplane (Nomad, Lawless) | o que se pode comprar | feito pelo Builder | — |
 | Defenses: Resistance Only / No Defenses | imunidade e resistência | feito (0.4.0) | — |

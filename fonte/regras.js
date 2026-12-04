@@ -1,11 +1,11 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.10.0';
+export const VERSAO_JOGO = '0.11.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
 export const TIER_CONTRACTOR_PADRAO = 2;
-export const VERSAO_DO_FORMATO = 6; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas; 4: morte; 5: bindings; 6: salário
+export const VERSAO_DO_FORMATO = 7; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas; 4: morte; 5: bindings; 6: salário; 7: relações
 
 // O dia tem três períodos. Explorar, seguir a história e ir a outro lugar gastam um período;
 // depois da noite, vem um dia novo.
@@ -226,3 +226,13 @@ export const MAX_EQUIPAMENTOS = 2;
 // Escala das recompensas de missão pelo preço do tier do mundo (missoes.js, escalaDoMundo).
 export const ESCALA_MINIMA = 0.5;
 export const ESCALA_MAXIMA = 3;
+
+// ---------------------------------------------------------------------------
+// Relações (docs/design.md#relações)
+
+export const DIMENSOES = ['amizade', 'confianca', 'respeito', 'lealdade', 'rivalidade', 'romance'];
+export const NOME_DA_DIMENSAO = { amizade: 'Amizade', confianca: 'Confiança', respeito: 'Respeito', lealdade: 'Lealdade', rivalidade: 'Rivalidade', romance: 'Romance' };
+// Toda binding dá lealdade e amizade (bindings/regras-gerais.md); o resto se conquista.
+export const RELACAO_INICIAL = { amizade: 30, confianca: 40, respeito: 30, lealdade: 100, rivalidade: 0, romance: 0 };
+export const LEALDADE_MINIMA_PARA_LUTAR = 40; // só pesa com No Loyalty
+export const DIAS_ATE_SENTIR_FALTA = 7;

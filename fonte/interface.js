@@ -5,14 +5,15 @@ import {
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
-  abrirPortalAgora, usarRainbowBridge, usarServicoAqui, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
+  abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
 } from './jogo.js';
 import { CONVIVIOS, conviviosDaBuild } from './lures.js';
 import { resumoDosVinculos } from './vinculos.js';
 import { dinheiro } from './servicos.js';
+import { resumoDasRelacoes } from './relacoes.js';
 import { mundoEhDaObra } from './leitura.js';
 import { resumoDoContrato, opcoesDevolviveis, devolucaoDePessoa } from './contrato.js';
-import { CHANCE_DE_MORTE, custoDaAmarracao, COMPLIANCES_PARA_CAPTURA, CONDICOES_DE_MISSAO, MAX_MISSOES_ATIVAS } from './regras.js';
+import { NOME_DA_DIMENSAO, CHANCE_DE_MORTE, custoDaAmarracao, COMPLIANCES_PARA_CAPTURA, CONDICOES_DE_MISSAO, MAX_MISSOES_ATIVAS } from './regras.js';
 import { listarPartidas, gravarPartida, abrirPartidaGuardada, apagarPartida, ultimaPartida, codigoDaPartida, lerCodigoDaPartida, pareceCodigoDaPartida } from './gravacao.js';
 import { escolhasDaCena, contextoDoJogo } from './situacoes.js';
 import { acoesDoAtor, atorAtual, chanceDeCapturaDe, ESTADOS_DE_COMBATE } from './combate.js';
@@ -391,6 +392,7 @@ export function iniciarInterface(doc, dados) {
   function telaSequito() {
     const b = resumoDaBase(ui.jogo, dados);
     const acoes = (dados.jogo.acoes && dados.jogo.acoes.acoes) || {};
+    const rels = resumoDasRelacoes(ui.jogo, dados);
     let h = '<h1>Séquito</h1><p class="apagado">Até 4 lutam (o contractor sempre). Toque em "Luta" ou "Reserva" para trocar.</p>';
     for (const m of b.membros) {
       const xpMax = experienciaParaSubir(m.nivel);
@@ -403,6 +405,13 @@ export function iniciarInterface(doc, dados) {
       if (m.tags.length) h += '<div style="margin-top:8px">' + chipsDeTags(m.tags, dados) + '</div>';
       if (m.acoes.length) h += '<div class="apagado" style="margin-top:6px">Habilidades: ' + m.acoes.map((a) => esc(acoes[a] ? acoes[a].nome : a)).join(', ') + '</div>';
       if (m.fontes.length) h += '<div class="apagado">' + m.fontes.map(esc).join(' · ') + '</div>';
+      const rel = !m.ehContractor && rels.membros.find((x) => x.chave === m.chave);
+      if (rel) {
+        const dims = ['amizade', 'confianca', 'respeito', 'lealdade'].concat(rel.relacao.rivalidade ? ['rivalidade'] : [], rel.romancePossivel ? ['romance'] : []);
+        h += '<div class="apagado" style="margin-top:6px">' + dims.map((k) => esc(NOME_DA_DIMENSAO[k]) + ' ' + rel.relacao[k]).join(' · ') + '</div>';
+        if (rel.recusa) h += '<p class="erro">Ainda não confia em ' + esc(ui.jogo.build.contractor || 'você') + ' para lutar junto (lealdade baixa: converse com ela).</p>';
+        if (!b.morte.rip) h += '<button class="pequeno" style="margin-top:6px" data-acao="conversar" data-id="' + esc(m.chave) + '"' + (rel.conversouHoje ? ' disabled' : '') + '>' + (rel.conversouHoje ? 'Já conversaram hoje' : 'Conversar') + '</button>';
+      }
       const tat = resumoDosVinculos(ui.jogo, dados).recursos.tatuagem;
       const feitas = ((ui.jogo.membros[m.chave] || {}).tatuagens || []).length;
       if (tat && feitas < tat.vagas && !b.morte.rip) {
@@ -436,16 +445,20 @@ export function iniciarInterface(doc, dados) {
       h += '<div class="item"><b>' + esc(op ? op.nome : id) + '</b>' + (q > 1 ? ' x' + q : '') + '<div class="' + (def && def.descricao ? 'sub' : 'apagado') + '">' + esc(def && def.descricao ? def.descricao : 'Sem efeito de jogo ainda; vale para as situações.') + '</div></div>';
     }
     h += '</div>';
+    const fortes = rels.lacos.filter((l) => l.amizade >= 40 || l.rivalidade >= 30);
+    if (fortes.length) {
+      h += '<h2>Laços no séquito</h2><div class="cartao fino">' + fortes.map((l) => '<p>' + esc(l.a) + ' e ' + esc(l.b) + ': ' + (l.rivalidade > l.amizade ? 'rivais (' + l.rivalidade + ')' : 'amigas (' + l.amizade + ')') + '</p>').join('') + '</div>';
+    }
     const vin = resumoDosVinculos(ui.jogo, dados);
     if (vin.emAndamento.length) {
       h += '<h2>Capturas em andamento</h2>';
       for (const x of vin.emAndamento) h += '<div class="cartao fino"><b>' + esc(x.nome) + '</b> <span class="chip">' + (x.metodo === 'joia' ? 'joia' : 'selo') + '</span><div class="apagado">' + esc(x.obra) + ' · completa no dia ' + x.dia + '.</div></div>';
     }
-    const rels = Object.values(ui.jogo.relacoes).filter((x) => !x.capturada).sort((a, b) => b.afinidade - a.afinidade);
-    if (rels.length) {
+    const conhecidosAqui = Object.values(ui.jogo.relacoes).filter((x) => !x.capturada).sort((a, b) => b.afinidade - a.afinidade);
+    if (conhecidosAqui.length) {
       h += '<h2>Conhecidos</h2>';
       const mundo = b.local.mundo;
-      for (const x of rels.slice(0, 30)) {
+      for (const x of conhecidosAqui.slice(0, 30)) {
         const chave = Object.keys(ui.jogo.relacoes).find((k) => ui.jogo.relacoes[k] === x);
         const aqui = mundoEhDaObra(dados, mundo, x.obra) && !b.morte.rip;
         let acoesDoConhecido = '';
@@ -636,6 +649,8 @@ export function iniciarInterface(doc, dados) {
     h += '<div class="cartao"><h3>Levar a partida para outro aparelho</h3><p class="sub">Um código com a partida inteira. Cole na tela inicial do outro aparelho.</p>' +
       '<button data-acao="gerar-codigo">Gerar código da partida</button>' +
       (ui.codigo ? '<textarea readonly id="codigo" style="margin-top:8px;min-height:90px">' + esc(ui.codigo) + '</textarea><button class="pequeno" data-acao="copiar" data-alvo="codigo">Copiar</button>' : '') + '</div>';
+    h += '<div class="cartao"><h3>Romance</h3><p class="sub">Opcional, consensual e nunca explícito. Mesmo ligado, só vale para quem está na lista de elegíveis (<code>dados/elegibilidade.json</code>), que diz quem a obra estabelece como adulto. O banco de personagens não traz idade, e o jogo não supõe.</p>' +
+      '<button class="pequeno" data-acao="romance">' + (ui.jogo.opcoes && ui.jogo.opcoes.romance ? 'Desligar o romance' : 'Ligar o romance') + '</button></div>';
     h += '<div class="cartao"><h3>Números</h3><p class="sub">' + e.situacoes + ' situações · ' + e.lutas + ' lutas (' + e.vitorias + ' vitórias, ' + e.derrotas + ' derrotas) · ' + e.capturas + ' capturas</p></div>';
     h += '<div class="cartao"><button class="largo" data-acao="sair">Voltar para o início</button><p class="apagado" style="margin-top:8px">A partida fica gravada neste navegador.</p></div>';
     h += '<p class="apagado">Waifu Catalog RPG v' + esc(VERSAO_JOGO) + '. Projeto de fã, sem ligação oficial com o Waifu Catalog. Regras do Main Sourcebook; dados do Waifu Catalog Builder.</p>';
@@ -812,7 +827,7 @@ export function iniciarInterface(doc, dados) {
       const m = resumoDaBase(ui.jogo, dados).membros.find((x) => x.chave === d.id);
       if (!m || !window.confirm('Vender ' + m.nome + ' para a Company? Ela sai do séquito.')) return;
       const r = venderMembro(ui.jogo, dados, d.id);
-      avisar(r.ok ? 'Venda feita: ' + m.nome + ' (+' + r.ganho + ' créditos).' : r.motivo);
+      avisar(r.ok ? ['Venda feita: ' + m.nome + ' (+' + r.ganho + ' créditos).'].concat(r.reacoes || []).join(' ') : r.motivo);
       depoisDaAcao({ topo: false });
     },
     'abrir-opcao'(d) {
@@ -937,6 +952,15 @@ export function iniciarInterface(doc, dados) {
     treinar() {
       ui.msgsBase = treinar(ui.jogo, dados);
       depoisDaAcao();
+    },
+    conversar(d) {
+      const r = conversarCom(ui.jogo, dados, d.id);
+      avisar(r.ok ? r.mensagens[0] : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    romance() {
+      definirRomance(ui.jogo, !(ui.jogo.opcoes && ui.jogo.opcoes.romance));
+      depoisDaAcao({ topo: false });
     },
     ressuscitar(d) {
       const p = resumoDaBase(ui.jogo, dados).morte.rip.ressuscitadores.find((x) => x.nome === d.nome);

@@ -1,0 +1,178 @@
+// Relações do séquito: o que cada membro sente pelo contractor, em dimensões, e o laço entre
+// duas companions. Puro: sem DOM. Como funciona: docs/design.md#relações.
+//
+// Dimensões com o contractor (0 a 100): amizade, confiança, respeito, lealdade, rivalidade e,
+// só onde o jogador ligou e a pessoa está na lista de elegíveis (dados/elegibilidade.json),
+// romance. O banco de personagens não traz idade: o jogo nunca supõe romance.
+// Laço entre duas companions: amizade e rivalidade.
+import { normalizarNome } from '../vendor/builder/fonte/motor.js';
+import { resultadoDaBuild } from './leitura.js';
+import { membrosDaPartida } from './grupo.js';
+import { DIMENSOES, RELACAO_INICIAL, LEALDADE_MINIMA_PARA_LUTAR, DIAS_ATE_SENTIR_FALTA } from './regras.js';
+
+function limitar(v) {
+  return Math.max(0, Math.min(100, Math.round(v)));
+}
+
+export function estadoDasRelacoes(jogo) {
+  if (!jogo.lacos) jogo.lacos = {}; // "chaveA|chaveB" (ordem alfabética) -> { amizade, rivalidade }
+  if (!jogo.conversas) jogo.conversas = {}; // chave -> dia da última conversa
+  if (!jogo.opcoes) jogo.opcoes = {};
+  if (jogo.opcoes.romance == null) jogo.opcoes.romance = false;
+  return jogo;
+}
+
+// No Loyalty (ou mais restrita): a binding não dá lealdade; quem entra começa com a afinidade.
+function semLealdadeDeBinding(jogo, dados) {
+  const posse = resultadoDaBuild(jogo, dados).posse || {};
+  return posse['intensity/no-loyalty'] > 0 || posse['intensity/no-bindings'] > 0;
+}
+
+// O que um membro sente pelo contractor (cria na primeira vez).
+export function relacaoDoMembro(jogo, dados, membro) {
+  const est = jogo.membros[membro.chave] || (jogo.membros[membro.chave] = {});
+  if (!est.relacao) {
+    const r = { ...RELACAO_INICIAL };
+    if (semLealdadeDeBinding(jogo, dados)) {
+      const conhecido = Object.values(jogo.relacoes || {}).find((x) => normalizarNome(x.nome) === normalizarNome(membro.nome));
+      r.lealdade = limitar(conhecido ? conhecido.afinidade : 20);
+    }
+    est.relacao = r;
+  }
+  return est.relacao;
+}
+
+export function mudarRelacao(jogo, dados, membro, mudancas) {
+  const r = relacaoDoMembro(jogo, dados, membro);
+  for (const [k, v] of Object.entries(mudancas)) {
+    if (k === 'romance' && !podeTerRomance(jogo, dados, membro)) continue;
+    if (!DIMENSOES.includes(k)) continue;
+    r[k] = limitar((r[k] || 0) + v);
+  }
+  return r;
+}
+
+// Romance: opcional (desligado por padrão), não explícito, e só com quem está na lista de
+// elegíveis, que diz quem a obra estabelece como adulto.
+export function podeTerRomance(jogo, dados, membro) {
+  if (!jogo.opcoes || !jogo.opcoes.romance || membro.ehContractor) return false;
+  const lista = (dados.jogo && dados.jogo.elegibilidade && dados.jogo.elegibilidade.pessoas) || [];
+  return lista.some((p) => normalizarNome(p.nome) === normalizarNome(membro.nome) && normalizarNome(p.obra) === normalizarNome(membro.obra || ''));
+}
+
+export function ligarRomance(jogo, ligado) {
+  estadoDasRelacoes(jogo).opcoes.romance = !!ligado;
+  return jogo.opcoes.romance;
+}
+
+// Lealdade baixa (só acontece com No Loyalty): a pessoa não aceita lutar ainda.
+export function recusaLutar(jogo, dados, membro) {
+  if (membro.ehContractor) return false;
+  return relacaoDoMembro(jogo, dados, membro).lealdade < LEALDADE_MINIMA_PARA_LUTAR;
+}
+
+// ---------------------------------------------------------------------------
+// Laços entre companions
+
+function chaveDoLaco(a, b) {
+  return a < b ? a + '|' + b : b + '|' + a;
+}
+
+export function lacoEntre(jogo, a, b) {
+  estadoDasRelacoes(jogo);
+  const k = chaveDoLaco(a.chave, b.chave);
+  if (!jogo.lacos[k]) {
+    const mesmaObra = normalizarNome(a.obra || '') && normalizarNome(a.obra || '') === normalizarNome(b.obra || '');
+    jogo.lacos[k] = { amizade: mesmaObra ? 30 : 10, rivalidade: 0 };
+  }
+  return jogo.lacos[k];
+}
+
+function companions(jogo, dados) {
+  return membrosDaPartida(jogo, dados).filter((m) => !m.ehContractor);
+}
+
+// ---------------------------------------------------------------------------
+// O que mexe nas relações (chamado por jogo.js). Cada um devolve as mensagens.
+
+// Vitória: quem lutou respeita mais o contractor, e quem lutou junto fica mais próximo.
+export function depoisDaVitoria(jogo, dados, chavesQueLutaram) {
+  const ms = companions(jogo, dados).filter((m) => chavesQueLutaram.includes(m.chave));
+  for (const m of ms) mudarRelacao(jogo, dados, m, { respeito: 2, confianca: 1, lealdade: 1 });
+  for (let i = 0; i < ms.length; i++) for (let j = i + 1; j < ms.length; j++) {
+    const l = lacoEntre(jogo, ms[i], ms[j]);
+    l.amizade = limitar(l.amizade + 1);
+  }
+  return [];
+}
+
+// Treino junto: amizade.
+export function depoisDoTreino(jogo, dados, chaves) {
+  for (const m of companions(jogo, dados).filter((x) => chaves.includes(x.chave))) mudarRelacao(jogo, dados, m, { amizade: 2, respeito: 1 });
+  return [];
+}
+
+// Venda: quem fica reage. A confiança no contractor cai para todos, mais para quem era amiga da
+// vendida; quem era rival quase não se abala.
+export function depoisDaVenda(jogo, dados, vendida) {
+  const msgs = [];
+  for (const m of companions(jogo, dados)) {
+    if (m.chave === vendida.chave) continue;
+    const l = lacoEntre(jogo, m, vendida);
+    const golpe = l.rivalidade > l.amizade ? 2 : 5 + Math.round(l.amizade / 10);
+    mudarRelacao(jogo, dados, m, { confianca: -golpe, lealdade: -Math.ceil(golpe / 2) });
+    if (l.amizade >= 40) msgs.push(m.nome + ' não fala com ' + (jogo.build.contractor || 'o contractor') + ' pelo resto do dia: ' + vendida.nome + ' era amiga.');
+    else if (l.rivalidade > l.amizade && l.rivalidade >= 30) msgs.push(m.nome + ' não parece sentir falta de ' + vendida.nome + '.');
+  }
+  return msgs;
+}
+
+// Um dia novo: quem está na reserva há muito tempo sente falta de ir junto.
+export function conferirAusencias(jogo, dados) {
+  const msgs = [];
+  for (const m of companions(jogo, dados)) {
+    const est = jogo.membros[m.chave];
+    if (!est) continue;
+    if (m.ativo) {
+      est.reservaDesde = null;
+      continue;
+    }
+    if (!est.reservaDesde) est.reservaDesde = jogo.dia;
+    const dias = jogo.dia - est.reservaDesde;
+    if (dias >= DIAS_ATE_SENTIR_FALTA) {
+      mudarRelacao(jogo, dados, m, { amizade: -1, confianca: -1 });
+      if (dias === DIAS_ATE_SENTIR_FALTA) msgs.push(m.nome + ' está há uma semana na reserva e pergunta se ainda vai junto em alguma coisa.');
+    }
+  }
+  return msgs;
+}
+
+// Conversar com um membro (uma vez por dia): amizade e confiança; com romance ligado e a pessoa
+// elegível, o romance cresce devagar, sem nada explícito.
+export function conversar(jogo, dados, chave) {
+  estadoDasRelacoes(jogo);
+  const m = companions(jogo, dados).find((x) => x.chave === chave);
+  if (!m) return { ok: false, motivo: 'Essa pessoa não está no séquito.' };
+  if (jogo.conversas[chave] === jogo.dia) return { ok: false, motivo: 'Vocês já conversaram hoje.' };
+  jogo.conversas[chave] = jogo.dia;
+  const mud = { amizade: 3, confianca: 2 };
+  if (podeTerRomance(jogo, dados, m) && relacaoDoMembro(jogo, dados, m).amizade >= 50) mud.romance = 2;
+  const r = mudarRelacao(jogo, dados, m, mud);
+  if (r.lealdade < 100 && semLealdadeDeBinding(jogo, dados)) r.lealdade = limitar(r.lealdade + 3);
+  const tom = r.amizade >= 70 ? 'como velhos amigos' : r.amizade >= 40 ? 'à vontade' : 'ainda medindo as palavras';
+  return { ok: true, nome: m.nome, relacao: r, mensagens: [(jogo.build.contractor || 'O contractor') + ' e ' + m.nome + ' conversam um tempo, ' + tom + '.'] };
+}
+
+// Para a tela: a relação de cada companion, e os laços mais fortes.
+export function resumoDasRelacoes(jogo, dados) {
+  estadoDasRelacoes(jogo);
+  const cs = companions(jogo, dados);
+  const membros = cs.map((m) => ({ chave: m.chave, nome: m.nome, relacao: { ...relacaoDoMembro(jogo, dados, m) }, romancePossivel: podeTerRomance(jogo, dados, m), recusa: recusaLutar(jogo, dados, m), conversouHoje: jogo.conversas[m.chave] === jogo.dia }));
+  const lacos = [];
+  for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {
+    const l = lacoEntre(jogo, cs[i], cs[j]);
+    lacos.push({ a: cs[i].nome, b: cs[j].nome, ...l });
+  }
+  lacos.sort((x, y) => Math.max(y.amizade, y.rivalidade) - Math.max(x.amizade, x.rivalidade));
+  return { membros, lacos: lacos.slice(0, 8), romance: !!jogo.opcoes.romance };
+}

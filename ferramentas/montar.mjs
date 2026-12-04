@@ -30,6 +30,7 @@ export const MODULOS = [
   'fonte/vinculos.js',
   'fonte/lures.js',
   'fonte/servicos.js',
+  'fonte/relacoes.js',
   'fonte/viagem.js',
   'fonte/combate.js',
   'fonte/situacoes.js',
