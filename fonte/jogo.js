@@ -58,7 +58,7 @@ import {
 } from './situacoes.js';
 import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, lugarInicial, quemEstaAqui, lugarDescoberto, escondidosPorDescobrir, descobrirLugar } from './mundo.js';
 import { avaliarCondicao, pessoaCombina } from './condicoes.js';
-import { capituloAtual, comecarCapitulo, conferirCampanha, situacaoDoCapitulo, atalhoDoCapitulo } from './campanha.js';
+import { capituloAtual, comecarCapitulo, conferirCampanha, situacaoDoCapitulo, atalhoDoCapitulo, fimEscolhido, textoDoFim } from './campanha.js';
 import { paragrafos, variaveisDoTexto } from './textos.js';
 
 export class ErroDaPartida extends Error {}
@@ -212,7 +212,10 @@ export function resumoDaHistoria(jogo, dados) {
   const c = capituloAtual(ctx);
   if (!c) return null;
   const vars = variaveisDoTexto(ctx);
-  if (!c.capitulo) return { titulo: c.campanha.titulo, concluida: true, fim: paragrafos(c.campanha.fim || '', vars, ctx), total: c.total };
+  if (!c.capitulo) {
+    const f = fimEscolhido(c.campanha, c.estado);
+    return { titulo: c.campanha.titulo, concluida: true, final: f ? f.titulo : null, fim: paragrafos(textoDoFim(c.campanha, c.estado), vars, ctx), total: c.total };
+  }
   return {
     titulo: c.campanha.titulo,
     concluida: false,

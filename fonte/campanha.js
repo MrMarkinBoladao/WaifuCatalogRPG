@@ -48,6 +48,11 @@ export function capituloAtual(ctx) {
   if (!campanha) return null;
   const estado = estadoDaCampanha(ctx, campanha);
   const total = campanha.capitulos.length;
+  // Rotas: capítulo com `quando` falso na hora em que a história chega nele fica para trás.
+  while (!estado.concluida && estado.capitulo < total && campanha.capitulos[estado.capitulo].quando && !avaliarCondicao(campanha.capitulos[estado.capitulo].quando, ctx)) {
+    (estado.pulados = estado.pulados || []).push(estado.capitulo);
+    estado.capitulo++;
+  }
   if (estado.concluida || estado.capitulo >= total) return { campanha, estado, indice: total, capitulo: null, total, lugares: [], aqui: false };
   const capitulo = campanha.capitulos[estado.capitulo];
   const ids = Array.isArray(capitulo.lugar) ? capitulo.lugar : capitulo.lugar ? [capitulo.lugar] : [];
@@ -134,9 +139,28 @@ export function conferirCampanha(ctx) {
     } else {
       c.estado.concluida = true;
       c.estado.diaConcluida = ctx.jogo.dia;
-      msgs.push(...paragrafos(c.campanha.fim || 'A história deste mundo chegou ao fim. O mundo continua.', vars, ctx));
-      anotar(ctx.jogo, c.campanha.titulo + ': fim.');
+      const fim = escolherFim(ctx, c.campanha, c.estado);
+      if (fim && fim.titulo) msgs.push('Final: ' + fim.titulo + '.');
+      msgs.push(...paragrafos(textoDoFim(c.campanha, c.estado), vars, ctx));
+      anotar(ctx.jogo, c.campanha.titulo + ': fim' + (fim && fim.titulo ? ' (' + fim.titulo + ')' : '') + '.');
     }
   }
   return msgs;
+}
+
+// Finais: `fins` é uma lista em ordem; vale o primeiro cujo `quando` vale (as flags e a reputação
+// que o jeito do contractor deixou). Sem nenhum, vale `fim`. A escolha fica gravada no estado.
+function escolherFim(ctx, campanha, estado) {
+  const fim = (campanha.fins || []).find((f) => avaliarCondicao(f.quando, ctx)) || null;
+  estado.fim = fim ? fim.id : null;
+  return fim;
+}
+
+export function fimEscolhido(campanha, estado) {
+  return (estado && estado.fim && (campanha.fins || []).find((f) => f.id === estado.fim)) || null;
+}
+
+export function textoDoFim(campanha, estado) {
+  const f = fimEscolhido(campanha, estado);
+  return (f && f.texto) || campanha.fim || 'A história deste mundo chegou ao fim. O mundo continua.';
 }

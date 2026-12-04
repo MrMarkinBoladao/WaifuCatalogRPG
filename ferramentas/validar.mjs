@@ -317,12 +317,24 @@ export function validar(dados) {
       if (!c.id || !c.titulo) erros.push(oc + ': campanha sem id ou título.');
       condicao(oc, c.quando, { naSituacao: true });
       if (!Array.isArray(c.capitulos) || !c.capitulos.length) erros.push(oc + ': campanha sem capítulos.');
+      if ((c.capitulos || []).length && c.capitulos[c.capitulos.length - 1].quando) erros.push(oc + ': o último capítulo não pode ter `quando` (a campanha acabaria sem clímax); use rotas antes dele.');
+      const idsDosFins = new Set();
+      for (const f of c.fins || []) {
+        const of = oc + ' › final ' + (f.id || '?');
+        if (!f.id || !/^[a-z0-9-]+$/.test(f.id) || idsDosFins.has(f.id)) erros.push(of + ': final sem id, com id inválido ou repetido.');
+        idsDosFins.add(f.id);
+        if (!f.titulo || !f.texto) erros.push(of + ': final sem título ou texto.');
+        textos(of, f.texto, false);
+        if (f.quando) condicao(of, f.quando, { naSituacao: true });
+      }
+      if ((c.fins || []).length && !c.fim && c.fins.every((f) => f.quando)) erros.push(oc + ': com `fins`, ponha `fim` ou um final sem `quando` (senão pode não haver final nenhum).');
       (c.capitulos || []).forEach((cap, i) => {
         const ocap = oc + ' › capítulo ' + (i + 1);
         if (!cap.titulo || !cap.objetivo) erros.push(ocap + ': sem título ou objetivo.');
         textos(ocap, cap.objetivo, false);
         verLugar(ocap, cap.lugar, m);
         verPeriodo(ocap, cap.periodo);
+        if (cap.quando) condicao(ocap + ' › quando', cap.quando, { naSituacao: true });
         if (!cap.concluido) erros.push(ocap + ': sem `concluido` (a campanha nunca sairia daqui).');
         condicao(ocap, cap.concluido);
         if (!Array.isArray(cap.situacoes) || !cap.situacoes.length) erros.push(ocap + ': sem situações.');
@@ -539,6 +551,7 @@ export function validar(dados) {
     if (obrasComIdade.has(normalizarNome(a.obra))) erros.push(onde + ': a obra "' + a.obra + '" já tem arquivo de idades.');
     obrasComIdade.add(normalizarNome(a.obra));
     const condicoesDaObra = (dados.mundos.mundos || []).filter(([m]) => mundoEhDaObra(dados, m, a.obra)).map(([, c]) => normalizarNome(c || ''));
+    for (const mp of dados.jogo.mundos || []) if (mp.foraDaLista && normalizarNome(mp.obra) === normalizarNome(a.obra)) condicoesDaObra.push(normalizarNome(mp.foraDaLista.condicao || ''));
     const eras = a.eras || [];
     const ids = new Set();
     const condicoesUsadas = new Set();

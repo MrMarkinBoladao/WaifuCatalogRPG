@@ -1,0 +1,167 @@
+{
+  "_sobre": "The Walking Dead, condição Telltale Games: a Geórgia nos primeiros dias do surto, quando os mortos começam a andar e ninguém sabe ainda as regras. Mundo fora da lista oficial; o DR 4 é o que o Marcos deu para a condição. A campanha é original, com rotas e vários finais, e não repete os episódios do jogo: gente do banco aparece nos encontros (o elenco do começo do surto), e a história é de quem o contractor encontra no caminho. Violência sem detalhe gráfico.",
+  "id": "the-walking-dead",
+  "obra": "The Walking Dead",
+  "foraDaLista": { "dr": 4, "condicao": "Telltale Games", "fonte": "DR 4 dado pelo jogador para a condição Telltale Games; bate com a Unofficial DR Chart (perigo de região em guerra ou ocupada)." },
+  "moeda": { "formato": "US$ {v}", "porDolar": 1 },
+  "lugares": [
+    {
+      "id": "rodovia",
+      "nome": "Rodovia interestadual",
+      "descricao": "Quatro pistas paradas: carros abandonados de porta aberta, malas na grama, e um silêncio que não é de estrada.",
+      "tags": ["estrada", "ermo", "ceu-aberto"],
+      "inicio": true,
+      "calmo": "Nada se mexe na rodovia {periodo}. Isso, agora, é uma boa notícia."
+    },
+    {
+      "id": "cidadezinha",
+      "nome": "Cidadezinha abandonada",
+      "descricao": "Uma rua principal com farmácia, mercearia e igreja, vitrines quebradas e recados de família pregados nos postes.",
+      "tags": ["ruinas"]
+    },
+    {
+      "id": "posto",
+      "nome": "Posto de gasolina",
+      "descricao": "Um posto com loja de conveniência na beira da estrada. As bombas estão secas; a loja, nem tanto.",
+      "tags": ["estrada", "ruinas"]
+    },
+    {
+      "id": "ginasio",
+      "nome": "Acampamento do ginásio",
+      "descricao": "O ginásio de uma escola de ensino médio, cercado com ônibus e alambrado. Lá dentro, umas quarenta pessoas tentando continuar sendo gente.",
+      "tags": ["povoado"]
+    },
+    {
+      "id": "floresta",
+      "nome": "Mata do condado",
+      "descricao": "Pinheiros fechados, trilhas de caça e o barulho de galho quebrando que pode ser bicho ou pode não ser.",
+      "tags": ["floresta", "ermo"]
+    },
+    {
+      "id": "hospital",
+      "nome": "Hospital do condado",
+      "descricao": "Três andares, gerador morto, corredores com macas viradas. A farmácia fica no subsolo.",
+      "tags": ["ruinas", "tecnologia"]
+    },
+    {
+      "id": "torre-de-radio",
+      "nome": "Torre de rádio",
+      "descricao": "Uma torre de transmissão no alto de um morro, com uma cabine de operação que ainda tem bateria.",
+      "tags": ["montanha", "tecnologia", "ermo"],
+      "escondido": true
+    }
+  ],
+  "personagens": {
+    "foraDosEncontros": ["Clementine", "Minerva"],
+    "elencoDaEpoca": [
+      { "condicao": "Telltale", "nomes": ["Lee Everett", "Kenny", "Lily", "Larry", "Mark", "Glenn Rhee"] }
+    ],
+    "grupos": {
+      "sobreviventes": ["Lee Everett", "Kenny", "Lily", "Larry", "Mark", "Glenn Rhee"]
+    }
+  },
+  "inimigos": {
+    "fera": { "nome": "Errante", "figurante": false },
+    "fera-grande": { "nome": "Bando de errantes", "figurante": false },
+    "monstro": { "nome": "Errante enorme", "figurante": false },
+    "bandido": { "nome": "Saqueador" },
+    "capanga": { "nome": "Saqueador armado" },
+    "veterano": { "nome": "Chefe dos saqueadores" },
+    "guarda": { "nome": "Sentinela do acampamento" },
+    "soldado": { "nome": "Soldado da quarentena" }
+  },
+  "faccoes": {
+    "ginasio": { "nome": "Acampamento do ginásio", "rivais": ["saqueadores"] },
+    "saqueadores": { "nome": "Saqueadores da estrada", "rivais": ["ginasio"] }
+  },
+  "eventos": [
+    {
+      "id": "fogueira-do-ginasio",
+      "nome": "Noite de fogueira",
+      "descricao": "Uma vez por semana, o acampamento do ginásio divide o que tem numa fogueira no pátio.",
+      "dias": { "semana": 6 },
+      "lugar": "ginasio",
+      "quando": { "flag": { "nome": "surto", "min": 3 } }
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "surto",
+      "titulo": "Os primeiros dias",
+      "capitulos": [
+        {
+          "titulo": "O primeiro dia",
+          "objetivo": "A rodovia está parada e alguma coisa está muito errada. Ande por ela e veja o que aconteceu.",
+          "lugar": "rodovia",
+          "situacoes": ["obras/the-walking-dead/primeiro-dia"],
+          "concluido": { "flag": { "nome": "surto", "min": 1 } }
+        },
+        {
+          "titulo": "Portas trancadas",
+          "objetivo": "Ruth falou de uma cidadezinha logo à frente, com farmácia. Vá até lá antes de escurecer.",
+          "lugar": "cidadezinha",
+          "periodo": ["manha", "tarde"],
+          "situacoes": ["obras/the-walking-dead/portas-trancadas"],
+          "concluido": { "flag": { "nome": "surto", "min": 2 } }
+        },
+        {
+          "titulo": "O ginásio",
+          "objetivo": "Dizem que há um acampamento num ginásio de escola. Vá até ele.",
+          "lugar": "ginasio",
+          "situacoes": ["obras/the-walking-dead/o-ginasio"],
+          "concluido": { "flag": { "nome": "surto", "min": 3 } }
+        },
+        {
+          "titulo": "Remédios para todos",
+          "objetivo": "O acampamento precisa de remédios, e outro grupo também. O hospital do condado tem a farmácia no subsolo.",
+          "lugar": "hospital",
+          "quando": { "flag": { "nome": "humanidade", "min": 1 } },
+          "situacoes": ["obras/the-walking-dead/remedios"],
+          "concluido": { "flag": { "nome": "surto", "min": 4 } }
+        },
+        {
+          "titulo": "A despensa dos outros",
+          "objetivo": "Um grupo pequeno guarda comida demais no posto de gasolina. O acampamento tem fome. Vá até o posto.",
+          "lugar": "posto",
+          "quando": { "flag": { "nome": "humanidade", "max": 0 } },
+          "situacoes": ["obras/the-walking-dead/despensa"],
+          "concluido": { "flag": { "nome": "surto", "min": 4 } }
+        },
+        {
+          "titulo": "A horda",
+          "objetivo": "Uma horda vem pela rodovia na direção do ginásio. Volte ao acampamento.",
+          "lugar": "ginasio",
+          "situacoes": ["obras/the-walking-dead/a-horda"],
+          "concluido": { "flag": { "nome": "surto", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "ninguem-para-tras",
+          "titulo": "Sozinho",
+          "quando": { "flag": "fugiu" },
+          "texto": "Do alto do morro, {contractor} vê a fumaça subir do ginásio e não volta. Os suprimentos dão para um mês. Ninguém espera {contractor} em lugar nenhum, e a estrada, agora, é só de quem não olha para trás."
+        },
+        {
+          "id": "comunidade",
+          "titulo": "Comunidade",
+          "quando": { "todas": [{ "flag": { "nome": "humanidade", "min": 3 } }, { "reputacao": { "faccao": "ginasio", "min": 20 } }] },
+          "texto": "O ginásio aguenta. Na semana seguinte, os ônibus viram muro de verdade, Grace abre a enfermaria para quem chega e o pátio ganha horta. Quando alguém novo pergunta quem manda ali, as pessoas apontam para {contractor}, e {contractor} aponta de volta para elas."
+        },
+        {
+          "id": "os-que-restaram",
+          "titulo": "Os que restaram",
+          "quando": { "flag": { "nome": "humanidade", "min": 1 } },
+          "texto": "Nem todo mundo saiu do ginásio, mas quem saiu saiu junto. Um comboio de três carros pega a estrada para o sul, devagar, parando para quem acena. {contractor} vai no primeiro carro, porque alguém tem de ir."
+        },
+        {
+          "id": "lobo",
+          "titulo": "O lobo",
+          "quando": { "flag": { "nome": "humanidade", "max": -2 } },
+          "texto": "O acampamento sobrevive, e tem medo de {contractor}. Os suprimentos vêm, as decisões são rápidas, e ninguém discute. Grace parou de falar com {contractor} faz tempo. Funciona. Por enquanto."
+        }
+      ],
+      "fim": "A horda passa. O ginásio fica de pé, mais vazio. {contractor} sobreviveu aos primeiros dias, e isso, por enquanto, é tudo o que dá para dizer."
+    }
+  ]
+}

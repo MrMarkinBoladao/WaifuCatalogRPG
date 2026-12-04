@@ -1,0 +1,485 @@
+{
+  "_sobre": "The Walking Dead (condição Telltale Games): a campanha original 'Os primeiros dias' (flags surto e humanidade; ver dados/mundos/the-walking-dead.json) e a vida na estrada. A flag humanidade soma o jeito do contractor: ajudar, dividir e dizer a verdade sobem; tomar, largar e mentir descem. Ela escolhe a rota do quarto capítulo e, com a reputação no ginásio, o final. Gente da campanha é original (Ruth, Tomás, Grace, Victor); gente do banco só aparece nos encontros. Violência sem detalhe gráfico.",
+  "comum": { "quando": { "obra": "The Walking Dead" } },
+  "situacoes": [
+    {
+      "id": "primeiro-dia",
+      "titulo": "O primeiro dia",
+      "capitulo": true,
+      "lugar": "rodovia",
+      "texto": [
+        "Um carro capotado no acostamento, com o motor ainda quente. Lá dentro, presa pelo cinto, uma mulher de uns cinquenta anos bate no vidro. Ela se chama Ruth, e grita que eles estão vindo.",
+        "Eles estão. Pela pista, devagar, cinco ou seis pessoas que andam errado. Uma delas tem uma ferida que ninguém sobrevive."
+      ],
+      "escolhas": [
+        {
+          "texto": "Tirar Ruth do carro antes que cheguem",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O cinto cede, Ruth sai pela janela, e as duas pessoas correm para o mato antes do primeiro errante alcançar o carro. Ela não para de agradecer até a voz acabar."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "flag": { "nome": "surto", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["O cinto não cede a tempo. O grupo precisa lutar no meio da pista para Ruth sair."],
+            "efeitos": [
+              { "flag": { "nome": "humanidade", "somar": 1 } },
+              { "flag": { "nome": "surto", "valor": 1 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["O último errante cai. Ruth está viva, tremendo, segurando a mão de quem a tirou dali."], "efeitos": [{ "xp": 6 }] },
+                  "derrota": { "texto": ["O grupo se arrasta para longe da pista, ferido. Ruth vem junto, por algum milagre."] },
+                  "fuga": { "texto": ["O grupo puxa Ruth pelo braço e corre. O carro fica para trás, com tudo o que tinha."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pegar a mochila do banco de trás e sair dali",
+          "resultado": {
+            "texto": ["Água, enlatados, um mapa da região. Os gritos de Ruth ficam para trás, e depois param. Ninguém do grupo comenta."],
+            "efeitos": [{ "xp": 3 }, { "curar": 15 }, { "flag": { "nome": "humanidade", "somar": -2 } }, { "flag": { "nome": "surto", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Abrir caminho para os dois com a força que a build dá",
+          "quando": { "tierContractor": { "min": 5 } },
+          "dica": "Tier alto: seis errantes não são problema para quem está acima do normal.",
+          "resultado": {
+            "texto": ["Os errantes chegam e caem, um depois do outro, sem que Ruth entenda direito o que viu. Ela olha para {contractor} com uma gratidão que tem um pouco de medo."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "flag": { "nome": "surto", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "portas-trancadas",
+      "titulo": "Portas trancadas",
+      "capitulo": true,
+      "lugar": "cidadezinha",
+      "periodo": ["manha", "tarde"],
+      "texto": [
+        "A farmácia da rua principal está trancada por dentro, com estantes contra a vitrine. Uma voz de homem velho grita do outro lado que não tem nada para ninguém. Ele se chama Tomás e tem uma espingarda.",
+        { "quando": { "flag": { "nome": "humanidade", "min": 1 } }, "texto": "Ruth conhece o nome. Diz que Tomás vendia remédio fiado para meia cidade." },
+        "Dois quarteirões atrás, o barulho do grupo já está chamando atenção."
+      ],
+      "escolhas": [
+        {
+          "texto": "Convencer Tomás a abrir, oferecendo o que o grupo tem",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A porta abre um palmo, depois inteira. Comida por remédio, e uma noite trancados juntos. De manhã, Tomás conta de um acampamento num ginásio de escola."],
+            "efeitos": [{ "xp": 6 }, { "curar": 25 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "flag": { "nome": "surto", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["Tomás não confia. Mas joga pela janela de cima um saco com gaze e um bilhete: 'ginásio da escola, na saída norte'."],
+            "efeitos": [{ "xp": 3 }, { "curar": 10 }, { "flag": { "nome": "surto", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Arrombar pelos fundos",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A porta dos fundos cede sem barulho. O grupo sai com uma caixa de remédios antes de Tomás perceber. Lá de dentro, ele xinga a cidade inteira."],
+            "efeitos": [{ "xp": 5 }, { "curar": 25 }, { "flag": { "nome": "humanidade", "somar": -1 } }, { "flag": { "nome": "surto", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["O barulho do arrombamento atrai a rua inteira. Tomás atira para o alto, e os errantes vêm."],
+            "efeitos": [
+              { "flag": { "nome": "humanidade", "somar": -1 } },
+              { "flag": { "nome": "surto", "valor": 2 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera", "quantidade": "3-5" }],
+                  "vitoria": { "texto": ["A rua fica quieta de novo. A farmácia, trancada para sempre. Num poste, um cartaz fala de um ginásio na saída norte."], "efeitos": [{ "xp": 6 }] },
+                  "fuga": { "texto": ["O grupo corre para a saída norte da cidade, onde um cartaz num poste fala de um ginásio."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Mostrar a Tomás que o grupo sabe tratar ferida",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Um Talent de cura: quem cuida dos outros não precisa arrombar porta.",
+          "resultado": {
+            "texto": ["A perna de Tomás está infeccionada faz dias. {contractor} cuida dela pelo vão da porta, e a porta se abre. Ele dá metade da farmácia e o caminho do ginásio."],
+            "efeitos": [{ "xp": 7 }, { "curar": 30 }, { "flag": { "nome": "humanidade", "somar": 2 } }, { "flag": { "nome": "surto", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-ginasio",
+      "titulo": "O ginásio",
+      "capitulo": true,
+      "lugar": "ginasio",
+      "texto": [
+        "O acampamento é um ginásio de escola cercado de ônibus. Quem manda é Grace, enfermeira até a semana passada, que olha cada recém-chegado como quem procura mordida.",
+        "Na primeira noite, um homem chamado Victor puxa {contractor} para trás das arquibancadas e levanta a manga. A mordida no antebraço já está escura. Ele pede para ninguém saber."
+      ],
+      "escolhas": [
+        {
+          "texto": "Contar a Grace, com calma, e ficar com Victor até o fim",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Grace leva Victor para a sala dos professores, longe dos outros, e {contractor} fica com ele. De manhã, Grace conta ao acampamento só o necessário. Ninguém entra em pânico, e todo mundo sabe quem estava lá."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "reputacao": { "faccao": "ginasio", "valor": 15 } }, { "flag": { "nome": "surto", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["Alguém ouve a conversa e o acampamento vira gritaria. Grace consegue isolar Victor, mas a desconfiança fica no ar por dias."],
+            "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "ginasio", "valor": 5 } }, { "flag": { "nome": "surto", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Ajudar Victor a ir embora antes de amanhecer",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Os dois passam pelo vão entre os ônibus antes da troca de guarda. Victor agradece e some na mata, do jeito que escolheu. O acampamento nunca sabe por quê."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "flag": { "nome": "surto", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["A sentinela vê os dois. Grace descobre a mordida e o segredo junto, e não esquece qual dos dois guardou."],
+            "efeitos": [{ "xp": 3 }, { "reputacao": { "faccao": "ginasio", "valor": -10 } }, { "flag": { "nome": "surto", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Denunciar Victor no meio do ginásio e exigir que ele saia agora",
+          "resultado": {
+            "texto": ["O acampamento expulsa Victor na hora, à noite, sem nada. Grace não discorda em voz alta. Algumas pessoas passam a seguir {contractor}; outras passam a ter medo."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "humanidade", "somar": -2 } }, { "reputacao": { "faccao": "ginasio", "valor": 5 } }, { "flag": { "nome": "surto", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "remedios",
+      "titulo": "Remédios para todos",
+      "capitulo": true,
+      "lugar": "hospital",
+      "texto": [
+        "O subsolo do hospital é escuro e fede. A farmácia está lá, inteira, atrás de uma porta de grade. Do outro lado do corredor, três pessoas de outro grupo chegaram primeiro, com uma criança febril no colo de um deles.",
+        "Dá para levar tudo. Dá para dividir. O corredor atrás de todo mundo já começa a se mexer."
+      ],
+      "escolhas": [
+        {
+          "texto": "Dividir a farmácia ao meio e sair junto com eles",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Os dois grupos saem do subsolo lutando lado a lado. Lá fora, a mulher do outro grupo diz o nome deles e onde estão acampados. 'Se precisarem.'"],
+            "efeitos": [{ "xp": 10 }, { "curar": 30 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "reputacao": { "faccao": "ginasio", "valor": 10 } }, { "flag": { "nome": "surto", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["Na saída, os errantes cortam o grupo ao meio. Todo mundo sai vivo, mas com metade do que dividiu."],
+            "efeitos": [{ "xp": 6 }, { "dano": 20 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "reputacao": { "faccao": "ginasio", "valor": 5 } }, { "flag": { "nome": "surto", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Dar tudo para a criança febril e voltar de mãos vazias",
+          "resultado": {
+            "texto": ["O outro grupo sai com a farmácia inteira. No ginásio, Grace ouve a história e fica um tempo calada. Depois diz que teria feito o mesmo, e vai racionar o que já tem."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "humanidade", "somar": 2 } }, { "reputacao": { "faccao": "ginasio", "valor": -5 } }, { "flag": { "nome": "surto", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Levar tudo para o ginásio",
+          "resultado": {
+            "texto": ["O outro grupo não discute com quem está mais armado. O ginásio fica com remédio para meses. Ninguém lá pergunta de onde veio."],
+            "efeitos": [{ "xp": 6 }, { "curar": 40 }, { "flag": { "nome": "humanidade", "somar": -2 } }, { "reputacao": { "faccao": "ginasio", "valor": 15 } }, { "flag": { "nome": "surto", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "despensa",
+      "titulo": "A despensa dos outros",
+      "capitulo": true,
+      "lugar": "posto",
+      "texto": [
+        "Na loja do posto, quatro pessoas vivem cercadas de prateleiras cheias. Olham para o grupo pelo vidro com a mesma cara que o ginásio olhava para quem chegava.",
+        "O acampamento precisa daquela comida. Eles também."
+      ],
+      "escolhas": [
+        {
+          "texto": "Tomar a despensa à força",
+          "resultado": {
+            "texto": ["Eles não entregam."],
+            "efeitos": [
+              { "flag": { "nome": "humanidade", "somar": -2 } },
+              { "flag": { "nome": "surto", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Sobrevivente do posto", "tier": "dr - 1", "quantidade": 3 }],
+                  "vitoria": { "texto": ["O grupo volta para o ginásio com o carro cheio. Ninguém pergunta o que aconteceu no posto, e ninguém do grupo conta."], "efeitos": [{ "xp": 8 }, { "curar": 30 }, { "reputacao": { "faccao": "ginasio", "valor": 15 } }] },
+                  "derrota": { "texto": ["Os quatro defendem o que é deles melhor do que o grupo ataca. O grupo volta ferido e de mãos vazias."] },
+                  "fuga": { "texto": ["O grupo recua. Pelo vidro, os quatro não comemoram."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Propor uma troca: proteção do ginásio por parte da comida",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Eles topam. Metade da despensa vai para o ginásio, e os quatro ganham um lugar atrás dos ônibus quando precisarem."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "humanidade", "somar": 2 } }, { "reputacao": { "faccao": "ginasio", "valor": 10 } }, { "flag": { "nome": "surto", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["Eles não confiam em ninguém. O grupo vai embora sem comida e sem briga."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "flag": { "nome": "surto", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Ir embora e procurar comida em outro lugar",
+          "resultado": {
+            "texto": ["O grupo dá meia-volta. Na estrada, uma lanchonete saqueada ainda tem um estoque de enlatados atrás do balcão. Não é muito, mas é de ninguém."],
+            "efeitos": [{ "xp": 4 }, { "curar": 10 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "reputacao": { "faccao": "ginasio", "valor": 3 } }, { "flag": { "nome": "surto", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-horda",
+      "titulo": "A horda",
+      "capitulo": true,
+      "lugar": "ginasio",
+      "texto": [
+        "Começa como um ruído longe, de muita gente andando. Do teto do ginásio, dá para ver: a rodovia inteira, de ponta a ponta, se mexendo na direção da escola.",
+        { "quando": { "reputacao": { "faccao": "ginasio", "min": 20 } }, "texto": "Grace desce do teto e vem direto até {contractor}. O acampamento inteiro espera a resposta." },
+        { "quando": { "flag": { "nome": "humanidade", "max": -2 } }, "texto": "No pátio, as pessoas abrem espaço quando {contractor} passa." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Segurar o portão com quem puder lutar",
+          "resultado": {
+            "texto": ["Os ônibus seguram a primeira onda. O resto é no portão."],
+            "efeitos": [
+              { "flag": { "nome": "humanidade", "somar": 1 } },
+              { "flag": { "nome": "surto", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera-grande", "quantidade": 2 }, { "inimigo": "monstro", "quantidade": 1 }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["A horda passa pela escola como água em volta de pedra. Quando amanhece, o portão está de pé."], "efeitos": [{ "xp": 15 }, { "reputacao": { "faccao": "ginasio", "valor": 15 } }] },
+                  "derrota": { "texto": ["O portão cede. Os sobreviventes sobem para o teto e esperam a horda passar. Quando desce, o ginásio tem menos gente."], "efeitos": [{ "reputacao": { "faccao": "ginasio", "valor": 5 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Tirar todo mundo pelos fundos antes de a horda chegar",
+          "teste": { "tipo": "administrativo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Quarenta pessoas, três ônibus, nenhum grito. Quando a horda chega, o ginásio está vazio, e o comboio já está na estrada do sul."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "reputacao": { "faccao": "ginasio", "valor": 20 } }, { "flag": { "nome": "surto", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["O último ônibus sai com a horda já no pátio. Nem todo mundo entra."],
+            "efeitos": [{ "xp": 8 }, { "dano": 20 }, { "reputacao": { "faccao": "ginasio", "valor": 5 } }, { "flag": { "nome": "surto", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Pegar a mochila de suprimentos e sair sozinho pela mata",
+          "resultado": {
+            "texto": ["Ninguém vê {contractor} sair. A mochila é pesada, e o barulho da horda chegando ao ginásio vai ficando para trás."],
+            "efeitos": [{ "xp": 6 }, { "curar": 30 }, { "flag": { "nome": "humanidade", "somar": -3 } }, { "flag": "fugiu" }, { "reputacao": { "faccao": "ginasio", "valor": -30 } }, { "flag": { "nome": "surto", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "estranhos-na-estrada",
+      "titulo": "Estranhos na estrada",
+      "lugar": { "tags": ["estrada"] },
+      "quando": { "flag": { "nome": "surto", "min": 1 } },
+      "peso": 10,
+      "intervalo": 3,
+      "texto": [
+        "Um casal com uma mochila só acena do outro lado da pista, com as mãos para cima. Querem comida. Não têm nada para trocar além do que sabem: uma trilha segura até a cidade vizinha."
+      ],
+      "escolhas": [
+        {
+          "texto": "Dividir a comida",
+          "resultado": {
+            "texto": ["Eles comem ali mesmo, sem falar. Depois desenham a trilha num pedaço de papelão."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "descobrir": "qualquer" }]
+          }
+        },
+        {
+          "texto": "Mandar seguirem em frente",
+          "resultado": { "texto": ["Os dois baixam as mãos e seguem. Não olham para trás."], "efeitos": [{ "xp": 1 }] }
+        },
+        {
+          "texto": "Tomar a mochila deles",
+          "resultado": {
+            "texto": ["Não tinha muita coisa. Uma garrafa d'água, uma lanterna. O casal some na mata."],
+            "efeitos": [{ "xp": 2 }, { "curar": 10 }, { "flag": { "nome": "humanidade", "somar": -2 } }, { "reputacao": { "faccao": "saqueadores", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "carro-com-suprimentos",
+      "titulo": "O carro preso",
+      "lugar": ["rodovia", "posto"],
+      "peso": 10,
+      "intervalo": 2,
+      "texto": [
+        "Um carro com o porta-malas cheio de caixas, e um errante preso pelo cinto no banco do motorista, batendo no vidro."
+      ],
+      "escolhas": [
+        {
+          "texto": "Abrir o porta-malas sem fazer barulho",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": { "texto": ["Enlatados, um kit de primeiros socorros, pilhas. O errante nem percebe."], "efeitos": [{ "xp": 3 }, { "curar": 20 }] },
+          "falha": {
+            "texto": ["O alarme do carro dispara. De todos os lados, eles vêm."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "fera", "quantidade": "2-4" }], "vitoria": { "texto": ["O alarme para. O porta-malas, pelo menos, valeu."], "efeitos": [{ "xp": 4 }, { "curar": 15 }] } } }]
+          }
+        },
+        { "texto": "Deixar para lá", "resultado": { "texto": ["O vidro fica batendo atrás do grupo por um bom tempo."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "saqueadores",
+      "titulo": "Pedágio",
+      "lugar": { "tags": ["estrada", "ruinas"] },
+      "periodo": ["tarde", "noite"],
+      "quando": { "flag": { "nome": "surto", "min": 2 } },
+      "peso": 8,
+      "intervalo": 4,
+      "texto": [
+        "Um caminhão atravessado na estrada e três homens armados em cima dele. Querem metade do que o grupo carrega para deixar passar."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar o pedágio",
+          "resultado": { "texto": ["Metade da comida vai embora. Os três riem e tiram o caminhão do caminho."], "efeitos": [{ "xp": 1 }, { "dano": 5 }, { "reputacao": { "faccao": "saqueadores", "valor": 5 } }] }
+        },
+        {
+          "texto": "Não pagar",
+          "resultado": {
+            "texto": ["Eles descem do caminhão."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 2 }, { "inimigo": "veterano", "quantidade": 1 }],
+                  "letal": true,
+                  "vitoria": { "texto": ["A estrada fica livre. No caminhão, comida que eles tomaram de outros."], "efeitos": [{ "xp": 8 }, { "curar": 20 }, { "reputacao": { "faccao": "saqueadores", "valor": -10 } }] },
+                  "derrota": { "texto": ["Eles levam tudo e deixam o grupo no asfalto."] },
+                  "fuga": { "texto": ["O grupo volta pelo caminho e acha outro."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Convencer os três de que o ginásio paga melhor como aliado",
+          "quando": { "reputacao": { "faccao": "ginasio", "min": 15 } },
+          "dica": "O ginásio confia em você: isso tem peso na estrada.",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Um deles conhece Grace. Deixam passar, e prometem não mexer com quem vem do ginásio."], "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "saqueadores", "valor": 5 } }] },
+          "falha": { "texto": ["Não conhecem Grace e não querem conhecer. O pedágio continua."], "efeitos": [{ "dano": 5 }] }
+        }
+      ]
+    },
+    {
+      "id": "radio",
+      "titulo": "Chiado no rádio",
+      "lugar": "ginasio",
+      "periodo": "noite",
+      "quando": { "todas": [{ "flag": { "nome": "surto", "min": 3 } }, { "lugarEscondido": true }] },
+      "peso": 10,
+      "intervalo": 3,
+      "texto": [
+        "No escritório do treinador, um rádio a pilha pega uma voz entre o chiado: alguém transmitindo de uma torre no morro, repetindo coordenadas."
+      ],
+      "escolhas": [
+        {
+          "texto": "Anotar as coordenadas",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["Com a antena no lugar certo, a voz fica clara. A torre fica a meio dia de caminhada."], "efeitos": [{ "xp": 3 }, { "descobrir": "torre-de-radio" }] },
+          "falha": { "texto": ["O chiado vence. Amanhã, quem sabe."], "efeitos": [] }
+        },
+        { "texto": "Desligar e dormir", "resultado": { "texto": ["Ninguém mais no ginásio ouviu."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "a-torre",
+      "titulo": "Quem transmite",
+      "lugar": "torre-de-radio",
+      "peso": 12,
+      "intervalo": 5,
+      "texto": [
+        "Na cabine da torre, ninguém. Só um gravador repetindo a mesma mensagem, uma pilha de diários de bordo e o rádio, que ainda funciona."
+      ],
+      "escolhas": [
+        {
+          "texto": "Usar o rádio para avisar outros grupos do ginásio",
+          "resultado": {
+            "texto": ["A mensagem nova vai ao ar: um lugar com muro, enfermeira e comida dividida. Nos dias seguintes, gente nova chega ao portão do ginásio."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "reputacao": { "faccao": "ginasio", "valor": 10 } }]
+          }
+        },
+        {
+          "texto": "Ler os diários de bordo",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["Rotas de horda anotadas por semanas. Dá para saber por onde elas passam."], "efeitos": [{ "xp": 6 }] },
+          "falha": { "texto": ["Letra ruim e café derramado. Pouco se aproveita."], "efeitos": [{ "xp": 1 }] }
+        },
+        { "texto": "Desligar o gravador e ir embora", "resultado": { "texto": ["O morro fica em silêncio pela primeira vez em semanas."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "fogueira",
+      "titulo": "Noite de fogueira",
+      "lugar": "ginasio",
+      "periodo": "noite",
+      "quando": { "evento": "fogueira-do-ginasio" },
+      "peso": 14,
+      "intervalo": 6,
+      "texto": [
+        "No pátio, uma fogueira e o que cada um conseguiu na semana: feijão, um peixe do rio, uma lata de pêssego que alguém guardou. Grace conta quantos são, e o número ainda é bom.",
+        { "quando": { "flag": { "nome": "humanidade", "max": -2 } }, "texto": "Quando {contractor} senta, a conversa diminui de volume." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Dividir o que o grupo trouxe",
+          "resultado": { "texto": ["Alguém começa a cantar baixinho. Por uma noite, é quase normal."], "efeitos": [{ "xp": 3 }, { "curar": 25 }, { "flag": { "nome": "humanidade", "somar": 1 } }, { "reputacao": { "faccao": "ginasio", "valor": 5 } }] }
+        },
+        { "texto": "Ficar de guarda enquanto os outros comem", "resultado": { "texto": ["Do alto dos ônibus, a fogueira parece pequena e quente."], "efeitos": [{ "xp": 2 }, { "reputacao": { "faccao": "ginasio", "valor": 3 } }] } }
+      ]
+    },
+    {
+      "id": "mata",
+      "titulo": "Silêncio na mata",
+      "lugar": "floresta",
+      "peso": 10,
+      "intervalo": 2,
+      "texto": [
+        "Caçar na mata é o jeito de não depender de lata. É também o jeito mais fácil de não ouvir alguém chegando por trás."
+      ],
+      "escolhas": [
+        {
+          "texto": "Caçar em silêncio",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Um cervo, limpo, antes do meio-dia. O ginásio come carne fresca hoje."], "efeitos": [{ "xp": 4 }, { "curar": 20 }, { "reputacao": { "faccao": "ginasio", "valor": 3 } }] },
+          "falha": {
+            "texto": ["O cervo foge, e o barulho chama outra coisa."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "fera", "quantidade": "2-3" }], "vitoria": { "texto": ["A mata volta a ficar quieta."], "efeitos": [{ "xp": 4 }] } } }]
+          }
+        },
+        {
+          "texto": "Pôr armadilhas e voltar amanhã",
+          "quando": { "tem": "talents/land-talent" },
+          "dica": "Land Talent: você sabe por onde o bicho passa.",
+          "resultado": { "texto": ["No dia seguinte, três armadilhas cheias. A mata dá o que precisa para quem sabe pedir."], "efeitos": [{ "xp": 4 }, { "curar": 30 }, { "reputacao": { "faccao": "ginasio", "valor": 5 } }] }
+        },
+        { "texto": "Voltar antes de escurecer", "resultado": { "texto": ["Melhor com fome do que com pressa."], "efeitos": [] } }
+      ]
+    }
+  ]
+}

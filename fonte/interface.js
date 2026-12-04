@@ -207,7 +207,7 @@ export function iniciarInterface(doc, dados) {
       return b.mapaGenerico ? '<div class="cartao fino"><div class="apagado">Este mundo ainda não tem uma história própria no jogo. Explore livremente.</div></div>' : '';
     }
     if (h.concluida) {
-      return '<div class="cartao fino historia"><div class="rotulo-historia">' + esc(h.titulo) + ' · concluída</div>' + h.fim.map((p) => '<p class="sub">' + esc(p) + '</p>').join('') + '</div>';
+      return '<div class="cartao fino historia"><div class="rotulo-historia">' + esc(h.titulo) + ' · concluída' + (h.final ? ' · final: ' + esc(h.final) : '') + '</div>' + h.fim.map((p) => '<p class="sub">' + esc(p) + '</p>').join('') + '</div>';
     }
     let x = '<div class="cartao historia"><div class="rotulo-historia">' + esc(h.titulo) + ' · capítulo ' + h.numero + ' de ' + h.total + '</div>' +
       '<h3>' + esc(h.capitulo) + '</h3>' + h.objetivo.map((p) => '<p>' + esc(p) + '</p>').join('');

@@ -14,6 +14,7 @@ const OBRAS = {
   'high-school-dxd': 'High School DxD',
   konosuba: 'Konosuba',
   nekopara: 'Nekopara',
+  'the-walking-dead': 'The Walking Dead',
 };
 
 for (const [arq, obra] of Object.entries(OBRAS)) {

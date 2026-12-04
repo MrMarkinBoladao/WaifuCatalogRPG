@@ -1,0 +1,21 @@
+{
+  "_sobre": "The Walking Dead (docs/idades.md). Mundo fora da lista oficial, na condição 'Telltale Games' (os primeiros dias do surto). Fontes: as temporadas da Telltale e, para quem vem dos quadrinhos e da série, a profissão e o papel na obra. Clementine tem 8 anos na primeira temporada e fica fora dos encontros. Quem a obra não dá idade com clareza (Minerva, Sandra, Beth) fica sem registro.",
+  "obra": "The Walking Dead",
+  "eras": [
+    { "id": "telltale", "nome": "Primeiros dias do surto (Telltale)", "ano": 0, "condicoes": ["Telltale Games"] }
+  ],
+  "pessoas": [
+    { "nome": "Clementine", "idade": 8, "era": "telltale", "fonte": "8 anos na primeira temporada da Telltale." },
+    { "nome": "Lee Everett", "adulta": true, "fonte": "Professor universitário de história antes do surto." },
+    { "nome": "Kenny", "adulta": true, "fonte": "Pescador, pai de família." },
+    { "nome": "Lily", "adulta": true, "fonte": "Ex-militar da Força Aérea, filha de Larry." },
+    { "nome": "Larry", "adulta": true, "fonte": "Pai de Lily, aposentado." },
+    { "nome": "Mark", "adulta": true, "fonte": "Militar da Força Aérea antes do surto." },
+    { "nome": "Glenn Rhee", "adulta": true, "fonte": "Entregador de pizza em Atlanta quando o surto começa." },
+    { "nome": "Rick Grimes", "adulta": true, "fonte": "Policial, pai de Carl." },
+    { "nome": "Daryl Dixon", "adulta": true, "fonte": "Caçador adulto do grupo de Atlanta." },
+    { "nome": "Carol Peletier", "adulta": true, "fonte": "Mãe de Sophia." },
+    { "nome": "Maggie Rhee", "adulta": true, "fonte": "Filha adulta de Hershel." },
+    { "nome": "Negan Smith", "adulta": true, "fonte": "Líder dos Salvadores." }
+  ]
+}

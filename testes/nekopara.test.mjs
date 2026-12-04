@@ -20,7 +20,7 @@ function resolverCena(jogo) {
 
 test('Nekopara fica fora da lista oficial, mas o portal sorteia (DR 2 da tabela não oficial)', () => {
   assert.ok(!listaDeMundos(dados).some((m) => m.mundo === 'Nekopara'));
-  assert.deepEqual(mundosForaDaLista(dados), [{ mundo: 'Nekopara', condicao: '', dr: 2 }]);
+  assert.ok(mundosForaDaLista(dados).some((m) => m.mundo === 'Nekopara' && m.condicao === '' && m.dr === 2));
 });
 
 test('Nekopara: começa na rua comercial e a campanha da La Soleil vai até a prova do sino', async () => {
