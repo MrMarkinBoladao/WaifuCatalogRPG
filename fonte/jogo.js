@@ -31,6 +31,10 @@ import {
 import { TAGS_DE_TREINO, experienciaDoTreino } from './regras.js';
 import { conviver } from './lures.js';
 import { calendario, eventosHoje, resumoDaReputacao, depoisDeVencerPessoas } from './reputacao.js';
+import {
+  estadoDoStronghold, dedicar, nomearComandante, construirCamada, construirGateway, gatewayPronto, usarGateway, acertarFundo,
+  comodosDoStronghold, resumoDoStronghold,
+} from './stronghold.js';
 import { estadoDoSalario, pagarSalario, servicosAqui, usarServico } from './servicos.js';
 import {
   estadoDasRelacoes, recusaLutar, depoisDaVitoria, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
@@ -138,6 +142,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
     lacos: {}, // laços entre companions (relacoes.js)
     conversas: {}, // chave -> dia da última conversa
     opcoes: { romance: false }, // romance opcional, desligado por padrão
+    stronghold: {}, // Devotion, Layers e Gateways (stronghold.js)
   };
   estadoDoContrato(jogo);
   aplicarDinheiroManda(jogo, dados);
@@ -156,6 +161,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
 //   formato 4 → 5: bindings (capturas em andamento, joias, Ressonância, chantagem).
 //   formato 5 → 6: salário (o primeiro cai no dia seguinte).
 //   formato 6 → 7: relações (dimensões, laços, romance desligado).
+//   formato 7 → 8: Stronghold (Devotion, Layers, Gateways).
 export function migrarPartida(jogo) {
   const versao = jogo.versaoDoFormato || 1;
   if (versao >= VERSAO_DO_FORMATO) return jogo;
@@ -174,6 +180,7 @@ export function migrarPartida(jogo) {
   estadoDosVinculos(jogo);
   estadoDoSalario(jogo);
   estadoDasRelacoes(jogo);
+  estadoDoStronghold(jogo);
   jogo.versaoDoFormato = VERSAO_DO_FORMATO;
   return jogo;
 }
@@ -234,6 +241,8 @@ export function resumoDaBase(jogo, dados) {
     eventos: eventosHoje(ctx.mapa, jogo.dia).map((e) => ({ ...e, nomeDoLugar: nomeDoLugarDoEvento(ctx.mapa, e) })),
     reputacao: resumoDaReputacao(jogo, ctx.local, ctx.mapa),
     salario: estadoDoSalario(jogo).saldo,
+    stronghold: resumoDoStronghold(jogo, dados),
+    gatewayPronto: !!ctx.lugar.casa && !!gatewayPronto(jogo),
     devedor: Math.max(0, ctx.r.resumo.saldoDevedor || 0),
     missoesAtivas: jogo.missoes.filter((m) => m.situacao === 'andamento'),
   };
@@ -248,7 +257,7 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     curarGrupo(jogo, dados, cura);
     if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0; // morto não se cura dormindo
     joiasDoDia(jogo, dados);
-    for (const m of voltou.concat(pagarSalario(jogo), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados))) {
+    for (const m of voltou.concat(pagarSalario(jogo), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados))) {
       msgs.push(m);
       anotar(jogo, m);
     }
@@ -845,7 +854,8 @@ export function treinar(jogo, dados) {
   acaoDeBase(jogo);
   const ctx = contextoDoJogo(jogo, dados);
   const lugarDeTreino = (ctx.lugar.tags || []).some((t) => TAGS_DE_TREINO.includes(t));
-  const xp = experienciaDoTreino(ctx.local.dr) * (lugarDeTreino ? 2 : 1);
+  const salaoDoStronghold = ctx.lugar.casa && comodosDoStronghold(jogo).has('treino');
+  const xp = experienciaDoTreino(ctx.local.dr) * (salaoDoStronghold ? 3 : lugarDeTreino ? 2 : 1);
   const ativos = ctx.membros.filter((m) => m.ativo);
   const msgs = ['O séquito treina em ' + ctx.lugar.nome + (lugarDeTreino ? ', um bom lugar para isso' : '') + ': +' + xp + ' de experiência.'];
   msgs.push(...darExperiencia(jogo, ativos.map((m) => m.chave), xp, Object.fromEntries(ativos.map((m) => [m.chave, m.nome]))));
@@ -884,6 +894,40 @@ export function conversarCom(jogo, dados, chave) {
 
 export function definirRomance(jogo, ligado) {
   return ligarRomance(jogo, ligado);
+}
+
+// Stronghold (stronghold.js): dedicar, nomear o Commander, construir Layers e Gateways, e
+// atravessar um Gateway pronto (da Citadel, a casa).
+export function dedicarAoStronghold(jogo, dados, chave, sim) {
+  exigirContrato(jogo);
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes.');
+  const r = dedicar(jogo, dados, chave, sim);
+  if (r.ok) for (const m of r.mensagens) anotar(jogo, m);
+  return r;
+}
+
+export function comandanteDoStronghold(jogo, dados, chave) {
+  return nomearComandante(jogo, dados, chave);
+}
+
+export function construirNoStronghold(jogo, dados, oque) {
+  exigirContrato(jogo);
+  const r = oque === 'gateway' ? construirGateway(jogo, dados) : construirCamada(jogo, dados, oque);
+  if (r.ok) for (const m of r.mensagens) anotar(jogo, m);
+  return r;
+}
+
+export function atravessarGateway(jogo, dados) {
+  exigirContractorVivo(jogo);
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes.');
+  const ctx = contextoDoJogo(jogo, dados);
+  if (!ctx.lugar.casa || !gatewayPronto(jogo)) throw new ErroDaPartida('Não há Gateway pronto na Citadel.');
+  const p = abrirPortal(jogo, ctx, efeitosDoGrupo(jogo, dados), 'gateway');
+  if (p) {
+    usarGateway(jogo);
+    anotar(jogo, 'O Gateway da Citadel se abre para outros mundos.');
+  }
+  return p;
 }
 
 // Missões: renovar a lista do app e recusar o item de uma concluída.

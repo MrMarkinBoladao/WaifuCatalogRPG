@@ -1,11 +1,11 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.13.0';
+export const VERSAO_JOGO = '0.14.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
 export const TIER_CONTRACTOR_PADRAO = 2;
-export const VERSAO_DO_FORMATO = 7; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas; 4: morte; 5: bindings; 6: salário; 7: relações
+export const VERSAO_DO_FORMATO = 8; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas; 4: morte; 5: bindings; 6: salário; 7: relações; 8: stronghold
 
 // O dia tem três períodos. Explorar, seguir a história e ir a outro lugar gastam um período;
 // depois da noite, vem um dia novo.
@@ -248,3 +248,17 @@ export const REPUTACAO_POR_CAPTURA = -8; // capturar alguém da facção
 export const REPUTACAO_DOS_RIVAIS = 0.5; // os rivais sentem o contrário, pela metade
 export const PASSO_DO_BONUS_DE_REPUTACAO = 25; // +1 no teste social a cada 25 de reputação
 export const BONUS_MAXIMO_DE_REPUTACAO = 4;
+
+// ---------------------------------------------------------------------------
+// Stronghold e Devotion (docs/design.md#stronghold)
+
+export const DP_POR_CAMADA = 10;
+export const DP_POR_GATEWAY = 5;
+export const DIAS_DO_GATEWAY = 7; // mudança significativa: uma semana
+// O que uma Layer da Citadel vira no jogo (o documento deixa o uso do espaço com o contractor).
+export const COMODOS_DO_STRONGHOLD = {
+  treino: { nome: 'Salão de treino', descricao: 'Treinar em casa rende o triplo.' },
+  enfermaria: { nome: 'Enfermaria', descricao: 'A noite em casa cura 30% a mais.' },
+  biblioteca: { nome: 'Biblioteca', descricao: '+1 nos testes místicos e mentais.' },
+  oficina: { nome: 'Oficina', descricao: '+1 nos testes técnicos.' },
+};

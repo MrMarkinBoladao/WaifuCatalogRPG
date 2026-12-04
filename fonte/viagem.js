@@ -26,7 +26,8 @@ function opcoesDeMundo(jogo, ctx, n) {
 
 // Abre o portal. motivo: 'portal' (Exit Stage Left) ou 'missao'.
 export function abrirPortal(jogo, ctx, g, motivo) {
-  const n = g.viagem.includes('escolher7') ? 7 : 1;
+  // O Gateway do Stronghold oferece uma pequena seleção (stronghold.md#gateways-e-mundos-novos).
+  const n = g.viagem.includes('escolher7') ? 7 : motivo === 'gateway' ? 3 : 1;
   // Interesting Times: o mundo novo tem o maior DR que o séquito já enfrentou.
   const piso = g.contrato && g.contrato.temposInteressantes ? maiorDrVisitado(jogo.build) : 0;
   const opcoes = opcoesDeMundo(jogo, ctx, n).map((m) => ({ ...m, dr: Math.max(m.dr, piso), visitado: false }));

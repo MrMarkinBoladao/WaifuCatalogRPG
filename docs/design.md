@@ -289,6 +289,17 @@ Código em `fonte/reputacao.js`; formato das facções e dos eventos em [`mundos
 - **Facções.** Cada mundo tem as suas (8 mundos, 17 facções), com membros pelo grupo do mapa, pelo `sub` do banco ou por nome, e rivais. A reputação vai de -100 a 100 e começa em 0. Vencer alguém de uma facção: -3; capturar à força: -8; os rivais sentem o contrário, pela metade. Confissão não pesa, e luta marcada `amistoso` (treino, duelo, torneio) também não. Cenas mudam a reputação com o efeito `reputacao` e podem pedir uma faixa com a condição `reputacao`.
 - **Efeito.** No teste social contra alguém de uma facção, cada 25 de reputação vale +1 (de -4 a +4).
 
+## Stronghold
+
+Regras em `sanctuaries-e-strongholds/stronghold.md`; código em `fonte/stronghold.js`. Pede Stronghold (que pede Sweet Home); a casa vira a Citadel.
+
+- **Devotion.** No Séquito, *Dedicar à Citadel* manda uma companion para casa: ela sai das lutas e, a partir do dia seguinte (a mudança leva 24 horas), dá Devotion Points iguais ao preço oficial do tier dela (o motor do Builder dá o preço). *Voltar ao séquito* desfaz.
+- **Stronghold Commander.** Uma dedicada nomeada Commander triplica o próprio DP, e o fundo inteiro se multiplica pelo tier dela (4 a 6: x2; 7 a 9: x3; 10 ou imaginário: x4).
+- **Layers** (10 DP cada) viram cômodos, porque o documento deixa o uso do espaço com o contractor: salão de treino (treinar em casa rende o triplo), enfermaria (a noite em casa cura 30% a mais), biblioteca (+1 nos testes místicos e mentais), oficina (+1 nos técnicos).
+- **Gateway** (5 DP): leva uma semana para se formar; pronto, da Citadel se atravessa para uma seleção de três mundos novos, como no documento.
+- **Fundo.** O DP não se gasta: fica alocado. Se ele cai (alguém volta ao séquito, é vendida ou morre), no dia seguinte o que passou do fundo desaba, o Gateway em formação primeiro, depois a Layer mais nova.
+- Ficam para depois: Bastions em outros mundos, Tunnels, Size Increase, temas elementais, Corruption, Dungeon Core e as salas especiais (Commerce, Broadcast, Spawning Pits).
+
 ## Gravação e exportação
 
 - A partida grava sozinha no navegador depois de cada ação (`localStorage`), com várias partidas lado a lado.
@@ -332,6 +343,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `lures.js` | As Lures de convívio (cozinhar, cuidar, ensinar) com conhecidos do mundo atual. |
 | `casa.js` | A casa (demiplane): o lugar a mais em todo mundo e os cômodos. |
 | `servicos.js` | O salário da Company e os serviços dos lugares. |
+| `stronghold.js` | Stronghold: Devotion, Commander, Layers como cômodos, Gateways. |
 | `reputacao.js` | Calendário (dia da semana, estação, eventos) e reputação por facção. |
 | `relacoes.js` | Relações do séquito: dimensões com o contractor, laços entre companions, reações a venda e ausência, romance opcional. |
 | `missoes.js` | Ofertas, progresso e conclusão das missões. |
@@ -367,6 +379,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 13 (feita, v0.13.0) — fase 3, reputação e calendário:** facções nos 8 mundos de campanha, reputação que muda com vitórias, capturas e cenas, bônus social pela reputação, calendário com dia da semana e estação, eventos por mundo com cenas próprias (festa da Fairy Tail, festival da Vila Humana, banquete de Axel, preparativos de Vytal), lutas amistosas. Próxima: Stronghold com Devotion Points (14).
 
+**Etapa 14 (feita, v0.14.0) — fecha a fase 3:** Stronghold com Devotion Points (dedicadas na Citadel, preço do tier como DP, Commander), Layers como cômodos com efeito, Gateways para mundos novos, fundo que desaba quando falta Devotion. Formato de partida 8. **Fase 3 fechada**; a próxima é a fase 4, campanhas principais mais fundas (Touhou, Fairy Tail, Dragon Ball, My Hero Academia, High School DxD).
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -384,7 +398,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 Medir com o simulador quanto crédito entra e sai por semana de jogo em cada mundo e ajustar só o que é do RPG (frequência e recompensa das situações e missões), nunca o preço do catálogo. Novos gastos, todos como linhas da build: treino de companion, melhorias da base, serviços de NPC, recuperação, equipamento e presentes. Depende das etapas 4, 6 e 8. Pronta quando a simulação de 60 dias em cada mundo fecha numa faixa combinada e cada gasto novo tem teste.
 
-### Fase 3 — Sistemas universais (etapas 11 a 14)
+### Fase 3 — Sistemas universais (etapas 11 a 14) — feita
 
 Relações com dimensões (amizade, confiança, respeito, lealdade, rivalidade e, só entre adultos com elegibilidade declarada no dado do personagem, romance opcional e não explícito), relações entre companions, reações do séquito presente (venda, ausência, decisões), personalidade, cenas com fala por personagem, memória de NPC, rotinas, reputação por facção, calendário com eventos, combate em equipe com papéis, geradores de exploração e de missão. Depende das fases 1 e 2.
 

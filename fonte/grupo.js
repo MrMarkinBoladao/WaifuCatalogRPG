@@ -322,16 +322,21 @@ export function membrosDaPartida(jogo, dados) {
     };
   });
   // Ativos: o contractor sempre; os outros pela marcação, até MAX_ATIVOS, senão os de tier maior.
-  const marcados = membros.filter((m) => !m.ehContractor && jogo.membros[m.chave].ativo === true);
+  const dedicados = (jogo.stronghold && jogo.stronghold.dedicados) || {};
+  const marcados = membros.filter((m) => !m.ehContractor && !dedicados[m.chave] && jogo.membros[m.chave].ativo === true);
   const livres = membros
-    .filter((m) => !m.ehContractor && jogo.membros[m.chave].ativo == null)
+    .filter((m) => !m.ehContractor && !dedicados[m.chave] && jogo.membros[m.chave].ativo == null)
     .sort((a, b) => b.tierNum - a.tierNum);
   const ativos = new Set(['contractor']);
   for (const m of marcados.concat(livres)) {
     if (ativos.size >= MAX_ATIVOS) break;
     ativos.add(m.chave);
   }
-  for (const m of membros) m.ativo = ativos.has(m.chave);
+  // Quem está dedicada ao Stronghold fica na Citadel: não luta (stronghold.js).
+  for (const m of membros) {
+    m.dedicado = !!dedicados[m.chave];
+    m.ativo = ativos.has(m.chave) && !m.dedicado;
+  }
   return membros;
 }
 
@@ -342,6 +347,7 @@ export function membrosAtivos(membros) {
 // Marca quem luta. Devolve false se passaria do limite.
 export function marcarAtivo(jogo, dados, chave, ativo) {
   if (chave === 'contractor') return false;
+  if (ativo && jogo.stronghold && (jogo.stronghold.dedicados || {})[chave]) return false;
   const membros = membrosDaPartida(jogo, dados);
   if (ativo) {
     const n = membros.filter((m) => m.ativo && m.chave !== chave).length;

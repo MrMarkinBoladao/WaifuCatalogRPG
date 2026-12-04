@@ -5,7 +5,8 @@ import {
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
-  abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
+  abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
+  construirNoStronghold, atravessarGateway, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
 } from './jogo.js';
 import { CONVIVIOS, conviviosDaBuild } from './lures.js';
 import { resumoDosVinculos } from './vinculos.js';
@@ -233,6 +234,18 @@ export function iniciarInterface(doc, dados) {
     return '<div class="fala"><span class="quem">' + esc(f.quem) + '</span><p>' + esc(f.texto) + '</p></div>';
   }
 
+  function cartaoDoStronghold(b) {
+    const sh = b.stronghold;
+    let x = '<div class="cartao"><div class="linha entre"><h3>Stronghold</h3><span class="preco">' + sh.livre + ' / ' + sh.total + ' DP</span></div>';
+    x += '<p class="sub">Quem se dedica à Citadel fica lá, fora das lutas, e dá Devotion Points (o preço do tier). Layers custam 10 DP; um Gateway, 5 DP e uma semana.</p>';
+    if (sh.linhas.length) x += '<p class="apagado">Dedicadas: ' + sh.linhas.map((l) => esc(l.nome) + ' (' + l.dp + ')').join(', ') + (sh.multiplicador > 1 ? ' · Commander x' + sh.multiplicador : '') + '</p>';
+    if (sh.camadas.length) x += '<p>' + sh.camadas.map((c) => '<b>' + esc(c.nome) + '</b>: ' + esc(c.descricao)).join('<br>') + '</p>';
+    for (const g of sh.gateways) x += '<p class="apagado">Gateway ' + (g.pronto <= b.dia ? 'pronto' : 'se formando, pronto no dia ' + g.pronto) + '.</p>';
+    x += '<div class="linha" style="margin-top:6px"><select id="sh-comodo">' + Object.entries(sh.comodos).map(([k, c]) => '<option value="' + k + '">' + esc(c.nome) + '</option>').join('') + '</select><button class="pequeno" data-acao="construir"' + (sh.livre >= 10 ? '' : ' disabled') + '>Layer</button><button class="pequeno" data-acao="construir" data-oque="gateway"' + (sh.livre >= 5 ? '' : ' disabled') + '>Gateway</button></div>';
+    if (b.gatewayPronto && !b.portal) x += '<button class="largo" style="margin-top:8px" data-acao="gateway">Atravessar o Gateway</button>';
+    return x + '</div>';
+  }
+
   function cartaoDeServicos(b) {
     const conhecidos = Object.entries(ui.jogo.relacoes).filter(([, r]) => !r.capturada && mundoEhDaObra(dados, b.local.mundo, r.obra));
     let x = '<div class="cartao"><div class="linha entre"><h3>Serviços aqui</h3><span class="apagado">Salário: ' + esc(dinheiro(b.salario)) + '</span></div>';
@@ -276,6 +289,7 @@ export function iniciarInterface(doc, dados) {
       x += '<div class="acoes-base" style="margin-top:8px"><button data-acao="treinar">Treinar</button>' + (vin.recursos.ressonancia ? '<button data-acao="ritual">Preparar o ritual</button>' : '') + (b.ponte && !b.portal ? '<button data-acao="ponte">Sala de portais</button>' : '') + '</div>';
     }
     if (!b.morte.rip && b.servicos.length) x += cartaoDeServicos(b);
+    if (!b.morte.rip && b.stronghold) x += cartaoDoStronghold(b);
     const recursos = [];
     if (vin.joias != null) recursos.push('Joias: ' + vin.joias + '/' + vin.joiasMax);
     if (vin.ressonancia != null) recursos.push('Ressonância: ' + vin.ressonancia + '/' + vin.recursos.ressonancia.maximo);
@@ -285,7 +299,7 @@ export function iniciarInterface(doc, dados) {
     if (b.portalAVontade && !b.portal) x += '<button class="largo" style="margin-top:10px" data-acao="abrir-portal">Abrir o portal (Open Exploration)</button>';
     x += '</div>';
     if (b.portal) {
-      x += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho para outro mundo' : b.portal.motivo === 'ponte' ? 'A sala de portais (Rainbow Bridge)' : 'Um portal se abriu') + '</h3><div class="pilha">' +
+      x += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho para outro mundo' : b.portal.motivo === 'ponte' ? 'A sala de portais (Rainbow Bridge)' : b.portal.motivo === 'gateway' ? 'O Gateway da Citadel' : 'Um portal se abriu') + '</h3><div class="pilha">' +
         b.portal.opcoes.map((o, i) => '<button class="largo" data-acao="viajar" data-i="' + i + '">' + esc(o.mundo) + (o.condicao ? ' · ' + esc(o.condicao) : '') + ' <span class="chip">DR ' + o.dr + '</span>' + (o.visitado ? ' <span class="chip">já visitado</span>' : '') + '</button>').join('') +
         '<button class="largo" data-acao="ficar">Ficar em ' + esc(b.local.mundo) + '</button></div></div>';
     }
@@ -422,6 +436,10 @@ export function iniciarInterface(doc, dados) {
         h += '<div class="apagado" style="margin-top:6px">' + dims.map((k) => esc(NOME_DA_DIMENSAO[k]) + ' ' + rel.relacao[k]).join(' · ') + '</div>';
         if (rel.recusa) h += '<p class="erro">Ainda não confia em ' + esc(ui.jogo.build.contractor || 'você') + ' para lutar junto (lealdade baixa: converse com ela).</p>';
         if (!b.morte.rip) h += '<button class="pequeno" style="margin-top:6px" data-acao="conversar" data-id="' + esc(m.chave) + '"' + (rel.conversouHoje ? ' disabled' : '') + '>' + (rel.conversouHoje ? 'Já conversaram hoje' : 'Conversar') + '</button>';
+        if (b.stronghold) {
+          const sh = b.stronghold;
+          h += '<div class="linha" style="margin-top:6px">' + (m.dedicado ? '<span class="chip">dedicada à Citadel' + (sh.comandante === m.chave ? ' · Commander' : '') + '</span><button class="pequeno" data-acao="dedicar" data-sim="" data-id="' + esc(m.chave) + '">Voltar ao séquito</button>' + (sh.podeComandante && sh.comandante !== m.chave ? '<button class="pequeno" data-acao="comandante" data-id="' + esc(m.chave) + '">Nomear Commander</button>' : '') : '<button class="pequeno" data-acao="dedicar" data-sim="1" data-id="' + esc(m.chave) + '">Dedicar à Citadel</button>') + '</div>';
+        }
       }
       const tat = resumoDosVinculos(ui.jogo, dados).recursos.tatuagem;
       const feitas = ((ui.jogo.membros[m.chave] || {}).tatuagens || []).length;
@@ -962,6 +980,26 @@ export function iniciarInterface(doc, dados) {
     },
     treinar() {
       ui.msgsBase = treinar(ui.jogo, dados);
+      depoisDaAcao();
+    },
+    dedicar(d) {
+      const r = dedicarAoStronghold(ui.jogo, dados, d.id, !!d.sim);
+      avisar(r.ok ? r.mensagens.join(' ') : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    comandante(d) {
+      const r = comandanteDoStronghold(ui.jogo, dados, d.id);
+      avisar(r.ok ? 'Commander nomeada.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    construir(d) {
+      const oque = d.oque || (doc.getElementById('sh-comodo') || {}).value;
+      const r = construirNoStronghold(ui.jogo, dados, oque);
+      avisar(r.ok ? r.mensagens.join(' ') : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    gateway() {
+      atravessarGateway(ui.jogo, dados);
       depoisDaAcao();
     },
     conversar(d) {

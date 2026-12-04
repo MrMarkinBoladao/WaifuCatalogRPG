@@ -18,6 +18,15 @@ import { castigoDeDialogo } from './contrato.js';
 import { marcarCaptura } from './vinculos.js';
 import { anotarCapturaNoSalario } from './servicos.js';
 import { bonusDeReputacao, mudarReputacao, depoisDeVencerPessoas } from './reputacao.js';
+import { comodosDoStronghold } from './stronghold.js';
+
+// Biblioteca e oficina da Citadel (stronghold.js).
+function bonusDoStronghold(jogo, tipo) {
+  const c = comodosDoStronghold(jogo);
+  if ((tipo === 'mistico' || tipo === 'mental') && c.has('biblioteca')) return 1;
+  if (tipo === 'tecnico' && c.has('oficina')) return 1;
+  return 0;
+}
 import { mapaDoMundo, lugarAtual, periodoAtual, flagsDoMundo, lugarCombina, periodoCombina } from './mundo.js';
 
 export function contextoDoJogo(jogo, dados, alvo = null) {
@@ -179,7 +188,7 @@ export function quemTenta(ctx, tipo) {
   let melhor = null;
   for (const m of candidatos.length ? candidatos : ctx.membros.filter((x) => x.ehContractor)) {
     const base = def.base === 'tier' ? m.tierNum : def.base;
-    const valor = base + bonusDeTeste(m, tipo) - castigoDeDialogo(ctx.jogo, ctx.dados, contrato, m, tipo) + bonusDeReputacao(ctx, tipo);
+    const valor = base + bonusDeTeste(m, tipo) - castigoDeDialogo(ctx.jogo, ctx.dados, contrato, m, tipo) + bonusDeReputacao(ctx, tipo) + bonusDoStronghold(ctx.jogo, tipo);
     if (!melhor || valor > melhor.valor) melhor = { membro: m, valor };
   }
   return melhor;

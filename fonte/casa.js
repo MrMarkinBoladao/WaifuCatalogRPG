@@ -3,6 +3,7 @@
 // Regras em sanctuaries-e-strongholds/demiplane.md e sanctuary.md; como o RPG aplica, em
 // docs/design.md#a-casa.
 import { efeitosDoGrupo } from './grupo.js';
+import { comodosDoStronghold } from './stronghold.js';
 
 export const LUGAR_DA_CASA = 'casa';
 
@@ -40,5 +41,5 @@ export function lugarDaCasa(jogo, dados) {
 export function curaDaNoiteEmCasa(jogo, dados, curaPadrao) {
   const c = comodosDaCasa(jogo, dados);
   if (c.has('santuario')) return 100;
-  return curaPadrao + (c.has('praia') ? 20 : 0);
+  return Math.min(100, curaPadrao + (c.has('praia') ? 20 : 0) + (comodosDoStronghold(jogo).has('enfermaria') ? 30 : 0));
 }
