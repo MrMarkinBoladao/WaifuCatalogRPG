@@ -1,0 +1,151 @@
+{
+  "_sobre": "Cenas de romance: opcional (Mais → Romance), consensual e nunca explícito. Só aparecem para quem está em dados/elegibilidade.json, porque o romance só cresce para essas pessoas e as cenas pedem romance mínimo.",
+  "situacoes": [
+    {
+      "id": "entardecer",
+      "titulo": "Fim de tarde com {companion}",
+      "lugar": {
+        "tags": [
+          "cidade",
+          "povoado",
+          "agua",
+          "ceu-aberto",
+          "casa"
+        ]
+      },
+      "periodo": "tarde",
+      "peso": 6,
+      "intervalo": 5,
+      "companion": {
+        "relacao": {
+          "romance": {
+            "min": 15
+          }
+        }
+      },
+      "texto": [
+        "O sol desce devagar sobre {lugar}. {companion} diminui o passo até ficar ao lado de {contractor}, longe do resto do grupo.",
+        {
+          "fala": "companion",
+          "texto": "Fica mais um pouco. Só até o sol sumir."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar",
+          "resultado": {
+            "texto": [
+              "Os dois ficam em silêncio, vendo a luz mudar. Não precisa de mais nada."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "romance": 4,
+                  "confianca": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Lembrar que o grupo está esperando",
+          "resultado": {
+            "texto": [
+              "{companion} sorri, um pouco sem graça, e volta para perto do grupo."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "romance": -2
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "uma-pergunta",
+      "titulo": "Uma pergunta de {companion}",
+      "lugar": "qualquer",
+      "periodo": "noite",
+      "peso": 5,
+      "intervalo": 10,
+      "companion": {
+        "relacao": {
+          "romance": {
+            "min": 50
+          },
+          "confianca": {
+            "min": 50
+          }
+        }
+      },
+      "texto": [
+        "Já é tarde quando {companion} finalmente cria coragem.",
+        {
+          "fala": "companion",
+          "texto": "Eu preciso saber. O que eu sou para você, de verdade? Além do contrato."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Dizer que gosta de {companion}",
+          "resultado": {
+            "texto": [
+              "{companion} respira aliviada e segura a mão de {contractor} por um instante. O resto da noite é de conversa baixa e sorrisos."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "romance": 10,
+                  "lealdade": 5,
+                  "confianca": 3
+                }
+              },
+              {
+                "diario": "{companion} e {contractor} se entenderam numa conversa à noite."
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir mais tempo para pensar",
+          "resultado": {
+            "texto": [
+              "{companion} assente. Dói um pouco, mas a sinceridade conta."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "confianca": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Dizer que é só amizade",
+          "resultado": {
+            "texto": [
+              "{companion} demora um pouco para responder, e quando responde é com um sorriso firme: amizade também é muita coisa."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "romance": -30,
+                  "amizade": 3
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

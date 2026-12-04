@@ -187,7 +187,10 @@ export function validar(dados) {
         const { quem = 'companion', ...mud } = v || {};
         if (!QUEM_DA_RELACAO.includes(quem)) erros.push(onde + ': relacao.quem tem de ser ' + QUEM_DA_RELACAO.join(', ') + '.');
         if (quem !== 'sequito' && !(sit && (quem === 'companion2' ? sit.dupla : sit.companion || sit.dupla))) erros.push(onde + ': relacao com ' + quem + ' numa situação sem esse campo.');
-        for (const [d, n] of Object.entries(mud)) if (!DIMENSOES.includes(d) || d === 'romance' || typeof n !== 'number') erros.push(onde + ': relacao "' + d + '" inválida (dimensões: amizade, confianca, respeito, lealdade, rivalidade; valor numérico).');
+        // Romance só em cena que já pede romance (e, portanto, gente da lista de elegíveis com o romance ligado).
+        const pedeRomance = !!(sit && sit.companion && sit.companion.relacao && sit.companion.relacao.romance && sit.companion.relacao.romance.min > 0);
+        if ('romance' in mud && !(pedeRomance && quem === 'companion')) erros.push(onde + ': relacao romance só em cena cuja companion pede romance mínimo (companion.relacao.romance.min).');
+        for (const [d, n] of Object.entries(mud)) if (!DIMENSOES.includes(d) || typeof n !== 'number') erros.push(onde + ': relacao "' + d + '" inválida (dimensões: amizade, confianca, respeito, lealdade, rivalidade, romance; valor numérico).');
       }
       if (k === 'laco') {
         if (!(sit && sit.dupla)) erros.push(onde + ': laco só serve em situação com `dupla`.');
@@ -496,6 +499,7 @@ export function validar(dados) {
   }
   for (const p of (dados.jogo.elegibilidade && dados.jogo.elegibilidade.pessoas) || []) {
     if (!p.fonte) erros.push('elegibilidade.json › ' + p.nome + ': diga a fonte que estabelece a idade adulta.');
+    if (!acharNoBanco(dados, p.nome, p.obra)) erros.push('elegibilidade.json › ' + p.nome + ': não está no banco de personagens (' + p.obra + ').');
   }
 
   // Ações, tags e inimigos

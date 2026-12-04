@@ -69,7 +69,8 @@ test('romance: desligado por padrão, e mesmo ligado só com quem está na lista
   const erza = membro(jogo, 'Erza Scarlet');
   assert.equal(podeTerRomance(jogo, dados, erza), false);
   definirRomance(jogo, true);
-  assert.equal(podeTerRomance(jogo, dados, erza), false); // lista vazia
+  const semLista = { ...dados, jogo: { ...dados.jogo, elegibilidade: { pessoas: [] } } };
+  assert.equal(podeTerRomance(jogo, semLista, erza), false); // fora da lista, nada
   const comLista = { ...dados, jogo: { ...dados.jogo, elegibilidade: { pessoas: [{ nome: 'Erza Scarlet', obra: 'Fairy Tail' }] } } };
   assert.equal(podeTerRomance(jogo, comLista, erza), true);
   relacaoDoMembro(jogo, comLista, erza).amizade = 60;

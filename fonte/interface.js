@@ -757,7 +757,9 @@ export function iniciarInterface(doc, dados) {
       }
       h += '</div>';
     }
-    h += '<div class="cartao"><h3>Romance</h3><p class="sub">Opcional, consensual e nunca explícito. Mesmo ligado, só vale para quem está na lista de elegíveis (<code>dados/elegibilidade.json</code>), que diz quem a obra estabelece como adulto. O banco de personagens não traz idade, e o jogo não supõe.</p>' +
+    const elegiveis = (dados.jogo.elegibilidade && dados.jogo.elegibilidade.pessoas) || [];
+    h += '<div class="cartao"><h3>Romance</h3><p class="sub">Opcional, consensual e nunca explícito. Mesmo ligado, só vale para quem a própria obra estabelece como adulta: ' + elegiveis.length + ' personagens conferidas. O banco de personagens não traz idade, e o jogo não supõe. Com amizade 50 ou mais, conversar faz o romance crescer, e cenas especiais aparecem.</p>' +
+      '<details><summary>Quem pode</summary><p class="apagado">' + elegiveis.map((p) => esc(p.nome) + ' (' + esc(p.obra) + ')').join(', ') + '</p></details>' +
       '<button class="pequeno" data-acao="romance">' + (ui.jogo.opcoes && ui.jogo.opcoes.romance ? 'Desligar o romance' : 'Ligar o romance') + '</button></div>';
     h += '<div class="cartao"><h3>Números</h3><p class="sub">' + e.situacoes + ' situações · ' + e.lutas + ' lutas (' + e.vitorias + ' vitórias, ' + e.derrotas + ' derrotas) · ' + e.capturas + ' capturas</p></div>';
     h += '<div class="cartao"><button class="largo" data-acao="sair">Voltar para o início</button><p class="apagado" style="margin-top:8px">A partida fica gravada neste navegador.</p></div>';

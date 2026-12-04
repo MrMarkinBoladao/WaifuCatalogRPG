@@ -1,4 +1,32 @@
 {
-  "_sobre": "Quem pode ter romance no jogo (docs/design.md#relações). O romance é opcional (desligado por padrão em Mais), consensual e nunca explícito, e só vale para personagens que a própria obra estabelece como adultos. O banco de personagens não traz idade, então esta lista começa vazia: inclua só quem você conferiu na obra, com a fonte em `fonte`.",
-  "pessoas": []
+  "_sobre": "Quem pode ter romance no jogo (docs/design.md#relações). O romance é opcional (desligado por padrão em Mais), consensual e nunca explícito, e só vale para personagens que a própria obra estabelece como adultos. É uma lista branca de propósito: o banco de personagens não traz idade, e quem não está aqui não tem romance. Inclua só quem você conferiu na obra, com a fonte em `fonte`. Fora de propósito: estudantes de colégio (mesmo com 18), quem a obra só mostra criança numa época, e obras que não dão idade (Touhou).",
+  "pessoas": [
+    { "nome": "Erza Scarlet", "obra": "Fairy Tail", "fonte": "19 anos em X784, maga Classe S da guilda." },
+    { "nome": "Mirajane Strauss", "obra": "Fairy Tail", "fonte": "19 anos em X784, maga Classe S e garçonete da guilda." },
+    { "nome": "Cana Alberona", "obra": "Fairy Tail", "fonte": "18 anos em X784; bebe e joga na guilda." },
+    { "nome": "Evergreen", "obra": "Fairy Tail", "fonte": "20 anos em X784, integrante da Tribo do Raijin." },
+    { "nome": "Ultear Milkovich", "obra": "Fairy Tail", "fonte": "Adulta: filha de Ur, membro do Grimoire Heart." },
+    { "nome": "Aqua", "obra": "KonoSuba", "fonte": "Deusa da água; idade divina, sem forma infantil." },
+    { "nome": "Wiz", "obra": "KonoSuba", "fonte": "Lich adulta, ex-aventureira e dona de loja em Axel." },
+    { "nome": "Darkness", "obra": "KonoSuba", "fonte": "18 anos no volume 1 da light novel; cavaleira da casa Dustiness." },
+    { "nome": "Luna", "obra": "KonoSuba", "fonte": "Recepcionista adulta da guilda de Axel." },
+    { "nome": "Sena", "obra": "KonoSuba", "fonte": "Promotora adulta do reino." },
+    { "nome": "Sylvia", "obra": "KonoSuba", "fonte": "General do Rei Demônio, adulta." },
+    { "nome": "Tsunade", "obra": "Naruto", "fonte": "Quinta Hokage, 50 anos na Parte I." },
+    { "nome": "Shizune", "obra": "Naruto", "fonte": "Ninja médica adulta, assistente de Tsunade (30 anos na Parte I)." },
+    { "nome": "Yuuhi Kurenai", "obra": "Naruto", "fonte": "Jōnin e líder do Time 8 (27 anos na Parte I)." },
+    { "nome": "Mitarashi Anko", "obra": "Naruto", "fonte": "Jōnin especial, examinadora do Exame Chūnin (24 anos na Parte I)." },
+    { "nome": "Terumi Mei", "obra": "Naruto", "fonte": "Quinta Mizukage, adulta." },
+    { "nome": "Konan", "obra": "Naruto", "fonte": "Membro fundadora da Akatsuki, adulta." },
+    { "nome": "Kayama Nemuri/Midnight", "obra": "My Hero Academia", "fonte": "Heroína profissional e professora da U.A., adulta." },
+    { "nome": "Takeyama Yu/Mt. Lady", "obra": "My Hero Academia", "fonte": "Heroína profissional adulta." },
+    { "nome": "Fukukado Emi/Ms. Joke", "obra": "My Hero Academia", "fonte": "Heroína profissional adulta, dona de agência." },
+    { "nome": "Rumi Usagiyama/Mirko", "obra": "My Hero Academia", "fonte": "Heroína profissional, 27 anos." },
+    { "nome": "Glynda Goodwitch", "obra": "RWBY", "fonte": "Professora de Beacon, adulta." },
+    { "nome": "Winter Schnee", "obra": "RWBY", "fonte": "Especialista do exército de Atlas, irmã mais velha de Weiss, adulta." },
+    { "nome": "Raven Branwen", "obra": "RWBY", "fonte": "Líder da tribo Branwen, adulta." },
+    { "nome": "Cinder Fall", "obra": "RWBY", "fonte": "Antagonista adulta, aliada de Salem." },
+    { "nome": "Launch", "obra": "Dragonball series", "fonte": "Adulta desde a primeira aparição em Dragon Ball." },
+    { "nome": "Gabriel", "obra": "High School DxD", "fonte": "Serafim, anjo de idade incontável e forma adulta." }
+  ]
 }

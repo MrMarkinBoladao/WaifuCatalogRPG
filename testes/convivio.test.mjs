@@ -68,3 +68,22 @@ test('cotidiano: interesse escolhe quem chama o contractor; comemoração pede 5
   jogo.estatisticas.vitorias = 5;
   assert.equal(avaliarCondicao(sit.quando, ctx), true);
 });
+
+test('romance: só com a opção ligada e para quem está na lista de adultas confirmadas', async () => {
+  const { ligarRomance, mudarRelacao, podeTerRomance } = await import('../fonte/relacoes.js');
+  const jogo = await partidaDe('konosuba'); // Kai, com Wiz e Yunyun
+  const [wiz, yunyun] = ['Wiz', 'Yunyun'].map((n) => companionsDe(jogo).find((m) => m.nome === n));
+  assert.equal(podeTerRomance(jogo, dados, wiz), false); // desligado por padrão
+  mudarRelacao(jogo, dados, wiz, { romance: 20 });
+  assert.equal(relacaoDoMembro(jogo, dados, wiz).romance || 0, 0);
+  ligarRomance(jogo, true);
+  assert.equal(podeTerRomance(jogo, dados, wiz), true);
+  assert.equal(podeTerRomance(jogo, dados, yunyun), false); // não está na lista
+  mudarRelacao(jogo, dados, wiz, { romance: 20 });
+  mudarRelacao(jogo, dados, yunyun, { romance: 20 });
+  assert.equal(relacaoDoMembro(jogo, dados, yunyun).romance || 0, 0);
+  const cena = comecarSituacao(jogo, dados, 'sequito/romance/entardecer');
+  assert.equal(cena.companion.nome, 'Wiz');
+  escolherNaCena(jogo, dados, 0);
+  assert.equal(relacaoDoMembro(jogo, dados, wiz).romance, 24);
+});
