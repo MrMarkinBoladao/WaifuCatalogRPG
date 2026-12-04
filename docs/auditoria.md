@@ -1,6 +1,6 @@
 # Levantamento: o Waifu Catalog oficial no RPG
 
-Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.5.0) do [roteiro](design.md#roteiro).
+Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.6.0) do [roteiro](design.md#roteiro).
 
 **Como ler.** Em cada linha:
 
@@ -14,7 +14,7 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 |---|---|---|---|
 | Talents | 14 | 14 | feito (testes, atributos, afinidade, exploração) |
 | Defenses | 15 | 15 | feito: bloqueiam tags, seguem Resistance Only e No Defenses (0.4.0); Fatality Defense segura a alma (0.5.0) |
-| Bindings | 62 | 6 | parcial: só as raízes, e só como meio de captura |
+| Bindings | 62 | 17 | parcial: cada raiz prende do seu jeito e 11 expansões têm efeito (0.6.0); o resto é narrativo |
 | Lures | 36 | 1 | parcial: bônus de afinidade genérico para a categoria |
 | Other Controls | 2 | 2 | feito |
 | Heritages | 48 | 4 | parcial: só as raízes, com atributo e uma ação |
@@ -34,7 +34,7 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Preço por tier, arredondamento, teto de desconto | regras-basicas.md | conta | feito (a loja usa `calcular`) | — |
 | Captura por Binding, Other Control ou confissão | regras-basicas.md#captura | — | feito: captura em combate (Binding/Control) e confissão com afinidade 100 | — |
 | Pagamento da captura (tier no passo 1a, Intensity, Payment) | regras-basicas.md#captura | conta | feito (linha `entrada: 'captura'`) | — |
-| Captura cedo e base de habilidades (skill framework) | regras-basicas.md#captura | — | ausente | 6 (treino) |
+| Captura cedo e base de habilidades (skill framework) | regras-basicas.md#captura | — | parcial (0.6.0): treino e Demoted; captura cedo não existe | 9 |
 | Figurantes (Capturing Extras, 5% do preço) | regras-basicas.md#figurantes | conta | ausente: só se captura gente do banco | 9 |
 | Venda (tier no passo 3) | regras-basicas.md#venda | conta | feito (linha `vendida`) | — |
 | Tier efetivo (passos 1 a 5) | regras-basicas.md#tier-efetivo | parcial | parcial: tier do catálogo + nível | 6 |
@@ -92,7 +92,7 @@ O Builder já conta o valor de cada opção, o budget, o pagamento de captura e 
 | Interesting Times / Calming Up | DR de mundo novo = maior DR visitado | feito (0.4.0); Calming Up é só narrativo | — |
 | Cash Still Rules | budget inicial vira empréstimo, juros de 20% | feito (0.4.0) | — |
 | Intact Weaknesses | fraquezas categóricas valem | ausente: o banco não traz fraquezas | 11 |
-| No Skill Framework / Demoted | capturas fracas que treinam | ausente | 6 |
+| No Skill Framework / Demoted | capturas fracas que treinam | feito (0.6.0) | — |
 | Interest Enforced | juros sem isenção | feito (0.4.0) | — |
 | Twilight Zone, What You See..., Power Swap Banned | compra | feito pelo Builder | — |
 | Defense Rebates Disabled | preço | feito pelo Builder | — |
@@ -105,13 +105,13 @@ Regras gerais (`bindings/regras-gerais.md`): toda binding dá lealdade e amizade
 
 | Árvore | Mecânica oficial | RPG | Etapa |
 |---|---|---|---|
-| Mystic Tattoo (13 opções) | tatuagens que dão efeitos de tier 4 a 10, temporárias, palavras | parcial (só captura) | 6 |
-| Shroud of Power (9) | capa de poder, partes separadas, elementos | parcial (captura + tier mínimo) | 6 |
-| Tormentor’s Toolbox (14) | Blackmail, Compliance, Hypno App, EVE Chip | parcial (só captura) | 6 |
-| Tempest Jewelry (14) | uma joia por dia, estoque, escudos, runas | parcial (só captura) | 6 |
-| Tantric Arts (9) | Ressonância e Artes (Awareness, Summoning, Warding...) | parcial (só captura); o tom pede abstrair o ritual | 6 |
+| Mystic Tattoo (13 opções) | tatuagens que dão efeitos de tier 4 a 10, temporárias, palavras | feito (0.6.0): selo em 72 horas, tatuagens de +10% a +25%; temporárias e palavras ficam narrativas | — |
+| Shroud of Power (9) | capa de poder, partes separadas, elementos | feito (0.6.0): captura na hora, tier das shroud-bound, Elemental Shroud, Three-Piece Suit | — |
+| Tormentor’s Toolbox (14) | Blackmail, Compliance, Hypno App, EVE Chip | feito (0.6.0): vigiar, chantagear, 5 Compliances; All Seeing Eye e Hypno App | — |
+| Tempest Jewelry (14) | uma joia por dia, estoque, escudos, runas | feito (0.6.0): estoque diário, captura em 3 dias, Additional Stock, Luxury Goods, Designer Set; runas ficam narrativas | — |
+| Tantric Arts (9) | Ressonância e Artes (Awareness, Summoning, Warding...) | feito (0.6.0): Ressonância, amarração pela estrela, Magic Focus; as outras Artes ficam para depois | 8 |
 | Harmonic Union | em construção no documento | fora | — |
-| Troca de binding com devolução a 80% | regras-gerais.md#uma-binding-por-vez | parcial: a devolução existe (0.4.0); a troca automática vem na etapa 6 | 6 |
+| Troca de binding com devolução a 80% | regras-gerais.md#uma-binding-por-vez | feito (0.6.0) | — |
 
 ## 6. Lures e Other Controls
 
@@ -151,7 +151,7 @@ Regras gerais: raiz que se ativa, árvores Dragon, Lunarian, Machina e Theos, de
 | Mapper, Heart’s Compass, Bounty Tracker | feito (testes e exploração) | — |
 | Warranty Plan, Express Delivery | feito (0.5.0) | — |
 | Yeet, Yoink, Slightly Used | Yeet feito (0.4.0); Yoink é só de chargen; Slightly Used ausente | 9 |
-| Template Stacking I e II, Power Swap, Added Potential | ausente | 6 |
+| Template Stacking I e II, Power Swap, Added Potential | ausente | 9 |
 | Universal Calibration, Meta Shift, Blank Slate | ausente | 10 |
 | Target Tracker, Paper Trail, Memoria, Bifurcation, Pattern Collection | ausente | 9 |
 | Calibrations de sexo e fertilidade, Pregnant Pause, Eugenic, Adoption | fora (tom) | — |

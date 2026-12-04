@@ -77,7 +77,8 @@ export function candidatosDoBanco(filtro, ctx, vars) {
     lista = lista.filter((p) => nomes.includes(normalizarNome(p.nome)));
   }
   // Quem já está na build não aparece como alvo novo.
-  return lista.filter((p) => !estaNaBuild(ctx.jogo, p.nome, p.obra));
+  const marcadas = new Set(((ctx.jogo.vinculos && ctx.jogo.vinculos.emAndamento) || []).map((x) => x.chave));
+  return lista.filter((p) => !estaNaBuild(ctx.jogo, p.nome, p.obra) && !marcadas.has(chaveDaPessoa(p.nome, p.obra)));
 }
 
 // Alvo de uma situação a partir da especificação `alvo`.

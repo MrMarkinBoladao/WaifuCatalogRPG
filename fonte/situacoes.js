@@ -15,6 +15,7 @@ import { lancarCreditos, registrarCaptura, estaNaBuild } from './escrita.js';
 import { receberMissao, registrarEvento } from './missoes.js';
 import { abrirPortal } from './viagem.js';
 import { castigoDeDialogo } from './contrato.js';
+import { marcarCaptura } from './vinculos.js';
 import { mapaDoMundo, lugarAtual, periodoAtual, flagsDoMundo, lugarCombina, periodoCombina } from './mundo.js';
 
 export function contextoDoJogo(jogo, dados, alvo = null) {
@@ -284,10 +285,11 @@ function pessoaDoEfeito(ctx, v) {
 }
 
 // Captura vinda de situação, de combate ou de afinidade. Devolve as mensagens.
-export function capturar(ctx, pessoa, como) {
+export function capturar(ctx, pessoa, como, metodo) {
   if (!pessoa || estaNaBuild(ctx.jogo, pessoa.nome, pessoa.obra)) return [];
   const r = registrarCaptura(ctx.jogo, ctx.dados, { nome: pessoa.nome, obra: pessoa.obra, tier: pessoa.tier });
   if (!r.ok) return [r.motivo];
+  marcarCaptura(ctx.jogo, ctx.dados, pessoa, metodo);
   ctx.jogo.estatisticas.capturas++;
   const msgs = [pessoa.nome + ' ' + como + ' e entra no séquito' + (r.ganho > 0 ? ' (+' + r.ganho + ' créditos de captura).' : '.')];
   anotar(ctx.jogo, pessoa.nome + ' entrou no séquito (' + como + ').');

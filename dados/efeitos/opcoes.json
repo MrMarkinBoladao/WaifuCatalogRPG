@@ -127,31 +127,31 @@
     "defenses/paradox-defense": { "descricao": "Protege de parada do tempo (tag Paradox).", "efeitos": [{ "tipo": "defesa", "tag": "tm" }] },
 
     "bindings/seal-of-approval": {
-      "descricao": "Captura em combate: o pincel marca o alvo enfraquecido (+10% de chance).",
-      "efeitos": [{ "tipo": "captura", "nome": "Seal of Approval", "bonus": 10 }]
+      "descricao": "Captura em combate: o pincel marca o alvo enfraquecido (+10% de chance), e o selo completa a captura 72 horas depois.",
+      "efeitos": [{ "tipo": "captura", "nome": "Seal of Approval", "bonus": 10, "metodo": "selo" }]
     },
     "bindings/mystic-tattoo": {
-      "descricao": "Captura em combate com a tatuagem mais forte: +20% de chance (no lugar dos +10% do Seal of Approval).",
-      "efeitos": [{ "tipo": "captura", "nome": "Mystic Tattoo", "bonus": 20 }]
+      "descricao": "Captura em combate com a tatuagem mais forte (+20%, completa em 72 horas) e uma tatuagem por membro do séquito: +10% num atributo.",
+      "efeitos": [{ "tipo": "captura", "nome": "Mystic Tattoo", "bonus": 20, "metodo": "selo" }, { "tipo": "tatuagem", "vagas": 1, "percentual": 10 }]
     },
     "bindings/shroud-of-power": {
       "descricao": "Captura em combate (+20%); o contractor fica no mínimo em tier 5.",
       "efeitos": [
-        { "tipo": "captura", "nome": "Shroud of Power", "bonus": 20 },
+        { "tipo": "captura", "nome": "Shroud of Power", "bonus": 20, "metodo": "manto" },
         { "tipo": "tierMinimo", "tier": 5, "alcance": "contractor" }
       ]
     },
     "bindings/tormentors-toolbox": {
-      "descricao": "Captura em combate com material de chantagem (+5%).",
-      "efeitos": [{ "tipo": "captura", "nome": "Tormentor's Toolbox", "bonus": 5 }]
+      "descricao": "Não captura na luta: vigiar um conhecido junta registros de chantagem; chantagear com eles dá Compliance; 5 Compliances capturam.",
+      "efeitos": [{ "tipo": "chantagem", "porVigia": 1, "bonus": 0 }]
     },
     "bindings/tempest-jewelry": {
-      "descricao": "Captura em combate com uma joia (+10%).",
-      "efeitos": [{ "tipo": "captura", "nome": "Tempest Jewelry", "bonus": 10 }]
+      "descricao": "Uma joia por dia, até 5 guardadas (mais uma por companion). Na luta, a joia se fecha no alvo vencido (+10%) e a captura se completa em 3 dias.",
+      "efeitos": [{ "tipo": "captura", "nome": "Tempest Jewelry", "bonus": 10, "metodo": "joia" }, { "tipo": "joias", "porDia": 1, "estoque": 5 }]
     },
     "bindings/tantric-arts": {
-      "descricao": "Captura em combate com um feitiço de amarração (+15%).",
-      "efeitos": [{ "tipo": "captura", "nome": "Tantric Arts", "bonus": 15 }]
+      "descricao": "Não captura na luta: preparar o ritual junta Ressonância (2 por período, até 12); a amarração gasta 3, 5, 7, 9 ou 11, pela estrela do alvo, e captura um conhecido deste mundo.",
+      "efeitos": [{ "tipo": "ressonancia", "porPreparo": 2, "maximo": 12 }]
     },
 
     "outros-controles/apportation": {
@@ -320,6 +320,50 @@
     "intensity/disabled-warranty": {
       "descricao": "Sem Warranty Plan nem Express Delivery: quem morre não volta pela garantia.",
       "efeitos": [{ "tipo": "clausula", "chave": "garantia", "valor": "desligada" }]
+    },
+    "bindings/slave-to-art": {
+      "descricao": "Mais uma tatuagem por membro, e as tatuagens chegam a +15% (encantamentos de tier 5).",
+      "efeitos": [{ "tipo": "tatuagem", "vagas": 1, "percentual": 15 }]
+    },
+    "bindings/elemental-inkarnation": {
+      "descricao": "Mais uma tatuagem por membro, e as tatuagens chegam a +20% (tier 6, com a tinta elemental).",
+      "efeitos": [{ "tipo": "tatuagem", "vagas": 1, "percentual": 20 }]
+    },
+    "bindings/the-world-your-ink-the-soul-your-canvas": {
+      "descricao": "Mais uma tatuagem por membro, e as tatuagens chegam a +25% (tier 7).",
+      "efeitos": [{ "tipo": "tatuagem", "vagas": 1, "percentual": 25 }]
+    },
+    "bindings/elemental-shroud": {
+      "descricao": "O Shroud ganha um elemento: o contractor usa Fúria elemental em combate.",
+      "efeitos": [{ "tipo": "acao", "acao": "furia-elemental", "alcance": "contractor" }]
+    },
+    "bindings/three-piece-suit": {
+      "descricao": "Partes do Shroud vestem o séquito: +10% de defesa nas companions.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "defesa", "percentual": 10, "alcance": "companions" }]
+    },
+    "bindings/all-seeing-eye": {
+      "descricao": "Vigilância remota: cada vigia rende mais um registro de chantagem.",
+      "efeitos": [{ "tipo": "chantagem", "porVigia": 1 }]
+    },
+    "bindings/hypno-app": {
+      "descricao": "A espiral do app ajuda a quebrar a resistência: +2 em cada chantagem.",
+      "efeitos": [{ "tipo": "chantagem", "bonus": 2 }]
+    },
+    "bindings/additional-stock": {
+      "descricao": "Mais uma joia por dia e mais 5 no estoque.",
+      "efeitos": [{ "tipo": "joias", "porDia": 1, "estoque": 5 }]
+    },
+    "bindings/luxury-goods": {
+      "descricao": "Mais um tipo de joia: mais uma joia por dia.",
+      "efeitos": [{ "tipo": "joias", "porDia": 1 }]
+    },
+    "bindings/designer-set": {
+      "descricao": "Escudos das joias: +15% de defesa nas companions.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "defesa", "percentual": 15, "alcance": "companions" }]
+    },
+    "bindings/magic-focus": {
+      "descricao": "Itens de foco: preparar o ritual rende mais 1 de Ressonância.",
+      "efeitos": [{ "tipo": "ressonancia", "porPreparo": 1 }]
     }
   }
 }

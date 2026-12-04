@@ -55,6 +55,11 @@ Toda opção da build vale para as **condições** das situações, tenha ou nã
 | `viagem` | `modo`: `portal`, `voltar`, `escolher7` | Exit Stage Left, We Will Meet Again e Pursued by a Bear. |
 | `missao` | `percentual` | Recompensa das missões oferecidas sobe essa porcentagem. |
 | `clausula` | `chave`, `valor` | Só em opções de Intensity: liga uma cláusula do contrato (lista abaixo). |
+| `captura` + `metodo` | `selo`, `manto`, `joia`, `imediato` (padrão) | Como o meio prende: o selo completa em 72 horas, a joia em 3 dias, o Shroud na hora (e puxa o tier de quem prende). |
+| `tatuagem` | `vagas`, `percentual` | Mystic Tattoo: cada membro recebe `vagas` tatuagens a mais; cada uma soma o maior `percentual` da build a um atributo escolhido. |
+| `joias` | `porDia`, `estoque` | Tempest Jewelry: joias novas por dia e estoque máximo (mais uma por companion). A captura por joia gasta uma. |
+| `ressonancia` | `porPreparo`, `maximo` | Tantric Arts: o que cada período de ritual rende, e o teto. |
+| `chantagem` | `porVigia`, `bonus` | Tormentor's Toolbox: registros por vigia bem-sucedida e bônus na chantagem. |
 
 ### Cláusulas do contrato (`clausula`)
 

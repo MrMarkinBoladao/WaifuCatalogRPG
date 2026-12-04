@@ -1,11 +1,11 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.5.0';
+export const VERSAO_JOGO = '0.6.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
 export const TIER_CONTRACTOR_PADRAO = 2;
-export const VERSAO_DO_FORMATO = 4; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas; 4: morte
+export const VERSAO_DO_FORMATO = 5; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas; 4: morte; 5: bindings
 
 // O dia tem três períodos. Explorar, seguir a história e ir a outro lugar gastam um período;
 // depois da noite, vem um dia novo.
@@ -174,3 +174,26 @@ export const PRAZO_DO_RIP = { padrao: 9, hustle: 3, peril: 0 };
 export const GARANTIA_PADRAO = 90;
 export const GARANTIA_EXPRESSA = 3;
 export const GARANTIA_MINIMA = 2;
+
+// ---------------------------------------------------------------------------
+// Bindings em jogo (docs/design.md#bindings)
+
+export const METODOS_DE_CAPTURA = ['imediato', 'selo', 'manto', 'joia'];
+export const PERIODOS_DO_SELO = 9; // 72 horas: o selo leva esse tempo para chegar ao efeito total
+export const DIAS_DA_JOIA = 7; // uma semana com a joia
+export const DIAS_DA_JOIA_VENCIDA = 3; // quem perdeu a vontade de resistir (vencido na luta)
+export const COMPLIANCES_PARA_CAPTURA = 5;
+// Art of Enslavement: 3 (azul), 5 (cobre), 7 (prata), 9 (ouro), 11 (imaginário).
+export function custoDaAmarracao(tier) {
+  const t = String(tier).toUpperCase();
+  if (['X', 'Y', 'Z'].includes(t)) return 11;
+  const n = Number(t) || 1;
+  return n <= 3 ? 3 : n <= 6 ? 5 : n <= 9 ? 7 : 9;
+}
+// Demoted: a captura cai para tier 4 e volta um tier a cada 2 níveis (3 sem skill framework).
+export const TIER_DO_REBAIXADO = 4;
+// Treino: experiência por período treinado, dobrada em lugar de treino.
+export function experienciaDoTreino(dr) {
+  return 5 + (Number(dr) || 1);
+}
+export const TAGS_DE_TREINO = ['treino', 'academia', 'guilda'];

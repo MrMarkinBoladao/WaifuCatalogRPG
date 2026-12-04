@@ -199,6 +199,18 @@ Regras em `regras-adicionais.md#rip`, `negociacoes-intensity.md#death`, `outros-
 
 **R.I.P.** Se o contractor morre, o séquito tem 72 horas (9 períodos; Hustle, 24 horas ou 3 períodos; Peril, 1 hora: nenhum período) para trazê-lo de volta. Explorar e seguir a história param; o séquito usa o Smart Device (loja e empréstimo), anda pelo mapa e espera. O app mostra quem, no banco, ressuscita (`dados/ressurreicao.json`, com Aqua, Rias Gremory, Chiyo e Mercy); comprar uma delas, e ela chegar ao séquito no prazo, traz o contractor de volta com 1 PV. Ter alguém da lista no séquito é ressurreição automática: o R.I.P. nem começa. Acabou o prazo, o contrato se encerra: a partida fica só para ler o diário e exportar a build. Com Hardcore, não há R.I.P.
 
+## Bindings
+
+Cada árvore prende do seu jeito (bindings/*.md da referência; código em `fonte/vinculos.js`). A confissão de amor (afinidade 100) captura com qualquer binding, ou sem nenhuma.
+
+- **Seal of Approval e Mystic Tattoo** (`selo`): o pincel marca o alvo cedido na luta, e a captura se completa 72 horas (9 períodos) depois. Enquanto isso, a pessoa não aparece como alvo novo. Mystic Tattoo dá uma tatuagem por membro, +10% num atributo; Slave to Art, Elemental Inkarnation e The World Your Ink dão mais uma cada e sobem o efeito para 15%, 20% e 25% (o tier do encantamento).
+- **Shroud of Power** (`manto`): prende na hora. Quem o Shroud prendeu sobe de tier no passo 4: azul vai a 4, cobre sobe 1. O contractor fica no mínimo em tier 5. Elemental Shroud dá Fúria elemental; Three-Piece Suit, +10% de defesa nas companions.
+- **Tempest Jewelry** (`joia`): uma joia por dia, até 5 guardadas (mais uma por companion que já usa). Na luta, a joia se fecha no alvo vencido, e a captura se completa em 3 dias (o alvo perdeu a vontade de resistir; uma semana seria o normal). Sem joia, a Tempest não prende. Additional Stock e Luxury Goods dão mais joias; Designer Set, +15% de defesa nas companions.
+- **Tormentor's Toolbox**: não prende na luta. Em Conhecidos, quem vive no mundo atual pode ser vigiado (teste furtivo contra o tier; dá registros de chantagem) e chantageado (teste social com +1 por registro; se ceder, os registros se gastam e a pessoa entra em Compliance). Na quinta Compliance, a captura acontece. All Seeing Eye rende mais um registro; Hypno App dá +2 na chantagem.
+- **Tantric Arts**: não prende na luta. Preparar o ritual (um período) rende 2 de Ressonância (Magic Focus, +1), até 12. A Arte da amarração captura um conhecido deste mundo (a ligação arcana) e gasta 3, 5, 7, 9 ou 11, pela estrela do alvo.
+- **Uma binding por vez.** Comprar outra raiz devolve a árvore antiga (expansões a 80%), e os efeitos dela somem; a loja mostra a troca antes.
+- **Demoted e treino.** Com Demoted, quem é capturado acima de tier 4 entra em tier 4 e volta um tier a cada 2 níveis (3 com No Skill Framework). *Treinar* gasta um período e dá experiência a quem luta (5 + DR; o dobro em lugar de treino, academia ou guilda).
+
 ## Gravação e exportação
 
 - A partida grava sozinha no navegador depois de cada ação (`localStorage`), com várias partidas lado a lado.
@@ -238,6 +250,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `campanha.js` | A linha da história de cada mundo: capítulos, onde acontecem, quando fecham. |
 | `contrato.js` | O contrato com a Company: empréstimo, juros, dívida, devolução, recompra de Intensity, entregas e Yeet. |
 | `morte.js` | Luta letal, morte de companion, garantia, Fatality Defense, R.I.P. e fim do contrato. |
+| `vinculos.js` | As Bindings em jogo: selo, joia e Shroud na luta, chantagem e ritual fora dela, tatuagens, joias e Ressonância. |
 | `missoes.js` | Ofertas, progresso e conclusão das missões. |
 | `jogo.js` | A partida: criar a partir da build, ações da base, loja, viagem, exportar. |
 | `gravacao.js` | Gravar, listar e levar partidas. |
@@ -255,6 +268,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 5 (feita, v0.5.0):** morte e garantia. Luta letal (marcada no dado, em três lutas de obra) com aviso e fuga sempre possível; companion morta (`morta` na build) e renascimento pela garantia (Warranty Plan, Express Delivery, Brick and Mortar, Disabled Warranty); Fatality Defense como espírito por 7 dias; R.I.P. com prazo (Standard, Hustle, Peril), lista de quem ressuscita no app de compras e ressurreição automática; Hardcore e fim do contrato. Formato de partida 4. Todo módulo de `fonte/` agora tem de entrar na página (teste).
 
+**Etapa 6 (feita, v0.6.0):** bindings e treino. Cada árvore prende do seu jeito: selo em 72 horas, Shroud na hora (e puxa o tier), joia em 3 dias com estoque diário, chantagem com 5 Compliances, amarração com Ressonância; tatuagens da Mystic Tattoo; troca de binding com devolução; Demoted com volta pelo treino; ação *Treinar*. Template Stacking e Added Potential passaram para a etapa 9. Formato de partida 5.
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -263,10 +278,10 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 |---|---|---|---|---|
 | 4. O contrato | 0.4.0 | Serviços da Company (empréstimo, juros a cada 30 dias, dívida com castigo e missão obrigatória, devolução a 80%); cláusulas de Intensity que mudam o jogo: Delivery Speed, New Worlds, General Binding Rules (followers), Defenses (Resistance Only, No Defenses), Interesting Times, Cash Still Rules, Interest Enforced, Dialogue Randomizer, Submissive and Yeetable | — | **feita** |
 | 5. Morte e garantia | 0.5.0 | combate letal, membro caído e morto (`morta` na build), R.I.P. com prazo (Standard, Hustle, Peril, Hardcore), Warranty Plan e Express Delivery (renascimento), ressurreição | 4 | **feita** |
-| 6. Bindings e treino | 0.6.0 | a mecânica de cada árvore (tatuagens, Shroud e elementos, Blackmail e Compliance, joias por dia, Ressonância e Artes, abstraídas no tom do jogo); troca de binding; treino de companion; Demoted e No Skill Framework; Template Stacking e Added Potential | 4 | cada expansão de binding tem efeito de jogo ou está marcada como só narrativa, com o motivo |
+| 6. Bindings e treino | 0.6.0 | a mecânica de cada árvore (tatuagens, Shroud, Blackmail e Compliance, joias por dia, Ressonância), troca de binding, treino, Demoted e No Skill Framework | 4 | **feita** |
 | 7. Lures e afinidade | 0.7.0 | gatilho próprio de cada Lure (curar, ensinar, comer, derrota, segredo); afinidade com dimensões (fase 3 completa o resto) | 6 | cada Lure fora de Space Truckin’ tem gatilho testado |
 | 8. Heritages e base | 0.8.0 | formas, ações e progressão das quatro árvores; Demiplane, Sanctuary e Stronghold como base com cômodos e melhorias (descanso, treino, oficina, portais do Rainbow Bridge, Devotion Points) | 6 | as 48 opções de Heritage e as 43 de base têm efeito ou motivo para não ter |
-| 9. Missões oficiais | 0.9.0 | categorias com objetivos próprios, condições (Leave no trace, Nerf, Inside Context), recompensa em item ou 80% em crédito, mundo novo na conclusão, renovar ofertas, figurantes, minions e summons | 4 | cada categoria e condição tem pelo menos um modelo de missão |
+| 9. Missões oficiais | 0.9.0 | Template Stacking e Added Potential; categorias com objetivos próprios, condições (Leave no trace, Nerf, Inside Context), recompensa em item ou 80% em crédito, mundo novo na conclusão, renovar ofertas, figurantes, minions e summons | 4 | cada categoria e condição tem pelo menos um modelo de missão |
 
 ### Fase 2 — Economia (etapa 10, 0.10.0)
 

@@ -22,6 +22,11 @@ import {
   estadoDaMorte, combateLetal, resolverMortes, conferirRip, conferirRenascimentos, tentarRessurreicao, resumoDaMorte,
 } from './morte.js';
 import {
+  estadoDosVinculos, meiosDisponiveis, comecarCaptura, capturasCompletas, joiasDoDia, tatuar, vigiar, chantagear,
+  prepararRitual, amarrar,
+} from './vinculos.js';
+import { TAGS_DE_TREINO, experienciaDoTreino } from './regras.js';
+import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
   mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
 } from './situacoes.js';
@@ -117,6 +122,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
     ausentes: {}, // espíritos da Fatality Defense: chave -> { ate, nome }
     rip: null, // contractor morto: { inicio, limite } em períodos
     encerrada: null, // fim do contrato: { motivo, dia }
+    vinculos: {}, // capturas em andamento, joias, Ressonância, chantagem (vinculos.js)
   };
   estadoDoContrato(jogo);
   aplicarDinheiroManda(jogo, dados);
@@ -131,6 +137,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
 //   períodos e lugares.
 //   formato 2 → 3: contrato, entregas e compras datadas (Cash Still Rules entra no dia seguinte).
 //   formato 3 → 4: morte, R.I.P. e garantia.
+//   formato 4 → 5: bindings (capturas em andamento, joias, Ressonância, chantagem).
 export function migrarPartida(jogo) {
   const versao = jogo.versaoDoFormato || 1;
   if (versao >= VERSAO_DO_FORMATO) return jogo;
@@ -146,6 +153,7 @@ export function migrarPartida(jogo) {
   }
   estadoDoContrato(jogo);
   estadoDaMorte(jogo);
+  estadoDosVinculos(jogo);
   jogo.versaoDoFormato = VERSAO_DO_FORMATO;
   return jogo;
 }
@@ -213,7 +221,8 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     const voltou = tentarRessurreicao(jogo, dados);
     curarGrupo(jogo, dados, cura);
     if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0; // morto não se cura dormindo
-    for (const m of voltou.concat(diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo))) {
+    joiasDoDia(jogo, dados);
+    for (const m of voltou.concat(diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados))) {
       msgs.push(m);
       anotar(jogo, m);
     }
@@ -242,10 +251,20 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
 }
 
 // O período passa; depois da noite, um dia novo (com o descanso natural). Devolve as mensagens.
+// Selos e joias que terminaram de prender alguém.
+function concluirCapturas(jogo, dados) {
+  const msgs = [];
+  for (const x of capturasCompletas(jogo)) {
+    const ctx = contextoDoJogo(jogo, dados);
+    msgs.push(...capturar(ctx, x, x.metodo === 'joia' ? 'já não pensa em tirar a joia' : 'termina de receber o selo', x.metodo));
+  }
+  return msgs;
+}
+
 function passarPeriodo(jogo, dados) {
   jogo.periodo = (jogo.periodo || 0) + 1;
   if (jogo.periodo < PERIODOS.length) {
-    const fim = conferirRip(jogo);
+    const fim = conferirRip(jogo).concat(concluirCapturas(jogo, dados));
     for (const m of fim) anotar(jogo, m);
     return fim;
   }
@@ -384,7 +403,7 @@ function comecarCombate(jogo, dados, cena, spec) {
   }
   const grupo = ctx.membros.filter((m) => m.ativo).map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
   const g = efeitosDoGrupo(jogo, dados);
-  const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: g.captura, podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga });
+  const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: meiosDisponiveis(jogo, dados, g.captura), podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga });
   combate.letal = combateLetal(spec, inimigos, g);
   jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, companion: cena.companion, combate, retorno, gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo };
   jogo.estatisticas.lutas++;
@@ -426,7 +445,17 @@ function terminarCombate(jogo, dados) {
     est.pv = x.fora || fim === 'derrota' ? 1 : x.pv;
   }
   const ctx = contextoDoJogo(jogo, dados, cena.alvo);
-  for (const cap of c.capturados) resumo.push(...capturar(ctx, cap.ref || cap, 'cede à captura'));
+  // O meio de maior bônus é o que prende: o Shroud na hora; o selo e a joia levam dias.
+  const meio = c.meiosDeCaptura.slice().sort((a, b) => (b.bonus || 0) - (a.bonus || 0))[0] || null;
+  for (const cap of c.capturados) {
+    const pessoa = cap.ref || cap;
+    const inicio = comecarCaptura(jogo, dados, pessoa, meio, { vencida: true });
+    if (inicio.imediata) resumo.push(...capturar(ctx, pessoa, 'cede à captura', inicio.metodo));
+    else {
+      resumo.push(inicio.mensagem);
+      anotar(jogo, inicio.mensagem);
+    }
+  }
   if (fim === 'vitoria') {
     jogo.estatisticas.vitorias++;
     const vivos = c.combatentes.filter((x) => x.lado === 'grupo' && !x.fora && x.chave);
@@ -550,12 +579,56 @@ export function opcoesDaLoja(jogo, dados, categoria, busca = '') {
 }
 
 export function precoNaLoja(jogo, dados, id, escolha) {
+  const troca = !escolha ? simularTrocaDeBinding(jogo, dados, id) : null;
+  if (troca) return { ...troca.simulacao, troca: { antiga: troca.antiga, reembolso: troca.reembolso } };
   return simularCompra(jogo, dados, id, escolha);
+}
+
+// Uma binding por vez (bindings/regras-gerais.md#uma-binding-por-vez): comprar outra raiz devolve
+// a árvore antiga, expansões a 80%.
+function opcaoDoCatalogo(dados, id) {
+  const cat = id.split('/')[0];
+  return ((dados.categorias[cat] && dados.categorias[cat].opcoes) || []).find((o) => o.id === id) || null;
+}
+
+function arvoreAntiga(jogo, dados, id) {
+  const nova = opcaoDoCatalogo(dados, id);
+  if (!nova || nova.grupoExclusivo !== 'binding-ativa') return [];
+  const out = [];
+  (jogo.build.compras || []).forEach((c, i) => {
+    const op = opcaoDoCatalogo(dados, c.id);
+    if (!op || !op.categoria || op.categoria !== 'bindings' || op.grupo === nova.grupo || op.grupo === 'bindings-regras-gerais') return;
+    out.push({ indice: i, op });
+  });
+  return out;
+}
+
+export function simularTrocaDeBinding(jogo, dados, id) {
+  const antiga = arvoreAntiga(jogo, dados, id);
+  if (!antiga.length) return null;
+  const copia = { ...jogo, build: JSON.parse(JSON.stringify(jogo.build)), entregas: [] };
+  const remover = new Set(antiga.map((x) => x.indice));
+  let pago = 0;
+  const antes = resultadoDaBuild(copia, dados).conferencia.saldoFinal;
+  copia.build.compras = copia.build.compras.filter((_, i) => !remover.has(i));
+  pago = resultadoDaBuild(copia, dados).conferencia.saldoFinal - antes;
+  const reembolso = Math.floor(pago * 0.8);
+  copia.build.ajustes = (copia.build.ajustes || []).concat([{ descricao: 'RPG: troca de binding (20% retido)', valor: -(pago - reembolso) }]);
+  const s = simularCompra(copia, dados, id);
+  return { antiga: antiga.map((x) => x.op.nome), reembolso, simulacao: s, build: copia.build };
 }
 
 export function comprarNaLoja(jogo, dados, id, escolha) {
   exigirContrato(jogo);
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de comprar.');
+  const troca = !escolha ? simularTrocaDeBinding(jogo, dados, id) : null;
+  if (troca) {
+    if (!troca.simulacao.pode) return { ok: false, ...troca.simulacao, troca };
+    jogo.build = troca.build;
+    const r = comprarOpcao(jogo, dados, id);
+    anotar(jogo, 'Troca de binding: ' + troca.antiga.join(', ') + ' volta para a Company (' + troca.reembolso + ' créditos de volta).');
+    return { ...r, troca };
+  }
   const r = comprarOpcao(jogo, dados, id, escolha);
   if (r.ok) {
     const op = Object.values(dados.categorias).flatMap((c) => c.opcoes).find((o) => o.id === id);
@@ -647,6 +720,77 @@ export function recomprarIntensity(jogo, dados, id) {
   const r = recomprarClausula(jogo, dados, id);
   if (r.ok) anotar(jogo, 'Recompra de Intensity: ' + r.nome + ' (' + r.preco + ' créditos).');
   return r;
+}
+
+// ---------------------------------------------------------------------------
+// Bindings fora da luta (vinculos.js) e treino. Vigiar, chantagear, preparar o ritual, amarrar
+// e treinar gastam um período.
+
+function acaoDeBase(jogo) {
+  exigirContractorVivo(jogo);
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes.');
+}
+
+export function tatuarMembro(jogo, dados, chave, atributo) {
+  acaoDeBase(jogo);
+  const r = tatuar(jogo, dados, chave, atributo);
+  if (r.ok) anotar(jogo, 'Uma Mystic Tattoo nova em ' + (membrosDaPartida(jogo, dados).find((m) => m.chave === chave) || {}).nome + '.');
+  return r;
+}
+
+export function vigiarConhecido(jogo, dados, chave) {
+  acaoDeBase(jogo);
+  const r = vigiar(jogo, dados, chave);
+  if (!r.ok) return r;
+  r.mensagens = [r.sucesso ? 'As câmeras do Toolbox pegam ' + r.nome + ' num momento que ninguém devia ver. Registros ativos: ' + r.registros + '.' : r.nome + ' não deu brecha desta vez.'].concat(passarPeriodo(jogo, dados));
+  anotar(jogo, r.mensagens[0]);
+  return r;
+}
+
+export function chantagearConhecido(jogo, dados, chave) {
+  acaoDeBase(jogo);
+  const r = chantagear(jogo, dados, chave);
+  if (!r.ok) return r;
+  const msgs = [];
+  if (!r.cedeu) msgs.push(r.nome + ' não cede. Os registros continuam guardados.');
+  else if (r.capturou) {
+    msgs.push(r.nome + ' cede pela quinta vez e não consegue mais pensar em desafiar ' + (jogo.build.contractor || 'o contractor') + '.');
+    msgs.push(...capturar(contextoDoJogo(jogo, dados), r.pessoa, 'entra em Compliance para sempre', 'imediato'));
+  } else msgs.push(r.nome + ' cede e entra em Compliance (' + r.compliances + ' de 5).');
+  r.mensagens = msgs.concat(passarPeriodo(jogo, dados));
+  anotar(jogo, msgs[0]);
+  return r;
+}
+
+export function prepararORitual(jogo, dados) {
+  acaoDeBase(jogo);
+  const r = prepararRitual(jogo, dados);
+  if (!r.ok) return r;
+  r.mensagens = ['O ritual fica pronto: Ressonância ' + r.ressonancia + ' de ' + r.maximo + '.'].concat(passarPeriodo(jogo, dados));
+  anotar(jogo, r.mensagens[0]);
+  return r;
+}
+
+export function amarrarConhecido(jogo, dados, chave) {
+  acaoDeBase(jogo);
+  const r = amarrar(jogo, dados, chave);
+  if (!r.ok) return r;
+  r.mensagens = ['A Arte da amarração gasta ' + r.custo + ' de Ressonância.']
+    .concat(capturar(contextoDoJogo(jogo, dados), r.pessoa, 'sente a amarração se fechar', 'imediato'), passarPeriodo(jogo, dados));
+  return r;
+}
+
+// Treinar: um período de treino dá experiência a quem luta; em lugar de treino, o dobro.
+export function treinar(jogo, dados) {
+  acaoDeBase(jogo);
+  const ctx = contextoDoJogo(jogo, dados);
+  const lugarDeTreino = (ctx.lugar.tags || []).some((t) => TAGS_DE_TREINO.includes(t));
+  const xp = experienciaDoTreino(ctx.local.dr) * (lugarDeTreino ? 2 : 1);
+  const ativos = ctx.membros.filter((m) => m.ativo);
+  const msgs = ['O séquito treina em ' + ctx.lugar.nome + (lugarDeTreino ? ', um bom lugar para isso' : '') + ': +' + xp + ' de experiência.'];
+  msgs.push(...darExperiencia(jogo, ativos.map((m) => m.chave), xp, Object.fromEntries(ativos.map((m) => [m.chave, m.nome]))));
+  anotar(jogo, msgs[0]);
+  return msgs.concat(passarPeriodo(jogo, dados));
 }
 
 // Open Exploration com Exit Stage Left: o portal abre quando ele quiser.

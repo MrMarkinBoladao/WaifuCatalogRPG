@@ -6,7 +6,7 @@ import { acharNoBanco, chaveDaPessoa, resultadoDaBuild } from './leitura.js';
 import { hashDoTexto } from './sorte.js';
 import {
   atributosDoTier, tierComoNumero, TIER_CONTRACTOR_PADRAO, VARIACAO_PESSOAL, BONUS_POR_NIVEL, MAX_ATIVOS,
-  NIVEL_MAXIMO, experienciaParaSubir, CONTRATO_PADRAO,
+  NIVEL_MAXIMO, experienciaParaSubir, CONTRATO_PADRAO, TIER_DO_REBAIXADO, ATRIBUTOS,
 } from './regras.js';
 
 // Nome e tier do personagem de uma origem como "Mika Exemplo, tier 6".
@@ -163,7 +163,7 @@ export function efeitosDoGrupo(jogo, dados) {
         g.defesas[ef.tag] = Math.max(g.defesas[ef.tag] || 0, Math.min(2, quantidade));
         break;
       case 'captura':
-        g.captura.push({ opcao, nome: ef.nome || nome, bonus: ef.bonus || 0 });
+        g.captura.push({ opcao, nome: ef.nome || nome, bonus: ef.bonus || 0, metodo: ef.metodo || 'imediato' });
         break;
       case 'afinidade':
         g.afinidade += ef.bonus || 0;
@@ -220,19 +220,42 @@ export function estadoDoMembro(jogo, chave) {
 }
 
 // Membros completos, prontos para condição, teste e combate.
+// Tier em jogo: quem o Shroud of Power prendeu sobe (azul vai a 4, cobre sobe 1); quem o Demoted
+// rebaixou fica em tier 4 e volta um tier a cada 2 níveis (3 com No Skill Framework).
+export function tierNoSequito(est, tierNum, nivel, { demoted = false, semBase = false } = {}) {
+  let t = tierNum;
+  if (est.rebaixada && demoted && t > TIER_DO_REBAIXADO) {
+    const passo = semBase ? 3 : 2;
+    t = Math.min(t, TIER_DO_REBAIXADO + Math.floor(((nivel || 1) - 1) / passo));
+  }
+  if (est.vinculo === 'manto') {
+    if (t <= 3) t = 4;
+    else if (t <= 6) t += 1;
+  }
+  return t;
+}
+
 export function membrosDaPartida(jogo, dados) {
   const aCaminho = new Set((jogo.entregas || []).filter((e) => e.tipo === 'pessoa').map((e) => e.chave));
   for (const chave of Object.keys(jogo.ausentes || {})) aCaminho.add(chave); // espíritos (Fatality Defense)
   const pessoas = pessoasDaBuild(jogo.build, dados).filter((p) => !aCaminho.has(p.chave));
   const efeitos = efeitosDaBuild(jogo, dados);
   const tagsDados = (dados.jogo && dados.jogo.tags && dados.jogo.tags.tags) || {};
+  const posse = resultadoDaBuild(jogo, dados).posse || {};
+  const regraDeTier = { demoted: posse['intensity/demoted'] > 0, semBase: posse['intensity/no-skill-framework'] > 0 };
+  const pctTatuagem = Math.max(0, ...efeitos.filter((e) => e.efeito.tipo === 'tatuagem').map((e) => e.efeito.percentual || 0));
   const membros = pessoas.map((p) => {
     const est = estadoDoMembro(jogo, p.chave);
-    let tierNum = tierComoNumero(p.tier);
+    let tierNum = p.ehContractor ? tierComoNumero(p.tier) : tierNoSequito(est, tierComoNumero(p.tier), est.nivel, regraDeTier);
     const pct = { pvMax: 0, ataque: 0, defesa: 0, velocidade: 0, vontade: 0 };
     const bonusTeste = {};
     const acoes = [];
     const fontes = []; // texto: o que muda neste membro
+    if (!p.ehContractor && tierNum !== tierComoNumero(p.tier)) fontes.push(est.vinculo === 'manto' && tierNum > tierComoNumero(p.tier) ? 'Shroud of Power: tier ' + tierNum : 'Demoted: tier ' + tierNum + ' até voltar pelo treino');
+    if (pctTatuagem && (est.tatuagens || []).length) {
+      for (const a of est.tatuagens) pct[a] = (pct[a] || 0) + pctTatuagem;
+      fontes.push('Tatuagens: ' + est.tatuagens.map((a) => '+' + pctTatuagem + '% ' + (ATRIBUTOS[a] || a).toLowerCase()).join(', '));
+    }
     let regeneracao = 0;
     let recarga = 0;
     for (const { nome, efeito: ef } of efeitos) {

@@ -5,10 +5,12 @@ import {
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
-  abrirPortalAgora,
+  abrirPortalAgora, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar,
 } from './jogo.js';
+import { resumoDosVinculos } from './vinculos.js';
+import { mundoEhDaObra } from './leitura.js';
 import { resumoDoContrato, opcoesDevolviveis, devolucaoDePessoa } from './contrato.js';
-import { CHANCE_DE_MORTE } from './regras.js';
+import { CHANCE_DE_MORTE, custoDaAmarracao, COMPLIANCES_PARA_CAPTURA } from './regras.js';
 import { listarPartidas, gravarPartida, abrirPartidaGuardada, apagarPartida, ultimaPartida, codigoDaPartida, lerCodigoDaPartida, pareceCodigoDaPartida } from './gravacao.js';
 import { escolhasDaCena, contextoDoJogo } from './situacoes.js';
 import { acoesDoAtor, atorAtual, chanceDeCapturaDe, ESTADOS_DE_COMBATE } from './combate.js';
@@ -235,6 +237,15 @@ export function iniciarInterface(doc, dados) {
     x += '<div class="cartao"><div class="rotulo-historia">Você está em</div><h2>' + esc(b.lugar.nome) + '</h2><p class="sub">' + esc(b.lugar.descricao) + '</p>' +
       '<p class="apagado">Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '. Explorar e ir a outro lugar gastam um período; depois da noite vem um dia novo.</p>' +
       '<div class="acoes-base">' + (b.morte.rip ? '' : '<button class="' + (h && h.podeSeguir ? '' : 'principal') + '" data-acao="explorar">Explorar ' + esc(b.lugar.nome) + '</button>') + '<button data-acao="descansar">' + (b.morte.rip ? 'Esperar até amanhã' : 'Dormir até amanhã') + '</button></div>';
+    const vin = resumoDosVinculos(ui.jogo, dados);
+    if (!b.morte.rip) {
+      x += '<div class="acoes-base" style="margin-top:8px"><button data-acao="treinar">Treinar</button>' + (vin.recursos.ressonancia ? '<button data-acao="ritual">Preparar o ritual</button>' : '') + '</div>';
+    }
+    const recursos = [];
+    if (vin.joias != null) recursos.push('Joias: ' + vin.joias + '/' + vin.joiasMax);
+    if (vin.ressonancia != null) recursos.push('Ressonância: ' + vin.ressonancia + '/' + vin.recursos.ressonancia.maximo);
+    if (vin.emAndamento.length) recursos.push('Capturas em andamento: ' + vin.emAndamento.map((y) => y.nome + ' (dia ' + y.dia + ')').join(', '));
+    if (recursos.length) x += '<p class="apagado" style="margin-top:8px">' + recursos.map(esc).join(' · ') + '</p>';
     if (b.progressoPortal != null) x += '<p class="apagado" style="margin-top:10px">' + (b.grupo.viagem.includes('portal') ? 'Exit Stage Left' : 'Barra para um mundo novo') + ': ' + b.progressoPortal + '/' + PROGRESSO_DO_PORTAL + '</p><div class="barra xp"><i style="width:' + Math.round((b.progressoPortal / PROGRESSO_DO_PORTAL) * 100) + '%"></i></div>';
     if (b.portalAVontade && !b.portal) x += '<button class="largo" style="margin-top:10px" data-acao="abrir-portal">Abrir o portal (Open Exploration)</button>';
     x += '</div>';
@@ -368,6 +379,11 @@ export function iniciarInterface(doc, dados) {
       if (m.tags.length) h += '<div style="margin-top:8px">' + chipsDeTags(m.tags, dados) + '</div>';
       if (m.acoes.length) h += '<div class="apagado" style="margin-top:6px">Habilidades: ' + m.acoes.map((a) => esc(acoes[a] ? acoes[a].nome : a)).join(', ') + '</div>';
       if (m.fontes.length) h += '<div class="apagado">' + m.fontes.map(esc).join(' · ') + '</div>';
+      const tat = resumoDosVinculos(ui.jogo, dados).recursos.tatuagem;
+      const feitas = ((ui.jogo.membros[m.chave] || {}).tatuagens || []).length;
+      if (tat && feitas < tat.vagas && !b.morte.rip) {
+        h += '<div class="linha" style="margin-top:8px"><select id="tat-' + esc(m.chave) + '">' + Object.entries(ATRIBUTOS).map(([k, n]) => '<option value="' + k + '">' + esc(n) + ' +' + tat.percentual + '%</option>').join('') + '</select><button class="pequeno" data-acao="tatuar" data-id="' + esc(m.chave) + '">Tatuar (' + (tat.vagas - feitas) + ')</button></div>';
+      }
       if (!m.ehContractor) {
         const dv = m.entrada === 'compra' ? devolucaoDePessoa(ui.jogo, dados, m.chave) : null;
         h += '<div class="linha" style="margin-top:8px"><button class="pequeno perigo" data-acao="vender" data-id="' + esc(m.chave) + '">Vender para a Company</button>' +
@@ -382,7 +398,9 @@ export function iniciarInterface(doc, dados) {
     h += '<h2>Proteções</h2><div class="cartao fino">';
     const defs = Object.entries(g.defesas);
     h += defs.length ? defs.map(([s, n]) => '<span class="chip ' + (n >= 2 ? 'bom' : '') + '">' + esc(t[s] ? t[s].nome : s) + ' · ' + (n >= 2 ? 'imune' : 'resiste') + '</span>').join(' ') : '<span class="apagado">Nenhuma Defense.</span>';
-    h += '<div class="apagado" style="margin-top:8px">Captura em combate: ' + (g.captura.length ? g.captura.map((c) => esc(c.nome)).join(', ') : 'nenhum meio (só por afinidade)') + '</div></div>';
+    const vinG = resumoDosVinculos(ui.jogo, dados).recursos;
+    const fora = [vinG.chantagem ? 'chantagem (Tormentor’s Toolbox)' : '', vinG.ressonancia ? 'amarração (Tantric Arts)' : ''].filter(Boolean);
+    h += '<div class="apagado" style="margin-top:8px">Captura em combate: ' + (g.captura.length ? g.captura.map((c) => esc(c.nome) + (c.metodo === 'selo' ? ' (72 horas)' : c.metodo === 'joia' ? ' (3 dias)' : '')).join(', ') : 'nenhum meio') + (fora.length ? '. Fora da luta: ' + fora.join(', ') + ', em Conhecidos' : '') + '. A confissão (afinidade 100) sempre captura.</div></div>';
     h += '<h2>A build no jogo</h2><div class="cartao fino lista-opcoes">';
     const r = contextoDoJogo(ui.jogo, dados).r;
     const mapa = dados.jogo.efeitos.opcoes;
@@ -394,10 +412,30 @@ export function iniciarInterface(doc, dados) {
       h += '<div class="item"><b>' + esc(op ? op.nome : id) + '</b>' + (q > 1 ? ' x' + q : '') + '<div class="' + (def && def.descricao ? 'sub' : 'apagado') + '">' + esc(def && def.descricao ? def.descricao : 'Sem efeito de jogo ainda; vale para as situações.') + '</div></div>';
     }
     h += '</div>';
+    const vin = resumoDosVinculos(ui.jogo, dados);
+    if (vin.emAndamento.length) {
+      h += '<h2>Capturas em andamento</h2>';
+      for (const x of vin.emAndamento) h += '<div class="cartao fino"><b>' + esc(x.nome) + '</b> <span class="chip">' + (x.metodo === 'joia' ? 'joia' : 'selo') + '</span><div class="apagado">' + esc(x.obra) + ' · completa no dia ' + x.dia + '.</div></div>';
+    }
     const rels = Object.values(ui.jogo.relacoes).filter((x) => !x.capturada).sort((a, b) => b.afinidade - a.afinidade);
     if (rels.length) {
       h += '<h2>Conhecidos</h2>';
-      for (const x of rels.slice(0, 30)) h += '<div class="cartao fino"><div class="linha entre"><span>' + esc(x.nome) + ' <span class="chip tier">T' + esc(x.tier) + '</span></span><span class="apagado">' + esc(x.obra) + '</span></div><div class="barra afinidade" style="margin-top:6px"><i style="width:' + x.afinidade + '%"></i></div><div class="apagado">Afinidade ' + x.afinidade + '/100 · ' + x.encontros + ' encontro(s)</div></div>';
+      const mundo = b.local.mundo;
+      for (const x of rels.slice(0, 30)) {
+        const chave = Object.keys(ui.jogo.relacoes).find((k) => ui.jogo.relacoes[k] === x);
+        const aqui = mundoEhDaObra(dados, mundo, x.obra) && !b.morte.rip;
+        let acoesDoConhecido = '';
+        if (aqui && vin.recursos.chantagem) {
+          acoesDoConhecido += '<button class="pequeno" data-acao="vigiar" data-id="' + esc(chave) + '">Vigiar (' + (vin.registros[chave] || 0) + ' registros)</button>' +
+            '<button class="pequeno" data-acao="chantagear" data-id="' + esc(chave) + '">Chantagear (' + (vin.compliances[chave] || 0) + '/' + COMPLIANCES_PARA_CAPTURA + ')</button>';
+        }
+        if (aqui && vin.recursos.ressonancia) {
+          const custo = custoDaAmarracao(x.tier);
+          acoesDoConhecido += '<button class="pequeno" data-acao="amarrar" data-id="' + esc(chave) + '"' + (vin.ressonancia >= custo ? '' : ' disabled') + '>Amarração (' + custo + ' de Ressonância)</button>';
+        }
+        h += '<div class="cartao fino"><div class="linha entre"><span>' + esc(x.nome) + ' <span class="chip tier">T' + esc(x.tier) + '</span></span><span class="apagado">' + esc(x.obra) + '</span></div><div class="barra afinidade" style="margin-top:6px"><i style="width:' + x.afinidade + '%"></i></div><div class="apagado">Afinidade ' + x.afinidade + '/100 · ' + x.encontros + ' encontro(s)</div>' +
+          (acoesDoConhecido ? '<div class="linha" style="margin-top:6px;flex-wrap:wrap">' + acoesDoConhecido + '</div>' : '') + '</div>';
+      }
     }
     return h;
   }
@@ -433,6 +471,7 @@ export function iniciarInterface(doc, dados) {
         const s = L.simulacao;
         if (s) {
           h += '<p style="margin-top:8px">' + (s.pode ? 'Custa <span class="preco">' + s.custo + '</span>; sobram ' + s.saldoDepois + '.' : '<span class="erro">' + esc(s.erros.length ? s.erros.join(' ') : 'Créditos insuficientes (faltam ' + -s.saldoDepois + ').') + '</span>') + '</p>';
+          if (s.troca) h += '<p class="apagado">Uma binding por vez: ' + esc(s.troca.antiga.join(', ')) + ' volta para a Company (' + s.troca.reembolso + ' créditos de volta, já na conta acima).</p>';
         }
         h += '<div class="linha" style="margin-top:6px"><button class="pequeno" data-acao="ver-preco" data-id="' + esc(o.id) + '">Ver preço</button><button class="pequeno principal" data-acao="comprar" data-id="' + esc(o.id) + '"' + (s && s.pode ? '' : ' disabled') + '>Comprar</button><button class="pequeno" data-acao="fechar-opcao">Fechar</button></div>';
       } else if (!o.esgotada) {
@@ -806,6 +845,36 @@ export function iniciarInterface(doc, dados) {
       const r = recomprarIntensity(ui.jogo, dados, d.id);
       avisar(r.ok ? 'Recompra feita: ' + r.nome + '.' : r.motivo);
       depoisDaAcao({ topo: false });
+    },
+    tatuar(d) {
+      const sel = doc.getElementById('tat-' + d.id);
+      const r = tatuarMembro(ui.jogo, dados, d.id, sel ? sel.value : 'ataque');
+      avisar(r.ok ? 'Tatuagem feita: +' + r.percentual + '%.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    vigiar(d) {
+      const r = vigiarConhecido(ui.jogo, dados, d.id);
+      avisar(r.ok ? r.mensagens[0] : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    chantagear(d) {
+      const r = chantagearConhecido(ui.jogo, dados, d.id);
+      avisar(r.ok ? r.mensagens.slice(0, 2).join(' ') : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    amarrar(d) {
+      const r = amarrarConhecido(ui.jogo, dados, d.id);
+      avisar(r.ok ? r.mensagens.slice(0, 2).join(' ') : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    ritual() {
+      const r = prepararORitual(ui.jogo, dados);
+      ui.msgsBase = r.ok ? r.mensagens : [r.motivo];
+      depoisDaAcao();
+    },
+    treinar() {
+      ui.msgsBase = treinar(ui.jogo, dados);
+      depoisDaAcao();
     },
     ressuscitar(d) {
       const p = resumoDaBase(ui.jogo, dados).morte.rip.ressuscitadores.find((x) => x.nome === d.nome);
