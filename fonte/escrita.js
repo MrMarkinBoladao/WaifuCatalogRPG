@@ -3,6 +3,13 @@
 // entende, e o motor do Builder faz a conta (docs/design.md#princípios).
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { resultadoDaBuild, chaveDaPessoa, acharNoBanco } from './leitura.js';
+import { efeitosDoGrupo } from './grupo.js';
+import { vinculoAoMenos } from './regras.js';
+
+// Only Followers (e as cláusulas mais restritas): todo subject entra como follower.
+export function papelDeEntrada(jogo, dados, papel = 'companion') {
+  return vinculoAoMenos(efeitosDoGrupo(jogo, dados).contrato, 'followers') ? 'follower' : papel;
+}
 
 export const PREFIXO_AJUSTE = 'RPG: ';
 
@@ -45,7 +52,7 @@ export function registrarCaptura(jogo, dados, { nome, obra, tier, papel = 'compa
   const b = acharNoBanco(dados, nome, obra);
   const t = tier != null && tier !== '' ? tier : b ? b.tier : 1;
   const antes = saldo(jogo, dados);
-  jogo.build.companions.push({ nome, obra: obra || (b ? b.obra : ''), tier: t, entrada: 'captura', papel, estado: 'no séquito' });
+  jogo.build.companions.push({ nome, obra: obra || (b ? b.obra : ''), tier: t, entrada: 'captura', papel: papelDeEntrada(jogo, dados, papel), estado: 'no séquito' });
   const ganho = saldo(jogo, dados) - antes;
   const chave = chaveDaPessoa(nome, obra);
   if (jogo.relacoes[chave]) jogo.relacoes[chave].capturada = true;
@@ -106,20 +113,29 @@ export function comprarOpcao(jogo, dados, id, escolha) {
   return { ok: true, ...s };
 }
 
-// Compra de uma pessoa do banco pelo preço do tier.
-export function simularCompraDePessoa(jogo, dados, { nome, obra, tier }) {
-  if (estaNaBuild(jogo, nome, obra)) return { pode: false, erros: [nome + ' já está na build.'], custo: 0 };
-  const antes = resultadoDaBuild(jogo, dados).conferencia.saldoFinal;
-  const copia = { build: JSON.parse(JSON.stringify(jogo.build)) };
-  copia.build.companions.push({ nome, obra, tier, entrada: 'compra', papel: 'companion', estado: 'no séquito' });
-  const depois = resultadoDaBuild(copia, dados).conferencia.saldoFinal;
-  const custo = antes - depois;
-  return { pode: depois >= 0, erros: depois >= 0 ? [] : ['Créditos insuficientes.'], custo, saldoDepois: depois };
+// Compra de uma pessoa do banco pelo preço do tier. Com Yeet, a linha leva o perk de compra
+// (o motor do Builder dá o desconto) e a pessoa chega solta no mundo (contrato.js).
+function linhaDaPessoaComprada(jogo, dados, { nome, obra, tier }, yeet) {
+  const l = { nome, obra, tier, entrada: 'compra', papel: papelDeEntrada(jogo, dados), estado: 'no séquito' };
+  if (yeet) l.perk = 'yeet';
+  return l;
 }
 
-export function comprarPessoa(jogo, dados, pessoa) {
-  const s = simularCompraDePessoa(jogo, dados, pessoa);
+export function simularCompraDePessoa(jogo, dados, pessoa, { yeet = false } = {}) {
+  if (estaNaBuild(jogo, pessoa.nome, pessoa.obra)) return { pode: false, erros: [pessoa.nome + ' já está na build.'], custo: 0 };
+  const r = resultadoDaBuild(jogo, dados);
+  if (r.conferencia.divida) return { pode: false, erros: ['Com dívida, a Company não vende nada.'], custo: 0 };
+  const antes = r.conferencia.saldoFinal;
+  const copia = { build: JSON.parse(JSON.stringify(jogo.build)) };
+  copia.build.companions.push(linhaDaPessoaComprada(jogo, dados, pessoa, yeet));
+  const depois = resultadoDaBuild(copia, dados).conferencia.saldoFinal;
+  const custo = antes - depois;
+  return { pode: depois >= 0, erros: depois >= 0 ? [] : ['Créditos insuficientes.'], custo, saldoDepois: depois, yeet };
+}
+
+export function comprarPessoa(jogo, dados, pessoa, { yeet = false } = {}) {
+  const s = simularCompraDePessoa(jogo, dados, pessoa, { yeet });
   if (!s.pode) return { ok: false, ...s };
-  jogo.build.companions.push({ nome: pessoa.nome, obra: pessoa.obra, tier: pessoa.tier, entrada: 'compra', papel: 'companion', estado: 'no séquito' });
-  return { ok: true, ...s };
+  jogo.build.companions.push(linhaDaPessoaComprada(jogo, dados, pessoa, yeet));
+  return { ok: true, ...s, chave: chaveDaPessoa(pessoa.nome, pessoa.obra) };
 }

@@ -54,6 +54,23 @@ Toda opção da build vale para as **condições** das situações, tenha ou nã
 | `exploracao` | `portal` (%), `alvos` (%) | A barra do Exit Stage Left enche mais rápido; situações com alvo do banco aparecem mais. |
 | `viagem` | `modo`: `portal`, `voltar`, `escolher7` | Exit Stage Left, We Will Meet Again e Pursued by a Bear. |
 | `missao` | `percentual` | Recompensa das missões oferecidas sobe essa porcentagem. |
+| `clausula` | `chave`, `valor` | Só em opções de Intensity: liga uma cláusula do contrato (lista abaixo). |
+
+### Cláusulas do contrato (`clausula`)
+
+As opções de Intensity mudam regras, não números de um membro. Cada uma marca uma cláusula, e o módulo que cuida da regra lê a cláusula (`efeitosDoGrupo(...).contrato`). Valores aceitos em `CHAVES_DE_CLAUSULA` (`fonte/regras.js`); o padrão de cada uma, em `CONTRATO_PADRAO`. Como o jogo aplica cada cláusula está em [`design.md`](design.md#o-contrato).
+
+| Chave | Valores | Opções |
+|---|---|---|
+| `entrega` | `0`, `1`, `7` (dias) | Neither Rain, nor Sleet, nor Snow (1), Snail Mail (7) |
+| `entregaDePessoa` | `normal`, `yeet` | Snail Mail, Submissive and Yeetable |
+| `exploracao` | `aberta`, `adiada`, `limitada` | Open Exploration, Limited Exploration (Delayed é o padrão) |
+| `vinculo` | `padrao`, `followers`, `sem-lealdade`, `sem-binding` | Only Followers, No Loyalty, No Bindings (cada uma inclui a anterior) |
+| `defesas` | `padrao`, `resistencia`, `nenhuma` | Resistance Only, No Defenses |
+| `temposInteressantes` | `true` | Interesting Times |
+| `dinheiroManda` | `true` | Cash Still Rules |
+| `jurosSemIsencao` | `true` | Interest Enforced |
+| `dialogo` | `true` | Dialogue Randomizer |
 
 ### Como mapear uma opção nova
 

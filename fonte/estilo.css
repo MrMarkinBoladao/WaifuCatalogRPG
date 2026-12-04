@@ -132,7 +132,7 @@ button.largo { width: 100%; }
 .log div + div { margin-top: 2px; }
 
 /* Formulários */
-textarea, input[type="text"], input[type="search"], select { width: 100%; font: 15px/1.4 var(--ui); color: var(--texto); background: var(--fundo-2); border: 1px solid var(--borda); border-radius: 10px; padding: 10px; }
+textarea, input[type="text"], input[type="search"], input[type="number"], select { width: 100%; font: 15px/1.4 var(--ui); color: var(--texto); background: var(--fundo-2); border: 1px solid var(--borda); border-radius: 10px; padding: 10px; }
 textarea { min-height: 150px; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 13px; }
 label.rotulo { display: block; font-size: .85rem; color: var(--texto-2); margin: 10px 0 4px; }
 

@@ -48,7 +48,7 @@ export function atualizarOfertas(ctx, bonusPct, { forcar = false } = {}) {
   const ativos = new Set((jogo.missoes || []).filter((m) => m.situacao === 'andamento').map((m) => m.modelo));
   const temGrand = (jogo.missoes || []).some((m) => m.situacao === 'andamento' && m.escopo === 'grand');
   const elegiveis = modelos(ctx.dados).filter((m) => {
-    if (ativos.has(m.id)) return false;
+    if (ativos.has(m.id) || m.obrigatoria) return false;
     if (m.escopo === 'grand' && temGrand) return false;
     if (m.unica && (jogo.missoes || []).some((x) => x.modelo === m.id && x.situacao === 'concluida')) return false;
     return avaliarCondicao(m.quando, ctx);

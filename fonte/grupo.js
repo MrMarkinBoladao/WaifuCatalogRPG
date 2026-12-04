@@ -6,7 +6,7 @@ import { acharNoBanco, chaveDaPessoa, resultadoDaBuild } from './leitura.js';
 import { hashDoTexto } from './sorte.js';
 import {
   atributosDoTier, tierComoNumero, TIER_CONTRACTOR_PADRAO, VARIACAO_PESSOAL, BONUS_POR_NIVEL, MAX_ATIVOS,
-  NIVEL_MAXIMO, experienciaParaSubir,
+  NIVEL_MAXIMO, experienciaParaSubir, CONTRATO_PADRAO,
 } from './regras.js';
 
 // Nome e tier do personagem de uma origem como "Mika Exemplo, tier 6".
@@ -75,6 +75,7 @@ export function pessoasDaBuild(build, dados) {
       obra: c.obra || (b ? b.obra : ''),
       tier: c.tier == null || c.tier === '' ? (b ? b.tier : 1) : c.tier,
       papel: c.papel || 'companion',
+      entrada: c.entrada || '',
       ehContractor: false,
       tags: aplicarManuais(c.nome, b ? b.tags : []),
     });
@@ -99,15 +100,25 @@ function talentosCompartilhados(build, dados) {
 }
 
 // Todos os efeitos de jogo das opções que a build tem: [{ opcao, nome, quantidade, efeito }].
+//   Compra que ainda não chegou (Delivery Speed) não conta; cláusula recomprada (Intensity Buybacks)
+//   deixa de valer; com dívida, a Company desliga Bindings, Lures e Other Controls
+//   (servicos-e-missoes.md#dívida).
+export const CATEGORIAS_DESLIGADAS_NA_DIVIDA = ['bindings', 'lures', 'outros-controles'];
 export function efeitosDaBuild(jogo, dados) {
   const r = resultadoDaBuild(jogo, dados);
   const mapa = (dados.jogo && dados.jogo.efeitos && dados.jogo.efeitos.opcoes) || {};
   const compartilhados = talentosCompartilhados(jogo.build, dados);
   const porCategoria = (dados.jogo && dados.jogo.efeitos && dados.jogo.efeitos.categorias) || {};
+  const recompradas = new Set((jogo.contrato && jogo.contrato.recompras) || []);
+  const pendentes = {};
+  for (const e of jogo.entregas || []) if (e.tipo === 'opcao') pendentes[e.id] = (pendentes[e.id] || 0) + 1;
+  const divida = !!r.conferencia.divida;
   const out = [];
-  for (const [id, q] of Object.entries(r.posse || {})) {
+  for (const [id, total] of Object.entries(r.posse || {})) {
     const def = mapa[id] || porCategoria[id.split('/')[0]];
-    if (!(q > 0) || !def) continue;
+    const q = total - (pendentes[id] || 0);
+    if (!(q > 0) || !def || recompradas.has(id)) continue;
+    if (divida && CATEGORIAS_DESLIGADAS_NA_DIVIDA.includes(id.split('/')[0])) continue;
     const op = lerOpcao(dados, id);
     for (const ef of def.efeitos || []) {
       let alcance = ef.alcance || 'sequito';
@@ -143,6 +154,7 @@ export function efeitosDoGrupo(jogo, dados) {
     missao: 0,
     fuga: 0,
     afinidadeDerrota: 0,
+    contrato: { ...CONTRATO_PADRAO },
     lista,
   };
   for (const { opcao, nome, quantidade, efeito: ef } of lista) {
@@ -175,11 +187,20 @@ export function efeitosDoGrupo(jogo, dados) {
       case 'derrota':
         g.afinidadeDerrota += ef.afinidade || 0;
         break;
+      case 'clausula':
+        g.contrato[ef.chave] = ef.valor;
+        break;
       default:
         break;
     }
   }
   g.viagem = [...g.viagem];
+  // Defenses (negociacoes-intensity.md#defenses): Resistance Only deixa só a resistência;
+  // No Defenses desliga todas.
+  if (g.contrato.defesas === 'nenhuma') g.defesas = {};
+  else if (g.contrato.defesas === 'resistencia') for (const k of Object.keys(g.defesas)) g.defesas[k] = 1;
+  // No Bindings: só sobram os meios que não são binding (Other Controls, Heritage).
+  if (g.contrato.vinculo === 'sem-binding') g.captura = g.captura.filter((c) => !c.opcao.startsWith('bindings/'));
   return g;
 }
 
@@ -200,7 +221,8 @@ export function estadoDoMembro(jogo, chave) {
 
 // Membros completos, prontos para condição, teste e combate.
 export function membrosDaPartida(jogo, dados) {
-  const pessoas = pessoasDaBuild(jogo.build, dados);
+  const aCaminho = new Set((jogo.entregas || []).filter((e) => e.tipo === 'pessoa').map((e) => e.chave));
+  const pessoas = pessoasDaBuild(jogo.build, dados).filter((p) => !aCaminho.has(p.chave));
   const efeitos = efeitosDaBuild(jogo, dados);
   const tagsDados = (dados.jogo && dados.jogo.tags && dados.jogo.tags.tags) || {};
   const membros = pessoas.map((p) => {

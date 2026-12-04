@@ -1,11 +1,11 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.3.0';
+export const VERSAO_JOGO = '0.4.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
 export const TIER_CONTRACTOR_PADRAO = 2;
-export const VERSAO_DO_FORMATO = 2; // 2: lugares, períodos, flags e campanhas por mundo
+export const VERSAO_DO_FORMATO = 3; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas
 
 // O dia tem três períodos. Explorar, seguir a história e ir a outro lugar gastam um período;
 // depois da noite, vem um dia novo.
@@ -95,3 +95,63 @@ export function chanceDeCaptura({ bonusDoMeio, pvAtual, pvMax, tierAlvo, tierCon
 // Missões: teto de recompensa por escopo (o documento dá esses tetos como diretriz).
 export const TETO_DE_MISSAO = { quick: 100, standard: 500, grand: Infinity };
 export const ESCOPOS = ['quick', 'standard', 'grand'];
+
+// ---------------------------------------------------------------------------
+// O contrato (docs/design.md#o-contrato): cláusulas de Intensity que mudam o jogo e os serviços
+// da Company. As cláusulas vêm do efeito `clausula` das opções de Intensity (dados/efeitos/opcoes.json).
+
+export const CONTRATO_PADRAO = {
+  entrega: 0, // dias até a compra chegar: Same-Day 0, Neither Rain 1, Snail Mail 7
+  entregaDePessoa: 'normal', // 'yeet': subject comprado chega solto no mundo (Snail Mail sem Dominion, Submissive and Yeetable)
+  exploracao: 'adiada', // 'aberta' (Open), 'adiada' (Delayed), 'limitada' (Limited)
+  vinculo: 'padrao', // 'followers' (Only Followers), 'sem-lealdade' (No Loyalty), 'sem-binding' (No Bindings)
+  defesas: 'padrao', // 'resistencia' (Resistance Only), 'nenhuma' (No Defenses)
+  temposInteressantes: false, // Interesting Times: mundo novo tem o maior DR já visitado
+  dinheiroManda: false, // Cash Still Rules: o budget inicial gasto vira empréstimo, juros de 20%
+  jurosSemIsencao: false, // Interest Enforced
+  dialogo: false, // Dialogue Randomizer
+};
+export const CHAVES_DE_CLAUSULA = {
+  entrega: [0, 1, 7],
+  entregaDePessoa: ['normal', 'yeet'],
+  exploracao: ['aberta', 'adiada', 'limitada'],
+  vinculo: ['padrao', 'followers', 'sem-lealdade', 'sem-binding'],
+  defesas: ['padrao', 'resistencia', 'nenhuma'],
+  temposInteressantes: [true, false],
+  dinheiroManda: [true, false],
+  jurosSemIsencao: [true, false],
+  dialogo: [true, false],
+};
+// Cada nível de General Binding Rules inclui o anterior.
+export function vinculoAoMenos(contrato, nivel) {
+  const ordem = CHAVES_DE_CLAUSULA.vinculo;
+  return ordem.indexOf(contrato.vinculo) >= ordem.indexOf(nivel);
+}
+
+// Empréstimo (servicos-e-missoes.md#empréstimo): juros a cada 30 dias, aviso 7 dias antes.
+export const JUROS_DO_EMPRESTIMO = 0.125;
+export const JUROS_COM_DINHEIRO_MANDA = 0.2;
+export const PERIODO_DE_JUROS = 30;
+export const AVISO_DE_JUROS = 7;
+// Castigo da missão obrigatória da dívida que falha: o documento não dá o valor; o RPG usa 10%
+// da dívida, no mínimo 10 créditos.
+export const CASTIGO_DA_OBRIGATORIA = 0.1;
+export const CASTIGO_MINIMO = 10;
+
+// Devolução (servicos-e-missoes.md#reembolso-e-devolução).
+export const CATEGORIAS_DEVOLVIVEIS = ['bindings', 'lures', 'outros-controles', 'sanctuaries-e-strongholds', 'talents', 'defenses', 'outros-perks'];
+export const TAXA_DE_DEVOLUCAO = 0.8;
+export const PRAZO_DE_DEVOLUCAO_CHEIA = 14; // dias (336 horas)
+
+// Recompra de Intensity (negociacoes-intensity.md#intensity-buybacks): depois de 180 dias,
+// 500 créditos por ponto, mais 500 por ponto já recomprado.
+export const DIAS_PARA_RECOMPRA = 180;
+export const PRECO_DO_PONTO_DE_RECOMPRA = 500;
+export function precoDaRecompra(pontos, jaRecomprados) {
+  let total = 0;
+  for (let i = 1; i <= pontos; i++) total += PRECO_DO_PONTO_DE_RECOMPRA * (jaRecomprados + i);
+  return total;
+}
+
+// Dialogue Randomizer: castigo nos testes sociais de quem não é do mundo.
+export const CASTIGO_DO_DIALOGO = 2;

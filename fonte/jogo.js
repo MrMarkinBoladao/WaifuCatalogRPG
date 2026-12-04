@@ -13,7 +13,11 @@ import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } fro
 import { resolverInimigos } from './inimigos.js';
 import { venderCompanion, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild } from './escrita.js';
 import { atualizarOfertas, aceitarMissao, abandonarMissao, conferirPrazos, registrarEvento } from './missoes.js';
-import { avancarPortal, viajar, fecharPortal } from './viagem.js';
+import { avancarPortal, viajar, fecharPortal, abrirPortal, barraDoPortalAtiva, progressoDoPortal } from './viagem.js';
+import {
+  estadoDoContrato, aplicarDinheiroManda, diaDoContrato, conferirDivida, castigarObrigatoria, registrarEntrega,
+  buscarEntregasAqui, entregasPendentes, pegarEmprestimo, pagarEmprestimo, devolverOpcao, devolverPessoa, recomprarClausula,
+} from './contrato.js';
 import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
   mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
@@ -92,7 +96,12 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
     diario: [],
     cena: null,
     estatisticas: { lutas: 0, vitorias: 0, derrotas: 0, capturas: 0, situacoes: 0 },
+    contrato: {}, // recompras, juros, Dialogue Randomizer (contrato.js)
+    entregas: [], // compras a caminho (Delivery Speed, Yeet)
+    compradas: {}, // chave da pessoa -> dia da compra (devolução em 14 dias)
   };
+  estadoDoContrato(jogo);
+  aplicarDinheiroManda(jogo, dados);
   const ctx = contextoDoJogo(jogo, dados);
   anotar(jogo, (build.contractor || 'O contractor') + ' começa a jornada em ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.');
   atualizarOfertas(ctx, efeitosDoGrupo(jogo, dados).missao, { forcar: true });
@@ -102,16 +111,21 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
 // Partida gravada por uma versão anterior: põe os campos novos sem perder nada.
 //   formato 1 → 2: flags passam a ser por mundo (as antigas ficam no mundo atual), e o dia ganha
 //   períodos e lugares.
+//   formato 2 → 3: contrato, entregas e compras datadas (Cash Still Rules entra no dia seguinte).
 export function migrarPartida(jogo) {
-  if ((jogo.versaoDoFormato || 1) >= VERSAO_DO_FORMATO) return jogo;
-  const chave = chaveDoMundo(localAtual(jogo.build));
-  const antigas = jogo.flags || {};
-  const soValores = Object.values(antigas).every((v) => typeof v !== 'object');
-  jogo.flags = soValores && Object.keys(antigas).length ? { [chave]: antigas } : soValores ? {} : antigas;
-  jogo.periodo = Math.min(PERIODOS.length - 1, jogo.acoesNoDia || 0);
-  delete jogo.acoesNoDia;
-  jogo.lugares = jogo.lugares || {};
-  jogo.campanhas = jogo.campanhas || {};
+  const versao = jogo.versaoDoFormato || 1;
+  if (versao >= VERSAO_DO_FORMATO) return jogo;
+  if (versao < 2) {
+    const chave = chaveDoMundo(localAtual(jogo.build));
+    const antigas = jogo.flags || {};
+    const soValores = Object.values(antigas).every((v) => typeof v !== 'object');
+    jogo.flags = soValores && Object.keys(antigas).length ? { [chave]: antigas } : soValores ? {} : antigas;
+    jogo.periodo = Math.min(PERIODOS.length - 1, jogo.acoesNoDia || 0);
+    delete jogo.acoesNoDia;
+    jogo.lugares = jogo.lugares || {};
+    jogo.campanhas = jogo.campanhas || {};
+  }
+  estadoDoContrato(jogo);
   jogo.versaoDoFormato = VERSAO_DO_FORMATO;
   return jogo;
 }
@@ -162,16 +176,24 @@ export function resumoDaBase(jogo, dados) {
     membros: ctx.membros,
     grupo: g,
     portal: jogo.portal.aberto,
-    progressoPortal: g.viagem.includes('portal') ? (jogo.portal.progresso || {})[normalizarNome(ctx.local.mundo) + '|' + normalizarNome(ctx.local.condicao || '')] || 0 : null,
+    progressoPortal: barraDoPortalAtiva(jogo, ctx.local, g) ? progressoDoPortal(jogo, ctx.local) : null,
+    portalAVontade: g.contrato.exploracao === 'aberta' && g.viagem.includes('portal'),
+    entregas: entregasPendentes(jogo),
+    devedor: Math.max(0, ctx.r.resumo.saldoDevedor || 0),
     missoesAtivas: jogo.missoes.filter((m) => m.situacao === 'andamento'),
   };
 }
 
 function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
   const msgs = [];
+  aplicarDinheiroManda(jogo, dados);
   for (let i = 0; i < dias; i++) {
     jogo.dia++;
     curarGrupo(jogo, dados, cura);
+    for (const m of diaDoContrato(jogo, dados)) {
+      msgs.push(m);
+      anotar(jogo, m);
+    }
   }
   jogo.periodo = 0;
   if (jogo.portal.aberto && jogo.portal.aberto.motivo === 'portal') {
@@ -181,6 +203,15 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
   for (const m of conferirPrazos(jogo)) {
     msgs.push('Missão falhou no prazo: ' + m.titulo + '.');
     anotar(jogo, 'Missão falhou no prazo: ' + m.titulo + '.');
+    if (m.obrigatoria) {
+      const c = castigarObrigatoria(jogo, dados, m);
+      msgs.push(c);
+      anotar(jogo, c);
+    }
+  }
+  for (const m of conferirDivida(contextoDoJogo(jogo, dados))) {
+    msgs.push(m);
+    anotar(jogo, m);
   }
   atualizarOfertas(contextoDoJogo(jogo, dados), efeitosDoGrupo(jogo, dados).missao);
   return msgs;
@@ -209,7 +240,12 @@ export function irPara(jogo, dados, id) {
   const destino = mudarDeLugar(jogo, dados, id);
   if (!destino) throw new ErroDaPartida('Esse lugar não existe neste mundo.');
   anotar(jogo, 'O grupo vai de ' + atual.nome + ' para ' + destino.nome + '.');
-  return ['O grupo chega a ' + destino.nome + '.'].concat(passarPeriodo(jogo, dados));
+  const msgs = ['O grupo chega a ' + destino.nome + '.'].concat(passarPeriodo(jogo, dados));
+  for (const m of buscarEntregasAqui(jogo, localAtual(jogo.build), destino.id)) {
+    msgs.push(m);
+    anotar(jogo, m);
+  }
+  return msgs;
 }
 
 // Seguir a história: começa o capítulo atual, se ele acontece aqui e agora.
@@ -486,6 +522,8 @@ export function comprarNaLoja(jogo, dados, id, escolha) {
   if (r.ok) {
     const op = Object.values(dados.categorias).flatMap((c) => c.opcoes).find((o) => o.id === id);
     anotar(jogo, 'Compra na Company: ' + (op ? op.nome : id) + (escolha ? ' [' + [].concat(escolha).join(', ') + ']' : '') + ' (' + r.custo + ' créditos).');
+    const e = registrarEntrega(jogo, dados, contextoDoJogo(jogo, dados), { tipo: 'opcao', id, nome: op ? op.nome : id });
+    if (e) r.entrega = e;
   }
   return r;
 }
@@ -508,15 +546,76 @@ export function buscarPessoas(jogo, dados, busca, limite = 30) {
   return out;
 }
 
-export function precoDePessoa(jogo, dados, pessoa) {
-  return simularCompraDePessoa(jogo, dados, pessoa);
+// Com Submissive and Yeetable, toda compra de pessoa usa Yeet.
+export function yeetObrigatorio(jogo, dados) {
+  return efeitosDoGrupo(jogo, dados).contrato.entregaDePessoa === 'yeet';
 }
 
-export function comprarPessoaDoBanco(jogo, dados, pessoa) {
+export function precoDePessoa(jogo, dados, pessoa, { yeet = false } = {}) {
+  return simularCompraDePessoa(jogo, dados, pessoa, { yeet: yeet || yeetObrigatorio(jogo, dados) });
+}
+
+export function comprarPessoaDoBanco(jogo, dados, pessoa, { yeet = false } = {}) {
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de comprar.');
-  const r = comprarPessoa(jogo, dados, pessoa);
-  if (r.ok) anotar(jogo, 'Compra na Company: ' + pessoa.nome + ' (tier ' + pessoa.tier + ', ' + r.custo + ' créditos).');
+  const comYeet = yeet || yeetObrigatorio(jogo, dados);
+  const r = comprarPessoa(jogo, dados, pessoa, { yeet: comYeet });
+  if (r.ok) {
+    anotar(jogo, 'Compra na Company: ' + pessoa.nome + ' (tier ' + pessoa.tier + ', ' + r.custo + ' créditos' + (comYeet ? ', por Yeet' : '') + ').');
+    estadoDoContrato(jogo);
+    jogo.compradas[r.chave] = jogo.dia;
+    const e = registrarEntrega(jogo, dados, contextoDoJogo(jogo, dados), { tipo: 'pessoa', chave: r.chave, nome: pessoa.nome, obra: pessoa.obra, yeet: comYeet });
+    if (e) {
+      r.entrega = e;
+      anotar(jogo, e.lugar ? pessoa.nome + ' vai aparecer em ' + e.nomeDoLugar + ' a partir do dia ' + e.chega + '.' : pessoa.nome + ' chega no dia ' + e.chega + '.');
+    }
+  }
   return r;
+}
+
+// ---------------------------------------------------------------------------
+// Serviços da Company (contrato.js)
+
+export function pedirEmprestimo(jogo, dados, valor) {
+  const r = pegarEmprestimo(jogo, dados, valor);
+  if (r.ok) anotar(jogo, 'Empréstimo da Company: ' + r.valor + ' créditos.');
+  return r;
+}
+
+export function quitarEmprestimo(jogo, dados, valor) {
+  const r = pagarEmprestimo(jogo, dados, valor);
+  if (r.ok) anotar(jogo, 'Pagamento do empréstimo: ' + r.valor + ' créditos.');
+  return r;
+}
+
+export function devolverNaLoja(jogo, dados, indice) {
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de devolver.');
+  const r = devolverOpcao(jogo, dados, indice);
+  if (r.ok) anotar(jogo, 'Devolução à Company: ' + r.nome + ' (' + r.reembolso + ' créditos de volta).');
+  return r;
+}
+
+export function devolverMembro(jogo, dados, chave) {
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de devolver alguém.');
+  const r = devolverPessoa(jogo, dados, chave);
+  if (r.ok) anotar(jogo, 'Devolução à Company: ' + r.nome + ' (' + r.reembolso + ' créditos de volta' + (r.cheio ? ', preço cheio' : '') + ').');
+  return r;
+}
+
+export function recomprarIntensity(jogo, dados, id) {
+  const r = recomprarClausula(jogo, dados, id);
+  if (r.ok) anotar(jogo, 'Recompra de Intensity: ' + r.nome + ' (' + r.preco + ' créditos).');
+  return r;
+}
+
+// Open Exploration com Exit Stage Left: o portal abre quando ele quiser.
+export function abrirPortalAgora(jogo, dados) {
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de abrir o portal.');
+  const g = efeitosDoGrupo(jogo, dados);
+  if (!(g.contrato.exploracao === 'aberta' && g.viagem.includes('portal'))) throw new ErroDaPartida('Só Open Exploration com Exit Stage Left abre o portal à vontade.');
+  if (jogo.portal.aberto) return jogo.portal.aberto;
+  const p = abrirPortal(jogo, contextoDoJogo(jogo, dados), g, 'portal');
+  if (p) anotar(jogo, 'O portal do Exit Stage Left se abre.');
+  return p;
 }
 
 // ---------------------------------------------------------------------------
@@ -534,6 +633,7 @@ export function aceitarOferta(jogo, id) {
 
 export function desistirDaMissao(jogo, id) {
   const m = jogo.missoes.find((x) => x.id === id);
+  if (m && m.obrigatoria) throw new ErroDaPartida('Missão obrigatória da dívida não se abandona.');
   const ok = abandonarMissao(jogo, id);
   if (ok) anotar(jogo, 'Missão abandonada: ' + m.titulo + '.');
   return ok;

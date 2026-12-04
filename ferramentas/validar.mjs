@@ -5,14 +5,14 @@ import { CHAVES_DE_CONDICAO, percorrerCondicao } from '../fonte/condicoes.js';
 import { TIPOS_DE_EFEITO } from '../fonte/situacoes.js';
 import { TIPOS_DE_OBJETIVO } from '../fonte/missoes.js';
 import { MARCADORES, calcularExpressao } from '../fonte/textos.js';
-import { TIPOS_DE_TESTE, ATRIBUTOS, ESCOPOS, PERIODOS } from '../fonte/regras.js';
+import { TIPOS_DE_TESTE, ATRIBUTOS, ESCOPOS, PERIODOS, CHAVES_DE_CLAUSULA } from '../fonte/regras.js';
 import { ESTADOS_DE_COMBATE } from '../fonte/combate.js';
 import { SIGLAS_DE_PODER, indicesDaObra, acharNoBanco } from '../fonte/leitura.js';
 import { lugarCombina } from '../fonte/mundo.js';
 import { normalizarNome, CATEGORIAS_MISSAO } from '../vendor/builder/fonte/motor.js';
 
 const VARS_TESTE = { dr: 5, intensity: 5, dia: 3, tier: 5, 'alvo.tier': 5, nivel: 2 };
-const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 'afinidade', 'acao', 'exploracao', 'viagem', 'descanso', 'missao', 'defesa', 'regeneracao', 'recarga', 'fuga', 'derrota'];
+const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 'afinidade', 'acao', 'exploracao', 'viagem', 'descanso', 'missao', 'defesa', 'regeneracao', 'recarga', 'fuga', 'derrota', 'clausula'];
 const ALCANCES = ['contractor', 'sequito', 'companions', 'talento'];
 const ALVOS_DE_ACAO = ['inimigo', 'inimigos', 'aliado', 'aliados', 'proprio'];
 const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7'];
@@ -384,6 +384,12 @@ export function validar(dados) {
       if (ef.tipo === 'defesa') sigla(onde, ef.tag);
       if (ef.tipo === 'viagem' && !MODOS_DE_VIAGEM.includes(ef.modo)) erros.push(onde + ': modo de viagem desconhecido "' + ef.modo + '".');
       if (ef.alcance === 'talento' && !onde.includes('talents/')) avisos.push(onde + ': alcance "talento" fora de um Talent.');
+      if (ef.tipo === 'clausula') {
+        const vals = CHAVES_DE_CLAUSULA[ef.chave];
+        if (!vals) erros.push(onde + ': cláusula desconhecida "' + ef.chave + '".');
+        else if (!vals.includes(ef.valor)) erros.push(onde + ': valor "' + ef.valor + '" fora da cláusula ' + ef.chave + '.');
+        if (!onde.includes('intensity/')) erros.push(onde + ': cláusula fora de uma opção de Intensity.');
+      }
     }
   };
   for (const [id, def] of Object.entries(efeitos.opcoes)) {

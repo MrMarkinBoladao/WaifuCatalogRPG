@@ -4,14 +4,22 @@ import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
-  exportarBuild, ErroDaPartida,
+  exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
+  abrirPortalAgora,
 } from './jogo.js';
+import { resumoDoContrato, opcoesDevolviveis, devolucaoDePessoa } from './contrato.js';
 import { listarPartidas, gravarPartida, abrirPartidaGuardada, apagarPartida, ultimaPartida, codigoDaPartida, lerCodigoDaPartida, pareceCodigoDaPartida } from './gravacao.js';
 import { escolhasDaCena, contextoDoJogo } from './situacoes.js';
 import { acoesDoAtor, atorAtual, chanceDeCapturaDe, ESTADOS_DE_COMBATE } from './combate.js';
 import { descreverObjetivo } from './missoes.js';
 import { calcular } from '../vendor/builder/fonte/motor.js';
 import { VERSAO_JOGO, ATRIBUTOS, experienciaParaSubir, tierComoTexto, PROGRESSO_DO_PORTAL, NOME_DO_PERIODO } from './regras.js';
+
+const SERVICOS = [
+  ['emprestimo', 'Empréstimo'],
+  ['devolucao', 'Devolver compras'],
+  ['contrato', 'Contrato e Intensity'],
+];
 
 const ABAS = [
   { id: 'jogo', nome: 'Jogo', ico: '✦' },
@@ -200,11 +208,15 @@ export function iniciarInterface(doc, dados) {
     let x = '';
     if (ui.msgsBase.length) x += '<ul class="mudancas avisos-base">' + ui.msgsBase.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
     x += cartaoDaHistoria(h, b);
-    if (b.divida) x += '<p class="erro">A build está com dívida: a Company não vende nada até o saldo voltar a zero.</p>';
+    if (b.divida) x += '<p class="erro">Saldo abaixo de zero: a Company não vende nada e desligou Bindings, Lures e Other Controls até a dívida acabar. Há uma missão obrigatória em Missões.</p>';
+    if (b.entregas.length) {
+      x += '<div class="cartao fino"><div class="rotulo-historia">A caminho</div>' + b.entregas.map((e) => '<p>' + esc(e.texto) + (e.lugar ? (e.chega <= b.dia ? ' espera em <b>' + esc(e.nomeDoLugar) + '</b>' : ' chega por Yeet no dia ' + e.chega + ', em ' + esc(e.nomeDoLugar)) : ' chega no dia ' + e.chega) + '.</p>').join('') + '</div>';
+    }
     x += '<div class="cartao"><div class="rotulo-historia">Você está em</div><h2>' + esc(b.lugar.nome) + '</h2><p class="sub">' + esc(b.lugar.descricao) + '</p>' +
       '<p class="apagado">Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '. Explorar e ir a outro lugar gastam um período; depois da noite vem um dia novo.</p>' +
       '<div class="acoes-base"><button class="' + (h && h.podeSeguir ? '' : 'principal') + '" data-acao="explorar">Explorar ' + esc(b.lugar.nome) + '</button><button data-acao="descansar">Dormir até amanhã</button></div>';
-    if (b.progressoPortal != null) x += '<p class="apagado" style="margin-top:10px">Exit Stage Left: ' + b.progressoPortal + '/' + PROGRESSO_DO_PORTAL + '</p><div class="barra xp"><i style="width:' + Math.round((b.progressoPortal / PROGRESSO_DO_PORTAL) * 100) + '%"></i></div>';
+    if (b.progressoPortal != null) x += '<p class="apagado" style="margin-top:10px">' + (b.grupo.viagem.includes('portal') ? 'Exit Stage Left' : 'Barra para um mundo novo') + ': ' + b.progressoPortal + '/' + PROGRESSO_DO_PORTAL + '</p><div class="barra xp"><i style="width:' + Math.round((b.progressoPortal / PROGRESSO_DO_PORTAL) * 100) + '%"></i></div>';
+    if (b.portalAVontade && !b.portal) x += '<button class="largo" style="margin-top:10px" data-acao="abrir-portal">Abrir o portal (Open Exploration)</button>';
     x += '</div>';
     if (b.portal) {
       x += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho para outro mundo' : 'Um portal se abriu') + '</h3><div class="pilha">' +
@@ -335,7 +347,11 @@ export function iniciarInterface(doc, dados) {
       if (m.tags.length) h += '<div style="margin-top:8px">' + chipsDeTags(m.tags, dados) + '</div>';
       if (m.acoes.length) h += '<div class="apagado" style="margin-top:6px">Habilidades: ' + m.acoes.map((a) => esc(acoes[a] ? acoes[a].nome : a)).join(', ') + '</div>';
       if (m.fontes.length) h += '<div class="apagado">' + m.fontes.map(esc).join(' · ') + '</div>';
-      if (!m.ehContractor) h += '<div style="margin-top:8px"><button class="pequeno perigo" data-acao="vender" data-id="' + esc(m.chave) + '">Vender para a Company</button></div>';
+      if (!m.ehContractor) {
+        const dv = m.entrada === 'compra' ? devolucaoDePessoa(ui.jogo, dados, m.chave) : null;
+        h += '<div class="linha" style="margin-top:8px"><button class="pequeno perigo" data-acao="vender" data-id="' + esc(m.chave) + '">Vender para a Company</button>' +
+          (dv && dv.pode ? '<button class="pequeno" data-acao="devolver-pessoa" data-id="' + esc(m.chave) + '">Devolver (' + dv.reembolso + (dv.cheio ? ', preço cheio' : ', 80%') + ')</button>' : '') + '</div>';
+      }
       h += '</div>';
     }
     const g = b.grupo;
@@ -370,9 +386,13 @@ export function iniciarInterface(doc, dados) {
     const L = ui.loja;
     const b = resumoDaBase(ui.jogo, dados);
     let h = '<h1>Loja da Company</h1><p class="sub">O preço sai do motor do Builder, com descontos e requisitos. Saldo: <span class="creditos">' + b.creditos + '</span></p>';
-    h += '<div class="grade2"><select id="loja-cat">' + categoriasDaLoja(dados).map((c) => '<option value="' + esc(c.id) + '"' + (c.id === L.cat ? ' selected' : '') + '>' + esc(c.titulo) + '</option>').join('') + '<option value="pessoas"' + (L.cat === 'pessoas' ? ' selected' : '') + '>Pessoas</option></select>' +
+    h += '<div class="grade2"><select id="loja-cat">' + categoriasDaLoja(dados).map((c) => '<option value="' + esc(c.id) + '"' + (c.id === L.cat ? ' selected' : '') + '>' + esc(c.titulo) + '</option>').join('') + '<option value="pessoas"' + (L.cat === 'pessoas' ? ' selected' : '') + '>Pessoas</option>' +
+      '<optgroup label="Serviços da Company">' + SERVICOS.map(([id, nome]) => '<option value="' + id + '"' + (L.cat === id ? ' selected' : '') + '>' + nome + '</option>').join('') + '</optgroup></select>' +
       '<input type="search" id="loja-busca" placeholder="Buscar" value="' + esc(L.cat === 'pessoas' ? L.pessoas : L.busca) + '"></div>';
     if (L.cat === 'pessoas') return h + listaDePessoas();
+    if (L.cat === 'emprestimo') return h + telaEmprestimo();
+    if (L.cat === 'devolucao') return h + telaDevolucao();
+    if (L.cat === 'contrato') return h + telaContrato();
     const ops = opcoesDaLoja(ui.jogo, dados, L.cat, L.busca);
     h += '<div class="cartao fino lista-opcoes">';
     if (!ops.length) h += '<p class="apagado">Nada encontrado.</p>';
@@ -401,6 +421,43 @@ export function iniciarInterface(doc, dados) {
     return h;
   }
 
+  function telaEmprestimo() {
+    const c = resumoDoContrato(ui.jogo, dados);
+    const e = c.emprestimo;
+    let h = '<div class="cartao"><h3>Empréstimo</h3><p class="sub">O empréstimo é um saldo à parte, com juros de ' + String(Math.round(e.taxa * 1000) / 10).replace('.', ',') + '% a cada 30 dias. Sem crédito para os juros, eles entram no empréstimo; passando do limite, viram dívida.' + (e.semIsencao ? ' Interest Enforced: os juros vêm todo mês.' : ' Se você pagar do principal no mês o dobro dos juros, o mês sai sem juros.') + '</p>' +
+      '<div class="atributos"><div><b>' + e.devedor + '</b><span>Devedor</span></div><div><b>' + e.limite + '</b><span>Limite</span></div><div><b>' + e.disponivel + '</b><span>Disponível</span></div><div><b>' + (e.devedor ? e.jurosPrevistos : 0) + '</b><span>Juros no dia ' + e.proximaCobranca + '</span></div></div>' +
+      (e.acimaDoTeto ? '<p class="erro">Acima do limite: nada de empréstimo novo até baixar o saldo devedor.</p>' : '') +
+      '<label class="rotulo" for="valor-emprestimo">Valor</label><input type="number" id="valor-emprestimo" min="1" inputmode="numeric" value="' + Math.min(50, e.disponivel || e.devedor || 50) + '">' +
+      '<div class="linha" style="margin-top:8px"><button class="pequeno principal" data-acao="emprestimo"' + (e.disponivel ? '' : ' disabled') + '>Pegar</button><button class="pequeno" data-acao="pagar-emprestimo"' + (e.devedor ? '' : ' disabled') + '>Pagar</button></div></div>';
+    return h;
+  }
+
+  function telaDevolucao() {
+    const lista = opcoesDevolviveis(ui.jogo, dados);
+    let h = '<p class="apagado" style="margin-top:8px">Bindings, Lures, Other Controls, Sanctuaries, Talents, Defenses e Other Perks voltam por 80% do que foi pago. Origem e Heritage não têm reembolso. Pessoas compradas se devolvem pelo Séquito.</p><div class="cartao fino lista-opcoes">';
+    if (!lista.length) h += '<p class="apagado">Nada para devolver.</p>';
+    for (const o of lista) {
+      h += '<div class="item"><div class="linha entre"><b>' + esc(o.nome) + '</b><span class="preco">' + (o.motivo ? '—' : o.reembolso) + '</span></div>' + (o.escolha ? '<div class="apagado">' + esc(o.escolha) + '</div>' : '') +
+        (o.motivo ? '<div class="apagado">' + esc(o.motivo) + '</div>' : '<div class="apagado">Pago ' + o.pago + '; volta ' + o.reembolso + '.</div><button class="pequeno" style="margin-top:6px" data-acao="devolver-opcao" data-i="' + o.indice + '">Devolver</button>') + '</div>';
+    }
+    return h + '</div>';
+  }
+
+  function telaContrato() {
+    const c = resumoDoContrato(ui.jogo, dados);
+    let h = '<div class="cartao"><h3>O que o contrato muda no jogo</h3>';
+    h += c.clausulas.length ? c.clausulas.map((x) => '<p><b>' + esc(x.nome) + '.</b> ' + esc(x.descricao) + '</p>').join('') : '<p class="apagado">Nenhuma cláusula de Intensity com efeito no jogo.</p>';
+    if (c.recompradas.length) h += '<p class="apagado">Recompradas: ' + c.recompradas.map(esc).join(', ') + '.</p>';
+    h += '</div><div class="cartao"><h3>Recompra de Intensity</h3><p class="sub">Depois de 180 dias de contrato, cada ponto de Intensity se desfaz por 500 créditos, mais 500 por ponto já recomprado. Os valores de captura e venda não mudam.</p>';
+    if (c.diasParaRecompra > 0) h += '<p class="apagado">Abre em ' + c.diasParaRecompra + ' dia(s).</p>';
+    for (const r of c.recompras) {
+      h += '<div class="linha entre" style="margin-top:6px"><span>' + esc(r.nome) + ' <span class="chip">+' + r.pontos + '</span></span>' + (r.liberada ? '<button class="pequeno" data-acao="recomprar" data-id="' + esc(r.id) + '">' + r.preco + '</button>' : '<span class="preco">' + r.preco + '</span>') + '</div>';
+    }
+    if (!c.recompras.length) h += '<p class="apagado">Nenhuma cláusula com efeito no jogo para recomprar.</p>';
+    h += '<p class="apagado" style="margin-top:8px">As cláusulas que só mudam o que a loja vende (como Twilight Zone) ficam na build e continuam valendo.</p>';
+    return h + '</div>';
+  }
+
   function listaDePessoas() {
     const L = ui.loja;
     const lista = buscarPessoas(ui.jogo, dados, L.pessoas);
@@ -412,8 +469,10 @@ export function iniciarInterface(doc, dados) {
       if (p.naBuild) h += '<div class="apagado">Já está na build.</div>';
       else if (sel) {
         const s = L.pessoaSel.sim;
-        h += '<p>' + (s.pode ? 'Custa <span class="preco">' + s.custo + '</span>; sobram ' + s.saldoDepois + '.' : '<span class="erro">' + esc(s.erros.join(' ')) + '</span>') + '</p>' +
-          '<div class="linha"><button class="pequeno principal" data-acao="comprar-pessoa" data-i="' + i + '"' + (s.pode ? '' : ' disabled') + '>Comprar</button></div>';
+        const y = L.pessoaSel.simYeet;
+        h += '<p>' + (s.pode ? 'Custa <span class="preco">' + s.custo + '</span>; sobram ' + s.saldoDepois + '.' : '<span class="erro">' + esc(s.erros.join(' ')) + '</span>') + (s.yeet ? ' <span class="apagado">Por Yeet: chega solta em algum lugar deste mundo, e é preciso ir buscar.</span>' : '') + '</p>' +
+          '<div class="linha"><button class="pequeno principal" data-acao="comprar-pessoa" data-i="' + i + '"' + (s.pode ? '' : ' disabled') + '>Comprar</button>' +
+          (y ? '<button class="pequeno" data-acao="comprar-pessoa" data-yeet="1" data-i="' + i + '"' + (y.pode ? '' : ' disabled') + '>Por Yeet (' + y.custo + ')</button>' : '') + '</div>';
       } else h += '<button class="pequeno" style="margin-top:6px" data-acao="ver-pessoa" data-i="' + i + '">Ver preço</button>';
       h += '</div>';
     });
@@ -433,7 +492,7 @@ export function iniciarInterface(doc, dados) {
       h += '<div class="cartao"><div class="linha entre"><b>' + esc(m.titulo) + '</b><span class="preco">' + m.recompensa + '</span></div><div class="apagado">' + esc(m.escopo) + ' · ' + esc(m.categoria) + ' · ' + esc(m.local) + ' · até o dia ' + m.prazo + '</div>' +
         m.descricao.map((p) => '<p class="sub" style="margin-top:6px">' + esc(p) + '</p>').join('') +
         '<ul>' + m.objetivos.map((o) => '<li>' + esc(descreverObjetivo(o, ui.jogo, m)) + '</li>').join('') + '</ul>' +
-        '<button class="pequeno perigo" data-acao="desistir" data-id="' + esc(m.id) + '">Desistir</button></div>';
+        (m.obrigatoria ? '<p class="erro">Obrigatória: a dívida cresce se falhar.</p>' : '<button class="pequeno perigo" data-acao="desistir" data-id="' + esc(m.id) + '">Desistir</button>') + '</div>';
     }
     h += '<h2>No app</h2>';
     if (!ofertas.length) h += '<p class="apagado">Nenhuma oferta agora. Volte em outro dia.</p>';
@@ -677,16 +736,58 @@ export function iniciarInterface(doc, dados) {
     },
     'ver-pessoa'(d) {
       const p = buscarPessoas(ui.jogo, dados, ui.loja.pessoas)[Number(d.i)];
-      ui.loja.pessoaSel = { i: Number(d.i), p, sim: precoDePessoa(ui.jogo, dados, p) };
+      const sim = precoDePessoa(ui.jogo, dados, p);
+      ui.loja.pessoaSel = { i: Number(d.i), p, sim, simYeet: sim.yeet ? null : precoDePessoa(ui.jogo, dados, p, { yeet: true }) };
       desenhar();
     },
-    'comprar-pessoa'() {
+    'comprar-pessoa'(d) {
       const s = ui.loja.pessoaSel;
       if (!s) return;
-      const r = comprarPessoaDoBanco(ui.jogo, dados, s.p);
-      avisar(r.ok ? s.p.nome + ' chega pela entrega da Company.' : 'Não deu para comprar.');
+      const r = comprarPessoaDoBanco(ui.jogo, dados, s.p, { yeet: !!d.yeet });
+      if (!r.ok) avisar('Não deu para comprar.');
+      else if (r.entrega && r.entrega.lugar) avisar(s.p.nome + ' foi solta por Yeet em ' + r.entrega.nomeDoLugar + ' (a partir do dia ' + r.entrega.chega + ').');
+      else if (r.entrega) avisar(s.p.nome + ' chega no dia ' + r.entrega.chega + '.');
+      else avisar(s.p.nome + ' chega pela entrega da Company.');
       ui.loja.pessoaSel = null;
       depoisDaAcao({ topo: false });
+    },
+    emprestimo() {
+      const v = Number((doc.getElementById('valor-emprestimo') || {}).value);
+      const r = pedirEmprestimo(ui.jogo, dados, v);
+      avisar(r.ok ? 'Empréstimo de ' + r.valor + ' créditos.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    'pagar-emprestimo'() {
+      const v = Number((doc.getElementById('valor-emprestimo') || {}).value);
+      const r = quitarEmprestimo(ui.jogo, dados, v);
+      avisar(r.ok ? 'Pagou ' + r.valor + ' do empréstimo.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    'devolver-opcao'(d) {
+      const o = opcoesDevolviveis(ui.jogo, dados).find((x) => x.indice === Number(d.i));
+      if (!o || !window.confirm('Devolver ' + o.nome + ' por ' + o.reembolso + ' créditos?')) return;
+      const r = devolverNaLoja(ui.jogo, dados, Number(d.i));
+      avisar(r.ok ? o.nome + ' devolvido: +' + r.reembolso + ' créditos.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    'devolver-pessoa'(d) {
+      const dv = devolucaoDePessoa(ui.jogo, dados, d.id);
+      if (!dv.pode || !window.confirm('Devolver ' + dv.nome + ' à Company por ' + dv.reembolso + ' créditos? Ela sai do séquito.')) return;
+      const r = devolverMembro(ui.jogo, dados, d.id);
+      avisar(r.ok ? dv.nome + ' devolvida: +' + r.reembolso + ' créditos.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    recomprar(d) {
+      const it = resumoDoContrato(ui.jogo, dados).recompras.find((x) => x.id === d.id);
+      if (!it || !window.confirm('Recomprar ' + it.nome + ' por ' + it.preco + ' créditos? A cláusula deixa de valer.')) return;
+      const r = recomprarIntensity(ui.jogo, dados, d.id);
+      avisar(r.ok ? 'Recompra feita: ' + r.nome + '.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    'abrir-portal'() {
+      abrirPortalAgora(ui.jogo, dados);
+      ui.msgsBase = ['O portal se abre.'];
+      depoisDaAcao();
     },
     aceitar(d) {
       const r = aceitarOferta(ui.jogo, d.id);

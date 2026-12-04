@@ -14,6 +14,7 @@ import { candidatosDoAlvo, sortearAlvo, alvoDoRegistro } from './inimigos.js';
 import { lancarCreditos, registrarCaptura, estaNaBuild } from './escrita.js';
 import { receberMissao, registrarEvento } from './missoes.js';
 import { abrirPortal } from './viagem.js';
+import { castigoDeDialogo } from './contrato.js';
 import { mapaDoMundo, lugarAtual, periodoAtual, flagsDoMundo, lugarCombina, periodoCombina } from './mundo.js';
 
 export function contextoDoJogo(jogo, dados, alvo = null) {
@@ -166,10 +167,11 @@ export function quemTenta(ctx, tipo) {
   const def = TIPOS_DE_TESTE[tipo];
   if (!def) throw new Error('Tipo de teste desconhecido: ' + tipo);
   const candidatos = def.quem === 'contractor' ? ctx.membros.filter((m) => m.ehContractor) : ctx.membros.filter((m) => m.ativo && m.pv > 0);
+  const contrato = efeitosDoGrupo(ctx.jogo, ctx.dados).contrato;
   let melhor = null;
   for (const m of candidatos.length ? candidatos : ctx.membros.filter((x) => x.ehContractor)) {
     const base = def.base === 'tier' ? m.tierNum : def.base;
-    const valor = base + bonusDeTeste(m, tipo);
+    const valor = base + bonusDeTeste(m, tipo) - castigoDeDialogo(ctx.jogo, ctx.dados, contrato, m, tipo);
     if (!melhor || valor > melhor.valor) melhor = { membro: m, valor };
   }
   return melhor;

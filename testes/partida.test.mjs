@@ -204,7 +204,7 @@ test('partida gravada na versão anterior abre na nova sem perder nada', async (
   antiga.flags = { 'nevoa-escarlate': 2, informado: 1 };
   antiga.acoesNoDia = 1;
   const nova = lerPartida(JSON.stringify(antiga));
-  assert.equal(nova.versaoDoFormato, 2);
+  assert.equal(nova.versaoDoFormato, 3);
   assert.equal(nova.periodo, 1);
   assert.equal(flags(nova)['nevoa-escarlate'], 2);
   // A campanha reconhece o progresso das flags antigas no primeiro retorno à base.

@@ -244,6 +244,62 @@
     "outros-perks/talent-sharing": {
       "descricao": "O Talent escolhido passa a valer para todo o séquito.",
       "efeitos": []
+    },
+    "intensity/neither-rain-nor-sleet-nor-snow": {
+      "descricao": "Compra feita depois da criação chega em 1 dia: até lá, a opção não vale e o subject não está no séquito.",
+      "efeitos": [{ "tipo": "clausula", "chave": "entrega", "valor": 1 }]
+    },
+    "intensity/snail-mail": {
+      "descricao": "Compra chega em 1 semana; sem Dominion, o subject comprado chega por Yeet, solto em algum lugar do mundo.",
+      "efeitos": [{ "tipo": "clausula", "chave": "entrega", "valor": 7 }, { "tipo": "clausula", "chave": "entregaDePessoa", "valor": "yeet" }]
+    },
+    "intensity/submissive-and-yeetable": {
+      "descricao": "Toda compra de subject usa Yeet: a pessoa chega solta em outro lugar do mundo e é preciso ir buscá-la.",
+      "efeitos": [{ "tipo": "clausula", "chave": "entregaDePessoa", "valor": "yeet" }]
+    },
+    "intensity/open-exploration": {
+      "descricao": "Com Exit Stage Left, o portal abre quando quiser, sem encher a barra.",
+      "efeitos": [{ "tipo": "clausula", "chave": "exploracao", "valor": "aberta" }]
+    },
+    "intensity/limited-exploration": {
+      "descricao": "A barra do portal vale em todo mundo, com ou sem Exit Stage Left: só ela abre caminho para mundo novo.",
+      "efeitos": [{ "tipo": "clausula", "chave": "exploracao", "valor": "limitada" }]
+    },
+    "intensity/only-followers": {
+      "descricao": "Toda captura e toda compra entram como follower.",
+      "efeitos": [{ "tipo": "clausula", "chave": "vinculo", "valor": "followers" }]
+    },
+    "intensity/no-loyalty": {
+      "descricao": "Como Only Followers, e a binding não dá lealdade.",
+      "efeitos": [{ "tipo": "clausula", "chave": "vinculo", "valor": "sem-lealdade" }]
+    },
+    "intensity/no-bindings": {
+      "descricao": "Como No Loyalty, e nenhuma Binding captura: só Other Controls, Heritage e a confissão.",
+      "efeitos": [{ "tipo": "clausula", "chave": "vinculo", "valor": "sem-binding" }]
+    },
+    "intensity/resistance-only": {
+      "descricao": "Defense comprada duas vezes só dá resistência, nunca imunidade.",
+      "efeitos": [{ "tipo": "clausula", "chave": "defesas", "valor": "resistencia" }]
+    },
+    "intensity/no-defenses": {
+      "descricao": "Nenhuma Defense funciona.",
+      "efeitos": [{ "tipo": "clausula", "chave": "defesas", "valor": "nenhuma" }]
+    },
+    "intensity/interesting-times": {
+      "descricao": "Todo mundo novo tem o maior DR que o séquito já enfrentou.",
+      "efeitos": [{ "tipo": "clausula", "chave": "temposInteressantes", "valor": true }]
+    },
+    "intensity/cash-still-rules": {
+      "descricao": "O budget inicial gasto vira empréstimo, com juros de 20% a cada 30 dias.",
+      "efeitos": [{ "tipo": "clausula", "chave": "dinheiroManda", "valor": true }]
+    },
+    "intensity/interest-enforced": {
+      "descricao": "Os juros do empréstimo são cobrados todo mês, mesmo pagando o principal.",
+      "efeitos": [{ "tipo": "clausula", "chave": "jurosSemIsencao", "valor": true }]
+    },
+    "intensity/dialogue-randomizer": {
+      "descricao": "Testes sociais sofrem -2 num mundo até a barra do portal encher ali, a menos que quem fala seja do próprio mundo.",
+      "efeitos": [{ "tipo": "clausula", "chave": "dialogo", "valor": true }]
     }
   }
 }

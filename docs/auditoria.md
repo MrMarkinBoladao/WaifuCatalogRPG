@@ -1,0 +1,172 @@
+# Levantamento: o Waifu Catalog oficial no RPG
+
+Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.4.0) do [roteiro](design.md#roteiro).
+
+**Como ler.** Em cada linha:
+
+- **Builder** diz se o motor do Builder já conta a regra (preço, crédito, aviso). O que o Builder conta, o RPG nunca recalcula.
+- **RPG** diz o que acontece no jogo: **feito** (a regra muda o que se joga), **parcial** (muda alguma coisa, mas falta parte importante), **ausente** (a opção só existe na build, sem efeito no jogo) ou **fora** (não cabe no jogo, por tom ou por ser regra de mesa entre jogadores).
+- **Etapa** aponta a etapa do roteiro que cuida do que falta.
+
+Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jogo em `dados/efeitos/opcoes.json`.
+
+| Categoria | Opções | Com efeito | Situação |
+|---|---|---|---|
+| Talents | 14 | 14 | feito (testes, atributos, afinidade, exploração) |
+| Defenses | 15 | 15 | parcial: bloqueiam tags, mas ignoram a Intensity |
+| Bindings | 62 | 6 | parcial: só as raízes, e só como meio de captura |
+| Lures | 36 | 1 | parcial: bônus de afinidade genérico para a categoria |
+| Other Controls | 2 | 2 | feito |
+| Heritages | 48 | 4 | parcial: só as raízes, com atributo e uma ação |
+| Sanctuaries & Strongholds | 43 | 0 | ausente |
+| Other Perks | 34 | 10 | parcial |
+| Intensity | 67 | 14 | parcial: 14 cláusulas mudam o jogo (0.4.0); o Builder conta preço e pagamento |
+| Origens | 5 | 0 | parcial: Possess e Substitute definem o corpo |
+| Serviços (Eye Orbs) | 4 | 0 | ausente (PvP) |
+
+---
+
+## 1. Regras básicas
+
+| Regra | Referência | Builder | RPG | Etapa |
+|---|---|---|---|---|
+| Budget inicial por Intensity e DR | regras-basicas.md | conta | feito (lido da build) | — |
+| Preço por tier, arredondamento, teto de desconto | regras-basicas.md | conta | feito (a loja usa `calcular`) | — |
+| Captura por Binding, Other Control ou confissão | regras-basicas.md#captura | — | feito: captura em combate (Binding/Control) e confissão com afinidade 100 | — |
+| Pagamento da captura (tier no passo 1a, Intensity, Payment) | regras-basicas.md#captura | conta | feito (linha `entrada: 'captura'`) | — |
+| Captura cedo e base de habilidades (skill framework) | regras-basicas.md#captura | — | ausente | 6 (treino) |
+| Figurantes (Capturing Extras, 5% do preço) | regras-basicas.md#figurantes | conta | ausente: só se captura gente do banco | 9 |
+| Venda (tier no passo 3) | regras-basicas.md#venda | conta | feito (linha `vendida`) | — |
+| Tier efetivo (passos 1 a 5) | regras-basicas.md#tier-efetivo | parcial | parcial: tier do catálogo + nível | 6 |
+| Followers e familiars (sem romance de binding) | regras-basicas.md#followers | papel na linha | parcial: Only Followers põe `follower` na linha; o resto da diferença vem com as relações | 7 |
+| Minions e summons (50% de desconto, captura junto) | regras-basicas.md#followers | conta o desconto | ausente | 9 |
+| Tiers imaginários e IMG | regras-basicas.md#tiers-imaginários | conta | parcial: o banco tem X/Y/Z, sem regra própria | 9 |
+| Fraquezas categóricas (Intact Weaknesses) | regras-basicas.md#compras | — | ausente: o banco de personagens não traz fraquezas | 11 |
+
+## 2. Serviços da Company
+
+| Regra | Referência | Builder | RPG | Etapa |
+|---|---|---|---|---|
+| Empréstimo depois do chargen, limite +100 por mundo, teto 5.000 | servicos-e-missoes.md#empréstimo | conta (`emprestimos`, `limiteEmprestimoAtual`) | feito (0.4.0) | — |
+| Juros de 12,5% a cada 30 dias, aviso 7 dias antes, isenção | servicos-e-missoes.md#empréstimo | — (o RPG lança a linha) | feito (0.4.0) | — |
+| Dívida: sem compras, perks desligados, missão obrigatória | servicos-e-missoes.md#dívida | marca `divida` | feito (0.4.0): Bindings, Lures e Other Controls desligados; castigo de 10% é escolha do RPG | — |
+| Devolução: perks a 80%, subjects a 100% em 14 dias, depois 80% | servicos-e-missoes.md#reembolso | — (o RPG lança a linha) | feito (0.4.0); aluguel (60%) e Waifu Perks ficam de fora | — |
+| Salário de 10.000 dólares por mês | servicos-e-missoes.md#salário | — | ausente; é dinheiro do mundo, não crédito | 7 (economia) |
+| Help Desk Hotline | servicos-e-missoes.md#suporte | — | ausente | 7 |
+| Clientes que compram clones | servicos-e-missoes.md#clientes | — | ausente (cena rara) | 9 |
+
+## 3. Missões
+
+| Regra | Referência | Builder | RPG | Etapa |
+|---|---|---|---|---|
+| Ofertas, aceitar até 3, renovar | servicos-e-missoes.md#missões | — | parcial: 3 ofertas por dia, sem renovar à mão | 9 |
+| Escopo e teto de recompensa | servicos-e-missoes.md#escopo | linha `missoes` | feito (`TETO_DE_MISSAO`) | — |
+| Categorias (Interventions, Diversions, Retrievals...) | servicos-e-missoes.md#categorias | lista | parcial: o campo existe, os objetivos não variam com ela | 9 |
+| Condições (Leave no trace, Nerf, Time Limit...) | servicos-e-missoes.md#condições | — | parcial: só prazo | 9 |
+| Recompensa em item (perk, companion) ou 80% em crédito | servicos-e-missoes.md#recompensas | conta (`itens`, `recusado`) | ausente: só crédito | 9 |
+| Missão padrão ou grande concluída abre mundo novo | servicos-e-missoes.md#recompensas | — | ausente | 9 |
+| Missão obrigatória da dívida | servicos-e-missoes.md#dívida | — | feito (0.4.0) | — |
+
+## 4. Intensity
+
+O Builder já conta o valor de cada opção, o budget, o pagamento de captura e venda (Payment), os rebates (Defense Rebates Disabled) e as exclusões. Falta o que cada opção muda no jogo.
+
+| Opção | O que muda no jogo | RPG | Etapa |
+|---|---|---|---|
+| Team Play (Couple’s Account, co-op) | parceiro contractor | fora (jogo de um jogador); Couple’s Account pode virar personagem do séquito | 10 |
+| Delivery Speed: Same-Day / Neither Rain (1 dia) / Snail Mail (1 semana) | compra chega depois | feito (0.4.0); Snail Mail usa Yeet até haver Dominion | 8 |
+| Intensity Buybacks (180 dias, 500 por ponto em escada) | a cláusula deixa de valer | feito (0.4.0) para as cláusulas que o RPG aplica | — |
+| Payment (100/0 ... 0/100) | divisão captura/venda | feito pelo Builder | — |
+| Contractor Encounters | outros contractors no mundo | ausente | 10 |
+| New Worlds: Open / Delayed / Limited Exploration | como se destrava mundo novo | feito (0.4.0) | — |
+| General Binding Rules: Only Followers / No Loyalty / No Bindings | captura vira follower; sem lealdade; sem binding | parcial (0.4.0): follower e sem binding feitos; a lealdade vem com as relações | 7 |
+| Heritages (Open, Ancestral, Only One, Banned) | o que se pode comprar | feito pelo Builder (requisitos) | — |
+| Demiplane (Nomad, Lawless) | o que se pode comprar | feito pelo Builder | — |
+| Defenses: Resistance Only / No Defenses | imunidade e resistência | feito (0.4.0) | — |
+| World Variance | mundos diferentes do cânone | ausente | 10 |
+| Dimensional Resonance | mundos ligados, portais ao acaso | ausente | 10 |
+| Template Stacking (One Each, No Templates) | compra | feito pelo Builder | — |
+| Warranty Plan (Brick and Mortar ... Disabled) | renascimento de subjects | ausente (não há morte) | 5 |
+| Death: R.I.P. / Hustle / Peril / Hardcore | prazo para reviver o contractor | ausente (não há morte) | 5 |
+| Global Leveling Systems | sistema de nível do mundo | fora por enquanto | 10 |
+| Interesting Times / Calming Up | DR de mundo novo = maior DR visitado | feito (0.4.0); Calming Up é só narrativo | — |
+| Cash Still Rules | budget inicial vira empréstimo, juros de 20% | feito (0.4.0) | — |
+| Intact Weaknesses | fraquezas categóricas valem | ausente: o banco não traz fraquezas | 11 |
+| No Skill Framework / Demoted | capturas fracas que treinam | ausente | 6 |
+| Interest Enforced | juros sem isenção | feito (0.4.0) | — |
+| Twilight Zone, What You See..., Power Swap Banned | compra | feito pelo Builder | — |
+| Defense Rebates Disabled | preço | feito pelo Builder | — |
+| Dialogue Randomizer | língua local vira absurdo | feito (0.4.0): −2 no teste social | — |
+| Submissive and Yeetable | subject comprado chega por Yeet | feito (0.4.0) | — |
+
+## 5. Bindings
+
+Regras gerais (`bindings/regras-gerais.md`): toda binding dá lealdade e amizade, a obediência segue o espírito da ordem, uma binding por vez (trocar devolve as expansões a 80%), Seal of Approval em todo subject comprado. No RPG, cada raiz é um meio de captura em combate com bônus; nenhuma expansão tem efeito.
+
+| Árvore | Mecânica oficial | RPG | Etapa |
+|---|---|---|---|
+| Mystic Tattoo (13 opções) | tatuagens que dão efeitos de tier 4 a 10, temporárias, palavras | parcial (só captura) | 6 |
+| Shroud of Power (9) | capa de poder, partes separadas, elementos | parcial (captura + tier mínimo) | 6 |
+| Tormentor’s Toolbox (14) | Blackmail, Compliance, Hypno App, EVE Chip | parcial (só captura) | 6 |
+| Tempest Jewelry (14) | uma joia por dia, estoque, escudos, runas | parcial (só captura) | 6 |
+| Tantric Arts (9) | Ressonância e Artes (Awareness, Summoning, Warding...) | parcial (só captura); o tom pede abstrair o ritual | 6 |
+| Harmonic Union | em construção no documento | fora | — |
+| Troca de binding com devolução a 80% | regras-gerais.md#uma-binding-por-vez | parcial: a devolução existe (0.4.0); a troca automática vem na etapa 6 | 6 |
+
+## 6. Lures e Other Controls
+
+| Grupo | Mecânica oficial | RPG | Etapa |
+|---|---|---|---|
+| Sensory Lures (5) e expansões | gatilhos por toque, comida, cheiro, voz, olhar | parcial: +3 de afinidade genérico | 7 |
+| Other Lures (Bad Medicine, Don’t Stand So Close...) | gatilho por cuidar, ensinar, segredo, derrota | parcial: Zenryoku Zenkai feito | 7 |
+| Space Truckin’ (14) | captura por atropelamento e isekai | fora (tom e escala); fica só na build | — |
+| Apportation, Conjunction | — | feito | — |
+
+## 7. Heritages
+
+Regras gerais: raiz que se ativa, árvores Dragon, Lunarian, Machina e Theos, desconto por arquétipo, capstone em IMG. No RPG, as quatro raízes dão atributo e uma ação; as 44 expansões não fazem nada.
+
+| Árvore | Mecânica oficial | RPG | Etapa |
+|---|---|---|---|
+| Dragon (11) | forma de dragão, Primal Element, Dragon Mark, Dragon Thrall | parcial | 8 |
+| Lunarian (12) | Glamour, formas Maiden/Mother/Crone, Coven, ilusões | parcial | 8 |
+| Machina (12) | Spark, Material, Mechashift, Root Control | parcial | 8 |
+| Theos (12) | Domain, Sacred Beast, Holy Symbol, avatares, fé | parcial | 8 |
+
+## 8. Sanctuaries & Strongholds
+
+| Parte | Mecânica oficial | RPG | Etapa |
+|---|---|---|---|
+| Demiplane (Pocket Space ... Grand Manor, Rainbow Bridge) | casa, treino, oficina, portais para mundos visitados | ausente | 8 |
+| Shipwright (7) | Rides | ausente | 10 |
+| Sanctuary e Laws | Jurisdiction, Consequences | ausente | 8 |
+| Stronghold (Citadel, Bastions, Devotion Points, temas) | base que cresce com a devoção do séquito | ausente | 8 |
+
+## 9. Outros perks
+
+| Perk | RPG | Etapa |
+|---|---|---|
+| Exit Stage Left, We Will Meet Again, Pursued by a Bear | feito (viagem) | — |
+| Body Tune-up, Everlasting Tune-up, Inexhaustible, Talent Sharing | feito | — |
+| Mapper, Heart’s Compass, Bounty Tracker | feito (testes e exploração) | — |
+| Warranty Plan, Express Delivery | ausente | 5 |
+| Yeet, Yoink, Slightly Used | Yeet feito (0.4.0); Yoink é só de chargen; Slightly Used ausente | 9 |
+| Template Stacking I e II, Power Swap, Added Potential | ausente | 6 |
+| Universal Calibration, Meta Shift, Blank Slate | ausente | 10 |
+| Target Tracker, Paper Trail, Memoria, Bifurcation, Pattern Collection | ausente | 9 |
+| Calibrations de sexo e fertilidade, Pregnant Pause, Eugenic, Adoption | fora (tom) | — |
+
+## 10. Regras adicionais
+
+| Regra | RPG | Etapa |
+|---|---|---|
+| R.I.P. (72 horas para reviver o contractor) | ausente | 5 |
+| Filhos (Offspring) | fora (tom) | — |
+| Sistema elemental (12 elementos) | ausente; entra com Shroud, Dragon e Stronghold Themes | 6, 8 |
+| PvP e Eye Orbs | ausente | 10 |
+
+---
+
+## O que o RPG já tem e não vem do catálogo
+
+Mapas, períodos do dia, campanhas por mundo, combate por turnos com tags e Defenses, afinidade por pessoa, missões geradas, portal, diário e saves. Esses sistemas são a base em que as etapas acima se apoiam.

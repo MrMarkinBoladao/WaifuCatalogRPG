@@ -94,6 +94,20 @@
       ],
       "recompensa": "8 + dr*4",
       "prazoDias": 6
+    },
+    {
+      "id": "cobranca-da-company",
+      "titulo": "Cobrança da Company",
+      "escopo": "standard",
+      "categoria": "Other",
+      "obrigatoria": true,
+      "descricao": ["Seu saldo está abaixo de zero, e a Company não espera sentada. Esta missão é obrigatória: vença três lutas e explore {mundo} quatro vezes. Se falhar, a dívida cresce."],
+      "objetivos": [
+        { "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" },
+        { "tipo": "explorar", "quantidade": 4, "descricao": "Explorar" }
+      ],
+      "recompensa": "30 + dr*15",
+      "prazoDias": 10
     }
   ]
 }

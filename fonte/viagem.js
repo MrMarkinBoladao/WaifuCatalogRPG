@@ -5,6 +5,7 @@ import { sortearPorPeso } from './sorte.js';
 import { PROGRESSO_DO_PORTAL, PROGRESSO_POR_EXPLORACAO } from './regras.js';
 import { registrarMundo } from './escrita.js';
 import { chaveDoMundo } from './mundo.js';
+import { liberarDialogo, maiorDrVisitado } from './contrato.js';
 
 export function progressoDoPortal(jogo, local) {
   return (jogo.portal.progresso && jogo.portal.progresso[chaveDoMundo(local)]) || 0;
@@ -26,7 +27,9 @@ function opcoesDeMundo(jogo, ctx, n) {
 // Abre o portal. motivo: 'portal' (Exit Stage Left) ou 'missao'.
 export function abrirPortal(jogo, ctx, g, motivo) {
   const n = g.viagem.includes('escolher7') ? 7 : 1;
-  const opcoes = opcoesDeMundo(jogo, ctx, n).map((m) => ({ ...m, visitado: false }));
+  // Interesting Times: o mundo novo tem o maior DR que o séquito já enfrentou.
+  const piso = g.contrato && g.contrato.temposInteressantes ? maiorDrVisitado(jogo.build) : 0;
+  const opcoes = opcoesDeMundo(jogo, ctx, n).map((m) => ({ ...m, dr: Math.max(m.dr, piso), visitado: false }));
   if (g.viagem.includes('voltar')) {
     const atual = chaveDoMundo(ctx.local);
     const vistos = [{ mundo: jogo.build.mundo, condicao: jogo.build.condicao, dr: jogo.build.dr }].concat(jogo.build.mundosVisitados || []);
@@ -43,15 +46,26 @@ export function abrirPortal(jogo, ctx, g, motivo) {
   return jogo.portal.aberto;
 }
 
+// A barra de progresso vale com Exit Stage Left; sem ele, no mundo de partida (Delayed
+// Exploration, o padrão) ou em todo mundo (Limited Exploration): negociacoes-intensity.md#new-worlds.
+export function barraDoPortalAtiva(jogo, local, g) {
+  if (g.viagem.includes('portal')) return true;
+  const ex = (g.contrato && g.contrato.exploracao) || 'adiada';
+  if (ex === 'limitada') return true;
+  if (ex === 'adiada') return chaveDoMundo(local) === chaveDoMundo({ mundo: jogo.build.mundo, condicao: jogo.build.condicao });
+  return false;
+}
+
 // Exploração enche a barra do Exit Stage Left. Devolve a mensagem quando o portal abre.
 export function avancarPortal(jogo, ctx, g) {
-  if (!g.viagem.includes('portal') || jogo.portal.aberto) return null;
+  if (!barraDoPortalAtiva(jogo, ctx.local, g) || jogo.portal.aberto) return null;
   const k = chaveDoMundo(ctx.local);
   jogo.portal.progresso = jogo.portal.progresso || {};
   const passo = Math.round(PROGRESSO_POR_EXPLORACAO * (1 + (g.exploracao.portal || 0) / 100));
   jogo.portal.progresso[k] = Math.min(PROGRESSO_DO_PORTAL, (jogo.portal.progresso[k] || 0) + passo);
   if (jogo.portal.progresso[k] >= PROGRESSO_DO_PORTAL) {
     jogo.portal.progresso[k] = 0;
+    liberarDialogo(jogo, ctx.local);
     if (abrirPortal(jogo, ctx, g, 'portal')) return 'A barra do Exit Stage Left encheu: um portal se abre por dois minutos.';
   }
   return null;

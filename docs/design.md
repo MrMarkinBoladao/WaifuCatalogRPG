@@ -159,10 +159,33 @@ Quem é capturado entra na build como companion com `entrada captura`, e **o mot
 
 ## Viagem
 
-- Sem perk de viagem, só se troca de mundo concluindo uma missão standard ou grand.
+- Sem perk de viagem, troca-se de mundo concluindo uma missão standard ou grand, ou enchendo a barra do mundo de partida (Delayed Exploration, abaixo).
 - **Exit Stage Left:** uma barra de progresso por mundo, que enche com a exploração; cheia, abre um portal para um mundo sorteado com DR a até 1 ponto do atual.
 - **Pursued by a Bear:** o portal oferece sete mundos para escolher. **We Will Meet Again:** permite voltar a mundos já visitados.
 - O mundo novo entra em `mundosVisitados` da build (e o limite de empréstimo sobe, pelo motor do Builder).
+
+## O contrato
+
+As cláusulas de Intensity e os serviços da Company (`fonte/contrato.js`; regras em `servicos-e-missoes.md` e `negociacoes-intensity.md` da referência). O Builder já conta o preço, o budget, o pagamento de captura e venda e as exclusões; o RPG aplica o resto. Tudo o que mexe em crédito vira linha da build: empréstimo e pagamento em `emprestimos`, juros, castigo, devolução e recompra em `ajustes` (prefixo `RPG: `).
+
+**Empréstimo.** Pega-se e paga-se na Loja (Serviços da Company → Empréstimo), até o limite que o Builder calcula (o da Intensity, mais 100 por mundo novo, até 5.000). Juros de 12,5% (20% com Cash Still Rules), cobrados nos dias 31, 61, 91…, com aviso 7 dias antes, arredondados para cima. O mês sai sem juros se os juros forem menos da metade do que se pagou do principal desde a última cobrança, menos com Interest Enforced. Sem crédito, os juros entram no empréstimo; passando do limite, o excesso vira dívida.
+
+**Dívida** (saldo abaixo de zero). A Company não vende nada, desliga Bindings, Lures e Other Controls (sem captura por binding, sem bônus de Lure) e manda a missão obrigatória *Cobrança da Company* (standard, 10 dias), que não se abandona. Se falhar, cobra mais 10% da dívida (no mínimo 10 créditos): o documento fala em "castigo extra" sem dar o valor. Enquanto a dívida durar, vem outra cobrança.
+
+**Devolução.** Bindings, Lures, Other Controls, Sanctuaries & Strongholds, Talents, Defenses e Other Perks voltam por 80% do que o Builder diz que foi pago (arredondado para baixo); a opção sai da build, e o que fica retido entra em `ajustes`. Origem, Heritage e Intensity não se devolvem. Se tirar a compra quebra um requisito (a raiz de uma binding com expansões), o Builder acusa e a devolução não acontece. Pessoa comprada se devolve pelo Séquito: preço cheio até 14 dias depois da compra (o chargen conta como dia 1), 80% depois. Captura não se devolve; vende-se.
+
+**Recompra de Intensity.** Depois de 180 dias, cada ponto custa 500, mais 500 por ponto já recomprado. A opção fica na build (os valores de captura e venda não mudam), e a cláusula deixa de valer no jogo. Só se recompram aqui as cláusulas que o RPG aplica; as que só mudam o que se pode comprar continuam com o Builder.
+
+**Cláusulas no jogo:**
+
+- *Delivery Speed.* Com Neither Rain, nor Sleet, nor Snow, a compra feita na partida chega no dia seguinte; com Snail Mail, em 7 dias. Até lá, a opção não tem efeito e a pessoa não está no séquito (mas já está na build, paga).
+- *Yeet.* Com Snail Mail (o RPG ainda não tem Dominion) ou Submissive and Yeetable, toda pessoa comprada vem por Yeet; sem essas cláusulas, o Yeet é opcional na compra. A linha leva o perk de compra `yeet` (o Builder dá o desconto de 40%), e a pessoa aparece num lugar sorteado do mundo, a partir do dia seguinte. Ir até lá a traz para o séquito.
+- *New Worlds.* Delayed Exploration (o padrão): no mundo de partida, a barra de progresso enche mesmo sem Exit Stage Left. Limited Exploration: a barra vale em todo mundo. Open Exploration com Exit Stage Left: o portal abre quando quiser.
+- *General Binding Rules.* Only Followers e as mais restritas: captura e compra entram como follower. No Bindings: nenhuma Binding captura. A parte de lealdade de No Loyalty entra com as relações (etapa 7).
+- *Defenses.* Resistance Only: Defense em dobro só resiste. No Defenses: nenhuma Defense vale.
+- *Interesting Times.* O mundo novo oferecido pelo portal vem com o maior DR que o séquito já visitou.
+- *Cash Still Rules.* No começo da partida, o que se gastou do budget inicial vira empréstimo (a sobra fica como crédito comum: o crédito não guarda de onde veio).
+- *Dialogue Randomizer.* Teste social de quem não é da obra do mundo sofre −2, até a barra de progresso daquele mundo encher uma vez.
 
 ## Gravação e exportação
 
@@ -201,6 +224,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `build-curta.js` | Leitura do texto curto do Builder ("Copiar build"). |
 | `situacoes.js` | Sorteio, testes e efeitos das situações. |
 | `campanha.js` | A linha da história de cada mundo: capítulos, onde acontecem, quando fecham. |
+| `contrato.js` | O contrato com a Company: empréstimo, juros, dívida, devolução, recompra de Intensity, entregas e Yeet. |
 | `missoes.js` | Ofertas, progresso e conclusão das missões. |
 | `jogo.js` | A partida: criar a partir da build, ações da base, loja, viagem, exportar. |
 | `gravacao.js` | Gravar, listar e levar partidas. |
@@ -214,13 +238,33 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 3 (feita, v0.3.0):** coerência. Mapa por mundo (lugares com tags, inimigos com nome local, pessoas e criaturas, grupos), manhã, tarde e noite, campanha em capítulos nos oito mundos com mapa (Fairy Tail, Touhou, RWBY, Naruto, Dragonball, My Hero Academia, High School DxD, KonoSuba), parágrafos condicionais, flags por mundo, regras de coerência no validador, revisão de todas as situações; partidas antigas abrem na versão nova.
 
-**Próximas etapas, em ordem sugerida:**
+**Etapa 4 (feita, v0.4.0):** o contrato. Serviços da Company na Loja (empréstimo com juros a cada 30 dias, devolução a 80%, recompra de Intensity depois de 180 dias), dívida com Bindings, Lures e Other Controls desligados e missão obrigatória com castigo, devolução de pessoa comprada pelo Séquito, e as cláusulas de Intensity que mudam o jogo: Delivery Speed, Yeet (e Submissive and Yeetable), New Worlds (a barra do mundo de partida vale sem Exit Stage Left), Only Followers e No Bindings, Resistance Only e No Defenses, Interesting Times, Cash Still Rules, Interest Enforced e Dialogue Randomizer. Formato de partida 3. Intact Weaknesses ficou para a fase 3: o banco de personagens não traz fraquezas.
 
-1. Mapear as cláusulas de Intensity que mudam o jogo (morte permanente, entregas, exploração limitada).
-2. Mecânica própria de cada Binding (a tatuagem que leva 72 horas do Seal of Approval, a Compliance do Tormentor's Toolbox, as joias da Tempest Jewelry).
-3. Heritages: formas, ações e progressão de cada árvore.
-4. Sanctuaries e Strongholds como base melhorável.
-5. Mais situações por obra: aprofundar os seis mundos da etapa 2 (eras diferentes de cada um, como Boruto ou a queda de Beacon) e abrir outros.
-6. Situações por personagem do séquito (a companion fala, pede, reage).
-7. Cadeias de situações (arcos de várias partes, com flags).
-8. Missões grand e PvP com outros contractors.
+**Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
+
+### Fase 1 — Completar o Waifu Catalog oficial
+
+| Etapa | Versão | Conteúdo | Depende de | Pronta quando |
+|---|---|---|---|---|
+| 4. O contrato | 0.4.0 | Serviços da Company (empréstimo, juros a cada 30 dias, dívida com castigo e missão obrigatória, devolução a 80%); cláusulas de Intensity que mudam o jogo: Delivery Speed, New Worlds, General Binding Rules (followers), Defenses (Resistance Only, No Defenses), Interesting Times, Cash Still Rules, Interest Enforced, Dialogue Randomizer, Submissive and Yeetable | — | **feita** |
+| 5. Morte e garantia | 0.5.0 | combate letal, membro caído e morto (`morta` na build), R.I.P. com prazo (Standard, Hustle, Peril, Hardcore), Warranty Plan e Express Delivery (renascimento), ressurreição como situação | 4 | a morte nunca acontece sem aviso; Hardcore encerra a partida; o renascimento respeita as variantes de Warranty |
+| 6. Bindings e treino | 0.6.0 | a mecânica de cada árvore (tatuagens, Shroud e elementos, Blackmail e Compliance, joias por dia, Ressonância e Artes, abstraídas no tom do jogo); troca de binding; treino de companion; Demoted e No Skill Framework; Template Stacking e Added Potential | 4 | cada expansão de binding tem efeito de jogo ou está marcada como só narrativa, com o motivo |
+| 7. Lures e afinidade | 0.7.0 | gatilho próprio de cada Lure (curar, ensinar, comer, derrota, segredo); afinidade com dimensões (fase 3 completa o resto) | 6 | cada Lure fora de Space Truckin’ tem gatilho testado |
+| 8. Heritages e base | 0.8.0 | formas, ações e progressão das quatro árvores; Demiplane, Sanctuary e Stronghold como base com cômodos e melhorias (descanso, treino, oficina, portais do Rainbow Bridge, Devotion Points) | 6 | as 48 opções de Heritage e as 43 de base têm efeito ou motivo para não ter |
+| 9. Missões oficiais | 0.9.0 | categorias com objetivos próprios, condições (Leave no trace, Nerf, Inside Context), recompensa em item ou 80% em crédito, mundo novo na conclusão, renovar ofertas, figurantes, minions e summons | 4 | cada categoria e condição tem pelo menos um modelo de missão |
+
+### Fase 2 — Economia (etapa 10, 0.10.0)
+
+Medir com o simulador quanto crédito entra e sai por semana de jogo em cada mundo e ajustar só o que é do RPG (frequência e recompensa das situações e missões), nunca o preço do catálogo. Novos gastos, todos como linhas da build: treino de companion, melhorias da base, serviços de NPC, recuperação, equipamento e presentes. Depende das etapas 4, 6 e 8. Pronta quando a simulação de 60 dias em cada mundo fecha numa faixa combinada e cada gasto novo tem teste.
+
+### Fase 3 — Sistemas universais (etapas 11 a 14)
+
+Relações com dimensões (amizade, confiança, respeito, lealdade, rivalidade e, só entre adultos com elegibilidade declarada no dado do personagem, romance opcional e não explícito), relações entre companions, reações do séquito presente (venda, ausência, decisões), personalidade, cenas com fala por personagem, memória de NPC, rotinas, reputação por facção, calendário com eventos, combate em equipe com papéis, geradores de exploração e de missão. Depende das fases 1 e 2.
+
+### Fase 4 — Campanhas principais (etapas 15 a 19)
+
+Aprofundar Touhou, Fairy Tail, Dragon Ball, My Hero Academia e High School DxD: arcos longos, facções, personagens com rotina e falas, escolhas com consequência. Os outros mundos ficam com os sistemas universais da fase 3. Depende da fase 3.
+
+### Fase 5 — Expansão e refinamento
+
+Mais mundos, PvP e Eye Orbs, World Variance e Dimensional Resonance, Shipwright e Rides, revisão de texto e de interface.
