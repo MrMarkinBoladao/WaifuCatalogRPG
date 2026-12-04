@@ -102,10 +102,19 @@ function aptaPelaIdade(idade, colegial) {
 
 // O estado de idade de uma companion agora:
 // { estado, idade, idadeMin, idadeMax, colegial, versao, motivo, fonte }.
-export function estadoDaIdade(jogo, dados, membro) {
-  const base = { idade: null, idadeMin: null, idadeMax: null, colegial: false, versao: null, fonte: null };
+// Modo administrador (administrador.js, jogo.homebrew.idades): a versão escolhida pelo jogador
+// vale só para quem depende da versão; a idade dada por ele, só para quem a obra não registra.
+// semManual ignora as duas coisas (para conferir o que o dado com fonte diz sozinho).
+export function estadoDaIdade(jogo, dados, membro, { semManual = false } = {}) {
+  const base = { idade: null, idadeMin: null, idadeMax: null, colegial: false, versao: null, fonte: null, manual: false };
   if (!membro || membro.ehContractor) return { ...base, estado: 'desconhecida', motivo: 'O contractor não entra nesta conta.' };
   const { arquivo, pessoa } = fichaDeIdade(dados, membro.nome, membro.obra);
+  const manual = semManual ? null : ((jogo.homebrew && jogo.homebrew.idades) || {})[membro.chave] || null;
+  if (!pessoa && manual && manual.idade != null) {
+    const idade = manual.idade + anosDesde(manual.dia || 1, jogo.dia || 1, aniversarioDe(dados, membro));
+    const colegial = !!manual.colegial && idade < IDADE_FORA_DO_COLEGIO;
+    return { ...base, manual: true, fonte: manual.fonte || null, idade, idadeMin: idade, idadeMax: idade, colegial, estado: aptaPelaIdade(idade, !!manual.colegial) ? 'maior' : 'menor', motivo: 'Idade dada por você (homebrew).' };
+  }
   if (!arquivo) return { ...base, estado: 'desconhecida', motivo: 'Ainda não há dados de idade de ' + (membro.obra || 'desta obra') + '.' };
   if (!pessoa) return { ...base, estado: 'desconhecida', motivo: 'A obra não tem idade registrada para ela.' };
   const fonte = pessoa.fonte || null;
@@ -114,13 +123,15 @@ export function estadoDaIdade(jogo, dados, membro) {
   const v = versaoDoMembro(jogo, dados, membro);
   const anos = anosDesde(v.dia, jogo.dia || 1, aniversarioDe(dados, membro));
   const colegialEm = (eraId) => (pessoa.escolar || []).includes(eraId);
-  const era = v.condicao != null ? eraDaCondicao(arquivo, v.condicao) : null;
+  const eraDoMundo = v.condicao != null ? eraDaCondicao(arquivo, v.condicao) : null;
+  const eraEscolhida = !eraDoMundo && manual && manual.era ? (arquivo.eras || []).find((x) => x.id === manual.era) || null : null;
+  const era = eraDoMundo || eraEscolhida;
   if (era) {
     const i = idadeNaEra(arquivo, pessoa, era.id);
     if (i == null) return { ...base, fonte, versao: era.nome, estado: 'desconhecida', motivo: 'A obra não dá a idade dela nesta época (' + era.nome + ').' };
     const idade = i + anos;
     const colegial = colegialEm(era.id) && idade < IDADE_FORA_DO_COLEGIO;
-    return { ...base, fonte, versao: era.nome, idade, idadeMin: idade, idadeMax: idade, colegial, estado: aptaPelaIdade(idade, colegialEm(era.id)) ? 'maior' : 'menor', motivo: 'Versão: ' + era.nome + '.' };
+    return { ...base, fonte, versao: era.nome, idade, idadeMin: idade, idadeMax: idade, colegial, estado: aptaPelaIdade(idade, colegialEm(era.id)) ? 'maior' : 'menor', manual: !!eraEscolhida, motivo: 'Versão: ' + era.nome + (eraEscolhida ? ' (escolhida por você, homebrew).' : '.') };
   }
   const candidatas = (arquivo.eras || []).map((e) => ({ e, i: idadeNaEra(arquivo, pessoa, e.id) })).filter((c) => c.i != null);
   if (!candidatas.length) return { ...base, fonte, estado: 'desconhecida', motivo: 'A obra não dá a idade dela em época nenhuma.' };

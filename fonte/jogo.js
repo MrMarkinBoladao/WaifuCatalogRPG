@@ -9,7 +9,8 @@ import { pareceBuildCurta, lerBuildCurta } from './build-curta.js';
 import { FORMATO_PARTIDA, VERSAO_JOGO, VERSAO_DO_FORMATO, PERIODOS, RELACAO_INICIAL, tierComoNumero } from './regras.js';
 import { resultadoDaBuild, localAtual, mundoEhDaObra } from './leitura.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, darExperiencia, estadoDoMembro, marcarAtivo } from './grupo.js';
-import { conferirIdades } from './idades.js';
+import { ligarAdministrador, ajusteDeAdministrador, aplicarBuildEditada, definirIdadeManual, apagarIdadeManual, idadeManualPermitida, resumoDoAdministrador, estadoDoAdministrador } from './administrador.js';
+import { conferirIdades, estadoDaIdade, textoDaIdade } from './idades.js';
 import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } from './combate.js';
 import { resolverInimigos } from './inimigos.js';
 import { comprarPowerSwap, registrarMundo, venderCompanion, preencherRebates, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild, lancarCreditos } from './escrita.js';
@@ -1571,6 +1572,48 @@ export function viajarPeloPortal(jogo, dados, indice) {
 export function ficarNoMundo(jogo) {
   fecharPortal(jogo);
   anotar(jogo, 'O grupo decide ficar.');
+}
+
+// ---------------------------------------------------------------------------
+// Modo administrador (administrador.js): só desta partida; cada uso fica no diário.
+
+export function definirAdministrador(jogo, ligado) {
+  const antes = !!(jogo.homebrew && jogo.homebrew.desde != null);
+  const ativo = ligarAdministrador(jogo, ligado);
+  if (ativo && !antes) anotar(jogo, 'Modo administrador ligado: esta partida passa a ser homebrew.');
+  return ativo;
+}
+
+export function ajustarComoAdministrador(jogo, dados, pedido) {
+  const r = ajusteDeAdministrador(jogo, dados, pedido);
+  if (r.ok) anotar(jogo, 'Homebrew: ' + [r.creditos ? (r.creditos > 0 ? '+' : '') + r.creditos + ' créditos' : '', r.img ? (r.img > 0 ? '+' : '') + r.img + ' IMG' : ''].filter(Boolean).join(' e ') + ' (' + r.descricao + ').');
+  return r;
+}
+
+export function trocarBuildComoAdministrador(jogo, dados, texto) {
+  const r = aplicarBuildEditada(jogo, dados, texto);
+  if (r.ok) anotar(jogo, 'Homebrew: a build da partida foi editada à mão.');
+  return r;
+}
+
+// Para o painel: o estado do modo e, para cada companion, a idade e o que dá para mudar.
+export function painelDoAdministrador(jogo, dados) {
+  const r = resumoDoAdministrador(jogo);
+  const manuais = estadoDoAdministrador(jogo).idades;
+  r.pessoas = membrosDaPartida(jogo, dados).filter((m) => !m.ehContractor).map((m) => {
+    const e = estadoDaIdade(jogo, dados, m);
+    const p = idadeManualPermitida(jogo, dados, m);
+    return { chave: m.chave, nome: m.nome, obra: m.obra, texto: textoDaIdade(e), estado: e.estado, pode: p.pode, eras: p.eras || [], motivo: p.motivo, manual: manuais[m.chave] || null };
+  });
+  return r;
+}
+
+export function idadeComoAdministrador(jogo, dados, chave, escolha) {
+  const m = membrosDaPartida(jogo, dados).find((x) => x.chave === chave);
+  if (!m) return { ok: false, motivo: 'Essa pessoa não está no séquito.' };
+  const r = escolha ? definirIdadeManual(jogo, dados, m, escolha) : apagarIdadeManual(jogo, m);
+  if (r.ok) anotar(jogo, escolha ? 'Homebrew: idade de ' + m.nome + ' definida à mão.' : 'Homebrew: idade de ' + m.nome + ' volta ao dado da obra.');
+  return r;
 }
 
 // ---------------------------------------------------------------------------

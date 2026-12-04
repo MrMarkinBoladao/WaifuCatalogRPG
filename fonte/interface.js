@@ -7,6 +7,7 @@ import {
   precoDePessoa, comprarPessoaDoBanco, mestresPossiveis, trocarImgPorCreditos, erguerBastionAqui, abrirTunelDoStronghold, atravessarTunel, trocarPoder, fazerMetaShift, abrirParaleloNovo, ligarParaOSuporte, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
+  definirAdministrador, ajustarComoAdministrador, trocarBuildComoAdministrador, idadeComoAdministrador, painelDoAdministrador,
   construirNoStronghold, atravessarGateway, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
 } from './jogo.js';
 import { CONVIVIOS, conviviosDaBuild } from './lures.js';
@@ -125,7 +126,7 @@ export function iniciarInterface(doc, dados) {
     }
     const b = resumoDaBase(ui.jogo, dados);
     el.topo.innerHTML =
-      '<div class="topo-linha"><span class="marca">' + esc(b.contractor) + '</span><span class="creditos">' + b.creditos + ' créditos' + (b.img ? ' · ' + b.img + ' IMG' : '') + '</span></div>' +
+      '<div class="topo-linha"><span class="marca">' + esc(b.contractor) + '</span><span class="creditos">' + b.creditos + ' créditos' + (b.img ? ' · ' + b.img + ' IMG' : '') + (ui.jogo.homebrew && ui.jogo.homebrew.desde != null ? ' · homebrew' : '') + '</span></div>' +
       '<div class="topo-sub"><span>' + esc(b.lugar.nome) + '</span><span>' + esc(b.local.mundo) + ' · DR ' + b.local.dr + '</span><span>Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '</span></div>';
   }
 
@@ -851,6 +852,39 @@ export function iniciarInterface(doc, dados) {
     return h;
   }
 
+  // Modo administrador (homebrew): só desta partida.
+  function cartaoDoAdministrador() {
+    const a = painelDoAdministrador(ui.jogo, dados);
+    let h = '<div class="cartao"><h3>Administrador (homebrew)</h3>';
+    if (!a.ativo) {
+      h += '<p class="sub">Ferramentas para personalizar esta partida fora das regras: créditos e IMG, a build inteira (opções, Intensity, companions, mundos) e a idade de quem a obra não registra. Vale só para esta partida; as outras gravadas no navegador não mudam.' + (a.homebrew ? ' Esta partida já é homebrew (desde o dia ' + a.desde + ').' : ' Ligar marca esta partida como homebrew para sempre.') + '</p>';
+      return h + '<button class="pequeno" data-acao="adm-ligar">Ligar o modo administrador</button></div>';
+    }
+    h += '<p class="sub">Partida homebrew desde o dia ' + a.desde + ' · ' + a.usos + ' mudanças. Cada uma fica no diário.</p>';
+    h += '<h4>Créditos e IMG</h4><input type="number" id="adm-creditos" inputmode="numeric" placeholder="créditos (+ ou -)">' +
+      '<input type="number" id="adm-img" inputmode="numeric" placeholder="IMG (+ ou -)" style="margin-top:6px"><input type="text" id="adm-motivo" placeholder="motivo (aparece na build)" style="margin-top:6px"><button class="pequeno" style="margin-top:6px" data-acao="adm-ajustar">Lançar</button>';
+    h += '<h4>Build da partida</h4><p class="apagado" style="margin:0 0 6px">Edite o texto do Builder (opções, Intensity, companions, mundos, missões) e aplique. O motor do Builder recalcula tudo; relações, dia e diário ficam.</p>';
+    h += ui.admBuild == null ? '<button class="pequeno" data-acao="adm-carregar-build">Carregar a build para editar</button>' :
+      '<textarea id="adm-build" style="min-height:220px">' + esc(ui.admBuild) + '</textarea><div class="trocas" style="margin-top:6px"><button class="pequeno principal" data-acao="adm-aplicar-build">Aplicar a build</button><button class="pequeno" data-acao="adm-fechar-build">Cancelar</button></div>';
+    if (ui.admAvisos && ui.admAvisos.length) h += '<details style="margin-top:6px"><summary>Avisos do Builder (' + ui.admAvisos.length + ')</summary><p class="apagado">' + ui.admAvisos.map(esc).join('<br>') + '</p></details>';
+    h += '<h4>Idades</h4><p class="apagado" style="margin:0 0 6px">Quem a obra registra (com fonte) não muda à mão: menor, colegial e corpo de criança continuam bloqueados. Quem depende da versão pode ganhar a época de que veio; quem não tem registro pode ganhar uma idade, com a fonte que você conferiu.</p>';
+    for (const p of a.pessoas) {
+      h += '<div style="border-top:1px solid #ddd;padding:6px 0"><b>' + esc(p.nome) + '</b> <span class="apagado">(' + esc(p.obra) + ') · ' + esc(p.texto) + '</span>';
+      if (p.pode === 'versao') {
+        h += '<div class="linha" style="margin-top:4px"><select id="adm-era-' + esc(p.chave) + '">' + p.eras.map((e) => '<option value="' + esc(e.id) + '"' + (p.manual && p.manual.era === e.id ? ' selected' : '') + '>' + esc(e.nome) + '</option>').join('') + '</select> <button class="pequeno" data-acao="adm-idade" data-id="' + esc(p.chave) + '" data-modo="versao">Usar esta versão</button></div>';
+      } else if (p.pode === 'idade') {
+        h += '<input type="number" id="adm-idade-' + esc(p.chave) + '" inputmode="numeric" placeholder="idade" style="margin-top:4px" value="' + (p.manual && p.manual.idade != null ? p.manual.idade : '') + '"><input type="text" id="adm-fonte-' + esc(p.chave) + '" placeholder="fonte (onde a obra diz)" style="margin-top:6px" value="' + esc((p.manual && p.manual.fonte) || '') + '">' +
+          '<label class="apagado"><input type="checkbox" id="adm-colegial-' + esc(p.chave) + '"' + (p.manual && p.manual.colegial ? ' checked' : '') + '> a obra a mostra no colegial</label> <button class="pequeno" data-acao="adm-idade" data-id="' + esc(p.chave) + '" data-modo="idade">Salvar idade</button>';
+      } else {
+        h += '<div class="apagado">' + esc(p.motivo) + '</div>';
+      }
+      if (p.manual) h += ' <button class="pequeno" data-acao="adm-idade-apagar" data-id="' + esc(p.chave) + '">Voltar ao dado da obra</button>';
+      h += '</div>';
+    }
+    if (!a.pessoas.length) h += '<p class="apagado">Ninguém no séquito ainda.</p>';
+    return h + '<button class="pequeno" style="margin-top:8px" data-acao="adm-desligar">Desligar o modo administrador</button></div>';
+  }
+
   function telaMais() {
     const e = ui.jogo.estatisticas;
     let h = '<h1>Mais</h1>';
@@ -883,6 +917,7 @@ export function iniciarInterface(doc, dados) {
       (rs.length ? '<p class="apagado" style="margin:0 0 6px">No séquito: ' + [['maior', 'adultas'], ['menor', 'menores ou no colegial'], ['depende-da-versao', 'dependem da versão'], ['desconhecida', 'com idade desconhecida']].map(([e, n]) => porEstado(e).length + ' ' + n).join(' · ') + '.</p>' : '') +
       '<details><summary>Obras com idade registrada</summary><p class="apagado">' + obrasComIdade.map(esc).join(', ') + '. Idade vem de fato da obra, com fonte (dados/idades). As outras obras ficam com idade desconhecida até ganharem dados.</p></details>' +
       '<button class="pequeno" data-acao="romance">' + (ui.jogo.opcoes && ui.jogo.opcoes.romance ? 'Desligar o romance' : 'Ligar o romance') + '</button></div>';
+    h += cartaoDoAdministrador();
     h += '<div class="cartao"><h3>Números</h3><p class="sub">' + e.situacoes + ' situações · ' + e.lutas + ' lutas (' + e.vitorias + ' vitórias, ' + e.derrotas + ' derrotas) · ' + e.capturas + ' capturas</p></div>';
     h += '<div class="cartao"><button class="largo" data-acao="sair">Voltar para o início</button><p class="apagado" style="margin-top:8px">A partida fica gravada neste navegador.</p></div>';
     h += '<p class="apagado">Waifu Catalog RPG v' + esc(VERSAO_JOGO) + '. Projeto de fã, sem ligação oficial com o Waifu Catalog. Regras do Main Sourcebook; dados do Waifu Catalog Builder.</p>';
@@ -1318,6 +1353,59 @@ export function iniciarInterface(doc, dados) {
     conversar(d) {
       const r = conversarCom(ui.jogo, dados, d.id);
       avisar(r.ok ? r.mensagens[0] : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    'adm-ligar'() {
+      if (!(ui.jogo.homebrew && ui.jogo.homebrew.desde != null) && !window.confirm('Ligar o modo administrador? Esta partida fica marcada como homebrew para sempre. As outras partidas não mudam.')) return;
+      definirAdministrador(ui.jogo, true);
+      depoisDaAcao({ topo: false });
+    },
+    'adm-desligar'() {
+      definirAdministrador(ui.jogo, false);
+      ui.admBuild = null;
+      ui.admAvisos = null;
+      depoisDaAcao({ topo: false });
+    },
+    'adm-ajustar'() {
+      const val = (id) => (doc.getElementById(id) || {}).value;
+      const r = ajustarComoAdministrador(ui.jogo, dados, { creditos: val('adm-creditos'), img: val('adm-img'), motivo: val('adm-motivo') });
+      avisar(r.ok ? 'Lançado. Saldo: ' + r.saldo + ' créditos.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    'adm-carregar-build'() {
+      ui.admBuild = exportarBuild(ui.jogo, dados);
+      ui.admAvisos = null;
+      desenhar();
+    },
+    'adm-fechar-build'() {
+      ui.admBuild = null;
+      desenhar();
+    },
+    'adm-aplicar-build'() {
+      const texto = (doc.getElementById('adm-build') || {}).value;
+      if (!window.confirm('Trocar a build desta partida pelo texto editado?')) return;
+      const r = trocarBuildComoAdministrador(ui.jogo, dados, texto);
+      if (!r.ok) {
+        ui.admBuild = texto;
+        avisar(r.motivo);
+        desenhar();
+        return;
+      }
+      ui.admBuild = null;
+      ui.admAvisos = r.avisos;
+      avisar('Build aplicada. Saldo: ' + r.saldo + ' créditos.');
+      depoisDaAcao({ topo: false });
+    },
+    'adm-idade'(d) {
+      const val = (id) => doc.getElementById(id + d.id);
+      const escolha = d.modo === 'versao' ? { era: (val('adm-era-') || {}).value } : { idade: (val('adm-idade-') || {}).value, fonte: (val('adm-fonte-') || {}).value, colegial: !!(val('adm-colegial-') || {}).checked };
+      const r = idadeComoAdministrador(ui.jogo, dados, d.id, escolha);
+      avisar(r.ok ? 'Idade salva.' : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    'adm-idade-apagar'(d) {
+      const r = idadeComoAdministrador(ui.jogo, dados, d.id, null);
+      avisar(r.ok ? 'Volta ao dado da obra.' : r.motivo);
       depoisDaAcao({ topo: false });
     },
     romance() {

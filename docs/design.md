@@ -360,6 +360,15 @@ O banco do Builder não traz idade nem época de ninguém (só nome, obra, subgr
 
 Obras com idade registrada (v0.39.0): Fairy Tail, KonoSuba, Naruto, My Hero Academia, RWBY, Dragon Ball, High School DxD e Touhou (esta, sem ninguém: a obra quase nunca dá idade). Toda outra obra fica com idade desconhecida até ganhar dados.
 
+## Modo administrador
+
+Homebrew do jogador, em Mais → Administrador, e **só da partida aberta**: tudo fica em `jogo.homebrew` (dentro do save), então as outras partidas do navegador não veem nada. Código em `fonte/administrador.js`.
+
+- **Marca.** Ligar pela primeira vez marca a partida como homebrew para sempre (o topo mostra "homebrew"); desligar esconde as ferramentas, mas a marca fica. Cada mudança vai para o diário.
+- **Créditos e IMG.** Viram uma linha de ajuste do Builder com a descrição "RPG: Homebrew: <motivo>". A build continua a fonte da verdade.
+- **Build.** O texto completo do Builder da partida, editável: opções, Intensity, companions, mundos, missões, ajustes. Aplicar passa pelo importador do Builder (`importarEConferir`), que recalcula tudo; o chargen fica encerrado. O estado do jogo (dia, relações, diário, versão de cada companion) não muda.
+- **Idade.** O limite não se desliga. Quem a obra registra em `dados/idades` não ganha idade à mão: menor, colegial abaixo dos 19 e corpo de criança continuam bloqueados. Quem *depende da versão* pode ganhar a época de que veio, e a idade sai do dado com fonte daquela época. Quem não tem registro (obra sem dados, ou pessoa fora do arquivo) pode ganhar uma idade, com a fonte que o jogador conferiu (obrigatória) e a marca de colegial; a idade avança com os dias. Uma idade à mão gravada para quem tem registro é ignorada.
+
 
 ## Personalidade
 
@@ -538,7 +547,9 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 38 (feita, v0.38.0) — IMG:** o Builder (1.1.0) passou a aceitar IMG nos ajustes e a troca de IMG por créditos; o RPG mostra o saldo de IMG no topo e troca IMG na Loja.
 
-**Etapa 39 (feita, v0.39.0) — Idade e romance:** a lista manual de elegíveis (`dados/elegibilidade.json`) saiu. A elegibilidade virou regra de idade (`fonte/idades.js`) com quatro estados (adulta, menor, desconhecida, depende da versão), sobre fatos com fonte por obra e época em `dados/idades/`; a versão de cada companion fica marcada quando ela entra, e a idade avança com o calendário (aniversário quando a obra dá a data). Relações e histórico ficam intactos. O validador confere obra, épocas contra a lista oficial de mundos, nomes no banco e fonte. Próximo: idades das obras dos mundos novos junto com cada mundo; mundos novos.
+**Etapa 39 (feita, v0.39.0) — Idade e romance:** a lista manual de elegíveis (`dados/elegibilidade.json`) saiu. A elegibilidade virou regra de idade (`fonte/idades.js`) com quatro estados (adulta, menor, desconhecida, depende da versão), sobre fatos com fonte por obra e época em `dados/idades/`; a versão de cada companion fica marcada quando ela entra, e a idade avança com o calendário (aniversário quando a obra dá a data). Relações e histórico ficam intactos. O validador confere obra, épocas contra a lista oficial de mundos, nomes no banco e fonte. Próximo: idades das obras dos mundos novos junto com cada mundo.
+
+**Etapa 40 (feita, v0.40.0) — Modo administrador:** em Mais, só para a partida aberta (fica no save): créditos e IMG por ajuste marcado Homebrew, a build inteira editável pelo importador do Builder, e idade à mão para quem a obra não registra (com fonte) ou versão escolhida para quem depende da versão. Quem a obra registra como menor, colegial ou corpo de criança continua bloqueado. A partida fica marcada como homebrew. Próximo: mundos novos.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

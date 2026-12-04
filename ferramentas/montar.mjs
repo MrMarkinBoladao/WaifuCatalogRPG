@@ -24,6 +24,7 @@ export const MODULOS = [
   'fonte/grupo.js',
   'fonte/textos.js',
   'fonte/escrita.js',
+  'fonte/administrador.js',
   'fonte/inimigos.js',
   'fonte/missoes.js',
   'fonte/contrato.js',
