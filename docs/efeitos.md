@@ -62,6 +62,7 @@ Toda opção da build vale para as **condições** das situações, tenha ou nã
 | `chantagem` | `porVigia`, `bonus` | Tormentor's Toolbox: registros por vigia bem-sucedida e bônus na chantagem. |
 | `convivio` | `acao` (`comer`, `cuidar`, `ensinar`), `afinidade` | Lures de convívio: libera a ação com um conhecido do mundo atual (uma vez por dia, um período) e diz quanta afinidade ela dá. |
 | `primeiroEncontro` | `afinidade` | Love Spot: quem o grupo encontra pela primeira vez já chega com essa afinidade. |
+| `casa` | `comodo`: `apartamento`, `dojo`, `mansao`, `praia`, `portais`, `santuario` | O demiplane: a casa como lugar em todo mundo e o que cada cômodo faz (ver [`design.md`](design.md#a-casa)). |
 
 ### Cláusulas do contrato (`clausula`)
 

@@ -222,6 +222,19 @@ Cada Lure tem o seu gatilho (lures-e-outros-controles.md; código em `fonte/lure
 - **Derrota:** Zenryoku Zenkai (+15) e Tsundere Service (+5) para quem perde para o grupo.
 - **Fora do jogo:** as expansões sexuais (Brown Sugar, Under My Thumb, Dirty Minds, Private Affairs), as que dependem de idade ou aparência de idade (Arlo, Stacy's Dad Has Me Down Bad: o banco não traz idade, e o jogo não supõe) e Space Truckin' ficam só na build.
 
+## A casa
+
+O demiplane do contractor (sanctuaries-e-strongholds/demiplane.md e sanctuary.md; código em `fonte/casa.js`). Com Pocket Apartment, todo mundo ganha um lugar a mais, a casa, que se alcança com *Ir para* (gasta um período, como qualquer lugar: o portal abre perto de onde o grupo está). Em casa, só acontecem situações escritas para a casa (`lugar` com a tag `casa`); explorar ali é passar o tempo.
+
+- **Sweet Home** vira dojo, e **Grand Manor** tem áreas de treino: treinar em casa vale o dobro. As oficinas do Grand Manor dão +1 nos testes técnicos.
+- **Life's A Beach:** a noite em casa cura 20% a mais. **Sanctuary:** a noite em casa cura tudo.
+- **Rainbow Bridge:** em casa, a *Sala de portais* abre para o mundo de partida e todo mundo já visitado, sem Exit Stage Left.
+- Ficam para depois: o Stronghold (Devotion Points dependem das relações da fase 3), as Laws do Sanctuary, os planetas e o Shipwright.
+
+## Heritages
+
+As 44 expansões das quatro árvores viraram efeitos com os tipos que já existem (`dados/efeitos/opcoes.json`): atributos e habilidades do contractor, bônus nas companions (os campeões da Lunarian, os vasos do Holy Symbol), captura (Dragon Thrall, pela mordida, na hora), viagem (Dragon Break e Hexennacht enchem a barra do portal em qualquer mundo; Need Faith, Will Travel volta a mundos visitados), descanso, missões e afinidade. Family Bonds, "Not" Blood-Related e Head of the Pantheon ficam só na build (são sexuais). Formas que se trocam no meio da luta (a forma de dragão, Mechashift, as formas Maiden/Mother/Crone) ficam para um refinamento do combate.
+
 ## Gravação e exportação
 
 - A partida grava sozinha no navegador depois de cada ação (`localStorage`), com várias partidas lado a lado.
@@ -263,6 +276,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `morte.js` | Luta letal, morte de companion, garantia, Fatality Defense, R.I.P. e fim do contrato. |
 | `vinculos.js` | As Bindings em jogo: selo, joia e Shroud na luta, chantagem e ritual fora dela, tatuagens, joias e Ressonância. |
 | `lures.js` | As Lures de convívio (cozinhar, cuidar, ensinar) com conhecidos do mundo atual. |
+| `casa.js` | A casa (demiplane): o lugar a mais em todo mundo e os cômodos. |
 | `missoes.js` | Ofertas, progresso e conclusão das missões. |
 | `jogo.js` | A partida: criar a partir da build, ações da base, loja, viagem, exportar. |
 | `gravacao.js` | Gravar, listar e levar partidas. |
@@ -284,6 +298,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 7 (feita, v0.7.0):** Lures com gatilho próprio: convívio em Conhecidos (cozinhar, cuidar, ensinar), primeiro encontro (Love Spot), testes sociais (Alluring Whisper, Potpourri), afinidade geral e derrota; as Lures sexuais, as que dependem de idade e Space Truckin' ficam só na build. As dimensões da relação (confiança, respeito, lealdade, rivalidade) e a lealdade de No Loyalty passaram para a fase 3, junto com as relações.
 
+**Etapa 8 (feita, v0.8.0):** a casa e as Heritages. Pocket Apartment põe a casa em todo mundo (só situações da casa acontecem lá); Sweet Home e Grand Manor dobram o treino; Life's A Beach e Sanctuary curam mais à noite; Rainbow Bridge abre a sala de portais. As 44 expansões de Heritage têm efeito (menos as três sexuais). O Stronghold passou para a fase 3, junto com as relações (Devotion Points).
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -294,7 +310,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | 5. Morte e garantia | 0.5.0 | combate letal, membro caído e morto (`morta` na build), R.I.P. com prazo (Standard, Hustle, Peril, Hardcore), Warranty Plan e Express Delivery (renascimento), ressurreição | 4 | **feita** |
 | 6. Bindings e treino | 0.6.0 | a mecânica de cada árvore (tatuagens, Shroud, Blackmail e Compliance, joias por dia, Ressonância), troca de binding, treino, Demoted e No Skill Framework | 4 | **feita** |
 | 7. Lures e afinidade | 0.7.0 | gatilho próprio de cada Lure (cuidar, ensinar, comer, primeiro encontro, social, derrota) | 6 | **feita** |
-| 8. Heritages e base | 0.8.0 | formas, ações e progressão das quatro árvores; Demiplane, Sanctuary e Stronghold como base com cômodos e melhorias (descanso, treino, oficina, portais do Rainbow Bridge, Devotion Points) | 6 | as 48 opções de Heritage e as 43 de base têm efeito ou motivo para não ter |
+| 8. Heritages e base | 0.8.0 | as expansões das quatro árvores; a casa com cômodos (descanso, treino, oficina, portais do Rainbow Bridge) | 6 | **feita** |
 | 9. Missões oficiais | 0.9.0 | Template Stacking e Added Potential; categorias com objetivos próprios, condições (Leave no trace, Nerf, Inside Context), recompensa em item ou 80% em crédito, mundo novo na conclusão, renovar ofertas, figurantes, minions e summons | 4 | cada categoria e condição tem pelo menos um modelo de missão |
 
 ### Fase 2 — Economia (etapa 10, 0.10.0)

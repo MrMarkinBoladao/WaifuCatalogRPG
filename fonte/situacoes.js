@@ -70,6 +70,8 @@ export function situacaoElegivel(sit, ctx) {
   if (sit.unica && jogo.unicas[sit.id]) return false;
   if (sit.encadeada || sit.capitulo) return false; // só por `seguir` ou pela campanha
   if (!lugarCombina(sit.lugar, ctx.lugar)) return false;
+  // Em casa, só a situação escrita para a casa (lugar com a tag `casa`): o resto é do mundo lá fora.
+  if (ctx.lugar.casa && !JSON.stringify(sit.lugar || '').includes('casa')) return false;
   if (!periodoCombina(sit.periodo, ctx.periodo)) return false;
   const ultima = jogo.vistas[sit.id];
   const intervalo = sit.intervalo != null ? sit.intervalo : 2;

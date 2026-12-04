@@ -5,7 +5,7 @@ import {
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
-  abrirPortalAgora, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
+  abrirPortalAgora, usarRainbowBridge, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
 } from './jogo.js';
 import { CONVIVIOS, conviviosDaBuild } from './lures.js';
 import { resumoDosVinculos } from './vinculos.js';
@@ -237,10 +237,10 @@ export function iniciarInterface(doc, dados) {
     }
     x += '<div class="cartao"><div class="rotulo-historia">Você está em</div><h2>' + esc(b.lugar.nome) + '</h2><p class="sub">' + esc(b.lugar.descricao) + '</p>' +
       '<p class="apagado">Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '. Explorar e ir a outro lugar gastam um período; depois da noite vem um dia novo.</p>' +
-      '<div class="acoes-base">' + (b.morte.rip ? '' : '<button class="' + (h && h.podeSeguir ? '' : 'principal') + '" data-acao="explorar">Explorar ' + esc(b.lugar.nome) + '</button>') + '<button data-acao="descansar">' + (b.morte.rip ? 'Esperar até amanhã' : 'Dormir até amanhã') + '</button></div>';
+      '<div class="acoes-base">' + (b.morte.rip ? '' : '<button class="' + (h && h.podeSeguir ? '' : 'principal') + '" data-acao="explorar">' + (b.lugar.casa ? 'Passar o tempo em casa' : 'Explorar ' + esc(b.lugar.nome)) + '</button>') + '<button data-acao="descansar">' + (b.morte.rip ? 'Esperar até amanhã' : 'Dormir até amanhã') + '</button></div>';
     const vin = resumoDosVinculos(ui.jogo, dados);
     if (!b.morte.rip) {
-      x += '<div class="acoes-base" style="margin-top:8px"><button data-acao="treinar">Treinar</button>' + (vin.recursos.ressonancia ? '<button data-acao="ritual">Preparar o ritual</button>' : '') + '</div>';
+      x += '<div class="acoes-base" style="margin-top:8px"><button data-acao="treinar">Treinar</button>' + (vin.recursos.ressonancia ? '<button data-acao="ritual">Preparar o ritual</button>' : '') + (b.ponte && !b.portal ? '<button data-acao="ponte">Sala de portais</button>' : '') + '</div>';
     }
     const recursos = [];
     if (vin.joias != null) recursos.push('Joias: ' + vin.joias + '/' + vin.joiasMax);
@@ -251,7 +251,7 @@ export function iniciarInterface(doc, dados) {
     if (b.portalAVontade && !b.portal) x += '<button class="largo" style="margin-top:10px" data-acao="abrir-portal">Abrir o portal (Open Exploration)</button>';
     x += '</div>';
     if (b.portal) {
-      x += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho para outro mundo' : 'Um portal se abriu') + '</h3><div class="pilha">' +
+      x += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho para outro mundo' : b.portal.motivo === 'ponte' ? 'A sala de portais (Rainbow Bridge)' : 'Um portal se abriu') + '</h3><div class="pilha">' +
         b.portal.opcoes.map((o, i) => '<button class="largo" data-acao="viajar" data-i="' + i + '">' + esc(o.mundo) + (o.condicao ? ' · ' + esc(o.condicao) : '') + ' <span class="chip">DR ' + o.dr + '</span>' + (o.visitado ? ' <span class="chip">já visitado</span>' : '') + '</button>').join('') +
         '<button class="largo" data-acao="ficar">Ficar em ' + esc(b.local.mundo) + '</button></div></div>';
     }
@@ -884,6 +884,10 @@ export function iniciarInterface(doc, dados) {
     ritual() {
       const r = prepararORitual(ui.jogo, dados);
       ui.msgsBase = r.ok ? r.mensagens : [r.motivo];
+      depoisDaAcao();
+    },
+    ponte() {
+      usarRainbowBridge(ui.jogo, dados);
       depoisDaAcao();
     },
     treinar() {

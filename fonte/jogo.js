@@ -13,7 +13,7 @@ import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } fro
 import { resolverInimigos } from './inimigos.js';
 import { venderCompanion, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild } from './escrita.js';
 import { atualizarOfertas, aceitarMissao, abandonarMissao, conferirPrazos, registrarEvento } from './missoes.js';
-import { avancarPortal, viajar, fecharPortal, abrirPortal, barraDoPortalAtiva, progressoDoPortal } from './viagem.js';
+import { avancarPortal, viajar, fecharPortal, abrirPortal, barraDoPortalAtiva, progressoDoPortal, abrirPonte } from './viagem.js';
 import {
   estadoDoContrato, aplicarDinheiroManda, diaDoContrato, conferirDivida, castigarObrigatoria, registrarEntrega,
   buscarEntregasAqui, entregasPendentes, pegarEmprestimo, pagarEmprestimo, devolverOpcao, devolverPessoa, recomprarClausula,
@@ -27,6 +27,7 @@ import {
 } from './vinculos.js';
 import { TAGS_DE_TREINO, experienciaDoTreino } from './regras.js';
 import { conviver } from './lures.js';
+import { lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa } from './casa.js';
 import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
   mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
@@ -196,7 +197,8 @@ export function resumoDaBase(jogo, dados) {
     contractor: jogo.build.contractor || 'Contractor',
     local: ctx.local,
     lugar: ctx.lugar,
-    lugares: ctx.mapa.lugares,
+    lugares: lugarDaCasa(jogo, dados) ? ctx.mapa.lugares.concat([lugarDaCasa(jogo, dados)]) : ctx.mapa.lugares,
+    ponte: !!ctx.lugar.casa && comodosDaCasa(jogo, dados).has('portais'),
     mapaGenerico: !!ctx.mapa.generico,
     dia: jogo.dia,
     periodo: ctx.periodo,
@@ -270,7 +272,9 @@ function passarPeriodo(jogo, dados) {
     for (const m of fim) anotar(jogo, m);
     return fim;
   }
-  return ['A noite passa. Um dia novo começa.'].concat(passarDia(jogo, dados, { cura: 30 + efeitosDoGrupo(jogo, dados).descanso }));
+  const cura = 30 + efeitosDoGrupo(jogo, dados).descanso;
+  const emCasa = lugarAtual(jogo, dados).casa;
+  return [emCasa ? 'A noite passa em casa. Um dia novo começa.' : 'A noite passa. Um dia novo começa.'].concat(passarDia(jogo, dados, { cura: emCasa ? curaDaNoiteEmCasa(jogo, dados, cura) : cura }));
 }
 
 // Dormir até a manhã seguinte, com cura completa.
@@ -803,6 +807,17 @@ export function treinar(jogo, dados) {
   msgs.push(...darExperiencia(jogo, ativos.map((m) => m.chave), xp, Object.fromEntries(ativos.map((m) => [m.chave, m.nome]))));
   anotar(jogo, msgs[0]);
   return msgs.concat(passarPeriodo(jogo, dados));
+}
+
+// Rainbow Bridge: da sala de portais da casa, vai-se a qualquer mundo já visitado.
+export function usarRainbowBridge(jogo, dados) {
+  exigirContractorVivo(jogo);
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes.');
+  const ctx = contextoDoJogo(jogo, dados);
+  if (!ctx.lugar.casa || !comodosDaCasa(jogo, dados).has('portais')) throw new ErroDaPartida('A sala de portais fica em casa, e pede Rainbow Bridge.');
+  const p = abrirPonte(jogo, ctx);
+  if (!p) throw new ErroDaPartida('Ainda não há outro mundo visitado para onde ir.');
+  return p;
 }
 
 // Open Exploration com Exit Stage Left: o portal abre quando ele quiser.

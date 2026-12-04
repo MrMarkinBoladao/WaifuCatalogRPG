@@ -6,6 +6,7 @@
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { localAtual, mundoEhDaObra } from './leitura.js';
 import { PERIODOS } from './regras.js';
+import { lugarDaCasa, LUGAR_DA_CASA } from './casa.js';
 
 // Mapa mínimo, para quando nem o genérico existe nos dados.
 const MAPA_MINIMO = {
@@ -35,17 +36,22 @@ export function lugarInicial(mapa) {
 }
 
 // Lugar atual do grupo no mundo atual.
+// A casa (Pocket Apartment) é um lugar a mais em todo mundo (casa.js).
 export function lugarAtual(jogo, dados) {
   const local = localAtual(jogo.build);
   const mapa = mapaDoMundo(dados, local);
   const id = (jogo.lugares || {})[chaveDoMundo(local)];
+  if (id === LUGAR_DA_CASA) {
+    const casa = lugarDaCasa(jogo, dados);
+    if (casa) return casa;
+  }
   return lugarDoMapa(mapa, id) || lugarInicial(mapa);
 }
 
 export function mudarDeLugar(jogo, dados, id) {
   const local = localAtual(jogo.build);
   const mapa = mapaDoMundo(dados, local);
-  const lugar = lugarDoMapa(mapa, id);
+  const lugar = id === LUGAR_DA_CASA ? lugarDaCasa(jogo, dados) : lugarDoMapa(mapa, id);
   if (!lugar) return null;
   jogo.lugares = jogo.lugares || {};
   jogo.lugares[chaveDoMundo(local)] = lugar.id;

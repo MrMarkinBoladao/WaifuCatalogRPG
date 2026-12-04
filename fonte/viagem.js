@@ -71,6 +71,23 @@ export function avancarPortal(jogo, ctx, g) {
   return null;
 }
 
+// Rainbow Bridge: a sala de portais abre para o mundo de partida e todo mundo já visitado.
+export function abrirPonte(jogo, ctx) {
+  const atual = chaveDoMundo(ctx.local);
+  const vistos = [{ mundo: jogo.build.mundo, condicao: jogo.build.condicao, dr: jogo.build.dr }].concat(jogo.build.mundosVisitados || []);
+  const ja = new Set([atual]);
+  const opcoes = [];
+  for (const v of vistos) {
+    const k = chaveDoMundo(v);
+    if (ja.has(k)) continue;
+    ja.add(k);
+    opcoes.push({ mundo: v.mundo, condicao: v.condicao || '', dr: Number(v.dr) || 1, visitado: true });
+  }
+  if (!opcoes.length) return null;
+  jogo.portal.aberto = { motivo: 'ponte', opcoes, dia: jogo.dia };
+  return jogo.portal.aberto;
+}
+
 export function viajar(jogo, indice) {
   const p = jogo.portal.aberto;
   if (!p || !p.opcoes[indice]) return null;

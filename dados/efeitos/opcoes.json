@@ -419,6 +419,194 @@
     "lures/tsundere-service": {
       "descricao": "Agressão vira implicância: quem perde para o grupo ganha 5 de afinidade.",
       "efeitos": [{ "tipo": "derrota", "afinidade": 5 }]
+    },
+    "sanctuaries-e-strongholds/pocket-apartment": {
+      "descricao": "Um apartamento fora dos mundos: em todo mundo, \"Ir para\" leva para casa, onde nada acontece e o séquito descansa.",
+      "efeitos": [{ "tipo": "casa", "comodo": "apartamento" }]
+    },
+    "sanctuaries-e-strongholds/sweet-home": {
+      "descricao": "A casa ganha cômodos livres, um deles virado dojo: treinar em casa vale o dobro.",
+      "efeitos": [{ "tipo": "casa", "comodo": "dojo" }]
+    },
+    "sanctuaries-e-strongholds/grand-manor": {
+      "descricao": "Mansão com áreas de treino e oficinas: treinar em casa vale o dobro, e as oficinas dão +1 nos testes técnicos.",
+      "efeitos": [{ "tipo": "casa", "comodo": "mansao" }, { "tipo": "teste", "teste": "tecnico", "bonus": 1 }]
+    },
+    "sanctuaries-e-strongholds/lifes-a-beach": {
+      "descricao": "Uma ilha tropical em volta da casa: a noite em casa cura mais 20%.",
+      "efeitos": [{ "tipo": "casa", "comodo": "praia" }]
+    },
+    "sanctuaries-e-strongholds/rainbow-bridge": {
+      "descricao": "Sala de portais: de casa, vai-se a qualquer mundo já visitado.",
+      "efeitos": [{ "tipo": "casa", "comodo": "portais" }]
+    },
+    "sanctuaries-e-strongholds/sanctuary": {
+      "descricao": "O demiplane vira um Sanctuary: a noite em casa cura tudo.",
+      "efeitos": [{ "tipo": "casa", "comodo": "santuario" }]
+    },
+    "heritages/power-overwhelming": {
+      "descricao": "Coração-reator: +15% de ataque no contractor, e as habilidades dele recarregam 1 turno mais rápido.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "ataque", "percentual": 15, "alcance": "contractor" }, { "tipo": "recarga", "turnos": 1, "alcance": "contractor" }]
+    },
+    "heritages/elemental-infusion": {
+      "descricao": "Armas e peças feitas do corpo dele: +10% de ataque nas companions.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "ataque", "percentual": 10, "alcance": "companions" }]
+    },
+    "heritages/volui-vici-veni": {
+      "descricao": "A Dragon Mark na pessoa cobiçada: toda afinidade ganha sobe 2 a mais.",
+      "efeitos": [{ "tipo": "afinidade", "bonus": 2 }]
+    },
+    "heritages/scaleborn-majesty": {
+      "descricao": "Escamas e Aspect: +15% de defesa no contractor.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "defesa", "percentual": 15, "alcance": "contractor" }]
+    },
+    "heritages/dragon-thrall": {
+      "descricao": "Captura pela mordida em combate (+15%), na hora.",
+      "efeitos": [{ "tipo": "captura", "nome": "Dragon Thrall", "bonus": 15, "metodo": "imediato" }]
+    },
+    "heritages/bulwark-of-terror": {
+      "descricao": "Perto de quem ele marcou, cura-se mais rápido: regenera 5% da vida por vez.",
+      "efeitos": [{ "tipo": "regeneracao", "percentual": 5, "alcance": "contractor" }]
+    },
+    "heritages/dragon-break": {
+      "descricao": "Fendas entre mundos: a barra do portal enche em qualquer mundo, mesmo sem Exit Stage Left.",
+      "efeitos": [{ "tipo": "viagem", "modo": "portal" }]
+    },
+    "heritages/inescapable-presence": {
+      "descricao": "A aura conforta quem gosta dele e pesa sobre os outros: +2 nos testes sociais.",
+      "efeitos": [{ "tipo": "teste", "teste": "social", "bonus": 2, "alcance": "contractor" }]
+    },
+    "heritages/elder-dragon": {
+      "descricao": "Segundo Primal Element e Aspect: +20% de vida no contractor.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "pvMax", "percentual": 20, "alcance": "contractor" }]
+    },
+    "heritages/eternal-enmity": {
+      "descricao": "Capstone: domínio dos elementos, +20% de ataque e Fúria elemental.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "ataque", "percentual": 20, "alcance": "contractor" }, { "tipo": "acao", "acao": "furia-elemental", "alcance": "contractor" }]
+    },
+    "heritages/moontouched-champions": {
+      "descricao": "Glamour nos campeões: +10% de ataque nas companions.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "ataque", "percentual": 10, "alcance": "companions" }]
+    },
+    "heritages/princess-darling": {
+      "descricao": "Quem luta contra ele sente culpa e simpatia: quem perde para o grupo ganha 10 de afinidade.",
+      "efeitos": [{ "tipo": "derrota", "afinidade": 10 }]
+    },
+    "heritages/wyrdling-lords": {
+      "descricao": "Castes de Glamour: +15% de vontade nas companions.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "vontade", "percentual": 15, "alcance": "companions" }]
+    },
+    "heritages/fairest-of-them-all": {
+      "descricao": "A beleza dele vira fato objetivo: +2 nos testes sociais.",
+      "efeitos": [{ "tipo": "teste", "teste": "social", "bonus": 2, "alcance": "contractor" }]
+    },
+    "heritages/mother-mighty": {
+      "descricao": "Glamour na própria perícia, e um Coven para ensinar: +2 nos testes místicos.",
+      "efeitos": [{ "tipo": "teste", "teste": "mistico", "bonus": 2, "alcance": "contractor" }]
+    },
+    "heritages/hidden-gates": {
+      "descricao": "Glamour que libera o potencial escondido: +10% de defesa nas companions.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "defesa", "percentual": 10, "alcance": "companions" }]
+    },
+    "heritages/hexennacht": {
+      "descricao": "Na lua nova, o Coven atravessa o véu: a barra do portal enche em qualquer mundo.",
+      "efeitos": [{ "tipo": "viagem", "modo": "portal" }]
+    },
+    "heritages/toil-and-trouble": {
+      "descricao": "Effigies e maldições: +1 nos testes místicos e a habilidade Azar.",
+      "efeitos": [{ "tipo": "teste", "teste": "mistico", "bonus": 1, "alcance": "contractor" }, { "tipo": "acao", "acao": "azar", "alcance": "contractor" }]
+    },
+    "heritages/moonlit-mist": {
+      "descricao": "Ilusões de Glamour: a habilidade Encanto.",
+      "efeitos": [{ "tipo": "acao", "acao": "encanto", "alcance": "contractor" }]
+    },
+    "heritages/what-rightfully-be": {
+      "descricao": "Ilusões que ferem de verdade: a habilidade Distorção.",
+      "efeitos": [{ "tipo": "acao", "acao": "distorcao", "alcance": "contractor" }]
+    },
+    "heritages/silver-palace": {
+      "descricao": "Um palácio de Glamour como Dominion: o descanso natural cura 20% a mais.",
+      "efeitos": [{ "tipo": "descanso", "percentual": 20 }]
+    },
+    "heritages/the-triple-goddess": {
+      "descricao": "Capstone: corpo de Glamour puro, +20% de vida e de vontade no contractor.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "pvMax", "percentual": 20, "alcance": "contractor" }, { "tipo": "atributo", "atributo": "vontade", "percentual": 20, "alcance": "contractor" }]
+    },
+    "heritages/weakness-of-flesh-certainty-of-steel": {
+      "descricao": "Fascínio por quem faz o impossível: +1 nos testes sociais, e quem perde para o grupo ganha 5 de afinidade.",
+      "efeitos": [{ "tipo": "teste", "teste": "social", "bonus": 1, "alcance": "contractor" }, { "tipo": "derrota", "afinidade": 5 }]
+    },
+    "heritages/bimbot-virus": {
+      "descricao": "O Viral Agent converte o alvo: a habilidade Transformar.",
+      "efeitos": [{ "tipo": "acao", "acao": "transformar", "alcance": "contractor" }]
+    },
+    "heritages/enchanting-physique": {
+      "descricao": "Sensibilidade mágica ajustável: +1 nos testes místicos e técnicos.",
+      "efeitos": [{ "tipo": "teste", "teste": "mistico", "bonus": 1, "alcance": "contractor" }, { "tipo": "teste", "teste": "tecnico", "bonus": 1, "alcance": "contractor" }]
+    },
+    "heritages/glitch-in-the-matrix": {
+      "descricao": "O Spark separado como intelecto: a habilidade Análise e +1 nos testes técnicos.",
+      "efeitos": [{ "tipo": "acao", "acao": "analise", "alcance": "contractor" }, { "tipo": "teste", "teste": "tecnico", "bonus": 1, "alcance": "contractor" }]
+    },
+    "heritages/machines-in-disguise": {
+      "descricao": "Mechashift: +10% de defesa no contractor.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "defesa", "percentual": 10, "alcance": "contractor" }]
+    },
+    "heritages/mighty-merging-machina-ruler": {
+      "descricao": "Controle mental de máquinas: +2 nos testes técnicos.",
+      "efeitos": [{ "tipo": "teste", "teste": "tecnico", "bonus": 2, "alcance": "contractor" }]
+    },
+    "heritages/spark-of-life": {
+      "descricao": "O Spark se move e se protege: regenera 5% da vida por vez.",
+      "efeitos": [{ "tipo": "regeneracao", "percentual": 5, "alcance": "contractor" }]
+    },
+    "heritages/ghost-in-the-shell": {
+      "descricao": "A Paradox Seed leva a influência dele adiante: a barra do portal enche 20% mais rápido.",
+      "efeitos": [{ "tipo": "exploracao", "portal": 20, "alvos": 0 }]
+    },
+    "heritages/world-wide-web": {
+      "descricao": "Root Control sobre o Dominion: +2 nos testes de exploração.",
+      "efeitos": [{ "tipo": "teste", "teste": "exploracao", "bonus": 2, "alcance": "contractor" }]
+    },
+    "heritages/artificial-gains": {
+      "descricao": "Habilidades biológicas por meios mecânicos: +15% de vida no contractor.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "pvMax", "percentual": 15, "alcance": "contractor" }]
+    },
+    "heritages/grey-gooliath": {
+      "descricao": "Titanização: +15% de ataque no contractor.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "ataque", "percentual": 15, "alcance": "contractor" }]
+    },
+    "heritages/the-world-engine-roars": {
+      "descricao": "Capstone: toda máquina vira Specialty, +2 nos testes técnicos e +10% de ataque.",
+      "efeitos": [{ "tipo": "teste", "teste": "tecnico", "bonus": 2, "alcance": "contractor" }, { "tipo": "atributo", "atributo": "ataque", "percentual": 10, "alcance": "contractor" }]
+    },
+    "heritages/beast-unburdened": {
+      "descricao": "A Divine Beast: +10% de ataque no contractor.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "ataque", "percentual": 10, "alcance": "contractor" }]
+    },
+    "heritages/symbols-of-power": {
+      "descricao": "Vasos do Holy Symbol: +5% de ataque nas companions.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "ataque", "percentual": 5, "alcance": "companions" }]
+    },
+    "heritages/god-of-many-things": {
+      "descricao": "Deus completo, segundo Domain: +10% de vida e de vontade no contractor.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "pvMax", "percentual": 10, "alcance": "contractor" }, { "tipo": "atributo", "atributo": "vontade", "percentual": 10, "alcance": "contractor" }]
+    },
+    "heritages/avatars-of-divinity": {
+      "descricao": "Avatares nas formas de Sacred e Divine Beast: a habilidade Matilha.",
+      "efeitos": [{ "tipo": "acao", "acao": "matilha", "alcance": "contractor" }]
+    },
+    "heritages/sacrificed-sheep-please-respond": {
+      "descricao": "A fé dos fiéis: as missões pagam 10% a mais.",
+      "efeitos": [{ "tipo": "missao", "percentual": 10 }]
+    },
+    "heritages/need-faith-will-travel": {
+      "descricao": "Caminhos divinos entre os Domains: o portal também oferece os mundos já visitados.",
+      "efeitos": [{ "tipo": "viagem", "modo": "voltar" }]
+    },
+    "heritages/olympuss-mons": {
+      "descricao": "Mais um Domain e mais uma Divine Beast: +15% de vontade no contractor.",
+      "efeitos": [{ "tipo": "atributo", "atributo": "vontade", "percentual": 15, "alcance": "contractor" }]
     }
   }
 }
