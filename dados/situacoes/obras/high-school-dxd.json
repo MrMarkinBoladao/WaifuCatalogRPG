@@ -208,7 +208,8 @@
         "obra": "High School DxD"
       },
       "texto": [
-        "Um prédio antigo no campus de Kuoh. Lá dentro, velas, um sofá vermelho e {alvo}, que serve chá como quem já sabe tudo sobre o grupo. \"Vocês têm me ajudado. Por quê?\""
+        "Um prédio antigo no campus de Kuoh. Lá dentro, velas, um sofá vermelho e {alvo}, que serve chá como quem já sabe tudo sobre o grupo.",
+        { "fala": "alvo", "texto": "Vocês têm me ajudado. Por quê?" }
       ],
       "escolhas": [
         {
@@ -219,7 +220,8 @@
           },
           "sucesso": {
             "texto": [
-              "{alvo} escuta, pensa e sorri. \"Uma aliança, então. E já tenho um problema para dividir: anjos caídos numa igreja abandonada, fazendo algo que não deveriam.\""
+              "{alvo} escuta, pensa e sorri.",
+              { "fala": "alvo", "texto": "Uma aliança, então. E já tenho um problema para dividir: anjos caídos numa igreja abandonada, fazendo algo que não deveriam." }
             ],
             "efeitos": [
               {
@@ -270,7 +272,8 @@
           "texto": "Agradecer o chá e sair",
           "resultado": {
             "texto": [
-              "{alvo} acompanha o grupo até a porta, educada e atenta. \"A oferta fica de pé.\""
+              "{alvo} acompanha o grupo até a porta, educada e atenta.",
+              { "fala": "alvo", "texto": "A oferta fica de pé." }
             ]
           }
         }

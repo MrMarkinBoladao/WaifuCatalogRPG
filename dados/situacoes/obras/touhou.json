@@ -34,7 +34,7 @@
       "alvo": { "nome": "Cirno", "obra": "Touhou" },
       "texto": [
         "A névoa do lago está tingida de vermelho. Fadas voam em bandos, mais agitadas do que nunca, e uma delas, de asas de gelo, se planta no meio do caminho.",
-        "\"Eu sou a mais forte daqui! Ninguém passa!\" É {alvo}."
+        { "fala": "alvo", "texto": "Eu sou a mais forte daqui! Ninguém passa!" }
       ],
       "escolhas": [
         {
@@ -145,7 +145,8 @@
       "alvo": { "nome": "Izayoi Sakuya", "obra": "Touhou" },
       "texto": [
         "Os corredores da mansão são maiores por dentro do que por fora, e mudam de lugar quando ninguém está olhando.",
-        "Num piscar de olhos, uma empregada de cabelos prateados está diante do grupo, com facas entre os dedos. Ninguém a viu chegar. {alvo} faz uma reverência perfeita. \"A senhora não recebe visitas sem hora marcada.\""
+        "Num piscar de olhos, uma empregada de cabelos prateados está diante do grupo, com facas entre os dedos. Ninguém a viu chegar. {alvo} faz uma reverência perfeita.",
+        { "fala": "alvo", "texto": "A senhora não recebe visitas sem hora marcada." }
       ],
       "escolhas": [
         {
@@ -184,7 +185,7 @@
       "lugar": "mansao-scarlet",
       "periodo": "noite",
       "alvo": { "nome": "Remilia Scarlet", "obra": "Touhou" },
-      "texto": ["No alto da mansão, sob uma lua vermelha que não deveria estar ali, {alvo} espera sentada, como quem sabia que o grupo viria. \"Vieram reclamar da névoa?\""],
+      "texto": ["No alto da mansão, sob uma lua vermelha que não deveria estar ali, {alvo} espera sentada, como quem sabia que o grupo viria.", { "fala": "alvo", "texto": "Vieram reclamar da névoa? Que gente sem educação." }],
       "escolhas": [
         {
           "texto": "Duelo de spell cards pela névoa",

@@ -23,7 +23,8 @@
         "obra": "Konosuba"
       },
       "texto": [
-        "A guilda de aventureiros de Axel está cheia: gente bebendo, gente reclamando, gente devendo. No balcão, {alvo} sorri o sorriso profissional de quem já viu de tudo. \"Vão querer um trabalho?\""
+        "A guilda de aventureiros de Axel está cheia: gente bebendo, gente reclamando, gente devendo. No balcão, {alvo} sorri o sorriso profissional de quem já viu de tudo.",
+        { "fala": "alvo", "texto": "Vão querer um trabalho?" }
       ],
       "escolhas": [
         {
@@ -492,7 +493,8 @@
         }
       },
       "texto": [
-        "{alvo} senta à mesa do grupo na guilda, sem pedir licença. \"Vocês parecem fortes. Eu preciso de um grupo para uma quest. Não perguntem por que o último me largou.\""
+        "{alvo} senta à mesa do grupo na guilda, sem pedir licença.",
+        { "fala": "alvo", "texto": "Vocês parecem fortes. Eu preciso de um grupo para uma quest. Não perguntem por que o último me largou." }
       ],
       "escolhas": [
         {
@@ -583,7 +585,8 @@
         "obra": "Konosuba"
       },
       "texto": [
-        "No balcão da guilda, {alvo} entrega um formulário e um cartão em branco. \"A taxa de cadastro é mil eris por pessoa. Depois, é só tocar no cartão: ele mostra os atributos e sugere uma classe.\""
+        "No balcão da guilda, {alvo} entrega um formulário e um cartão em branco.",
+        { "fala": "alvo", "texto": "A taxa de cadastro é mil eris por pessoa. Depois, é só tocar no cartão: ele mostra os atributos e sugere uma classe." }
       ],
       "escolhas": [
         {

@@ -274,6 +274,12 @@ O que cada companion sente pelo contractor, em dimensões de 0 a 100, e o laço 
 - **Laços.** Duas companions da mesma obra começam com amizade 30; de obras diferentes, 10. A tela mostra os laços fortes.
 - **Romance.** Opcional, desligado por padrão (Mais → Romance), consensual e nunca explícito. Mesmo ligado, só existe para quem está em `dados/elegibilidade.json`, a lista de quem a própria obra estabelece como adulto; ela começa vazia, porque o banco de personagens não traz idade. Com a pessoa na lista e amizade 50+, conversar faz o romance crescer devagar.
 
+## Personalidade
+
+Traços de quem a obra define com clareza, em `dados/personalidades.json` (25 personagens dos mundos de campanha): leal, competitiva, gentil, tímida, orgulhosa, alegre, séria, calculista. Ninguém ganha traço por sorteio: quem não está na lista reage do jeito padrão. Cada traço mexe um pouco na relação: a competitiva ganha mais respeito na vitória, a séria no treino; a gentil abre mais na conversa, a tímida demora mais para fazer amizade mas confia antes; a orgulhosa sente falta de lutar em 4 dias, a alegre não se ressente da reserva; a leal sente mais a venda de uma amiga e nunca fica com lealdade abaixo de 60; a calculista quase não sente venda nenhuma. Os traços aparecem no Séquito.
+
+As cenas podem ter **falas** com o nome de quem fala (formato em [`situacoes.md`](situacoes.md#falas-cenas-no-estilo-visual-novel)); as cenas de campanha com fala no fim do parágrafo já foram convertidas.
+
 ## Gravação e exportação
 
 - A partida grava sozinha no navegador depois de cada ação (`localStorage`), com várias partidas lado a lado.
@@ -346,6 +352,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 10 (feita, v0.10.0) — fase 2, economia:** medidor (`ferramentas/economia.mjs`) e faixa combinada com teste; recompensa de missão escalada pelo preço do tier do mundo; salário da Company em dinheiro do mundo; serviços nos lugares (curandeiro, refeição, presente, transporte, informante, aula com mestre, equipamento). O simulador passou a jogar missões como um jogador. Formato de partida 6. Melhorias da base pagas ficam com o Stronghold (fase 3).
 
 **Etapa 11 (feita, v0.11.0) — fase 3, relações:** dimensões (amizade, confiança, respeito, lealdade, rivalidade e romance opcional), laços entre companions, reações a venda e a ausência, *Conversar*, lealdade de No Loyalty (quem não confia não luta), romance só com lista de elegíveis. Formato de partida 7. Próximas da fase 3: cenas com fala por personagem e personalidade (etapa 12), reputação por facção e calendário (13), Stronghold com Devotion Points (14).
+
+**Etapa 12 (feita, v0.12.0) — fase 3, falas e personalidade:** falas por personagem nas cenas (balão com o nome), 18 cenas convertidas, traços de personalidade de 25 personagens com efeito nas relações. Próximas: reputação por facção e calendário (13), Stronghold com Devotion Points (14).
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

@@ -1,0 +1,40 @@
+{
+  "_sobre": "Traços de personalidade de quem a obra define com clareza (docs/design.md#personalidade). Ninguém ganha traço por sorteio: quem não está aqui não tem traço, e reage do jeito padrão. Cada traço muda um pouco como a relação com o contractor anda.",
+  "tracos": {
+    "leal": "Venda de amiga dói mais; a lealdade nunca cai abaixo de 60.",
+    "competitiva": "Vitória dá mais respeito.",
+    "gentil": "Conversar dá mais amizade.",
+    "timida": "Conversar rende menos amizade no começo (amizade abaixo de 40), mas mais confiança.",
+    "orgulhosa": "Sente falta de lutar mais cedo (4 dias na reserva).",
+    "alegre": "Não se ressente de ficar na reserva.",
+    "seria": "Treino dá mais respeito.",
+    "calculista": "Venda de outra pessoa quase não pesa."
+  },
+  "pessoas": [
+    { "nome": "Erza Scarlet", "obra": "Fairy Tail", "tracos": ["seria", "leal", "competitiva"] },
+    { "nome": "Lucy Heartfilia", "obra": "Fairy Tail", "tracos": ["gentil", "alegre"] },
+    { "nome": "Wendy Marvell", "obra": "Fairy Tail", "tracos": ["gentil", "timida"] },
+    { "nome": "Aqua", "obra": "KonoSuba", "tracos": ["orgulhosa", "alegre"] },
+    { "nome": "Megumin", "obra": "KonoSuba", "tracos": ["orgulhosa", "competitiva"] },
+    { "nome": "Darkness", "obra": "KonoSuba", "tracos": ["leal", "seria"] },
+    { "nome": "Rias Gremory", "obra": "High School DxD", "tracos": ["orgulhosa", "leal"] },
+    { "nome": "Himejima Akeno", "obra": "High School DxD", "tracos": ["gentil", "leal"] },
+    { "nome": "Weiss Schnee", "obra": "RWBY", "tracos": ["orgulhosa", "seria"] },
+    { "nome": "Ruby Rose", "obra": "RWBY", "tracos": ["alegre", "gentil"] },
+    { "nome": "Blake Belladonna", "obra": "RWBY", "tracos": ["timida", "seria"] },
+    { "nome": "Yang Xiao Long", "obra": "RWBY", "tracos": ["alegre", "competitiva"] },
+    { "nome": "Pyrrha Nikos", "obra": "RWBY", "tracos": ["gentil", "seria"] },
+    { "nome": "Hyuuga Hinata", "obra": "Naruto", "tracos": ["timida", "gentil"] },
+    { "nome": "Haruno Sakura", "obra": "Naruto", "tracos": ["competitiva", "leal"] },
+    { "nome": "Tsunade", "obra": "Naruto", "tracos": ["orgulhosa", "competitiva"] },
+    { "nome": "Bulma", "obra": "Dragonball series", "tracos": ["orgulhosa", "calculista"] },
+    { "nome": "Android 18", "obra": "Dragonball series", "tracos": ["calculista", "seria"] },
+    { "nome": "Hakurei Reimu", "obra": "Touhou", "tracos": ["seria", "orgulhosa"] },
+    { "nome": "Kirisame Marisa", "obra": "Touhou", "tracos": ["competitiva", "alegre"] },
+    { "nome": "Izayoi Sakuya", "obra": "Touhou", "tracos": ["seria", "leal"] },
+    { "nome": "Remilia Scarlet", "obra": "Touhou", "tracos": ["orgulhosa", "calculista"] },
+    { "nome": "Cirno", "obra": "Touhou", "tracos": ["orgulhosa", "alegre", "competitiva"] },
+    { "nome": "Patchouli Knowledge", "obra": "Touhou", "tracos": ["seria", "timida"] },
+    { "nome": "Hong Meiling", "obra": "Touhou", "tracos": ["alegre", "leal"] }
+  ]
+}

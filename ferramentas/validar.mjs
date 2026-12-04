@@ -83,6 +83,11 @@ export function validar(dados) {
       if (item && typeof item === 'object') {
         if (typeof item.texto !== 'string') erros.push(onde + ': parágrafo condicional sem `texto`.');
         condicao(onde + ' (parágrafo condicional)', item.quando);
+        if (item.fala != null) {
+          if (typeof item.fala !== 'string' || !item.fala.trim()) erros.push(onde + ': fala sem quem fala.');
+          else if (item.fala === 'alvo' && !temAlvo) erros.push(onde + ': fala do alvo numa situação sem alvo.');
+          if (/^["“—-]/.test(item.texto || '')) avisos.push(onde + ': a fala já vem entre aspas na tela; tire as aspas ou o travessão do texto.');
+        }
         p = item.texto;
       }
       for (const m of String(p).matchAll(/\{([^}]*)\}/g)) {
@@ -379,6 +384,17 @@ export function validar(dados) {
     for (const k of Object.keys(sv.efeito || {})) if (!EFEITOS_DE_SERVICO.includes(k)) erros.push(onde + ': efeito desconhecido "' + k + '".');
     if (!Object.keys(sv.efeito || {}).length) erros.push(onde + ': sem efeito.');
     for (const t of (sv.lugar && sv.lugar.tags) || []) if (!TAGS_DE_LUGAR.includes(t)) erros.push(onde + ': tag de lugar desconhecida "' + t + '".');
+  }
+
+  // Personalidades: traço conhecido e pessoa que existe no banco.
+  const pers = dados.jogo.personalidades || { tracos: {}, pessoas: [] };
+  for (const p of pers.pessoas || []) {
+    const onde = 'personalidades.json › ' + p.nome;
+    for (const t of p.tracos || []) if (!pers.tracos[t]) erros.push(onde + ': traço desconhecido "' + t + '".');
+    if (!acharNoBanco(dados, p.nome, p.obra)) erros.push(onde + ': não está no banco de personagens (' + p.obra + ').');
+  }
+  for (const p of (dados.jogo.elegibilidade && dados.jogo.elegibilidade.pessoas) || []) {
+    if (!p.fonte) erros.push('elegibilidade.json › ' + p.nome + ': diga a fonte que estabelece a idade adulta.');
   }
 
   // Ações, tags e inimigos

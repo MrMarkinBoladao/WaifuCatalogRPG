@@ -10,6 +10,17 @@ import { resultadoDaBuild } from './leitura.js';
 import { membrosDaPartida } from './grupo.js';
 import { DIMENSOES, RELACAO_INICIAL, LEALDADE_MINIMA_PARA_LUTAR, DIAS_ATE_SENTIR_FALTA } from './regras.js';
 
+// Traços de personalidade de quem a obra define (dados/personalidades.json). Sem sorteio.
+export function tracosDe(dados, membro) {
+  const lista = (dados.jogo && dados.jogo.personalidades && dados.jogo.personalidades.pessoas) || [];
+  const p = lista.find((x) => normalizarNome(x.nome) === normalizarNome(membro.nome) && normalizarNome(x.obra) === normalizarNome(membro.obra || ''));
+  return p ? p.tracos : [];
+}
+
+function tem(dados, membro, traco) {
+  return tracosDe(dados, membro).includes(traco);
+}
+
 function limitar(v) {
   return Math.max(0, Math.min(100, Math.round(v)));
 }
@@ -49,6 +60,7 @@ export function mudarRelacao(jogo, dados, membro, mudancas) {
     if (!DIMENSOES.includes(k)) continue;
     r[k] = limitar((r[k] || 0) + v);
   }
+  if (tem(dados, membro, 'leal') && r.lealdade < 60 && !semLealdadeDeBinding(jogo, dados)) r.lealdade = 60;
   return r;
 }
 
@@ -98,7 +110,7 @@ function companions(jogo, dados) {
 // Vitória: quem lutou respeita mais o contractor, e quem lutou junto fica mais próximo.
 export function depoisDaVitoria(jogo, dados, chavesQueLutaram) {
   const ms = companions(jogo, dados).filter((m) => chavesQueLutaram.includes(m.chave));
-  for (const m of ms) mudarRelacao(jogo, dados, m, { respeito: 2, confianca: 1, lealdade: 1 });
+  for (const m of ms) mudarRelacao(jogo, dados, m, { respeito: tem(dados, m, 'competitiva') ? 4 : 2, confianca: 1, lealdade: 1 });
   for (let i = 0; i < ms.length; i++) for (let j = i + 1; j < ms.length; j++) {
     const l = lacoEntre(jogo, ms[i], ms[j]);
     l.amizade = limitar(l.amizade + 1);
@@ -108,7 +120,7 @@ export function depoisDaVitoria(jogo, dados, chavesQueLutaram) {
 
 // Treino junto: amizade.
 export function depoisDoTreino(jogo, dados, chaves) {
-  for (const m of companions(jogo, dados).filter((x) => chaves.includes(x.chave))) mudarRelacao(jogo, dados, m, { amizade: 2, respeito: 1 });
+  for (const m of companions(jogo, dados).filter((x) => chaves.includes(x.chave))) mudarRelacao(jogo, dados, m, { amizade: 2, respeito: tem(dados, m, 'seria') ? 3 : 1 });
   return [];
 }
 
@@ -119,7 +131,9 @@ export function depoisDaVenda(jogo, dados, vendida) {
   for (const m of companions(jogo, dados)) {
     if (m.chave === vendida.chave) continue;
     const l = lacoEntre(jogo, m, vendida);
-    const golpe = l.rivalidade > l.amizade ? 2 : 5 + Math.round(l.amizade / 10);
+    let golpe = l.rivalidade > l.amizade ? 2 : 5 + Math.round(l.amizade / 10);
+    if (tem(dados, m, 'leal')) golpe = Math.round(golpe * 1.5);
+    if (tem(dados, m, 'calculista')) golpe = Math.round(golpe / 2);
     mudarRelacao(jogo, dados, m, { confianca: -golpe, lealdade: -Math.ceil(golpe / 2) });
     if (l.amizade >= 40) msgs.push(m.nome + ' não fala com ' + (jogo.build.contractor || 'o contractor') + ' pelo resto do dia: ' + vendida.nome + ' era amiga.');
     else if (l.rivalidade > l.amizade && l.rivalidade >= 30) msgs.push(m.nome + ' não parece sentir falta de ' + vendida.nome + '.');
@@ -138,10 +152,12 @@ export function conferirAusencias(jogo, dados) {
       continue;
     }
     if (!est.reservaDesde) est.reservaDesde = jogo.dia;
+    if (tem(dados, m, 'alegre')) continue;
     const dias = jogo.dia - est.reservaDesde;
-    if (dias >= DIAS_ATE_SENTIR_FALTA) {
+    const limite = tem(dados, m, 'orgulhosa') ? 4 : DIAS_ATE_SENTIR_FALTA;
+    if (dias >= limite) {
       mudarRelacao(jogo, dados, m, { amizade: -1, confianca: -1 });
-      if (dias === DIAS_ATE_SENTIR_FALTA) msgs.push(m.nome + ' está há uma semana na reserva e pergunta se ainda vai junto em alguma coisa.');
+      if (dias === limite) msgs.push(m.nome + (limite < DIAS_ATE_SENTIR_FALTA ? ' não aguenta mais ficar de fora e diz isso na cara.' : ' está há uma semana na reserva e pergunta se ainda vai junto em alguma coisa.'));
     }
   }
   return msgs;
@@ -156,6 +172,11 @@ export function conversar(jogo, dados, chave) {
   if (jogo.conversas[chave] === jogo.dia) return { ok: false, motivo: 'Vocês já conversaram hoje.' };
   jogo.conversas[chave] = jogo.dia;
   const mud = { amizade: 3, confianca: 2 };
+  if (tem(dados, m, 'gentil')) mud.amizade += 2;
+  if (tem(dados, m, 'timida') && relacaoDoMembro(jogo, dados, m).amizade < 40) {
+    mud.amizade -= 1;
+    mud.confianca += 2;
+  }
   if (podeTerRomance(jogo, dados, m) && relacaoDoMembro(jogo, dados, m).amizade >= 50) mud.romance = 2;
   const r = mudarRelacao(jogo, dados, m, mud);
   if (r.lealdade < 100 && semLealdadeDeBinding(jogo, dados)) r.lealdade = limitar(r.lealdade + 3);
@@ -167,7 +188,7 @@ export function conversar(jogo, dados, chave) {
 export function resumoDasRelacoes(jogo, dados) {
   estadoDasRelacoes(jogo);
   const cs = companions(jogo, dados);
-  const membros = cs.map((m) => ({ chave: m.chave, nome: m.nome, relacao: { ...relacaoDoMembro(jogo, dados, m) }, romancePossivel: podeTerRomance(jogo, dados, m), recusa: recusaLutar(jogo, dados, m), conversouHoje: jogo.conversas[m.chave] === jogo.dia }));
+  const membros = cs.map((m) => ({ chave: m.chave, nome: m.nome, tracos: tracosDe(dados, m), relacao: { ...relacaoDoMembro(jogo, dados, m) }, romancePossivel: podeTerRomance(jogo, dados, m), recusa: recusaLutar(jogo, dados, m), conversouHoje: jogo.conversas[m.chave] === jogo.dia }));
   const lacos = [];
   for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {
     const l = lacoEntre(jogo, cs[i], cs[j]);

@@ -136,7 +136,7 @@ export function iniciarSituacao(ctx, sit, alvoFixo = null) {
     alvo,
     companion,
     fase: 'escolha',
-    paragrafos: paragrafos(sit.texto, vars, c),
+    paragrafos: paragrafos(sit.texto, vars, c, { falas: true }),
   };
   const evs = registrarEvento(jogo, { tipo: 'situacao', id: sit.id, local: ctx.local.mundo });
   jogo.cena.avisos = mensagensDeEventos(ctx, evs);
@@ -253,7 +253,7 @@ export function aplicarRamo(ctx, ramo, extraTexto = {}) {
   const cena = ctx.jogo.cena;
   const vars = variaveisDoTexto(ctx, extraTexto);
   cena.fase = 'resultado';
-  cena.paragrafos = paragrafos(ramo.texto, vars, ctx);
+  cena.paragrafos = paragrafos(ramo.texto, vars, ctx, { falas: true });
   cena.mudancas = [];
   cena.pendente = null;
   for (const ef of ramo.efeitos || []) aplicarEfeito(ctx, ef, cena);

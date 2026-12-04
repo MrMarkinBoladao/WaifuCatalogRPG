@@ -81,6 +81,7 @@ export function carregarDadosDoJogo() {
     ressurreicao: lerJson(join(d, 'ressurreicao.json')),
     servicos: lerJson(join(d, 'servicos.json')).servicos,
     elegibilidade: lerJson(join(d, 'elegibilidade.json')),
+    personalidades: lerJson(join(d, 'personalidades.json')),
     missoes: carregarMissoes(),
     situacoes: carregarSituacoes(),
   };

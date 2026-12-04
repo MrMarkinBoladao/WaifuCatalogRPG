@@ -303,7 +303,8 @@
         "obra": "RWBY"
       },
       "texto": [
-        "Um cargueiro atracado, membros do White Fang de máscara descarregando caixas de Dust, e no meio deles {alvo}, girando a bengala e reclamando da lentidão de todo mundo. \"Vocês de novo? Sabem quanto custa um capanga bom hoje em dia?\""
+        "Um cargueiro atracado, membros do White Fang de máscara descarregando caixas de Dust, e no meio deles {alvo}, girando a bengala e reclamando da lentidão de todo mundo.",
+        { "fala": "alvo", "texto": "Vocês de novo? Sabem quanto custa um capanga bom hoje em dia?" }
       ],
       "escolhas": [
         {
@@ -415,7 +416,8 @@
         "obra": "RWBY"
       },
       "texto": [
-        "Na entrada da Beacon Academy, {alvo} observa o grupo por cima dos óculos, tablet na mão. \"Visitantes. Que tipo de visitantes?\""
+        "Na entrada da Beacon Academy, {alvo} observa o grupo por cima dos óculos, tablet na mão.",
+        { "fala": "alvo", "texto": "Visitantes. Que tipo de visitantes?" }
       ],
       "escolhas": [
         {
@@ -439,7 +441,8 @@
           },
           "falha": {
             "texto": [
-              "{alvo} interrompe a demonstração na metade com um gesto da varinha. \"Suficiente.\""
+              "{alvo} interrompe a demonstração na metade com um gesto da varinha.",
+              { "fala": "alvo", "texto": "Suficiente." }
             ],
             "efeitos": [
               {
@@ -590,7 +593,8 @@
         "obra": "RWBY"
       },
       "texto": [
-        "{alvo} espera na beira da falésia, caneca de café na mão. \"Os alunos de Beacon fazem isto no primeiro dia. Desçam, encontrem uma relíquia num templo em ruínas no meio da floresta e voltem. Vai haver Grimm.\"",
+        "{alvo} espera na beira da falésia, caneca de café na mão.",
+        { "fala": "alvo", "texto": "Os alunos de Beacon fazem isto no primeiro dia. Desçam, encontrem uma relíquia num templo em ruínas no meio da floresta e voltem. Vai haver Grimm." },
         "Lá embaixo, a floresta inteira parece prender a respiração."
       ],
       "escolhas": [
@@ -618,7 +622,8 @@
                   ],
                   "vitoria": {
                     "texto": [
-                      "O grupo volta à falésia com a peça na mão e Grimm virando fumaça atrás de si. {alvo} toma um gole de café. \"Interessante.\""
+                      "O grupo volta à falésia com a peça na mão e Grimm virando fumaça atrás de si. {alvo} toma um gole de café.",
+                      { "fala": "alvo", "texto": "Interessante." }
                     ],
                     "efeitos": [
                       {
@@ -637,7 +642,8 @@
                   },
                   "derrota": {
                     "texto": [
-                      "Os professores de Beacon tiram o grupo da floresta. {alvo} não parece decepcionado: \"Amanhã de novo.\""
+                      "Os professores de Beacon tiram o grupo da floresta. {alvo} não parece decepcionado.",
+                      { "fala": "alvo", "texto": "Amanhã de novo." }
                     ]
                   }
                 }
@@ -653,7 +659,8 @@
           },
           "sucesso": {
             "texto": [
-              "Um caminho pelas pedras, longe das tocas. O grupo volta com a relíquia sem uma luta sequer. {alvo} ergue uma sobrancelha: \"Isso também conta.\""
+              "Um caminho pelas pedras, longe das tocas. O grupo volta com a relíquia sem uma luta sequer. {alvo} ergue uma sobrancelha.",
+              { "fala": "alvo", "texto": "Isso também conta." }
             ],
             "efeitos": [
               {

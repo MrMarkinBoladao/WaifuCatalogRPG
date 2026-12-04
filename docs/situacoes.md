@@ -229,6 +229,12 @@ Números em efeitos, dificuldades e tiers aceitam contas com `+ - * /` e parênt
 
 ---
 
+## Falas (cenas no estilo visual novel)
+
+Num `texto` de situação ou de ramo, um item `{ "fala": "alvo", "texto": "Ninguém passa!" }` vira um balão com o nome de quem fala. `fala` pode ser `alvo`, `companion`, `contractor` ou um nome escrito (com marcadores, se precisar: `"Makarov"`). O texto vai sem aspas e sem travessão: a tela põe o nome em cima. Fala do alvo numa situação sem alvo é erro; fala sem nome resolvido some, em vez de aparecer sem dono. Fora das cenas (diário, escolhas), a fala vira `Nome: “texto”`. Aceita `quando`, como qualquer parágrafo condicional.
+
+Use fala quando a pessoa diz algo que importa para a cena; narração continua sendo narração. Escreva a fala no jeito da personagem, mas com palavras suas: nada de copiar falas da obra.
+
 ## Missões
 
 Modelos em `dados/missoes/*.json`, em `{ "missoes": [ … ] }`:

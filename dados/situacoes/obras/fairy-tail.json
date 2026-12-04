@@ -207,7 +207,8 @@
           },
           "sucesso": {
             "texto": [
-              "Espada contra espada até o fim da tarde. {alvo} sorri pela primeira vez: \"Você aprende rápido.\""
+              "Espada contra espada até o fim da tarde. {alvo} sorri pela primeira vez.",
+              { "fala": "alvo", "texto": "Você aprende rápido." }
             ],
             "efeitos": [
               {
@@ -275,7 +276,8 @@
                   },
                   "derrota": {
                     "texto": [
-                      "{alvo} embainha a espada. \"Treine mais e volte.\""
+                      "{alvo} embainha a espada.",
+                      { "fala": "alvo", "texto": "Treine mais e volte." }
                     ],
                     "efeitos": [
                       {

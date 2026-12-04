@@ -11,6 +11,7 @@ import { CONVIVIOS, conviviosDaBuild } from './lures.js';
 import { resumoDosVinculos } from './vinculos.js';
 import { dinheiro } from './servicos.js';
 import { resumoDasRelacoes } from './relacoes.js';
+import { separarFala } from './textos.js';
 import { mundoEhDaObra } from './leitura.js';
 import { resumoDoContrato, opcoesDevolviveis, devolucaoDePessoa } from './contrato.js';
 import { NOME_DA_DIMENSAO, CHANCE_DE_MORTE, custoDaAmarracao, COMPLIANCES_PARA_CAPTURA, CONDICOES_DE_MISSAO, MAX_MISSOES_ATIVAS } from './regras.js';
@@ -225,6 +226,13 @@ export function iniciarInterface(doc, dados) {
     return x + '</div><p class="apagado" style="margin-top:8px">Sem crédito? O empréstimo fica na Loja, em Serviços da Company.</p></div>';
   }
 
+  // Fala de personagem: um balão com o nome de quem fala (cena no estilo visual novel).
+  function paragrafoDaCena(p) {
+    const f = separarFala(p);
+    if (!f) return '<p>' + esc(p) + '</p>';
+    return '<div class="fala"><span class="quem">' + esc(f.quem) + '</span><p>' + esc(f.texto) + '</p></div>';
+  }
+
   function cartaoDeServicos(b) {
     const conhecidos = Object.entries(ui.jogo.relacoes).filter(([, r]) => !r.capturada && mundoEhDaObra(dados, b.local.mundo, r.obra));
     let x = '<div class="cartao"><div class="linha entre"><h3>Serviços aqui</h3><span class="apagado">Salário: ' + esc(dinheiro(b.salario)) + '</span></div>';
@@ -316,7 +324,7 @@ export function iniciarInterface(doc, dados) {
     h += '<div class="cena-titulo">' + esc(c.titulo) + '</div>';
     if (c.alvo) h += cartaoDoAlvo(c.alvo);
     if (c.fase === 'escolha') {
-      h += '<div class="narrativa">' + c.paragrafos.map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+      h += '<div class="narrativa">' + c.paragrafos.map(paragrafoDaCena).join('') + '</div>';
       const es = escolhasDaCena(contextoDoJogo(ui.jogo, dados));
       h += '<div class="escolhas">';
       for (const e of es) {
@@ -330,7 +338,7 @@ export function iniciarInterface(doc, dados) {
     if (c.escolha) h += '<div class="escolha-feita">→ ' + esc(c.escolha) + '</div>';
     if (c.teste) h += '<div class="teste-resultado ' + (c.teste.sucesso ? 'ok' : 'falha') + '">' + esc(c.teste.nome) + ' (' + esc(c.teste.membro) + ', ' + pct(c.teste.chance) + '): ' + (c.teste.sucesso ? 'sucesso' : 'falha') + '</div>';
     if (c.fimDoCombate) h += '<div class="teste-resultado ' + (c.fimDoCombate === 'vitoria' ? 'ok' : 'falha') + '">' + ({ vitoria: 'Vitória', derrota: 'Derrota', fuga: 'Fuga' }[c.fimDoCombate] || '') + '</div>';
-    h += '<div class="narrativa">' + (c.paragrafos || []).map((p) => '<p>' + esc(p) + '</p>').join('') + '</div>';
+    h += '<div class="narrativa">' + (c.paragrafos || []).map(paragrafoDaCena).join('') + '</div>';
     if (c.mudancas && c.mudancas.length) h += '<ul class="mudancas">' + c.mudancas.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
     if (c.logDoCombate && c.logDoCombate.length) h += '<details><summary>Como foi a luta</summary><div class="log">' + c.logDoCombate.map((l) => '<div>' + esc(l) + '</div>').join('') + '</div></details>';
     const pend = c.pendente && c.pendente.tipo === 'combate';
@@ -408,6 +416,7 @@ export function iniciarInterface(doc, dados) {
       const rel = !m.ehContractor && rels.membros.find((x) => x.chave === m.chave);
       if (rel) {
         const dims = ['amizade', 'confianca', 'respeito', 'lealdade'].concat(rel.relacao.rivalidade ? ['rivalidade'] : [], rel.romancePossivel ? ['romance'] : []);
+        if (rel.tracos.length) h += '<div style="margin-top:6px">' + rel.tracos.map((t) => '<span class="chip">' + esc(t) + '</span>').join(' ') + '</div>';
         h += '<div class="apagado" style="margin-top:6px">' + dims.map((k) => esc(NOME_DA_DIMENSAO[k]) + ' ' + rel.relacao[k]).join(' · ') + '</div>';
         if (rel.recusa) h += '<p class="erro">Ainda não confia em ' + esc(ui.jogo.build.contractor || 'você') + ' para lutar junto (lealdade baixa: converse com ela).</p>';
         if (!b.morte.rip) h += '<button class="pequeno" style="margin-top:6px" data-acao="conversar" data-id="' + esc(m.chave) + '"' + (rel.conversouHoje ? ' disabled' : '') + '>' + (rel.conversouHoje ? 'Já conversaram hoje' : 'Conversar') + '</button>';
