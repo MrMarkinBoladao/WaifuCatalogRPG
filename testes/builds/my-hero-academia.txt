@@ -1,0 +1,52 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.0.0
+
+## Resumo
+Contractor: Sol
+Mundo inicial: My Hero Academia [Start of canon]
+DR: 5
+Intensity: 3
+Budget inicial: 125
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 125
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 125
+Subtotal: 0
+
+## Talents
+- Communication Talent | custo 10 | saldo 115
+- Administrative Talent | custo 10 | saldo 105
+Subtotal: 20
+
+## Other Perks
+- Body Tune-Up | custo 5 | saldo 100
+Subtotal: 5
+
+## Companions
+- Rumi Usagiyama/Mirko | obra My Hero Academia | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 80
+- Keigo Takami/Hawks | obra My Hero Academia | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 60
+- Aizawa Shota/Eraserhead | obra My Hero Academia | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 40
+Subtotal: 60
+
+## Conferência
+Budget inicial: 125
+Empréstimo: 0
+Ganhos: 0
+Gastos: 85
+Saldo final: 40
+Dívida: não
+
+## Avisos
+- nenhum

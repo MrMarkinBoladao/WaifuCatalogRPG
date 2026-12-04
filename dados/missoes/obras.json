@@ -1,0 +1,95 @@
+{
+  "_sobre": "Missões da Company ligadas a uma obra: só são oferecidas no mundo dela. Formato em docs/situacoes.md#missões.",
+  "missoes": [
+    {
+      "id": "contrato-de-huntsman",
+      "titulo": "Contrato de Huntsman",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "RWBY" },
+      "descricao": ["Uma vila fora das muralhas de Vale pediu Huntsmen, e nenhum time de Beacon está livre. A Company aceitou por vocês. Vença três lutas contra o que estiver rondando."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 6
+    },
+    {
+      "id": "missao-rank-b",
+      "titulo": "Missão rank B",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Naruto" },
+      "descricao": ["Um pergaminho com selo de duas vilas: um ninja renegado anda vendendo segredos na fronteira. Encontre, vença e volte sem ser visto."],
+      "objetivos": [
+        { "tipo": "vencer", "quantidade": 2, "descricao": "Vencer lutas" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "furtivo" }, "descricao": "Passar num teste furtivo" }
+      ],
+      "recompensa": "12 + dr*6",
+      "prazoDias": 7
+    },
+    {
+      "id": "exame-chunin",
+      "titulo": "O exame chunin",
+      "escopo": "standard",
+      "categoria": "Challenge Runs",
+      "quando": { "obra": "Naruto", "flag": { "nome": "reputacao-shinobi", "min": 1 } },
+      "descricao": ["Alguém na Company apostou que um time de fora passaria nas provas do exame chunin. Prove que a aposta foi boa: lute, sobreviva e mostre técnica."],
+      "objetivos": [
+        { "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" },
+        { "tipo": "teste", "quantidade": 2, "filtro": { "tipo": "combate" }, "descricao": "Passar em testes de combate" }
+      ],
+      "recompensa": "40 + dr*25",
+      "prazoDias": 12
+    },
+    {
+      "id": "esferas-do-dragao",
+      "titulo": "As sete esferas",
+      "escopo": "standard",
+      "categoria": "Retrievals",
+      "quando": { "obra": "Dragonball" },
+      "descricao": ["Um cliente da Company quer saber se as Esferas do Dragão funcionam mesmo. Junte as sete. O desejo, curiosamente, fica com vocês."],
+      "objetivos": [{ "tipo": "flag", "flag": "esferas", "quantidade": 7, "descricao": "Juntar as Esferas do Dragão" }],
+      "recompensa": "50 + dr*30",
+      "prazoDias": 25,
+      "unica": true
+    },
+    {
+      "id": "patrulha-de-rotina",
+      "titulo": "Patrulha de rotina",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "My Hero Academia" },
+      "descricao": ["A Company quer números de criminalidade mais baixos em Musutafu esta semana. Vença duas lutas e ajude onde a força bruta resolve."],
+      "objetivos": [
+        { "tipo": "vencer", "quantidade": 2, "descricao": "Vencer lutas" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "fisico" }, "descricao": "Passar num teste físico" }
+      ],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 6
+    },
+    {
+      "id": "caca-a-renegados",
+      "titulo": "Caça a renegados",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "High School DxD" },
+      "descricao": ["Demônios renegados demais em Kuoh para a casa que cuida da cidade. A Company oferece o serviço por fora. Vença três lutas."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 6
+    },
+    {
+      "id": "quest-de-subjugacao",
+      "titulo": "Quest de subjugação",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Konosuba" },
+      "descricao": ["O quadro de Axel está cheio de quests que ninguém pega. A Company paga um extra por cada uma. Vença três lutas e explore os arredores."],
+      "objetivos": [
+        { "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" },
+        { "tipo": "explorar", "quantidade": 3, "descricao": "Explorar" }
+      ],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 7
+    }
+  ]
+}

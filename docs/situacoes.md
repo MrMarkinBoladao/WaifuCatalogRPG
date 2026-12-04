@@ -148,7 +148,7 @@ Formas de inimigo, que podem se misturar na lista:
 
 | Forma | Exemplo |
 |---|---|
-| O alvo da situação | `"alvo"` |
+| O alvo da situação | `"alvo"`, ou `{ "alvo": true, "acoes": ["encanto"] }` para dar a ele habilidades a mais (o Quirk, a técnica da obra) |
 | Genérico de `dados/inimigos.json` | `{ "inimigo": "soldado", "quantidade": 2 }`, com `"tier"` para trocar o tier |
 | Escrito na hora | `{ "nome": "Beowolf", "tier": "dr-2", "tags": ["mt"], "acoes": ["furia-selvagem"], "quantidade": "1-3" }` |
 | Sorteado do banco | `{ "banco": { "tierMin": "dr-1", "tierMax": "dr" } }` (capturáveis) |

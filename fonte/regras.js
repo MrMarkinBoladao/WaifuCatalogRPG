@@ -1,6 +1,6 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.1.0';
+export const VERSAO_JOGO = '0.2.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor

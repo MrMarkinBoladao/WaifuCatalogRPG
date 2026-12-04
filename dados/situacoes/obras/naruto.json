@@ -1,0 +1,174 @@
+{
+  "_sobre": "Situações de Naruto (o mundo shinobi). Missões ranqueadas, chakra, ninjas renegados, Ichiraku. Cadeia curta: a ponte da Terra das Ondas (flag ponte-das-ondas, 1 e 2).",
+  "comum": { "quando": { "obra": "Naruto" } },
+  "situacoes": [
+    {
+      "id": "mesa-de-missoes",
+      "titulo": "A mesa de missões",
+      "peso": 12,
+      "intervalo": 3,
+      "texto": ["No prédio do Hokage, um chunin entediado espalha pergaminhos sobre a mesa: missões rank D e C para quem não é da vila mas paga a taxa e aceita as regras."],
+      "escolhas": [
+        {
+          "texto": "Pegar uma missão rank D",
+          "resultado": {
+            "texto": ["Achar um gato fujão, pintar uma cerca, colher ervas. Humilhante, mas paga, e a vila passa a conhecer o grupo."],
+            "efeitos": [{ "creditos": 3 }, { "xp": 3 }, { "flag": { "nome": "reputacao-shinobi", "somar": 1 } }]
+          }
+        },
+        {
+          "texto": "Pegar uma missão rank C de escolta",
+          "resultado": {
+            "texto": ["Um construtor de pontes precisa chegar em casa, na Terra das Ondas. \"Só bandidos comuns no caminho\", diz o pergaminho."],
+            "efeitos": [{ "flag": { "nome": "ponte-das-ondas", "valor": 1 } }, { "xp": 3 }]
+          }
+        },
+        {
+          "texto": "Pedir algo mais sério",
+          "quando": { "flag": { "nome": "reputacao-shinobi", "min": 2 } },
+          "dica": "O grupo já tem nome na vila.",
+          "resultado": { "texto": ["O chunin olha para os lados e passa um pergaminho com o selo da Company escondido no meio dos oficiais."], "efeitos": [{ "missao": "missao-rank-b" }] }
+        }
+      ]
+    },
+    {
+      "id": "emboscada-na-estrada",
+      "titulo": "Bandidos comuns",
+      "peso": 18,
+      "unica": true,
+      "quando": { "flag": { "nome": "ponte-das-ondas", "min": 1, "max": 1 } },
+      "alvo": { "nome": "Momochi Zabuza", "obra": "Naruto" },
+      "texto": [
+        "A névoa sobe do lago de repente, espessa demais para ser natural. De dentro dela, uma espada enorme e uma voz: \"O construtor fica. Vocês podem ir.\"",
+        "Os bandidos comuns do pergaminho eram, na verdade, {alvo}, o Demônio da Névoa Oculta."
+      ],
+      "escolhas": [
+        {
+          "texto": "Proteger o construtor",
+          "resultado": {
+            "texto": ["A névoa se fecha em volta do grupo."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["{alvo} recua para dentro da névoa, ferido. O construtor chega vivo, e a ponte vai ser terminada."], "efeitos": [{ "flag": { "nome": "ponte-das-ondas", "valor": 2 } }, { "creditos": "dr*3" }, { "xp": 14 }, { "afinidade": 10 }] },
+                  "captura": { "texto": ["O vínculo pega {alvo} no meio da névoa. A espada baixa devagar. O construtor nunca entende direito o que viu."], "efeitos": [{ "flag": { "nome": "ponte-das-ondas", "valor": 2 } }, { "creditos": "dr*2" }, { "xp": 14 }] },
+                  "derrota": { "texto": ["{alvo} poupa o grupo — um assassino de aluguel não trabalha de graça — e leva o construtor."], "efeitos": [{ "flag": { "nome": "ponte-das-ondas", "valor": 2 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Dissipar a névoa",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/land-talent", "defenses/environmental-defense"] },
+          "dica": "Quem sente o chakra no ar vê através da névoa.",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Sem a névoa, {alvo} perde a vantagem. Ele avalia o grupo, embainha a espada e some. \"Outra hora.\""], "efeitos": [{ "flag": { "nome": "ponte-das-ondas", "valor": 2 } }, { "creditos": "dr*2" }, { "xp": 12 }, { "afinidade": 15 }] },
+          "falha": {
+            "texto": ["A névoa resiste. {alvo} ataca."],
+            "efeitos": [{ "combate": { "inimigos": ["alvo"], "vitoria": { "texto": ["Por pouco."], "efeitos": [{ "flag": { "nome": "ponte-das-ondas", "valor": 2 } }, { "creditos": "dr*2" }] } } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ichiraku",
+      "titulo": "Ichiraku Ramen",
+      "peso": 8,
+      "intervalo": 3,
+      "texto": ["Uma barraquinha de ramen com cortina de pano, o cheiro de caldo tomando a rua inteira. Shinobi de todas as idades sentam lado a lado no balcão."],
+      "escolhas": [
+        {
+          "texto": "Comer e ouvir as conversas",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": { "texto": ["Entre uma tigela e outra, o grupo fica sabendo de um exame chunin, de um time que voltou ferido e de quem anda sumindo da vila."], "efeitos": [{ "curar": 25 }, { "flag": { "nome": "informado", "somar": 1 } }, { "xp": 4 }] },
+          "falha": { "texto": ["Ninguém conversa com forasteiros. Mas o ramen é ótimo."], "efeitos": [{ "curar": 25 }] }
+        },
+        { "texto": "Só comer", "resultado": { "texto": ["Uma tigela grande de missô com porco. Às vezes é tudo de que o grupo precisa."], "efeitos": [{ "curar": 30 }] } }
+      ]
+    },
+    {
+      "id": "ninja-renegado",
+      "titulo": "Bandana riscada",
+      "peso": 10,
+      "texto": ["Um shinobi com a bandana da vila riscada de ponta a ponta: um ninja renegado, com preço pela cabeça em mais de um país."],
+      "escolhas": [
+        {
+          "texto": "Cobrar a recompensa",
+          "resultado": {
+            "texto": ["Ele forma selos com as mãos mais rápido do que os olhos acompanham."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Ninja renegado", "tier": "dr-1", "tags": ["hz"], "acoes": ["analise"] }],
+                  "vitoria": { "texto": ["O posto de fronteira paga a recompensa, e o app converte."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 8 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir o rastro até o esconderijo",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": { "texto": ["O esconderijo tem pergaminhos roubados de três vilas. Devolvê-los rende mais do que a recompensa."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 10 }] },
+          "falha": { "texto": ["O rastro termina num rio. Ninja renegado sabe sumir."] }
+        },
+        { "texto": "Deixar para os caçadores da vila", "resultado": { "texto": ["Os ANBU cuidam disso. Provavelmente."] } }
+      ]
+    },
+    {
+      "id": "treino-de-chakra",
+      "titulo": "Andar na árvore",
+      "peso": 8,
+      "intervalo": 4,
+      "texto": ["Num campo de treino vazio, marcas de kunai sobem os troncos até lá em cima: alguém treinou controle de chakra aqui, subindo árvores só com os pés."],
+      "escolhas": [
+        {
+          "texto": "Tentar o mesmo",
+          "teste": { "tipo": "mistico", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Na décima tentativa, os pés grudam na casca. Na vigésima, o grupo chega ao topo."], "efeitos": [{ "xp": 14 }] },
+          "falha": { "texto": ["Quedas, muitas quedas. O chakra não obedece a quem não nasceu com ele — ainda."], "efeitos": [{ "xp": 5 }, { "dano": 10 }] }
+        },
+        {
+          "texto": "Treinar taijutsu, sem chakra",
+          "quando": { "tem": "talents/martial-talent" },
+          "dica": "Martial Talent: dá para aprender sem chakra, como certo ninja de macacão verde.",
+          "resultado": { "texto": ["Flexões, chutes, corridas com pesos. O corpo aprende rápido o que a vila leva anos para ensinar."], "efeitos": [{ "xp": 14 }] }
+        },
+        { "texto": "Só descansar à sombra", "resultado": { "texto": ["As marcas de kunai ficam para outro dia."], "efeitos": [{ "curar": 20 }] } }
+      ]
+    },
+    {
+      "id": "treino-de-equipe",
+      "titulo": "Treino de equipe",
+      "peso": 10,
+      "alvo": { "banco": { "tierMin": "dr-2", "tierMax": "dr" } },
+      "texto": ["{alvo} treina por conta própria num campo da vila, lançando kunai em alvos de madeira. Acerta todos. Depois percebe que tem plateia."],
+      "escolhas": [
+        {
+          "texto": "Propor um treino de verdade",
+          "resultado": {
+            "texto": ["{alvo} sorri e assume a posição."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["Um treino duro e honesto. {alvo} faz uma reverência no fim."], "efeitos": [{ "afinidade": 15 }, { "xp": 6 }] },
+                  "derrota": { "texto": ["{alvo} vence, mas aponta o que o grupo fez de bom. Ninja de verdade respeita esforço."], "efeitos": [{ "afinidade": 10 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Elogiar a pontaria",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["{alvo} fica sem jeito, depois conta da equipe, do sensei, dos sonhos."], "efeitos": [{ "afinidade": 18 }] },
+          "falha": { "texto": ["{alvo} desconfia de elogios de estranhos. Faz sentido, num mundo de espiões."] }
+        },
+        { "texto": "Não atrapalhar", "resultado": { "texto": ["Os alvos de madeira continuam caindo."] } }
+      ]
+    }
+  ]
+}

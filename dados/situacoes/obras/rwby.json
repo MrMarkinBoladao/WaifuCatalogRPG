@@ -1,0 +1,210 @@
+{
+  "_sobre": "Situações de RWBY (Remnant). Grimm atraídos por emoções negativas, Dust, Aura e Semblance, Beacon e o crime de Vale. Cadeia curta: os roubos de Dust (flag dust-roubado, 1 e 2).",
+  "comum": { "quando": { "obra": "RWBY" } },
+  "situacoes": [
+    {
+      "id": "matilha-de-grimm",
+      "titulo": "Olhos vermelhos na mata",
+      "peso": 16,
+      "intervalo": 1,
+      "texto": [
+        "Olhos vermelhos entre as árvores, depois máscaras de osso branco. Grimm — e eles vêm atrás de medo, raiva, tristeza. Qualquer emoção negativa no grupo é um farol."
+      ],
+      "escolhas": [
+        {
+          "texto": "Manter a calma e lutar",
+          "resultado": {
+            "texto": ["Os Beowolves avançam em bando, rosnando."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Beowolf", "tier": "dr-2", "tags": ["mt"], "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["Os Grimm se desfazem em fumaça preta, como sempre: nada de corpos, nada de troféus. A Company paga a limpeza."], "efeitos": [{ "creditos": "dr" }, { "xp": 4 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Esvaziar a mente até os Grimm perderem o interesse",
+          "quando": { "temAlguma": ["defenses/stress-defense", "talents/soul-talent"] },
+          "dica": "Stress Defense ou Soul Talent: calma de verdade, do tipo que os Grimm não sentem.",
+          "resultado": { "texto": ["Respiração lenta, coração lento. Os Grimm farejam o ar, confusos, e seguem para outro lado. Em Remnant, poucos conseguem isso."], "efeitos": [{ "xp": 6 }] }
+        },
+        {
+          "texto": "Recuar até a estrada",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["A estrada fica a poucos minutos, e os Grimm não gostam de campo aberto. Não hoje, pelo menos."] },
+          "falha": {
+            "texto": ["Correr é emoção também. Os Grimm alcançam o grupo."],
+            "efeitos": [{ "combate": { "inimigos": [{ "nome": "Beowolf", "tier": "dr-2", "tags": ["mt"], "quantidade": "3" }] } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nevermore",
+      "titulo": "Uma sombra no céu",
+      "peso": 6,
+      "quando": { "dr": { "min": 6 } },
+      "texto": ["Uma sombra enorme cobre o sol: um Nevermore, asas de dezenas de metros e penas que caem como lanças."],
+      "escolhas": [
+        {
+          "texto": "Derrubar a ave",
+          "resultado": {
+            "texto": ["Ela mergulha."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Nevermore", "tier": "dr", "tags": ["mt"], "acoes": ["furia-selvagem"] }],
+                  "vitoria": { "texto": ["O Nevermore cai e vira fumaça antes de tocar o chão. Algum Huntsman vai contar essa história num bar de Vale."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 10 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Esconder-se nas ruínas",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": { "texto": ["A ave passa, circula duas vezes e vai embora."] },
+          "falha": { "texto": ["As penas chovem antes de o grupo chegar às ruínas."], "efeitos": [{ "dano": 20 }] }
+        }
+      ]
+    },
+    {
+      "id": "loja-de-dust",
+      "titulo": "From Dust Till Dawn",
+      "peso": 12,
+      "unica": true,
+      "texto": [
+        "Noite em Vale. Uma loja de Dust, vitrines cheias de cristais coloridos, e homens de terno preto e óculos escuros entrando todos de uma vez. Na porta, um homem de chapéu-coco e bengala acende um charuto."
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar e interromper o roubo",
+          "resultado": {
+            "texto": ["Os capangas largam os sacos de Dust e partem para cima do grupo."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Capanga de terno", "tier": "dr-3", "quantidade": "3" }],
+                  "vitoria": {
+                    "texto": ["O homem de chapéu-coco suspira, aponta a bengala e foge num tiro de fumaça. Roman Torchwick, diz o dono da loja, tremendo. O app da Company registra a intervenção."],
+                    "efeitos": [{ "creditos": "dr" }, { "xp": 6 }, { "flag": { "nome": "dust-roubado", "valor": 1 } }]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir os ladrões de longe",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": { "texto": ["Os ladrões levam o Dust para um armazém nas docas. Agora o grupo sabe onde."], "efeitos": [{ "xp": 8 }, { "flag": { "nome": "dust-roubado", "valor": 1 } }] },
+          "falha": { "texto": ["O homem de chapéu-coco olha direto para o esconderijo do grupo, sorri e vai embora. Ele sabe."] }
+        },
+        { "texto": "Não é problema do séquito", "resultado": { "texto": ["A polícia de Vale chega meia hora depois. Tarde demais."] } }
+      ]
+    },
+    {
+      "id": "armazem-nas-docas",
+      "titulo": "O armazém nas docas",
+      "peso": 16,
+      "unica": true,
+      "quando": { "flag": { "nome": "dust-roubado", "min": 1, "max": 1 } },
+      "alvo": { "nome": "Roman Torchwick", "obra": "RWBY" },
+      "texto": ["Caixas de Dust roubado até o teto, e no meio delas {alvo}, girando a bengala. \"Vocês de novo. Sabem quanto custa um capanga bom hoje em dia?\""],
+      "escolhas": [
+        {
+          "texto": "Prender {alvo}",
+          "resultado": {
+            "texto": ["{alvo} ri e aponta a bengala."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "nome": "Capanga de terno", "tier": "dr-3", "quantidade": "2" }],
+                  "vitoria": { "texto": ["{alvo} escapa por uma claraboia no último segundo, mas o Dust fica. A Company paga bem por isso."], "efeitos": [{ "flag": { "nome": "dust-roubado", "valor": 2 } }, { "creditos": "dr*3" }, { "xp": 12 }] },
+                  "captura": { "texto": ["O vínculo pega {alvo} no meio de uma piada. \"Isso não estava no plano\", ele resmunga. O Dust volta para os donos."], "efeitos": [{ "flag": { "nome": "dust-roubado", "valor": 2 } }, { "xp": 12 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Negociar",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["{alvo} gosta de quem fala a língua dele. Leva metade das caixas e deixa o resto \"como cortesia profissional\"."], "efeitos": [{ "flag": { "nome": "dust-roubado", "valor": 2 } }, { "afinidade": 20 }, { "creditos": "dr" }] },
+          "falha": { "texto": ["{alvo} acha graça e some com tudo antes que alguém perceba."], "efeitos": [{ "flag": { "nome": "dust-roubado", "valor": 2 } }] }
+        }
+      ]
+    },
+    {
+      "id": "beacon",
+      "titulo": "Portões de Beacon",
+      "peso": 8,
+      "intervalo": 5,
+      "alvo": { "nome": "Glynda Goodwitch", "obra": "RWBY" },
+      "texto": ["Na entrada da Beacon Academy, {alvo} observa o grupo por cima dos óculos, tablet na mão. \"Visitantes. Que tipo de visitantes?\""],
+      "escolhas": [
+        {
+          "texto": "Oferecer ajuda nas aulas de combate",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Uma demonstração no ringue que deixa os alunos de boca aberta. {alvo} quase sorri."], "efeitos": [{ "afinidade": 20 }, { "xp": 10 }] },
+          "falha": { "texto": ["{alvo} interrompe a demonstração na metade com um gesto da varinha. \"Suficiente.\""], "efeitos": [{ "afinidade": 5 }, { "xp": 4 }] }
+        },
+        {
+          "texto": "Perguntar sobre os Grimm da região",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["{alvo} explica com precisão de professora onde os Grimm têm aparecido. Informação valiosa."], "efeitos": [{ "afinidade": 12 }, { "flag": { "nome": "informado", "somar": 1 } }] },
+          "falha": { "texto": ["\"Isso não é assunto para visitantes.\""] }
+        },
+        { "texto": "Agradecer e ir embora", "resultado": { "texto": ["{alvo} anota alguma coisa no tablet."] } }
+      ]
+    },
+    {
+      "id": "cacada-em-campo",
+      "titulo": "Caçada em campo",
+      "peso": 10,
+      "alvo": { "banco": { "tierMin": "dr-2", "tierMax": "dr" } },
+      "texto": ["{alvo} limpa a arma depois de uma luta contra Grimm, a Aura ainda brilhando de leve. Pelo jeito, a caçada foi longa."],
+      "escolhas": [
+        {
+          "texto": "Oferecer ajuda para a próxima leva",
+          "resultado": {
+            "texto": ["Não demora: mais Grimm saem da mata, atraídos pelo cansaço de {alvo}."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Ursa", "tier": "dr-1", "tags": ["mt"], "quantidade": "2" }],
+                  "vitoria": { "texto": ["Lutar lado a lado aproxima. {alvo} agradece com um soco no ombro."], "efeitos": [{ "afinidade": 25 }, { "xp": 8 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar sobre a Semblance de {alvo}",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["{alvo} fala da própria Semblance com orgulho, e de como ela apareceu pela primeira vez."], "efeitos": [{ "afinidade": 15 }] },
+          "falha": { "texto": ["\"Isso é pessoal\", responde {alvo}, e muda de assunto."] }
+        },
+        { "texto": "Seguir caminho", "resultado": { "texto": ["Cada um com a sua caçada."] } }
+      ]
+    },
+    {
+      "id": "conhecida-de-remnant",
+      "titulo": "{companion} reconhece o lugar",
+      "peso": 8,
+      "intervalo": 4,
+      "companion": { "obra": "RWBY" },
+      "texto": ["{companion} para no meio da rua de Vale e fica olhando para uma loja, uma esquina, um banco de praça. \"Eu já estive aqui. Quer dizer… uma eu de outro lugar esteve.\""],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} guiar o grupo pela cidade",
+          "resultado": { "texto": ["{companion} conhece os atalhos, os lugares baratos e onde os Huntsmen bebem. O dia rende."], "efeitos": [{ "xp": 8 }, { "curar": 20 }, { "flag": { "nome": "informado", "somar": 1 } }] }
+        },
+        { "texto": "Conversar sobre o que isso significa", "resultado": { "texto": ["Uma conversa estranha sobre clones, memórias e lar. No fim, {companion} decide que o lar é o séquito."], "efeitos": [{ "curar": 15 }] } }
+      ]
+    }
+  ]
+}

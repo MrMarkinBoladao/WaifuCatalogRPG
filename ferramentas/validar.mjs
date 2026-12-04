@@ -82,6 +82,7 @@ export function validar(dados) {
     for (const s of lista) {
       if (s === 'alvo' || s.alvo) {
         if (!temAlvo) erros.push(onde + ': inimigo "alvo" numa situação sem alvo.');
+        for (const a of s.acoes || []) if (!acoes[a]) erros.push(onde + ': ação desconhecida "' + a + '".');
         continue;
       }
       if (s.banco) {

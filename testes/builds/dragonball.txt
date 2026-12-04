@@ -1,0 +1,25 @@
+Contractor: Kaio
+Starting World: Dragonball (Classic Adventure) [DR 5]
+Starting budget 125
+
+Intensity [3]
+50%/50% -1
+Hardcore +3
+
+Origin
+Drop-In free [125]
+
+Bindings
+Seal of Approval free [125]
+
+Talents
+Martial Talent -10 [115]
+Engineering Talent -20 [95]
+
+Companions
+Launch(T2)[buy] from Dragonball series -2 [93]
+Chi-Chi(T5)[buy] from Dragonball series -20 [73]
+Ran-Fan/Ran Fuan(T4)[buy] from Dragonball -10 [63]
+Videl(T4)[buy] from Dragonball series -10 [53]
+
+Final balance 53

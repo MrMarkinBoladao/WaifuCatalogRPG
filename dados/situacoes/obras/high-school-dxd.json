@@ -1,0 +1,166 @@
+{
+  "_sobre": "Situações de High School DxD. Demônios, anjos e anjos caídos dividindo Kuoh em segredo; contratos de demônio, demônios renegados e Sacred Gears. Cadeia curta: a igreja abandonada (flag igreja-abandonada, 1 e 2).",
+  "comum": { "quando": { "obra": "High School DxD" } },
+  "situacoes": [
+    {
+      "id": "panfleto",
+      "titulo": "Um panfleto estranho",
+      "peso": 10,
+      "intervalo": 4,
+      "texto": ["Na estação de Kuoh, alguém entrega a {contractor} um panfleto com um círculo mágico impresso: \"Seu desejo realizado!\". Quem conhece o mundo sabe: é como os demônios da cidade conseguem contratos."],
+      "escolhas": [
+        {
+          "texto": "Ativar o círculo e ver quem aparece",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Um demônio jovem surge no apartamento, sem jeito, e aceita um pedido simples em troca de um preço simples. A conversa rende mais do que o contrato: agora o grupo sabe quem manda na cidade."], "efeitos": [{ "xp": 6 }, { "flag": { "nome": "conhece-os-demonios", "somar": 1 } }] },
+          "falha": { "texto": ["O demônio que aparece cobra caro por um desejo pequeno. Contrato é contrato."], "efeitos": [{ "creditos": "-2" }, { "flag": { "nome": "conhece-os-demonios", "somar": 1 } }] }
+        },
+        {
+          "texto": "Estudar o círculo",
+          "teste": { "tipo": "mistico", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["O círculo traz o brasão de uma casa nobre do Submundo: Gremory. Informação valiosa."], "efeitos": [{ "xp": 8 }, { "flag": { "nome": "conhece-os-demonios", "somar": 1 } }] },
+          "falha": { "texto": ["Os símbolos não fazem sentido."] }
+        },
+        { "texto": "Jogar fora", "resultado": { "texto": ["Melhor não chamar ninguém."] } }
+      ]
+    },
+    {
+      "id": "demonio-renegado",
+      "titulo": "Demônio renegado",
+      "peso": 14,
+      "intervalo": 1,
+      "texto": ["Num galpão abandonado nos arredores de Kuoh, algo enorme se alimenta. Um demônio renegado: fugiu do próprio mestre, perdeu a razão e ficou com o poder."],
+      "escolhas": [
+        {
+          "texto": "Caçar o renegado",
+          "resultado": {
+            "texto": ["Ele ri com uma voz que não é de uma pessoa só."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Demônio renegado", "tier": "dr-1", "tags": ["cr", "dr"], "acoes": ["furia-selvagem"] }],
+                  "vitoria": { "texto": ["O renegado se desfaz. Alguma casa nobre do Submundo vai ficar sabendo que alguém fez o trabalho dela, e a Company paga a caça."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 8 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Avisar quem cuida da cidade",
+          "quando": { "flag": { "nome": "conhece-os-demonios", "min": 1 } },
+          "dica": "O grupo já sabe a quem os demônios da cidade respondem.",
+          "resultado": { "texto": ["Um recado pelo círculo certo, e naquela noite o galpão fica em silêncio. No dia seguinte, um envelope com o brasão Gremory agradece."], "efeitos": [{ "xp": 6 }, { "creditos": "dr" }, { "flag": { "nome": "favor-gremory", "somar": 1 } }] }
+        },
+        { "texto": "Ir embora antes que ele perceba", "resultado": { "texto": ["O galpão fica para trás."] } }
+      ]
+    },
+    {
+      "id": "clube-de-ocultismo",
+      "titulo": "O Clube de Pesquisa do Oculto",
+      "peso": 10,
+      "intervalo": 5,
+      "quando": { "flag": { "nome": "favor-gremory", "min": 1 } },
+      "alvo": { "nome": "Rias Gremory", "obra": "High School DxD" },
+      "texto": ["Um prédio antigo no campus de Kuoh. Lá dentro, velas, um sofá vermelho e {alvo}, que serve chá como quem já sabe tudo sobre o grupo. \"Vocês têm me ajudado. Por quê?\""],
+      "escolhas": [
+        {
+          "texto": "Responder com franqueza",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["{alvo} escuta, pensa e sorri. \"Uma aliança, então. Por enquanto.\""], "efeitos": [{ "afinidade": 25 }, { "xp": 8 }] },
+          "falha": { "texto": ["{alvo} não fica convencida, mas também não fecha a porta."], "efeitos": [{ "afinidade": 8 }] }
+        },
+        {
+          "texto": "Oferecer ajuda com o próximo problema da casa Gremory",
+          "resultado": { "texto": ["{alvo} desliza um mapa pela mesa: anjos caídos numa igreja abandonada, fazendo algo que não deveriam."], "efeitos": [{ "afinidade": 10 }, { "flag": { "nome": "igreja-abandonada", "valor": 1 } }] }
+        },
+        { "texto": "Agradecer o chá e sair", "resultado": { "texto": ["{alvo} acompanha o grupo até a porta, educada e atenta."] } }
+      ]
+    },
+    {
+      "id": "igreja",
+      "titulo": "A igreja abandonada",
+      "peso": 18,
+      "unica": true,
+      "quando": { "flag": { "nome": "igreja-abandonada", "min": 1, "max": 1 } },
+      "alvo": { "nome": "Raynare", "obra": "High School DxD" },
+      "texto": ["Na igreja abandonada nos limites da cidade, padres renegados guardam a porta. Lá dentro, {alvo}, uma anja caída de asas negras, prepara um ritual para arrancar uma Sacred Gear de alguém que não pediu nada disso."],
+      "escolhas": [
+        {
+          "texto": "Invadir e impedir o ritual",
+          "resultado": {
+            "texto": ["Os padres renegados sacam pistolas de luz e espadas."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Padre renegado", "tier": "dr-2", "quantidade": "2" }, { "alvo": true, "acoes": ["encanto"] }],
+                  "vitoria": { "texto": ["O ritual se desfaz antes do fim. Quem estava no altar sai com vida, confusa e assustada. {alvo} foge pelas janelas altas."], "efeitos": [{ "flag": { "nome": "igreja-abandonada", "valor": 2 } }, { "creditos": "dr*3" }, { "xp": 14 }] },
+                  "captura": { "texto": ["O vínculo prende {alvo} no meio do ritual, que se desfaz sozinho. Quem estava no altar sai com vida."], "efeitos": [{ "flag": { "nome": "igreja-abandonada", "valor": 2 } }, { "xp": 14 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Entrar sem ser vistos e tirar a vítima de lá",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": { "texto": ["Um vitral quebrado, uma corda e uma saída pelos fundos. O ritual fica sem a peça principal."], "efeitos": [{ "flag": { "nome": "igreja-abandonada", "valor": 2 } }, { "creditos": "dr*2" }, { "xp": 12 }] },
+          "falha": {
+            "texto": ["{alvo} olha para cima no pior momento."],
+            "efeitos": [{ "combate": { "inimigos": [{ "alvo": true, "acoes": ["encanto"] }, { "nome": "Padre renegado", "tier": "dr-2", "quantidade": "2" }] } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sacred-gear",
+      "titulo": "Uma Sacred Gear",
+      "peso": 6,
+      "intervalo": 8,
+      "texto": ["Um estudante comum de Kuoh, apavorado: há dias, um bracelete de luz aparece no braço dele sem aviso. Uma Sacred Gear despertando — e todas as facções da cidade vão querer saber de quem é."],
+      "escolhas": [
+        {
+          "texto": "Ensinar o garoto a esconder o poder",
+          "teste": { "tipo": "mistico", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Uma semana de treino, e o bracelete só aparece quando ele quer. Ninguém mais vai caçá-lo por isso."], "efeitos": [{ "xp": 10 }, { "tempo": 1 }] },
+          "falha": { "texto": ["O poder escapa no pior momento. Pelo menos o garoto sabe, agora, que não está sozinho."], "efeitos": [{ "xp": 4 }] }
+        },
+        {
+          "texto": "Levar o caso a quem cuida da cidade",
+          "quando": { "flag": { "nome": "favor-gremory", "min": 1 } },
+          "resultado": { "texto": ["A casa Gremory assume a proteção dele, e fica devendo mais um favor ao grupo."], "efeitos": [{ "flag": { "nome": "favor-gremory", "somar": 1 } }, { "creditos": "dr" }] }
+        },
+        { "texto": "Não se envolver", "resultado": { "texto": ["Alguém vai se envolver. Talvez não alguém bom."] } }
+      ]
+    },
+    {
+      "id": "tres-faccoes",
+      "titulo": "Asas negras, asas brancas",
+      "peso": 8,
+      "alvo": { "banco": { "tierMin": "dr-2", "tierMax": "dr+1" } },
+      "texto": ["{alvo} aparece num telhado de Kuoh, olhando a cidade como quem vigia território. Em DxD, cada encontro desses é também uma questão de facção."],
+      "escolhas": [
+        {
+          "texto": "Mostrar que o grupo não é de nenhuma facção",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Um grupo neutro, numa cidade dividida em três, é novidade. {alvo} se interessa e conversa."], "efeitos": [{ "afinidade": 18 }] },
+          "falha": { "texto": ["{alvo} não acredita em neutralidade e vai embora."], "efeitos": [{ "afinidade": -5 }] }
+        },
+        {
+          "texto": "Testar a força de {alvo}",
+          "resultado": {
+            "texto": ["{alvo} aceita sem hesitar."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["{alvo} reconhece a força do grupo. Na cidade, isso vale como apresentação."], "efeitos": [{ "afinidade": 12 }, { "xp": 6 }] }
+                }
+              }
+            ]
+          }
+        },
+        { "texto": "Fingir que não viu", "resultado": { "texto": ["Às vezes, é o mais prudente."] } }
+      ]
+    }
+  ]
+}

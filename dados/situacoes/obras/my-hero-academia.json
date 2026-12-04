@@ -1,0 +1,188 @@
+{
+  "_sobre": "Situações de My Hero Academia (Boku no Hero). Quirks, heróis profissionais, vilões e a lei: usar Quirk em público sem licença é crime. Cadeia curta: a fama de vigilante (flag vigilante) e a licença provisória (flag licenca-de-heroi).",
+  "comum": { "quando": { "obra": "My Hero Academia" } },
+  "situacoes": [
+    {
+      "id": "assalto-com-quirk",
+      "titulo": "Vilão na avenida",
+      "peso": 14,
+      "intervalo": 1,
+      "texto": ["Uma explosão numa avenida de Musutafu. Um vilão de Quirk exagerado — braços do tamanho de um carro — arrebenta a vitrine de um banco. Nenhum herói profissional à vista, ainda."],
+      "escolhas": [
+        {
+          "texto": "Intervir agora",
+          "resultado": {
+            "texto": ["O vilão vira na direção do grupo, rindo."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Vilão de Quirk", "tier": "dr-1", "acoes": ["furia-selvagem"] }],
+                  "vitoria": {
+                    "texto": ["O vilão cai. A polícia chega, agradece… e pergunta, educadamente, se o grupo tem licença de herói. Vigilantismo é crime aqui."],
+                    "efeitos": [{ "xp": 8 }, { "flag": { "nome": "vigilante", "somar": 1 } }]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Intervir como heróis licenciados",
+          "quando": { "flag": { "nome": "licenca-de-heroi", "min": 1 } },
+          "dica": "Com licença, a luta é trabalho, e trabalho paga.",
+          "resultado": {
+            "texto": ["Com a licença provisória no bolso, o grupo entra na luta dentro da lei."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Vilão de Quirk", "tier": "dr-1", "acoes": ["furia-selvagem"] }],
+                  "vitoria": { "texto": ["Câmeras, repórteres e um cheque da agência. O app converte."], "efeitos": [{ "xp": 8 }, { "creditos": "dr*2" }, { "flag": { "nome": "fama-local", "somar": 1 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Tirar os civis do caminho",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Ninguém se machuca. Quando os heróis chegam, só resta o vilão — e uma multidão contando quem ajudou."], "efeitos": [{ "xp": 6 }, { "flag": { "nome": "fama-local", "somar": 1 } }] },
+          "falha": { "texto": ["Destroços para todo lado. O grupo protege quem dá, e sai machucado."], "efeitos": [{ "dano": 15 }, { "xp": 4 }] }
+        },
+        { "texto": "Esperar os profissionais", "resultado": { "texto": ["Um herói de capa chega em três minutos e resolve em trinta segundos. É o trabalho dele."] } }
+      ]
+    },
+    {
+      "id": "detetive",
+      "titulo": "Uma conversa com a polícia",
+      "peso": 16,
+      "unica": true,
+      "quando": { "flag": { "nome": "vigilante", "min": 2 } },
+      "texto": ["Um detetive de chapéu e sobretudo espera o grupo na saída do hotel. \"Duas intervenções sem licença. Bem-feitas, mas ilegais. Vamos conversar.\""],
+      "escolhas": [
+        {
+          "texto": "Pedir o caminho legal",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": { "texto": ["Formulários, uma prova escrita, um teste prático num ginásio. Três dias depois, licenças provisórias de herói. Agora é trabalho."], "efeitos": [{ "flag": { "nome": "licenca-de-heroi", "valor": 1 } }, { "tirarFlag": "vigilante" }, { "tempo": 2 }, { "xp": 10 }] },
+          "falha": { "texto": ["A papelada trava. O detetive deixa passar desta vez, com um aviso sério."], "efeitos": [{ "tirarFlag": "vigilante" }] }
+        },
+        {
+          "texto": "Convencer o detetive a olhar para o outro lado",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["\"Eu não vi vocês. Mas da próxima vez, eu vejo.\""], "efeitos": [{ "tirarFlag": "vigilante" }] },
+          "falha": { "texto": ["Uma multa, e o nome do grupo numa lista."], "efeitos": [{ "creditos": "-dr" }, { "tirarFlag": "vigilante" }] }
+        }
+      ]
+    },
+    {
+      "id": "agencia",
+      "titulo": "A agência de heróis",
+      "peso": 8,
+      "intervalo": 4,
+      "quando": { "flag": { "nome": "licenca-de-heroi", "min": 1 } },
+      "alvo": { "banco": { "tierMin": "dr-1", "tierMax": "dr+1", "obra": "My Hero Academia" } },
+      "texto": ["Uma agência de heróis precisa de reforço para uma patrulha. Quem lidera a ronda é {alvo}."],
+      "escolhas": [
+        {
+          "texto": "Patrulhar com {alvo}",
+          "resultado": {
+            "texto": ["A patrulha encontra exatamente o que procurava: um grupo de vilões num beco."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Capanga de vilão", "tier": "dr-2", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["{alvo} gosta de como o grupo trabalha. A agência paga a diária."], "efeitos": [{ "afinidade": 20 }, { "creditos": "dr*2" }, { "xp": 8 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Cuidar da papelada da agência",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": { "texto": ["Relatórios em dia pela primeira vez em meses. {alvo} fica devendo um favor."], "efeitos": [{ "afinidade": 15 }, { "creditos": "dr" }] },
+          "falha": { "texto": ["A papelada vence o grupo."] }
+        },
+        { "texto": "Recusar hoje", "resultado": { "texto": ["A agência acha outra pessoa."] } }
+      ]
+    },
+    {
+      "id": "assassino-de-herois",
+      "titulo": "O assassino de heróis",
+      "peso": 6,
+      "unica": true,
+      "quando": { "flag": { "nome": "fama-local", "min": 2 } },
+      "alvo": { "nome": "Chizome Akaguro/Stain/Stendhal", "obra": "My Hero Academia" },
+      "texto": ["Um beco escuro em Hosu. Um homem de cachecol vermelho e lâminas por todo o corpo bloqueia a saída. \"Vocês querem ser heróis pela fama. Vamos ver se merecem.\""],
+      "escolhas": [
+        {
+          "texto": "Lutar",
+          "resultado": {
+            "texto": ["Ele lambe o sangue da lâmina. Quem tiver o sangue provado fica paralisado."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "alvo": true, "acoes": ["encanto", "furia-selvagem"] }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["Stain cai, ainda falando sobre falsos heróis. A polícia de Hosu o leva. A Company paga pela ameaça neutralizada."], "efeitos": [{ "creditos": "dr*3" }, { "xp": 15 }] },
+                  "captura": { "texto": ["O vínculo pega Stain no meio de um discurso. Ele olha para a marca, depois para {contractor}. \"Então me mostre o que é um herói de verdade.\""], "efeitos": [{ "xp": 15 }] },
+                  "derrota": { "texto": ["Stain decide que o grupo não vale a pena matar. Isso dói mais do que as feridas."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Responder ao ideal dele",
+          "teste": { "tipo": "social", "dificuldade": 6 },
+          "sucesso": { "texto": ["{contractor} fala do que faz e por quê, sem fama nenhuma no meio. Stain escuta, baixa a lâmina e some nos telhados. \"Talvez.\""], "efeitos": [{ "xp": 12 }, { "afinidade": 20 }] },
+          "falha": {
+            "texto": ["\"Palavras.\" Ele ataca."],
+            "efeitos": [{ "combate": { "inimigos": [{ "alvo": true, "acoes": ["encanto", "furia-selvagem"] }], "podeFugir": false } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "quirk-descontrolado",
+      "titulo": "Quirk fora de controle",
+      "peso": 8,
+      "intervalo": 5,
+      "texto": ["Uma criança chora no parque, e o ar em volta dela tremula: um Quirk acordando cedo e sem controle, perigoso para ela e para quem está perto."],
+      "escolhas": [
+        {
+          "texto": "Acalmar a criança",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Voz baixa, paciência, um sorvete. O Quirk se acalma junto com ela. Os pais não sabem como agradecer."], "efeitos": [{ "xp": 8 }, { "flag": { "nome": "fama-local", "somar": 1 } }] },
+          "falha": { "texto": ["Uma onda de força joga o grupo longe antes de a criança dormir de cansaço."], "efeitos": [{ "dano": 15 }] }
+        },
+        {
+          "texto": "Conter o efeito sem tocar na criança",
+          "quando": { "temAlguma": ["talents/psychic-talent", "talents/soul-talent"] },
+          "dica": "Quem entende de energia pessoal sabe guiar a de outra pessoa.",
+          "resultado": { "texto": ["Um toque de energia no ritmo certo, e o Quirk volta a dormir. A criança nem percebe."], "efeitos": [{ "xp": 10 }, { "flag": { "nome": "fama-local", "somar": 1 } }] }
+        },
+        { "texto": "Chamar os heróis", "resultado": { "texto": ["Um herói com Quirk de apagar Quirks chega rápido. Problema resolvido."] } }
+      ]
+    },
+    {
+      "id": "fa-de-herois",
+      "titulo": "Um pedido de autógrafo",
+      "peso": 6,
+      "intervalo": 5,
+      "quando": { "flag": { "nome": "fama-local", "min": 1 } },
+      "texto": ["Um grupo de estudantes reconhece {contractor} na rua. Querem autógrafo, foto e, principalmente, saber qual é o Quirk."],
+      "escolhas": [
+        {
+          "texto": "Atender todo mundo com paciência",
+          "resultado": { "texto": ["Meia hora de fotos e conversas. A fama cresce, e alguém posta tudo na internet."], "efeitos": [{ "xp": 4 }, { "flag": { "nome": "fama-local", "somar": 1 } }] }
+        },
+        {
+          "texto": "Explicar que não tem Quirk nenhum",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Os estudantes saem convencidos de que é o Quirk mais misterioso do Japão."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["Ninguém acredita, e agora há teorias sobre o grupo num fórum de fãs de heróis."], "efeitos": [{ "flag": { "nome": "exposto", "somar": 1 } }] }
+        }
+      ]
+    }
+  ]
+}

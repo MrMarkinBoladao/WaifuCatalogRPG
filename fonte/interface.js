@@ -148,7 +148,7 @@ export function iniciarInterface(doc, dados) {
 
   function rotuloDoExemplo(x) {
     const c = /^Contractor:\s*(.*)$/m.exec(x.texto);
-    const m = /^Starting World:\s*([^([]+)/m.exec(x.texto);
+    const m = /^(?:Starting World|Mundo inicial):[ \t]*([^([\n]+)/m.exec(x.texto);
     return (c ? c[1].trim() : x.id) + (m ? ' — ' + m[1].trim() : '');
   }
 

@@ -1,0 +1,166 @@
+{
+  "_sobre": "Situações de KonoSuba (Axel e arredores). Guilda de aventureiros, sapos gigantes, repolhos voadores, magia de explosão e dívidas. Cadeia curta: o general do Rei Demônio no castelo (flag castelo-de-beldia, 1 e 2).",
+  "comum": { "quando": { "obra": "Konosuba" } },
+  "situacoes": [
+    {
+      "id": "guilda-de-axel",
+      "titulo": "A guilda de Axel",
+      "peso": 12,
+      "intervalo": 2,
+      "alvo": { "nome": "Luna", "obra": "Konosuba" },
+      "texto": ["A guilda de aventureiros de Axel está cheia: gente bebendo, gente reclamando, gente devendo. No balcão, {alvo} sorri o sorriso profissional de quem já viu de tudo. \"Vão querer um trabalho?\""],
+      "escolhas": [
+        {
+          "texto": "Pegar a quest dos sapos gigantes",
+          "resultado": {
+            "texto": ["Cinco sapos gigantes nos campos fora da cidade. \"Cuidado: eles engolem gente\", avisa {alvo}, como quem fala do tempo."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Sapo gigante", "tier": "dr-2", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["Os sapos caem, e alguém do grupo sai coberto de gosma. A recompensa é pequena, mas é honesta."], "efeitos": [{ "creditos": "dr" }, { "xp": 5 }, { "afinidade": 5 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar {alvo} com a fila de reclamações",
+          "teste": { "tipo": "administrativo", "dificuldade": 3 },
+          "sucesso": { "texto": ["Duas horas organizando papéis e acalmando aventureiros bêbados. {alvo} fica devendo uma."], "efeitos": [{ "afinidade": 18 }, { "xp": 4 }] },
+          "falha": { "texto": ["A fila vence. {alvo} agradece a intenção."], "efeitos": [{ "afinidade": 5 }] }
+        },
+        { "texto": "Só tomar alguma coisa", "resultado": { "texto": ["A guilda serve uma bebida gelada e uma porção de sapo frito. É melhor do que parece."], "efeitos": [{ "curar": 20 }] } }
+      ]
+    },
+    {
+      "id": "repolhos",
+      "titulo": "A colheita dos repolhos",
+      "peso": 6,
+      "unica": true,
+      "texto": [
+        "O alarme da cidade toca: \"Emergência! Todos os aventureiros ao portão leste!\"",
+        "No céu, uma nuvem verde vem rápido. São repolhos. Repolhos voadores, desta temporada, que não querem ser comidos. Cada um capturado vale dinheiro."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pegar repolhos",
+          "teste": { "tipo": "fisico", "dificuldade": 4 },
+          "sucesso": { "texto": ["Sacos e sacos de repolhos furiosos. A cidade paga por cabeça — de repolho — e o app converte sem fazer perguntas."], "efeitos": [{ "creditos": "dr*3" }, { "xp": 6 }] },
+          "falha": { "texto": ["Os repolhos vencem. Alguém do grupo leva um no rosto a sessenta por hora."], "efeitos": [{ "dano": 15 }, { "creditos": "dr" }] }
+        },
+        { "texto": "Não acreditar e ficar na cama", "resultado": { "texto": ["À noite, a cidade inteira comemora com salada. O grupo come também, por pena."], "efeitos": [{ "curar": 20 }] } }
+      ]
+    },
+    {
+      "id": "explosao",
+      "titulo": "Uma explosão por dia",
+      "peso": 8,
+      "intervalo": 4,
+      "alvo": { "nome": "Megumin", "obra": "Konosuba" },
+      "texto": ["Fora da cidade, {alvo} aponta o cajado para uma rocha qualquer e recita um encantamento longo, dramático e cheio de vírgulas. \"EXPLOSION!\" A rocha some, junto com o morro atrás dela. {alvo} cai de cara no chão, sem um pingo de mana."],
+      "escolhas": [
+        {
+          "texto": "Carregar {alvo} de volta para a cidade",
+          "resultado": { "texto": ["No caminho, {alvo} dá nota à explosão do dia (oitenta e sete de cem) e explica por que nenhuma outra magia importa."], "efeitos": [{ "afinidade": 15 }] }
+        },
+        {
+          "texto": "Dar nota à explosão",
+          "teste": { "tipo": "mistico", "dificuldade": 4 },
+          "sucesso": { "texto": ["A análise sai técnica e apaixonada. {alvo} olha com outros olhos: finalmente alguém entende."], "efeitos": [{ "afinidade": 22 }, { "xp": 4 }] },
+          "falha": { "texto": ["\"Setenta? Setenta?!\" {alvo} fica ofendida pelo resto da tarde."], "efeitos": [{ "afinidade": 5 }] }
+        },
+        { "texto": "Deixar {alvo} lá", "resultado": { "texto": ["Alguém da guilda vai buscar. Sempre vai."], "efeitos": [{ "afinidade": -10 }] } }
+      ]
+    },
+    {
+      "id": "loja-de-magia",
+      "titulo": "A loja da Wiz",
+      "peso": 6,
+      "intervalo": 5,
+      "alvo": { "nome": "Wiz", "obra": "Konosuba" },
+      "texto": ["Uma lojinha de itens mágicos que nunca dá lucro, porque a dona só compra o que ninguém quer. {alvo} recebe o grupo com um sorriso enorme e uma pilha de poções que explodem quando abertas."],
+      "escolhas": [
+        {
+          "texto": "Dar conselhos de negócio",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": { "texto": ["Um plano simples: parar de comprar coisas inúteis. {alvo} anota tudo, emocionada. Provavelmente não vai seguir, mas agradece."], "efeitos": [{ "afinidade": 20 }, { "xp": 4 }] },
+          "falha": { "texto": ["{alvo} ouve tudo e compra, na mesma hora, um lote de pergaminhos que se queimam ao serem lidos."], "efeitos": [{ "afinidade": 8 }] }
+        },
+        {
+          "texto": "Comprar uma poção de cura",
+          "quando": { "creditos": { "min": 2 } },
+          "resultado": { "texto": ["Uma das poucas coisas úteis da loja. {alvo} quase chora de alegria com a venda."], "efeitos": [{ "creditos": -2 }, { "curar": 50 }, { "afinidade": 10 }] }
+        },
+        { "texto": "Só olhar", "resultado": { "texto": ["Nada ali parece seguro de tocar."] } }
+      ]
+    },
+    {
+      "id": "general-do-rei-demonio",
+      "titulo": "O castelo na colina",
+      "peso": 12,
+      "unica": true,
+      "quando": { "dia": { "min": 4 } },
+      "texto": [
+        "Um castelo abandonado perto de Axel ganhou um morador: um cavaleiro sem cabeça, general do Rei Demônio. Todo dia alguém joga uma explosão nas muralhas dele, e ele está perdendo a paciência.",
+        "Hoje, ele cavalgou até o portão da cidade, cabeça debaixo do braço, exigindo saber quem é o responsável."
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar o cavaleiro no portão",
+          "resultado": {
+            "texto": ["\"Finalmente, alguém com coragem!\" A espada sai da bainha."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Beldia, o Cavaleiro sem Cabeça", "tier": "dr+1", "tags": ["id"], "acoes": ["furia-selvagem"] }, { "nome": "Cavaleiro morto-vivo", "tier": "dr-2", "quantidade": "2" }],
+                  "vitoria": { "texto": ["Beldia cai. Axel inteira comemora, e a recompensa por um general do Rei Demônio é das grandes."], "efeitos": [{ "creditos": "dr*6" }, { "xp": 20 }, { "flag": { "nome": "castelo-de-beldia", "valor": 2 } }] },
+                  "derrota": { "texto": ["Beldia volta para o castelo, satisfeito por ter dado uma lição. Ele vai voltar."], "efeitos": [{ "flag": { "nome": "castelo-de-beldia", "valor": 1 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Lavar o cavaleiro com água benta",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Um morto-vivo não aguenta poder sagrado.",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Uma enxurrada abençoada derruba o cavaleiro e seus mortos-vivos. Beldia se desfaz pedindo desculpas a ninguém. Recompensa enorme."], "efeitos": [{ "creditos": "dr*6" }, { "xp": 20 }, { "flag": { "nome": "castelo-de-beldia", "valor": 2 } }] },
+          "falha": { "texto": ["A água sai pouca e morna. Beldia ri e volta para o castelo."], "efeitos": [{ "flag": { "nome": "castelo-de-beldia", "valor": 1 } }] }
+        },
+        { "texto": "Deixar os aventureiros de Axel resolverem", "resultado": { "texto": ["Alguém resolve. De um jeito ou de outro, sempre resolvem."], "efeitos": [{ "flag": { "nome": "castelo-de-beldia", "valor": 1 } }] } }
+      ]
+    },
+    {
+      "id": "aventureiro-de-axel",
+      "titulo": "Grupo incompleto",
+      "peso": 10,
+      "alvo": { "banco": { "tierMin": 2, "tierMax": "dr+1" } },
+      "texto": ["{alvo} senta à mesa do grupo na guilda, sem pedir licença. \"Vocês parecem fortes. Eu preciso de um grupo para uma quest. Não perguntem por que o último me largou.\""],
+      "escolhas": [
+        {
+          "texto": "Topar a quest",
+          "resultado": {
+            "texto": ["A quest é simples. Nada em Axel é simples."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Goblin", "tier": "dr-3", "quantidade": "3" }, { "nome": "Lobo de presas", "tier": "dr-2" }],
+                  "vitoria": { "texto": ["Deu certo. {alvo} comemora como se tivesse matado um dragão."], "efeitos": [{ "afinidade": 20 }, { "creditos": "dr" }, { "xp": 6 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar por que o último grupo largou",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": { "texto": ["A história é absurda, e {alvo} conta rindo de si. O grupo ganha uma boa risada e um amigo."], "efeitos": [{ "afinidade": 15 }] },
+          "falha": { "texto": ["{alvo} fica sem graça e vai procurar outra mesa."], "efeitos": [{ "afinidade": -5 }] }
+        },
+        { "texto": "Recusar", "resultado": { "texto": ["{alvo} já está na mesa ao lado, fazendo o mesmo discurso."] } }
+      ]
+    }
+  ]
+}

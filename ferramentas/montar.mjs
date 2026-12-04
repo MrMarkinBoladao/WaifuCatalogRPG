@@ -32,6 +32,8 @@ export const MODULOS = [
   'fonte/interface.js',
 ];
 
+export const EXEMPLOS = ['alvin', 'argento-vampir', 'rwby', 'naruto', 'dragonball', 'my-hero-academia', 'high-school-dxd', 'konosuba'];
+
 export function limparModulo(src) {
   return src
     .replace(/^import\s[\s\S]*?\sfrom\s+['"][^'"]+['"];?[ \t]*$/gm, '')
@@ -68,8 +70,8 @@ export function montarPagina(dados = carregarTudo({ semTextos: true })) {
   const modelo = readFileSync(join(raiz, 'fonte', 'pagina.html'), 'utf8');
   const css = readFileSync(join(raiz, 'fonte', 'estilo.css'), 'utf8');
   const versao = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8')).version;
-  // Builds de exemplo para o botão "Jogar com uma build de exemplo".
-  const exemplos = ['alvin', 'argento-vampir'].map((n) => ({ id: n, texto: readFileSync(join(raiz, 'testes', 'builds', n + '.txt'), 'utf8') }));
+  // Builds de exemplo para os botões da tela inicial: as do autor primeiro, depois uma por mundo.
+  const exemplos = EXEMPLOS.map((n) => ({ id: n, texto: readFileSync(join(raiz, 'testes', 'builds', n + '.txt'), 'utf8') }));
   dados.exemplos = exemplos;
   return modelo
     .replace('/*ESTILO*/', () => css)

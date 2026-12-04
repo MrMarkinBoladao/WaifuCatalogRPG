@@ -1,6 +1,12 @@
 {
   "_sobre": "Quando o nome de um mundo da lista oficial não bate com o nome da obra no banco de personagens, ponha aqui: \"nome do mundo\": [\"nome da obra no banco\"]. O jogo usa isso para sortear personagens do mundo.",
   "obras": {
-    "Kumo desu ga, Nani ka?": ["I'm a Spider, So What?"]
+    "Kumo desu ga, Nani ka?": [
+      "I'm a Spider, So What?"
+    ],
+    "Dragonball": [
+      "Dragonball",
+      "Dragonball series"
+    ]
   }
 }

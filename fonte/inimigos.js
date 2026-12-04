@@ -103,7 +103,8 @@ export function resolverInimigos(lista, ctx, vars) {
   const out = [];
   for (const spec of lista || []) {
     if (spec === 'alvo' || spec.alvo) {
-      if (ctx.alvo) out.push(baseDoInimigo({ ...ctx.alvo, ref: ctx.alvo }, ctx));
+      // { "alvo": true, "acoes": [...] } dá ao alvo habilidades a mais (o Quirk, a técnica).
+      if (ctx.alvo) out.push(baseDoInimigo({ ...ctx.alvo, acoes: (spec.acoes || []).slice(), ref: ctx.alvo }, ctx));
       continue;
     }
     const n = quantidadeSorteada(spec.quantidade, ctx.jogo.sorte);

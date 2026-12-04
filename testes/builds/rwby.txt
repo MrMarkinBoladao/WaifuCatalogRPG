@@ -1,0 +1,28 @@
+Contractor: Ash
+Starting World: RWBY (Four Kingdoms (canon start)) [DR 6]
+Starting budget 205
+
+Intensity [3]
+50%/50% -1
+Hardcore +3
+
+Origin
+Drop-In free [205]
+
+Bindings
+Seal of Approval free [205]
+
+Talents
+Athletic Talent -5 [200]
+Martial Talent -10 [190]
+
+Other Perks
+Body Tune-Up -5 [185]
+
+Companions
+Pyrrha Nikos(T5)[buy] from RWBY -20 [165]
+Glynda Goodwitch(T6)[buy] from RWBY -50 [115]
+Velvet Scarlatina(T5)[buy] from RWBY -20 [95]
+Penny Polendina(T5)[buy] from RWBY -20 [75]
+
+Final balance 75

@@ -199,13 +199,15 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 1 (feita, v0.1.0):** motor completo, leitura da build (os quatro formatos), séquito com atributos e níveis, efeitos dos 14 Talents, das 15 Defenses, das Bindings raiz, dos Other Controls, dos Lures, das raízes de Heritage e de 12 Other Perks; tags em combate; combate com captura; afinidade até a confissão; 8 modelos de missão (quick e standard); loja de opções e de pessoas; viagem; gravação e código da partida; exportação para o Builder; 43 situações (gerais, por opção da build, por companion, Fairy Tail e Touhou com uma cadeia do Scarlet Mist Incident); validador, simulador e 33 testes.
 
+**Etapa 2 (feita, v0.2.0):** seis mundos com situações próprias — RWBY, Naruto, Dragonball, My Hero Academia, High School DxD e KonoSuba —, cada um com 6 ou 7 situações, uma cadeia curta com flags (os roubos de Dust, a ponte da Terra das Ondas, as sete Esferas do Dragão, a licença de herói, a igreja abandonada, o general do Rei Demônio) e missões próprias; alvo com habilidades a mais em combate (`{ "alvo": true, "acoes": [...] }`) e ramo `captura`; uma build de teste por mundo (`ferramentas/gerar-builds-de-teste.mjs`), também oferecidas como exemplo na tela inicial; 80 situações e 49 testes no total.
+
 **Próximas etapas, em ordem sugerida:**
 
 1. Mapear as cláusulas de Intensity que mudam o jogo (morte permanente, entregas, exploração limitada).
 2. Mecânica própria de cada Binding (a tatuagem que leva 72 horas do Seal of Approval, a Compliance do Tormentor's Toolbox, as joias da Tempest Jewelry).
 3. Heritages: formas, ações e progressão de cada árvore.
 4. Sanctuaries e Strongholds como base melhorável.
-5. Situações por obra, começando pelos mundos das builds salvas em `coletania-fanfics-markin/waifu-catalog-oficial/builds/`.
+5. Mais situações por obra: aprofundar os seis mundos da etapa 2 (eras diferentes de cada um, como Boruto ou a queda de Beacon) e abrir outros.
 6. Situações por personagem do séquito (a companion fala, pede, reage).
 7. Cadeias de situações (arcos de várias partes, com flags).
 8. Missões grand e PvP com outros contractors.

@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { dados, textoDaBuild } from './ajuda.mjs';
 import { validar } from '../ferramentas/validar.mjs';
 import { simularPartida } from '../ferramentas/simular.mjs';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { raiz } from '../ferramentas/dados.mjs';
 
 test('o conteúdo passa no validador', () => {
   const { erros } = validar(dados);
@@ -22,7 +25,9 @@ test('o validador pega erros comuns', () => {
   }
 });
 
-for (const nome of ['alvin', 'argento-vampir', 'exemplo-media']) {
+// Toda build de testes/builds/ joga sem erro (uma por mundo com situações próprias).
+const BUILDS = readdirSync(join(raiz, 'testes', 'builds')).filter((f) => f.endsWith('.txt')).map((f) => f.replace(/\.txt$/, ''));
+for (const nome of BUILDS) {
   test('simulador: 150 ações com ' + nome + ' sem erro', async () => {
     for (const semente of [1, 2]) {
       const { erros, jogo } = await simularPartida(textoDaBuild(nome), dados, { semente, acoes: 150 });

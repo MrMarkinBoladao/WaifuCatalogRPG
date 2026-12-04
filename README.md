@@ -7,7 +7,7 @@ Não depende de LLM: toda situação, regra e texto está neste repositório.
 ## Como jogar
 
 1. `npm run montar` gera `dist/index.html`. Abra no navegador (funciona offline, inclusive no celular).
-2. Cole a build: o texto completo do Builder (`WAIFU CATALOG BUILD`), o texto curto de "Copiar build" ou o código `WCB1.`. Ou use uma das builds de exemplo.
+2. Cole a build: o texto completo do Builder (`WAIFU CATALOG BUILD`), o texto curto de "Copiar build" ou o código `WCB1.`. Ou use uma das builds de exemplo (Fairy Tail, Touhou, RWBY, Naruto, Dragonball, My Hero Academia, High School DxD e KonoSuba).
 3. Explore. A partida grava sozinha no navegador; em **Mais** dá para gerar o código da partida (para outro aparelho) e o texto da build atualizada (para o Builder).
 
 ## O que o jogo faz com a build
@@ -16,7 +16,7 @@ Não depende de LLM: toda situação, regra e texto está neste repositório.
 - **Talents** dão bônus em testes e atributos; **Defenses** protegem o séquito dos poderes da tag certa; **Bindings** liberam a captura em combate; **Lures** aceleram a afinidade; raízes de **Heritage** dão habilidades.
 - As **tags** dos personagens (Mind, Body, Drain…) viram poderes em combate, para inimigos e para o séquito.
 - **Capturas, vendas, compras, missões e mundos novos** viram linhas da build, e o motor do Builder faz a conta: o jogo nunca recalcula preço por conta própria.
-- **Situações** são dados (`dados/situacoes/`), com condições sobre a build: duas builds veem jogos diferentes.
+- **Situações** são dados (`dados/situacoes/`), com condições sobre a build: duas builds veem jogos diferentes. Além das gerais, há situações próprias de Fairy Tail, Touhou, RWBY, Naruto, Dragonball, My Hero Academia, High School DxD e KonoSuba.
 
 Detalhes em [`docs/design.md`](docs/design.md).
 
