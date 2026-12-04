@@ -4,9 +4,11 @@ Um RPG de texto jogado no navegador em que **a sua build do Waifu Catalog é o p
 
 Não depende de LLM: toda situação, regra e texto está neste repositório.
 
+**Jogue online:** <https://mrmarkinboladao.github.io/WaifuCatalogRPG/>
+
 ## Como jogar
 
-1. `npm run montar` gera `dist/index.html`. Abra no navegador (funciona offline, inclusive no celular).
+1. Abra o site acima (ou rode `npm run montar` e abra `dist/index.html`). Funciona no celular e, depois de aberto, offline.
 2. Cole a build: o texto completo do Builder (`WAIFU CATALOG BUILD`), o texto curto de "Copiar build" ou o código `WCB1.`. Ou use uma das builds de exemplo (Fairy Tail, Touhou, RWBY, Naruto, Dragonball, My Hero Academia, High School DxD e KonoSuba).
 3. Explore. A partida grava sozinha no navegador; em **Mais** dá para gerar o código da partida (para outro aparelho) e o texto da build atualizada (para o Builder).
 
@@ -19,6 +21,10 @@ Não depende de LLM: toda situação, regra e texto está neste repositório.
 - **Situações** são dados (`dados/situacoes/`), com condições sobre a build: duas builds veem jogos diferentes. Além das gerais, há situações próprias de Fairy Tail, Touhou, RWBY, Naruto, Dragonball, My Hero Academia, High School DxD e KonoSuba.
 
 Detalhes em [`docs/design.md`](docs/design.md).
+
+## Publicação
+
+Todo push na `main` roda o workflow **Site**: testes, validador, montagem e publicação da página na branch `gh-pages`, que o GitHub Pages serve. Se os testes falharem, o site continua na versão anterior.
 
 ## Desenvolvimento
 

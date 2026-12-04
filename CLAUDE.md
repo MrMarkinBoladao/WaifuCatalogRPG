@@ -22,6 +22,10 @@ npm test && npm run validar && node ferramentas/simular.mjs --partidas 2 --acoes
 
 Mudou a interface? Monte a página e jogue de verdade num navegador (o Chrome do ambiente serve: `/usr/bin/google-chrome` com Playwright), em largura de celular, antes de dizer que funciona.
 
+## Site
+
+O site (<https://mrmarkinboladao.github.io/WaifuCatalogRPG/>) se publica sozinho a cada push na `main`, pelo workflow `.github/workflows/site.yml`, na branch `gh-pages`. Não edite a `gh-pages` à mão.
+
 ## Ao terminar uma etapa
 
 Atualize o "Roteiro" de `docs/design.md` (o que foi feito e o que vem depois) e o número da versão em `package.json` e `fonte/regras.js` (`VERSAO_JOGO`) quando a mudança for visível para quem joga.
