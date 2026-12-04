@@ -481,6 +481,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 32 (feita, v0.32.0) — exploração e social:** lugares escondidos em sete mapas, revelados por trilhas e rumores (efeito `descobrir`, condição `lugarEscondido`); quatro achados; persuasão com abordagens que pesam pelo jeito do alvo. Próximas: as regras do catálogo ainda ausentes. Só depois, mundos novos.
 
+**Etapa 33 (feita, v0.33.0) — compras de pessoa:** na loja, Slightly Used (30% a menos; a pessoa chega mais desconfiada) e follower de alguém do séquito (mesma obra, tier menor, metade do preço, pelo motor do Builder). Próximas: figurantes e o resto das regras do catálogo.
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial

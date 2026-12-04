@@ -39,7 +39,7 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Venda (tier no passo 3) | regras-basicas.md#venda | conta | feito (linha `vendida`) | — |
 | Tier efetivo (passos 1 a 5) | regras-basicas.md#tier-efetivo | parcial | parcial: tier do catálogo, nível, Shroud, Demoted e Nerf (0.6.0 e 0.9.0) | 20 |
 | Followers e familiars (sem romance de binding) | regras-basicas.md#followers | papel na linha | feito (0.11.0): follower na linha; romance só com a opção ligada e lista de elegíveis | — |
-| Minions e summons (50% de desconto, captura junto) | regras-basicas.md#followers | conta o desconto | ausente | 20 |
+| Minions e summons (50% de desconto, captura junto) | regras-basicas.md#followers | conta o desconto | feito (0.33.0): na loja, quem é da obra de alguém do séquito e de tier menor vem como follower pela metade | — |
 | Tiers imaginários e IMG | regras-basicas.md#tiers-imaginários | conta | parcial: o banco tem X/Y/Z, sem regra própria | 20 |
 | Fraquezas categóricas (Intact Weaknesses) | regras-basicas.md#compras | — | ausente: o banco de personagens não traz fraquezas | 11 |
 
@@ -150,7 +150,7 @@ Regras gerais: raiz que se ativa, árvores Dragon, Lunarian, Machina e Theos, de
 | Body Tune-up, Everlasting Tune-up, Inexhaustible, Talent Sharing | feito | — |
 | Mapper, Heart’s Compass, Bounty Tracker | feito (testes e exploração) | — |
 | Warranty Plan, Express Delivery | feito (0.5.0) | — |
-| Yeet, Yoink, Slightly Used | Yeet feito (0.4.0); Yoink é só de chargen; Slightly Used ausente | 20 |
+| Yeet, Yoink, Slightly Used | Yeet feito (0.4.0); Yoink é só de chargen; Slightly Used feito (0.33.0): 30% a menos, relação começa fria | — |
 | Template Stacking I e II, Power Swap, Added Potential | ausente | 20 |
 | Universal Calibration, Meta Shift, Blank Slate | ausente | 20 |
 | Target Tracker, Paper Trail, Memoria, Bifurcation, Pattern Collection | ausente | 20 |

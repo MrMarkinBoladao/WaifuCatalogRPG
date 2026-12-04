@@ -4,7 +4,7 @@ import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp, resumoDaEquipe, definirFormacao, comprarMelhoriaDaCasa, perfilDaCompanion, enciclopedia, conquistasDaPartida,
   resumoDoPvp, irAoClube, desafiarContractor, invadirMundo, atenderChamado, recusarChamado, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
-  precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
+  precoDePessoa, comprarPessoaDoBanco, mestresPossiveis, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
   construirNoStronghold, atravessarGateway, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
@@ -723,7 +723,10 @@ export function iniciarInterface(doc, dados) {
         const y = L.pessoaSel.simYeet;
         h += '<p>' + (s.pode ? 'Custa <span class="preco">' + s.custo + '</span>; sobram ' + s.saldoDepois + '.' : '<span class="erro">' + esc(s.erros.join(' ')) + '</span>') + (s.yeet ? ' <span class="apagado">Por Yeet: chega solta em algum lugar deste mundo, e é preciso ir buscar.</span>' : '') + '</p>' +
           '<div class="linha"><button class="pequeno principal" data-acao="comprar-pessoa" data-i="' + i + '"' + (s.pode ? '' : ' disabled') + '>Comprar</button>' +
-          (y ? '<button class="pequeno" data-acao="comprar-pessoa" data-yeet="1" data-i="' + i + '"' + (y.pode ? '' : ' disabled') + '>Por Yeet (' + y.custo + ')</button>' : '') + '</div>';
+          (y ? '<button class="pequeno" data-acao="comprar-pessoa" data-yeet="1" data-i="' + i + '"' + (y.pode ? '' : ' disabled') + '>Por Yeet (' + y.custo + ')</button>' : '') +
+          (L.pessoaSel.simUsado ? '<button class="pequeno" data-acao="comprar-pessoa" data-usado="1" data-i="' + i + '"' + (L.pessoaSel.simUsado.pode ? '' : ' disabled') + '>Usada (' + L.pessoaSel.simUsado.custo + ')</button>' : '') + '</div>' +
+          (L.pessoaSel.followers.length ? '<p class="apagado" style="margin-top:6px">Como follower (metade do preço), de:</p><div class="linha">' + L.pessoaSel.followers.map((f) => '<button class="pequeno" data-acao="comprar-pessoa" data-mestre="' + esc(f.nome) + '" data-i="' + i + '"' + (f.sim.pode ? '' : ' disabled') + '>' + esc(f.nome) + ' (' + f.sim.custo + ')</button>').join('') + '</div>' : '') +
+          (L.pessoaSel.simUsado ? '<p class="apagado">Usada (Slightly Used): vem de outro contractor, mais barata e mais desconfiada no começo.</p>' : '');
       } else h += '<button class="pequeno" style="margin-top:6px" data-acao="ver-pessoa" data-i="' + i + '">Ver preço</button>';
       h += '</div>';
     });
@@ -1111,13 +1114,18 @@ export function iniciarInterface(doc, dados) {
     'ver-pessoa'(d) {
       const p = buscarPessoas(ui.jogo, dados, ui.loja.pessoas)[Number(d.i)];
       const sim = precoDePessoa(ui.jogo, dados, p);
-      ui.loja.pessoaSel = { i: Number(d.i), p, sim, simYeet: sim.yeet ? null : precoDePessoa(ui.jogo, dados, p, { yeet: true }) };
+      ui.loja.pessoaSel = {
+        i: Number(d.i), p, sim,
+        simYeet: sim.yeet ? null : precoDePessoa(ui.jogo, dados, p, { yeet: true }),
+        simUsado: sim.yeet ? null : precoDePessoa(ui.jogo, dados, p, { usado: true }),
+        followers: mestresPossiveis(ui.jogo, dados, p).slice(0, 4).map((m) => ({ nome: m.nome, sim: precoDePessoa(ui.jogo, dados, p, { mestre: m.nome }) })),
+      };
       desenhar();
     },
     'comprar-pessoa'(d) {
       const s = ui.loja.pessoaSel;
       if (!s) return;
-      const r = comprarPessoaDoBanco(ui.jogo, dados, s.p, { yeet: !!d.yeet });
+      const r = comprarPessoaDoBanco(ui.jogo, dados, s.p, { yeet: !!d.yeet, usado: !!d.usado, mestre: d.mestre || null });
       if (!r.ok) avisar('Não deu para comprar.');
       else if (r.entrega && r.entrega.lugar) avisar(s.p.nome + ' foi solta por Yeet em ' + r.entrega.nomeDoLugar + ' (a partir do dia ' + r.entrega.chega + ').');
       else if (r.entrega) avisar(s.p.nome + ' chega no dia ' + r.entrega.chega + '.');

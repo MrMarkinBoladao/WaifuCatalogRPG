@@ -6,7 +6,7 @@ import { pareceCodigoDaBuild, lerCodigoDaBuild } from '../vendor/builder/fonte/s
 import { pareceTextoDoInteractive, importarDoInteractive } from '../vendor/builder/fonte/interactive.js';
 import { novaSorte, sortearDaLista } from './sorte.js';
 import { pareceBuildCurta, lerBuildCurta } from './build-curta.js';
-import { FORMATO_PARTIDA, VERSAO_JOGO, VERSAO_DO_FORMATO, PERIODOS } from './regras.js';
+import { FORMATO_PARTIDA, VERSAO_JOGO, VERSAO_DO_FORMATO, PERIODOS, RELACAO_INICIAL, tierComoNumero } from './regras.js';
 import { resultadoDaBuild, localAtual, mundoEhDaObra } from './leitura.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, darExperiencia, estadoDoMembro, marcarAtivo } from './grupo.js';
 import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } from './combate.js';
@@ -1059,17 +1059,31 @@ export function yeetObrigatorio(jogo, dados) {
   return efeitosDoGrupo(jogo, dados).contrato.entregaDePessoa === 'yeet';
 }
 
-export function precoDePessoa(jogo, dados, pessoa, { yeet = false } = {}) {
-  return simularCompraDePessoa(jogo, dados, pessoa, { yeet: yeet || yeetObrigatorio(jogo, dados) });
+export function precoDePessoa(jogo, dados, pessoa, { yeet = false, usado = false, mestre = null } = {}) {
+  if (mestre && !mestresPossiveis(jogo, dados, pessoa).some((m) => m.nome === mestre)) return { pode: false, erros: [mestre + ' não pode ter ' + pessoa.nome + ' como follower.'], custo: 0 };
+  return simularCompraDePessoa(jogo, dados, pessoa, { yeet: yeet || yeetObrigatorio(jogo, dados), usado, mestre });
 }
 
-export function comprarPessoaDoBanco(jogo, dados, pessoa, { yeet = false } = {}) {
+// Followers (minions, summons, familiares): quem é da mesma obra e de tier menor que alguém do
+// séquito pode vir como follower dessa pessoa, pela metade do preço (o motor do Builder dá o desconto).
+export function mestresPossiveis(jogo, dados, pessoa) {
+  const t = tierComoNumero(pessoa.tier);
+  return membrosDaPartida(jogo, dados).filter((m) => !m.ehContractor && m.obra && normalizarNome(m.obra) === normalizarNome(pessoa.obra || '') && m.tierNum > t).map((m) => ({ nome: m.nome, tier: m.tierNum }));
+}
+
+export function comprarPessoaDoBanco(jogo, dados, pessoa, { yeet = false, usado = false, mestre = null } = {}) {
   exigirContrato(jogo);
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de comprar.');
+  if (mestre && !mestresPossiveis(jogo, dados, pessoa).some((m) => m.nome === mestre)) throw new ErroDaPartida(mestre + ' não pode ter ' + pessoa.nome + ' como follower.');
   const comYeet = yeet || yeetObrigatorio(jogo, dados);
-  const r = comprarPessoa(jogo, dados, pessoa, { yeet: comYeet });
+  const r = comprarPessoa(jogo, dados, pessoa, { yeet: comYeet, usado, mestre });
   if (r.ok) {
-    anotar(jogo, 'Compra na Company: ' + pessoa.nome + ' (tier ' + pessoa.tier + ', ' + r.custo + ' créditos' + (comYeet ? ', por Yeet' : '') + ').');
+    anotar(jogo, 'Compra na Company: ' + pessoa.nome + ' (tier ' + pessoa.tier + ', ' + r.custo + ' créditos' + (comYeet ? ', por Yeet' : r.usado ? ', usada (Slightly Used)' : '') + (mestre ? ', follower de ' + mestre : '') + ').');
+    // Slightly Used: chega de outro contractor, sem os laços que tinha lá; a relação começa mais fria.
+    if (r.usado) {
+      const est = jogo.membros[r.chave] || (jogo.membros[r.chave] = {});
+      est.relacao = { ...RELACAO_INICIAL, amizade: 10, confianca: 20 };
+    }
     estadoDoContrato(jogo);
     jogo.compradas[r.chave] = jogo.dia;
     const e = registrarEntrega(jogo, dados, contextoDoJogo(jogo, dados), { tipo: 'pessoa', chave: r.chave, nome: pessoa.nome, obra: pessoa.obra, yeet: comYeet });

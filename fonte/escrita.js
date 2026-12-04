@@ -156,29 +156,33 @@ export function comprarOpcao(jogo, dados, id, escolha) {
 
 // Compra de uma pessoa do banco pelo preço do tier. Com Yeet, a linha leva o perk de compra
 // (o motor do Builder dá o desconto) e a pessoa chega solta no mundo (contrato.js).
-function linhaDaPessoaComprada(jogo, dados, { nome, obra, tier }, yeet) {
-  const l = { nome, obra, tier, entrada: 'compra', papel: papelDeEntrada(jogo, dados), estado: 'no séquito' };
+// Opções da compra: yeet (Yeet, 40%), usado (Slightly Used, 30%) e mestre (follower de alguém da
+// build, 50%: o motor do Builder dá o desconto pelo papel follower e pelo campo `de`).
+function linhaDaPessoaComprada(jogo, dados, { nome, obra, tier }, { yeet = false, usado = false, mestre = null } = {}) {
+  const l = { nome, obra, tier, entrada: 'compra', papel: mestre ? 'follower' : papelDeEntrada(jogo, dados), estado: 'no séquito' };
+  if (mestre) l.de = mestre;
   if (yeet) l.perk = 'yeet';
+  else if (usado) l.perk = 'slightly-used';
   return l;
 }
 
-export function simularCompraDePessoa(jogo, dados, pessoa, { yeet = false } = {}) {
+export function simularCompraDePessoa(jogo, dados, pessoa, { yeet = false, usado = false, mestre = null } = {}) {
   if (estaNaBuild(jogo, pessoa.nome, pessoa.obra)) return { pode: false, erros: [pessoa.nome + ' já está na build.'], custo: 0 };
   const r = resultadoDaBuild(jogo, dados);
   if (r.conferencia.divida) return { pode: false, erros: ['Com dívida, a Company não vende nada.'], custo: 0 };
   const antes = r.conferencia.saldoFinal;
   const copia = { build: JSON.parse(JSON.stringify(jogo.build)) };
-  copia.build.companions.push(linhaDaPessoaComprada(jogo, dados, pessoa, yeet));
+  copia.build.companions.push(linhaDaPessoaComprada(jogo, dados, pessoa, { yeet, usado, mestre }));
   preencherRebates(copia.build, dados);
   const depois = resultadoDaBuild(copia, dados).conferencia.saldoFinal;
   const custo = antes - depois;
-  return { pode: depois >= 0, erros: depois >= 0 ? [] : ['Créditos insuficientes.'], custo, saldoDepois: depois, yeet };
+  return { pode: depois >= 0, erros: depois >= 0 ? [] : ['Créditos insuficientes.'], custo, saldoDepois: depois, yeet, usado: usado && !yeet, mestre };
 }
 
-export function comprarPessoa(jogo, dados, pessoa, { yeet = false } = {}) {
-  const s = simularCompraDePessoa(jogo, dados, pessoa, { yeet });
+export function comprarPessoa(jogo, dados, pessoa, { yeet = false, usado = false, mestre = null } = {}) {
+  const s = simularCompraDePessoa(jogo, dados, pessoa, { yeet, usado, mestre });
   if (!s.pode) return { ok: false, ...s };
-  jogo.build.companions.push(linhaDaPessoaComprada(jogo, dados, pessoa, yeet));
+  jogo.build.companions.push(linhaDaPessoaComprada(jogo, dados, pessoa, { yeet, usado, mestre }));
   preencherRebates(jogo.build, dados);
   return { ok: true, ...s, chave: chaveDaPessoa(pessoa.nome, pessoa.obra) };
 }
