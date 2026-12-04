@@ -130,3 +130,21 @@ A linha da história do mundo, em capítulos, seguindo os arcos da obra. A pesso
 3. Cada cena de capítulo com pelo menos duas saídas, e pelo menos uma que use a build (`quando: { tem: … }` com `dica`).
 4. Lute quando a obra luta, converse quando a obra conversa. Capturar quem importa para a história é sempre uma saída possível (ramo `captura`), e a história segue.
 5. Depois do fim, o mundo continua: escreva situações livres que lembrem o que aconteceu (parágrafos condicionais com a flag da campanha).
+
+## Facções e eventos
+
+```json
+"faccoes": {
+  "huntsmen": { "nome": "Huntsmen de Vale", "grupo": "huntsmen", "rivais": ["viloes"] },
+  "anjos-caidos": { "nome": "Anjos caídos de Kuoh", "sub": "Fallen" },
+  "mansao-scarlet": { "nome": "Mansão Scarlet", "nomes": ["Remilia Scarlet", "Izayoi Sakuya"] }
+},
+"eventos": [
+  { "id": "festa-na-guilda", "nome": "Festa na guilda", "descricao": "…", "dias": { "semana": 6 }, "lugar": "guilda" },
+  { "id": "festival-da-vila", "nome": "Festival na Vila Humana", "descricao": "…", "dias": { "cada": 30, "deslocamento": 10, "duracao": 1 }, "lugar": "vila-humana" }
+]
+```
+
+- Membro de facção: quem está no `grupo` do mapa, quem tem o `sub` do banco (um ou uma lista) ou quem está em `nomes`. Rivais têm de ser facções do mesmo mapa. O validador confere os nomes no banco.
+- Evento: `semana` de 1 (segunda) a 7 (domingo), ou `cada` N dias a partir de `deslocamento`, por `duracao` dias. `lugar` é o id de um lugar do mapa ou `{ tags }`; serve para a base dizer onde é. A cena do evento usa `"quando": { "obra": "…", "evento": "id" }` e o lugar dela.
+- Luta de treino, duelo ou torneio leva `"amistoso": true` no `combate`: não mexe na reputação. Luta amistosa nunca é letal.

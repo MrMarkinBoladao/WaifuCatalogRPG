@@ -233,6 +233,40 @@
       "nome": "Huntsman veterano"
     }
   },
+  "faccoes": {
+    "huntsmen": {
+      "nome": "Huntsmen de Vale",
+      "grupo": "huntsmen",
+      "rivais": [
+        "viloes"
+      ]
+    },
+    "viloes": {
+      "nome": "Os vilões de Vale",
+      "grupo": "viloes",
+      "rivais": [
+        "huntsmen"
+      ]
+    }
+  },
+  "eventos": [
+    {
+      "id": "festival-de-vytal",
+      "nome": "Preparativos do Festival de Vytal",
+      "descricao": "A cidade se enfeita para o festival entre os reinos, e os alunos das quatro academias andam pelas ruas.",
+      "dias": {
+        "cada": 30,
+        "deslocamento": 20,
+        "duracao": 3
+      },
+      "lugar": {
+        "tags": [
+          "cidade",
+          "academia"
+        ]
+      }
+    }
+  ],
   "campanhas": [
     {
       "id": "vale",

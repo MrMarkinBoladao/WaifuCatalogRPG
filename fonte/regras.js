@@ -1,6 +1,6 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.12.0';
+export const VERSAO_JOGO = '0.13.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
@@ -236,3 +236,15 @@ export const NOME_DA_DIMENSAO = { amizade: 'Amizade', confianca: 'Confiança', r
 export const RELACAO_INICIAL = { amizade: 30, confianca: 40, respeito: 30, lealdade: 100, rivalidade: 0, romance: 0 };
 export const LEALDADE_MINIMA_PARA_LUTAR = 40; // só pesa com No Loyalty
 export const DIAS_ATE_SENTIR_FALTA = 7;
+
+// ---------------------------------------------------------------------------
+// Reputação e calendário (docs/design.md#reputação-e-calendário)
+
+export const DIAS_DA_SEMANA = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
+export const ESTACOES = ['primavera', 'verão', 'outono', 'inverno'];
+export const DIAS_POR_ESTACAO = 30;
+export const REPUTACAO_POR_VITORIA = -3; // vencer alguém da facção
+export const REPUTACAO_POR_CAPTURA = -8; // capturar alguém da facção
+export const REPUTACAO_DOS_RIVAIS = 0.5; // os rivais sentem o contrário, pela metade
+export const PASSO_DO_BONUS_DE_REPUTACAO = 25; // +1 no teste social a cada 25 de reputação
+export const BONUS_MAXIMO_DE_REPUTACAO = 4;

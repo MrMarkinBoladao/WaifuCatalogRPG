@@ -3,76 +3,216 @@
   "id": "dragonball",
   "obra": "Dragonball",
   "lugares": [
-    { "id": "capital-do-oeste", "nome": "Capital do Oeste", "descricao": "A cidade da Capsule Corporation: carros voadores, cápsulas que viram casas e lojas de tudo.", "tags": ["cidade", "mercado", "tecnologia", "lei", "seguro"], "inicio": true },
-    { "id": "deserto", "nome": "Deserto de Diablo", "descricao": "Areia, cânions e bandidos que vivem de assaltar quem passa.", "tags": ["ermo", "estrada", "ceu-aberto"] },
-    { "id": "vila-das-montanhas", "nome": "Vila das montanhas", "descricao": "Uma vila pequena nas montanhas do norte, longe de tudo — e por isso cobiçada por quem quer esconder um quartel.", "tags": ["povoado", "montanha", "ceu-aberto"] },
-    { "id": "kame-house", "nome": "Kame House", "descricao": "Uma casinha rosa numa ilha minúscula, onde mora um velho mestre de artes marciais com um casco de tartaruga nas costas.", "tags": ["agua", "treino", "seguro"] },
-    { "id": "torre-de-korin", "nome": "Terra Sagrada de Karin", "descricao": "Uma floresta sagrada e uma torre branca que sobe até sumir nas nuvens.", "tags": ["floresta", "sobrenatural", "montanha"] },
-    { "id": "ilha-papaya", "nome": "Ilha Papaya", "descricao": "A ilha do Torneio de Artes Marciais, cheia de turistas, vendedores e lutadores.", "tags": ["cidade", "mercado", "treino"] }
+    {
+      "id": "capital-do-oeste",
+      "nome": "Capital do Oeste",
+      "descricao": "A cidade da Capsule Corporation: carros voadores, cápsulas que viram casas e lojas de tudo.",
+      "tags": [
+        "cidade",
+        "mercado",
+        "tecnologia",
+        "lei",
+        "seguro"
+      ],
+      "inicio": true
+    },
+    {
+      "id": "deserto",
+      "nome": "Deserto de Diablo",
+      "descricao": "Areia, cânions e bandidos que vivem de assaltar quem passa.",
+      "tags": [
+        "ermo",
+        "estrada",
+        "ceu-aberto"
+      ]
+    },
+    {
+      "id": "vila-das-montanhas",
+      "nome": "Vila das montanhas",
+      "descricao": "Uma vila pequena nas montanhas do norte, longe de tudo — e por isso cobiçada por quem quer esconder um quartel.",
+      "tags": [
+        "povoado",
+        "montanha",
+        "ceu-aberto"
+      ]
+    },
+    {
+      "id": "kame-house",
+      "nome": "Kame House",
+      "descricao": "Uma casinha rosa numa ilha minúscula, onde mora um velho mestre de artes marciais com um casco de tartaruga nas costas.",
+      "tags": [
+        "agua",
+        "treino",
+        "seguro"
+      ]
+    },
+    {
+      "id": "torre-de-korin",
+      "nome": "Terra Sagrada de Karin",
+      "descricao": "Uma floresta sagrada e uma torre branca que sobe até sumir nas nuvens.",
+      "tags": [
+        "floresta",
+        "sobrenatural",
+        "montanha"
+      ]
+    },
+    {
+      "id": "ilha-papaya",
+      "nome": "Ilha Papaya",
+      "descricao": "A ilha do Torneio de Artes Marciais, cheia de turistas, vendedores e lutadores.",
+      "tags": [
+        "cidade",
+        "mercado",
+        "treino"
+      ]
+    }
   ],
   "personagens": {
-    "padroesDeCriaturas": ["Shenron"]
+    "padroesDeCriaturas": [
+      "Shenron"
+    ]
   },
   "inimigos": {
-    "capanga": { "nome": "Bandido do deserto" },
-    "bandido": { "nome": "Bandido do deserto" },
-    "soldado": { "nome": "Soldado da Red Ribbon" },
-    "veterano": { "nome": "Oficial da Red Ribbon" },
-    "guarda": { "nome": "Policial da Capital do Oeste" },
-    "fera": { "nome": "Dinossauro", "tags": ["mt"] },
-    "fera-grande": { "nome": "Dinossauro gigante", "tags": ["mt"] },
-    "monstro": { "nome": "Monstro das montanhas" },
-    "automato": { "nome": "Robô da Red Ribbon" },
-    "gigante": { "nome": "Androide da Red Ribbon" },
-    "mestre-de-dojo": { "nome": "Lutador veterano" }
+    "capanga": {
+      "nome": "Bandido do deserto"
+    },
+    "bandido": {
+      "nome": "Bandido do deserto"
+    },
+    "soldado": {
+      "nome": "Soldado da Red Ribbon"
+    },
+    "veterano": {
+      "nome": "Oficial da Red Ribbon"
+    },
+    "guarda": {
+      "nome": "Policial da Capital do Oeste"
+    },
+    "fera": {
+      "nome": "Dinossauro",
+      "tags": [
+        "mt"
+      ]
+    },
+    "fera-grande": {
+      "nome": "Dinossauro gigante",
+      "tags": [
+        "mt"
+      ]
+    },
+    "monstro": {
+      "nome": "Monstro das montanhas"
+    },
+    "automato": {
+      "nome": "Robô da Red Ribbon"
+    },
+    "gigante": {
+      "nome": "Androide da Red Ribbon"
+    },
+    "mestre-de-dojo": {
+      "nome": "Lutador veterano"
+    }
+  },
+  "faccoes": {
+    "red-ribbon": {
+      "nome": "Exército Red Ribbon"
+    }
   },
   "campanhas": [
     {
       "id": "esferas",
       "titulo": "As Esferas do Dragão",
-      "quando": { "condicaoDoMundo": "Classic" },
+      "quando": {
+        "condicaoDoMundo": "Classic"
+      },
       "capitulos": [
         {
           "titulo": "Uma esfera laranja",
           "objetivo": "Dizem que existem sete esferas que realizam um desejo. A primeira pode estar na Capital do Oeste.",
           "lugar": "capital-do-oeste",
-          "situacoes": ["obras/dragonball/radar"],
-          "concluido": { "flag": { "nome": "esferas", "min": 1 } }
+          "situacoes": [
+            "obras/dragonball/radar"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "esferas",
+              "min": 1
+            }
+          }
         },
         {
           "titulo": "A caçada",
           "objetivo": "As esferas estão espalhadas pelo mundo. Procure no Deserto de Diablo até ter quatro.",
           "lugar": "deserto",
-          "situacoes": ["obras/dragonball/esfera-perdida"],
-          "concluido": { "flag": { "nome": "esferas", "min": 4 } }
+          "situacoes": [
+            "obras/dragonball/esfera-perdida"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "esferas",
+              "min": 4
+            }
+          }
         },
         {
           "titulo": "O Exército Red Ribbon",
           "objetivo": "O Exército Red Ribbon também caça as esferas, e montou um quartel numa vila das montanhas. Uma delas está com eles.",
           "lugar": "vila-das-montanhas",
-          "situacoes": ["obras/dragonball/red-ribbon"],
-          "concluido": { "flag": { "nome": "red-ribbon", "min": 1 } }
+          "situacoes": [
+            "obras/dragonball/red-ribbon"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "red-ribbon",
+              "min": 1
+            }
+          }
         },
         {
           "titulo": "As últimas esferas",
           "objetivo": "Faltam poucas. Volte ao deserto e junte as sete.",
           "lugar": "deserto",
-          "situacoes": ["obras/dragonball/esfera-perdida"],
-          "concluido": { "flag": { "nome": "esferas", "min": 7 } }
+          "situacoes": [
+            "obras/dragonball/esfera-perdida"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "esferas",
+              "min": 7
+            }
+          }
         },
         {
           "titulo": "Shenlong",
           "objetivo": "Sete esferas. Encontre um lugar aberto e chame o dragão.",
-          "lugar": ["deserto", "vila-das-montanhas", "kame-house"],
-          "situacoes": ["obras/dragonball/shenlong"],
-          "concluido": { "flag": { "nome": "desejo", "min": 1 } }
+          "lugar": [
+            "deserto",
+            "vila-das-montanhas",
+            "kame-house"
+          ],
+          "situacoes": [
+            "obras/dragonball/shenlong"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "desejo",
+              "min": 1
+            }
+          }
         },
         {
           "titulo": "O Torneio de Artes Marciais",
           "objetivo": "O Torneio de Artes Marciais vai começar na Ilha Papaya. É lá que os mais fortes do mundo se medem.",
           "lugar": "ilha-papaya",
-          "situacoes": ["obras/dragonball/torneio"],
-          "concluido": { "flag": { "nome": "campeao-do-torneio", "min": 1 } }
+          "situacoes": [
+            "obras/dragonball/torneio"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "campeao-do-torneio",
+              "min": 1
+            }
+          }
         }
       ],
       "fim": "Desejo feito, torneio jogado, Red Ribbon em fuga. As esferas viraram pedra e vão levar um ano para voltar — e o mundo, por enquanto, é dos lutadores."

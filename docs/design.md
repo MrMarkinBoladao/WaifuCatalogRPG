@@ -280,6 +280,15 @@ Traços de quem a obra define com clareza, em `dados/personalidades.json` (25 pe
 
 As cenas podem ter **falas** com o nome de quem fala (formato em [`situacoes.md`](situacoes.md#falas-cenas-no-estilo-visual-novel)); as cenas de campanha com fala no fim do parágrafo já foram convertidas.
 
+## Reputação e calendário
+
+Código em `fonte/reputacao.js`; formato das facções e dos eventos em [`mundos.md`](mundos.md#facções-e-eventos).
+
+- **Calendário.** O dia 1 é uma segunda-feira, no começo da primavera; cada estação tem 30 dias. A base mostra o dia da semana e a estação.
+- **Eventos.** Cada mapa pode ter eventos semanais (a festa da Fairy Tail aos sábados, o banquete de Axel às sextas) ou a cada tantos dias (o festival da Vila Humana a cada 30, os preparativos de Vytal por 3 dias a cada 30). No dia, a base avisa, e as cenas com `quando: { evento }` podem acontecer no lugar do evento.
+- **Facções.** Cada mundo tem as suas (8 mundos, 17 facções), com membros pelo grupo do mapa, pelo `sub` do banco ou por nome, e rivais. A reputação vai de -100 a 100 e começa em 0. Vencer alguém de uma facção: -3; capturar à força: -8; os rivais sentem o contrário, pela metade. Confissão não pesa, e luta marcada `amistoso` (treino, duelo, torneio) também não. Cenas mudam a reputação com o efeito `reputacao` e podem pedir uma faixa com a condição `reputacao`.
+- **Efeito.** No teste social contra alguém de uma facção, cada 25 de reputação vale +1 (de -4 a +4).
+
 ## Gravação e exportação
 
 - A partida grava sozinha no navegador depois de cada ação (`localStorage`), com várias partidas lado a lado.
@@ -323,6 +332,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `lures.js` | As Lures de convívio (cozinhar, cuidar, ensinar) com conhecidos do mundo atual. |
 | `casa.js` | A casa (demiplane): o lugar a mais em todo mundo e os cômodos. |
 | `servicos.js` | O salário da Company e os serviços dos lugares. |
+| `reputacao.js` | Calendário (dia da semana, estação, eventos) e reputação por facção. |
 | `relacoes.js` | Relações do séquito: dimensões com o contractor, laços entre companions, reações a venda e ausência, romance opcional. |
 | `missoes.js` | Ofertas, progresso e conclusão das missões. |
 | `jogo.js` | A partida: criar a partir da build, ações da base, loja, viagem, exportar. |
@@ -354,6 +364,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 11 (feita, v0.11.0) — fase 3, relações:** dimensões (amizade, confiança, respeito, lealdade, rivalidade e romance opcional), laços entre companions, reações a venda e a ausência, *Conversar*, lealdade de No Loyalty (quem não confia não luta), romance só com lista de elegíveis. Formato de partida 7. Próximas da fase 3: cenas com fala por personagem e personalidade (etapa 12), reputação por facção e calendário (13), Stronghold com Devotion Points (14).
 
 **Etapa 12 (feita, v0.12.0) — fase 3, falas e personalidade:** falas por personagem nas cenas (balão com o nome), 18 cenas convertidas, traços de personalidade de 25 personagens com efeito nas relações. Próximas: reputação por facção e calendário (13), Stronghold com Devotion Points (14).
+
+**Etapa 13 (feita, v0.13.0) — fase 3, reputação e calendário:** facções nos 8 mundos de campanha, reputação que muda com vitórias, capturas e cenas, bônus social pela reputação, calendário com dia da semana e estação, eventos por mundo com cenas próprias (festa da Fairy Tail, festival da Vila Humana, banquete de Axel, preparativos de Vytal), lutas amistosas. Próxima: Stronghold com Devotion Points (14).
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

@@ -1,0 +1,196 @@
+{
+  "_sobre": "Cenas dos eventos do calendário de cada mundo (`eventos` nos mapas; ver docs/mundos.md#eventos). Só acontecem no dia do evento, no lugar dele.",
+  "situacoes": [
+    {
+      "id": "festa-na-guilda",
+      "titulo": "Festa na guilda",
+      "lugar": { "tags": ["guilda"] },
+      "quando": { "obra": "Fairy Tail", "evento": "festa-na-guilda" },
+      "periodo": "noite",
+      "peso": 40,
+      "intervalo": 5,
+      "alvo": { "banco": { "grupo": "fairy-tail" } },
+      "texto": [
+        "Sábado à noite, e o salão da Fairy Tail já perdeu a compostura: canecas voando, alguém cantando em cima da mesa, uma briga que ninguém lembra como começou.",
+        { "fala": "alvo", "texto": "Vão ficar parados aí? Senta, pega uma caneca!" }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar na briga do salão",
+          "teste": { "tipo": "fisico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Duas mesas quebradas depois, o grupo ainda está de pé, e a guilda inteira aplaude do jeito que só a Fairy Tail aplaude: jogando mais coisa."],
+            "efeitos": [{ "reputacao": { "faccao": "fairy-tail", "valor": 6 } }, { "afinidade": 6 }, { "xp": 4 }]
+          },
+          "falha": {
+            "texto": ["Alguém acerta uma cadeira nas costas de {contractor}. Ninguém pede desculpa, e todo mundo ri junto. Pelo menos agora o grupo é da casa."],
+            "efeitos": [{ "reputacao": { "faccao": "fairy-tail", "valor": 3 } }, { "dano": 10 }]
+          }
+        },
+        {
+          "texto": "Dividir a mesa com {alvo}",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["A conversa vai de missões a fofocas da guilda, e {alvo} conta uma história que provavelmente não devia."],
+            "efeitos": [{ "afinidade": 12 }, { "reputacao": { "faccao": "fairy-tail", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} é puxada para outra mesa no meio da frase. Fica para a próxima festa."],
+            "efeitos": [{ "afinidade": 4 }]
+          }
+        },
+        {
+          "texto": "Só olhar a bagunça de um canto",
+          "resultado": {
+            "texto": ["De longe, a festa é quase bonita. O grupo descansa um pouco no meio do barulho."],
+            "efeitos": [{ "curar": 15 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "festival-da-vila",
+      "titulo": "Festival na Vila Humana",
+      "lugar": { "tags": ["povoado"] },
+      "quando": { "obra": "Touhou", "evento": "festival-da-vila" },
+      "periodo": ["tarde", "noite"],
+      "peso": 40,
+      "intervalo": 20,
+      "alvo": { "banco": { "tipo": "pessoa" } },
+      "texto": [
+        "Lanternas de papel em todas as ruas da vila, barracas de comida, crianças correndo com máscaras de raposa. Entre os humanos, gente com orelhas demais ou sombra de menos finge que não é youkai.",
+        "Numa barraca de doces, {alvo} escolhe com muita seriedade."
+      ],
+      "escolhas": [
+        {
+          "texto": "Passear pelo festival com {alvo}",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["Uma volta inteira pelas barracas, um peixinho dourado ganho na peneira e fogos no fim da noite. {alvo} parece ter gostado mais do que admite."],
+            "efeitos": [{ "afinidade": 12 }, { "reputacao": { "faccao": "vila-humana", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} some na multidão logo na segunda barraca. Ainda assim, a noite é boa."],
+            "efeitos": [{ "afinidade": 3 }]
+          }
+        },
+        {
+          "texto": "Ajudar a montar as barracas",
+          "teste": { "tipo": "administrativo", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["O grupo carrega bambu, amarra toldos e acerta as contas de três barraqueiros confusos. A vila não esquece quem ajuda."],
+            "efeitos": [{ "reputacao": { "faccao": "vila-humana", "valor": 8 } }, { "xp": 3 }]
+          },
+          "falha": {
+            "texto": ["Um toldo cai em cima de um barraqueiro. Ele ri, mas manda o grupo ir aproveitar a festa em outro lugar."],
+            "efeitos": [{ "reputacao": { "faccao": "vila-humana", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Tentar a sorte no tiro ao alvo",
+          "teste": { "tipo": "combate", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["Três acertos seguidos. O dono da barraca entrega o prêmio de cara fechada, e o app da Company compra o prêmio por uma ninharia."],
+            "efeitos": [{ "creditos": "dr" }]
+          },
+          "falha": {
+            "texto": ["A espingarda de rolha tem vontade própria. Nenhum acerto."],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "banquete-de-recompensa",
+      "titulo": "Banquete na guilda de Axel",
+      "lugar": { "tags": ["guilda"] },
+      "quando": { "obra": "Konosuba", "evento": "banquete-de-recompensa" },
+      "peso": 40,
+      "intervalo": 5,
+      "alvo": { "banco": { "grupo": "aventureiros" } },
+      "texto": [
+        "Dia de pagamento de recompensas, e a guilda de Axel cheira a cerveja e fritura. Aventureiros que estavam devendo ontem pagam rodadas hoje.",
+        { "fala": "alvo", "texto": "Ei, vocês! Contem como foi aquela última quest!" }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar uma rodada para a mesa",
+          "resultado": {
+            "texto": ["A mesa inteira brinda ao grupo. Em Axel, uma rodada compra mais amigos que qualquer feitiço."],
+            "efeitos": [{ "creditos": "-2" }, { "reputacao": { "faccao": "aventureiros", "valor": 7 } }, { "afinidade": 6 }]
+          }
+        },
+        {
+          "texto": "Contar a última quest para {alvo}",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["A história cresce a cada gole, e no fim o grupo enfrentou um dragão. {alvo} acredita em quase tudo."],
+            "efeitos": [{ "afinidade": 12 }, { "reputacao": { "faccao": "aventureiros", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} boceja na parte mais emocionante. Talvez a história precise de um dragão."],
+            "efeitos": [{ "afinidade": 3 }]
+          }
+        },
+        {
+          "texto": "Aceitar a disputa de queda de braço",
+          "teste": { "tipo": "fisico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A mesa racha, o adversário cai, e a guilda inteira grita o nome de {contractor}."],
+            "efeitos": [{ "reputacao": { "faccao": "aventureiros", "valor": 5 } }, { "xp": 4 }]
+          },
+          "falha": {
+            "texto": ["O braço de {contractor} vai à mesa em dois segundos. Pagam-lhe uma bebida de consolo."],
+            "efeitos": [{ "reputacao": { "faccao": "aventureiros", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "preparativos-de-vytal",
+      "titulo": "Preparativos do Festival de Vytal",
+      "lugar": { "tags": ["cidade", "academia"] },
+      "quando": { "obra": "RWBY", "evento": "festival-de-vytal" },
+      "peso": 30,
+      "intervalo": 3,
+      "alvo": { "banco": { "grupo": "huntsmen" } },
+      "texto": [
+        "Bandeiras dos quatro reinos em cada poste de Vale. Alunos de Atlas, Mistral e Shade andam em grupos, medindo os de Beacon com os olhos.",
+        "{alvo} está numa barraca de inscrições para o torneio."
+      ],
+      "escolhas": [
+        {
+          "texto": "Conversar com {alvo} sobre o torneio",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["Estratégias, rivais, quem vai chegar à final. {alvo} fala de luta como quem fala de música."],
+            "efeitos": [{ "afinidade": 10 }, { "reputacao": { "faccao": "huntsmen", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} está ocupada demais com a fila de inscritos."],
+            "efeitos": [{ "afinidade": 3 }]
+          }
+        },
+        {
+          "texto": "Ajudar a patrulhar a feira",
+          "teste": { "tipo": "exploracao", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O grupo pega um batedor de carteiras e afasta uma confusão antes que vire notícia. Os Huntsmen de serviço anotam o nome do grupo."],
+            "efeitos": [{ "reputacao": { "faccao": "huntsmen", "valor": 6 } }, { "xp": 3 }]
+          },
+          "falha": {
+            "texto": ["Uma tarde inteira de patrulha sem nada além de turistas perdidos."],
+            "efeitos": [{ "xp": 1 }]
+          }
+        },
+        {
+          "texto": "Assistir às lutas de exibição",
+          "resultado": {
+            "texto": ["Duas duplas de Atlas e de Haven se enfrentam na arena montada na praça. O grupo aprende alguma coisa só de olhar."],
+            "efeitos": [{ "xp": 4 }]
+          }
+        }
+      ]
+    }
+  ]
+}

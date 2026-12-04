@@ -253,6 +253,7 @@
             "efeitos": [
               {
                 "combate": {
+                  "amistoso": true,
                   "inimigos": [
                     {
                       "banco": {

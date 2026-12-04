@@ -267,7 +267,9 @@ export function iniciarInterface(doc, dados) {
       x += '<div class="cartao fino"><div class="rotulo-historia">A caminho</div>' + b.entregas.map((e) => '<p>' + esc(e.texto) + (e.lugar ? (e.chega <= b.dia ? ' espera em <b>' + esc(e.nomeDoLugar) + '</b>' : ' chega por Yeet no dia ' + e.chega + ', em ' + esc(e.nomeDoLugar)) : ' chega no dia ' + e.chega) + '.</p>').join('') + '</div>';
     }
     x += '<div class="cartao"><div class="rotulo-historia">Você está em</div><h2>' + esc(b.lugar.nome) + '</h2><p class="sub">' + esc(b.lugar.descricao) + '</p>' +
-      '<p class="apagado">Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '. Explorar e ir a outro lugar gastam um período; depois da noite vem um dia novo.</p>' +
+      '<p class="apagado">Dia ' + b.dia + ' (' + esc(b.calendario.semana) + ', ' + esc(b.calendario.estacao) + '), ' + esc(NOME_DO_PERIODO[b.periodo]) + '. Explorar e ir a outro lugar gastam um período; depois da noite vem um dia novo.</p>' +
+      b.eventos.map((e) => '<p class="evento"><b>Hoje: ' + esc(e.nome) + '</b>' + (e.nomeDoLugar ? ' (' + esc(e.nomeDoLugar) + ')' : '') + '. ' + esc(e.descricao || '') + '</p>').join('') +
+      (b.reputacao.length ? '<p class="apagado">Reputação: ' + b.reputacao.map((r) => esc(r.nome) + ' ' + (r.valor > 0 ? '+' : '') + r.valor).join(' · ') + '</p>' : '') +
       '<div class="acoes-base">' + (b.morte.rip ? '' : '<button class="' + (h && h.podeSeguir ? '' : 'principal') + '" data-acao="explorar">' + (b.lugar.casa ? 'Passar o tempo em casa' : 'Explorar ' + esc(b.lugar.nome)) + '</button>') + '<button data-acao="descansar">' + (b.morte.rip ? 'Esperar até amanhã' : 'Dormir até amanhã') + '</button></div>';
     const vin = resumoDosVinculos(ui.jogo, dados);
     if (!b.morte.rip) {

@@ -147,6 +147,34 @@
       "nome": "Lutadora youkai"
     }
   },
+  "faccoes": {
+    "vila-humana": {
+      "nome": "Vila Humana"
+    },
+    "mansao-scarlet": {
+      "nome": "Mansão Scarlet",
+      "nomes": [
+        "Remilia Scarlet",
+        "Flandre Scarlet",
+        "Izayoi Sakuya",
+        "Patchouli Knowledge",
+        "Hong Meiling",
+        "Koakuma"
+      ]
+    }
+  },
+  "eventos": [
+    {
+      "id": "festival-da-vila",
+      "nome": "Festival na Vila Humana",
+      "descricao": "Barracas, lanternas e fogos: os humanos da vila celebram, e youkai curiosos aparecem disfarçados.",
+      "dias": {
+        "cada": 30,
+        "deslocamento": 10
+      },
+      "lugar": "vila-humana"
+    }
+  ],
   "campanhas": [
     {
       "id": "nevoa-escarlate",

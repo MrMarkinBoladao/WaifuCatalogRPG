@@ -158,6 +158,35 @@
       "nome": "Mago veterano"
     }
   },
+  "faccoes": {
+    "fairy-tail": {
+      "nome": "Fairy Tail",
+      "grupo": "fairy-tail",
+      "rivais": [
+        "phantom-lord"
+      ]
+    },
+    "phantom-lord": {
+      "nome": "Phantom Lord",
+      "rivais": [
+        "fairy-tail"
+      ]
+    },
+    "conselho-magico": {
+      "nome": "Conselho Mágico"
+    }
+  },
+  "eventos": [
+    {
+      "id": "festa-na-guilda",
+      "nome": "Festa na guilda",
+      "descricao": "Sábado à noite, a Fairy Tail inteira bebe, briga e canta no salão.",
+      "dias": {
+        "semana": 6
+      },
+      "lugar": "guilda"
+    }
+  ],
   "campanhas": [
     {
       "id": "fairy-tail",

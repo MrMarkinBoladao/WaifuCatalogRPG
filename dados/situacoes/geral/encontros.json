@@ -393,6 +393,7 @@
             "efeitos": [
               {
                 "combate": {
+                  "amistoso": true,
                   "inimigos": [
                     "alvo"
                   ],
@@ -473,6 +474,7 @@
             "efeitos": [
               {
                 "combate": {
+                  "amistoso": true,
                   "inimigos": [
                     "alvo"
                   ],

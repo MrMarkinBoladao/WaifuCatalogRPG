@@ -113,6 +113,8 @@ export function validar(dados) {
         for (const kk of Object.keys(v)) if (!CHAVES_DE_PESSOA.includes(kk)) erros.push(onde + ': filtro de companion desconhecido "' + kk + '".');
         if (v.tag) sigla(onde, v.tag);
       }
+      if (k === 'evento') for (const id of Array.isArray(v) ? v : [v]) if (!todosOsEventos.has(id)) erros.push(onde + ': evento desconhecido "' + id + '".');
+      if (k === 'reputacao' && !todasAsFaccoes.has(v.faccao)) erros.push(onde + ': facção desconhecida "' + v.faccao + '".');
       if (k === 'missaoAtiva' || k === 'missaoConcluida') for (const id of Array.isArray(v) ? v : [v]) if (!idsMissao.has(id)) erros.push(onde + ': missão desconhecida "' + id + '".');
     });
   }
@@ -167,12 +169,17 @@ export function validar(dados) {
       }
       if (k === 'capturar' && v === 'alvo' && !temAlvo) erros.push(onde + ': capturar "alvo" numa situação sem alvo.');
       if (k === 'missao' && !idsMissao.has(v)) erros.push(onde + ': missão desconhecida "' + v + '".');
+      if (k === 'reputacao') {
+        if (!v || !todasAsFaccoes.has(v.faccao)) erros.push(onde + ': reputação com facção desconhecida "' + (v && v.faccao) + '".');
+        else expr(onde + ' (reputacao)', v.valor);
+      }
       if (k === 'flag' && typeof v !== 'string' && !(v && v.nome)) erros.push(onde + ': flag precisa de nome.');
       if (k === 'combate') {
         inimigos(onde + ' (combate)', v.inimigos, temAlvo);
         // Morte nunca sem saída: luta letal tem de deixar fugir (docs/design.md#morte-e-garantia).
         if (v.letal && v.podeFugir === false) erros.push(onde + ': luta letal sem fuga.');
         if (v.letal != null && typeof v.letal !== 'boolean') erros.push(onde + ': letal é true ou false.');
+        if (v.letal && v.amistoso) erros.push(onde + ': luta amistosa não pode ser letal.');
         for (const f of ['vitoria', 'derrota', 'fuga', 'captura']) ramo(onde + ' → ' + f, v[f], temAlvo, sit);
       }
       if (k === 'xp' || k === 'creditos') {
@@ -189,6 +196,8 @@ export function validar(dados) {
   // Mapas e campanhas (antes das situações, para saber quais capítulos existem)
   const capitulosCitados = new Set();
   const idsDeMapa = new Set();
+  const todasAsFaccoes = new Set();
+  const todosOsEventos = new Set();
   for (const m of mapas) {
     const onde = m.arquivo;
     if (!m.id) erros.push(onde + ': mapa sem id.');
@@ -219,6 +228,25 @@ export function validar(dados) {
     for (const k of Object.keys(pers)) if (!CHAVES_DE_PERSONAGENS.includes(k)) erros.push(onde + ': campo de personagens desconhecido "' + k + '".');
     const nomes = (pers.criaturas || []).concat(pers.foraDosEncontros || [], ...Object.values(pers.grupos || {}));
     for (const n of nomes) if (m.obra && !acharNoBanco(dados, n, m.obra)) avisos.push(onde + ': "' + n + '" não está no banco.');
+    // Facções e eventos do calendário (docs/mundos.md).
+    const fac = m.faccoes || {};
+    for (const [id, f] of Object.entries(fac)) {
+      todasAsFaccoes.add(id);
+      const of = onde + ' › facção ' + id;
+      if (!f.nome) erros.push(of + ': sem nome.');
+      if (f.grupo && !(pers.grupos || {})[f.grupo]) erros.push(of + ': grupo "' + f.grupo + '" não existe em personagens.grupos.');
+      for (const r of f.rivais || []) if (!fac[r]) erros.push(of + ': rival "' + r + '" não é facção deste mundo.');
+      for (const n of f.nomes || []) if (!acharNoBanco(dados, n, m.obra)) erros.push(of + ': "' + n + '" não está no banco.');
+    }
+    for (const ev of m.eventos || []) {
+      const oe = onde + ' › evento ' + ev.id;
+      todosOsEventos.add(ev.id);
+      if (!ev.id || !ev.nome) erros.push(oe + ': evento sem id ou nome.');
+      const d = ev.dias || {};
+      if (!(d.semana >= 1 && d.semana <= 7) && !(d.cada > 0)) erros.push(oe + ': `dias` precisa de `semana` (1 a 7) ou `cada`.');
+      if (typeof ev.lugar === 'string' && !idsL.has(ev.lugar)) erros.push(oe + ': lugar "' + ev.lugar + '" não existe no mapa.');
+      if (ev.lugar && typeof ev.lugar === 'object') for (const t of ev.lugar.tags || []) if (!TAGS_DE_LUGAR.includes(t)) erros.push(oe + ': tag desconhecida "' + t + '".');
+    }
     for (const c of m.campanhas || []) {
       const oc = onde + ' › ' + c.id;
       if (!c.id || !c.titulo) erros.push(oc + ': campanha sem id ou título.');
@@ -269,7 +297,9 @@ export function validar(dados) {
         if (a.banco.tag) sigla(onde, a.banco.tag);
         if (a.banco.tipo && !['pessoa', 'criatura', 'qualquer'].includes(a.banco.tipo)) erros.push(onde + ': tipo de alvo desconhecido "' + a.banco.tipo + '" (pessoa, criatura ou qualquer).');
         if (a.banco.grupo) {
-          const mapa = mapaDoArquivo(s.arquivo);
+          // Situação de obra: o mapa do arquivo; geral com `quando.obra`: o mapa dessa obra.
+          const obraDoQuando = s.quando && typeof s.quando.obra === 'string' ? normalizarNome(s.quando.obra) : '';
+          const mapa = mapaDoArquivo(s.arquivo) || mapas.find((m) => m.obra && normalizarNome(m.obra) === obraDoQuando) || null;
           const grupos = (mapa && mapa.personagens && mapa.personagens.grupos) || {};
           for (const g of Array.isArray(a.banco.grupo) ? a.banco.grupo : [a.banco.grupo]) if (!grupos[g]) erros.push(onde + ': grupo "' + g + '" não existe no mapa do mundo (personagens.grupos).');
         }

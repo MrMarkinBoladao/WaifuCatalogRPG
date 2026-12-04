@@ -236,6 +236,7 @@
             "efeitos": [
               {
                 "combate": {
+                  "amistoso": true,
                   "inimigos": ["alvo"],
                   "vitoria": { "texto": ["{alvo} admite a derrota e, como manda a tradição, fica para conversar depois."], "efeitos": [{ "afinidade": 15 }] },
                   "captura": { "texto": ["O último padrão de luz se apaga, e o vínculo da Company já está feito. {alvo} olha para a marca, depois para {contractor}, e ri: em Gensokyo, até isso conta como um duelo bem jogado."] },

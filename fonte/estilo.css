@@ -160,3 +160,4 @@ button.lugar .apagado { font-size: .82rem; font-weight: 400; }
 .fala { margin: 10px 0; padding: 8px 12px 10px; border-left: 3px solid var(--destaque); background: color-mix(in srgb, var(--destaque) 8%, transparent); border-radius: 0 10px 10px 0; }
 .fala .quem { display: block; font-size: 0.78em; letter-spacing: 0.06em; text-transform: uppercase; color: var(--destaque); margin-bottom: 2px; }
 .fala p { margin: 0; }
+.evento { margin: 8px 0; padding: 6px 10px; border-radius: 8px; background: color-mix(in srgb, var(--destaque-2) 12%, transparent); }

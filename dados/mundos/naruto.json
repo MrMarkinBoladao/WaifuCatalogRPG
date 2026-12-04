@@ -3,36 +3,232 @@
   "id": "naruto",
   "obra": "Naruto",
   "lugares": [
-    { "id": "konoha", "nome": "Konoha", "descricao": "A Vila Oculta da Folha: telhados vermelhos, o monumento dos Hokage na montanha e shinobi pulando de telhado em telhado.", "tags": ["cidade", "mercado", "taverna", "lei", "seguro"], "inicio": true },
-    { "id": "predio-do-hokage", "nome": "Prédio do Hokage", "descricao": "Onde se distribuem as missões da vila, de rank D a S, e onde a papelada nunca acaba.", "tags": ["lei", "seguro"] },
-    { "id": "campo-de-treino", "nome": "Campos de treino", "descricao": "Clareiras com troncos de madeira marcados por anos de kunai e chakra.", "tags": ["treino", "ceu-aberto"] },
-    { "id": "floresta-do-fogo", "nome": "Florestas do País do Fogo", "descricao": "Estradas entre as vilas, matas sem fim e gente que aproveita a distância das patrulhas.", "tags": ["floresta", "ermo", "estrada"] },
-    { "id": "terra-das-ondas", "nome": "Terra das Ondas", "descricao": "Um país pobre de ilhas e névoa, sufocado por um empresário que controla o mar. Uma ponte inacabada é a única esperança.", "tags": ["povoado", "agua", "estrada"] },
-    { "id": "floresta-da-morte", "nome": "Floresta da Morte", "descricao": "O Campo de Treino 44: árvores gigantes, bichos gigantes e uma cerca que não é para enfeite.", "tags": ["floresta", "ermo"] }
+    {
+      "id": "konoha",
+      "nome": "Konoha",
+      "descricao": "A Vila Oculta da Folha: telhados vermelhos, o monumento dos Hokage na montanha e shinobi pulando de telhado em telhado.",
+      "tags": [
+        "cidade",
+        "mercado",
+        "taverna",
+        "lei",
+        "seguro"
+      ],
+      "inicio": true
+    },
+    {
+      "id": "predio-do-hokage",
+      "nome": "Prédio do Hokage",
+      "descricao": "Onde se distribuem as missões da vila, de rank D a S, e onde a papelada nunca acaba.",
+      "tags": [
+        "lei",
+        "seguro"
+      ]
+    },
+    {
+      "id": "campo-de-treino",
+      "nome": "Campos de treino",
+      "descricao": "Clareiras com troncos de madeira marcados por anos de kunai e chakra.",
+      "tags": [
+        "treino",
+        "ceu-aberto"
+      ]
+    },
+    {
+      "id": "floresta-do-fogo",
+      "nome": "Florestas do País do Fogo",
+      "descricao": "Estradas entre as vilas, matas sem fim e gente que aproveita a distância das patrulhas.",
+      "tags": [
+        "floresta",
+        "ermo",
+        "estrada"
+      ]
+    },
+    {
+      "id": "terra-das-ondas",
+      "nome": "Terra das Ondas",
+      "descricao": "Um país pobre de ilhas e névoa, sufocado por um empresário que controla o mar. Uma ponte inacabada é a única esperança.",
+      "tags": [
+        "povoado",
+        "agua",
+        "estrada"
+      ]
+    },
+    {
+      "id": "floresta-da-morte",
+      "nome": "Floresta da Morte",
+      "descricao": "O Campo de Treino 44: árvores gigantes, bichos gigantes e uma cerca que não é para enfeite.",
+      "tags": [
+        "floresta",
+        "ermo"
+      ]
+    }
   ],
   "personagens": {
-    "criaturas": ["Enma", "Shinigami", "King of Hell", "Jubi", "Gamariki", "Gamatatsu", "Manda", "Gamabunta", "Katsuyu", "Gamakichi", "Gamamaru (Ogama Sennin)", "Gamaken", "Gamahiro"],
-    "subsDeCriaturas": ["Biju", "Mount Myoboku", "Ryuchi Cave", "Shikkotsu Forest"],
-    "subsForaDosEncontros": ["Boruto", "Dreaming of Sunshine"],
-    "foraDosEncontros": ["Senju Hashirama", "Tobirama Senju", "Minato Namikaze", "Uchiha Madara", "Madara Uchiha (Juubi Jinchuriki)", "Uzumaki Kushina", "Uzumaki Mito", "Senju Toka", "Uchiha Izuna", "Otsutsuki Indra", "Otsutsuki Ashura", "Uchiha Naori", "Nohara Rin", "Kato Dan", "Menma Uzumaki", "Naruko Uzumaki", "Uzumaki Naruto (SPSM)", "Uchiha Sasuke (Rinnegan)", "Himawari Uzumaki", "Akimichi Chocho", "Inuzuka Akita", "Sumire Kakei", "Kagura Karatachi", "Uchiha Sarada"],
+    "criaturas": [
+      "Enma",
+      "Shinigami",
+      "King of Hell",
+      "Jubi",
+      "Gamariki",
+      "Gamatatsu",
+      "Manda",
+      "Gamabunta",
+      "Katsuyu",
+      "Gamakichi",
+      "Gamamaru (Ogama Sennin)",
+      "Gamaken",
+      "Gamahiro"
+    ],
+    "subsDeCriaturas": [
+      "Biju",
+      "Mount Myoboku",
+      "Ryuchi Cave",
+      "Shikkotsu Forest"
+    ],
+    "subsForaDosEncontros": [
+      "Boruto",
+      "Dreaming of Sunshine"
+    ],
+    "foraDosEncontros": [
+      "Senju Hashirama",
+      "Tobirama Senju",
+      "Minato Namikaze",
+      "Uchiha Madara",
+      "Madara Uchiha (Juubi Jinchuriki)",
+      "Uzumaki Kushina",
+      "Uzumaki Mito",
+      "Senju Toka",
+      "Uchiha Izuna",
+      "Otsutsuki Indra",
+      "Otsutsuki Ashura",
+      "Uchiha Naori",
+      "Nohara Rin",
+      "Kato Dan",
+      "Menma Uzumaki",
+      "Naruko Uzumaki",
+      "Uzumaki Naruto (SPSM)",
+      "Uchiha Sasuke (Rinnegan)",
+      "Himawari Uzumaki",
+      "Akimichi Chocho",
+      "Inuzuka Akita",
+      "Sumire Kakei",
+      "Kagura Karatachi",
+      "Uchiha Sarada"
+    ],
     "grupos": {
-      "folha": ["Haruno Sakura", "Yamanaka Ino", "Tenten", "Hyuga Hinata", "Hyuuga Hinata", "Mitarashi Anko", "Shizune", "Yuuhi Kurenai", "Inuzuka Hana", "Inuzuka Tsume", "Uzuki Yuugao", "Nara Shikamaru", "Akimichi Choji", "Aburame Shino", "Inuzuka Kiba", "Hyuga Neji", "Rock Lee", "Might Guy", "Hatake Kakashi", "Sarutobi Asuma", "Jiraiya", "Tsunade", "Tsunade Senju", "Sarutobi Hiruzen", "Uzumaki Naruto", "Uchiha Sasuke", "Yamato (Tenzo)", "Kamizuki Izumo", "Hagane Kotetsu", "Sai", "Hyuuga Hanabi", "Hyuga Hiashi", "Uchiha Mikoto", "Uchiha Izumi"]
+      "folha": [
+        "Haruno Sakura",
+        "Yamanaka Ino",
+        "Tenten",
+        "Hyuga Hinata",
+        "Hyuuga Hinata",
+        "Mitarashi Anko",
+        "Shizune",
+        "Yuuhi Kurenai",
+        "Inuzuka Hana",
+        "Inuzuka Tsume",
+        "Uzuki Yuugao",
+        "Nara Shikamaru",
+        "Akimichi Choji",
+        "Aburame Shino",
+        "Inuzuka Kiba",
+        "Hyuga Neji",
+        "Rock Lee",
+        "Might Guy",
+        "Hatake Kakashi",
+        "Sarutobi Asuma",
+        "Jiraiya",
+        "Tsunade",
+        "Tsunade Senju",
+        "Sarutobi Hiruzen",
+        "Uzumaki Naruto",
+        "Uchiha Sasuke",
+        "Yamato (Tenzo)",
+        "Kamizuki Izumo",
+        "Hagane Kotetsu",
+        "Sai",
+        "Hyuuga Hanabi",
+        "Hyuga Hiashi",
+        "Uchiha Mikoto",
+        "Uchiha Izumi"
+      ]
     }
   },
   "inimigos": {
-    "capanga": { "nome": "Capanga armado" },
-    "bandido": { "nome": "Bandido de estrada" },
-    "soldado": { "nome": "Ninja de outra vila" },
-    "veterano": { "nome": "Jounin de outra vila" },
-    "guarda": { "nome": "Chunin da guarda" },
-    "fera": { "nome": "Fera da floresta", "tags": ["mt"] },
-    "fera-grande": { "nome": "Fera gigante", "tags": ["mt"] },
-    "monstro": { "nome": "Invocação selvagem", "tags": ["mt"] },
-    "assassino": { "nome": "Ninja renegado", "tags": ["st", "id"] },
-    "feiticeiro": { "nome": "Especialista em genjutsu", "tags": ["ps"] },
-    "automato": { "nome": "Marionete" },
-    "cultista": { "nome": "Seguidor de Jashin", "tags": ["cr"] },
-    "mestre-de-dojo": { "nome": "Jounin instrutor" }
+    "capanga": {
+      "nome": "Capanga armado"
+    },
+    "bandido": {
+      "nome": "Bandido de estrada"
+    },
+    "soldado": {
+      "nome": "Ninja de outra vila"
+    },
+    "veterano": {
+      "nome": "Jounin de outra vila"
+    },
+    "guarda": {
+      "nome": "Chunin da guarda"
+    },
+    "fera": {
+      "nome": "Fera da floresta",
+      "tags": [
+        "mt"
+      ]
+    },
+    "fera-grande": {
+      "nome": "Fera gigante",
+      "tags": [
+        "mt"
+      ]
+    },
+    "monstro": {
+      "nome": "Invocação selvagem",
+      "tags": [
+        "mt"
+      ]
+    },
+    "assassino": {
+      "nome": "Ninja renegado",
+      "tags": [
+        "st",
+        "id"
+      ]
+    },
+    "feiticeiro": {
+      "nome": "Especialista em genjutsu",
+      "tags": [
+        "ps"
+      ]
+    },
+    "automato": {
+      "nome": "Marionete"
+    },
+    "cultista": {
+      "nome": "Seguidor de Jashin",
+      "tags": [
+        "cr"
+      ]
+    },
+    "mestre-de-dojo": {
+      "nome": "Jounin instrutor"
+    }
+  },
+  "faccoes": {
+    "folha": {
+      "nome": "Vila da Folha",
+      "grupo": "folha",
+      "rivais": [
+        "renegados"
+      ]
+    },
+    "renegados": {
+      "nome": "Ninjas renegados",
+      "rivais": [
+        "folha"
+      ]
+    }
   },
   "campanhas": [
     {
@@ -43,29 +239,57 @@
           "titulo": "Missões ranqueadas",
           "objetivo": "Forasteiros podem trabalhar para Konoha, se pegarem as missões no prédio do Hokage. Comece por lá e aceite uma missão de escolta.",
           "lugar": "predio-do-hokage",
-          "situacoes": ["obras/naruto/mesa-de-missoes"],
-          "concluido": { "flag": { "nome": "folha", "min": 1 } }
+          "situacoes": [
+            "obras/naruto/mesa-de-missoes"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "folha",
+              "min": 1
+            }
+          }
         },
         {
           "titulo": "Bandidos comuns",
           "objetivo": "A escolta do construtor de pontes segue pelas estradas do País do Fogo, rumo à Terra das Ondas.",
           "lugar": "floresta-do-fogo",
-          "situacoes": ["obras/naruto/emboscada-na-estrada"],
-          "concluido": { "flag": { "nome": "folha", "min": 2 } }
+          "situacoes": [
+            "obras/naruto/emboscada-na-estrada"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "folha",
+              "min": 2
+            }
+          }
         },
         {
           "titulo": "A ponte",
           "objetivo": "O construtor chegou à Terra das Ondas. Agora é proteger a ponte até ela ficar pronta.",
           "lugar": "terra-das-ondas",
-          "situacoes": ["obras/naruto/a-ponte"],
-          "concluido": { "flag": { "nome": "folha", "min": 3 } }
+          "situacoes": [
+            "obras/naruto/a-ponte"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "folha",
+              "min": 3
+            }
+          }
         },
         {
           "titulo": "O Exame Chunin",
           "objetivo": "Konoha recebe o Exame Chunin, e a segunda prova é na Floresta da Morte. Algo lá dentro não é um aluno.",
           "lugar": "floresta-da-morte",
-          "situacoes": ["obras/naruto/floresta-da-morte"],
-          "concluido": { "flag": { "nome": "folha", "min": 4 } }
+          "situacoes": [
+            "obras/naruto/floresta-da-morte"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "folha",
+              "min": 4
+            }
+          }
         }
       ],
       "fim": "A ponte da Terra das Ondas ganha um nome, e o Exame Chunin termina sem a tragédia que poderia ter tido. Em Konoha, o grupo deixa de ser forasteiro."

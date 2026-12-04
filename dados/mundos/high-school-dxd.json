@@ -3,27 +3,166 @@
   "id": "high-school-dxd",
   "obra": "High School DxD",
   "lugares": [
-    { "id": "kuoh", "nome": "Cidade de Kuoh", "descricao": "Uma cidade tranquila do Japão, por fora. Por dentro, território da casa Gremory.", "tags": ["cidade", "mercado", "taverna", "lei", "tecnologia", "seguro"], "inicio": true },
-    { "id": "academia-kuoh", "nome": "Academia Kuoh", "descricao": "Uma escola de prestígio com um prédio antigo no fundo do campus, onde funciona um certo clube de ocultismo.", "tags": ["academia", "seguro"] },
-    { "id": "arredores", "nome": "Arredores de Kuoh", "descricao": "Galpões abandonados, terrenos baldios e matas onde os demônios renegados se escondem.", "tags": ["ermo", "ruinas", "estrada"] },
-    { "id": "igreja-abandonada", "nome": "Igreja abandonada", "descricao": "Uma igreja velha nos limites da cidade, que devia estar vazia e não está.", "tags": ["ruinas", "sobrenatural"] }
+    {
+      "id": "kuoh",
+      "nome": "Cidade de Kuoh",
+      "descricao": "Uma cidade tranquila do Japão, por fora. Por dentro, território da casa Gremory.",
+      "tags": [
+        "cidade",
+        "mercado",
+        "taverna",
+        "lei",
+        "tecnologia",
+        "seguro"
+      ],
+      "inicio": true
+    },
+    {
+      "id": "academia-kuoh",
+      "nome": "Academia Kuoh",
+      "descricao": "Uma escola de prestígio com um prédio antigo no fundo do campus, onde funciona um certo clube de ocultismo.",
+      "tags": [
+        "academia",
+        "seguro"
+      ]
+    },
+    {
+      "id": "arredores",
+      "nome": "Arredores de Kuoh",
+      "descricao": "Galpões abandonados, terrenos baldios e matas onde os demônios renegados se escondem.",
+      "tags": [
+        "ermo",
+        "ruinas",
+        "estrada"
+      ]
+    },
+    {
+      "id": "igreja-abandonada",
+      "nome": "Igreja abandonada",
+      "descricao": "Uma igreja velha nos limites da cidade, que devia estar vazia e não está.",
+      "tags": [
+        "ruinas",
+        "sobrenatural"
+      ]
+    }
   ],
   "personagens": {
-    "criaturas": ["Great Red", "Trihexa (666)", "Y Ddraig Goch", "Albion Gwiber", "Tannin", "Crom Cruach"],
-    "foraDosEncontros": ["God of The Bible", "Ophis", "Lilith (Spawn of Ophis)", "Angra Mainyu", "Rizevim Livan Lucifer", "Sirzechs Lucifer", "Ajuka Beelzebub", "Serafall Leviathan", "Michael", "Gabriel", "Azazel", "Shemhazai", "Artemis", "Nyx", "Kunou", "Millicas Gremory"]
+    "criaturas": [
+      "Great Red",
+      "Trihexa (666)",
+      "Y Ddraig Goch",
+      "Albion Gwiber",
+      "Tannin",
+      "Crom Cruach"
+    ],
+    "foraDosEncontros": [
+      "God of The Bible",
+      "Ophis",
+      "Lilith (Spawn of Ophis)",
+      "Angra Mainyu",
+      "Rizevim Livan Lucifer",
+      "Sirzechs Lucifer",
+      "Ajuka Beelzebub",
+      "Serafall Leviathan",
+      "Michael",
+      "Gabriel",
+      "Azazel",
+      "Shemhazai",
+      "Artemis",
+      "Nyx",
+      "Kunou",
+      "Millicas Gremory"
+    ]
   },
   "inimigos": {
-    "capanga": { "nome": "Padre renegado" },
-    "bandido": { "nome": "Exorcista renegado" },
-    "soldado": { "nome": "Anjo caído", "tags": ["ps"] },
-    "veterano": { "nome": "Anjo caído veterano", "tags": ["ps"] },
-    "guarda": { "nome": "Policial" },
-    "fera": { "nome": "Familiar selvagem", "tags": ["mt"] },
-    "fera-grande": { "nome": "Fera do Submundo", "tags": ["mt"] },
-    "monstro": { "nome": "Demônio renegado", "tags": ["cr", "dr"] },
-    "demonio-menor": { "nome": "Demônio renegado" },
-    "cultista": { "nome": "Exorcista renegado", "tags": ["cr"] },
-    "mestre-de-dojo": { "nome": "Cavaleiro de um nobre do Submundo" }
+    "capanga": {
+      "nome": "Padre renegado"
+    },
+    "bandido": {
+      "nome": "Exorcista renegado"
+    },
+    "soldado": {
+      "nome": "Anjo caído",
+      "tags": [
+        "ps"
+      ]
+    },
+    "veterano": {
+      "nome": "Anjo caído veterano",
+      "tags": [
+        "ps"
+      ]
+    },
+    "guarda": {
+      "nome": "Policial"
+    },
+    "fera": {
+      "nome": "Familiar selvagem",
+      "tags": [
+        "mt"
+      ]
+    },
+    "fera-grande": {
+      "nome": "Fera do Submundo",
+      "tags": [
+        "mt"
+      ]
+    },
+    "monstro": {
+      "nome": "Demônio renegado",
+      "tags": [
+        "cr",
+        "dr"
+      ]
+    },
+    "demonio-menor": {
+      "nome": "Demônio renegado"
+    },
+    "cultista": {
+      "nome": "Exorcista renegado",
+      "tags": [
+        "cr"
+      ]
+    },
+    "mestre-de-dojo": {
+      "nome": "Cavaleiro de um nobre do Submundo"
+    }
+  },
+  "faccoes": {
+    "casa-gremory": {
+      "nome": "Casa Gremory",
+      "nomes": [
+        "Rias Gremory",
+        "Himejima Akeno",
+        "Toujou Shirone (\"Koneko\")",
+        "Asia Argento",
+        "Xenovia Quarta",
+        "Venelana Gremory",
+        "Grayfia Lucifuge"
+      ],
+      "rivais": [
+        "anjos-caidos"
+      ]
+    },
+    "casa-sitri": {
+      "nome": "Casa Sitri",
+      "nomes": [
+        "Sona Sitri",
+        "Shinra Tsubaki",
+        "Meguri Tomoe",
+        "Kusaka Reya",
+        "Hanakai Momo",
+        "Nimura Ruruko",
+        "Yura Tsubasa"
+      ]
+    },
+    "anjos-caidos": {
+      "nome": "Anjos caídos de Kuoh",
+      "sub": "Fallen",
+      "rivais": [
+        "casa-gremory"
+      ]
+    }
   },
   "campanhas": [
     {
@@ -34,31 +173,59 @@
           "titulo": "Um panfleto estranho",
           "objetivo": "Em Kuoh, alguém distribui panfletos com círculos mágicos na rua. Descubra quem está por trás disso.",
           "lugar": "kuoh",
-          "situacoes": ["obras/high-school-dxd/panfleto"],
-          "concluido": { "flag": { "nome": "conhece-os-demonios", "min": 1 } }
+          "situacoes": [
+            "obras/high-school-dxd/panfleto"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "conhece-os-demonios",
+              "min": 1
+            }
+          }
         },
         {
           "titulo": "O renegado",
           "objetivo": "Um demônio renegado se esconde nos arredores da cidade, e a casa que cuida de Kuoh ainda não o achou. À noite ele sai para caçar.",
           "lugar": "arredores",
           "periodo": "noite",
-          "situacoes": ["obras/high-school-dxd/demonio-renegado"],
-          "concluido": { "flag": { "nome": "favor-gremory", "min": 1 } }
+          "situacoes": [
+            "obras/high-school-dxd/demonio-renegado"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "favor-gremory",
+              "min": 1
+            }
+          }
         },
         {
           "titulo": "O clube",
           "objetivo": "A casa Gremory quer conhecer quem a ajudou. O convite é para o prédio antigo da Academia Kuoh.",
           "lugar": "academia-kuoh",
-          "situacoes": ["obras/high-school-dxd/clube-de-ocultismo"],
-          "concluido": { "flag": { "nome": "igreja-abandonada", "min": 1 } }
+          "situacoes": [
+            "obras/high-school-dxd/clube-de-ocultismo"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "igreja-abandonada",
+              "min": 1
+            }
+          }
         },
         {
           "titulo": "A igreja",
           "objetivo": "Anjos caídos preparam um ritual na igreja abandonada. Vá antes que ele termine — de noite, quando eles se reúnem.",
           "lugar": "igreja-abandonada",
           "periodo": "noite",
-          "situacoes": ["obras/high-school-dxd/igreja"],
-          "concluido": { "flag": { "nome": "igreja-abandonada", "min": 2 } }
+          "situacoes": [
+            "obras/high-school-dxd/igreja"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "igreja-abandonada",
+              "min": 2
+            }
+          }
         }
       ],
       "fim": "A igreja fica vazia de novo, e a casa Gremory passa a contar com o grupo. Em Kuoh, ninguém mais anda no escuro sem saber que vocês existem."

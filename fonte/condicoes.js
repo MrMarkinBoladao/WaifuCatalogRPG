@@ -8,6 +8,7 @@ import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { mundoEhDaObra } from './leitura.js';
 import { lugarCombina, periodoCombina } from './mundo.js';
 import { tierComoNumero } from './regras.js';
+import { eventosHoje, reputacaoCom } from './reputacao.js';
 
 function faixa(v, f) {
   if (f == null) return true;
@@ -65,6 +66,16 @@ function campanhaEmAberto(ctx) {
 
 const AVALIADORES = {
   campanhaEmAberto: (v, ctx) => campanhaEmAberto(ctx) === !!v,
+  // Evento do calendário do mundo ativo hoje (docs/mundos.md#eventos).
+  evento: (v, ctx) => {
+    const hoje = eventosHoje(ctx.mapa, ctx.jogo.dia).map((e) => e.id);
+    return comoLista(v).some((id) => hoje.includes(id));
+  },
+  // Reputação com uma facção do mundo atual: { faccao, min, max }.
+  reputacao: (v, ctx) => {
+    const r = reputacaoCom(ctx.jogo, ctx.local, v.faccao);
+    return (v.min == null || r >= v.min) && (v.max == null || r <= v.max);
+  },
   // Opções da build (ids do Builder). Lista: todas.
   tem: (v, ctx) => comoLista(v).every((id) => quantidadeDe(ctx, id) > 0),
   temAlguma: (v, ctx) => comoLista(v).some((id) => quantidadeDe(ctx, id) > 0),

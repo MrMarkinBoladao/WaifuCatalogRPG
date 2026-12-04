@@ -17,6 +17,7 @@ import { abrirPortal } from './viagem.js';
 import { castigoDeDialogo } from './contrato.js';
 import { marcarCaptura } from './vinculos.js';
 import { anotarCapturaNoSalario } from './servicos.js';
+import { bonusDeReputacao, mudarReputacao, depoisDeVencerPessoas } from './reputacao.js';
 import { mapaDoMundo, lugarAtual, periodoAtual, flagsDoMundo, lugarCombina, periodoCombina } from './mundo.js';
 
 export function contextoDoJogo(jogo, dados, alvo = null) {
@@ -178,7 +179,7 @@ export function quemTenta(ctx, tipo) {
   let melhor = null;
   for (const m of candidatos.length ? candidatos : ctx.membros.filter((x) => x.ehContractor)) {
     const base = def.base === 'tier' ? m.tierNum : def.base;
-    const valor = base + bonusDeTeste(m, tipo) - castigoDeDialogo(ctx.jogo, ctx.dados, contrato, m, tipo);
+    const valor = base + bonusDeTeste(m, tipo) - castigoDeDialogo(ctx.jogo, ctx.dados, contrato, m, tipo) + bonusDeReputacao(ctx, tipo);
     if (!melhor || valor > melhor.valor) melhor = { membro: m, valor };
   }
   return melhor;
@@ -302,14 +303,16 @@ export function capturar(ctx, pessoa, como, metodo) {
   if (!r.ok) return [r.motivo];
   marcarCaptura(ctx.jogo, ctx.dados, pessoa, metodo);
   anotarCapturaNoSalario(ctx.jogo, ctx.dados, pessoa.tier);
+  // Captura à força (luta, selo, chantagem...) pesa na reputação da facção; confissão, não.
+  const repMsgs = metodo ? depoisDeVencerPessoas(ctx, [pessoa], { captura: true }) : [];
   ctx.jogo.estatisticas.capturas++;
   const msgs = [pessoa.nome + ' ' + como + ' e entra no séquito' + (r.ganho > 0 ? ' (+' + r.ganho + ' créditos de captura).' : '.')];
   anotar(ctx.jogo, pessoa.nome + ' entrou no séquito (' + como + ').');
   const evs = registrarEvento(ctx.jogo, { tipo: 'captura', tier: pessoa.tier, obra: pessoa.obra, local: ctx.local.mundo });
-  return msgs.concat(mensagensDeEventos(ctx, evs));
+  return msgs.concat(repMsgs, mensagensDeEventos(ctx, evs));
 }
 
-export const TIPOS_DE_EFEITO = ['creditos', 'curar', 'dano', 'xp', 'flag', 'tirarFlag', 'afinidade', 'capturar', 'combate', 'missao', 'tempo', 'portal', 'diario'];
+export const TIPOS_DE_EFEITO = ['creditos', 'curar', 'dano', 'xp', 'flag', 'tirarFlag', 'afinidade', 'capturar', 'combate', 'missao', 'tempo', 'portal', 'diario', 'reputacao'];
 
 export function aplicarEfeito(ctx, ef, cena) {
   const jogo = ctx.jogo;
@@ -364,6 +367,9 @@ export function aplicarEfeito(ctx, ef, cena) {
       if (rel.afinidade >= 100 && pessoa.capturavel && !rel.capturada) m.push(...capturar(ctx, pessoa, 'faz uma confissão sincera'));
       break;
     }
+    case 'reputacao':
+      m.push(...mudarReputacao(jogo, ctx.local, ctx.mapa, v.faccao, Math.round(calcularExpressao(v.valor, vars))));
+      break;
     case 'capturar': {
       const pessoa = pessoaDoEfeito(ctx, v === 'alvo' ? null : v);
       if (pessoa && pessoa.capturavel !== false) m.push(...capturar(ctx, pessoa, 'aceita o vínculo'));

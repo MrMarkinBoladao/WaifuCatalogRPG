@@ -30,6 +30,7 @@ import {
 } from './vinculos.js';
 import { TAGS_DE_TREINO, experienciaDoTreino } from './regras.js';
 import { conviver } from './lures.js';
+import { calendario, eventosHoje, resumoDaReputacao, depoisDeVencerPessoas } from './reputacao.js';
 import { estadoDoSalario, pagarSalario, servicosAqui, usarServico } from './servicos.js';
 import {
   estadoDasRelacoes, recusaLutar, depoisDaVitoria, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
@@ -229,6 +230,9 @@ export function resumoDaBase(jogo, dados) {
     entregas: entregasPendentes(jogo),
     morte: resumoDaMorte(jogo, dados),
     servicos: servicosAqui(jogo, dados, ctx.lugar),
+    calendario: calendario(jogo.dia),
+    eventos: eventosHoje(ctx.mapa, jogo.dia).map((e) => ({ ...e, nomeDoLugar: nomeDoLugarDoEvento(ctx.mapa, e) })),
+    reputacao: resumoDaReputacao(jogo, ctx.local, ctx.mapa),
     salario: estadoDoSalario(jogo).saldo,
     devedor: Math.max(0, ctx.r.resumo.saldoDevedor || 0),
     missoesAtivas: jogo.missoes.filter((m) => m.situacao === 'andamento'),
@@ -441,6 +445,7 @@ function comecarCombate(jogo, dados, cena, spec) {
   grupo = lutam;
   const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: meiosDisponiveis(jogo, dados, g.captura), podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga });
   combate.letal = combateLetal(spec, inimigos, g);
+  combate.amistoso = !!spec.amistoso; // treino, duelo, torneio: não mexe na reputação
   jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, companion: cena.companion, combate, retorno, gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo };
   jogo.estatisticas.lutas++;
   avancar(combate, dados, jogo.sorte);
@@ -496,6 +501,8 @@ function terminarCombate(jogo, dados) {
     jogo.estatisticas.vitorias++;
     const vivos = c.combatentes.filter((x) => x.lado === 'grupo' && !x.fora && x.chave);
     depoisDaVitoria(jogo, dados, c.combatentes.filter((x) => x.lado === 'grupo' && x.chave).map((x) => x.chave));
+    // Vencer gente de uma facção do mundo mexe na reputação (reputacao.js).
+    if (!c.amistoso) resumo.push(...depoisDeVencerPessoas(ctx, c.combatentes.filter((x) => x.lado === 'inimigos' && x.fora && !x.capturado && x.ref).map((x) => x.ref)));
     const xp = experienciaDoCombate(c);
     if (xp > 0) {
       resumo.push('+' + xp + ' de experiência.');
@@ -846,6 +853,14 @@ export function treinar(jogo, dados) {
   anotar(jogo, msgs[0]);
   msgs.push(...mensagensDeEventos(ctx, registrarEvento(jogo, { tipo: 'treino', local: ctx.local.mundo })));
   return msgs.concat(passarPeriodo(jogo, dados));
+}
+
+function nomeDoLugarDoEvento(mapa, e) {
+  if (typeof e.lugar === 'string') {
+    const l = mapa.lugares.find((x) => x.id === e.lugar);
+    return l ? l.nome : '';
+  }
+  return '';
 }
 
 // Serviços do lugar (servicos.js). Os que pedem tempo gastam um período.

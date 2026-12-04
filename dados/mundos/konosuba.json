@@ -3,31 +3,157 @@
   "id": "konosuba",
   "obra": "Konosuba",
   "lugares": [
-    { "id": "axel", "nome": "Axel", "descricao": "A cidade dos aventureiros iniciantes: ruas de pedra, mercado, uma loja de magia que nunca dá lucro e um alarme que toca por qualquer coisa.", "tags": ["cidade", "mercado", "taverna", "lei", "seguro"], "inicio": true },
-    { "id": "guilda-de-axel", "nome": "Guilda de aventureiros", "descricao": "Um salão cheio de aventureiros bebendo, reclamando e devendo, com quests no quadro e uma recepcionista que já viu de tudo.", "tags": ["guilda", "taverna", "seguro"] },
-    { "id": "campos", "nome": "Campos de Axel", "descricao": "Planícies verdes fora da cidade, onde sapos gigantes saem da terra na primavera.", "tags": ["ermo", "estrada", "ceu-aberto"] },
-    { "id": "castelo", "nome": "Castelo na colina", "descricao": "Um castelo abandonado perto de Axel, que ganhou um morador sem cabeça.", "tags": ["ruinas", "sobrenatural"] }
+    {
+      "id": "axel",
+      "nome": "Axel",
+      "descricao": "A cidade dos aventureiros iniciantes: ruas de pedra, mercado, uma loja de magia que nunca dá lucro e um alarme que toca por qualquer coisa.",
+      "tags": [
+        "cidade",
+        "mercado",
+        "taverna",
+        "lei",
+        "seguro"
+      ],
+      "inicio": true
+    },
+    {
+      "id": "guilda-de-axel",
+      "nome": "Guilda de aventureiros",
+      "descricao": "Um salão cheio de aventureiros bebendo, reclamando e devendo, com quests no quadro e uma recepcionista que já viu de tudo.",
+      "tags": [
+        "guilda",
+        "taverna",
+        "seguro"
+      ]
+    },
+    {
+      "id": "campos",
+      "nome": "Campos de Axel",
+      "descricao": "Planícies verdes fora da cidade, onde sapos gigantes saem da terra na primavera.",
+      "tags": [
+        "ermo",
+        "estrada",
+        "ceu-aberto"
+      ]
+    },
+    {
+      "id": "castelo",
+      "nome": "Castelo na colina",
+      "descricao": "Um castelo abandonado perto de Axel, que ganhou um morador sem cabeça.",
+      "tags": [
+        "ruinas",
+        "sobrenatural"
+      ]
+    }
   ],
   "personagens": {
-    "foraDosEncontros": ["Wolbach", "Aqua", "Mel", "Tranquility Princess", "Komekko"],
+    "foraDosEncontros": [
+      "Wolbach",
+      "Aqua",
+      "Mel",
+      "Tranquility Princess",
+      "Komekko"
+    ],
     "grupos": {
-      "aventureiros": ["Satou Kazuma", "Megumin", "Darkness", "Lalatina Ford Dustiness (Darkness)", "Yunyun", "Dust/Rein Chelka", "Rin", "Lean", "Chris/Eris", "Mitsurugi Kyouya", "Cielo", "Lia", "Erika", "Arue", "Funifura", "Dodonko", "Kreisler Morris Sherry"]
+      "aventureiros": [
+        "Satou Kazuma",
+        "Megumin",
+        "Darkness",
+        "Lalatina Ford Dustiness (Darkness)",
+        "Yunyun",
+        "Dust/Rein Chelka",
+        "Rin",
+        "Lean",
+        "Chris/Eris",
+        "Mitsurugi Kyouya",
+        "Cielo",
+        "Lia",
+        "Erika",
+        "Arue",
+        "Funifura",
+        "Dodonko",
+        "Kreisler Morris Sherry"
+      ]
     }
   },
   "inimigos": {
-    "capanga": { "nome": "Goblin" },
-    "bandido": { "nome": "Bandido" },
-    "soldado": { "nome": "Soldado do Rei Demônio" },
-    "veterano": { "nome": "Comandante do Rei Demônio" },
-    "guarda": { "nome": "Guarda de Axel" },
-    "fera": { "nome": "Sapo gigante" },
-    "fera-grande": { "nome": "Lobo de presas", "tags": ["mt"] },
-    "monstro": { "nome": "Golem" },
-    "gigante": { "nome": "Golem gigante" },
-    "cultista": { "nome": "Seguidor do Rei Demônio", "tags": ["cr"] },
-    "espectro": { "nome": "Morto-vivo", "tags": ["dr"] },
-    "mestre-de-dojo": { "nome": "Aventureiro veterano" }
+    "capanga": {
+      "nome": "Goblin"
+    },
+    "bandido": {
+      "nome": "Bandido"
+    },
+    "soldado": {
+      "nome": "Soldado do Rei Demônio"
+    },
+    "veterano": {
+      "nome": "Comandante do Rei Demônio"
+    },
+    "guarda": {
+      "nome": "Guarda de Axel"
+    },
+    "fera": {
+      "nome": "Sapo gigante"
+    },
+    "fera-grande": {
+      "nome": "Lobo de presas",
+      "tags": [
+        "mt"
+      ]
+    },
+    "monstro": {
+      "nome": "Golem"
+    },
+    "gigante": {
+      "nome": "Golem gigante"
+    },
+    "cultista": {
+      "nome": "Seguidor do Rei Demônio",
+      "tags": [
+        "cr"
+      ]
+    },
+    "espectro": {
+      "nome": "Morto-vivo",
+      "tags": [
+        "dr"
+      ]
+    },
+    "mestre-de-dojo": {
+      "nome": "Aventureiro veterano"
+    }
   },
+  "faccoes": {
+    "aventureiros": {
+      "nome": "Guilda de Axel",
+      "grupo": "aventureiros",
+      "rivais": [
+        "exercito-do-rei-demonio"
+      ]
+    },
+    "exercito-do-rei-demonio": {
+      "nome": "Exército do Rei Demônio",
+      "rivais": [
+        "aventureiros"
+      ]
+    }
+  },
+  "eventos": [
+    {
+      "id": "banquete-de-recompensa",
+      "nome": "Banquete na guilda",
+      "descricao": "Dia de pagamento de recompensas: a guilda de Axel vira um banquete barulhento.",
+      "dias": {
+        "semana": 5
+      },
+      "lugar": {
+        "tags": [
+          "guilda",
+          "taverna"
+        ]
+      }
+    }
+  ],
   "campanhas": [
     {
       "id": "axel",
@@ -37,29 +163,57 @@
           "titulo": "Cartão de aventureiro",
           "objetivo": "Em Axel, quem não tem cartão de aventureiro não pega quest nenhuma. Vá à guilda e faça o cadastro.",
           "lugar": "guilda-de-axel",
-          "situacoes": ["obras/konosuba/cadastro"],
-          "concluido": { "flag": { "nome": "axel", "min": 1 } }
+          "situacoes": [
+            "obras/konosuba/cadastro"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "axel",
+              "min": 1
+            }
+          }
         },
         {
           "titulo": "Sapos gigantes",
           "objetivo": "A primeira quest de todo aventureiro de Axel: sapos gigantes nos campos fora da cidade.",
           "lugar": "campos",
-          "situacoes": ["obras/konosuba/sapos"],
-          "concluido": { "flag": { "nome": "axel", "min": 2 } }
+          "situacoes": [
+            "obras/konosuba/sapos"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "axel",
+              "min": 2
+            }
+          }
         },
         {
           "titulo": "A colheita",
           "objetivo": "O alarme de Axel vai tocar a qualquer momento. Fique na cidade.",
           "lugar": "axel",
-          "situacoes": ["obras/konosuba/repolhos"],
-          "concluido": { "flag": { "nome": "axel", "min": 3 } }
+          "situacoes": [
+            "obras/konosuba/repolhos"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "axel",
+              "min": 3
+            }
+          }
         },
         {
           "titulo": "O cavaleiro sem cabeça",
           "objetivo": "Um general do Rei Demônio se mudou para o castelo na colina, e hoje ele veio até o portão de Axel.",
           "lugar": "axel",
-          "situacoes": ["obras/konosuba/general-do-rei-demonio"],
-          "concluido": { "flag": { "nome": "castelo-de-beldia", "min": 2 } }
+          "situacoes": [
+            "obras/konosuba/general-do-rei-demonio"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "castelo-de-beldia",
+              "min": 2
+            }
+          }
         }
       ],
       "fim": "Um general do Rei Demônio a menos, uma recompensa enorme e, de algum jeito, ainda alguma dívida. Axel continua sendo Axel — e o grupo, agora, é dela."
