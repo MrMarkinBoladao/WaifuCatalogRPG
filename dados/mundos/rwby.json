@@ -1,0 +1,303 @@
+{
+  "_sobre": "Remnant, no começo do cânone (Volume 1 e 2): Vale, Beacon e os Grimm em volta.",
+  "id": "rwby",
+  "obra": "RWBY",
+  "lugares": [
+    {
+      "id": "vale",
+      "nome": "Cidade de Vale",
+      "descricao": "A capital do reino de Vale: lojas de Dust, telas holográficas, a polícia em cada esquina e muralhas que mantêm os Grimm do lado de fora.",
+      "tags": [
+        "cidade",
+        "mercado",
+        "taverna",
+        "lei",
+        "tecnologia",
+        "seguro"
+      ],
+      "inicio": true
+    },
+    {
+      "id": "docas",
+      "nome": "Docas de Vale",
+      "descricao": "Armazéns, contêineres de Dust e navios cargueiros. De noite, o lugar não é de ninguém.",
+      "tags": [
+        "cidade",
+        "agua",
+        "tecnologia"
+      ]
+    },
+    {
+      "id": "beacon",
+      "nome": "Beacon Academy",
+      "descricao": "A academia de Huntsmen de Vale, numa falésia acima da cidade, com uma torre de comunicação que se vê de longe.",
+      "tags": [
+        "academia",
+        "treino",
+        "tecnologia",
+        "seguro"
+      ]
+    },
+    {
+      "id": "floresta-esmeralda",
+      "nome": "Floresta Esmeralda",
+      "descricao": "A floresta abaixo de Beacon, onde os alunos fazem a iniciação e os Grimm nunca faltam.",
+      "tags": [
+        "floresta",
+        "ermo",
+        "ruinas",
+        "grimm"
+      ]
+    },
+    {
+      "id": "mountain-glenn",
+      "nome": "Mountain Glenn",
+      "descricao": "Uma extensão de Vale abandonada depois de uma invasão de Grimm. Prédios vazios por cima, túneis por baixo.",
+      "tags": [
+        "ruinas",
+        "ermo",
+        "subterraneo",
+        "grimm"
+      ]
+    }
+  ],
+  "personagens": {
+    "criaturas": [
+      "Beowolf",
+      "Ursa",
+      "Nevermore",
+      "Death Stalker",
+      "Goliath",
+      "Beringel",
+      "Manticore",
+      "Griffon",
+      "King Taijitu",
+      "Boarbatusk",
+      "Creep",
+      "Apathy",
+      "Geist",
+      "Centinel",
+      "Sabyr",
+      "Nuckelavee",
+      "Leviathan",
+      "Grimm Wyvern",
+      "Monstra",
+      "Sea Feilong",
+      "Queen Lancer",
+      "The Hound",
+      "Curious Cat",
+      "Jinn"
+    ],
+    "foraDosEncontros": [
+      "The God of Animals",
+      "God of Darkness",
+      "God of Light",
+      "Ambrosius",
+      "Salem",
+      "Light Salem",
+      "Salem (Light)",
+      "Negative Weiss",
+      "Negative Blake",
+      "Fria",
+      "Amber",
+      "Summer Rose"
+    ],
+    "grupos": {
+      "huntsmen": [
+        "Ruby Rose",
+        "Weiss Schnee",
+        "Blake Belladonna",
+        "Yang Xiao Long",
+        "Jaune Arc",
+        "Nora Valkyrie",
+        "Pyrrha Nikos",
+        "Lie Ren",
+        "Velvet Scarlatina",
+        "Coco Adel",
+        "Fox Alistair",
+        "Yatsuhashi Daichi",
+        "Sun Wukong",
+        "Neptune Vasilias",
+        "Glynda Goodwitch",
+        "Doctor Bartholomew Oobleck",
+        "Professor Peter Port",
+        "Qrow Branwen",
+        "Taiyang Xiao Long",
+        "Winter Schnee",
+        "Penny Polendina",
+        "Ciel Soliel",
+        "Ciel Soleil",
+        "Arslan Atlan",
+        "Arslan Altan",
+        "Reese Chloris",
+        "Dew Gale",
+        "Dew Gayl",
+        "Nebula Violette",
+        "Gwen Darcy",
+        "Octavia Ember",
+        "May Zedong",
+        "Sage Ayana",
+        "Neon Katt",
+        "Cardin Winchester",
+        "Russel Thrush",
+        "Dove Bronzewing",
+        "Sky Lark",
+        "Clover Ebi",
+        "Elm Ederne",
+        "Vine Zeki",
+        "Harriet Bree",
+        "Marrow Amin",
+        "Maria Calavera",
+        "Robyn Hill",
+        "May Marigold",
+        "Fiona Thyme",
+        "Joanna Greenleaf",
+        "James Ironwood"
+      ],
+      "viloes": [
+        "Roman Torchwick",
+        "Neopolitan",
+        "Neopolitan/Trivia Vanille",
+        "Cinder Fall",
+        "Emerald Sustrai",
+        "Mercury Black",
+        "Adam Taurus",
+        "Ilia Amitola",
+        "Sienna Khan",
+        "Corsac Albain",
+        "Fennec Albain",
+        "Tyrian Callows",
+        "Hazel Rainart",
+        "Arthur Watts",
+        "Lil' Miss Malachite",
+        "Melanie Malachite",
+        "Miltiades Malachite",
+        "Militia Malachite",
+        "Hei Junior Xiong",
+        "Vernal",
+        "Raven Branwen",
+        "Marcus Black"
+      ]
+    }
+  },
+  "inimigos": {
+    "capanga": {
+      "nome": "Capanga de terno"
+    },
+    "bandido": {
+      "nome": "Capanga de terno"
+    },
+    "soldado": {
+      "nome": "Membro do White Fang"
+    },
+    "veterano": {
+      "nome": "Tenente do White Fang"
+    },
+    "guarda": {
+      "nome": "Policial de Vale"
+    },
+    "fera": {
+      "nome": "Beowolf",
+      "tags": [
+        "mt"
+      ]
+    },
+    "fera-grande": {
+      "nome": "Ursa",
+      "tags": [
+        "mt"
+      ]
+    },
+    "monstro": {
+      "nome": "Grimm",
+      "tags": [
+        "mt"
+      ]
+    },
+    "monstro-venenoso": {
+      "nome": "Death Stalker",
+      "tags": [
+        "st"
+      ]
+    },
+    "gigante": {
+      "nome": "Goliath"
+    },
+    "automato": {
+      "nome": "Paladin da Atlas"
+    },
+    "cultista": {
+      "nome": "Membro do White Fang"
+    },
+    "mestre-de-dojo": {
+      "nome": "Huntsman veterano"
+    }
+  },
+  "campanhas": [
+    {
+      "id": "vale",
+      "titulo": "Vale, antes da queda",
+      "capitulos": [
+        {
+          "titulo": "From Dust Till Dawn",
+          "objetivo": "Andam roubando lojas de Dust em Vale, sempre à noite. Fique de olho na cidade depois que escurecer.",
+          "lugar": "vale",
+          "periodo": "noite",
+          "situacoes": [
+            "obras/rwby/loja-de-dust"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "vale",
+              "min": 1
+            }
+          }
+        },
+        {
+          "titulo": "A Floresta Esmeralda",
+          "objetivo": "O diretor de Beacon quer ver o grupo em ação. Vá até a Floresta Esmeralda.",
+          "lugar": "floresta-esmeralda",
+          "situacoes": [
+            "obras/rwby/iniciacao"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "vale",
+              "min": 2
+            }
+          }
+        },
+        {
+          "titulo": "As docas",
+          "objetivo": "Um navio carregado de Dust chega às docas esta noite, e o White Fang vai estar lá. Torchwick também.",
+          "lugar": "docas",
+          "periodo": "noite",
+          "situacoes": [
+            "obras/rwby/docas"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "vale",
+              "min": 3
+            }
+          }
+        },
+        {
+          "titulo": "Mountain Glenn",
+          "objetivo": "O White Fang usa os túneis de Mountain Glenn para alguma coisa grande. Desça até lá.",
+          "lugar": "mountain-glenn",
+          "situacoes": [
+            "obras/rwby/mountain-glenn"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "vale",
+              "min": 4
+            }
+          }
+        }
+      ],
+      "fim": "O trem de Mountain Glenn não chega a Vale. A cidade nunca sabe o quanto chegou perto, mas Beacon sabe, e o nome do grupo passa a circular entre os Huntsmen."
+    }
+  ]
+}

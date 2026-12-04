@@ -6,6 +6,7 @@ import { calcularExpressao } from './textos.js';
 import { sortearDaLista, sortearInteiro, hashDoTexto } from './sorte.js';
 import { atributosDoTier, tierComoNumero, VARIACAO_PESSOAL } from './regras.js';
 import { estaNaBuild } from './escrita.js';
+import { inimigoLocal } from './mundo.js';
 
 function limitarTier(t) {
   return Math.min(10, Math.max(1, Math.round(t)));
@@ -25,12 +26,48 @@ function quantidadeSorteada(q, sorte) {
   return Math.max(1, parseInt(q, 10) || 1);
 }
 
-// Candidatos do banco para um filtro { tierMin, tierMax, tag, obra, nome }.
+// Quem do banco é criatura (Grimm, bijuu, dragão, Shenlong), pelo mapa do mundo:
+// "personagens": { "criaturas": [nomes], "subsDeCriaturas": [subs], "padroesDeCriaturas": [trechos] }.
+// O banco não diz quem é pessoa; sem essa lista, todo mundo conta como pessoa.
+export function ehCriatura(p, mapa) {
+  const def = (mapa && mapa.personagens) || {};
+  const n = normalizarNome(p.nome);
+  if ((def.criaturas || []).some((x) => normalizarNome(x) === n)) return true;
+  if ((def.subsDeCriaturas || []).some((x) => normalizarNome(x) === normalizarNome(p.sub || ''))) return true;
+  return (def.padroesDeCriaturas || []).some((x) => n.includes(normalizarNome(x)));
+}
+
+// Membros de um grupo do mundo ("grupos": { "huntsmen": [nomes] }), para cenas que pedem um papel.
+function noGrupo(p, mapa, grupos) {
+  const def = (mapa && mapa.personagens && mapa.personagens.grupos) || {};
+  const n = normalizarNome(p.nome);
+  return grupos.some((g) => (def[g] || []).some((x) => normalizarNome(x) === n));
+}
+
+// Candidatos do banco para um filtro { tierMin, tierMax, tag, obra, nome, tipo, grupo, sub }.
+// tipo: "pessoa" (padrão), "criatura" ou "qualquer".
 export function candidatosDoBanco(filtro, ctx, vars) {
   const obra = filtro.obra || ctx.local.mundo;
   const tierMin = filtro.tierMin != null ? valorDoTier(filtro.tierMin, vars) : 1;
   const tierMax = filtro.tierMax != null ? valorDoTier(filtro.tierMax, vars) : 10;
   let lista = personagensDaObra(ctx.dados, obra, { tierMin, tierMax });
+  const tipo = filtro.tipo || 'pessoa';
+  if (tipo !== 'qualquer') lista = lista.filter((p) => ehCriatura(p, ctx.mapa) === (tipo === 'criatura'));
+  if (filtro.grupo) {
+    const grupos = Array.isArray(filtro.grupo) ? filtro.grupo : [filtro.grupo];
+    lista = lista.filter((p) => noGrupo(p, ctx.mapa, grupos));
+  }
+  if (filtro.sub) {
+    const subs = (Array.isArray(filtro.sub) ? filtro.sub : [filtro.sub]).map(normalizarNome);
+    lista = lista.filter((p) => subs.includes(normalizarNome(p.sub || '')));
+  }
+  // Quem o mapa diz que não aparece em encontros (deuses, entidades únicas) fica de fora.
+  const defP = (ctx.mapa && ctx.mapa.personagens) || {};
+  const fora = (defP.foraDosEncontros || []).map(normalizarNome);
+  const subsFora = (defP.subsForaDosEncontros || []).map(normalizarNome);
+  if (fora.length || subsFora.length) {
+    lista = lista.filter((p) => !fora.includes(normalizarNome(p.nome)) && !subsFora.includes(normalizarNome(p.sub || '')));
+  }
   if (filtro.tag) {
     const tags = Array.isArray(filtro.tag) ? filtro.tag : [filtro.tag];
     lista = lista.filter((p) => tags.some((t) => p.tags.includes(t)));
@@ -53,7 +90,7 @@ export function candidatosDoAlvo(spec, ctx, vars) {
   if (spec.relacao) {
     return Object.values(ctx.jogo.relacoes)
       .filter((r) => !r.capturada && r.afinidade > 0 && !estaNaBuild(ctx.jogo, r.nome, r.obra))
-      .filter((r) => personagensDaObra(ctx.dados, ctx.local.mundo, { tierMin: 1, tierMax: 10 }).some((p) => p.nome === r.nome))
+      .filter((r) => personagensDaObra(ctx.dados, ctx.local.mundo, { tierMin: 1, tierMax: 10 }).some((p) => p.nome === r.nome && !ehCriatura(p, ctx.mapa)))
       .map((r) => acharNoBanco(ctx.dados, r.nome, r.obra))
       .filter(Boolean);
   }
@@ -120,7 +157,8 @@ export function resolverInimigos(lista, ctx, vars) {
     if (spec.inimigo) {
       const g = genericos[spec.inimigo];
       if (!g) throw new Error('Inimigo desconhecido: ' + spec.inimigo);
-      d = { ...g, ...spec };
+      // O mapa do mundo dá nome e jeito local ao genérico (o "soldado" de Gensokyo é um youkai).
+      d = { ...g, ...inimigoLocal(ctx.mapa, spec.inimigo), ...spec };
     }
     const tier = valorDoTier(d.tier != null ? d.tier : 'dr', vars);
     for (let i = 0; i < n; i++) {

@@ -2,28 +2,92 @@
   "_sobre": "Situações que só aparecem para quem comprou um Talent. Cada uma recebe peso extra no sorteio, por depender da build.",
   "situacoes": [
     {
-      "id": "dojo",
-      "titulo": "O dojo da cidade",
-      "quando": { "tem": "talents/martial-talent" },
+      "id": "mestre-de-luta",
+      "titulo": "Um mestre de luta",
+      "lugar": {
+        "tags": [
+          "cidade",
+          "povoado",
+          "treino",
+          "academia"
+        ]
+      },
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "quando": {
+        "tem": "talents/martial-talent"
+      },
       "intervalo": 4,
-      "texto": ["Um dojo velho, com tatame gasto e um mestre que observa {contractor} da porta. Ele reconhece alguém que nasceu para lutar."],
+      "texto": [
+        "Num salão de treino de {lugar}, alguém que ensina a lutar observa {contractor} da porta. Reconhece alguém que nasceu para isso."
+      ],
       "escolhas": [
         {
           "texto": "Pedir uma aula",
-          "teste": { "tipo": "combate", "dificuldade": "dr" },
-          "sucesso": { "texto": ["Três horas de treino. O Martial Talent faz o resto: o que o mestre levou anos para aprender, {contractor} absorve numa tarde."], "efeitos": [{ "xp": 18 }] },
-          "falha": { "texto": ["O mestre derruba {contractor} vezes demais para contar. Mesmo assim, algo fica."], "efeitos": [{ "xp": 8 }, { "dano": 10 }] }
+          "teste": {
+            "tipo": "combate",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Três horas de treino. O Martial Talent faz o resto: o que o mestre levou anos para aprender, {contractor} absorve numa tarde."
+            ],
+            "efeitos": [
+              {
+                "xp": 18
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O mestre derruba {contractor} vezes demais para contar. Mesmo assim, algo fica."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "dano": 10
+              }
+            ]
+          }
         },
         {
           "texto": "Desafiar o mestre",
           "resultado": {
-            "texto": ["O mestre sorri e tira o casaco."],
+            "texto": [
+              "O mestre sorri e assume a posição."
+            ],
             "efeitos": [
               {
                 "combate": {
-                  "inimigos": [{ "inimigo": "mestre-de-dojo" }],
-                  "vitoria": { "texto": ["O mestre se curva. Na saída, os alunos olham para {contractor} como para uma lenda."], "efeitos": [{ "xp": 12 }] },
-                  "derrota": { "texto": ["O mestre ajuda {contractor} a levantar: \"Volte quando quiser.\""], "efeitos": [{ "xp": 6 }] }
+                  "inimigos": [
+                    {
+                      "inimigo": "mestre-de-dojo"
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "O mestre se curva. Na saída, os alunos olham para {contractor} como para uma lenda."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 12
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O mestre ajuda {contractor} a levantar: \"Volte quando quiser.\""
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 6
+                      }
+                    ]
+                  }
                 }
               }
             ]
@@ -34,101 +98,370 @@
     {
       "id": "lingua-estranha",
       "titulo": "Uma língua que ninguém fala",
-      "quando": { "tem": "talents/communication-talent" },
+      "lugar": {
+        "tags": [
+          "cidade",
+          "povoado",
+          "estrada",
+          "mercado"
+        ]
+      },
+      "quando": {
+        "tem": "talents/communication-talent"
+      },
       "intervalo": 5,
-      "texto": ["Um viajante perdido tenta pedir ajuda numa língua que ninguém na região entende. Para {contractor}, com o Communication Talent, é como se falasse a língua de casa."],
+      "texto": [
+        "Um viajante perdido tenta pedir ajuda numa língua que ninguém na região entende. Para {contractor}, com o Communication Talent, é como se falasse a língua de casa."
+      ],
       "escolhas": [
         {
           "texto": "Traduzir e ajudar",
           "resultado": {
-            "texto": ["O viajante quase chora de alívio. Em troca, conta o que viu pelo caminho: lugares, perigos e pessoas interessantes."],
-            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "informado", "somar": 1 } }, { "creditos": "dr" }]
+            "texto": [
+              "O viajante quase chora de alívio. Em troca, conta o que viu pelo caminho: lugares, perigos e pessoas interessantes."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "flag": {
+                  "nome": "informado",
+                  "somar": 1
+                }
+              },
+              {
+                "creditos": "dr"
+              }
+            ]
           }
         },
-        { "texto": "Fingir que não entendeu", "resultado": { "texto": ["Nem toda conversa precisa acontecer."] } }
+        {
+          "texto": "Fingir que não entendeu",
+          "resultado": {
+            "texto": [
+              "Nem toda conversa precisa acontecer."
+            ]
+          }
+        }
       ]
     },
     {
       "id": "maquina-quebrada",
       "titulo": "Máquina parada",
-      "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent"] },
+      "lugar": {
+        "tags": [
+          "tecnologia"
+        ]
+      },
+      "quando": {
+        "temAlguma": [
+          "talents/engineering-talent",
+          "talents/algorithm-talent"
+        ]
+      },
       "intervalo": 4,
-      "texto": ["Uma máquina importante para a vida da região parou — bomba d'água, gerador, moinho, o que for a tecnologia deste mundo. Ninguém sabe consertar."],
+      "texto": [
+        "Uma máquina importante para a vida de {lugar} parou — bomba d'água, gerador, elevador, o que for. Ninguém por perto sabe consertar."
+      ],
       "escolhas": [
         {
           "texto": "Consertar",
-          "teste": { "tipo": "tecnico", "dificuldade": 4 },
-          "sucesso": { "texto": ["Meia hora depois, a máquina volta a funcionar melhor do que antes. A região inteira paga o favor, e o app converte o pagamento."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 10 }] },
-          "falha": { "texto": ["A peça que falta não existe aqui. Dá para improvisar, mas não hoje."], "efeitos": [{ "xp": 4 }] }
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Meia hora depois, a máquina volta a funcionar melhor do que antes. A região inteira paga o favor, e o app converte o pagamento."
+            ],
+            "efeitos": [
+              {
+                "creditos": "dr*2"
+              },
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A peça que falta não existe aqui. Dá para improvisar, mas não hoje."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              }
+            ]
+          }
         },
-        { "texto": "Seguir viagem", "resultado": { "texto": ["Alguém vai dar um jeito. Ou não."] } }
+        {
+          "texto": "Seguir viagem",
+          "resultado": {
+            "texto": [
+              "Alguém vai dar um jeito. Ou não."
+            ]
+          }
+        }
       ]
     },
     {
       "id": "meditacao",
       "titulo": "Lugar de poder",
-      "quando": { "temAlguma": ["talents/soul-talent", "talents/land-talent", "talents/blessed-talent"] },
+      "lugar": {
+        "tags": [
+          "sobrenatural",
+          "templo",
+          "montanha",
+          "floresta"
+        ]
+      },
+      "quando": {
+        "temAlguma": [
+          "talents/soul-talent",
+          "talents/land-talent",
+          "talents/blessed-talent"
+        ]
+      },
       "intervalo": 3,
-      "texto": ["O ar aqui é diferente. Há energia correndo pelo chão, pelas árvores, pela água — e quem tem talento para isso sente na hora."],
+      "texto": [
+        "O ar aqui é diferente. Há energia correndo pelo chão, pelas árvores, pela água — e quem tem talento para isso sente na hora."
+      ],
       "escolhas": [
         {
           "texto": "Meditar e absorver",
-          "teste": { "tipo": "mistico", "dificuldade": "dr - 1" },
-          "sucesso": { "texto": ["Horas passam como minutos. O grupo sai de lá descansado e mais forte."], "efeitos": [{ "curar": 50 }, { "xp": 12 }] },
-          "falha": { "texto": ["A energia escapa entre os dedos. Ainda assim, foi um bom descanso."], "efeitos": [{ "curar": 20 }] }
+          "teste": {
+            "tipo": "mistico",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "Horas passam como minutos. O grupo sai de lá descansado e mais forte."
+            ],
+            "efeitos": [
+              {
+                "curar": 50
+              },
+              {
+                "xp": 12
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A energia escapa entre os dedos. Ainda assim, foi um bom descanso."
+            ],
+            "efeitos": [
+              {
+                "curar": 20
+              }
+            ]
+          }
         },
-        { "texto": "Seguir", "resultado": { "texto": ["Fica marcado no mapa para depois."] } }
+        {
+          "texto": "Seguir",
+          "resultado": {
+            "texto": [
+              "Fica marcado no mapa para depois."
+            ]
+          }
+        }
       ]
     },
     {
       "id": "atalho",
       "titulo": "Caminho escondido",
-      "quando": { "temAlguma": ["talents/exploration-talent", "outros-perks/mapper"] },
+      "lugar": {
+        "tags": [
+          "ermo",
+          "floresta",
+          "montanha"
+        ]
+      },
+      "quando": {
+        "temAlguma": [
+          "talents/exploration-talent",
+          "outros-perks/mapper"
+        ]
+      },
       "intervalo": 3,
-      "texto": ["Um detalhe no relevo, uma trilha de bicho que vai longe demais. Para quem tem olho para isso, é um atalho."],
+      "texto": [
+        "Um detalhe no relevo, uma trilha de bicho que vai longe demais. Para quem tem olho para isso, é um atalho."
+      ],
       "escolhas": [
         {
           "texto": "Seguir o atalho",
-          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
-          "sucesso": { "texto": ["O atalho economiza um dia de caminhada e termina num lugar que ninguém visita há anos."], "efeitos": [{ "xp": 10 }, { "creditos": "dr" }] },
-          "falha": { "texto": ["O atalho termina num precipício. Volta inteira."], "efeitos": [{ "dano": 10 }] }
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "O atalho economiza um dia de caminhada e termina num lugar que ninguém visita há anos."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "creditos": "dr"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O atalho termina num precipício. Volta inteira."
+            ],
+            "efeitos": [
+              {
+                "dano": 10
+              }
+            ]
+          }
         },
-        { "texto": "Ficar na estrada principal", "resultado": { "texto": ["Mais longo, mas seguro."] } }
+        {
+          "texto": "Ficar na estrada principal",
+          "resultado": {
+            "texto": [
+              "Mais longo, mas seguro."
+            ]
+          }
+        }
       ]
     },
     {
       "id": "espetaculo",
       "titulo": "Palco vazio",
-      "quando": { "temAlguma": ["talents/performance-talent", "talents/aesthetic-talent"] },
+      "lugar": {
+        "tags": [
+          "cidade",
+          "povoado"
+        ]
+      },
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "quando": {
+        "temAlguma": [
+          "talents/performance-talent",
+          "talents/aesthetic-talent"
+        ]
+      },
       "intervalo": 4,
-      "texto": ["Uma praça cheia, um palco improvisado e nenhum artista. A multidão espera alguma coisa acontecer."],
+      "texto": [
+        "Uma praça cheia em {lugar}, um palco improvisado e nenhum artista. A multidão espera alguma coisa acontecer."
+      ],
       "escolhas": [
         {
           "texto": "Subir no palco",
-          "teste": { "tipo": "social", "dificuldade": 4 },
-          "sucesso": { "texto": ["A praça inteira para para ver. Chovem moedas, e o nome de {contractor} corre pela cidade."], "efeitos": [{ "creditos": "dr + 2" }, { "xp": 8 }, { "flag": { "nome": "fama-local", "somar": 1 } }] },
-          "falha": { "texto": ["Não era o público certo. Algumas palmas educadas."], "efeitos": [{ "xp": 3 }] }
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "A praça inteira para para ver. Chovem moedas, e o nome de {contractor} corre pela cidade."
+            ],
+            "efeitos": [
+              {
+                "creditos": "dr + 2"
+              },
+              {
+                "xp": 8
+              },
+              {
+                "flag": {
+                  "nome": "fama-local",
+                  "somar": 1
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Não era o público certo. Algumas palmas educadas."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              }
+            ]
+          }
         },
-        { "texto": "Assistir de longe", "resultado": { "texto": ["Ninguém sobe. A multidão se dispersa devagar."] } }
+        {
+          "texto": "Assistir de longe",
+          "resultado": {
+            "texto": [
+              "Ninguém sobe. A multidão se dispersa devagar."
+            ]
+          }
+        }
       ]
     },
     {
       "id": "cofre",
       "titulo": "A casa do cobrador",
-      "quando": { "tem": "talents/covert-talent" },
+      "lugar": {
+        "tags": [
+          "cidade"
+        ]
+      },
+      "periodo": "noite",
+      "quando": {
+        "tem": "talents/covert-talent"
+      },
       "intervalo": 5,
-      "texto": ["O cobrador de impostos da região vive numa casa grande, guardada por gente que dorme em serviço. Dizem que ele cobra o dobro do que deveria."],
+      "texto": [
+        "O cobrador de impostos da região vive numa casa grande, guardada por gente que dorme em serviço. Dizem que ele cobra o dobro do que deveria."
+      ],
       "escolhas": [
         {
           "texto": "Devolver o dinheiro ao povo",
-          "teste": { "tipo": "furtivo", "dificuldade": "dr" },
-          "sucesso": { "texto": ["Entrar, achar, sair. Na manhã seguinte, as famílias da região acordam com o dinheiro de volta na porta, e uma parte fica com o grupo."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 10 }] },
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Entrar, achar, sair. Na manhã seguinte, as famílias da região acordam com o dinheiro de volta na porta, e uma parte fica com o grupo."
+            ],
+            "efeitos": [
+              {
+                "creditos": "dr*2"
+              },
+              {
+                "xp": 10
+              }
+            ]
+          },
           "falha": {
-            "texto": ["Um guarda acorda na hora errada."],
-            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "capanga", "quantidade": "2" }], "podeFugir": true } }]
+            "texto": [
+              "Um guarda acorda na hora errada."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "capanga",
+                      "quantidade": "2"
+                    }
+                  ],
+                  "podeFugir": true
+                }
+              }
+            ]
           }
         },
-        { "texto": "Não é problema do séquito", "resultado": { "texto": ["Talvez outro dia."] } }
+        {
+          "texto": "Não é problema do séquito",
+          "resultado": {
+            "texto": [
+              "Talvez outro dia."
+            ]
+          }
+        }
       ]
     }
   ]

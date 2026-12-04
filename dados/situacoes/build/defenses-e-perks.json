@@ -4,158 +4,571 @@
     {
       "id": "nevoa-mental",
       "titulo": "A voz na névoa",
-      "quando": { "dr": { "min": 3 } },
-      "texto": ["Uma névoa estranha cobre a estrada, e dentro dela uma voz doce chama cada um pelo nome. Quem obedece não volta."],
+      "lugar": {
+        "tags": [
+          "ermo",
+          "floresta",
+          "estrada",
+          "sobrenatural"
+        ],
+        "semTags": [
+          "seguro"
+        ]
+      },
+      "quando": {
+        "dr": {
+          "min": 3
+        }
+      },
+      "texto": [
+        "Uma névoa estranha cobre a estrada, e dentro dela uma voz doce chama cada um pelo nome. Quem obedece não volta."
+      ],
       "escolhas": [
         {
           "texto": "Atravessar sem ouvir",
-          "quando": { "tem": "defenses/mind-defense" },
+          "quando": {
+            "tem": "defenses/mind-defense"
+          },
           "dica": "Mind Defense: a voz não entra na cabeça do séquito.",
           "resultado": {
-            "texto": ["A voz bate na Mind Defense como chuva numa janela. No meio da névoa, o grupo encontra quem fazia aquilo — e quem fazia aquilo não esperava visita."],
-            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "feiticeiro" }], "vitoria": { "texto": ["A névoa se desfaz junto com o feiticeiro."], "efeitos": [{ "xp": 8 }, { "creditos": "dr" }] } } }]
+            "texto": [
+              "A voz bate na Mind Defense como chuva numa janela. No meio da névoa, o grupo encontra quem fazia aquilo — e quem fazia aquilo não esperava visita."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "feiticeiro"
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "A névoa se desfaz junto com o feiticeiro."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 8
+                      },
+                      {
+                        "creditos": "dr"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
           }
         },
         {
           "texto": "Resistir na força de vontade",
-          "teste": { "tipo": "mental", "dificuldade": "dr - 1" },
-          "sucesso": { "texto": ["Dentes cerrados, um passo depois do outro. A voz desiste antes do grupo."], "efeitos": [{ "xp": 8 }] },
-          "falha": { "texto": ["Alguém do grupo segue a voz por minutos antes de ser trazido de volta. Ninguém se lembra direito do que viu."], "efeitos": [{ "dano": 20 }] }
+          "teste": {
+            "tipo": "mental",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "Dentes cerrados, um passo depois do outro. A voz desiste antes do grupo."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Alguém do grupo segue a voz por minutos antes de ser trazido de volta. Ninguém se lembra direito do que viu."
+            ],
+            "efeitos": [
+              {
+                "dano": 20
+              }
+            ]
+          }
         },
-        { "texto": "Dar a volta e evitar a névoa", "resultado": { "texto": ["Um dia de caminhada a mais. Melhor assim."], "efeitos": [{ "tempo": 1 }] } }
+        {
+          "texto": "Dar a volta e evitar a névoa",
+          "resultado": {
+            "texto": [
+              "Um dia de caminhada a mais. Melhor assim."
+            ],
+            "efeitos": [
+              {
+                "tempo": 1
+              }
+            ]
+          }
+        }
       ]
     },
     {
       "id": "aldeia-doente",
-      "titulo": "Aldeia doente",
-      "texto": ["Uma aldeia em quarentena. Febre, tosse, gente demais deitada. Os curandeiros locais não sabem mais o que fazer."],
+      "titulo": "Febre",
+      "lugar": {
+        "tags": [
+          "povoado"
+        ]
+      },
+      "texto": [
+        "Uma febre se espalha por {lugar}. Tosse, gente demais de cama, e os curandeiros locais não sabem mais o que fazer."
+      ],
       "escolhas": [
         {
           "texto": "Entrar e ajudar sem medo de contágio",
-          "quando": { "tem": "defenses/body-defense" },
+          "quando": {
+            "tem": "defenses/body-defense"
+          },
           "dica": "Body Defense: o séquito não pega doenças.",
-          "resultado": { "texto": ["Com a Body Defense, o séquito pode cuidar de quem precisa sem risco. A aldeia nunca vai esquecer, e a Company paga pela intervenção."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 10 }, { "flag": { "nome": "fama-local", "somar": 1 } }] }
+          "resultado": {
+            "texto": [
+              "Com a Body Defense, o séquito pode cuidar de quem precisa sem risco. A aldeia nunca vai esquecer, e a Company paga pela intervenção."
+            ],
+            "efeitos": [
+              {
+                "creditos": "dr*2"
+              },
+              {
+                "xp": 10
+              },
+              {
+                "flag": {
+                  "nome": "fama-local",
+                  "somar": 1
+                }
+              }
+            ]
+          }
         },
         {
           "texto": "Tentar descobrir a causa",
-          "teste": { "tipo": "tecnico", "dificuldade": 5 },
-          "sucesso": { "texto": ["A água do poço. Um filtro improvisado e, em uma semana, a febre começa a ceder."], "efeitos": [{ "xp": 12 }, { "creditos": "dr" }] },
-          "falha": { "texto": ["A causa continua escondida, e alguém do grupo sai com febre."], "efeitos": [{ "dano": 20 }] }
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "A água do poço. Um filtro improvisado e, em uma semana, a febre começa a ceder."
+            ],
+            "efeitos": [
+              {
+                "xp": 12
+              },
+              {
+                "creditos": "dr"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A causa continua escondida, e alguém do grupo sai com febre."
+            ],
+            "efeitos": [
+              {
+                "dano": 20
+              }
+            ]
+          }
         },
-        { "texto": "Manter distância", "resultado": { "texto": ["Duro, mas prudente."] } }
-      ]
+        {
+          "texto": "Manter distância",
+          "resultado": {
+            "texto": [
+              "Duro, mas prudente."
+            ]
+          }
+        }
+      ],
+      "intervalo": 12
     },
     {
       "id": "olhos-que-veem",
       "titulo": "Olhos que veem",
-      "quando": { "dr": { "min": 4 } },
-      "texto": ["Um vidente a serviço de alguém poderoso tenta ler o futuro e a alma de {contractor} na frente de todo mundo."],
+      "lugar": {
+        "tags": [
+          "cidade"
+        ]
+      },
+      "quando": {
+        "dr": {
+          "min": 4
+        }
+      },
+      "texto": [
+        "Um vidente a serviço de alguém poderoso tenta ler o futuro e a alma de {contractor} na frente de todo mundo."
+      ],
       "escolhas": [
         {
           "texto": "Deixar que tente",
-          "quando": { "temAlguma": ["defenses/information-defense", "defenses/trace-defense", "defenses/destiny-defense"] },
+          "quando": {
+            "temAlguma": [
+              "defenses/information-defense",
+              "defenses/trace-defense",
+              "defenses/destiny-defense"
+            ]
+          },
           "dica": "Information, Trace ou Destiny Defense: a leitura sai errada.",
-          "resultado": { "texto": ["O vidente arregala os olhos e anuncia, com toda a certeza, uma bobagem completa. As Defenses do séquito confundem tudo o que ele tenta ver. Quem o contratou não vai gostar nada disso."], "efeitos": [{ "xp": 6 }, { "flag": { "nome": "vidente-enganado", "valor": 1 } }] }
+          "resultado": {
+            "texto": [
+              "O vidente arregala os olhos e anuncia, com toda a certeza, uma bobagem completa. As Defenses do séquito confundem tudo o que ele tenta ver. Quem o contratou não vai gostar nada disso."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "flag": {
+                  "nome": "vidente-enganado",
+                  "valor": 1
+                }
+              }
+            ]
+          }
         },
         {
           "texto": "Esconder os pensamentos",
-          "teste": { "tipo": "mental", "dificuldade": "dr" },
-          "sucesso": { "texto": ["O vidente só vê o que {contractor} quer que ele veja."], "efeitos": [{ "xp": 8 }] },
-          "falha": { "texto": ["O vidente vê o Smart Device, a Company e o séquito. Agora alguém poderoso sabe demais."], "efeitos": [{ "flag": { "nome": "exposto", "somar": 1 } }] }
+          "teste": {
+            "tipo": "mental",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "O vidente só vê o que {contractor} quer que ele veja."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O vidente vê o Smart Device, a Company e o séquito. Agora alguém poderoso sabe demais."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "exposto",
+                  "somar": 1
+                }
+              }
+            ]
+          }
         },
         {
           "texto": "Ir embora antes que ele termine",
-          "resultado": { "texto": ["Melhor não arriscar."] }
+          "resultado": {
+            "texto": [
+              "Melhor não arriscar."
+            ]
+          }
         }
       ]
     },
     {
       "id": "sem-documentos",
       "titulo": "Quem é você?",
-      "quando": { "origem": ["drop-in"], "nao": { "tem": "outros-perks/paper-trail" } },
+      "lugar": {
+        "tags": [
+          "lei"
+        ]
+      },
+      "quando": {
+        "origem": [
+          "drop-in"
+        ],
+        "nao": {
+          "tem": "outros-perks/paper-trail"
+        }
+      },
       "intervalo": 6,
-      "texto": ["Um oficial pede os documentos de {contractor}. Drop-In tem só a roupa do corpo — e nenhum papel."],
+      "texto": [
+        "Um oficial pede os documentos de {contractor}. Drop-In tem só a roupa do corpo — e nenhum papel."
+      ],
       "escolhas": [
         {
           "texto": "Inventar uma história",
-          "teste": { "tipo": "social", "dificuldade": 4 },
-          "sucesso": { "texto": ["A história é boa o bastante. O oficial anota um nome falso e deixa passar."], "efeitos": [{ "xp": 5 }] },
-          "falha": { "texto": ["O oficial não acredita e cobra uma multa para esquecer o assunto."], "efeitos": [{ "creditos": "-1 - dr/2" }] }
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "A história é boa o bastante. O oficial anota um nome falso e deixa passar."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O oficial não acredita e cobra uma multa para esquecer o assunto."
+            ],
+            "efeitos": [
+              {
+                "creditos": "-1 - dr/2"
+              }
+            ]
+          }
         },
         {
           "texto": "Sair correndo",
-          "teste": { "tipo": "fisico", "dificuldade": 3 },
-          "sucesso": { "texto": ["Duas esquinas e o oficial desiste."] },
-          "falha": { "texto": ["O oficial chama reforço."], "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "soldado", "quantidade": "2" }] } }] }
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "Duas esquinas e o oficial desiste."
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O oficial chama reforço."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "guarda",
+                      "quantidade": "2"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
         }
       ]
     },
     {
       "id": "memorias-do-corpo",
       "titulo": "Memórias que não são suas",
-      "quando": { "origem": ["possess", "substitute"] },
+      "lugar": {
+        "tags": [
+          "cidade",
+          "povoado"
+        ]
+      },
+      "quando": {
+        "origem": [
+          "possess",
+          "substitute"
+        ],
+        "corpoDaObra": true
+      },
       "intervalo": 8,
-      "texto": ["Alguém na rua chama {contractor} por outro nome — o nome de quem era dono deste corpo. A pessoa fala de um passado que {contractor} não viveu."],
+      "texto": [
+        "Alguém na rua chama {contractor} por outro nome — o nome de quem era dono deste corpo, que viveu aqui. A pessoa fala de um passado que {contractor} não viveu."
+      ],
       "escolhas": [
         {
           "texto": "Lembrar junto",
-          "quando": { "tem": "outros-perks/memoria" },
+          "quando": {
+            "tem": "outros-perks/memoria"
+          },
           "dica": "Memoria: as lembranças do corpo também são suas.",
-          "resultado": { "texto": ["Com a Memoria, as lembranças vêm sozinhas, e com elas o carinho. A conversa termina com um abraço sincero."], "efeitos": [{ "xp": 8 }, { "curar": 20 }] }
+          "resultado": {
+            "texto": [
+              "Com a Memoria, as lembranças vêm sozinhas, e com elas o carinho. A conversa termina com um abraço sincero."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "curar": 20
+              }
+            ]
+          }
         },
         {
           "texto": "Fingir que lembra",
-          "teste": { "tipo": "social", "dificuldade": 5 },
-          "sucesso": { "texto": ["Algumas frases vagas no tom certo, e a pessoa sai feliz com o reencontro."], "efeitos": [{ "xp": 6 }] },
-          "falha": { "texto": ["A pessoa percebe que algo está errado. Vai embora assustada, e vai contar para alguém."], "efeitos": [{ "flag": { "nome": "exposto", "somar": 1 } }] }
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Algumas frases vagas no tom certo, e a pessoa sai feliz com o reencontro."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A pessoa percebe que algo está errado. Vai embora assustada, e vai contar para alguém."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "exposto",
+                  "somar": 1
+                }
+              }
+            ]
+          }
         },
-        { "texto": "Dizer que é engano", "resultado": { "texto": ["A pessoa pede desculpas, confusa. {contractor} fica com a sensação estranha de ter mentido."] } }
+        {
+          "texto": "Dizer que é engano",
+          "resultado": {
+            "texto": [
+              "A pessoa pede desculpas, confusa. {contractor} fica com a sensação estranha de ter mentido."
+            ]
+          }
+        }
       ]
     },
     {
       "id": "forma-de-dragao",
       "titulo": "Pequenos demais",
-      "quando": { "tem": "heritages/dragon-heart" },
+      "lugar": {
+        "tags": [
+          "estrada",
+          "ermo"
+        ],
+        "semTags": [
+          "seguro"
+        ]
+      },
+      "quando": {
+        "tem": "heritages/dragon-heart"
+      },
       "intervalo": 4,
-      "texto": ["Um bando de saqueadores cerca o grupo, confiante. Eles não sabem o que {contractor} é."],
+      "texto": [
+        "Um bando de saqueadores cerca o grupo, confiante. Eles não sabem o que {contractor} é."
+      ],
       "escolhas": [
         {
           "texto": "Mostrar a forma de dragão",
-          "resultado": { "texto": ["Vinte e cinco metros de escamas surgem no meio da estrada. Os saqueadores largam as armas e correm sem olhar para trás."], "efeitos": [{ "xp": 6 }] }
+          "resultado": {
+            "texto": [
+              "Vinte e cinco metros de escamas surgem no meio da estrada. Os saqueadores largam as armas e correm sem olhar para trás."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              }
+            ]
+          }
         },
         {
           "texto": "Lutar na forma humana",
-          "resultado": { "texto": ["Às vezes, é bom guardar o segredo."], "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "bandido", "quantidade": "3-4" }] } }] }
+          "resultado": {
+            "texto": [
+              "Às vezes, é bom guardar o segredo."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "bandido",
+                      "quantidade": "3-4"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
         }
       ]
     },
     {
       "id": "pincel",
       "titulo": "O pincel que nunca seca",
-      "quando": { "tem": "bindings/seal-of-approval" },
+      "lugar": "qualquer",
+      "periodo": "noite",
+      "quando": {
+        "tem": "bindings/seal-of-approval"
+      },
       "unica": true,
-      "texto": ["À noite, {contractor} olha para o pincel do Seal of Approval. A tinta nunca acaba. Uma tatuagem, e alguém passa a pertencer ao séquito para sempre — depois de setenta e duas horas."],
+      "texto": [
+        "À noite, {contractor} olha para o pincel do Seal of Approval. A tinta nunca acaba. Uma tatuagem, e alguém passa a pertencer ao séquito para sempre — depois de setenta e duas horas."
+      ],
       "escolhas": [
         {
           "texto": "Treinar o traço",
-          "resultado": { "texto": ["Horas desenhando no ar, até a mão saber sozinha o caminho. Da próxima vez, vai ser mais rápido."], "efeitos": [{ "xp": 10 }] }
+          "resultado": {
+            "texto": [
+              "Horas desenhando no ar, até a mão saber sozinha o caminho. Da próxima vez, vai ser mais rápido."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              }
+            ]
+          }
         },
-        { "texto": "Guardar o pincel e dormir", "resultado": { "texto": ["Amanhã é outro dia."], "efeitos": [{ "curar": 15 }] } }
+        {
+          "texto": "Guardar o pincel e dormir",
+          "resultado": {
+            "texto": [
+              "Amanhã é outro dia."
+            ],
+            "efeitos": [
+              {
+                "curar": 15
+              }
+            ]
+          }
+        }
       ]
     },
     {
       "id": "bussola",
       "titulo": "A bússola aponta",
-      "quando": { "temAlguma": ["outros-perks/hearts-compass", "outros-perks/bounty-tracker"] },
+      "lugar": "qualquer",
+      "quando": {
+        "temAlguma": [
+          "outros-perks/hearts-compass",
+          "outros-perks/bounty-tracker"
+        ]
+      },
       "intervalo": 3,
-      "alvo": { "banco": { "tierMin": "dr-2", "tierMax": "dr+2" } },
-      "texto": ["O app vibra. A seta aponta com firmeza para um lugar a poucos quilômetros: lá está {alvo}, alguém que a Company classifica em tier {alvo.tier}."],
+      "alvo": {
+        "banco": {
+          "tierMin": "dr-2",
+          "tierMax": "dr+2"
+        }
+      },
+      "texto": [
+        "O app vibra. A seta aponta com firmeza para um lugar a poucos quilômetros: lá está {alvo}, alguém que a Company classifica em tier {alvo.tier}."
+      ],
       "escolhas": [
         {
           "texto": "Ir ao encontro",
-          "resultado": { "texto": ["O grupo chega na hora certa para uma primeira impressão."], "efeitos": [{ "afinidade": 15 }], "seguir": "geral/encontros/reencontro" }
+          "resultado": {
+            "texto": [
+              "O grupo chega na hora certa para uma primeira impressão."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 15
+              }
+            ],
+            "seguir": "geral/encontros/reencontro"
+          }
         },
-        { "texto": "Marcar para depois", "resultado": { "texto": ["O ponto fica salvo no mapa."], "efeitos": [{ "afinidade": 5 }] } }
+        {
+          "texto": "Marcar para depois",
+          "resultado": {
+            "texto": [
+              "O ponto fica salvo no mapa."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 5
+              }
+            ]
+          }
+        }
       ]
     }
   ]

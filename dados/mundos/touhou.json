@@ -1,0 +1,244 @@
+{
+  "_sobre": "Gensokyo, na época do Incidente da Névoa Escarlate (Embodiment of Scarlet Devil).",
+  "id": "touhou",
+  "obra": "Touhou",
+  "lugares": [
+    {
+      "id": "vila-humana",
+      "nome": "Vila Humana",
+      "descricao": "Casas de madeira, um mercado, uma escola e humanos que sabem que não devem sair depois do anoitecer.",
+      "tags": [
+        "povoado",
+        "mercado",
+        "taverna",
+        "seguro"
+      ],
+      "inicio": true,
+      "calmo": "A Vila Humana segue a vida {periodo}, de olho no céu."
+    },
+    {
+      "id": "santuario-hakurei",
+      "nome": "Santuário Hakurei",
+      "descricao": "Na fronteira de Gensokyo, um santuário pequeno, de escadaria longa e caixa de doações quase sempre vazia.",
+      "tags": [
+        "templo",
+        "sobrenatural",
+        "montanha",
+        "seguro"
+      ]
+    },
+    {
+      "id": "floresta-da-magia",
+      "nome": "Floresta da Magia",
+      "descricao": "Árvores retorcidas, cogumelos que soltam esporos mágicos e um ar que deixa humanos tontos.",
+      "tags": [
+        "floresta",
+        "ermo",
+        "sobrenatural"
+      ]
+    },
+    {
+      "id": "lago-da-nevoa",
+      "nome": "Lago da Névoa",
+      "descricao": "Um lago coberto de névoa o ano inteiro e cheio de fadas. Do outro lado, uma mansão vermelha.",
+      "tags": [
+        "agua",
+        "ermo",
+        "ceu-aberto"
+      ]
+    },
+    {
+      "id": "mansao-scarlet",
+      "nome": "Mansão Scarlet",
+      "descricao": "A mansão da família Scarlet, pintada de vermelho, sem nenhuma janela virada para o sol.",
+      "tags": [
+        "sobrenatural"
+      ]
+    },
+    {
+      "id": "bambuzal",
+      "nome": "Bambuzal dos Perdidos",
+      "descricao": "Bambus altos demais e um caminho que muda sozinho. Quem entra sem guia raramente sai onde queria.",
+      "tags": [
+        "floresta",
+        "ermo",
+        "sobrenatural"
+      ]
+    }
+  ],
+  "personagens": {
+    "foraDosEncontros": [
+      "Shinki",
+      "Mima",
+      "Yumeko",
+      "Elis",
+      "Sariel",
+      "Kongara",
+      "Matenshi",
+      "Gengetsu",
+      "Mugetsu",
+      "Elly",
+      "Okazaki Yumemi",
+      "Maribel Hearn",
+      "Usami Renko",
+      "Konpaku Youki"
+    ]
+  },
+  "inimigos": {
+    "capanga": {
+      "nome": "Fada travessa",
+      "tier": "dr-3"
+    },
+    "bandido": {
+      "nome": "Youkai faminto",
+      "tags": [
+        "mt"
+      ]
+    },
+    "soldado": {
+      "nome": "Youkai",
+      "tags": [
+        "mt"
+      ]
+    },
+    "veterano": {
+      "nome": "Youkai antigo"
+    },
+    "fera": {
+      "nome": "Youkai-fera",
+      "tags": [
+        "mt"
+      ]
+    },
+    "fera-grande": {
+      "nome": "Youkai-fera grande",
+      "tags": [
+        "mt"
+      ]
+    },
+    "monstro": {
+      "nome": "Youkai antigo"
+    },
+    "cultista": {
+      "nome": "Seguidor de um youkai",
+      "tags": [
+        "cr"
+      ]
+    },
+    "feiticeiro": {
+      "nome": "Bruxa errante",
+      "tags": [
+        "ps"
+      ]
+    },
+    "assassino": {
+      "nome": "Youkai caçador de humanos",
+      "tags": [
+        "id"
+      ]
+    },
+    "gigante": {
+      "nome": "Oni"
+    },
+    "automato": {
+      "nome": "Boneca animada"
+    },
+    "mestre-de-dojo": {
+      "nome": "Lutadora youkai"
+    }
+  },
+  "campanhas": [
+    {
+      "id": "nevoa-escarlate",
+      "titulo": "O Incidente da Névoa Escarlate",
+      "capitulos": [
+        {
+          "titulo": "A névoa vermelha",
+          "objetivo": "Uma névoa vermelha cobre o céu de Gensokyo e esconde o sol. Descubra de onde ela vem — a Vila Humana é o lugar para perguntar.",
+          "lugar": "vila-humana",
+          "situacoes": [
+            "obras/touhou/nevoa-escarlate"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "nevoa-escarlate",
+              "min": 1
+            }
+          }
+        },
+        {
+          "titulo": "O lago das fadas",
+          "objetivo": "A névoa sai do outro lado do Lago da Névoa. Atravesse o lago, e as fadas que moram nele.",
+          "lugar": "lago-da-nevoa",
+          "situacoes": [
+            "obras/touhou/lago"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "nevoa-escarlate",
+              "min": 2
+            }
+          }
+        },
+        {
+          "titulo": "O portão",
+          "objetivo": "Passe pelo portão da Mansão Scarlet, e por quem o guarda.",
+          "lugar": "mansao-scarlet",
+          "situacoes": [
+            "obras/touhou/portao"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "nevoa-escarlate",
+              "min": 3
+            }
+          }
+        },
+        {
+          "titulo": "A biblioteca",
+          "objetivo": "Atravesse a grande biblioteca da mansão.",
+          "lugar": "mansao-scarlet",
+          "situacoes": [
+            "obras/touhou/biblioteca"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "nevoa-escarlate",
+              "min": 4
+            }
+          }
+        },
+        {
+          "titulo": "A empregada",
+          "objetivo": "Os corredores da mansão são maiores por dentro do que por fora. Encontre o caminho até a dona da casa.",
+          "lugar": "mansao-scarlet",
+          "situacoes": [
+            "obras/touhou/corredores"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "nevoa-escarlate",
+              "min": 5
+            }
+          }
+        },
+        {
+          "titulo": "A dona da mansão",
+          "objetivo": "A dona da Mansão Scarlet só recebe visitas à noite. Vá até ela.",
+          "lugar": "mansao-scarlet",
+          "periodo": "noite",
+          "situacoes": [
+            "obras/touhou/sala-do-trono"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "nevoa-escarlate",
+              "min": 6
+            }
+          }
+        }
+      ],
+      "fim": "O sol volta a Gensokyo. A Vila Humana abre as janelas, e a Mansão Scarlet passa a mandar convites para o chá. O incidente acabou, o mundo segue — e agora sabe quem vocês são."
+    }
+  ]
+}

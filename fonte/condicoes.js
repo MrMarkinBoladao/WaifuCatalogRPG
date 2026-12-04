@@ -2,9 +2,11 @@
 // ou uma missão aparece. Formato completo em docs/situacoes.md#condições.
 //
 // Uma condição é um objeto; várias chaves no mesmo objeto valem todas juntas (E).
-// O contexto (ctx) vem de contextoDoJogo em jogo.js: { jogo, dados, r, posse, membros, local, alvo }.
+// O contexto (ctx) vem de contextoDoJogo em situacoes.js:
+// { jogo, dados, r, posse, membros, local, mapa, lugar, periodo, flags, alvo, companion }.
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
-import { indicesDaObra } from './leitura.js';
+import { mundoEhDaObra } from './leitura.js';
+import { lugarCombina, periodoCombina } from './mundo.js';
 import { tierComoNumero } from './regras.js';
 
 function faixa(v, f) {
@@ -25,14 +27,12 @@ function quantidadeDe(ctx, id) {
 
 // A obra do mundo atual combina com o nome dado? (mesmo nome, apelido ou obra do banco igual)
 export function obraCombina(ctx, nome) {
-  const mundo = ctx.local.mundo;
-  if (normalizarNome(mundo) === normalizarNome(nome)) return true;
-  const a = indicesDaObra(ctx.dados, mundo);
-  const b = indicesDaObra(ctx.dados, nome);
-  return a.some((i) => b.includes(i));
+  return mundoEhDaObra(ctx.dados, ctx.local.mundo, nome);
 }
 
-export function pessoaCombina(p, f) {
+// Filtro de pessoa (companion da situação, condição `companion`, alvo). emCasa e foraDeCasa
+// comparam a obra da pessoa com o mundo atual: quem sente saudade de casa não pode estar em casa.
+export function pessoaCombina(p, f, ctx) {
   if (f.nome && !comoLista(f.nome).some((n) => normalizarNome(n) === normalizarNome(p.nome))) return false;
   if (f.obra && !comoLista(f.obra).some((o) => normalizarNome(o) === normalizarNome(p.obra))) return false;
   const t = tierComoNumero(p.tier);
@@ -41,7 +41,16 @@ export function pessoaCombina(p, f) {
   if (f.tag && !comoLista(f.tag).some((x) => (p.tags || []).includes(x))) return false;
   if (f.papel && !comoLista(f.papel).includes(p.papel)) return false;
   if (f.ativo != null && !!p.ativo !== !!f.ativo) return false;
+  if ((f.emCasa != null || f.foraDeCasa != null) && ctx) {
+    const emCasa = !!p.obra && obraCombina(ctx, p.obra);
+    if (f.emCasa != null && emCasa !== !!f.emCasa) return false;
+    if (f.foraDeCasa != null && emCasa === !!f.foraDeCasa) return false;
+  }
   return true;
+}
+
+function flagsDe(ctx) {
+  return ctx.flags || {};
 }
 
 const AVALIADORES = {
@@ -66,17 +75,26 @@ const AVALIADORES = {
   // Partida
   creditos: (v, ctx) => faixa(ctx.r.conferencia.saldoFinal, v),
   dia: (v, ctx) => faixa(ctx.jogo.dia, v),
+  // Flags são do mundo atual (cada mundo tem a própria história).
   flag: (v, ctx) => {
-    if (typeof v === 'string') return (ctx.jogo.flags[v] || 0) > 0;
-    return faixa(ctx.jogo.flags[v.nome] || 0, v.min == null && v.max == null ? { min: 1 } : v);
+    if (typeof v === 'string') return (flagsDe(ctx)[v] || 0) > 0;
+    return faixa(flagsDe(ctx)[v.nome] || 0, v.min == null && v.max == null ? { min: 1 } : v);
   },
-  semFlag: (v, ctx) => comoLista(v).every((f) => !(ctx.jogo.flags[f] > 0)),
+  semFlag: (v, ctx) => comoLista(v).every((f) => !(flagsDe(ctx)[f] > 0)),
+  lugar: (v, ctx) => lugarCombina(v, ctx.lugar),
+  periodo: (v, ctx) => periodoCombina(v, ctx.periodo),
+  // O contractor está num corpo (Possess ou Substitute) que é da obra do mundo atual?
+  corpoDaObra: (v, ctx) => {
+    const c = ctx.membros.find((m) => m.ehContractor);
+    const daObra = !!(c && c.corpo && c.obraDoCorpo && obraCombina(ctx, c.obraDoCorpo));
+    return daObra === !!v;
+  },
   missaoAtiva: (v, ctx) => comoLista(v).some((id) => (ctx.jogo.missoes || []).some((m) => m.modelo === id && m.situacao === 'andamento')),
   missaoConcluida: (v, ctx) => comoLista(v).some((id) => (ctx.jogo.missoes || []).some((m) => m.modelo === id && m.situacao === 'concluida')),
   // Séquito (o contractor fica de fora de `companion`)
   companion: (v, ctx) => {
     const f = v === true ? {} : v;
-    const n = ctx.membros.filter((p) => !p.ehContractor && pessoaCombina(p, f)).length;
+    const n = ctx.membros.filter((p) => !p.ehContractor && pessoaCombina(p, f, ctx)).length;
     return faixa(n, { min: f.min != null ? f.min : 1, max: f.max });
   },
   membros: (v, ctx) => faixa(ctx.membros.length, v),
@@ -90,7 +108,7 @@ const AVALIADORES = {
     if (!ctx.alvo) return false;
     if (v === true) return true;
     if (v.capturavel != null && !!ctx.alvo.capturavel !== !!v.capturavel) return false;
-    return pessoaCombina(ctx.alvo, v);
+    return pessoaCombina(ctx.alvo, v, ctx);
   },
   afinidade: (v, ctx) => {
     const chave = v.chave || (ctx.alvo && ctx.alvo.chave);
@@ -118,7 +136,7 @@ export function avaliarCondicao(cond, ctx) {
 
 // A condição depende da build (opção, origem, companion, tag, obra)? Situações assim
 // recebem peso extra no sorteio, para a build aparecer no jogo.
-const CHAVES_ESPECIFICAS = new Set(['tem', 'temAlguma', 'quantidade', 'categoria', 'origem', 'obra', 'companion', 'tag']);
+const CHAVES_ESPECIFICAS = new Set(['tem', 'temAlguma', 'quantidade', 'categoria', 'origem', 'obra', 'companion', 'tag', 'corpoDaObra']);
 export function condicaoEspecifica(cond) {
   if (cond == null || typeof cond !== 'object') return false;
   if (Array.isArray(cond)) return cond.some(condicaoEspecifica);

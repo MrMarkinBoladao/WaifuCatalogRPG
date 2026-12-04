@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dados, partidaDe } from './ajuda.mjs';
+import { dados, partidaDe, flags } from './ajuda.mjs';
 import { atributosDoTier, chanceDoTeste, chanceDeCaptura, tierComoNumero, experienciaParaSubir } from '../fonte/regras.js';
 import { calcularExpressao, trocarMarcadores } from '../fonte/textos.js';
 import { avaliarCondicao, condicaoEspecifica } from '../fonte/condicoes.js';
@@ -80,8 +80,8 @@ test('condições leem a build, o mundo e a partida', async () => {
   assert.ok(avaliarCondicao({ tag: 'di' }, ctx));
   assert.ok(avaliarCondicao({ categoria: { id: 'bindings' } }, ctx));
   assert.ok(avaliarCondicao({ todas: [{ dia: 1 }, { nao: { flag: 'x' } }] }, ctx));
-  jogo.flags.x = 2;
-  assert.ok(avaliarCondicao({ flag: { nome: 'x', min: 2 } }, ctx));
+  flags(jogo).x = 2;
+  assert.ok(avaliarCondicao({ flag: { nome: 'x', min: 2 } }, contextoDoJogo(jogo, dados)));
   assert.ok(condicaoEspecifica({ todas: [{ dia: 1 }, { tem: 'talents/martial-talent' }] }));
   assert.ok(!condicaoEspecifica({ dr: { min: 3 } }));
   assert.throws(() => avaliarCondicao({ inventada: 1 }, ctx), /desconhecida/);

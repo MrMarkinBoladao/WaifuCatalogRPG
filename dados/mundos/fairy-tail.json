@@ -1,0 +1,226 @@
+{
+  "_sobre": "Fiore, no começo do cânone (X777, antes da Ilha Tenrou). Magnolia e a guilda Fairy Tail.",
+  "id": "fairy-tail",
+  "obra": "Fairy Tail",
+  "lugares": [
+    {
+      "id": "magnolia",
+      "nome": "Magnolia",
+      "descricao": "Uma cidade comercial cortada por canais, com a catedral Kardia no centro e uma guilda barulhenta na beira do rio.",
+      "tags": [
+        "cidade",
+        "mercado",
+        "taverna",
+        "lei",
+        "seguro"
+      ],
+      "inicio": true
+    },
+    {
+      "id": "guilda",
+      "nome": "Guilda Fairy Tail",
+      "descricao": "Um salão enorme com bar, mesas quebradas, um quadro de pedidos e magos de todo tipo.",
+      "tags": [
+        "guilda",
+        "taverna",
+        "treino",
+        "seguro"
+      ]
+    },
+    {
+      "id": "estrada-de-fiore",
+      "nome": "Estrada de Fiore",
+      "descricao": "Trilhos de trem, estradas de terra e cidades pequenas entre Magnolia e o resto do reino.",
+      "tags": [
+        "estrada",
+        "ceu-aberto"
+      ]
+    },
+    {
+      "id": "floresta-leste",
+      "nome": "Floresta a leste",
+      "descricao": "Mata fechada, bichos mágicos e ruínas antigas que os magos de Magnolia exploram por trabalho.",
+      "tags": [
+        "floresta",
+        "ermo",
+        "ruinas"
+      ]
+    },
+    {
+      "id": "monte-hakobe",
+      "nome": "Monte Hakobe",
+      "descricao": "Uma montanha de neve eterna, onde até no verão se morre de frio, e onde vivem os Vulcans.",
+      "tags": [
+        "montanha",
+        "ermo",
+        "ceu-aberto"
+      ]
+    }
+  ],
+  "personagens": {
+    "criaturas": [
+      "Igneel",
+      "Grandeeney",
+      "Acnologia",
+      "Selene the Moon Dragon God",
+      "Mercphobia the Water Dragon God",
+      "Ignia the Fire Dragon God",
+      "The Earth Dragon God Dogramag",
+      "Faris",
+      "Selene"
+    ],
+    "foraDosEncontros": [
+      "Zeref Dragneel",
+      "August",
+      "Irene Belserion",
+      "Mavis Vermillion",
+      "Larcade Dragneel",
+      "Dimaria Yesta",
+      "Brandish",
+      "God Serena",
+      "Ennie and Luso Signario",
+      "Anna Heartfilia",
+      "Ur",
+      "Mard Geer Tartaros",
+      "Kyouka",
+      "Seilah"
+    ],
+    "grupos": {
+      "fairy-tail": [
+        "Erza Scarlet",
+        "Mirajane Strauss",
+        "Gray Fullbuster",
+        "Natsu Dragneel",
+        "Lucy Heartfilia",
+        "Cana Alberona",
+        "Levy McGarden",
+        "Lisanna Strauss",
+        "Elfman Strauss",
+        "Laxus Dreyar",
+        "Makarov Dreyar",
+        "Bisca Connell",
+        "Alzack Connell",
+        "Laki Olietta",
+        "Evergreen",
+        "Bickslow",
+        "Fried Justine",
+        "Max Alors",
+        "Mystogan",
+        "Gildarts Clive",
+        "Kinana"
+      ]
+    }
+  },
+  "inimigos": {
+    "capanga": {
+      "nome": "Mago de guilda das trevas",
+      "tags": [
+        "hz"
+      ]
+    },
+    "bandido": {
+      "nome": "Bandido de Fiore"
+    },
+    "soldado": {
+      "nome": "Mago das trevas"
+    },
+    "guarda": {
+      "nome": "Cavaleiro Rúnico",
+      "tags": [
+        "sc"
+      ]
+    },
+    "fera": {
+      "nome": "Fera mágica",
+      "tags": [
+        "mt"
+      ]
+    },
+    "fera-grande": {
+      "nome": "Vulcan",
+      "tags": [
+        "mt"
+      ]
+    },
+    "cultista": {
+      "nome": "Mago de guilda das trevas",
+      "tags": [
+        "cr"
+      ]
+    },
+    "feiticeiro": {
+      "nome": "Mago de magia mental",
+      "tags": [
+        "ps"
+      ]
+    },
+    "mestre-de-dojo": {
+      "nome": "Mago veterano"
+    }
+  },
+  "campanhas": [
+    {
+      "id": "fairy-tail",
+      "titulo": "A guilda mais barulhenta de Fiore",
+      "capitulos": [
+        {
+          "titulo": "A marca da guilda",
+          "objetivo": "Em Magnolia, todo mundo fala da Fairy Tail. Vá até a guilda e peça para entrar.",
+          "lugar": "guilda",
+          "situacoes": [
+            "obras/fairy-tail/marca-da-guilda"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "fairy-tail",
+              "min": 1
+            }
+          }
+        },
+        {
+          "titulo": "O primeiro trabalho",
+          "objetivo": "O primeiro pedido do grupo: um mago desapareceu no Monte Hakobe. Vá até lá.",
+          "lugar": "monte-hakobe",
+          "situacoes": [
+            "obras/fairy-tail/monte-hakobe"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "fairy-tail",
+              "min": 2
+            }
+          }
+        },
+        {
+          "titulo": "Lullaby",
+          "objetivo": "Uma guilda das trevas, Eisenwald, roubou uma flauta proibida. Dizem que ela vai tocar numa estação da linha de trem. Pegue a estrada.",
+          "lugar": "estrada-de-fiore",
+          "situacoes": [
+            "obras/fairy-tail/lullaby"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "fairy-tail",
+              "min": 3
+            }
+          }
+        },
+        {
+          "titulo": "Phantom Lord",
+          "objetivo": "Alguém atacou o prédio da guilda à noite, e o símbolo deixado é o da Phantom Lord. Volte a Magnolia.",
+          "lugar": "magnolia",
+          "situacoes": [
+            "obras/fairy-tail/phantom-lord"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "fairy-tail",
+              "min": 4
+            }
+          }
+        }
+      ],
+      "fim": "A Phantom Lord recua, a guilda é reconstruída mais barulhenta do que antes, e o grupo tem lugar cativo no bar. Para Fairy Tail, quem luta junto é família."
+    }
+  ]
+}

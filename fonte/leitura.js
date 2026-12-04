@@ -141,6 +141,15 @@ export function personagensDaObra(dados, obra, { tierMin = 1, tierMax = 10 } = {
   return out;
 }
 
+// O mundo (nome da lista oficial) é dessa obra? Nome igual, apelido ou obra do banco em comum.
+export function mundoEhDaObra(dados, mundo, obra) {
+  if (!mundo || !obra) return false;
+  if (normalizarNome(mundo) === normalizarNome(obra)) return true;
+  const a = indicesDaObra(dados, mundo);
+  const b = indicesDaObra(dados, obra);
+  return a.some((i) => b.includes(i));
+}
+
 export function obraTemPersonagens(dados, obra) {
   return personagensDaObra(dados, obra).length > 0;
 }

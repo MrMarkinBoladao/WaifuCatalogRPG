@@ -1,10 +1,12 @@
 // Marcadores no texto das situações e missões: {contractor}, {alvo}, {mundo}…
 // Lista completa em docs/situacoes.md#marcadores. Marcador desconhecido fica como está,
 // e o validador avisa.
+import { avaliarCondicao } from './condicoes.js';
+import { NO_PERIODO } from './regras.js';
 
 export const MARCADORES = [
-  'contractor', 'mundo', 'condicao', 'dr', 'dia',
-  'alvo', 'alvo.obra', 'alvo.tier', 'alvo.sub',
+  'contractor', 'mundo', 'condicao', 'dr', 'dia', 'lugar', 'periodo',
+  'alvo', 'alvo.obra', 'alvo.tier',
   'membro', 'companion', 'companion.obra', 'valor',
 ];
 
@@ -15,10 +17,19 @@ export function trocarMarcadores(texto, vars) {
   });
 }
 
-// Texto de situação: string ou lista de parágrafos. Devolve a lista de parágrafos prontos.
-export function paragrafos(texto, vars) {
+// Texto de situação: string ou lista de parágrafos. Um parágrafo pode ser condicional,
+// { "quando": {…}, "texto": "…" }: só aparece se a condição valer (é assim que o texto lembra
+// o que já aconteceu). Sem contexto, parágrafo condicional não aparece.
+export function paragrafos(texto, vars, ctx = null) {
   const lista = Array.isArray(texto) ? texto : texto == null ? [] : [texto];
-  return lista.map((p) => trocarMarcadores(p, vars)).filter((p) => p.trim() !== '');
+  const out = [];
+  for (const p of lista) {
+    if (p && typeof p === 'object') {
+      if (!ctx || !avaliarCondicao(p.quando, ctx)) continue;
+      out.push(trocarMarcadores(p.texto, vars));
+    } else out.push(trocarMarcadores(p, vars));
+  }
+  return out.filter((p) => p.trim() !== '');
 }
 
 // Variáveis de texto a partir do contexto do jogo.
@@ -34,12 +45,13 @@ export function variaveisDoTexto(ctx, extra = {}) {
     dia: ctx.jogo.dia,
     companion: companion ? companion.nome : '',
     'companion.obra': companion ? companion.obra : '',
+    lugar: ctx.lugar ? ctx.lugar.nome : '',
+    periodo: ctx.periodo ? NO_PERIODO[ctx.periodo] : '',
   };
   if (ctx.alvo) {
     v.alvo = ctx.alvo.nome;
     v['alvo.obra'] = ctx.alvo.obra;
     v['alvo.tier'] = ctx.alvo.tier;
-    v['alvo.sub'] = ctx.alvo.sub || ctx.alvo.obra;
   }
   return Object.assign(v, extra);
 }

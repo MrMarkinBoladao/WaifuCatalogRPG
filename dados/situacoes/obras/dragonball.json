@@ -1,56 +1,147 @@
 {
-  "_sobre": "Situações de Dragonball. A caça às sete Esferas do Dragão (flag esferas, de 0 a 7; desejo na sétima), o Torneio de Artes Marciais e o Exército Red Ribbon. Pensado para a Classic Adventure (DR 5), mas funciona nas outras eras.",
-  "comum": { "quando": { "obra": "Dragonball" } },
+  "_sobre": "Dragonball (Classic Adventure). Capítulos da campanha das Esferas do Dragão (flags esferas, red-ribbon, desejo e campeao-do-torneio; ver dados/mundos/dragonball.json) e a vida em cada lugar.",
+  "comum": {
+    "quando": {
+      "obra": "Dragonball"
+    }
+  },
   "situacoes": [
     {
       "id": "radar",
       "titulo": "Uma esfera laranja",
-      "peso": 18,
-      "unica": true,
+      "capitulo": true,
+      "lugar": "capital-do-oeste",
       "texto": [
-        "No fundo de uma loja de quinquilharias, uma esfera de cristal laranja com estrelas vermelhas dentro. O dono jura que é só enfeite.",
+        "No fundo de uma loja de quinquilharias da Capital do Oeste, uma esfera de cristal laranja com estrelas vermelhas dentro. O dono jura que é só enfeite.",
         "Quem conhece a história sabe: são sete, e quem juntar todas chama o dragão Shenlong, que realiza um desejo."
       ],
       "escolhas": [
         {
           "texto": "Pedir a esfera e começar a caçada",
-          "resultado": { "texto": ["Uma esfera na mão. Faltam seis, espalhadas pelo mundo."], "efeitos": [{ "flag": { "nome": "esferas", "valor": 1 } }] }
+          "resultado": {
+            "texto": [
+              "Uma esfera na mão. Faltam seis, espalhadas pelo mundo."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "esferas",
+                  "valor": 1
+                }
+              }
+            ]
+          }
         },
         {
           "texto": "Deixar a esfera onde está",
-          "resultado": { "texto": ["Alguém mais vai encontrá-la. Talvez alguém pior."] }
+          "resultado": {
+            "texto": [
+              "Alguém mais vai encontrá-la. Talvez alguém pior."
+            ]
+          }
         }
       ]
     },
     {
       "id": "esfera-perdida",
       "titulo": "Mais uma esfera",
-      "peso": 14,
-      "intervalo": 1,
-      "quando": { "flag": { "nome": "esferas", "min": 1, "max": 6 } },
-      "texto": ["Um brilho fraco no horizonte, ou um boato numa vila, ou uma intuição: há uma Esfera do Dragão por perto. O problema é que ela nunca está num lugar fácil."],
+      "capitulo": true,
+      "lugar": "deserto",
+      "texto": [
+        "Um brilho fraco entre as dunas, ou um boato de beira de estrada: há uma Esfera do Dragão por perto. O problema é que ela nunca está num lugar fácil."
+      ],
       "escolhas": [
         {
           "texto": "Procurar com cuidado",
-          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
-          "sucesso": { "texto": ["No fundo de um lago, no ninho de um pterodáctilo, dentro de uma caverna: a esfera está lá."], "efeitos": [{ "flag": { "nome": "esferas", "somar": 1 } }, { "xp": 6 }] },
-          "falha": { "texto": ["O dia inteiro de busca e nada. Amanhã, de novo."], "efeitos": [{ "tempo": 1 }] }
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "No fundo de um lago, no ninho de um pterodáctilo, dentro de uma caverna: a esfera está lá."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "esferas",
+                  "somar": 1
+                }
+              },
+              {
+                "xp": 6
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O dia inteiro de busca e nada. Amanhã, de novo."
+            ],
+            "efeitos": [
+              {
+                "tempo": 1
+              }
+            ]
+          }
         },
         {
-          "texto": "Pedir ajuda a quem entende de tecnologia",
-          "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent"] },
+          "texto": "Montar um radar caseiro",
+          "quando": {
+            "temAlguma": [
+              "talents/engineering-talent",
+              "talents/algorithm-talent"
+            ]
+          },
           "dica": "Com engenharia, dá para montar um radar caseiro.",
-          "resultado": { "texto": ["Um radar improvisado com sucata da Capsule Corp apita: a esfera está a quarenta quilômetros. Fácil."], "efeitos": [{ "flag": { "nome": "esferas", "somar": 1 } }, { "xp": 6 }] }
+          "resultado": {
+            "texto": [
+              "Um radar improvisado com sucata da Capsule Corp apita: a esfera está a quarenta quilômetros. Fácil."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "esferas",
+                  "somar": 1
+                }
+              },
+              {
+                "xp": 6
+              }
+            ]
+          }
         },
         {
           "texto": "Tomar a esfera de quem já a tem",
           "resultado": {
-            "texto": ["Soldados de uniforme e um R vermelho no peito: o Exército Red Ribbon também caça as esferas."],
+            "texto": [
+              "Soldados de uniforme e um R vermelho no peito: o Exército Red Ribbon chegou primeiro."
+            ],
             "efeitos": [
               {
                 "combate": {
-                  "inimigos": [{ "nome": "Soldado da Red Ribbon", "tier": "dr-2", "quantidade": "2-3" }],
-                  "vitoria": { "texto": ["Os soldados fogem, e a esfera fica."], "efeitos": [{ "flag": { "nome": "esferas", "somar": 1 } }, { "xp": 6 }] }
+                  "inimigos": [
+                    {
+                      "nome": "Soldado da Red Ribbon",
+                      "tier": "dr-2",
+                      "quantidade": "2-3"
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Os soldados fogem, e a esfera fica."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "esferas",
+                          "somar": 1
+                        }
+                      },
+                      {
+                        "xp": 6
+                      }
+                    ]
+                  }
                 }
               }
             ]
@@ -61,9 +152,12 @@
     {
       "id": "shenlong",
       "titulo": "Shenlong",
-      "peso": 30,
-      "unica": true,
-      "quando": { "flag": { "nome": "esferas", "min": 7 } },
+      "capitulo": true,
+      "lugar": [
+        "deserto",
+        "vila-das-montanhas",
+        "kame-house"
+      ],
       "texto": [
         "Sete esferas no chão, lado a lado. O céu escurece de repente, e de dentro delas sobe um dragão verde, imenso, que cobre o horizonte.",
         "\"Vocês que juntaram as Esferas do Dragão: eu realizarei um desejo. Qualquer um, dentro do meu poder.\""
@@ -71,36 +165,132 @@
       "escolhas": [
         {
           "texto": "\"Quero que o meu grupo fique mais forte.\"",
-          "resultado": { "texto": ["\"Desejo realizado.\" Um calor percorre o corpo de cada um, e algo que levaria anos de treino fica pronto num instante."], "efeitos": [{ "xp": 120 }, { "curar": 100 }, { "flag": { "nome": "desejo", "valor": 1 } }, { "tirarFlag": "esferas" }] }
+          "resultado": {
+            "texto": [
+              "\"Desejo realizado.\" Um calor percorre o corpo de cada um, e algo que levaria anos de treino fica pronto num instante."
+            ],
+            "efeitos": [
+              {
+                "xp": 120
+              },
+              {
+                "curar": 100
+              },
+              {
+                "flag": {
+                  "nome": "desejo",
+                  "valor": 1
+                }
+              },
+              {
+                "tirarFlag": "esferas"
+              }
+            ]
+          }
         },
         {
           "texto": "\"Quero riqueza.\"",
-          "resultado": { "texto": ["\"Desejo realizado.\" Um baú cheio de zenis cai do céu, e o app da Company converte tudo, com uma taxa que ninguém lê."], "efeitos": [{ "creditos": "dr*8" }, { "flag": { "nome": "desejo", "valor": 2 } }, { "tirarFlag": "esferas" }] }
+          "resultado": {
+            "texto": [
+              "\"Desejo realizado.\" Um baú cheio de zenis cai do céu, e o app da Company converte tudo, com uma taxa que ninguém lê."
+            ],
+            "efeitos": [
+              {
+                "creditos": "dr*8"
+              },
+              {
+                "flag": {
+                  "nome": "desejo",
+                  "valor": 2
+                }
+              },
+              {
+                "tirarFlag": "esferas"
+              }
+            ]
+          }
         },
         {
           "texto": "\"Quero um caminho para outro mundo.\"",
-          "resultado": { "texto": ["Shenlong pensa por um longo segundo. \"Isso… está dentro do meu poder.\" Um portal se abre ao lado das esferas."], "efeitos": [{ "portal": true }, { "flag": { "nome": "desejo", "valor": 3 } }, { "tirarFlag": "esferas" }] }
+          "resultado": {
+            "texto": [
+              "Shenlong pensa por um longo segundo. \"Isso… está dentro do meu poder.\" Um portal se abre ao lado das esferas."
+            ],
+            "efeitos": [
+              {
+                "portal": true
+              },
+              {
+                "flag": {
+                  "nome": "desejo",
+                  "valor": 3
+                }
+              },
+              {
+                "tirarFlag": "esferas"
+              }
+            ]
+          }
         }
       ]
     },
     {
       "id": "torneio",
       "titulo": "Torneio de Artes Marciais",
+      "lugar": "ilha-papaya",
       "peso": 8,
       "intervalo": 10,
-      "texto": ["Cartazes em toda a cidade: o Torneio de Artes Marciais vai começar na Ilha Papaya. Lutadores do mundo inteiro, um ringue de pedra e uma regra simples: quem cair fora, perde."],
+      "texto": [
+        "Na Ilha Papaya, o Torneio de Artes Marciais vai começar. Lutadores do mundo inteiro, um ringue de pedra e uma regra simples: quem cair fora, perde."
+      ],
       "escolhas": [
         {
           "texto": "Inscrever {contractor}",
           "resultado": {
-            "texto": ["As eliminatórias passam rápido. Na semifinal, alguém de verdade."],
+            "texto": [
+              "As eliminatórias passam rápido. Na semifinal, alguém de verdade."
+            ],
             "efeitos": [
               {
                 "combate": {
-                  "inimigos": [{ "banco": { "tierMin": "dr-1", "tierMax": "dr+1" } }],
+                  "inimigos": [
+                    {
+                      "banco": {
+                        "tierMin": "dr-1",
+                        "tierMax": "dr+1"
+                      }
+                    }
+                  ],
                   "podeFugir": false,
-                  "vitoria": { "texto": ["O público grita, o locutor de óculos escuros anuncia o resultado e o prêmio do torneio muda de mãos. O app converte."], "efeitos": [{ "creditos": "dr*3" }, { "xp": 15 }, { "flag": { "nome": "campeao-do-torneio", "somar": 1 } }] },
-                  "derrota": { "texto": ["Fora do ringue. O público aplaude mesmo assim: foi uma bela luta."], "efeitos": [{ "xp": 6 }] }
+                  "vitoria": {
+                    "texto": [
+                      "O público grita, o locutor de óculos escuros anuncia o resultado e o prêmio do torneio muda de mãos. O app converte."
+                    ],
+                    "efeitos": [
+                      {
+                        "creditos": "dr*3"
+                      },
+                      {
+                        "xp": 15
+                      },
+                      {
+                        "flag": {
+                          "nome": "campeao-do-torneio",
+                          "somar": 1
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "Fora do ringue. O público aplaude mesmo assim: foi uma bela luta."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 6
+                      }
+                    ]
+                  }
                 }
               }
             ]
@@ -108,29 +298,98 @@
         },
         {
           "texto": "Assistir e estudar os lutadores",
-          "teste": { "tipo": "combate", "dificuldade": "dr" },
-          "sucesso": { "texto": ["Cada luta ensina alguma coisa. O grupo sai de lá com ideias novas."], "efeitos": [{ "xp": 10 }] },
-          "falha": { "texto": ["Rápido demais para acompanhar. Mas o espetáculo valeu."], "efeitos": [{ "xp": 3 }] }
+          "teste": {
+            "tipo": "combate",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Cada luta ensina alguma coisa. O grupo sai de lá com ideias novas."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Rápido demais para acompanhar. Mas o espetáculo valeu."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              }
+            ]
+          }
         },
-        { "texto": "Passar longe da multidão", "resultado": { "texto": ["Torneio é para quem gosta de plateia."] } }
+        {
+          "texto": "Passar longe da multidão",
+          "resultado": {
+            "texto": [
+              "Torneio é para quem gosta de plateia."
+            ]
+          }
+        }
       ]
     },
     {
       "id": "red-ribbon",
       "titulo": "Exército Red Ribbon",
-      "peso": 10,
-      "quando": { "condicaoDoMundo": "Classic" },
-      "texto": ["Um posto avançado do Exército Red Ribbon numa vila de montanha: soldados cobrando impostos que ninguém deve e um general que manda mais do que deveria."],
+      "capitulo": true,
+      "lugar": "vila-das-montanhas",
+      "quando": {
+        "condicaoDoMundo": "Classic"
+      },
+      "texto": [
+        "O Exército Red Ribbon montou um posto avançado na vila das montanhas: soldados cobrando impostos que ninguém deve, um general que manda mais do que deveria, e, no cofre do general, uma Esfera do Dragão."
+      ],
       "escolhas": [
         {
           "texto": "Expulsar os soldados",
           "resultado": {
-            "texto": ["Os soldados chamam reforço, e o reforço vem de tanque."],
+            "texto": [
+              "Os soldados chamam reforço, e o reforço vem de tanque."
+            ],
             "efeitos": [
               {
                 "combate": {
-                  "inimigos": [{ "nome": "Soldado da Red Ribbon", "tier": "dr-2", "quantidade": "3" }, { "nome": "Tanque da Red Ribbon", "tier": "dr-1" }],
-                  "vitoria": { "texto": ["A vila comemora. O posto vira sucata, e a Company paga a intervenção."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 10 }] }
+                  "inimigos": [
+                    {
+                      "nome": "Soldado da Red Ribbon",
+                      "tier": "dr-2",
+                      "quantidade": "3"
+                    },
+                    {
+                      "nome": "Tanque da Red Ribbon",
+                      "tier": "dr-1"
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "A vila comemora. O posto vira sucata, a esfera do cofre fica com o grupo, e a Company paga a intervenção."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "red-ribbon",
+                          "valor": 1
+                        }
+                      },
+                      {
+                        "flag": {
+                          "nome": "esferas",
+                          "somar": 1
+                        }
+                      },
+                      {
+                        "creditos": "dr*2"
+                      },
+                      {
+                        "xp": 10
+                      }
+                    ]
+                  }
                 }
               }
             ]
@@ -138,27 +397,115 @@
         },
         {
           "texto": "Sabotar o posto à noite",
-          "teste": { "tipo": "furtivo", "dificuldade": 5 },
-          "sucesso": { "texto": ["Rádios cortados, tanques sem combustível. De manhã, o posto não serve para nada."], "efeitos": [{ "xp": 10 }, { "creditos": "dr" }] },
-          "falha": { "texto": ["Um alarme toca."], "efeitos": [{ "combate": { "inimigos": [{ "nome": "Soldado da Red Ribbon", "tier": "dr-2", "quantidade": "3" }] } }] }
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Rádios cortados, tanques sem combustível, e a esfera sai do cofre sem ninguém perceber. De manhã, o posto não serve para nada."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "red-ribbon",
+                  "valor": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "esferas",
+                  "somar": 1
+                }
+              },
+              {
+                "xp": 10
+              },
+              {
+                "creditos": "dr"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um alarme toca."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "nome": "Soldado da Red Ribbon",
+                      "tier": "dr-2",
+                      "quantidade": "3"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
         },
-        { "texto": "Seguir viagem", "resultado": { "texto": ["A vila fica para trás. A Red Ribbon também, por enquanto."] } }
+        {
+          "texto": "Voltar outro dia",
+          "resultado": {
+            "texto": [
+              "A vila fica para trás. A Red Ribbon também, por enquanto."
+            ]
+          }
+        }
       ]
     },
     {
       "id": "senzu",
       "titulo": "A torre de Korin",
+      "lugar": "torre-de-korin",
       "peso": 6,
       "unica": true,
-      "texto": ["Uma torre branca que sobe até sumir nas nuvens. Dizem que lá em cima mora um gato sábio que cultiva feijões capazes de curar qualquer ferida."],
+      "texto": [
+        "Uma torre branca que sobe até sumir nas nuvens. Dizem que lá em cima mora um gato sábio que cultiva feijões capazes de curar qualquer ferida."
+      ],
       "escolhas": [
         {
           "texto": "Escalar a torre",
-          "teste": { "tipo": "fisico", "dificuldade": "dr + 1" },
-          "sucesso": { "texto": ["Dias de escalada. Lá em cima, o gato ri do esforço e dá um feijão a cada um. Uma mordida, e as feridas da subida somem."], "efeitos": [{ "curar": 100 }, { "xp": 20 }] },
-          "falha": { "texto": ["A torre vence. O grupo desce com as mãos em carne viva e muito respeito pela altura."], "efeitos": [{ "dano": 20 }, { "xp": 8 }] }
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": "dr + 1"
+          },
+          "sucesso": {
+            "texto": [
+              "Dias de escalada. Lá em cima, o gato ri do esforço e dá um feijão a cada um. Uma mordida, e as feridas da subida somem."
+            ],
+            "efeitos": [
+              {
+                "curar": 100
+              },
+              {
+                "xp": 20
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A torre vence. O grupo desce com as mãos em carne viva e muito respeito pela altura."
+            ],
+            "efeitos": [
+              {
+                "dano": 20
+              },
+              {
+                "xp": 8
+              }
+            ]
+          }
         },
-        { "texto": "Admirar de baixo", "resultado": { "texto": ["Algumas torres não são para hoje."] } }
+        {
+          "texto": "Admirar de baixo",
+          "resultado": {
+            "texto": [
+              "Algumas torres não são para hoje."
+            ]
+          }
+        }
       ]
     }
   ]

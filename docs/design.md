@@ -31,18 +31,27 @@ Um RPG de texto, jogado no navegador, em que **a build do Waifu Catalog é o per
 ```
 Colar a build → Ler e conferir (motor do Builder) → Montar o séquito
       ↓
- ┌─ Base (dia N, mundo, créditos) ───────────────────────────────┐
- │  Explorar → sorteia uma situação elegível → escolhas → efeitos │
- │  Missões da Company → aceitar → objetivos → recompensa         │
- │  Descansar → cura, passa o dia                                 │
- │  Séquito → quem luta (até 4), vender, ver efeitos              │
- │  Loja da Company → comprar opções e pessoas (preço do motor)   │
- │  Viajar → quando a build ou uma missão abre um mundo novo      │
- │  Exportar → texto wcb/1 atualizado para o Builder              │
- └────────────────────────────────────────────────────────────────┘
+ ┌─ Base: lugar atual, dia e período, capítulo da história ───────────┐
+ │  Seguir a história → o capítulo da campanha, no lugar dele         │
+ │  Explorar o lugar → sorteia uma situação que faz sentido ali, agora│
+ │  Ir a outro lugar do mapa                                          │
+ │  Dormir até amanhã → cura tudo                                     │
+ │  Missões da Company · Séquito · Loja · Diário                      │
+ │  Viajar → quando a build ou uma missão abre um mundo novo          │
+ │  Exportar → texto wcb/1 atualizado para o Builder                  │
+ └────────────────────────────────────────────────────────────────────┘
 ```
 
-Cada exploração gasta parte do dia. O dia avança ao descansar ou depois de três ações de exploração.
+## Coerência: lugar, tempo e história
+
+O jogo só é bom se o que acontece faz sentido onde e quando acontece. Quatro peças cuidam disso:
+
+1. **Mapa.** Cada mundo tem lugares ([`mundos.md`](mundos.md)), cada um com tags que dizem o que existe ali (mercado, polícia, máquinas, ermo, sobrenatural). Toda situação diz onde pode acontecer; a feira só acontece onde há mercado, a patrulha só onde há polícia, a emboscada nunca num lugar seguro. Mundos sem mapa usam o genérico (cidade, estrada, ermos).
+2. **Tempo.** O dia tem manhã, tarde e noite. Explorar, seguir a história e ir a outro lugar gastam um período; depois da noite vem um dia novo (com o descanso natural). Situações e capítulos podem exigir um período (a dona da Mansão Scarlet só recebe à noite).
+3. **Campanha.** Cada mundo com mapa tem uma linha da história em capítulos, seguindo os arcos do começo da obra. A base mostra o capítulo, o objetivo e onde ele acontece. Entre os capítulos, o grupo vive o mundo pelo mapa. Parágrafos condicionais fazem o mundo lembrar o que aconteceu.
+4. **Quem aparece.** O mapa separa pessoas de criaturas e define grupos (huntsmen, vilões, shinobi da Folha); cenas que supõem um papel pedem o grupo. Companions sabem se estão em casa; quem está num corpo possuído só é reconhecido no mundo daquele corpo. Flags são de cada mundo.
+
+O validador cobra essas regras (situação sem `lugar`, lugar ou grupo que não existe, `{companion.obra}` sem dizer se ela está em casa, cena de Possess sem `corpoDaObra`, capítulo que nunca fecha) e mostra quantas situações podem acontecer em cada lugar.
 
 ## Ler a build
 
@@ -168,7 +177,7 @@ Quem é capturado entra na build como companion com `entrada captura`, e **o mot
 | Pasta | O que tem |
 |---|---|
 | `fonte/` | O jogo. Módulos puros (sem DOM) e a interface (`interface.js`), mais `pagina.html` e `estilo.css`. |
-| `dados/` | O conteúdo: situações, missões, inimigos genéricos, efeitos das opções e das tags, apelidos de obras. |
+| `dados/` | O conteúdo: mapas e campanhas dos mundos, situações, missões, inimigos genéricos, efeitos das opções e das tags, apelidos de obras. |
 | `vendor/builder/` | Cópia do Builder (motor, texto, código, dados e bancos). Só se atualiza com `npm run atualizar-builder`. |
 | `ferramentas/` | Montagem da página, validador do conteúdo, simulador de partidas, atualização do Builder. |
 | `testes/` | Testes do motor do jogo e do conteúdo. |
@@ -181,6 +190,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `sorte.js` | Gerador de números aleatórios com semente, guardado na partida. |
 | `regras.js` | Constantes: atributos por tier, testes, níveis, limites. |
 | `leitura.js` | Lê a build e os bancos: mundo atual, obra, personagens, tags. |
+| `mundo.js` | Mapa do mundo, lugar atual, períodos, flags por mundo, inimigos locais. |
 | `condicoes.js` | Avalia condições sobre a build e a partida. |
 | `grupo.js` | Monta os membros do séquito com atributos, efeitos, tags e habilidades. |
 | `textos.js` | Troca os marcadores (`{contractor}`, `{alvo}`…) no texto. |
@@ -190,6 +200,7 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `viagem.js` | Portal do Exit Stage Left e mundos novos. |
 | `build-curta.js` | Leitura do texto curto do Builder ("Copiar build"). |
 | `situacoes.js` | Sorteio, testes e efeitos das situações. |
+| `campanha.js` | A linha da história de cada mundo: capítulos, onde acontecem, quando fecham. |
 | `missoes.js` | Ofertas, progresso e conclusão das missões. |
 | `jogo.js` | A partida: criar a partir da build, ações da base, loja, viagem, exportar. |
 | `gravacao.js` | Gravar, listar e levar partidas. |
@@ -200,6 +211,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 1 (feita, v0.1.0):** motor completo, leitura da build (os quatro formatos), séquito com atributos e níveis, efeitos dos 14 Talents, das 15 Defenses, das Bindings raiz, dos Other Controls, dos Lures, das raízes de Heritage e de 12 Other Perks; tags em combate; combate com captura; afinidade até a confissão; 8 modelos de missão (quick e standard); loja de opções e de pessoas; viagem; gravação e código da partida; exportação para o Builder; 43 situações (gerais, por opção da build, por companion, Fairy Tail e Touhou com uma cadeia do Scarlet Mist Incident); validador, simulador e 33 testes.
 
 **Etapa 2 (feita, v0.2.0):** seis mundos com situações próprias — RWBY, Naruto, Dragonball, My Hero Academia, High School DxD e KonoSuba —, cada um com 6 ou 7 situações, uma cadeia curta com flags (os roubos de Dust, a ponte da Terra das Ondas, as sete Esferas do Dragão, a licença de herói, a igreja abandonada, o general do Rei Demônio) e missões próprias; alvo com habilidades a mais em combate (`{ "alvo": true, "acoes": [...] }`) e ramo `captura`; uma build de teste por mundo (`ferramentas/gerar-builds-de-teste.mjs`), também oferecidas como exemplo na tela inicial; 80 situações e 49 testes no total.
+
+**Etapa 3 (feita, v0.3.0):** coerência. Mapa por mundo (lugares com tags, inimigos com nome local, pessoas e criaturas, grupos), manhã, tarde e noite, campanha em capítulos nos oito mundos com mapa (Fairy Tail, Touhou, RWBY, Naruto, Dragonball, My Hero Academia, High School DxD, KonoSuba), parágrafos condicionais, flags por mundo, regras de coerência no validador, revisão de todas as situações; partidas antigas abrem na versão nova.
 
 **Próximas etapas, em ordem sugerida:**
 

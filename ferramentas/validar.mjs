@@ -5,9 +5,10 @@ import { CHAVES_DE_CONDICAO, percorrerCondicao } from '../fonte/condicoes.js';
 import { TIPOS_DE_EFEITO } from '../fonte/situacoes.js';
 import { TIPOS_DE_OBJETIVO } from '../fonte/missoes.js';
 import { MARCADORES, calcularExpressao } from '../fonte/textos.js';
-import { TIPOS_DE_TESTE, ATRIBUTOS, ESCOPOS } from '../fonte/regras.js';
+import { TIPOS_DE_TESTE, ATRIBUTOS, ESCOPOS, PERIODOS } from '../fonte/regras.js';
 import { ESTADOS_DE_COMBATE } from '../fonte/combate.js';
 import { SIGLAS_DE_PODER, indicesDaObra, acharNoBanco } from '../fonte/leitura.js';
+import { lugarCombina } from '../fonte/mundo.js';
 import { normalizarNome, CATEGORIAS_MISSAO } from '../vendor/builder/fonte/motor.js';
 
 const VARS_TESTE = { dr: 5, intensity: 5, dia: 3, tier: 5, 'alvo.tier': 5, nivel: 2 };
@@ -15,8 +16,11 @@ const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 
 const ALCANCES = ['contractor', 'sequito', 'companions', 'talento'];
 const ALVOS_DE_ACAO = ['inimigo', 'inimigos', 'aliado', 'aliados', 'proprio'];
 const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7'];
-const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max'];
-const CHAVES_DE_BANCO = ['tierMin', 'tierMax', 'tag', 'obra', 'nome'];
+const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa'];
+// Vocabulário das tags de lugar (docs/mundos.md#tags-de-lugar).
+export const TAGS_DE_LUGAR = ['cidade', 'povoado', 'mercado', 'taverna', 'lei', 'tecnologia', 'seguro', 'estrada', 'ermo', 'floresta', 'montanha', 'agua', 'ruinas', 'ceu-aberto', 'academia', 'treino', 'guilda', 'templo', 'sobrenatural', 'subterraneo', 'grimm'];
+const CHAVES_DE_PERSONAGENS = ['criaturas', 'subsDeCriaturas', 'padroesDeCriaturas', 'foraDosEncontros', 'subsForaDosEncontros', 'grupos'];
+const CHAVES_DE_BANCO = ['tierMin', 'tierMax', 'tag', 'obra', 'nome', 'tipo', 'grupo', 'sub'];
 
 export function validar(dados) {
   const erros = [];
@@ -31,6 +35,29 @@ export function validar(dados) {
   const missoes = dados.jogo.missoes;
   const idsMissao = new Set(missoes.map((m) => m.id));
   const obrasConhecidas = new Set((dados.mundos.mundos || []).map((m) => normalizarNome(m[0])));
+  const mapas = dados.jogo.mundos || [];
+  const mapaPorId = new Map(mapas.map((m) => [m.id, m]));
+  // dados/situacoes/obras/<id>.json usa o mapa dados/mundos/<id>.json.
+  const mapaDoArquivo = (arquivo) => {
+    const m = /\/obras\/([^/]+)\.json$/.exec(arquivo || '');
+    return m ? mapaPorId.get(m[1]) || null : null;
+  };
+  const verLugar = (onde, spec, mapa) => {
+    if (spec == null || spec === 'qualquer') return;
+    const ids = typeof spec === 'string' ? [spec] : Array.isArray(spec) ? spec : spec.ids || [];
+    if (ids.length) {
+      if (!mapa) erros.push(onde + ': lugar por id ("' + ids.join('", "') + '") só serve em situação de obra com mapa.');
+      else for (const id of ids) if (!mapa.lugares.some((l) => l.id === id)) erros.push(onde + ': o lugar "' + id + '" não existe no mapa ' + mapa.id + '.');
+    }
+    if (spec && typeof spec === 'object' && !Array.isArray(spec)) {
+      for (const k of Object.keys(spec)) if (!['ids', 'tags', 'semTags'].includes(k)) erros.push(onde + ': campo de lugar desconhecido "' + k + '".');
+      for (const t of (spec.tags || []).concat(spec.semTags || [])) if (!TAGS_DE_LUGAR.includes(t)) erros.push(onde + ': tag de lugar desconhecida "' + t + '".');
+    }
+  };
+  const verPeriodo = (onde, v) => {
+    if (v == null) return;
+    for (const x of Array.isArray(v) ? v : [v]) if (!PERIODOS.includes(x)) erros.push(onde + ': período desconhecido "' + x + '" (use ' + PERIODOS.join(', ') + ').');
+  };
 
   const expr = (onde, v) => {
     try {
@@ -51,7 +78,13 @@ export function validar(dados) {
     for (const x of Array.isArray(id) ? id : [id]) if (!opcoes.has(x)) erros.push(onde + ': opção desconhecida "' + x + '".');
   };
   const textos = (onde, t, temAlvo) => {
-    for (const p of Array.isArray(t) ? t : t == null ? [] : [t]) {
+    for (const item of Array.isArray(t) ? t : t == null ? [] : [t]) {
+      let p = item;
+      if (item && typeof item === 'object') {
+        if (typeof item.texto !== 'string') erros.push(onde + ': parágrafo condicional sem `texto`.');
+        condicao(onde + ' (parágrafo condicional)', item.quando);
+        p = item.texto;
+      }
       for (const m of String(p).matchAll(/\{([^}]*)\}/g)) {
         if (!MARCADORES.includes(m[1])) erros.push(onde + ': marcador desconhecido {' + m[1] + '}.');
         else if (m[1].startsWith('alvo') && !temAlvo) avisos.push(onde + ': usa {' + m[1] + '} sem alvo na situação.');
@@ -69,6 +102,8 @@ export function validar(dados) {
       if (k === 'origem') for (const o of Array.isArray(v) ? v : [v]) if (!opcoes.has(o.includes('/') ? o : 'origens/' + o)) erros.push(onde + ': origem desconhecida "' + o + '".');
       if (k === 'obra') for (const o of Array.isArray(v) ? v : [v]) if (!obrasConhecidas.has(normalizarNome(o)) && !indicesDaObra(dados, o).length) avisos.push(onde + ': obra "' + o + '" não está na lista de mundos nem no banco.');
       if (k === 'tag') sigla(onde, v);
+      if (k === 'periodo') verPeriodo(onde, v);
+      if (k === 'lugar') verLugar(onde, v, null);
       if (k === 'companion' && typeof v === 'object') {
         for (const kk of Object.keys(v)) if (!CHAVES_DE_PESSOA.includes(kk)) erros.push(onde + ': filtro de companion desconhecido "' + kk + '".');
         if (v.tag) sigla(onde, v.tag);
@@ -143,8 +178,65 @@ export function validar(dados) {
     }
   }
 
+  // Mapas e campanhas (antes das situações, para saber quais capítulos existem)
+  const capitulosCitados = new Set();
+  const idsDeMapa = new Set();
+  for (const m of mapas) {
+    const onde = m.arquivo;
+    if (!m.id) erros.push(onde + ': mapa sem id.');
+    if (idsDeMapa.has(m.id)) erros.push(onde + ': id de mapa repetido.');
+    idsDeMapa.add(m.id);
+    if (!m.generico && !m.obra) erros.push(onde + ': mapa sem `obra` (ou marque `generico`).');
+    if (m.obra && !obrasConhecidas.has(normalizarNome(m.obra)) && !indicesDaObra(dados, m.obra).length) avisos.push(onde + ': obra "' + m.obra + '" não está na lista de mundos nem no banco.');
+    if (!Array.isArray(m.lugares) || !m.lugares.length) {
+      erros.push(onde + ': mapa sem lugares.');
+      continue;
+    }
+    const idsL = new Set();
+    for (const l of m.lugares) {
+      if (!l.id || !/^[a-z0-9-]+$/.test(l.id)) erros.push(onde + ': lugar com id inválido "' + l.id + '".');
+      if (idsL.has(l.id)) erros.push(onde + ': lugar repetido "' + l.id + '".');
+      idsL.add(l.id);
+      if (!l.nome || !l.descricao) erros.push(onde + ' › ' + l.id + ': lugar sem nome ou descrição.');
+      for (const t of l.tags || []) if (!TAGS_DE_LUGAR.includes(t)) erros.push(onde + ' › ' + l.id + ': tag de lugar desconhecida "' + t + '".');
+      if (l.calmo) textos(onde + ' › ' + l.id + ' (calmo)', l.calmo, false);
+    }
+    if (m.lugares.filter((l) => l.inicio).length > 1) erros.push(onde + ': mais de um lugar com `inicio`.');
+    for (const [id, def] of Object.entries(m.inimigos || {})) {
+      if (!genericos[id]) erros.push(onde + ': inimigo local "' + id + '" não existe em inimigos.json.');
+      if (def.tags) sigla(onde + ' › inimigos › ' + id, def.tags);
+      if (def.tier != null) tierExpr(onde + ' › inimigos › ' + id, def.tier);
+    }
+    const pers = m.personagens || {};
+    for (const k of Object.keys(pers)) if (!CHAVES_DE_PERSONAGENS.includes(k)) erros.push(onde + ': campo de personagens desconhecido "' + k + '".');
+    const nomes = (pers.criaturas || []).concat(pers.foraDosEncontros || [], ...Object.values(pers.grupos || {}));
+    for (const n of nomes) if (m.obra && !acharNoBanco(dados, n, m.obra)) avisos.push(onde + ': "' + n + '" não está no banco.');
+    for (const c of m.campanhas || []) {
+      const oc = onde + ' › ' + c.id;
+      if (!c.id || !c.titulo) erros.push(oc + ': campanha sem id ou título.');
+      condicao(oc, c.quando, { naSituacao: true });
+      if (!Array.isArray(c.capitulos) || !c.capitulos.length) erros.push(oc + ': campanha sem capítulos.');
+      (c.capitulos || []).forEach((cap, i) => {
+        const ocap = oc + ' › capítulo ' + (i + 1);
+        if (!cap.titulo || !cap.objetivo) erros.push(ocap + ': sem título ou objetivo.');
+        textos(ocap, cap.objetivo, false);
+        verLugar(ocap, cap.lugar, m);
+        verPeriodo(ocap, cap.periodo);
+        if (!cap.concluido) erros.push(ocap + ': sem `concluido` (a campanha nunca sairia daqui).');
+        condicao(ocap, cap.concluido);
+        if (!Array.isArray(cap.situacoes) || !cap.situacoes.length) erros.push(ocap + ': sem situações.');
+        for (const id of cap.situacoes || []) {
+          capitulosCitados.add(id);
+          const sit = situacoes.find((x) => x.id === id);
+          if (!sit) erros.push(ocap + ': situação desconhecida "' + id + '".');
+          else if (sit.periodo && cap.periodo && JSON.stringify([].concat(sit.periodo)) !== JSON.stringify([].concat(cap.periodo))) avisos.push(ocap + ': o período do capítulo e o da situação ' + id + ' não batem.');
+        }
+      });
+    }
+  }
+  if (!mapas.some((m) => m.generico)) erros.push('Falta o mapa genérico (dados/mundos/generico.json).');
+
   // Situações
-  let fundo = 0;
   for (const s of situacoes) {
     const onde = s.arquivo + ' › ' + (s.idLocal || '?');
     if (!s.idLocal || !/^[a-z0-9-]+$/.test(s.idLocal)) erros.push(onde + ': id local tem de ser minúsculo, com letras, números e hífen.');
@@ -167,6 +259,12 @@ export function validar(dados) {
         if (a.banco.tierMin != null) tierExpr(onde, a.banco.tierMin);
         if (a.banco.tierMax != null) tierExpr(onde, a.banco.tierMax);
         if (a.banco.tag) sigla(onde, a.banco.tag);
+        if (a.banco.tipo && !['pessoa', 'criatura', 'qualquer'].includes(a.banco.tipo)) erros.push(onde + ': tipo de alvo desconhecido "' + a.banco.tipo + '" (pessoa, criatura ou qualquer).');
+        if (a.banco.grupo) {
+          const mapa = mapaDoArquivo(s.arquivo);
+          const grupos = (mapa && mapa.personagens && mapa.personagens.grupos) || {};
+          for (const g of Array.isArray(a.banco.grupo) ? a.banco.grupo : [a.banco.grupo]) if (!grupos[g]) erros.push(onde + ': grupo "' + g + '" não existe no mapa do mundo (personagens.grupos).');
+        }
       } else if (a.nome) {
         if (!acharNoBanco(dados, a.nome, a.obra)) erros.push(onde + ': alvo "' + a.nome + '" não está no banco.');
       } else if (!a.relacao) erros.push(onde + ': alvo precisa de `banco`, `nome` ou `relacao`.');
@@ -175,7 +273,27 @@ export function validar(dados) {
       for (const k of Object.keys(s.companion)) if (!CHAVES_DE_PESSOA.includes(k)) erros.push(onde + ': filtro de companion desconhecido "' + k + '".');
       if (s.companion.tag) sigla(onde, s.companion.tag);
     }
-    if (!s.quando && !s.alvo && !s.companion && !s.encadeada && !s.unica) fundo++;
+    // Coerência: onde e quando.
+    const mapaDaSit = mapaDoArquivo(s.arquivo);
+    const ehDeObra = /\/obras\//.test(s.arquivo || '');
+    if (s.lugar === undefined && !ehDeObra) erros.push(onde + ': falta `lugar`. Diga onde a cena faz sentido (tags do lugar) ou escreva "qualquer".');
+    if (s.lugar === undefined && ehDeObra && mapaDaSit) erros.push(onde + ': falta `lugar`. Use um lugar do mapa ' + mapaDaSit.id + ' (ou "qualquer").');
+    verLugar(onde, s.lugar, mapaDaSit);
+    verPeriodo(onde, s.periodo);
+    // {companion.obra} fala da casa da companion: a cena tem de dizer se ela está em casa ou não.
+    const tudo = JSON.stringify([s.titulo, s.texto, s.escolhas]);
+    if (tudo.includes('{companion.obra}') && !(s.companion && (s.companion.emCasa != null || s.companion.foraDeCasa != null))) {
+      erros.push(onde + ': usa {companion.obra} sem dizer se a companion está em casa (companion.emCasa ou companion.foraDeCasa).');
+    }
+    // Origem com corpo (Possess, Substitute): a cena tem de dizer se o corpo é deste mundo.
+    percorrerCondicao(s.quando, (k, v) => {
+      if (k !== 'origem') return;
+      const vs = Array.isArray(v) ? v : [v];
+      if (vs.some((x) => /possess|substitute/.test(x)) && !tudo.includes('corpoDaObra') && !JSON.stringify(s.quando).includes('corpoDaObra')) {
+        erros.push(onde + ': cena para Possess ou Substitute sem `corpoDaObra` (o corpo é deste mundo ou não?).');
+      }
+    });
+    if (s.capitulo && !capitulosCitados.has(s.id)) erros.push(onde + ': marcada como `capitulo`, mas nenhuma campanha a usa (nunca vai aparecer).');
     if (!s.escolhas.some((e) => !e.quando)) erros.push(onde + ': toda escolha tem condição; deixe pelo menos uma sem `quando`, para nunca travar.');
     s.escolhas.forEach((e, i) => {
       const oe = onde + ' › escolha ' + (i + 1);
@@ -197,7 +315,20 @@ export function validar(dados) {
     });
   }
   for (const [onde, id] of seguires) if (!idsSit.has(id)) erros.push(onde + ': `seguir` aponta para uma situação que não existe: ' + id + '.');
-  if (!fundo) erros.push('Nenhuma situação de fundo (sem quando, alvo, companion nem unica): o jogo pode ficar sem nada para sortear.');
+
+  // Cobertura: quanta coisa pode acontecer em cada lugar de cada mapa (sem contar condições).
+  for (const m of mapas) {
+    for (const l of m.lugares || []) {
+      const n = situacoes.filter((x) => {
+        if (x.capitulo || x.encadeada) return false;
+        const obraDaSit = mapaDoArquivo(x.arquivo);
+        if (/\/obras\//.test(x.arquivo || '') && obraDaSit !== m) return false;
+        return lugarCombina(x.lugar, l);
+      }).length;
+      if (n < 3) avisos.push(m.arquivo + ' › ' + l.id + ': só ' + n + ' situação(ões) podem acontecer aqui.');
+      else info.push(m.id + ' › ' + l.id + ': ' + n + ' situações.');
+    }
+  }
 
   // Missões
   const vistosM = new Set();
@@ -284,7 +415,7 @@ export function validar(dados) {
 
 if (process.argv[1] && process.argv[1].endsWith('validar.mjs')) {
   const { erros, avisos, info } = validar(carregarTudo());
-  for (const i of info) console.log(i);
+  for (const i of info) if (process.argv.includes('--detalhes') || !/ situações\.$/.test(i)) console.log(i);
   for (const a of avisos) console.log('[AVISO] ' + a);
   for (const e of erros) console.log('[ERRO] ' + e);
   console.log(erros.length ? erros.length + ' erro(s).' : 'Conteúdo válido.');

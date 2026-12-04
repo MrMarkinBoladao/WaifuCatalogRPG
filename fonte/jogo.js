@@ -6,7 +6,7 @@ import { pareceCodigoDaBuild, lerCodigoDaBuild } from '../vendor/builder/fonte/s
 import { pareceTextoDoInteractive, importarDoInteractive } from '../vendor/builder/fonte/interactive.js';
 import { novaSorte } from './sorte.js';
 import { pareceBuildCurta, lerBuildCurta } from './build-curta.js';
-import { FORMATO_PARTIDA, VERSAO_JOGO, ACOES_POR_DIA } from './regras.js';
+import { FORMATO_PARTIDA, VERSAO_JOGO, VERSAO_DO_FORMATO, PERIODOS } from './regras.js';
 import { resultadoDaBuild, localAtual } from './leitura.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, darExperiencia, estadoDoMembro, marcarAtivo } from './grupo.js';
 import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } from './combate.js';
@@ -18,6 +18,9 @@ import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
   mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
 } from './situacoes.js';
+import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, lugarInicial } from './mundo.js';
+import { capituloAtual, comecarCapitulo, conferirCampanha, situacaoDoCapitulo } from './campanha.js';
+import { paragrafos, variaveisDoTexto } from './textos.js';
 
 export class ErroDaPartida extends Error {}
 
@@ -69,13 +72,16 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
     atualizadaEm: agora.toISOString(),
     semente,
     sorte: novaSorte(semente),
+    versaoDoFormato: VERSAO_DO_FORMATO,
     build,
     dia: 1,
-    acoesNoDia: 0,
+    periodo: 0, // índice em PERIODOS
     diasPendentes: 0,
     membros: {},
     relacoes: {},
-    flags: {},
+    flags: {}, // por mundo: { chaveDoMundo: { flag: valor } }
+    lugares: {}, // por mundo: lugar atual
+    campanhas: {}, // por mundo: { id, capitulo, concluida }
     vistas: {},
     unicas: {},
     missoes: [],
@@ -88,14 +94,52 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
     estatisticas: { lutas: 0, vitorias: 0, derrotas: 0, capturas: 0, situacoes: 0 },
   };
   const ctx = contextoDoJogo(jogo, dados);
-  anotar(jogo, (build.contractor || 'O contractor') + ' começa a jornada em ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + '.');
+  anotar(jogo, (build.contractor || 'O contractor') + ' começa a jornada em ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.');
   atualizarOfertas(ctx, efeitosDoGrupo(jogo, dados).missao, { forcar: true });
+  return jogo;
+}
+
+// Partida gravada por uma versão anterior: põe os campos novos sem perder nada.
+//   formato 1 → 2: flags passam a ser por mundo (as antigas ficam no mundo atual), e o dia ganha
+//   períodos e lugares.
+export function migrarPartida(jogo) {
+  if ((jogo.versaoDoFormato || 1) >= VERSAO_DO_FORMATO) return jogo;
+  const chave = chaveDoMundo(localAtual(jogo.build));
+  const antigas = jogo.flags || {};
+  const soValores = Object.values(antigas).every((v) => typeof v !== 'object');
+  jogo.flags = soValores && Object.keys(antigas).length ? { [chave]: antigas } : soValores ? {} : antigas;
+  jogo.periodo = Math.min(PERIODOS.length - 1, jogo.acoesNoDia || 0);
+  delete jogo.acoesNoDia;
+  jogo.lugares = jogo.lugares || {};
+  jogo.campanhas = jogo.campanhas || {};
+  jogo.versaoDoFormato = VERSAO_DO_FORMATO;
   return jogo;
 }
 
 export function nomeDaPartida(jogo) {
   const l = localAtual(jogo.build);
   return (jogo.build.contractor || 'Contractor') + ' — ' + l.mundo + ', dia ' + jogo.dia;
+}
+
+// A história deste mundo, para a tela: capítulo, objetivo e onde acontece.
+export function resumoDaHistoria(jogo, dados) {
+  const ctx = contextoDoJogo(jogo, dados);
+  const c = capituloAtual(ctx);
+  if (!c) return null;
+  const vars = variaveisDoTexto(ctx);
+  if (!c.capitulo) return { titulo: c.campanha.titulo, concluida: true, fim: paragrafos(c.campanha.fim || '', vars, ctx), total: c.total };
+  return {
+    titulo: c.campanha.titulo,
+    concluida: false,
+    numero: c.indice + 1,
+    total: c.total,
+    capitulo: c.capitulo.titulo,
+    objetivo: paragrafos(c.capitulo.objetivo, vars, ctx),
+    lugares: c.lugares.map((l) => ({ id: l.id, nome: l.nome })),
+    aqui: c.aqui,
+    podeSeguir: !!situacaoDoCapitulo(ctx),
+    periodoCerto: c.capitulo.periodo || null,
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -107,8 +151,11 @@ export function resumoDaBase(jogo, dados) {
   return {
     contractor: jogo.build.contractor || 'Contractor',
     local: ctx.local,
+    lugar: ctx.lugar,
+    lugares: ctx.mapa.lugares,
+    mapaGenerico: !!ctx.mapa.generico,
     dia: jogo.dia,
-    acoesRestantes: Math.max(0, ACOES_POR_DIA - jogo.acoesNoDia),
+    periodo: ctx.periodo,
     creditos: ctx.r.conferencia.saldoFinal,
     divida: ctx.r.conferencia.divida,
     intensity: ctx.r.resumo.intensity,
@@ -126,7 +173,7 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     jogo.dia++;
     curarGrupo(jogo, dados, cura);
   }
-  jogo.acoesNoDia = 0;
+  jogo.periodo = 0;
   if (jogo.portal.aberto && jogo.portal.aberto.motivo === 'portal') {
     fecharPortal(jogo);
     msgs.push('O portal do Exit Stage Left se fechou.');
@@ -139,18 +186,46 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
   return msgs;
 }
 
+// O período passa; depois da noite, um dia novo (com o descanso natural). Devolve as mensagens.
+function passarPeriodo(jogo, dados) {
+  jogo.periodo = (jogo.periodo || 0) + 1;
+  if (jogo.periodo < PERIODOS.length) return [];
+  return ['A noite passa. Um dia novo começa.'].concat(passarDia(jogo, dados, { cura: 30 + efeitosDoGrupo(jogo, dados).descanso }));
+}
+
+// Dormir até a manhã seguinte, com cura completa.
 export function descansar(jogo, dados) {
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de descansar.');
   const msgs = passarDia(jogo, dados, { cura: 100 });
-  anotar(jogo, 'O grupo descansa.');
-  return ['O grupo descansa e acorda inteiro.'].concat(msgs);
+  anotar(jogo, 'O grupo descansa em ' + lugarAtual(jogo, dados).nome + '.');
+  return ['O grupo descansa até a manhã seguinte e acorda inteiro.'].concat(msgs);
+}
+
+// Ir a outro lugar do mundo atual: gasta um período.
+export function irPara(jogo, dados, id) {
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de sair daqui.');
+  const atual = lugarAtual(jogo, dados);
+  if (atual.id === id) return [];
+  const destino = mudarDeLugar(jogo, dados, id);
+  if (!destino) throw new ErroDaPartida('Esse lugar não existe neste mundo.');
+  anotar(jogo, 'O grupo vai de ' + atual.nome + ' para ' + destino.nome + '.');
+  return ['O grupo chega a ' + destino.nome + '.'].concat(passarPeriodo(jogo, dados));
+}
+
+// Seguir a história: começa o capítulo atual, se ele acontece aqui e agora.
+export function seguirHistoria(jogo, dados) {
+  if (jogo.cena) throw new ErroDaPartida('Já há uma cena em andamento.');
+  const ctx = contextoDoJogo(jogo, dados);
+  const cena = comecarCapitulo(ctx);
+  if (!cena) throw new ErroDaPartida('A história não continua aqui agora.');
+  cena.gastaPeriodo = true;
+  return cena;
 }
 
 export function explorar(jogo, dados) {
   if (jogo.cena) throw new ErroDaPartida('Já há uma cena em andamento.');
   const ctx = contextoDoJogo(jogo, dados);
   const g = efeitosDoGrupo(jogo, dados);
-  jogo.acoesNoDia++;
   const avisos = [];
   const portal = avancarPortal(jogo, ctx, g);
   if (portal) {
@@ -160,9 +235,18 @@ export function explorar(jogo, dados) {
   avisos.push(...mensagensDeEventos(ctx, registrarEvento(jogo, { tipo: 'exploracao', local: ctx.local.mundo })));
   let cena = sortearSituacao(ctx);
   if (!cena) {
-    cena = jogo.cena = { tipo: 'situacao', id: null, titulo: 'Dia tranquilo', fase: 'resultado', paragrafos: ['Nada de especial acontece por aqui hoje.'], mudancas: [] };
+    const vars = variaveisDoTexto(ctx);
+    cena = jogo.cena = {
+      tipo: 'situacao',
+      id: null,
+      titulo: 'Sem novidades',
+      fase: 'resultado',
+      paragrafos: paragrafos(ctx.lugar.calmo || 'Nada de especial acontece em {lugar} {periodo}.', vars, ctx),
+      mudancas: [],
+    };
   }
-  cena.avisos = avisos;
+  cena.avisos = avisos.concat(cena.avisos || []);
+  cena.gastaPeriodo = true;
   return cena;
 }
 
@@ -192,16 +276,22 @@ export function continuar(jogo, dados) {
     if (sit) {
       const ctx = contextoDoJogo(jogo, dados, cena.alvo);
       const nova = iniciarSituacaoComAlvo(ctx, sit, cena.alvo);
-      if (nova) return nova;
+      if (nova) {
+        // Uma cena encadeada continua no mesmo período.
+        nova.gastaPeriodo = cena.gastaPeriodo;
+        if (cena.capitulo) nova.capitulo = cena.capitulo;
+        return nova;
+      }
     }
   }
   jogo.cena = null;
-  const msgs = [];
+  // A história avança antes de o tempo passar: o capítulo acabou nesta cena.
+  const msgs = conferirCampanha(contextoDoJogo(jogo, dados));
   if (jogo.diasPendentes > 0) {
     msgs.push(...passarDia(jogo, dados, { dias: jogo.diasPendentes }));
     jogo.diasPendentes = 0;
-  } else if (jogo.acoesNoDia >= ACOES_POR_DIA) {
-    msgs.push('O dia termina.', ...passarDia(jogo, dados, { cura: 30 + efeitosDoGrupo(jogo, dados).descanso }));
+  } else if (cena.gastaPeriodo) {
+    msgs.push(...passarPeriodo(jogo, dados));
   }
   return { tipo: 'base', mensagens: msgs };
 }
@@ -219,14 +309,14 @@ function comecarCombate(jogo, dados, cena, spec) {
   const inimigos = resolverInimigos(spec.inimigos, ctx, variaveisDeExpressao(ctx));
   const retorno = { vitoria: spec.vitoria, derrota: spec.derrota, fuga: spec.fuga, captura: spec.captura };
   if (!inimigos.length) {
-    jogo.cena = { tipo: 'situacao', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, fase: 'resultado' };
+    jogo.cena = { tipo: 'situacao', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, fase: 'resultado', gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo };
     aplicarRamo(ctx, retorno.vitoria || { texto: ['Não há ninguém para enfrentar.'] });
     return jogo.cena;
   }
   const grupo = ctx.membros.filter((m) => m.ativo).map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
   const g = efeitosDoGrupo(jogo, dados);
   const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: g.captura, podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga });
-  jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, combate, retorno };
+  jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, companion: cena.companion, combate, retorno, gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo };
   jogo.estatisticas.lutas++;
   avancar(combate, dados, jogo.sorte);
   if (combate.fim) return terminarCombate(jogo, dados);
@@ -295,8 +385,21 @@ function terminarCombate(jogo, dados) {
   const capturouAlvo = cena.alvo && c.capturados.some((x) => x.ref && x.ref.chave === cena.alvo.chave);
   const ramos = cena.retorno || {};
   const ramo = (capturouAlvo && ramos.captura) || ramos[fim] || RAMOS_PADRAO[fim] || RAMOS_PADRAO.fuga;
-  jogo.cena = { tipo: 'situacao', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, fase: 'resultado', extras: [], logDoCombate: c.log.slice(-12), fimDoCombate: fim };
-  aplicarRamo(contextoDoJogo(jogo, dados, cena.alvo), ramo);
+  jogo.cena = {
+    tipo: 'situacao',
+    id: cena.id,
+    titulo: cena.titulo,
+    alvo: cena.alvo,
+    companion: cena.companion,
+    fase: 'resultado',
+    extras: [],
+    logDoCombate: c.log.slice(-12),
+    fimDoCombate: fim,
+    gastaPeriodo: cena.gastaPeriodo,
+    capitulo: cena.capitulo,
+  };
+  const ctxFim = { ...contextoDoJogo(jogo, dados, cena.alvo), companion: cena.companion || null };
+  aplicarRamo(ctxFim, ramo);
   jogo.cena.mudancas = resumo.concat(jogo.cena.mudancas);
   anotar(jogo, cena.titulo + ': luta (' + ({ vitoria: 'vitória', derrota: 'derrota', fuga: 'fuga' }[fim] || fim) + ')' + (resumo.length ? ' — ' + resumo.join('; ') : ''));
   return jogo.cena;
@@ -440,7 +543,6 @@ export function viajarPeloPortal(jogo, dados, indice) {
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de viajar.');
   const destino = viajar(jogo, indice);
   if (!destino) return null;
-  jogo.acoesNoDia = 0;
   anotar(jogo, 'Viagem para ' + destino.mundo + (destino.condicao ? ' (' + destino.condicao + ')' : '') + ', DR ' + destino.dr + '.');
   atualizarOfertas(contextoDoJogo(jogo, dados), efeitosDoGrupo(jogo, dados).missao, { forcar: true });
   return destino;
@@ -466,6 +568,6 @@ export function lerPartida(texto) {
     throw new ErroDaPartida('Esse texto não é uma partida.');
   }
   if (!j || j.formato !== FORMATO_PARTIDA || !j.build || !j.sorte) throw new ErroDaPartida('Esse texto não é uma partida deste jogo.');
-  return j;
+  return migrarPartida(j);
 }
 

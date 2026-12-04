@@ -1,14 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dados, partidaDe } from './ajuda.mjs';
+import { dados, partidaDe, flags } from './ajuda.mjs';
 import {
   explorar, escolherNaCena, continuar, comecarSituacao, combateAutomatico, descansar, resumoDaBase, venderMembro,
   precoNaLoja, comprarNaLoja, ofertasDeMissao, aceitarOferta, exportarBuild, lerPartida, viajarPeloPortal, comprarPessoaDoBanco,
+  irPara, seguirHistoria, resumoDaHistoria, migrarPartida,
 } from '../fonte/jogo.js';
 import { registrarCaptura, lancarCreditos } from '../fonte/escrita.js';
 import { registrarEvento } from '../fonte/missoes.js';
 import { abrirPortal } from '../fonte/viagem.js';
-import { contextoDoJogo, escolhasDaCena } from '../fonte/situacoes.js';
+import { contextoDoJogo, escolhasDaCena, situacoesElegiveis } from '../fonte/situacoes.js';
 import { efeitosDoGrupo } from '../fonte/grupo.js';
 import { calcular } from '../vendor/builder/fonte/motor.js';
 import { importarEConferir } from '../vendor/builder/fonte/texto.js';
@@ -101,27 +102,115 @@ test('a build exportada abre no Builder com o mesmo saldo', async () => {
   assert.equal(calcular(estado, dados).conferencia.saldoFinal, saldo(jogo));
 });
 
-test('cadeia de Touhou: as flags levam do portão à dona da mansão', async () => {
-  const jogo = await partidaDe('argento-vampir');
-  comecarSituacao(jogo, dados, 'obras/touhou/nevoa-escarlate');
-  escolherNaCena(jogo, dados, 0);
-  assert.equal(jogo.flags['nevoa-escarlate'], 1);
-  continuar(jogo, dados);
-  comecarSituacao(jogo, dados, 'obras/touhou/portao');
-  assert.equal(jogo.cena.alvo.nome, 'Hong Meiling');
-  // Conversar até passar (a sorte decide; tenta de novo se falhar).
-  let tentativas = 0;
-  while (jogo.flags['nevoa-escarlate'] < 2 && tentativas++ < 20) {
-    if (!jogo.cena) comecarSituacao(jogo, dados, 'obras/touhou/portao');
-    escolherNaCena(jogo, dados, 2);
-    continuar(jogo, dados);
+// Resolve a cena atual escolhendo sempre a escolha de índice `preferida` (ou a primeira), lutando no automático.
+function resolverCena(jogo, preferida = 0) {
+  let guarda = 0;
+  while (jogo.cena && guarda++ < 40) {
+    if (jogo.cena.tipo === 'combate') combateAutomatico(jogo, dados);
+    else if (jogo.cena.fase === 'escolha') {
+      const es = escolhasDaCena(contextoDoJogo(jogo, dados));
+      escolherNaCena(jogo, dados, (es.find((e) => e.indice === preferida) || es[0]).indice);
+    } else continuar(jogo, dados);
   }
-  assert.equal(jogo.flags['nevoa-escarlate'], 2);
-  jogo.cena = null;
+}
+
+test('campanha de Touhou: os capítulos andam na ordem, cada um no lugar dele', async () => {
+  const jogo = await partidaDe('argento-vampir');
+  let h = resumoDaHistoria(jogo, dados);
+  assert.equal(h.titulo, 'O Incidente da Névoa Escarlate');
+  assert.equal(h.numero, 1);
+  assert.ok(h.aqui && h.podeSeguir); // começa na Vila Humana
+  // Fora do lugar do capítulo, a história não continua.
+  irPara(jogo, dados, 'lago-da-nevoa');
+  assert.equal(resumoDaHistoria(jogo, dados).podeSeguir, false);
+  assert.throws(() => seguirHistoria(jogo, dados), /não continua aqui/);
+  irPara(jogo, dados, 'vila-humana');
+  // A sorte decide testes e lutas; quem falha tenta de novo, como uma pessoa jogando.
+  for (let i = 0; i < 120 && !resumoDaHistoria(jogo, dados).concluida; i++) {
+    h = resumoDaHistoria(jogo, dados);
+    if (!h.aqui) irPara(jogo, dados, h.lugares[0].id);
+    else if (!h.podeSeguir) {
+      if (h.periodoCerto === 'noite') jogo.periodo = 2;
+      else descansar(jogo, dados);
+    } else {
+      seguirHistoria(jogo, dados);
+      resolverCena(jogo, i % 2);
+      descansar(jogo, dados);
+    }
+  }
+  const fim = resumoDaHistoria(jogo, dados);
+  assert.equal(fim.concluida, true);
+  assert.equal(flags(jogo)['nevoa-escarlate'], 6);
+  assert.ok(jogo.diario.some((d) => d.texto.includes('capítulo concluído: A dona da mansão')));
+});
+
+test('lugares e períodos: a feira só acontece num mercado de dia; a noite só à noite', async () => {
+  const jogo = await partidaDe('argento-vampir');
+  const ids = () => situacoesElegiveis(contextoDoJogo(jogo, dados)).map((s) => s.id);
+  // Vila Humana, de manhã: tem mercado; não tem emboscada (lugar seguro) nem noite tranquila.
+  let e = ids();
+  assert.ok(e.includes('geral/estrada/mercado-local'));
+  assert.ok(!e.includes('geral/estrada/emboscada') && !e.includes('geral/estrada/noite-tranquila'));
+  irPara(jogo, dados, 'lago-da-nevoa');
+  jogo.periodo = 2;
+  e = ids();
+  assert.ok(!e.includes('geral/estrada/mercado-local'));
+  assert.ok(e.includes('geral/estrada/noite-tranquila'));
+  // Gensokyo não tem polícia: a patrulha nunca aparece.
+  for (const l of resumoDaBase(jogo, dados).lugares) {
+    irPara(jogo, dados, l.id);
+    for (let p = 0; p < 3; p++) {
+      jogo.periodo = p;
+      assert.ok(!ids().includes('geral/estrada/patrulha'), 'patrulha em ' + l.id);
+    }
+  }
+});
+
+test('coerência: saudade de casa só fora do mundo da companion; corpo possuído só é reconhecido no mundo dele', async () => {
+  const jogo = await partidaDe('argento-vampir'); // Kuzuha é de Tensei Kyuuketsuki, não de Touhou
+  const vistas = new Set();
+  for (let p = 0; p < 3; p++) {
+    jogo.periodo = p;
+    for (const s of situacoesElegiveis(contextoDoJogo(jogo, dados))) vistas.add(s.id);
+  }
+  assert.ok(vistas.has('sequito/companions/saudade-de-casa'));
+  assert.ok(!vistas.has('sequito/companions/em-casa'));
+  // O corpo da Argento é de outra obra: ninguém em Gensokyo a reconhece.
+  assert.ok(!vistas.has('build/defenses-e-perks/memorias-do-corpo'));
+  // RWBY com companions de RWBY: em casa, nada de saudade.
+  const rwby = await partidaDe('rwby');
+  const v2 = new Set(situacoesElegiveis(contextoDoJogo(rwby, dados)).map((s) => s.id));
+  assert.ok(!v2.has('sequito/companions/saudade-de-casa'));
+  assert.ok(v2.has('sequito/companions/em-casa'));
+});
+
+test('flags são de cada mundo; viajar não leva a história junto', async () => {
+  const jogo = await partidaDe('argento-vampir');
+  flags(jogo)['nevoa-escarlate'] = 3;
   const ctx = contextoDoJogo(jogo, dados);
-  assert.ok(ctx.jogo.flags['nevoa-escarlate'] === 2);
-  comecarSituacao(jogo, dados, 'obras/touhou/biblioteca');
-  assert.equal(jogo.cena.alvo.nome, 'Patchouli Knowledge');
+  abrirPortal(jogo, ctx, efeitosDoGrupo(jogo, dados), 'missao');
+  viajarPeloPortal(jogo, dados, 0);
+  assert.equal(flags(jogo)['nevoa-escarlate'], undefined);
+  assert.equal(Object.values(jogo.flags).find((f) => f['nevoa-escarlate'])['nevoa-escarlate'], 3);
+});
+
+test('partida gravada na versão anterior abre na nova sem perder nada', async () => {
+  const jogo = await partidaDe('argento-vampir');
+  const antiga = JSON.parse(JSON.stringify(jogo));
+  delete antiga.versaoDoFormato;
+  delete antiga.lugares;
+  delete antiga.campanhas;
+  delete antiga.periodo;
+  antiga.flags = { 'nevoa-escarlate': 2, informado: 1 };
+  antiga.acoesNoDia = 1;
+  const nova = lerPartida(JSON.stringify(antiga));
+  assert.equal(nova.versaoDoFormato, 2);
+  assert.equal(nova.periodo, 1);
+  assert.equal(flags(nova)['nevoa-escarlate'], 2);
+  // A campanha reconhece o progresso das flags antigas no primeiro retorno à base.
+  comecarSituacao(nova, dados, 'obras/touhou/historiadora');
+  resolverCena(nova);
+  assert.equal(resumoDaHistoria(nova, dados).numero, 3);
 });
 
 test('situação com combate: Lutar! começa a luta e o resultado volta para a cena', async () => {
@@ -140,19 +229,18 @@ test('situação com combate: Lutar! começa a luta e o resultado volta para a c
   assert.equal(jogo.cena, null);
 });
 
-test('explorar três vezes passa o dia; descansar cura tudo', async () => {
+test('manhã, tarde e noite: três ações passam o dia; descansar cura tudo e acorda de manhã', async () => {
   const jogo = await partidaDe('alvin');
-  for (let i = 0; i < 3; i++) {
-    explorar(jogo, dados);
-    let guarda = 0;
-    while (jogo.cena && guarda++ < 30) {
-      if (jogo.cena.tipo === 'combate') combateAutomatico(jogo, dados);
-      else if (jogo.cena.fase === 'escolha') escolherNaCena(jogo, dados, escolhasDaCena(contextoDoJogo(jogo, dados))[0].indice);
-      else continuar(jogo, dados);
-    }
-  }
+  assert.equal(resumoDaBase(jogo, dados).periodo, 'manha');
+  explorar(jogo, dados);
+  resolverCena(jogo);
+  assert.ok(jogo.dia > 1 || resumoDaBase(jogo, dados).periodo === 'tarde');
+  irPara(jogo, dados, 'estrada-de-fiore');
+  explorar(jogo, dados);
+  resolverCena(jogo);
   assert.ok(jogo.dia >= 2);
   descansar(jogo, dados);
+  assert.equal(resumoDaBase(jogo, dados).periodo, 'manha');
   for (const m of resumoDaBase(jogo, dados).membros) assert.equal(m.pv, m.atributos.pvMax);
 });
 

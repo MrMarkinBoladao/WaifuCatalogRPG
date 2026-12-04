@@ -1,11 +1,17 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.2.0';
+export const VERSAO_JOGO = '0.3.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
 export const TIER_CONTRACTOR_PADRAO = 2;
-export const ACOES_POR_DIA = 3; // explorações antes de o dia virar
+export const VERSAO_DO_FORMATO = 2; // 2: lugares, períodos, flags e campanhas por mundo
+
+// O dia tem três períodos. Explorar, seguir a história e ir a outro lugar gastam um período;
+// depois da noite, vem um dia novo.
+export const PERIODOS = ['manha', 'tarde', 'noite'];
+export const NOME_DO_PERIODO = { manha: 'manhã', tarde: 'tarde', noite: 'noite' };
+export const NO_PERIODO = { manha: 'de manhã', tarde: 'à tarde', noite: 'à noite' };
 export const NIVEL_MAXIMO = 10;
 export const BONUS_POR_NIVEL = 0.05;
 export const VARIACAO_PESSOAL = 0.15;

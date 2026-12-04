@@ -1,14 +1,10 @@
 // Viagem entre mundos: o portal do Exit Stage Left e o mundo novo que uma missão standard ou
 // grand abre (docs/design.md#viagem).
-import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { listaDeMundos, obraTemPersonagens } from './leitura.js';
 import { sortearPorPeso } from './sorte.js';
 import { PROGRESSO_DO_PORTAL, PROGRESSO_POR_EXPLORACAO } from './regras.js';
 import { registrarMundo } from './escrita.js';
-
-function chaveDoMundo(l) {
-  return normalizarNome(l.mundo) + '|' + normalizarNome(l.condicao || '');
-}
+import { chaveDoMundo } from './mundo.js';
 
 export function progressoDoPortal(jogo, local) {
   return (jogo.portal.progresso && jogo.portal.progresso[chaveDoMundo(local)]) || 0;

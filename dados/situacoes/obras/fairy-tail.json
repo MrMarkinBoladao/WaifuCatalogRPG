@@ -1,23 +1,55 @@
 {
-  "_sobre": "Situações de Fairy Tail. Exemplo de como escrever por obra, com personagem fixo e com sorteio do banco.",
-  "comum": { "quando": { "obra": "Fairy Tail" } },
+  "_sobre": "Fiore (Fairy Tail). Capítulos da campanha (flag fairy-tail, de 1 a 4; ver dados/mundos/fairy-tail.json) e a vida em Magnolia e na guilda.",
+  "comum": {
+    "quando": {
+      "obra": "Fairy Tail"
+    }
+  },
   "situacoes": [
     {
       "id": "quadro-de-pedidos",
       "titulo": "O quadro de pedidos",
+      "lugar": "guilda",
+      "quando": {
+        "flag": {
+          "nome": "fairy-tail",
+          "min": 1
+        }
+      },
       "peso": 12,
       "intervalo": 3,
-      "texto": ["Na guilda de Magnolia, o quadro de pedidos está lotado: monstros, escoltas, objetos perdidos, um pedido de ajuda com uma letra muito tremida. Os jewels pagos aqui o app da Company converte em créditos."],
+      "texto": [
+        "O quadro de pedidos da guilda está lotado: monstros, escoltas, objetos perdidos, um pedido de ajuda com uma letra muito tremida. Como membros da Fairy Tail, vocês podem pegar qualquer um — e o app da Company converte os jewels em créditos."
+      ],
       "escolhas": [
         {
           "texto": "Pegar um pedido de caça",
           "resultado": {
-            "texto": ["Um monstro anda atacando as plantações perto de Magnolia. Pagamento justo."],
+            "texto": [
+              "Um monstro anda atacando as plantações perto de Magnolia. Pagamento justo."
+            ],
             "efeitos": [
               {
                 "combate": {
-                  "inimigos": [{ "inimigo": "monstro", "tier": "dr-1" }],
-                  "vitoria": { "texto": ["Trabalho feito. O cliente paga, e a guilda comemora como se a vitória fosse de todo mundo."], "efeitos": [{ "creditos": "dr*2" }, { "xp": 6 }] }
+                  "inimigos": [
+                    {
+                      "inimigo": "monstro",
+                      "tier": "dr-1"
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Trabalho feito. O cliente paga, e a guilda comemora como se a vitória fosse de todo mundo."
+                    ],
+                    "efeitos": [
+                      {
+                        "creditos": "dr*2"
+                      },
+                      {
+                        "xp": 6
+                      }
+                    ]
+                  }
                 }
               }
             ]
@@ -25,34 +57,101 @@
         },
         {
           "texto": "Pegar um pedido de busca",
-          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
-          "sucesso": { "texto": ["O objeto estava onde ninguém pensou em olhar. Pagamento e elogios."], "efeitos": [{ "creditos": "dr + 3" }, { "xp": 6 }] },
-          "falha": { "texto": ["Três dias de busca e nada. O pedido volta para o quadro."], "efeitos": [{ "tempo": 1 }] }
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "O objeto estava onde ninguém pensou em olhar. Pagamento e elogios."
+            ],
+            "efeitos": [
+              {
+                "creditos": "dr + 3"
+              },
+              {
+                "xp": 6
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Três dias de busca e nada. O pedido volta para o quadro."
+            ],
+            "efeitos": [
+              {
+                "tempo": 1
+              }
+            ]
+          }
         },
         {
           "texto": "Aceitar o trabalho como missão da Company",
-          "resultado": { "texto": ["O app reconhece o pedido como oportunidade e o oficializa."], "efeitos": [{ "missao": "limpeza-da-area" }] }
+          "resultado": {
+            "texto": [
+              "O app reconhece o pedido como oportunidade e o oficializa."
+            ],
+            "efeitos": [
+              {
+                "missao": "limpeza-da-area"
+              }
+            ]
+          }
         }
       ]
     },
     {
       "id": "briga-na-guilda",
       "titulo": "Briga na guilda",
+      "lugar": "guilda",
       "peso": 10,
       "intervalo": 2,
-      "alvo": { "banco": { "tierMin": 4, "tierMax": "dr+1" } },
-      "texto": ["Uma cadeira voa, uma mesa vira, e de repente a guilda inteira está brigando — do jeito barulhento e quase carinhoso de Fairy Tail. {alvo} olha para {contractor} e estala os dedos."],
+      "alvo": {
+        "banco": {
+          "tierMin": 4,
+          "tierMax": "dr+1",
+          "grupo": "fairy-tail"
+        }
+      },
+      "texto": [
+        "Uma cadeira voa, uma mesa vira, e de repente a guilda inteira está brigando — do jeito barulhento e quase carinhoso de Fairy Tail. {alvo} olha para {contractor} e estala os dedos."
+      ],
       "escolhas": [
         {
           "texto": "Entrar na briga",
           "resultado": {
-            "texto": ["Na Fairy Tail, é assim que se faz amigos."],
+            "texto": [
+              "Na Fairy Tail, é assim que se faz amigos."
+            ],
             "efeitos": [
               {
                 "combate": {
-                  "inimigos": ["alvo"],
-                  "vitoria": { "texto": ["{alvo} ri, sentado no chão, e oferece a mão para um aperto."], "efeitos": [{ "afinidade": 18 }, { "xp": 6 }] },
-                  "derrota": { "texto": ["{alvo} vence, mas paga a bebida."], "efeitos": [{ "afinidade": 10 }] }
+                  "inimigos": [
+                    "alvo"
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "{alvo} ri, sentado no chão, e oferece a mão para um aperto."
+                    ],
+                    "efeitos": [
+                      {
+                        "afinidade": 18
+                      },
+                      {
+                        "xp": 6
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} vence, mas paga a bebida."
+                    ],
+                    "efeitos": [
+                      {
+                        "afinidade": 10
+                      }
+                    ]
+                  }
                 }
               }
             ]
@@ -60,41 +159,618 @@
         },
         {
           "texto": "Ficar no balcão e assistir",
-          "resultado": { "texto": ["Do balcão, a vista é ótima. {alvo} acha graça na calma de {contractor}."], "efeitos": [{ "afinidade": 5 }, { "curar": 10 }] }
+          "resultado": {
+            "texto": [
+              "Do balcão, a vista é ótima. {alvo} acha graça na calma de {contractor}."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 5
+              },
+              {
+                "curar": 10
+              }
+            ]
+          }
         }
       ]
     },
     {
       "id": "titania",
       "titulo": "Titania",
+      "lugar": "guilda",
+      "quando": {
+        "flag": {
+          "nome": "fairy-tail",
+          "min": 1
+        }
+      },
       "peso": 8,
       "intervalo": 4,
-      "alvo": { "nome": "Erza Scarlet", "obra": "Fairy Tail" },
-      "texto": ["{alvo} observa o grupo do outro lado do salão, de armadura, braços cruzados. Ela ouviu falar de {contractor} e quer ver com os próprios olhos."],
+      "alvo": {
+        "nome": "Erza Scarlet",
+        "obra": "Fairy Tail"
+      },
+      "texto": [
+        "{alvo} observa o grupo do outro lado do salão, de armadura, braços cruzados. Ouviu falar dos membros novos e quer ver com os próprios olhos."
+      ],
       "escolhas": [
         {
           "texto": "Pedir um treino",
-          "quando": { "tem": "talents/martial-talent" },
+          "quando": {
+            "tem": "talents/martial-talent"
+          },
           "dica": "Martial Talent: Erza respeita quem leva a luta a sério.",
-          "teste": { "tipo": "combate", "dificuldade": 7 },
-          "sucesso": { "texto": ["Espada contra espada até o fim da tarde. {alvo} sorri pela primeira vez: \"Você aprende rápido.\""], "efeitos": [{ "afinidade": 25 }, { "xp": 15 }] },
-          "falha": { "texto": ["{alvo} vence todas as vezes, mas não deixa de notar o progresso."], "efeitos": [{ "afinidade": 12 }, { "xp": 10 }, { "dano": 15 }] }
+          "teste": {
+            "tipo": "combate",
+            "dificuldade": 7
+          },
+          "sucesso": {
+            "texto": [
+              "Espada contra espada até o fim da tarde. {alvo} sorri pela primeira vez: \"Você aprende rápido.\""
+            ],
+            "efeitos": [
+              {
+                "afinidade": 25
+              },
+              {
+                "xp": 15
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} vence todas as vezes, mas não deixa de notar o progresso."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 12
+              },
+              {
+                "xp": 10
+              },
+              {
+                "dano": 15
+              }
+            ]
+          }
         },
         {
           "texto": "Oferecer um bolo de morango",
-          "resultado": { "texto": ["{alvo} hesita, cora e aceita. Há coisas que nem Titania recusa."], "efeitos": [{ "afinidade": 12 }] }
+          "resultado": {
+            "texto": [
+              "{alvo} hesita, cora e aceita. Há coisas que nem Titania recusa."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 12
+              }
+            ]
+          }
         },
         {
           "texto": "Desafiar para um duelo",
           "resultado": {
-            "texto": ["{alvo} troca de armadura sem dizer uma palavra."],
+            "texto": [
+              "{alvo} troca de armadura sem dizer uma palavra."
+            ],
             "efeitos": [
               {
                 "combate": {
-                  "inimigos": ["alvo"],
-                  "vitoria": { "texto": ["Pouca gente em Fiore pode dizer que venceu Titania. {alvo} aceita a derrota com respeito."], "efeitos": [{ "afinidade": 20 }, { "xp": 15 }] },
-                  "derrota": { "texto": ["{alvo} embainha a espada. \"Treine mais e volte.\""], "efeitos": [{ "afinidade": 5 }] }
+                  "inimigos": [
+                    "alvo"
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Pouca gente em Fiore pode dizer que venceu Titania. {alvo} aceita a derrota com respeito."
+                    ],
+                    "efeitos": [
+                      {
+                        "afinidade": 20
+                      },
+                      {
+                        "xp": 15
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} embainha a espada. \"Treine mais e volte.\""
+                    ],
+                    "efeitos": [
+                      {
+                        "afinidade": 5
+                      }
+                    ]
+                  }
                 }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "marca-da-guilda",
+      "titulo": "A marca da guilda",
+      "capitulo": true,
+      "lugar": "guilda",
+      "alvo": {
+        "nome": "Mirajane Strauss",
+        "obra": "Fairy Tail"
+      },
+      "texto": [
+        "No balcão da Fairy Tail, {alvo} sorri como se todo dia entrassem desconhecidos pedindo para fazer parte da guilda. Talvez entrem.",
+        "Em cima do balcão, um velhinho minúsculo de bigode observa o grupo sem dizer nada: o mestre Makarov."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pedir para entrar na guilda",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "Makarov ri, pula do balcão e diz que a guilda não pergunta de onde ninguém vem. {alvo} carimba a marca da Fairy Tail em cada um. A partir de hoje, vocês são da família."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "fairy-tail",
+                  "valor": 1
+                }
+              },
+              {
+                "afinidade": 10
+              },
+              {
+                "xp": 5
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Makarov pede que o grupo volte amanhã, \"depois de pensar se quer mesmo uma família tão barulhenta\". Não é um não."
+            ]
+          }
+        },
+        {
+          "texto": "Mostrar do que o grupo é capaz",
+          "resultado": {
+            "texto": [
+              "Uma demonstração no meio do salão. Metade da guilda assiste, a outra metade entra na briga por diversão."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "mestre-de-dojo"
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Makarov aplaude. \"Bem-vindos à Fairy Tail.\" {alvo} carimba a marca da guilda."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "fairy-tail",
+                          "valor": 1
+                        }
+                      },
+                      {
+                        "xp": 8
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "Ninguém ganha nada sendo derrubado. Mesmo assim, Makarov gostou da coragem: \"Voltem amanhã.\""
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "monte-hakobe",
+      "titulo": "Neve no verão",
+      "capitulo": true,
+      "lugar": "monte-hakobe",
+      "texto": [
+        "No Monte Hakobe, o vento corta a pele mesmo em pleno verão. O mago desaparecido deixou rastros até uma caverna, e da caverna vem o cheiro de bicho grande.",
+        "Vulcans: macacos enormes que tomam o corpo de quem derrotam."
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar na caverna e enfrentar os Vulcans",
+          "resultado": {
+            "texto": [
+              "Eles são muitos, e o último é o maior."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "fera-grande",
+                      "quantidade": 2
+                    },
+                    {
+                      "nome": "Vulcan alfa",
+                      "tier": "dr",
+                      "tags": [
+                        "mt",
+                        "pl"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "O último Vulcan cai e, num brilho, volta a ser um homem: o mago desaparecido, que tinha sido possuído. Ele agradece, tremendo de frio, e o grupo volta para Magnolia com o primeiro trabalho cumprido."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "fairy-tail",
+                          "valor": 2
+                        }
+                      },
+                      {
+                        "creditos": "dr*2"
+                      },
+                      {
+                        "xp": 10
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "A neve e os Vulcans vencem desta vez. Dá para voltar mais preparado."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir o rastro sem ser notado",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "Por trás da caverna, o grupo acha o mago preso no corpo de um Vulcan adormecido. Um golpe certeiro, um brilho, e ele está livre."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "fairy-tail",
+                  "valor": 2
+                }
+              },
+              {
+                "creditos": "dr*2"
+              },
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Uma pedra rola. Os Vulcans acordam."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "fera-grande",
+                      "quantidade": 2
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Sobrou só o caminho até o mago desaparecido."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "fairy-tail",
+                          "valor": 2
+                        }
+                      },
+                      {
+                        "creditos": "dr*2"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Atravessar a nevasca sem sentir o frio",
+          "quando": {
+            "tem": "defenses/environmental-defense"
+          },
+          "dica": "Environmental Defense: o frio extremo não incomoda.",
+          "resultado": {
+            "texto": [
+              "Enquanto qualquer mago de Fiore estaria tremendo, o séquito anda como num dia de primavera, acha o mago e o tira de lá antes que os Vulcans percebam."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "fairy-tail",
+                  "valor": 2
+                }
+              },
+              {
+                "creditos": "dr*2"
+              },
+              {
+                "xp": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lullaby",
+      "titulo": "Lullaby",
+      "capitulo": true,
+      "lugar": "estrada-de-fiore",
+      "texto": [
+        "A estação de Oshibana está tomada. Os magos de Eisenwald seguram o lugar, e no alto, um mago de foice e capa sorri para a multidão: Erigor, o Ceifador.",
+        "Na mão dele, uma flauta de três olhos. Lullaby — a magia de morte que mata quem ouve a melodia."
+      ],
+      "escolhas": [
+        {
+          "texto": "Invadir a estação e tomar a flauta",
+          "resultado": {
+            "texto": [
+              "Os magos de Eisenwald partem para cima."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "capanga",
+                      "quantidade": 2
+                    },
+                    {
+                      "nome": "Erigor, o Ceifador",
+                      "tier": "dr",
+                      "tags": [
+                        "hz"
+                      ],
+                      "acoes": [
+                        "furia-elemental"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Erigor cai com a foice partida. A flauta rola pelo chão — e começa a crescer, virando um demônio de madeira do tamanho da estação."
+                    ],
+                    "seguir": "demonio-lullaby"
+                  },
+                  "derrota": {
+                    "texto": [
+                      "Eisenwald foge com a flauta. A trilha deles segue pela linha do trem; dá para alcançá-los."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Proteger os ouvidos de todos antes de lutar",
+          "quando": {
+            "tem": "defenses/fatality-defense"
+          },
+          "dica": "Fatality Defense: a melodia de morte não mata o séquito.",
+          "resultado": {
+            "texto": [
+              "Erigor toca. Na estação, todos caem de joelhos — menos o séquito, que segue andando através da melodia. Erigor larga a flauta, apavorado, e foge."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              }
+            ],
+            "seguir": "demonio-lullaby"
+          }
+        }
+      ]
+    },
+    {
+      "id": "demonio-lullaby",
+      "titulo": "O demônio da flauta",
+      "encadeada": true,
+      "lugar": "estrada-de-fiore",
+      "texto": [
+        "Lullaby desperta inteiro: um demônio de madeira de olhos vazios, que só quer uma coisa — devorar almas com a própria canção."
+      ],
+      "escolhas": [
+        {
+          "texto": "Destruir o demônio",
+          "resultado": {
+            "texto": [
+              "A canção começa."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "nome": "Lullaby",
+                      "tier": "dr+1",
+                      "tags": [
+                        "id",
+                        "dr"
+                      ]
+                    }
+                  ],
+                  "podeFugir": false,
+                  "vitoria": {
+                    "texto": [
+                      "O demônio racha e desmorona em lascas. Os magos do conselho chegam tarde, como sempre, e a guilda vai passar uma semana comemorando."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "fairy-tail",
+                          "valor": 3
+                        }
+                      },
+                      {
+                        "creditos": "dr*4"
+                      },
+                      {
+                        "xp": 15
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O demônio derruba o grupo, mas a canção é interrompida. Ele volta a ser só uma flauta, pronta para ser tocada de novo. Isso não acabou."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "phantom-lord",
+      "titulo": "Phantom Lord",
+      "capitulo": true,
+      "lugar": "magnolia",
+      "alvo": {
+        "nome": "Juvia Lockser",
+        "obra": "Fairy Tail"
+      },
+      "texto": [
+        "O prédio da Fairy Tail amanheceu atravessado por barras de ferro, e o símbolo da Phantom Lord pintado na parede. Agora começou a chover em Magnolia — uma chuva que não para.",
+        "No meio dela, de guarda-chuva, {alvo}, uma das Element 4 da Phantom Lord."
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar {alvo}",
+          "resultado": {
+            "texto": [
+              "A chuva vira água viva em volta dela."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-elemental"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "A chuva para pela primeira vez em dias. {alvo} olha o céu azul como se fosse a primeira vez. A Phantom Lord perdeu a vantagem, e a guilda contra-ataca até a vitória."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "fairy-tail",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "afinidade": 20
+                      },
+                      {
+                        "creditos": "dr*4"
+                      },
+                      {
+                        "xp": 15
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo}, e a chuva para no mesmo instante. Ela olha o sol, depois {contractor}, e sorri pela primeira vez. A Phantom Lord perde uma das Element 4, e a guerra acaba logo depois."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "fairy-tail",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "xp": 15
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} vence, e a chuva continua. A guerra entre as guildas não acabou."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Mostrar a {alvo} que o sol pode voltar",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 6
+          },
+          "sucesso": {
+            "texto": [
+              "Palavras simples, ditas na chuva, sem medo. {alvo} baixa o guarda-chuva, e a chuva para. Sem a Element 4, a Phantom Lord recua, e a guilda vence a guerra."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "fairy-tail",
+                  "valor": 4
+                }
+              },
+              {
+                "afinidade": 35
+              },
+              {
+                "creditos": "dr*3"
+              },
+              {
+                "xp": 12
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A chuva engrossa. {alvo} vai embora sem responder."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 5
               }
             ]
           }

@@ -38,16 +38,23 @@ export function pessoasDaBuild(build, dados) {
   let tags = [];
   if (daOrigem && daOrigem.tier) tier = tierComoNumero(daOrigem.tier);
   else if (build.tierContractor) tier = tierComoNumero(build.tierContractor);
+  let obraDoCorpo = '';
   if (daOrigem) {
     const b = acharNoBanco(dados, daOrigem.nome, build.mundo);
-    if (b) tags = b.tags;
+    if (b) {
+      tags = b.tags;
+      obraDoCorpo = b.obra;
+    }
+    // Substitute é sempre alguém do mundo de partida.
+    if (origemId === 'origens/substitute' && !obraDoCorpo) obraDoCorpo = build.mundo;
   }
   const nomeContractor = String(build.contractor || '').trim() || 'Contractor';
   out.push({
     chave: 'contractor',
     nome: nomeContractor,
-    obra: daOrigem ? build.mundo : '',
+    obra: '',
     corpo: daOrigem ? daOrigem.nome : '',
+    obraDoCorpo,
     tier,
     papel: 'contractor',
     ehContractor: true,

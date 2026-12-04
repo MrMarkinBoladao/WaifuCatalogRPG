@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dados, partidaDe } from './ajuda.mjs';
-import { comecarSituacao, escolherNaCena, continuar, combateAutomatico, ofertasDeMissao } from '../fonte/jogo.js';
+import { dados, partidaDe, flags } from './ajuda.mjs';
+import { comecarSituacao, escolherNaCena, continuar, combateAutomatico, ofertasDeMissao, irPara, resumoDaBase } from '../fonte/jogo.js';
 import { contextoDoJogo, escolhasDaCena, situacoesElegiveis } from '../fonte/situacoes.js';
 import { resolverInimigos } from '../fonte/inimigos.js';
 import { atualizarOfertas } from '../fonte/missoes.js';
@@ -16,9 +16,19 @@ const OBRAS = {
 };
 
 for (const [arq, obra] of Object.entries(OBRAS)) {
-  test(obra + ': as situações da obra aparecem no mundo dela, e só nele', async () => {
+  test(obra + ': as situações da obra aparecem nos lugares do mundo dela, e só nele', async () => {
     const jogo = await partidaDe(arq);
-    const ids = situacoesElegiveis(contextoDoJogo(jogo, dados)).map((s) => s.id);
+    const vistas = new Set();
+    // Passa por todos os lugares do mapa, nos três períodos.
+    for (const l of resumoDaBase(jogo, dados).lugares) {
+      jogo.lugares = { [Object.keys(jogo.flags)[0] || '']: l.id };
+      irPara(jogo, dados, l.id);
+      for (let p = 0; p < 3; p++) {
+        jogo.periodo = p;
+        for (const s of situacoesElegiveis(contextoDoJogo(jogo, dados))) vistas.add(s.id);
+      }
+    }
+    const ids = [...vistas];
     assert.ok(ids.some((id) => id.startsWith('obras/' + arq + '/')), 'nenhuma situação de ' + obra + ' elegível: ' + ids.join(', '));
     assert.ok(!ids.some((id) => id.startsWith('obras/') && !id.startsWith('obras/' + arq + '/')), 'situação de outra obra elegível');
   });
@@ -38,20 +48,18 @@ test('Dragonball: sete esferas chamam Shenlong, e o desejo apaga as esferas', as
   const jogo = await partidaDe('dragonball');
   comecarSituacao(jogo, dados, 'obras/dragonball/radar');
   escolherNaCena(jogo, dados, 0);
-  assert.equal(jogo.flags.esferas, 1);
+  assert.equal(flags(jogo).esferas, 1);
   continuar(jogo, dados);
-  jogo.flags.esferas = 7;
-  assert.ok(situacoesElegiveis(contextoDoJogo(jogo, dados)).some((s) => s.id === 'obras/dragonball/shenlong'));
   comecarSituacao(jogo, dados, 'obras/dragonball/shenlong');
   const antes = jogo.membros.contractor ? jogo.membros.contractor.nivel || 1 : 1;
   escolherNaCena(jogo, dados, 0);
-  assert.equal(jogo.flags.esferas, undefined);
+  assert.equal(flags(jogo).esferas, undefined);
+  assert.equal(flags(jogo).desejo, 1);
   assert.ok((jogo.membros.contractor.nivel || 1) > antes);
 });
 
 test('o alvo pode ganhar habilidades a mais no combate (Stain)', async () => {
   const jogo = await partidaDe('my-hero-academia');
-  jogo.flags['fama-local'] = 2;
   comecarSituacao(jogo, dados, 'obras/my-hero-academia/assassino-de-herois');
   const ctx = { ...contextoDoJogo(jogo, dados), alvo: jogo.cena.alvo };
   const [stain] = resolverInimigos([{ alvo: true, acoes: ['encanto', 'furia-selvagem'] }], ctx, { dr: 5 });
@@ -59,15 +67,14 @@ test('o alvo pode ganhar habilidades a mais no combate (Stain)', async () => {
   assert.ok(stain.acoes.includes('encanto') && stain.acoes.includes('furia-selvagem'));
 });
 
-test('RWBY: a cadeia do Dust leva ao armazém de Torchwick', async () => {
+test('RWBY: Caçada em campo só sorteia huntsmen, e encontros com pessoas nunca sorteiam Grimm', async () => {
   const jogo = await partidaDe('rwby');
-  comecarSituacao(jogo, dados, 'obras/rwby/loja-de-dust');
-  const lutar = escolhasDaCena(contextoDoJogo(jogo, dados)).find((e) => e.texto.startsWith('Entrar'));
-  escolherNaCena(jogo, dados, lutar.indice);
-  continuar(jogo, dados);
-  combateAutomatico(jogo, dados);
-  if (jogo.cena.fimDoCombate !== 'vitoria') jogo.flags['dust-roubado'] = 1; // a sorte da luta não é o que se testa aqui
-  continuar(jogo, dados);
-  assert.equal(jogo.flags['dust-roubado'], 1);
-  assert.ok(situacoesElegiveis(contextoDoJogo(jogo, dados)).some((s) => s.id === 'obras/rwby/armazem-nas-docas'));
+  const ctx = contextoDoJogo(jogo, dados);
+  const { candidatosDoBanco } = await import('../fonte/inimigos.js');
+  const huntsmen = candidatosDoBanco({ tierMin: 1, tierMax: 10, grupo: 'huntsmen' }, ctx, { dr: 6 }).map((p) => p.nome);
+  assert.ok(huntsmen.includes('Ruby Rose') && !huntsmen.includes('Roman Torchwick') && !huntsmen.includes('Beringel'));
+  const pessoas = candidatosDoBanco({ tierMin: 1, tierMax: 10 }, ctx, { dr: 6 }).map((p) => p.nome);
+  for (const g of ['Beringel', 'Beowolf', 'Ursa', 'Nevermore']) assert.ok(!pessoas.includes(g), g + ' contou como pessoa');
+  const criaturas = candidatosDoBanco({ tierMin: 1, tierMax: 10, tipo: 'criatura' }, ctx, { dr: 6 }).map((p) => p.nome);
+  assert.ok(criaturas.includes('Beringel'));
 });

@@ -1,0 +1,132 @@
+# Mundos: mapa, personagens e campanha
+
+Cada obra com conteúdo próprio tem um arquivo em `dados/mundos/<id>.json`. Ele diz **onde** as coisas acontecem (os lugares), **quem** do banco é pessoa ou criatura e a que grupo pertence, como os inimigos genéricos se chamam ali, e qual é a **linha da história** (a campanha). Mundos sem arquivo usam `dados/mundos/generico.json` (cidade, estrada, ermos).
+
+O arquivo de situações da mesma obra tem o mesmo nome: `dados/situacoes/obras/<id>.json` usa o mapa `dados/mundos/<id>.json`. É assim que o validador confere os lugares e os grupos citados.
+
+```json
+{
+  "_sobre": "Para que serve este mapa, e de que época da obra.",
+  "id": "touhou",
+  "obra": "Touhou",
+  "condicao": "opcional: só vale quando a condição do mundo contém este texto",
+  "lugares": [ … ],
+  "personagens": { … },
+  "inimigos": { … },
+  "campanhas": [ … ]
+}
+```
+
+- `obra`: o nome do mundo na lista oficial (ou da obra no banco). O mapa vale para todas as condições desse mundo, a menos que traga `condicao` (para eras diferentes, como "Boruto" ou "Post-Fall of Beacon", crie outro arquivo com `condicao`).
+
+---
+
+## Lugares
+
+```json
+{ "id": "vila-humana", "nome": "Vila Humana", "descricao": "Uma frase que situa quem chega.", "tags": ["povoado", "mercado", "seguro"], "inicio": true, "calmo": "Texto de quando nada acontece {periodo}." }
+```
+
+- `inicio`: onde o grupo chega ao mundo (um por mapa; sem nenhum, vale o primeiro).
+- `calmo` (opcional): o texto de "Sem novidades", quando nenhuma situação serve ali.
+- Ir de um lugar a outro gasta um período do dia.
+
+### Tags de lugar
+
+As situações gerais escolhem onde podem acontecer pelas tags do lugar. Use só estas (o validador recusa outras):
+
+| Tag | O lugar tem… |
+|---|---|
+| `cidade` | ruas, comércio, gente desconhecida, autoridade por perto |
+| `povoado` | uma vila pequena, onde todo mundo se conhece |
+| `mercado` | feira, lojas, gente vendendo e comprando |
+| `taverna` | bar, estalagem, lugar de ouvir conversa |
+| `lei` | polícia, guarda, autoridade que pede documentos |
+| `tecnologia` | máquinas modernas (para cenas de conserto, sabotagem, eletricidade) |
+| `seguro` | proteção: nada de emboscada, monstro ou assalto aqui |
+| `estrada` | caminho entre lugares |
+| `ermo` | longe de qualquer ajuda |
+| `floresta`, `montanha`, `agua`, `ruinas`, `subterraneo` | o terreno |
+| `ceu-aberto` | o céu em cima (tempestade, voo, sol) |
+| `academia`, `treino`, `guilda`, `templo` | instituições |
+| `sobrenatural` | magia, espíritos, energia no ar |
+| `grimm` | (RWBY) território dos Grimm |
+
+Precisa de uma tag nova? Acrescente aqui, em `TAGS_DE_LUGAR` (`ferramentas/validar.mjs`) e nos lugares que a têm.
+
+---
+
+## Personagens
+
+O banco não diz quem é pessoa e quem é bicho, nem quem é herói ou vilão. O mapa diz:
+
+```json
+"personagens": {
+  "criaturas": ["Beowolf", "Ursa", "Nevermore"],
+  "subsDeCriaturas": ["Biju"],
+  "padroesDeCriaturas": ["Shenron"],
+  "foraDosEncontros": ["Salem", "Summer Rose"],
+  "subsForaDosEncontros": ["Boruto"],
+  "grupos": { "huntsmen": ["Ruby Rose", "Weiss Schnee"], "viloes": ["Roman Torchwick"] }
+}
+```
+
+- **Criaturas** (por nome, por sub-grupo do banco ou por trecho do nome) nunca são sorteadas quando a cena pede uma pessoa. Situação que quer um bicho pede `"tipo": "criatura"` no alvo.
+- **Fora dos encontros**: quem não pode cruzar o caminho do grupo nesta época (mortos no começo do cânone, deuses, versões de outras eras, crianças pequenas). Continua comprável na loja.
+- **Grupos**: papéis do mundo. Uma cena que supõe um papel (uma Huntress limpando a arma depois de caçar Grimm) pede `"grupo": "huntsmen"` no alvo, e só sorteia quem é do grupo. Onde o banco já traz o papel no sub-grupo (My Hero Academia tem "Pro Heroes", "Villains"), use `"sub"`.
+
+**Regra:** toda cena com alvo sorteado do banco supõe alguma coisa sobre quem aparece. Se supõe um papel, use `grupo` ou `sub`; se supõe uma pessoa, o padrão já garante.
+
+---
+
+## Inimigos locais
+
+Os inimigos genéricos (`dados/inimigos.json`) ganham nome e jeito do mundo:
+
+```json
+"inimigos": { "soldado": { "nome": "Youkai", "tags": ["mt"] }, "guarda": { "nome": "Policial de Vale" } }
+```
+
+A emboscada genérica em Gensokyo traz youkai, em Vale traz o White Fang, em Axel traz goblins. A chave tem de existir em `inimigos.json`.
+
+---
+
+## Campanha
+
+A linha da história do mundo, em capítulos, seguindo os arcos da obra. A pessoa avança quando escolhe **Seguir a história** no lugar do capítulo; entre um capítulo e outro, vive o mundo pelo mapa.
+
+```json
+"campanhas": [
+  {
+    "id": "nevoa-escarlate",
+    "titulo": "O Incidente da Névoa Escarlate",
+    "quando": { "condicaoDoMundo": "Classic" },
+    "capitulos": [
+      {
+        "titulo": "O portão",
+        "objetivo": "Passe pelo portão da Mansão Scarlet, e por quem o guarda.",
+        "lugar": "mansao-scarlet",
+        "periodo": "noite",
+        "situacoes": ["obras/touhou/portao"],
+        "concluido": { "flag": { "nome": "nevoa-escarlate", "min": 3 } }
+      }
+    ],
+    "fim": "O texto de quando a história termina."
+  }
+]
+```
+
+- `quando` (opcional): a campanha só vale se a condição for verdadeira (por exemplo, a era do mundo). A primeira que valer é a do mundo.
+- `lugar`: um id, uma lista de ids, ou `"qualquer"`. `periodo` (opcional): o capítulo só começa nesse período.
+- `situacoes`: as cenas que contam o capítulo; começa a primeira cuja condição vale. Marque essas situações com `"capitulo": true` para não serem sorteadas fora da história (uma situação pode servir aos dois, sem a marca, como o quadro de missões de Konoha).
+- `concluido`: a condição que fecha o capítulo, conferida ao fim de cada cena. Use uma flag da história do mundo com valores crescentes (1, 2, 3…), e faça **toda** saída de sucesso da cena marcar a flag. Saída de falha deixa o capítulo aberto, para tentar de novo.
+- Capítulos são conferidos em ordem: se uma cena fecha dois de uma vez, os dois avançam.
+- As flags são **do mundo**: a história de Gensokyo fica em Gensokyo quando o grupo viaja, e está lá quando ele volta.
+
+### Escrevendo uma campanha
+
+1. Siga os arcos do começo da obra, na ordem do cânone, e só com o que a obra estabelece.
+2. Cada capítulo num lugar que faça sentido, e o objetivo dizendo **onde** ir. A tela mostra o botão "Ir para…".
+3. Cada cena de capítulo com pelo menos duas saídas, e pelo menos uma que use a build (`quando: { tem: … }` com `dica`).
+4. Lute quando a obra luta, converse quando a obra conversa. Capturar quem importa para a história é sempre uma saída possível (ramo `captura`), e a história segue.
+5. Depois do fim, o mundo continua: escreva situações livres que lembrem o que aconteceu (parágrafos condicionais com a flag da campanha).

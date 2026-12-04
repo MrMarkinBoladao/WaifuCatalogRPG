@@ -1,49 +1,85 @@
 {
-  "_sobre": "Situações de Touhou Project, com uma cadeia curta sobre o Scarlet Mist Incident (flags: nevoa-escarlate de 1 a 4). Exemplo de como escrever por obra.",
+  "_sobre": "Gensokyo (Touhou). Os capítulos da campanha do Incidente da Névoa Escarlate (flag nevoa-escarlate, de 1 a 6; ver dados/mundos/touhou.json) e a vida em cada lugar do mapa.",
   "comum": { "quando": { "obra": "Touhou" } },
   "situacoes": [
     {
       "id": "nevoa-escarlate",
-      "titulo": "A névoa escarlate",
-      "unica": true,
-      "peso": 20,
+      "titulo": "A névoa vermelha",
+      "capitulo": true,
+      "lugar": "vila-humana",
       "texto": [
-        "Uma névoa vermelha cobre Gensokyo e esconde o sol. As plantas murcham, os humanos da vila não saem de casa e os youkai andam animados demais.",
-        "No céu, uma figura de vermelho e branco voa na direção do lago, com cara de quem vai resolver isso pessoalmente."
+        "Faz dias que uma névoa vermelha cobre Gensokyo. O sol não aparece, as plantas murcham, e os humanos da vila só saem de casa para o necessário.",
+        "No céu, uma figura de vermelho e branco passa voando na direção do lago, com cara de quem vai resolver isso pessoalmente."
       ],
       "escolhas": [
         {
-          "texto": "Seguir a figura até o lago",
-          "resultado": { "texto": ["Do outro lado do lago, uma mansão inteira pintada de vermelho. A névoa sai de lá."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 1 } }, { "xp": 5 }] }
+          "texto": "Perguntar na vila de onde vem a névoa",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": { "texto": ["Todo mundo sabe e ninguém gosta de dizer: a névoa vem do outro lado do Lago da Névoa, de uma mansão pintada de vermelho."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 1 } }, { "xp": 5 }] },
+          "falha": { "texto": ["As portas ficam fechadas para forasteiros. Amanhã alguém há de falar."] }
         },
         {
-          "texto": "Perguntar na vila humana",
+          "texto": "Seguir a figura de vermelho e branco",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Ela voa rápido, mas o rumo é claro: o lago, e alguma coisa do outro lado dele."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 1 } }, { "xp": 5 }] },
+          "falha": { "texto": ["Ela some no vermelho do céu. Pelo menos o rumo era o do lago."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 1 } }] }
+        }
+      ]
+    },
+    {
+      "id": "lago",
+      "titulo": "O lago das fadas",
+      "capitulo": true,
+      "lugar": "lago-da-nevoa",
+      "alvo": { "nome": "Cirno", "obra": "Touhou" },
+      "texto": [
+        "A névoa do lago está tingida de vermelho. Fadas voam em bandos, mais agitadas do que nunca, e uma delas, de asas de gelo, se planta no meio do caminho.",
+        "\"Eu sou a mais forte daqui! Ninguém passa!\" É {alvo}."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o duelo de spell cards",
+          "resultado": {
+            "texto": ["O ar congela em volta dela."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "alvo": true }, { "inimigo": "capanga", "quantidade": 2 }],
+                  "vitoria": { "texto": ["{alvo} cai na água, emburrada, e jura que deixou vocês ganharem. A margem de lá fica livre."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 2 } }, { "afinidade": 10 }, { "xp": 8 }] },
+                  "captura": { "texto": ["O vínculo prende {alvo} no meio de uma pose de vitória. Ela demora a entender o que aconteceu, e decide que foi ideia dela."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 2 } }, { "xp": 8 }] },
+                  "derrota": { "texto": ["{alvo} comemora tanto que nem percebe o grupo recuando. Dá para tentar de novo."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Convencer {alvo} de que ela já venceu",
           "teste": { "tipo": "social", "dificuldade": 3 },
-          "sucesso": { "texto": ["Todo mundo sabe de onde vem a névoa: da mansão vermelha, a Scarlet Devil Mansion. Ninguém sabe por quê."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 1 } }, { "xp": 5 }] },
-          "falha": { "texto": ["As portas ficam fechadas. Amanhã alguém há de falar."] }
+          "sucesso": { "texto": ["Dois elogios bem colocados, e {alvo} sai voando para contar a todo mundo como é forte. O caminho fica livre."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 2 } }, { "afinidade": 15 }, { "xp": 5 }] },
+          "falha": { "texto": ["\"Você está me enrolando!\" Ela tem razão."], "efeitos": [{ "afinidade": -5 }] }
         }
       ]
     },
     {
       "id": "portao",
       "titulo": "O portão da mansão",
-      "peso": 18,
-      "intervalo": 1,
-      "quando": { "flag": { "nome": "nevoa-escarlate", "min": 1, "max": 1 } },
+      "capitulo": true,
+      "lugar": "mansao-scarlet",
       "alvo": { "nome": "Hong Meiling", "obra": "Touhou" },
-      "texto": ["Diante do portão da Scarlet Devil Mansion, {alvo} cochila em pé. Ou parece cochilar."],
+      "texto": ["Diante do portão da Mansão Scarlet, {alvo} cochila em pé. Ou parece cochilar."],
       "escolhas": [
         {
           "texto": "Passar sem acordar ninguém",
           "teste": { "tipo": "furtivo", "dificuldade": 6 },
-          "sucesso": { "texto": ["Um passo, outro, e o portão fica para trás. {alvo} ronca baixinho."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 2 } }, { "xp": 8 }], "seguir": "biblioteca" },
+          "sucesso": { "texto": ["Um passo, outro, e o portão fica para trás. {alvo} ronca baixinho."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 3 } }, { "xp": 8 }] },
           "falha": {
             "texto": ["{alvo} abre um olho só. \"Nem pensar.\""],
             "efeitos": [
               {
                 "combate": {
                   "inimigos": ["alvo"],
-                  "vitoria": { "texto": ["{alvo} cai sentada na grama, rindo. \"Tá bom, tá bom. Entra.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 2 } }, { "afinidade": 10 }] }
+                  "vitoria": { "texto": ["{alvo} cai sentada na grama, rindo. \"Tá bom, tá bom. Entra.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 3 } }, { "afinidade": 10 }] }
                 }
               }
             ]
@@ -57,7 +93,7 @@
               {
                 "combate": {
                   "inimigos": ["alvo"],
-                  "vitoria": { "texto": ["{alvo} reconhece a derrota com um sorriso e abre o portão."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 2 } }, { "afinidade": 15 }] }
+                  "vitoria": { "texto": ["{alvo} reconhece a derrota com um sorriso e abre o portão."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 3 } }, { "afinidade": 15 }] }
                 }
               }
             ]
@@ -66,7 +102,7 @@
         {
           "texto": "Conversar com a guardiã",
           "teste": { "tipo": "social", "dificuldade": 4 },
-          "sucesso": { "texto": ["Meia hora falando de artes marciais e chá. {alvo} \"não vê\" o grupo entrar."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 2 } }, { "afinidade": 20 }] },
+          "sucesso": { "texto": ["Meia hora falando de artes marciais e chá. {alvo} \"não vê\" o grupo entrar."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 3 } }, { "afinidade": 20 }] },
           "falha": { "texto": ["{alvo} gosta da conversa, mas o portão continua fechado."], "efeitos": [{ "afinidade": 8 }] }
         }
       ]
@@ -74,16 +110,15 @@
     {
       "id": "biblioteca",
       "titulo": "A grande biblioteca",
-      "peso": 18,
-      "intervalo": 1,
-      "quando": { "flag": { "nome": "nevoa-escarlate", "min": 2, "max": 2 } },
+      "capitulo": true,
+      "lugar": "mansao-scarlet",
       "alvo": { "nome": "Patchouli Knowledge", "obra": "Touhou" },
       "texto": ["Estantes até onde a vista alcança. Entre pilhas de livros, {alvo} levanta os olhos de um grimório sem disfarçar o incômodo."],
       "escolhas": [
         {
           "texto": "Perguntar sobre a névoa",
           "teste": { "tipo": "mental", "dificuldade": 5 },
-          "sucesso": { "texto": ["Uma discussão sobre teoria mágica que dura horas. No fim, {alvo} conta: a névoa é da dona da casa, que não gosta do sol."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 3 } }, { "afinidade": 20 }, { "xp": 10 }] },
+          "sucesso": { "texto": ["Uma discussão sobre teoria mágica que dura horas. No fim, {alvo} conta: a névoa é da dona da casa, que não suporta o sol, e aponta a saída para os corredores."], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 4 } }, { "afinidade": 20 }, { "xp": 10 }] },
           "falha": { "texto": ["{alvo} acha as perguntas tolas e volta a ler."], "efeitos": [{ "afinidade": -5 }] }
         },
         {
@@ -94,7 +129,7 @@
               {
                 "combate": {
                   "inimigos": ["alvo"],
-                  "vitoria": { "texto": ["{alvo} tosse, guarda o grimório e aponta a escada. \"Lá em cima. Vão logo.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 3 } }, { "afinidade": 5 }] }
+                  "vitoria": { "texto": ["{alvo} tosse, guarda o grimório e aponta uma porta. \"Por ali. Vão logo.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 4 } }, { "afinidade": 5 }] }
                 }
               }
             ]
@@ -103,11 +138,51 @@
       ]
     },
     {
+      "id": "corredores",
+      "titulo": "Corredores sem fim",
+      "capitulo": true,
+      "lugar": "mansao-scarlet",
+      "alvo": { "nome": "Izayoi Sakuya", "obra": "Touhou" },
+      "texto": [
+        "Os corredores da mansão são maiores por dentro do que por fora, e mudam de lugar quando ninguém está olhando.",
+        "Num piscar de olhos, uma empregada de cabelos prateados está diante do grupo, com facas entre os dedos. Ninguém a viu chegar. {alvo} faz uma reverência perfeita. \"A senhora não recebe visitas sem hora marcada.\""
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar para passar",
+          "resultado": {
+            "texto": ["O tempo para. Quando volta, há facas no ar por todo lado."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "alvo": true, "acoes": ["parar-o-tempo"] }],
+                  "vitoria": { "texto": ["{alvo} recolhe as facas, ajeita o avental e abre a última porta. \"A senhora vai recebê-los à noite.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 5 } }, { "afinidade": 10 }, { "xp": 12 }] },
+                  "captura": { "texto": ["O vínculo alcança {alvo} entre um segundo e outro. Ela olha a marca com uma calma impecável. \"Vou precisar avisar a senhora.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 5 } }, { "xp": 12 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir uma audiência com educação",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["{alvo} avalia o grupo de cima a baixo e decide que a senhora vai achar graça. \"À noite, então.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 5 } }, { "afinidade": 15 }, { "xp": 8 }] },
+          "falha": { "texto": ["\"Não.\" O grupo pisca e está de volta ao portão."] }
+        },
+        {
+          "texto": "Não sair do lugar quando o tempo parar",
+          "quando": { "tem": "defenses/paradox-defense" },
+          "dica": "Paradox Defense: o tempo parado não pega o séquito.",
+          "resultado": { "texto": ["O tempo para — para todo mundo menos para o séquito. {alvo} arregala os olhos pela primeira vez em décadas. \"Interessante. A senhora vai querer conhecê-los.\""], "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 5 } }, { "afinidade": 25 }, { "xp": 12 }] }
+        }
+      ]
+    },
+    {
       "id": "sala-do-trono",
       "titulo": "A dona da mansão",
-      "peso": 18,
-      "intervalo": 1,
-      "quando": { "flag": { "nome": "nevoa-escarlate", "min": 3, "max": 3 } },
+      "capitulo": true,
+      "lugar": "mansao-scarlet",
+      "periodo": "noite",
       "alvo": { "nome": "Remilia Scarlet", "obra": "Touhou" },
       "texto": ["No alto da mansão, sob uma lua vermelha que não deveria estar ali, {alvo} espera sentada, como quem sabia que o grupo viria. \"Vieram reclamar da névoa?\""],
       "escolhas": [
@@ -118,12 +193,16 @@
             "efeitos": [
               {
                 "combate": {
-                  "inimigos": ["alvo"],
+                  "inimigos": [{ "alvo": true, "acoes": ["drenar", "azar"] }],
                   "vitoria": {
-                    "texto": ["A névoa se desfaz com a última spell card. {alvo} cruza os braços e admite a derrota com muita dignidade e algum mau humor. Gensokyo vê o sol de novo, e a Company paga a intervenção."],
-                    "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 4 } }, { "afinidade": 15 }, { "creditos": "dr*5" }, { "xp": 20 }]
+                    "texto": ["A névoa se desfaz com a última spell card. {alvo} cruza os braços e admite a derrota com muita dignidade e algum mau humor. A Company paga a intervenção."],
+                    "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 6 } }, { "afinidade": 15 }, { "creditos": "dr*5" }, { "xp": 20 }]
                   },
-                  "derrota": { "texto": ["{alvo} vence com elegância e manda o grupo para casa. Dá para voltar quando estiverem prontos."] }
+                  "captura": {
+                    "texto": ["O vínculo fecha sobre {alvo} no fim do duelo. Ela ri, sinceramente surpresa, e manda dissipar a névoa: \"Uma Scarlet não fica onde não se diverte.\""],
+                    "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 6 } }, { "xp": 20 }]
+                  },
+                  "derrota": { "texto": ["{alvo} vence com elegância e manda o grupo para casa. Dá para voltar em outra noite."] }
                 }
               }
             ]
@@ -133,18 +212,19 @@
           "texto": "Negociar",
           "teste": { "tipo": "social", "dificuldade": 6 },
           "sucesso": {
-            "texto": ["{contractor} propõe um meio-termo: a névoa some de dia, e {alvo} ganha um convidado interessante para o chá de vez em quando. Ela aceita, divertida."],
-            "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 4 } }, { "afinidade": 30 }, { "creditos": "dr*3" }, { "xp": 15 }]
+            "texto": ["{contractor} propõe um meio-termo: a névoa some, e {alvo} ganha um convidado interessante para o chá de vez em quando. Ela aceita, divertida."],
+            "efeitos": [{ "flag": { "nome": "nevoa-escarlate", "valor": 6 } }, { "afinidade": 30 }, { "creditos": "dr*3" }, { "xp": 15 }]
           },
           "falha": { "texto": ["{alvo} ouve tudo com paciência e diz não."], "efeitos": [{ "afinidade": 5 }] }
         },
-        { "texto": "Recuar por enquanto", "resultado": { "texto": ["Ninguém impede a saída. A névoa continua."] } }
+        { "texto": "Recuar por esta noite", "resultado": { "texto": ["Ninguém impede a saída. A névoa continua."] } }
       ]
     },
     {
       "id": "duelo-de-spell-cards",
       "titulo": "Duelo de spell cards",
       "peso": 10,
+      "lugar": { "semTags": ["seguro"] },
       "alvo": { "banco": { "tierMin": 4, "tierMax": "dr+1" } },
       "texto": ["{alvo} aparece no céu e aponta para o grupo. Em Gensokyo, isso é um convite: duelo de spell cards, bonito e sem mortes."],
       "escolhas": [
@@ -166,6 +246,115 @@
           }
         },
         { "texto": "Recusar educadamente", "resultado": { "texto": ["{alvo} faz um muxoxo e vai procurar outra pessoa para importunar."] } }
+      ]
+    },
+    {
+      "id": "caixa-de-doacoes",
+      "titulo": "A caixa de doações",
+      "intervalo": 3,
+      "lugar": "santuario-hakurei",
+      "alvo": { "nome": "Hakurei Reimu", "obra": "Touhou" },
+      "texto": [
+        "O Santuário Hakurei está vazio, como sempre. A caixa de doações também. {alvo} varre o pátio com cara de poucos amigos.",
+        { "quando": { "flag": { "nome": "nevoa-escarlate", "max": 5 } }, "texto": "\"Essa névoa está espantando os visitantes. Como se viessem muitos.\"" },
+        { "quando": { "flag": { "nome": "nevoa-escarlate", "min": 6 } }, "texto": "\"Ah, vocês. Os que resolveram a névoa antes de mim. Não pensem que eu vou agradecer.\"" }
+      ],
+      "escolhas": [
+        {
+          "texto": "Fazer uma doação",
+          "quando": { "creditos": { "min": 2 } },
+          "resultado": { "texto": ["O som de moedas caindo na caixa faz {alvo} parar de varrer. Pela primeira vez, ela sorri para o grupo."], "efeitos": [{ "creditos": -2 }, { "afinidade": 20 }] }
+        },
+        {
+          "texto": "Ajudar a varrer o pátio",
+          "resultado": { "texto": ["Uma tarde de trabalho e chá ralo. {alvo} reclama de tudo, mas oferece um biscoito no fim."], "efeitos": [{ "afinidade": 10 }, { "curar": 15 }] }
+        },
+        {
+          "texto": "Perguntar como se resolve um incidente",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["\"Você acha a pessoa mais suspeita e bate nela até ela parar.\" É a filosofia de {alvo}, e funciona."], "efeitos": [{ "afinidade": 12 }, { "xp": 4 }] },
+          "falha": { "texto": ["{alvo} manda o grupo parar de atrapalhar e ir embora."] }
+        }
+      ]
+    },
+    {
+      "id": "cogumelos",
+      "titulo": "Cogumelos que brilham",
+      "intervalo": 2,
+      "lugar": "floresta-da-magia",
+      "texto": ["Entre as árvores retorcidas, cogumelos que brilham azul. Alguém andou colhendo por aqui: há pegadas de botas e uma vassoura apoiada num tronco."],
+      "escolhas": [
+        {
+          "texto": "Colher alguns cogumelos",
+          "teste": { "tipo": "mistico", "dificuldade": "dr - 2" },
+          "sucesso": { "texto": ["Os cogumelos certos, colhidos do jeito certo. Um chá deles devolve o fôlego ao grupo inteiro."], "efeitos": [{ "curar": 40 }, { "xp": 4 }] },
+          "falha": { "texto": ["Os esporos sobem. O grupo passa uma hora vendo cores que não existem."], "efeitos": [{ "dano": 10 }] }
+        },
+        {
+          "texto": "Esperar a dona da vassoura",
+          "resultado": { "texto": ["Ela não demora."], "seguir": "marisa" }
+        },
+        { "texto": "Sair antes de ficar tonto", "resultado": { "texto": ["O ar da floresta não é para humanos."] } }
+      ]
+    },
+    {
+      "id": "marisa",
+      "titulo": "A bruxa comum",
+      "encadeada": true,
+      "lugar": "floresta-da-magia",
+      "alvo": { "nome": "Kirisame Marisa", "obra": "Touhou" },
+      "texto": ["{alvo} desce do nada, pega a vassoura e olha o grupo de cima a baixo. \"Vocês não são daqui. Isso é interessante, ze.\""],
+      "escolhas": [
+        {
+          "texto": "Trocar histórias de magia",
+          "teste": { "tipo": "mistico", "dificuldade": 5 },
+          "sucesso": { "texto": ["{alvo} anota tudo num caderno surrado e jura que vai \"pegar emprestado\" uma ideia ou duas."], "efeitos": [{ "afinidade": 20 }, { "xp": 8 }] },
+          "falha": { "texto": ["{alvo} ri da teoria do grupo. Com carinho, mas ri."], "efeitos": [{ "afinidade": 8 }] }
+        },
+        {
+          "texto": "Aceitar um duelo amistoso",
+          "resultado": {
+            "texto": ["\"Master Spark!\" grita {alvo}, e a floresta se ilumina."],
+            "efeitos": [{ "combate": { "inimigos": ["alvo"], "vitoria": { "texto": ["{alvo} limpa a fuligem do chapéu e ri. \"Da próxima, eu ganho.\""], "efeitos": [{ "afinidade": 15 }] } } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "perdidos",
+      "titulo": "Perdidos no bambuzal",
+      "intervalo": 2,
+      "lugar": "bambuzal",
+      "texto": ["Depois de uma hora de caminhada, o grupo passa pelo mesmo bambu torto pela terceira vez."],
+      "escolhas": [
+        {
+          "texto": "Achar a saída",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Marcas nos troncos, o sol entre as folhas, e a saída aparece. No caminho, uma clínica escondida que ninguém na vila acredita existir."], "efeitos": [{ "xp": 10 }, { "flag": { "nome": "eientei", "valor": 1 } }] },
+          "falha": { "texto": ["A noite chega antes da saída."], "efeitos": [{ "tempo": 1 }, { "dano": 10 }] }
+        },
+        { "texto": "Gritar por ajuda", "resultado": { "texto": ["Uma garota de cabelos brancos, cheirando a fumaça, aparece e leva o grupo para fora sem dizer uma palavra."], "efeitos": [{ "xp": 3 }] } }
+      ]
+    },
+    {
+      "id": "historiadora",
+      "titulo": "A casa dos Hieda",
+      "intervalo": 5,
+      "lugar": "vila-humana",
+      "periodo": ["manha", "tarde"],
+      "alvo": { "nome": "Hieda no Akyuu", "obra": "Touhou" },
+      "texto": [
+        "Na casa dos Hieda, {alvo} registra tudo o que acontece em Gensokyo: cada youkai, cada incidente, cada forasteiro.",
+        { "quando": { "flag": { "nome": "nevoa-escarlate", "min": 6 } }, "texto": "\"Vocês estão no capítulo novo do meu livro\", diz, mostrando uma página sobre a névoa vermelha. O nome do grupo está lá." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Contar a própria história",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": { "texto": ["{alvo} escreve sem parar, faz perguntas precisas e, no fim, conta em troca o que sabe dos youkai da região."], "efeitos": [{ "afinidade": 18 }, { "flag": { "nome": "informado", "somar": 1 } }] },
+          "falha": { "texto": ["{alvo} anota pouco. Talvez a história precise de um final melhor."] }
+        },
+        { "texto": "Ler os registros dela", "resultado": { "texto": ["Páginas sobre youkai perigosos, com conselhos práticos. Leitura útil."], "efeitos": [{ "xp": 6 }] } }
       ]
     }
   ]

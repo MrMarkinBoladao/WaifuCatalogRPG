@@ -1,0 +1,10 @@
+{
+  "_sobre": "Mapa usado nos mundos que ainda não têm arquivo próprio. Três lugares que existem em quase qualquer obra.",
+  "id": "generico",
+  "generico": true,
+  "lugares": [
+    { "id": "cidade", "nome": "A cidade mais próxima", "descricao": "Ruas, comércio, gente e alguma autoridade.", "tags": ["cidade", "mercado", "taverna", "lei", "seguro"], "inicio": true },
+    { "id": "estrada", "nome": "A estrada", "descricao": "O caminho entre um lugar e outro, onde quase tudo pode cruzar o seu.", "tags": ["estrada", "ceu-aberto"] },
+    { "id": "ermo", "nome": "Os ermos", "descricao": "Mata, morros e ruínas longe de qualquer ajuda.", "tags": ["ermo", "floresta", "montanha", "ruinas", "ceu-aberto"] }
+  ]
+}

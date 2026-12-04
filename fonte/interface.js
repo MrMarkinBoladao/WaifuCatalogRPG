@@ -1,8 +1,8 @@
 // A página: telas, botões e gravação automática. Toda regra mora nos módulos puros; aqui só se
 // desenha o estado e se chamam as funções de jogo.js.
 import {
-  lerBuild, novaPartida, resumoDaBase, explorar, escolherNaCena, continuar, acaoNoCombate, combateAutomatico,
-  descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
+  lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
+  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida,
 } from './jogo.js';
@@ -11,7 +11,7 @@ import { escolhasDaCena, contextoDoJogo } from './situacoes.js';
 import { acoesDoAtor, atorAtual, chanceDeCapturaDe, ESTADOS_DE_COMBATE } from './combate.js';
 import { descreverObjetivo } from './missoes.js';
 import { calcular } from '../vendor/builder/fonte/motor.js';
-import { VERSAO_JOGO, ATRIBUTOS, experienciaParaSubir, tierComoTexto, PROGRESSO_DO_PORTAL } from './regras.js';
+import { VERSAO_JOGO, ATRIBUTOS, experienciaParaSubir, tierComoTexto, PROGRESSO_DO_PORTAL, NOME_DO_PERIODO } from './regras.js';
 
 const ABAS = [
   { id: 'jogo', nome: 'Jogo', ico: '✦' },
@@ -102,7 +102,7 @@ export function iniciarInterface(doc, dados) {
     const b = resumoDaBase(ui.jogo, dados);
     el.topo.innerHTML =
       '<div class="topo-linha"><span class="marca">' + esc(b.contractor) + '</span><span class="creditos">' + b.creditos + ' créditos</span></div>' +
-      '<div class="topo-sub"><span>' + esc(b.local.mundo) + (b.local.condicao ? ' · ' + esc(b.local.condicao) : '') + '</span><span>DR ' + b.local.dr + '</span><span>Dia ' + b.dia + '</span></div>';
+      '<div class="topo-sub"><span>' + esc(b.lugar.nome) + '</span><span>' + esc(b.local.mundo) + ' · DR ' + b.local.dr + '</span><span>Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '</span></div>';
   }
 
   function desenharAbas() {
@@ -177,29 +177,58 @@ export function iniciarInterface(doc, dados) {
     return telaCena(c);
   }
 
+  function cartaoDaHistoria(h, b) {
+    if (!h) {
+      return b.mapaGenerico ? '<div class="cartao fino"><div class="apagado">Este mundo ainda não tem uma história própria no jogo. Explore livremente.</div></div>' : '';
+    }
+    if (h.concluida) {
+      return '<div class="cartao fino historia"><div class="rotulo-historia">' + esc(h.titulo) + ' · concluída</div>' + h.fim.map((p) => '<p class="sub">' + esc(p) + '</p>').join('') + '</div>';
+    }
+    let x = '<div class="cartao historia"><div class="rotulo-historia">' + esc(h.titulo) + ' · capítulo ' + h.numero + ' de ' + h.total + '</div>' +
+      '<h3>' + esc(h.capitulo) + '</h3>' + h.objetivo.map((p) => '<p>' + esc(p) + '</p>').join('');
+    if (h.podeSeguir) x += '<button class="principal largo" data-acao="seguir">Seguir a história</button>';
+    else if (h.aqui && h.periodoCerto) x += '<p class="apagado">Isso só acontece ' + (h.periodoCerto === 'noite' ? 'à noite' : 'de ' + esc(NOME_DO_PERIODO[h.periodoCerto])) + '. Explore ou espere a hora certa.</p>';
+    else if (!h.aqui && h.lugares.length) {
+      x += '<div class="pilha">' + h.lugares.map((l) => '<button class="largo" data-acao="ir" data-id="' + esc(l.id) + '">Ir para ' + esc(l.nome) + '</button>').join('') + '</div>';
+    } else if (!h.aqui) x += '<p class="apagado">Acontece em qualquer lugar aberto.</p>';
+    return x + '</div>';
+  }
+
   function telaBase() {
     const b = resumoDaBase(ui.jogo, dados);
-    let h = '';
-    if (ui.msgsBase.length) h += '<ul class="mudancas avisos-base">' + ui.msgsBase.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
-    h += '<div class="cartao"><h2>' + esc(b.local.mundo) + '</h2><p class="sub">' + (b.local.condicao ? esc(b.local.condicao) + ' · ' : '') + 'DR ' + b.local.dr + ' · dia ' + b.dia + ' · ' + b.acoesRestantes + ' de 3 explorações antes do anoitecer</p>';
-    if (b.divida) h += '<p class="erro">A build está com dívida: a Company não vende nada até o saldo voltar a zero.</p>';
-    h += '<div class="acoes-base"><button class="principal" data-acao="explorar">Explorar</button><button data-acao="descansar">Descansar</button></div>';
-    if (b.progressoPortal != null) h += '<p class="apagado" style="margin-top:10px">Exit Stage Left: ' + b.progressoPortal + '/' + PROGRESSO_DO_PORTAL + '</p><div class="barra xp"><i style="width:' + Math.round((b.progressoPortal / PROGRESSO_DO_PORTAL) * 100) + '%"></i></div>';
-    h += '</div>';
+    const h = resumoDaHistoria(ui.jogo, dados);
+    let x = '';
+    if (ui.msgsBase.length) x += '<ul class="mudancas avisos-base">' + ui.msgsBase.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
+    x += cartaoDaHistoria(h, b);
+    if (b.divida) x += '<p class="erro">A build está com dívida: a Company não vende nada até o saldo voltar a zero.</p>';
+    x += '<div class="cartao"><div class="rotulo-historia">Você está em</div><h2>' + esc(b.lugar.nome) + '</h2><p class="sub">' + esc(b.lugar.descricao) + '</p>' +
+      '<p class="apagado">Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '. Explorar e ir a outro lugar gastam um período; depois da noite vem um dia novo.</p>' +
+      '<div class="acoes-base"><button class="' + (h && h.podeSeguir ? '' : 'principal') + '" data-acao="explorar">Explorar ' + esc(b.lugar.nome) + '</button><button data-acao="descansar">Dormir até amanhã</button></div>';
+    if (b.progressoPortal != null) x += '<p class="apagado" style="margin-top:10px">Exit Stage Left: ' + b.progressoPortal + '/' + PROGRESSO_DO_PORTAL + '</p><div class="barra xp"><i style="width:' + Math.round((b.progressoPortal / PROGRESSO_DO_PORTAL) * 100) + '%"></i></div>';
+    x += '</div>';
     if (b.portal) {
-      h += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho' : 'Um portal se abriu') + '</h3><div class="pilha">' +
+      x += '<div class="cartao"><h3>' + (b.portal.motivo === 'missao' ? 'A Company abriu um caminho para outro mundo' : 'Um portal se abriu') + '</h3><div class="pilha">' +
         b.portal.opcoes.map((o, i) => '<button class="largo" data-acao="viajar" data-i="' + i + '">' + esc(o.mundo) + (o.condicao ? ' · ' + esc(o.condicao) : '') + ' <span class="chip">DR ' + o.dr + '</span>' + (o.visitado ? ' <span class="chip">já visitado</span>' : '') + '</button>').join('') +
         '<button class="largo" data-acao="ficar">Ficar em ' + esc(b.local.mundo) + '</button></div></div>';
     }
-    h += '<h3>Séquito</h3>';
-    for (const m of b.membros.filter((x) => x.ativo)) {
-      h += '<div class="cartao fino"><div class="linha entre"><span>' + esc(m.nome) + ' <span class="chip tier">T' + esc(tierComoTexto(m.tierNum)) + '</span> <span class="chip">nível ' + m.nivel + '</span></span><span class="apagado">' + m.pv + '/' + m.atributos.pvMax + ' PV</span></div>' + barraDeVida(m.pv, m.atributos.pvMax) + '</div>';
+    const outros = b.lugares.filter((l) => l.id !== b.lugar.id);
+    if (outros.length) {
+      const daHistoria = new Set(h && !h.concluida ? h.lugares.map((l) => l.id) : []);
+      x += '<h3>Outros lugares</h3><div class="pilha">';
+      for (const l of outros) {
+        x += '<button class="largo lugar" data-acao="ir" data-id="' + esc(l.id) + '"><span class="linha entre"><b>' + esc(l.nome) + '</b>' + (daHistoria.has(l.id) ? '<span class="chip rosa">história</span>' : '') + '</span><span class="apagado">' + esc(l.descricao) + '</span></button>';
+      }
+      x += '</div>';
+    }
+    x += '<h3>Séquito</h3>';
+    for (const m of b.membros.filter((y) => y.ativo)) {
+      x += '<div class="cartao fino"><div class="linha entre"><span>' + esc(m.nome) + ' <span class="chip tier">T' + esc(tierComoTexto(m.tierNum)) + '</span> <span class="chip">nível ' + m.nivel + '</span></span><span class="apagado">' + m.pv + '/' + m.atributos.pvMax + ' PV</span></div>' + barraDeVida(m.pv, m.atributos.pvMax) + '</div>';
     }
     if (b.missoesAtivas.length) {
-      h += '<h3>Missões em andamento</h3>';
-      for (const m of b.missoesAtivas) h += '<div class="cartao fino"><div class="linha entre"><b>' + esc(m.titulo) + '</b><span class="preco">' + m.recompensa + '</span></div><div class="apagado">' + m.objetivos.map((o) => esc(descreverObjetivo(o, ui.jogo))).join(' · ') + ' · até o dia ' + m.prazo + '</div></div>';
+      x += '<h3>Missões em andamento</h3>';
+      for (const m of b.missoesAtivas) x += '<div class="cartao fino"><div class="linha entre"><b>' + esc(m.titulo) + '</b><span class="preco">' + m.recompensa + '</span></div><div class="apagado">' + m.objetivos.map((o) => esc(descreverObjetivo(o, ui.jogo, m))).join(' · ') + ' · até o dia ' + m.prazo + '</div></div>';
     }
-    return h;
+    return x;
   }
 
   function cartaoDoAlvo(alvo) {
@@ -215,6 +244,7 @@ export function iniciarInterface(doc, dados) {
   function telaCena(c) {
     let h = '';
     if (c.avisos && c.avisos.length) h += '<ul class="mudancas avisos-base">' + c.avisos.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
+    if (c.capitulo) h += '<div class="rotulo-historia">Capítulo ' + c.capitulo + '</div>';
     h += '<div class="cena-titulo">' + esc(c.titulo) + '</div>';
     if (c.alvo) h += cartaoDoAlvo(c.alvo);
     if (c.fase === 'escolha') {
@@ -402,7 +432,7 @@ export function iniciarInterface(doc, dados) {
     for (const m of ativas) {
       h += '<div class="cartao"><div class="linha entre"><b>' + esc(m.titulo) + '</b><span class="preco">' + m.recompensa + '</span></div><div class="apagado">' + esc(m.escopo) + ' · ' + esc(m.categoria) + ' · ' + esc(m.local) + ' · até o dia ' + m.prazo + '</div>' +
         m.descricao.map((p) => '<p class="sub" style="margin-top:6px">' + esc(p) + '</p>').join('') +
-        '<ul>' + m.objetivos.map((o) => '<li>' + esc(descreverObjetivo(o, ui.jogo)) + '</li>').join('') + '</ul>' +
+        '<ul>' + m.objetivos.map((o) => '<li>' + esc(descreverObjetivo(o, ui.jogo, m)) + '</li>').join('') + '</ul>' +
         '<button class="pequeno perigo" data-acao="desistir" data-id="' + esc(m.id) + '">Desistir</button></div>';
     }
     h += '<h2>No app</h2>';
@@ -545,6 +575,15 @@ export function iniciarInterface(doc, dados) {
     explorar() {
       ui.msgsBase = [];
       explorar(ui.jogo, dados);
+      depoisDaAcao();
+    },
+    seguir() {
+      ui.msgsBase = [];
+      seguirHistoria(ui.jogo, dados);
+      depoisDaAcao();
+    },
+    ir(d) {
+      ui.msgsBase = irPara(ui.jogo, dados, d.id);
       depoisDaAcao();
     },
     descansar() {

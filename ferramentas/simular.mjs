@@ -8,6 +8,7 @@ import { carregarTudo, raiz } from './dados.mjs';
 import {
   lerBuild, novaPartida, explorar, escolherNaCena, continuar, acaoNoCombate, combateAutomatico, descansar,
   ofertasDeMissao, aceitarOferta, viajarPeloPortal, ficarNoMundo, exportarBuild, resumoDaBase,
+  resumoDaHistoria, seguirHistoria, irPara,
 } from '../fonte/jogo.js';
 import { escolhasDaCena, contextoDoJogo } from '../fonte/situacoes.js';
 import { acoesDoAtor, atorAtual } from '../fonte/combate.js';
@@ -26,7 +27,7 @@ export async function simularPartida(textoDaBuild, dados, { semente = 1, acoes =
   const { estado } = await lerBuild(textoDaBuild, dados);
   const jogo = novaPartida(estado, dados, { semente, agora: new Date('2026-12-01T12:00:00Z') });
   const escolhaSorte = novaSorte(semente * 7919 + 1);
-  const contagem = { situacoes: {}, combates: 0, capturas: 0, viagens: 0, missoes: 0 };
+  const contagem = { situacoes: {}, combates: 0, capturas: 0, viagens: 0, missoes: 0, capitulos: 0 };
   const erros = [];
   const log = (t) => verbose && console.log(t);
   for (let passo = 0; passo < acoes; passo++) {
@@ -52,6 +53,26 @@ export async function simularPartida(textoDaBuild, dados, { semente = 1, acoes =
         const ferido = base.membros.some((m) => m.ativo && m.pv < m.atributos.pvMax * 0.35);
         if (ferido && sortear(escolhaSorte) < 0.7) {
           descansar(jogo, dados);
+          continue;
+        }
+        // Metade das vezes, segue a história (indo até o lugar do capítulo, se precisar).
+        const h = resumoDaHistoria(jogo, dados);
+        if (h && !h.concluida && sortear(escolhaSorte) < 0.5) {
+          if (h.podeSeguir) {
+            const c = seguirHistoria(jogo, dados);
+            contagem.capitulos++;
+            if (c.id) contagem.situacoes[c.id] = (contagem.situacoes[c.id] || 0) + 1;
+            log('Dia ' + jogo.dia + ' — capítulo ' + h.numero + ': ' + c.titulo);
+            continue;
+          }
+          if (!h.aqui && h.lugares.length) {
+            irPara(jogo, dados, sortearDaLista(escolhaSorte, h.lugares).id);
+            continue;
+          }
+        }
+        // Às vezes, muda de lugar.
+        if (sortear(escolhaSorte) < 0.2 && base.lugares.length > 1) {
+          irPara(jogo, dados, sortearDaLista(escolhaSorte, base.lugares.filter((l) => l.id !== base.lugar.id)).id);
           continue;
         }
         const c = explorar(jogo, dados);
@@ -101,6 +122,12 @@ export async function simularPartida(textoDaBuild, dados, { semente = 1, acoes =
   return { jogo, erros, contagem };
 }
 
+function historiaTexto(jogo, dados) {
+  const partes = [];
+  for (const [mundo, c] of Object.entries(jogo.campanhas || {})) partes.push(mundo.split('|')[0] + ' ' + (c.concluida ? 'fim' : 'cap. ' + (c.capitulo + 1)));
+  return partes.length ? partes.join(', ') : '—';
+}
+
 if (process.argv[1] && process.argv[1].endsWith('simular.mjs')) {
   const dados = carregarTudo();
   const builds = arg('build', null) ? [arg('build')] : readdirSync(join(raiz, 'testes', 'builds')).filter((f) => f.endsWith('.txt')).map((f) => join('testes', 'builds', f));
@@ -121,6 +148,7 @@ if (process.argv[1] && process.argv[1].endsWith('simular.mjs')) {
         b + ' #' + (k + 1) + ': dia ' + jogo.dia + ', ' + r.local.mundo + ', créditos ' + r.creditos + ', séquito ' + r.membros.length +
         ', lutas ' + jogo.estatisticas.lutas + ' (' + jogo.estatisticas.vitorias + ' vitórias), capturas ' + jogo.estatisticas.capturas +
         ', missões ' + jogo.missoes.filter((m) => m.situacao === 'concluida').length + '/' + jogo.missoes.length + ', viagens ' + contagem.viagens +
+        ', história ' + historiaTexto(jogo, dados) +
         (erros.length ? ', ERROS ' + erros.length : '')
       );
       for (const e of erros.slice(0, 3)) console.log('  ERRO no passo ' + e.passo + ' (' + e.cena + '): ' + e.erro.split('\n').slice(0, 3).join(' | '));

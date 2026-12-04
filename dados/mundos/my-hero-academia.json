@@ -1,0 +1,70 @@
+{
+  "_sobre": "My Hero Academia no começo do cânone: Musutafu, os heróis profissionais e a lei que proíbe usar Quirk em público sem licença.",
+  "id": "my-hero-academia",
+  "obra": "My Hero Academia",
+  "lugares": [
+    { "id": "musutafu", "nome": "Musutafu", "descricao": "Uma cidade japonesa comum num mundo onde oitenta por cento das pessoas têm Quirks. A U.A. fica no alto do morro.", "tags": ["cidade", "mercado", "taverna", "lei", "tecnologia", "seguro"], "inicio": true },
+    { "id": "avenida", "nome": "Avenida central", "descricao": "Lojas, bancos, telões e trânsito — e, de vez em quando, um vilão de Quirk exagerado.", "tags": ["cidade", "lei", "tecnologia"] },
+    { "id": "praia", "nome": "Praia Dagobah", "descricao": "Uma praia municipal coberta de lixo e geladeiras velhas, que ninguém limpa há anos.", "tags": ["agua", "ceu-aberto", "ruinas"] },
+    { "id": "agencia", "nome": "Agência de heróis", "descricao": "Um escritório com o logotipo de um herói profissional na porta e telefones que não param de tocar.", "tags": ["lei", "tecnologia", "seguro"] },
+    { "id": "hosu", "nome": "Hosu", "descricao": "Uma cidade vizinha de becos estreitos, onde um assassino de heróis anda deixando vítimas.", "tags": ["cidade", "lei", "tecnologia"] }
+  ],
+  "personagens": {
+    "criaturas": ["Nomu (U.S.J)"],
+    "foraDosEncontros": ["Shimura Nana", "All-For-One", "Shigaraki Tomura (AFO)", "Eri", "Gigantomachia", "Cathleen Bate/Stars and Stripes", "Christopher Skyline/Captain Celebrity", "Ikoma Komari"]
+  },
+  "inimigos": {
+    "capanga": { "nome": "Capanga de vilão" },
+    "bandido": { "nome": "Vilão de rua" },
+    "soldado": { "nome": "Vilão" },
+    "veterano": { "nome": "Vilão experiente" },
+    "guarda": { "nome": "Policial" },
+    "fera": { "nome": "Vilão de Quirk animal", "tags": ["mt"] },
+    "fera-grande": { "nome": "Vilão de Quirk gigante", "tags": ["mt"] },
+    "monstro": { "nome": "Nomu" },
+    "feiticeiro": { "nome": "Vilão de Quirk mental", "tags": ["ps"] },
+    "assassino": { "nome": "Assassino de aluguel", "tags": ["id"] },
+    "automato": { "nome": "Robô de treino da U.A." },
+    "gigante": { "nome": "Vilão de Quirk gigante" },
+    "cultista": { "nome": "Membro da Liga dos Vilões", "tags": ["cr"] },
+    "mestre-de-dojo": { "nome": "Herói veterano" }
+  },
+  "campanhas": [
+    {
+      "id": "licenca",
+      "titulo": "Licença para heroísmo",
+      "capitulos": [
+        {
+          "titulo": "Vilão na avenida",
+          "objetivo": "Musutafu tem vilão todo dia. Vá à avenida central e faça alguma coisa quando o próximo aparecer.",
+          "lugar": "avenida",
+          "situacoes": ["obras/my-hero-academia/assalto-com-quirk"],
+          "concluido": { "flag": { "nome": "vigilante", "min": 1 } }
+        },
+        {
+          "titulo": "A polícia bate à porta",
+          "objetivo": "Intervir sem licença é crime. Alguém da polícia quer conversar, em Musutafu.",
+          "lugar": "musutafu",
+          "situacoes": ["obras/my-hero-academia/detetive"],
+          "concluido": { "flag": { "nome": "licenca-de-heroi", "min": 1 } }
+        },
+        {
+          "titulo": "Estágio",
+          "objetivo": "Com a licença provisória, uma agência de heróis aceita o grupo para um estágio.",
+          "lugar": "agencia",
+          "situacoes": ["obras/my-hero-academia/agencia"],
+          "concluido": { "flag": { "nome": "estagio", "min": 1 } }
+        },
+        {
+          "titulo": "Hosu",
+          "objetivo": "Um assassino de heróis anda por Hosu, e a agência mandou o grupo patrulhar. Ele só aparece à noite.",
+          "lugar": "hosu",
+          "periodo": "noite",
+          "situacoes": ["obras/my-hero-academia/assassino-de-herois"],
+          "concluido": { "flag": { "nome": "stain", "min": 1 } }
+        }
+      ],
+      "fim": "Stain sai de Hosu algemado ou convencido, e o nome do grupo aparece nos telões de Musutafu. Licença no bolso, agência na porta: heróis, de verdade."
+    }
+  ]
+}

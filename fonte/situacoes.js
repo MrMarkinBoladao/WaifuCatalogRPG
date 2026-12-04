@@ -14,10 +14,24 @@ import { candidatosDoAlvo, sortearAlvo, alvoDoRegistro } from './inimigos.js';
 import { lancarCreditos, registrarCaptura, estaNaBuild } from './escrita.js';
 import { receberMissao, registrarEvento } from './missoes.js';
 import { abrirPortal } from './viagem.js';
+import { mapaDoMundo, lugarAtual, periodoAtual, flagsDoMundo, lugarCombina, periodoCombina } from './mundo.js';
 
 export function contextoDoJogo(jogo, dados, alvo = null) {
   const r = resultadoDaBuild(jogo, dados);
-  return { jogo, dados, r, posse: r.posse, membros: membrosDaPartida(jogo, dados), local: localAtual(jogo.build), alvo };
+  const local = localAtual(jogo.build);
+  return {
+    jogo,
+    dados,
+    r,
+    posse: r.posse,
+    membros: membrosDaPartida(jogo, dados),
+    local,
+    mapa: mapaDoMundo(dados, local),
+    lugar: lugarAtual(jogo, dados),
+    periodo: periodoAtual(jogo),
+    flags: flagsDoMundo(jogo, local),
+    alvo,
+  };
 }
 
 export function anotar(jogo, texto) {
@@ -52,7 +66,9 @@ export function variaveisDeExpressao(ctx) {
 export function situacaoElegivel(sit, ctx) {
   const jogo = ctx.jogo;
   if (sit.unica && jogo.unicas[sit.id]) return false;
-  if (sit.encadeada) return false; // só aparece por `seguir`
+  if (sit.encadeada || sit.capitulo) return false; // só por `seguir` ou pela campanha
+  if (!lugarCombina(sit.lugar, ctx.lugar)) return false;
+  if (!periodoCombina(sit.periodo, ctx.periodo)) return false;
   const ultima = jogo.vistas[sit.id];
   const intervalo = sit.intervalo != null ? sit.intervalo : 2;
   if (ultima != null && jogo.dia - ultima < intervalo) return false;
@@ -64,7 +80,7 @@ export function situacaoElegivel(sit, ctx) {
 
 // Companions ativas que servem para o campo `companion` da situação.
 function companionsDaCena(filtro, ctx) {
-  return ctx.membros.filter((m) => !m.ehContractor && m.ativo && pessoaCombina(m, filtro || {}));
+  return ctx.membros.filter((m) => !m.ehContractor && m.ativo && pessoaCombina(m, filtro || {}, ctx));
 }
 
 export function pesoDaSituacao(sit, ctx, g) {
@@ -112,8 +128,10 @@ export function iniciarSituacao(ctx, sit, alvoFixo = null) {
     alvo,
     companion,
     fase: 'escolha',
-    paragrafos: paragrafos(sit.texto, vars),
+    paragrafos: paragrafos(sit.texto, vars, c),
   };
+  const evs = registrarEvento(jogo, { tipo: 'situacao', id: sit.id, local: ctx.local.mundo });
+  jogo.cena.avisos = mensagensDeEventos(ctx, evs);
   return jogo.cena;
 }
 
@@ -182,9 +200,9 @@ export function escolhasDaCena(ctx) {
   const out = [];
   sit.escolhas.forEach((e, indice) => {
     if (!avaliarCondicao(e.quando, c)) return;
-    const item = { indice, texto: paragrafos(e.texto, vars).join(' ') };
+    const item = { indice, texto: paragrafos(e.texto, vars, c).join(' ') };
     if (e.teste) item.teste = infoDoTeste(c, e.teste);
-    if (e.dica) item.dica = paragrafos(e.dica, vars).join(' ');
+    if (e.dica) item.dica = paragrafos(e.dica, vars, c).join(' ');
     out.push(item);
   });
   return out;
@@ -207,7 +225,7 @@ export function escolher(ctx, indice) {
     const evs = registrarEvento(ctx.jogo, { tipo: 'teste', teste: teste.tipo, sucesso: teste.sucesso, local: c.local.mundo });
     cena.extras = niveis.concat(mensagensDeEventos(ctx, evs));
   } else cena.extras = [];
-  cena.escolha = paragrafos(e.texto, variaveisDoTexto(c)).join(' ');
+  cena.escolha = paragrafos(e.texto, variaveisDoTexto(c), c).join(' ');
   if (teste) cena.teste = { nome: teste.nome, chance: teste.chance, sucesso: teste.sucesso, membro: teste.membro.nome };
   aplicarRamo(c, ramo, { membro: teste ? teste.membro.nome : '' });
   anotarResultado(ctx.jogo, cena);
@@ -226,7 +244,7 @@ export function aplicarRamo(ctx, ramo, extraTexto = {}) {
   const cena = ctx.jogo.cena;
   const vars = variaveisDoTexto(ctx, extraTexto);
   cena.fase = 'resultado';
-  cena.paragrafos = paragrafos(ramo.texto, vars);
+  cena.paragrafos = paragrafos(ramo.texto, vars, ctx);
   cena.mudancas = [];
   cena.pendente = null;
   for (const ef of ramo.efeitos || []) aplicarEfeito(ctx, ef, cena);
@@ -307,14 +325,17 @@ export function aplicarEfeito(ctx, ef, cena) {
       break;
     }
     case 'flag': {
-      if (typeof v === 'string') jogo.flags[v] = Math.max(1, jogo.flags[v] || 0);
-      else if (v.somar != null) jogo.flags[v.nome] = (jogo.flags[v.nome] || 0) + v.somar;
-      else jogo.flags[v.nome] = v.valor != null ? v.valor : 1;
+      const fl = flagsDoMundo(jogo, ctx.local);
+      if (typeof v === 'string') fl[v] = Math.max(1, fl[v] || 0);
+      else if (v.somar != null) fl[v.nome] = (fl[v.nome] || 0) + v.somar;
+      else fl[v.nome] = v.valor != null ? v.valor : 1;
       break;
     }
-    case 'tirarFlag':
-      for (const f of Array.isArray(v) ? v : [v]) delete jogo.flags[f];
+    case 'tirarFlag': {
+      const fl = flagsDoMundo(jogo, ctx.local);
+      for (const f of Array.isArray(v) ? v : [v]) delete fl[f];
       break;
+    }
     case 'afinidade': {
       const spec = typeof v === 'object' ? v : { valor: v };
       const pessoa = pessoaDoEfeito(ctx, spec);
@@ -351,7 +372,7 @@ export function aplicarEfeito(ctx, ef, cena) {
       break;
     }
     case 'diario':
-      anotar(jogo, paragrafos(v, variaveisDoTexto(ctx)).join(' '));
+      anotar(jogo, paragrafos(v, variaveisDoTexto(ctx), ctx).join(' '));
       break;
     default:
       throw new Error('Efeito desconhecido: ' + tipo);

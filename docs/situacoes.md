@@ -51,6 +51,9 @@ Cada arquivo é um JSON assim:
 | `texto` | sim | Lista de parágrafos (ou um texto só). Aceita marcadores. |
 | `escolhas` | sim | Pelo menos uma, e pelo menos uma **sem** `quando` (para nunca travar). |
 | `quando` | não | Condição para a situação poder ser sorteada ([Condições](#condições)). Não aceita `alvo` nem `afinidade`: o alvo ainda não existe na hora do sorteio. |
+| `lugar` | sim | **Onde a cena faz sentido.** `"qualquer"`, um id do mapa da obra (`"mansao-scarlet"`), uma lista de ids, ou tags: `{ "tags": ["mercado"], "semTags": ["seguro"] }` (pelo menos uma das tags, nenhuma das semTags). Tags em [`mundos.md`](mundos.md#tags-de-lugar). O validador recusa situação sem `lugar`. |
+| `periodo` | não | `"manha"`, `"tarde"`, `"noite"` ou uma lista. Sem ele, qualquer hora. |
+| `capitulo` | não | `true`: a cena é de um capítulo de campanha e só aparece por "Seguir a história" ([`mundos.md`](mundos.md#campanha)). |
 | `peso` | não | Chance relativa no sorteio. Padrão 10. Situação cujo `quando` depende da build (opção, origem, companion, tag, obra) tem o peso **triplicado** sozinha. |
 | `intervalo` | não | Dias até poder repetir. Padrão 2; 0 deixa repetir no mesmo dia. |
 | `unica` | não | `true`: acontece uma vez por partida. |
@@ -84,6 +87,7 @@ Um ramo (`resultado`, `sucesso`, `falha` e os ramos de combate) é:
 { "texto": ["…"], "efeitos": [ { "xp": 5 }, { "creditos": "dr" } ], "seguir": "outra-situacao" }
 ```
 
+- **Parágrafo condicional:** em qualquer `texto`, um item pode ser `{ "quando": {…}, "texto": "…" }`, e só aparece se a condição valer. É o jeito de o mundo lembrar o que já aconteceu: `{ "quando": { "flag": { "nome": "nevoa-escarlate", "min": 6 } }, "texto": "Desde que a névoa sumiu, a vila trata o grupo de outro jeito." }`.
 - `seguir`: depois do "Continuar", começa outra situação. Sem barra, é do mesmo arquivo; com barra, é o id completo (`geral/encontros/reencontro`). A situação seguinte herda o alvo, a menos que tenha um `alvo` próprio (com `banco` ou `nome`).
 
 ## Testes
@@ -164,7 +168,10 @@ O personagem da cena: aparece num cartão com tier, poderes e afinidade, e serve
 
 | Forma | O que sorteia |
 |---|---|
-| `{ "banco": { "tierMin": "dr-3", "tierMax": "dr+1", "tag": "ps" } }` | Alguém da obra do mundo atual, nessa faixa de tier (e com a tag, se pedir). |
+| `{ "banco": { "tierMin": "dr-3", "tierMax": "dr+1", "tag": "ps" } }` | Uma **pessoa** da obra do mundo atual, nessa faixa de tier (e com a tag, se pedir). Criaturas e quem está fora dos encontros ficam de fora ([`mundos.md`](mundos.md#personagens)). |
+| `{ "banco": { …, "grupo": "huntsmen" } }` | Só quem é do grupo, no mapa do mundo. Use quando a cena supõe um papel. |
+| `{ "banco": { …, "sub": "Pro Heroes" } }` | Só quem tem esse sub-grupo no banco. |
+| `{ "banco": { …, "tipo": "criatura" } }` | Só criaturas (Grimm, bijuus, dragões). `"qualquer"` mistura os dois. |
 | `{ "nome": "Erza Scarlet", "obra": "Fairy Tail" }` | Essa pessoa (a situação some se ela já está na build). |
 | `{ "relacao": true }` | Alguém do mundo atual que o grupo já conhece (afinidade acima de 0). |
 
@@ -172,7 +179,9 @@ Quem já está na build nunca é sorteado como alvo. Se não houver ninguém, a 
 
 ## Companion da cena
 
-`"companion": { "tag": ["ps", "sc"] }` escolhe uma companion ativa que combine, e `{companion}` passa a ser ela. Filtros: `nome`, `obra`, `tierMin`, `tierMax`, `tag`, `papel`. `"companion": {}` serve qualquer uma. Sem ninguém que combine, a situação não é sorteada.
+`"companion": { "tag": ["ps", "sc"] }` escolhe uma companion ativa que combine, e `{companion}` passa a ser ela. Filtros: `nome`, `obra`, `tierMin`, `tierMax`, `tag`, `papel`, `emCasa` (a companion é da obra deste mundo), `foraDeCasa` (não é). `"companion": {}` serve qualquer uma. Sem ninguém que combine, a situação não é sorteada.
+
+**Regra:** cena que fala da casa da companion (`{companion.obra}`, saudade, "lembra o mundo dela") tem de dizer `emCasa` ou `foraDeCasa`. O validador cobra.
 
 ## Condições
 
@@ -191,13 +200,16 @@ Várias chaves no mesmo objeto valem todas juntas. Lista de valores numa chave c
 | `intensity` | `{ "min": 5 }` | Intensity da build. |
 | `creditos` | `{ "min": 50 }` | Saldo atual. |
 | `dia` | `{ "min": 10 }` | Dia da partida. |
-| `flag` | `"nome"` ou `{ "nome": "x", "min": 2, "max": 2 }` | Valor da flag. |
+| `flag` | `"nome"` ou `{ "nome": "x", "min": 2, "max": 2 }` | Valor da flag **do mundo atual** (cada mundo tem as suas). |
 | `semFlag` | `"nome"` ou lista | A flag não está marcada. |
 | `missaoAtiva`, `missaoConcluida` | `"caca-de-prestigio"` | Missão desse modelo em andamento ou concluída. |
 | `companion` | `{ "tag": "ps", "tierMin": 6, "min": 1 }` | Há companions no séquito com o filtro (o contractor fica de fora). |
 | `membros` | `{ "min": 3 }` | Tamanho do séquito, com o contractor. |
 | `tag` | `"dg"` | Alguém do séquito tem a tag. |
 | `tierContractor` | `{ "min": 5 }` | Tier do contractor. |
+| `corpoDaObra` | `true` | O contractor está num corpo (Possess, Substitute) que é da obra deste mundo. Toda cena para Possess ou Substitute tem de dizer isso (o validador cobra): ninguém em Gensokyo reconhece um corpo de outra obra. |
+| `lugar` | `"vila-humana"` ou `{ "tags": ["mercado"] }` | O lugar atual. |
+| `periodo` | `"noite"` | O período atual. |
 | `alvo` | `{ "tierMin": 7, "tag": "ps" }` ou `true` | Só em escolha: o alvo da cena combina. |
 | `afinidade` | `{ "min": 60 }` | Só em escolha: afinidade com o alvo. |
 | `todas`, `alguma`, `nao` | `{ "nao": { "tem": "outros-perks/paper-trail" } }` | Combinações. |
@@ -206,7 +218,7 @@ Siglas de tag: `st` Body, `hr` Wild, `hz` Environmental, `mt` Creature, `cl` Str
 
 ## Marcadores
 
-`{contractor}`, `{mundo}`, `{condicao}`, `{dr}`, `{dia}`, `{alvo}`, `{alvo.obra}`, `{alvo.tier}`, `{alvo.sub}` (o grupo dentro da obra, ou a obra), `{companion}`, `{companion.obra}`, `{membro}` (quem fez o teste; só nos ramos de teste).
+`{contractor}`, `{mundo}`, `{condicao}`, `{dr}`, `{dia}`, `{lugar}` (o nome do lugar atual), `{periodo}` ("de manhã", "à tarde", "à noite"), `{alvo}`, `{alvo.obra}`, `{alvo.tier}`, `{companion}`, `{companion.obra}`, `{membro}` (quem fez o teste; só nos ramos de teste).
 
 Escreva sem gênero quando o texto fala de `{alvo}` ou `{companion}` sorteados: "fica em silêncio", e não "fica quieta". Situação com personagem fixo pode usar o gênero dele.
 
@@ -247,6 +259,7 @@ Modelos em `dados/missoes/*.json`, em `{ "missoes": [ … ] }`:
 
 ## Guia de escrita
 
+0. **Coerência antes de tudo.** Antes de escrever, responda: *onde* isto acontece (que lugar, com que tags)? *Quando* (de dia, à noite)? *Quem* aparece, e o que a cena supõe sobre essa pessoa (é gente? é herói? é de outra obra? está em casa?)? Cada suposição vira um campo: `lugar`, `periodo`, `grupo`/`sub`/`tipo` no alvo, `emCasa`/`foraDeCasa` na companion, `corpoDaObra` na origem. Texto genérico de mundo ("uma cidade pequena", "um oficial pede documentos") só onde o lugar tem a tag que garante isso.
 1. **Comece pela pergunta: em que build isso aparece?** Uma situação de `geral/` serve todo mundo e por isso é mais genérica. A personalização vem das escolhas com `quando` e das situações de `build/`, `sequito/` e `obras/`.
 2. **A build tem de ser vista.** Quando uma opção muda a cena, diga no texto: "A Body Defense faz o trabalho em silêncio." A pessoa comprou aquilo; o jogo reconhece.
 3. **Toda escolha tem custo ou risco**, menos a de sair. A saída sem teste ("Seguir em frente", "Recusar") quase sempre existe.
@@ -261,6 +274,7 @@ Modelos em `dados/missoes/*.json`, em `{ "missoes": [ … ] }`:
 {
   "id": "nome-da-situacao",
   "titulo": "Título",
+  "lugar": { "tags": ["ermo", "floresta"], "semTags": ["seguro"] },
   "quando": { },
   "texto": ["O que acontece."],
   "escolhas": [

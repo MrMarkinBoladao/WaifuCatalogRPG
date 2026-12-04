@@ -32,7 +32,7 @@ function instanciar(modelo, ctx, bonusPct) {
     titulo: modelo.titulo,
     escopo: modelo.escopo,
     categoria: modelo.categoria || 'Other',
-    descricao: paragrafos(modelo.descricao, vars),
+    descricao: paragrafos(modelo.descricao, vars, ctx),
     local: ctx.local.mundo,
     recompensa: recompensaDe(modelo, ctx, bonusPct),
     prazoDias: modelo.prazoDias || 7,
@@ -131,8 +131,15 @@ function objetivoCombina(o, ev) {
 
 export const TIPOS_DE_OBJETIVO = ['vencer', 'capturar', 'teste', 'explorar', 'situacao', 'flag'];
 
-function objetivoCumprido(o, jogo) {
-  if (o.tipo === 'flag') return (jogo.flags[o.flag] || 0) >= (o.quantidade || 1);
+// Flags da missão: as do mundo da missão (o primeiro com esse nome de mundo, em qualquer condição).
+function flagsDaMissao(jogo, m) {
+  const prefixo = normalizarNome(m.local) + '|';
+  for (const [k, v] of Object.entries(jogo.flags || {})) if (k.startsWith(prefixo) && v && typeof v === 'object') return v;
+  return {};
+}
+
+function objetivoCumprido(o, jogo, m) {
+  if (o.tipo === 'flag') return (flagsDaMissao(jogo, m)[o.flag] || 0) >= (o.quantidade || 1);
   return o.progresso >= (o.quantidade || 1);
 }
 
@@ -142,9 +149,9 @@ export function registrarEvento(jogo, ev) {
   for (const m of jogo.missoes || []) {
     if (m.situacao !== 'andamento' || m.local !== ev.local) continue;
     for (const o of m.objetivos) {
-      if (o.tipo !== 'flag' && !objetivoCumprido(o, jogo) && objetivoCombina(o, ev)) o.progresso++;
+      if (o.tipo !== 'flag' && !objetivoCumprido(o, jogo, m) && objetivoCombina(o, ev)) o.progresso++;
     }
-    if (m.objetivos.every((o) => objetivoCumprido(o, jogo))) {
+    if (m.objetivos.every((o) => objetivoCumprido(o, jogo, m))) {
       encerrar(jogo, m, 'concluida');
       msgs.push({ tipo: 'missao', missao: m });
     }
@@ -164,8 +171,8 @@ export function conferirPrazos(jogo) {
   return falhas;
 }
 
-export function descreverObjetivo(o, jogo) {
+export function descreverObjetivo(o, jogo, m) {
   const alvo = o.quantidade || 1;
-  const feito = o.tipo === 'flag' ? Math.min(alvo, jogo.flags[o.flag] || 0) : Math.min(alvo, o.progresso || 0);
+  const feito = o.tipo === 'flag' ? Math.min(alvo, (m ? flagsDaMissao(jogo, m) : {})[o.flag] || 0) : Math.min(alvo, o.progresso || 0);
   return (o.descricao || o.tipo) + ' (' + feito + '/' + alvo + ')';
 }

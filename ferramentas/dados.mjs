@@ -64,9 +64,15 @@ export function carregarMissoes(pasta = join(raiz, 'dados', 'missoes')) {
   return out;
 }
 
+// Mapas dos mundos (lugares, inimigos locais, campanhas): dados/mundos/*.json.
+export function carregarMundos(pasta = join(raiz, 'dados', 'mundos')) {
+  return arquivosJson(pasta).map((arq) => ({ ...lerJson(arq), arquivo: relative(raiz, arq).split(sep).join('/') }));
+}
+
 export function carregarDadosDoJogo() {
   const d = join(raiz, 'dados');
   return {
+    mundos: carregarMundos(),
     efeitos: lerJson(join(d, 'efeitos', 'opcoes.json')),
     acoes: lerJson(join(d, 'efeitos', 'acoes.json')),
     tags: lerJson(join(d, 'efeitos', 'tags.json')),
