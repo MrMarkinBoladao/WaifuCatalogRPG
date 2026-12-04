@@ -8,7 +8,7 @@ import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { mundoEhDaObra } from './leitura.js';
 import { lugarCombina, periodoCombina } from './mundo.js';
 import { tierComoNumero, RELACAO_INICIAL } from './regras.js';
-import { eventosHoje, reputacaoCom } from './reputacao.js';
+import { eventosHoje, reputacaoCom, ehAniversario } from './reputacao.js';
 
 function faixa(v, f) {
   if (f == null) return true;
@@ -44,6 +44,7 @@ export function pessoaCombina(p, f, ctx) {
   if (f.ativo != null && !!p.ativo !== !!f.ativo) return false;
   // Traço de personalidade (dados/personalidades.json) e relação com o contractor (só companions).
   if (f.traco && ctx && !comoLista(f.traco).some((t) => tracosDaPessoa(ctx.dados, p).includes(t))) return false;
+  if (f.aniversario != null && ctx && ehAniversario((fichaDaPessoa(ctx.dados, p) || {}).aniversario, ctx.jogo.dia) !== !!f.aniversario) return false;
   if (f.interesse && ctx && !comoLista(f.interesse).some((t) => interessesDaPessoa(ctx.dados, p).includes(t))) return false;
   if (f.relacao && ctx) {
     const r = (p.chave && ctx.jogo.membros[p.chave] && ctx.jogo.membros[p.chave].relacao) || RELACAO_INICIAL;

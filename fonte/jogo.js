@@ -11,7 +11,7 @@ import { resultadoDaBuild, localAtual, mundoEhDaObra } from './leitura.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, darExperiencia, estadoDoMembro, marcarAtivo } from './grupo.js';
 import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } from './combate.js';
 import { resolverInimigos } from './inimigos.js';
-import { venderCompanion, preencherRebates, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild } from './escrita.js';
+import { venderCompanion, preencherRebates, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild, lancarCreditos } from './escrita.js';
 import {
   atualizarOfertas, aceitarMissao, abandonarMissao, conferirPrazos, registrarEvento, condicoesNoMundo, renovarOfertas, recusarItem,
   renovacoesRestantes, missoesAtivas,
@@ -45,15 +45,15 @@ import {
 } from './stronghold.js';
 import { estadoDoSalario, pagarSalario, servicosAqui, usarServico } from './servicos.js';
 import {
-  estadoDasRelacoes, mudarRelacao, recusaLutar, depoisDaVitoria, depoisDaDerrota, perfilDoMembro, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
+  estadoDasRelacoes, mudarRelacao, recusaLutar, depoisDaVitoria, depoisDaDerrota, perfilDoMembro, mudarLaco, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
 } from './relacoes.js';
-import { lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa } from './casa.js';
+import { lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa, melhoriasDaCasa, registrarMelhoria, efeitoDaNoiteEmCasa } from './casa.js';
 import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
   mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
 } from './situacoes.js';
 import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, lugarInicial, quemEstaAqui } from './mundo.js';
-import { avaliarCondicao } from './condicoes.js';
+import { avaliarCondicao, pessoaCombina } from './condicoes.js';
 import { capituloAtual, comecarCapitulo, conferirCampanha, situacaoDoCapitulo, atalhoDoCapitulo } from './campanha.js';
 import { paragrafos, variaveisDoTexto } from './textos.js';
 
@@ -259,6 +259,8 @@ export function resumoDaBase(jogo, dados) {
     devedor: Math.max(0, ctx.r.resumo.saldoDevedor || 0),
     missoesAtivas: jogo.missoes.filter((m) => m.situacao === 'andamento'),
     variacoes: (jogo.variacoes || {})[chaveDoMundo(ctx.local)] || [],
+    aniversarios: ctx.membros.filter((m) => !m.ehContractor && pessoaCombina(m, { aniversario: true }, ctx)).map((m) => m.nome),
+    casa: ctx.lugar.casa ? resumoDaCasa(jogo, dados) : null,
     rides: resumoDasRides(jogo, dados),
   };
 }
@@ -352,14 +354,31 @@ function passarPeriodoSemRebates(jogo, dados) {
   }
   const cura = 30 + efeitosDoGrupo(jogo, dados).descanso;
   const emCasa = lugarAtual(jogo, dados).casa;
-  return [emCasa ? 'A noite passa em casa. Um dia novo começa.' : 'A noite passa. Um dia novo começa.'].concat(passarDia(jogo, dados, { cura: emCasa ? curaDaNoiteEmCasa(jogo, dados, cura) : cura }));
+  const extra = emCasa ? noiteEmCasa(jogo, dados) : { cura: 0, msgs: [] };
+  return [emCasa ? 'A noite passa em casa. Um dia novo começa.' : 'A noite passa. Um dia novo começa.'].concat(extra.msgs, passarDia(jogo, dados, { cura: emCasa ? Math.min(100, curaDaNoiteEmCasa(jogo, dados, cura) + extra.cura) : cura }));
+}
+
+// A noite em casa com as melhorias: relação com o contractor, laços entre o séquito e cura a mais.
+function noiteEmCasa(jogo, dados) {
+  const ef = efeitoDaNoiteEmCasa(jogo, dados);
+  const cs = membrosDaPartida(jogo, dados).filter((m) => !m.ehContractor && !m.dedicado);
+  const msgs = [];
+  if (ef.amizade || ef.confianca) {
+    for (const m of cs) mudarRelacao(jogo, dados, m, { amizade: ef.amizade || 0, confianca: ef.confianca || 0 });
+    if (cs.length) msgs.push('A noite em casa faz bem ao séquito.');
+  }
+  if (ef.lacoAmizade || ef.lacoRivalidade) {
+    for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) mudarLaco(jogo, cs[i], cs[j], { amizade: ef.lacoAmizade || 0, rivalidade: ef.lacoRivalidade || 0 });
+  }
+  return { cura: ef.cura || 0, msgs };
 }
 
 // Dormir até a manhã seguinte, com cura completa.
 export function descansar(jogo, dados) {
   exigirContrato(jogo);
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de descansar.');
-  const msgs = passarDia(jogo, dados, { cura: 100 });
+  const extra = lugarAtual(jogo, dados).casa ? noiteEmCasa(jogo, dados) : { msgs: [] };
+  const msgs = extra.msgs.concat(passarDia(jogo, dados, { cura: 100 }));
   anotar(jogo, 'O grupo descansa em ' + lugarAtual(jogo, dados).nome + '.');
   return [jogo.rip || jogo.encerrada ? 'O séquito espera até a manhã seguinte.' : 'O grupo descansa até a manhã seguinte e acorda inteiro.'].concat(msgs);
 }
@@ -1370,4 +1389,27 @@ export function enciclopedia(jogo, dados) {
 
 export function conquistasDaPartida(jogo, dados) {
   return resumoDasConquistas(jogo, dados);
+}
+
+// ---------------------------------------------------------------------------
+// Melhorias da casa (casa.js): créditos viram linha de ajuste da build.
+
+export function resumoDaCasa(jogo, dados) {
+  if (!lugarDaCasa(jogo, dados)) return null;
+  return { melhorias: melhoriasDaCasa(jogo, dados) };
+}
+
+export function comprarMelhoriaDaCasa(jogo, dados, id) {
+  exigirContrato(jogo);
+  const m = melhoriasDaCasa(jogo, dados).find((x) => x.id === id);
+  if (!m) throw new ErroDaPartida('Melhoria desconhecida.');
+  if (!m.disponivel) throw new ErroDaPartida('A casa ainda não comporta isso.');
+  if (m.feita) throw new ErroDaPartida('Já está feito.');
+  const r = resultadoDaBuild(jogo, dados);
+  if (r.conferencia.divida) throw new ErroDaPartida('Com dívida, a Company não paga nada por você.');
+  if (r.conferencia.saldoFinal < m.preco) throw new ErroDaPartida('Créditos insuficientes.');
+  lancarCreditos(jogo, 'Casa: ' + m.nome, -m.preco);
+  registrarMelhoria(jogo, m.id);
+  anotar(jogo, 'A casa ganhou: ' + m.nome + '.');
+  return m;
 }

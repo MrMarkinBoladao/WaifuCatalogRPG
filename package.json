@@ -2,7 +2,7 @@
   "name": "waifu-catalog-rpg",
   "private": true,
   "type": "module",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "description": "RPG de texto jogado com uma build do Waifu Catalog, sem LLM.",
   "scripts": {
     "test": "node --test testes/*.test.mjs",

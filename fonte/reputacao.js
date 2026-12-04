@@ -20,6 +20,25 @@ export function calendario(dia) {
   };
 }
 
+// Aniversário ("MM-DD", a data real da obra) no calendário do jogo, que comprime o ano em quatro
+// estações de 30 dias: março a maio é primavera, junho a agosto verão, setembro a novembro outono,
+// dezembro a fevereiro inverno; dentro da estação, a data cai no dia proporcional (1 a 30).
+export function diaDoAniversario(mmdd) {
+  const [m, d] = String(mmdd || '').split('-').map(Number);
+  if (!m || !d) return null;
+  const est = Math.floor(((m + 9) % 12) / 3); // mar=0 ... fev=3
+  const mesNaEstacao = (m + 9) % 3; // 0, 1, 2
+  const diaNaEstacao = Math.min(DIAS_POR_ESTACAO, Math.max(1, Math.ceil(((mesNaEstacao * 31 + d) / 93) * DIAS_POR_ESTACAO)));
+  return { estacao: ESTACOES[est], indice: est * DIAS_POR_ESTACAO + diaNaEstacao };
+}
+
+export function ehAniversario(mmdd, dia) {
+  const a = diaDoAniversario(mmdd);
+  if (!a) return false;
+  const ano = DIAS_POR_ESTACAO * ESTACOES.length;
+  return ((Math.max(1, dia) - 1) % ano) + 1 === a.indice;
+}
+
 // Evento do mapa ativo no dia: { semana: 1..7 } (1 = segunda) ou { cada, deslocamento, duracao }.
 function eventoNoDia(ev, dia) {
   const d = ev.dias || {};

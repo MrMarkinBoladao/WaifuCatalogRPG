@@ -725,6 +725,69 @@
           }
         }
       ]
+    },
+    {
+      "id": "aniversario",
+      "titulo": "O aniversário de {companion}",
+      "lugar": "qualquer",
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "peso": 30,
+      "intervalo": 60,
+      "companion": {
+        "aniversario": true
+      },
+      "texto": [
+        "{companion} passa o dia olhando para o grupo como quem espera alguma coisa. Até que alguém lembra: hoje é o aniversário de {companion}."
+      ],
+      "escolhas": [
+        {
+          "texto": "Organizar uma comemoração surpresa",
+          "resultado": {
+            "texto": [
+              "O grupo improvisa um bolo, uma vela e uma cantoria desafinada. {companion} finge que não esperava, mas o sorriso entrega."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 6,
+                  "confianca": 3,
+                  "lealdade": 2
+                }
+              },
+              {
+                "relacao": {
+                  "quem": "sequito",
+                  "amizade": 1
+                }
+              },
+              {
+                "diario": "O grupo comemorou o aniversário de {companion}."
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Dar os parabéns com calma, a dois",
+          "resultado": {
+            "texto": [
+              "{contractor} chama {companion} para um canto e dá os parabéns com calma. É pouco, e é o bastante."
+            ],
+            "efeitos": [
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 4,
+                  "confianca": 2
+                }
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

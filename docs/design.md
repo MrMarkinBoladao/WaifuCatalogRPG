@@ -278,6 +278,7 @@ O demiplane do contractor (sanctuaries-e-strongholds/demiplane.md e sanctuary.md
 - **Sweet Home** vira dojo, e **Grand Manor** tem áreas de treino: treinar em casa vale o dobro. As oficinas do Grand Manor dão +1 nos testes técnicos.
 - **Life's A Beach:** a noite em casa cura 20% a mais. **Sanctuary:** a noite em casa cura tudo.
 - **Rainbow Bridge:** em casa, a *Sala de portais* abre para o mundo de partida e todo mundo já visitado, sem Exit Stage Left.
+- **Melhorias** (`dados/casa.json`, compradas com créditos no card da casa): quartos individuais (cada noite em casa, amizade e confiança +1 com todo o séquito), cozinha equipada (+10% de cura e amizade +1), sala de convivência (laços de amizade do séquito +1) e área de lazer, que pede Sweet Home (+20% de cura e rivalidades -1). Valem na noite passada em casa e no "Dormir até amanhã" em casa.
 - Ficam para depois: o Stronghold (Devotion Points dependem das relações da fase 3), as Laws do Sanctuary, os planetas e o Shipwright.
 
 ## Heritages
@@ -333,6 +334,7 @@ As cenas podem ter **falas** com o nome de quem fala (formato em [`situacoes.md`
 Código em `fonte/reputacao.js`; formato das facções e dos eventos em [`mundos.md`](mundos.md#facções-e-eventos).
 
 - **Calendário.** O dia 1 é uma segunda-feira, no começo da primavera; cada estação tem 30 dias. A base mostra o dia da semana e a estação.
+- **Aniversários.** Quem a obra dá data (`aniversario` em `dados/personalidades.json`, 16 personagens) faz aniversário no calendário do jogo, que comprime o ano: março a maio é primavera, junho a agosto verão, setembro a novembro outono, dezembro a fevereiro inverno, e a data cai no dia proporcional da estação. No dia, a base avisa, e a cena de aniversário (filtro `aniversario`) pode acontecer.
 - **Eventos.** Cada mapa pode ter eventos semanais (a festa da Fairy Tail aos sábados, o banquete de Axel às sextas) ou a cada tantos dias (o festival da Vila Humana a cada 30, os preparativos de Vytal por 3 dias a cada 30). No dia, a base avisa, e as cenas com `quando: { evento }` podem acontecer no lugar do evento.
 - **Facções.** Cada mundo tem as suas (8 mundos, 17 facções), com membros pelo grupo do mapa, pelo `sub` do banco ou por nome, e rivais. A reputação vai de -100 a 100 e começa em 0. Vencer alguém de uma facção: -3; capturar à força: -8; os rivais sentem o contrário, pela metade. Confissão não pesa, e luta marcada `amistoso` (treino, duelo, torneio) também não. Cenas mudam a reputação com o efeito `reputacao` e podem pedir uma faixa com a condição `reputacao`.
 - **Efeito.** No teste social contra alguém de uma facção, cada 25 de reputação vale +1 (de -4 a +4).
@@ -467,7 +469,9 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 29 (feita, v0.29.0) — combate em equipe:** formações (equilibrada, ofensiva, defensiva, escolta), sinergia de duplas afinadas e de rivais, e o ataque conjunto pelo laço, uma vez por luta.
 
-**Etapa 30 (feita, v0.30.0) — registro:** perfil da companion com o histórico do relacionamento, enciclopédia dos mundos visitados e 17 conquistas em dados. Próximas: base e calendário (quartos, lazer, aniversários), exploração e social (tesouros, descoberta de lugares, persuasão) e as regras do catálogo ainda ausentes. Só depois, mundos novos.
+**Etapa 30 (feita, v0.30.0) — registro:** perfil da companion com o histórico do relacionamento, enciclopédia dos mundos visitados e 17 conquistas em dados. 
+
+**Etapa 31 (feita, v0.31.0) — base e calendário:** quatro melhorias da casa compradas com créditos (quartos, cozinha, convivência, lazer), que valem na noite em casa; aniversários de 16 personagens no calendário comprimido, com aviso na base e cena própria. Próximas: exploração e social (tesouros, descoberta de lugares, persuasão) e as regras do catálogo ainda ausentes. Só depois, mundos novos.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

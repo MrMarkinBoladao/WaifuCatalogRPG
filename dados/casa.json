@@ -1,0 +1,9 @@
+{
+  "_sobre": "Melhorias da casa compradas com créditos (docs/design.md#a-casa). Valem para a noite passada em casa. `requer`: cômodo da build (apartamento, dojo, mansao). `noite`: o que a noite em casa faz: amizade e confianca (cada companion do séquito com o contractor), lacoAmizade e lacoRivalidade (cada par do séquito), cura (pontos a mais de cura, em %).",
+  "melhorias": [
+    { "id": "quartos", "nome": "Quartos individuais", "descricao": "Cada um com o próprio canto, arrumado do seu jeito.", "preco": 15, "requer": "apartamento", "noite": { "amizade": 1, "confianca": 1 } },
+    { "id": "cozinha", "nome": "Cozinha equipada", "descricao": "Fogão de verdade, despensa cheia e uma mesa grande para todo mundo.", "preco": 10, "requer": "apartamento", "noite": { "cura": 10, "amizade": 1 } },
+    { "id": "convivencia", "nome": "Sala de convivência", "descricao": "Sofás, jogos de tabuleiro e uma estante que ninguém arruma.", "preco": 20, "requer": "apartamento", "noite": { "lacoAmizade": 1 } },
+    { "id": "lazer", "nome": "Área de lazer", "descricao": "Um jardim com banheira de água quente e espaço para esquecer o contrato.", "preco": 25, "requer": "dojo", "noite": { "cura": 20, "lacoRivalidade": -1 } }
+  ]
+}

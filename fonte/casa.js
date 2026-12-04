@@ -43,3 +43,31 @@ export function curaDaNoiteEmCasa(jogo, dados, curaPadrao) {
   if (c.has('santuario')) return 100;
   return Math.min(100, curaPadrao + (c.has('praia') ? 20 : 0) + (comodosDoStronghold(jogo).has('enfermaria') ? 30 : 0));
 }
+
+// ---------------------------------------------------------------------------
+// Melhorias da casa (dados/casa.json), compradas com créditos e guardadas em jogo.casa.melhorias.
+
+function melhoriasDosDados(dados) {
+  return (dados.jogo && dados.jogo.casa && dados.jogo.casa.melhorias) || [];
+}
+
+export function melhoriasDaCasa(jogo, dados) {
+  const c = comodosDaCasa(jogo, dados);
+  const feitas = (jogo.casa && jogo.casa.melhorias) || [];
+  return melhoriasDosDados(dados).map((m) => ({ ...m, feita: feitas.includes(m.id), disponivel: c.has(m.requer) || (m.requer === 'dojo' && c.has('mansao')) }));
+}
+
+export function registrarMelhoria(jogo, id) {
+  jogo.casa = jogo.casa || { melhorias: [] };
+  if (!jogo.casa.melhorias.includes(id)) jogo.casa.melhorias.push(id);
+}
+
+// O que as melhorias feitas fazem numa noite em casa, somado.
+export function efeitoDaNoiteEmCasa(jogo, dados) {
+  const total = {};
+  for (const m of melhoriasDaCasa(jogo, dados)) {
+    if (!m.feita || !m.disponivel) continue;
+    for (const [k, v] of Object.entries(m.noite || {})) total[k] = (total[k] || 0) + v;
+  }
+  return total;
+}

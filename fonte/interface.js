@@ -2,7 +2,7 @@
 // desenha o estado e se chamam as funções de jogo.js.
 import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
-  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp, resumoDaEquipe, definirFormacao, perfilDaCompanion, enciclopedia, conquistasDaPartida,
+  acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp, resumoDaEquipe, definirFormacao, comprarMelhoriaDaCasa, perfilDaCompanion, enciclopedia, conquistasDaPartida,
   resumoDoPvp, irAoClube, desafiarContractor, invadirMundo, atenderChamado, recusarChamado, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
   precoDePessoa, comprarPessoaDoBanco, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
@@ -253,6 +253,15 @@ export function iniciarInterface(doc, dados) {
     return x + '</div>';
   }
 
+  function textoDaNoite(n) {
+    const p = [];
+    if (n.amizade || n.confianca) p.push([n.amizade ? 'amizade +' + n.amizade : '', n.confianca ? 'confiança +' + n.confianca : ''].filter(Boolean).join(' e ') + ' com todo o séquito');
+    if (n.lacoAmizade) p.push('laços de amizade do séquito +' + n.lacoAmizade);
+    if (n.lacoRivalidade) p.push('rivalidades ' + n.lacoRivalidade);
+    if (n.cura) p.push('+' + n.cura + '% de cura');
+    return p.length ? 'Cada noite: ' + p.join('; ') + '.' : '';
+  }
+
   function cartaoDeServicos(b) {
     const conhecidos = Object.entries(ui.jogo.relacoes).filter(([, r]) => !r.capturada && mundoEhDaObra(dados, b.local.mundo, r.obra));
     const moeda = moedaDoMundo(ui.jogo, dados);
@@ -301,6 +310,10 @@ export function iniciarInterface(doc, dados) {
       x += '<div class="acoes-base" style="margin-top:8px"><button data-acao="treinar">Treinar</button>' + (vin.recursos.ressonancia ? '<button data-acao="ritual">Preparar o ritual</button>' : '') + (b.ponte && !b.portal ? '<button data-acao="ponte">Sala de portais</button>' : '') + '</div>';
     }
     if (!b.morte.rip && b.servicos.length) x += cartaoDeServicos(b);
+    if (!b.morte.rip && b.casa && b.casa.melhorias.length) {
+      x += '<div class="cartao"><h3>Melhorias da casa</h3><p class="sub">Valem para cada noite passada em casa. Pagas em créditos.</p>' + b.casa.melhorias.map((m) => '<div class="item" style="margin-top:8px"><div class="linha entre"><b>' + esc(m.nome) + '</b><span class="preco">' + (m.feita ? 'feito' : m.preco + ' créditos') + '</span></div><div class="apagado">' + esc(m.descricao) + ' ' + esc(textoDaNoite(m.noite)) + '</div>' +
+        (m.feita ? '' : m.disponivel ? '<button class="pequeno" style="margin-top:6px" data-acao="melhoria" data-id="' + esc(m.id) + '">Fazer</button>' : '<p class="apagado" style="margin:4px 0 0">Pede uma casa maior (Sweet Home ou mais).</p>') + '</div>').join('') + '</div>';
+    }
     if (!b.morte.rip && b.stronghold) x += cartaoDoStronghold(b);
     const recursos = [];
     if (vin.joias != null) recursos.push('Joias: ' + vin.joias + '/' + vin.joiasMax);
@@ -309,6 +322,7 @@ export function iniciarInterface(doc, dados) {
     if (recursos.length) x += '<p class="apagado" style="margin-top:8px">' + recursos.map(esc).join(' · ') + '</p>';
     if (b.progressoPortal != null) x += '<p class="apagado" style="margin-top:10px">' + (b.grupo.viagem.includes('portal') ? 'Exit Stage Left' : 'Barra para um mundo novo') + ': ' + b.progressoPortal + '/' + PROGRESSO_DO_PORTAL + '</p><div class="barra xp"><i style="width:' + Math.round((b.progressoPortal / PROGRESSO_DO_PORTAL) * 100) + '%"></i></div>';
     if (b.portalAVontade && !b.portal) x += '<button class="largo" style="margin-top:10px" data-acao="abrir-portal">Abrir o portal (Open Exploration)</button>';
+    if (b.aniversarios.length) x += '<p class="ok" style="margin:10px 0 0">Hoje é aniversário de ' + b.aniversarios.map(esc).join(' e ') + '.</p>';
     if (b.variacoes.length) x += '<details style="margin-top:10px"><summary>Como este mundo difere do cânone (' + b.variacoes.length + ')</summary>' + b.variacoes.map((d) => '<p class="apagado" style="margin:6px 0 0">' + esc(d.texto) + '</p>').join('') + '</details>';
     x += '</div>';
     if (b.portal) {
@@ -1023,6 +1037,15 @@ export function iniciarInterface(doc, dados) {
       try {
         const f = definirFormacao(ui.jogo, dados, d.id);
         avisar('Formação: ' + f.nome + '.');
+      } catch (e) {
+        avisar(e.message);
+      }
+      depoisDaAcao({ topo: false });
+    },
+    melhoria(d) {
+      try {
+        const m = comprarMelhoriaDaCasa(ui.jogo, dados, d.id);
+        avisar('A casa ganhou: ' + m.nome + '.');
       } catch (e) {
         avisar(e.message);
       }

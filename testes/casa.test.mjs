@@ -72,3 +72,47 @@ test('Heritages: as expansões têm efeito (Dragon Thrall captura na hora; Scale
   assert.ok(g.captura.some((c) => c.nome === 'Dragon Thrall' && c.metodo === 'imediato'));
   assert.ok(membrosDaPartida(jogo, dados).find((m) => m.ehContractor).atributos.defesa > def0);
 });
+
+test('melhorias da casa: custam créditos, valem na noite em casa', async () => {
+  const { comprarMelhoriaDaCasa, resumoDaCasa, descansar: dormir } = await import('../fonte/jogo.js');
+  const { lancarCreditos } = await import('../fonte/escrita.js');
+  const { relacaoDoMembro, lacoEntre } = await import('../fonte/relacoes.js');
+  const { membrosDaPartida } = await import('../fonte/grupo.js');
+  const { saldoDaBuild } = await import('../fonte/leitura.js');
+  const jogo = await partidaDe('argento-vampir');
+  lancarCreditos(jogo, 'teste', 200);
+  const lista = resumoDaCasa(jogo, dados).melhorias;
+  assert.ok(lista.find((m) => m.id === 'quartos').disponivel);
+  const antes = saldoDaBuild(jogo, dados);
+  comprarMelhoriaDaCasa(jogo, dados, 'quartos');
+  comprarMelhoriaDaCasa(jogo, dados, 'convivencia');
+  assert.equal(saldoDaBuild(jogo, dados), antes - 35);
+  assert.throws(() => comprarMelhoriaDaCasa(jogo, dados, 'quartos'), /Já está feito/);
+  const cs = membrosDaPartida(jogo, dados).filter((m) => !m.ehContractor);
+  const r0 = relacaoDoMembro(jogo, dados, cs[0]).amizade;
+  const l0 = cs.length > 1 ? lacoEntre(jogo, cs[0], cs[1]).amizade : null;
+  dormir(jogo, dados); // fora de casa: nada
+  assert.equal(relacaoDoMembro(jogo, dados, cs[0]).amizade, r0);
+  irPara(jogo, dados, 'casa');
+  dormir(jogo, dados);
+  assert.equal(relacaoDoMembro(jogo, dados, cs[0]).amizade, r0 + 1);
+  if (l0 != null) assert.equal(lacoEntre(jogo, cs[0], cs[1]).amizade, l0 + 1);
+});
+
+test('aniversário: a data da obra cai no dia proporcional da estação', async () => {
+  const { diaDoAniversario, ehAniversario } = await import('../fonte/reputacao.js');
+  assert.deepEqual(diaDoAniversario('03-01'), { estacao: 'primavera', indice: 1 });
+  assert.equal(diaDoAniversario('05-31').indice, 30);
+  assert.equal(diaDoAniversario('07-01').estacao, 'verão');
+  assert.equal(diaDoAniversario('12-27').estacao, 'inverno');
+  assert.equal(diaDoAniversario('02-12').estacao, 'inverno');
+  const sakura = diaDoAniversario('03-28').indice;
+  assert.ok(ehAniversario('03-28', sakura));
+  assert.ok(ehAniversario('03-28', sakura + 120)); // um ano depois
+  assert.ok(!ehAniversario('03-28', sakura + 1));
+  const { partidaDe: p2 } = await import('./ajuda.mjs');
+  const { resumoDaBase: rb } = await import('../fonte/jogo.js');
+  const jogo = await p2('naruto');
+  jogo.dia = sakura;
+  assert.deepEqual(rb(jogo, dados).aniversarios, ['Haruno Sakura']);
+});

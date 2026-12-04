@@ -30,7 +30,7 @@ const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 
 const ALCANCES = ['contractor', 'sequito', 'companions', 'talento'];
 const ALVOS_DE_ACAO = ['inimigo', 'inimigos', 'aliado', 'aliados', 'proprio'];
 const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7'];
-const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa', 'traco', 'relacao', 'interesse'];
+const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa', 'traco', 'relacao', 'interesse', 'aniversario'];
 const CHAVES_DE_DUPLA = ['outra', 'laco'];
 // Vocabulário das tags de lugar (docs/mundos.md#tags-de-lugar).
 export const TAGS_DE_LUGAR = ['cidade', 'povoado', 'mercado', 'taverna', 'lei', 'tecnologia', 'seguro', 'estrada', 'ermo', 'floresta', 'montanha', 'agua', 'ruinas', 'ceu-aberto', 'academia', 'treino', 'guilda', 'templo', 'sobrenatural', 'subterraneo', 'grimm', 'casa'];
@@ -490,6 +490,7 @@ export function validar(dados) {
     const onde = 'personalidades.json › ' + p.nome;
     for (const t of p.tracos || []) if (!pers.tracos[t]) erros.push(onde + ': traço desconhecido "' + t + '".');
     for (const t of p.interesses || []) if (!(pers.interesses || {})[t]) erros.push(onde + ': interesse desconhecido "' + t + '".');
+    if (p.aniversario != null && !/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(p.aniversario)) erros.push(onde + ': aniversário no formato MM-DD.');
     if (!acharNoBanco(dados, p.nome, p.obra)) erros.push(onde + ': não está no banco de personagens (' + p.obra + ').');
   }
   // Conquistas: id único e faixas sobre chaves do placar.
