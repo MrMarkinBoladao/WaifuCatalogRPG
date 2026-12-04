@@ -348,12 +348,13 @@ function pessoaDoEfeito(ctx, v) {
 // Captura vinda de situação, de combate ou de afinidade. Devolve as mensagens.
 export function capturar(ctx, pessoa, como, metodo) {
   if (!pessoa || estaNaBuild(ctx.jogo, pessoa.nome, pessoa.obra)) return [];
-  const r = registrarCaptura(ctx.jogo, ctx.dados, { nome: pessoa.nome, obra: pessoa.obra, tier: pessoa.tier });
+  const r = registrarCaptura(ctx.jogo, ctx.dados, { nome: pessoa.nome, obra: pessoa.obra, tier: pessoa.tier, papel: pessoa.figurante ? 'figurante' : 'companion' });
   if (!r.ok) return [r.motivo];
   marcarCaptura(ctx.jogo, ctx.dados, pessoa, metodo);
   anotarCapturaNoSalario(ctx.jogo, ctx.dados, pessoa.tier);
   // Captura à força (luta, selo, chantagem...) pesa na reputação da facção; confissão, não.
-  const repMsgs = metodo ? depoisDeVencerPessoas(ctx, [pessoa], { captura: true }) : [];
+  const repMsgs = metodo && !pessoa.figurante ? depoisDeVencerPessoas(ctx, [pessoa], { captura: true }) : [];
+  if (pessoa.figurante) ctx.jogo.estatisticas.figurantes = (ctx.jogo.estatisticas.figurantes || 0) + 1;
   ctx.jogo.estatisticas.capturas++;
   const msgs = [pessoa.nome + ' ' + como + ' e entra no séquito' + (r.ganho > 0 ? ' (+' + r.ganho + ' créditos de captura).' : '.')];
   anotar(ctx.jogo, pessoa.nome + ' entrou no séquito (' + como + ').');

@@ -124,7 +124,7 @@ Os inimigos genéricos (`dados/inimigos.json`) ganham nome e jeito do mundo:
 "inimigos": { "soldado": { "nome": "Youkai", "tags": ["mt"] }, "guarda": { "nome": "Policial de Vale" } }
 ```
 
-A emboscada genérica em Gensokyo traz youkai, em Vale traz o White Fang, em Axel traz goblins. A chave tem de existir em `inimigos.json`.
+A emboscada genérica em Gensokyo traz youkai, em Vale traz o White Fang, em Axel traz goblins. A chave tem de existir em `inimigos.json`. Quando o nome local troca gente comum por bicho ou monstro, ponha `"figurante": false`: o goblin de Axel não entra no séquito como figurante.
 
 ---
 

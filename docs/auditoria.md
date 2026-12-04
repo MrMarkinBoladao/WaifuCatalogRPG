@@ -35,7 +35,7 @@ Números de partida (v0.3.0): 52 das 330 opções do catálogo têm efeito de jo
 | Captura por Binding, Other Control ou confissão | regras-basicas.md#captura | — | feito: captura em combate (Binding/Control) e confissão com afinidade 100 | — |
 | Pagamento da captura (tier no passo 1a, Intensity, Payment) | regras-basicas.md#captura | conta | feito (linha `entrada: 'captura'`) | — |
 | Captura cedo e base de habilidades (skill framework) | regras-basicas.md#captura | — | parcial (0.6.0): treino e Demoted; captura cedo não existe | 20 |
-| Figurantes (Capturing Extras, 5% do preço) | regras-basicas.md#figurantes | conta | ausente: só se captura gente do banco | 20 |
+| Figurantes (Capturing Extras, 5% do preço) | regras-basicas.md#figurantes | conta | feito (0.34.0): genéricos de gente comum capturáveis, papel figurante | — |
 | Venda (tier no passo 3) | regras-basicas.md#venda | conta | feito (linha `vendida`) | — |
 | Tier efetivo (passos 1 a 5) | regras-basicas.md#tier-efetivo | parcial | parcial: tier do catálogo, nível, Shroud, Demoted e Nerf (0.6.0 e 0.9.0) | 20 |
 | Followers e familiars (sem romance de binding) | regras-basicas.md#followers | papel na linha | feito (0.11.0): follower na linha; romance só com a opção ligada e lista de elegíveis | — |

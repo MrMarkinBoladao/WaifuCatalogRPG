@@ -219,12 +219,14 @@
     },
     "bandido": {
       "nome": "Youkai faminto",
+      "figurante": false,
       "tags": [
         "mt"
       ]
     },
     "soldado": {
       "nome": "Youkai",
+      "figurante": false,
       "tags": [
         "mt"
       ]

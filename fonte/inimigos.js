@@ -197,7 +197,9 @@ export function resolverInimigos(lista, ctx, vars) {
     const tier = valorDoTier(d.tier != null ? d.tier : 'dr', vars);
     for (let i = 0; i < n; i++) {
       const nome = n > 1 ? d.nome + ' ' + String.fromCharCode(65 + i) : d.nome;
-      const base = baseDoInimigo({ nome, obra: '', tier, tags: d.tags || [], acoes: d.acoes || [], capturavel: false }, ctx);
+      // Figurante (Capturing Extras): gente comum sem nome, capturável pelo meio do grupo.
+      const base = baseDoInimigo({ nome, obra: '', tier, tags: d.tags || [], acoes: d.acoes || [], capturavel: !!d.figurante }, ctx);
+      if (d.figurante) base.figurante = true;
       // World Variance: inimigos comuns um pouco mais duros ou mais fracos neste mundo.
       const fator = fatorDeInimigosDoMundo(ctx.jogo, ctx.local);
       if (fator !== 1) for (const k of Object.keys(base.atributos)) base.atributos[k] = Math.max(1, Math.round(base.atributos[k] * fator));

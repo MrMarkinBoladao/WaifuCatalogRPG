@@ -163,7 +163,7 @@ O documento dá três meios: uma Binding, alguns Other Controls, ou uma confiss�
 2. **Por afinidade:** conversar, ajudar e impressionar sobem a afinidade com um personagem (0 a 100). Em 100, ele faz a confissão sincera e entra no séquito. Lures e Talents sociais aceleram.
 3. **Por situação:** uma situação pode capturar direto (`capturar`), quando o texto justifica.
 
-Quem é capturado entra na build como companion com `entrada captura`, e **o motor do Builder paga o valor de captura** pela Intensity da build. Vender é marcar o estado `vendida`, e o motor paga a venda. Personagens genéricos (sem nome no banco) não são capturáveis.
+Quem é capturado entra na build como companion com `entrada captura`, e **o motor do Builder paga o valor de captura** pela Intensity da build. Vender é marcar o estado `vendida`, e o motor paga a venda. Personagens genéricos (sem nome no banco) só são capturáveis quando o inimigo é marcado `figurante` (gente comum: bandido, capanga, soldado, guarda, cultista...). Figurante entra com o papel `figurante`, um nome próprio (o genérico e um número) e a obra do mundo; o motor paga 5% do preço do tier na captura e nada na venda (Capturing Extras).
 
 ## Missões da Company
 
@@ -482,6 +482,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 32 (feita, v0.32.0) — exploração e social:** lugares escondidos em sete mapas, revelados por trilhas e rumores (efeito `descobrir`, condição `lugarEscondido`); quatro achados; persuasão com abordagens que pesam pelo jeito do alvo. Próximas: as regras do catálogo ainda ausentes. Só depois, mundos novos.
 
 **Etapa 33 (feita, v0.33.0) — compras de pessoa:** na loja, Slightly Used (30% a menos; a pessoa chega mais desconfiada) e follower de alguém do séquito (mesma obra, tier menor, metade do preço, pelo motor do Builder). Próximas: figurantes e o resto das regras do catálogo.
+
+**Etapa 34 (feita, v0.34.0) — figurantes:** inimigos genéricos de gente comum (`figurante: true` em `dados/inimigos.json`) podem ser capturados com o meio do grupo; entram como figurantes (5% do preço, sem venda). Próximas: Sanctuary Laws e o resto das regras do catálogo.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

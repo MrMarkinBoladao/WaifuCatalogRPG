@@ -47,12 +47,14 @@ export function estaNoSequito(jogo, nome, obra) {
 
 // Captura: a pessoa entra como companion com entrada `captura`. O motor do Builder paga o
 // valor de captura pela Intensity. Devolve { ok, ganho, motivo }.
+// Figurante (Capturing Extras): a linha leva o papel figurante, e o motor do Builder paga 5% do
+// preço na captura e nada na venda.
 export function registrarCaptura(jogo, dados, { nome, obra, tier, papel = 'companion' }) {
   if (estaNaBuild(jogo, nome, obra)) return { ok: false, motivo: nome + ' já está na build.' };
   const b = acharNoBanco(dados, nome, obra);
   const t = tier != null && tier !== '' ? tier : b ? b.tier : 1;
   const antes = saldo(jogo, dados);
-  jogo.build.companions.push({ nome, obra: obra || (b ? b.obra : ''), tier: t, entrada: 'captura', papel: papelDeEntrada(jogo, dados, papel), estado: 'no séquito' });
+  jogo.build.companions.push({ nome, obra: obra || (b ? b.obra : ''), tier: t, entrada: 'captura', papel: papel === 'figurante' ? 'figurante' : papelDeEntrada(jogo, dados, papel), estado: 'no séquito' });
   preencherRebates(jogo.build, dados);
   const ganho = saldo(jogo, dados) - antes;
   const chave = chaveDaPessoa(nome, obra);

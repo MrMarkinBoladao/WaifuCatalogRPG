@@ -589,6 +589,13 @@ const RAMOS_PADRAO = {
   fuga: { texto: ['O grupo escapa.'] },
 };
 
+
+// Figurante capturado: ganha um nome próprio (o genérico e um número) e a obra do mundo onde foi pego.
+function pessoaDoFigurante(jogo, cap) {
+  const n = (jogo.build.companions || []).filter((x) => x.papel === 'figurante').length + estadoDosVinculos(jogo).emAndamento.filter((x) => x.figurante).length + 1;
+  return { nome: String(cap.nome).replace(/ [A-Z]$/, '') + ' nº ' + n, obra: localAtual(jogo.build).mundo, tier: cap.tier, figurante: true };
+}
+
 function terminarCombate(jogo, dados) {
   const cena = jogo.cena;
   const c = cena.combate;
@@ -605,7 +612,7 @@ function terminarCombate(jogo, dados) {
   // O meio de maior bônus é o que prende: o Shroud na hora; o selo e a joia levam dias.
   const meio = c.meiosDeCaptura.slice().sort((a, b) => (b.bonus || 0) - (a.bonus || 0))[0] || null;
   for (const cap of c.capturados) {
-    const pessoa = cap.ref || cap;
+    const pessoa = cap.figurante ? pessoaDoFigurante(jogo, cap) : cap.ref || cap;
     const inicio = comecarCaptura(jogo, dados, pessoa, meio, { vencida: true });
     if (inicio.imediata) resumo.push(...capturar(ctx, pessoa, 'cede à captura', inicio.metodo));
     else {

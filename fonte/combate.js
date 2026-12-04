@@ -25,7 +25,7 @@ export const ESTADOS_DE_COMBATE = {
 const ACOES_BASICAS = {
   atacar: { nome: 'Atacar', alvo: 'inimigo', descricao: 'Ataque normal.' },
   defender: { nome: 'Defender', alvo: 'proprio', descricao: 'Metade do dano até a próxima vez.' },
-  capturar: { nome: 'Capturar', alvo: 'inimigo', descricao: 'Tenta capturar um alvo nomeado. Quanto mais ferido, mais fácil.' },
+  capturar: { nome: 'Capturar', alvo: 'inimigo', descricao: 'Tenta capturar um alvo nomeado ou um figurante (gente comum, que vale pouco). Quanto mais ferido, mais fácil.' },
   fugir: { nome: 'Fugir', alvo: 'nenhum', descricao: 'O grupo tenta escapar.' },
   conjunto: { nome: 'Ataque conjunto', alvo: 'inimigo', descricao: 'Ataca junto com quem tem laço forte, uma vez por luta para cada dupla.' },
 };
@@ -53,6 +53,7 @@ export function combatente(base, lado, indice) {
     chave: base.chave || null,
     ehContractor: !!base.ehContractor,
     capturavel: lado === 'inimigos' && !!base.capturavel,
+    figurante: !!base.figurante,
     ref: base.ref || null,
     pvMax: a.pvMax,
     pv: base.pv == null ? a.pvMax : Math.max(0, Math.min(a.pvMax, base.pv)),
@@ -349,7 +350,7 @@ function resolver(c, ator, escolha, dados, sorte) {
     if (passouNaChance(sorte, p)) {
       alvo.capturado = true;
       alvo.estados = {};
-      c.capturados.push({ nome: alvo.nome, obra: alvo.obra, tier: alvo.tier, ref: alvo.ref });
+      c.capturados.push({ nome: alvo.nome, obra: alvo.obra, tier: alvo.tier, ref: alvo.ref, figurante: alvo.figurante });
       registrar(c, ator.nome + ' captura ' + alvo.nome + '!');
     } else {
       registrar(c, ator.nome + ' tenta capturar ' + alvo.nome + ', mas não consegue (' + Math.round(p * 100) + '%).');

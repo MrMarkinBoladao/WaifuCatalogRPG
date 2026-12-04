@@ -1,27 +1,32 @@
 {
-  "_sobre": "Inimigos genéricos, sem nome no banco (não são capturáveis). tier pode ser número ou expressão com dr (\"dr-1\"). tags dão a habilidade da tag; acoes acrescenta habilidades de dados/efeitos/acoes.json. O mapa de cada mundo (dados/mundos/) pode dar nome e jeito local a cada um: o \"soldado\" de Gensokyo é um youkai.",
+  "_sobre": "Inimigos genéricos, sem nome no banco. Só os marcados com figurante: true (gente comum, não bicho nem monstro) podem ser capturados, como figurantes (Capturing Extras: 5% do preço, sem valor de venda). tier pode ser número ou expressão com dr (\"dr-1\"). tags dão a habilidade da tag; acoes acrescenta habilidades de dados/efeitos/acoes.json. O mapa de cada mundo (dados/mundos/) pode dar nome e jeito local a cada um: o \"soldado\" de Gensokyo é um youkai.",
   "inimigos": {
     "bandido": {
+      "figurante": true,
       "nome": "Bandido",
       "tier": 2,
       "descricao": "Gente armada que vive de assalto."
     },
     "capanga": {
+      "figurante": true,
       "nome": "Capanga",
       "tier": "dr-2",
       "descricao": "Músculo contratado por alguém mais importante."
     },
     "soldado": {
+      "figurante": true,
       "nome": "Soldado",
       "tier": "dr-1",
       "descricao": "Treinado, equipado e em grupo."
     },
     "veterano": {
+      "figurante": true,
       "nome": "Veterano",
       "tier": "dr",
       "descricao": "Lutador experiente do mundo atual."
     },
     "guarda": {
+      "figurante": true,
       "nome": "Guarda",
       "tier": "dr-1",
       "descricao": "A autoridade local: polícia, milícia, guarda da cidade."
@@ -67,6 +72,7 @@
       "descricao": "Algo que se alimenta de vida."
     },
     "cultista": {
+      "figurante": true,
       "nome": "Cultista",
       "tier": "dr-1",
       "tags": [
@@ -75,6 +81,7 @@
       "descricao": "Seguidor de um poder que corrompe."
     },
     "feiticeiro": {
+      "figurante": true,
       "nome": "Feiticeiro",
       "tier": "dr",
       "tags": [
@@ -83,6 +90,7 @@
       "descricao": "Usa magia para dobrar mentes."
     },
     "assassino": {
+      "figurante": true,
       "nome": "Assassino",
       "tier": "dr",
       "tags": [
@@ -133,6 +141,7 @@
       "descricao": "Jovem para um dragão. Enorme para todo o resto."
     },
     "mestre-de-dojo": {
+      "figurante": true,
       "nome": "Mestre do dojo",
       "tier": "dr",
       "acoes": [

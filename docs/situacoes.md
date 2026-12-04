@@ -171,7 +171,7 @@ Formas de inimigo, que podem se misturar na lista:
 - **Risco de morte.** Toda luta que não é `amistoso` pode matar (20% para cada um que caiu, numa derrota). `letal: true` marca a luta em que o inimigo quer matar de verdade (um assassino, um chefe que mata) e sobe para 35%; use pouco. `letal: false` tira o risco de uma luta que não é amistosa mas não mata: duelo de spell cards em Gensokyo, briga de guilda, polícia que prende (a reputação continua contando, ao contrário de `amistoso`). Luta sem fuga (`podeFugir: false`) nunca mata, e o validador recusa `letal: true` sem fuga. A tag Fatality (`id`) sozinha não muda nada. Regras em [`design.md`](design.md#morte-e-garantia).
 - **Texto de captura.** Cada luta com alvo que tem ramo `captura` precisa de texto próprio, que fale daquela pessoa e daquela cena; o validador recusa um texto igual ao de outra situação.
 - Afinidade com quem já entrou no séquito não muda nada (o efeito é ignorado).
-- Só personagens do banco são capturáveis. Inimigos genéricos e escritos na hora não são.
+- Só personagens do banco e figurantes são capturáveis. Figurante é o inimigo genérico marcado `figurante: true` em `dados/inimigos.json` (gente comum, não bicho nem monstro); inimigos escritos na hora não são.
 
 ## Alvo
 

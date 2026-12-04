@@ -80,7 +80,8 @@
   },
   "inimigos": {
     "capanga": {
-      "nome": "Goblin"
+      "nome": "Goblin",
+      "figurante": false
     },
     "bandido": {
       "nome": "Bandido"

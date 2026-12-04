@@ -92,7 +92,7 @@ export function comecarCaptura(jogo, dados, pessoa, meio, { vencida = true } = {
       periodos = (vencida ? DIAS_DA_JOIA_VENCIDA : DIAS_DA_JOIA) * PERIODOS.length;
     }
     const fim = periodoAgora(jogo) + periodos;
-    v.emAndamento.push({ chave: chaveDaPessoa(pessoa.nome, pessoa.obra), nome: pessoa.nome, obra: pessoa.obra, tier: pessoa.tier, metodo, fim, dia: Math.floor(fim / PERIODOS.length) + 1 });
+    v.emAndamento.push({ chave: chaveDaPessoa(pessoa.nome, pessoa.obra), nome: pessoa.nome, obra: pessoa.obra, tier: pessoa.tier, metodo, fim, dia: Math.floor(fim / PERIODOS.length) + 1, ...(pessoa.figurante ? { figurante: true } : {}) });
     const quando = 'no dia ' + (Math.floor(fim / PERIODOS.length) + 1);
     return {
       imediata: false,
