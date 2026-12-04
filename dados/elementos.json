@@ -1,0 +1,17 @@
+{
+  "_sobre": "Os doze Catalog Elements (regras-adicionais.md). `oposto`: o documento só diz que Volcanic e Boreal, e Bestial e Burial, são opostos; Luminal e Umbral são opostos pelo nome; os outros três pares são leitura do RPG (terra e mar, natureza e máquina, céu e espaço-tempo). Na luta, golpe elemental contra o elemento oposto faz 50% a mais, e contra o mesmo elemento, metade. `tema`: o que o tema do Stronghold faz na noite em casa (mesmas chaves de dados/casa.json) e como o perigo do Dominion aparece.",
+  "elementos": {
+    "luminal": { "nome": "Luminal", "rotulo": "luz", "oposto": "umbral", "tema": { "noite": { "cura": 15 }, "perigo": "uma luz que cega quem não é da casa" } },
+    "umbral": { "nome": "Umbral", "rotulo": "sombra", "oposto": "luminal", "tema": { "noite": { "confianca": 1 }, "perigo": "uma escuridão que pesa no corpo de quem invade" } },
+    "volcanic": { "nome": "Volcanic", "rotulo": "fogo", "oposto": "boreal", "tema": { "noite": { "cura": 10 }, "perigo": "o calor do chão de magma" } },
+    "boreal": { "nome": "Boreal", "rotulo": "gelo", "oposto": "volcanic", "tema": { "noite": { "lacoRivalidade": -1 }, "perigo": "um frio que corta" } },
+    "xeric": { "nome": "Xeric", "rotulo": "terra", "oposto": "pelagic", "tema": { "noite": { "cura": 10 }, "perigo": "a areia e as pedras que se mexem sozinhas" } },
+    "pelagic": { "nome": "Pelagic", "rotulo": "mar", "oposto": "xeric", "tema": { "noite": { "amizade": 1 }, "perigo": "a água que sobe até o peito" } },
+    "storm": { "nome": "Storm", "rotulo": "céu", "oposto": "astral", "tema": { "noite": { "lacoAmizade": 1 }, "perigo": "raios e ventos que não param" } },
+    "bestial": { "nome": "Bestial", "rotulo": "fauna", "oposto": "burial", "tema": { "noite": { "lacoAmizade": 1 }, "perigo": "os bichos da casa, que não gostam de estranhos" } },
+    "jungle": { "nome": "Jungle", "rotulo": "flora", "oposto": "cyber", "tema": { "noite": { "cura": 15 }, "perigo": "esporos e cipós" } },
+    "burial": { "nome": "Burial", "rotulo": "morte", "oposto": "bestial", "tema": { "noite": { "confianca": 1 }, "perigo": "um ar de túmulo que suga as forças" } },
+    "cyber": { "nome": "Cyber", "rotulo": "tecnologia", "oposto": "jungle", "tema": { "noite": { "cura": 10 }, "perigo": "torres de defesa e campos de força" } },
+    "astral": { "nome": "Astral", "rotulo": "espaço-tempo", "oposto": "storm", "tema": { "noite": { "amizade": 1, "confianca": 1 }, "perigo": "a gravidade torta e corredores que voltam ao começo" } }
+  }
+}

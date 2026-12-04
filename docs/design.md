@@ -354,8 +354,19 @@ Regras em `sanctuaries-e-strongholds/stronghold.md`; código em `fonte/stronghol
 - **Stronghold Commander.** Uma dedicada nomeada Commander triplica o próprio DP, e o fundo inteiro se multiplica pelo tier dela (4 a 6: x2; 7 a 9: x3; 10 ou imaginário: x4).
 - **Layers** (10 DP cada) viram cômodos, porque o documento deixa o uso do espaço com o contractor: salão de treino (treinar em casa rende o triplo), enfermaria (a noite em casa cura 30% a mais), biblioteca (+1 nos testes místicos e mentais), oficina (+1 nos técnicos).
 - **Gateway** (5 DP): leva uma semana para se formar; pronto, da Citadel se atravessa para uma seleção de três mundos novos, como no documento.
-- **Fundo.** O DP não se gasta: fica alocado. Se ele cai (alguém volta ao séquito, é vendida ou morre), no dia seguinte o que passou do fundo desaba, o Gateway em formação primeiro, depois a Layer mais nova.
-- Ficam para depois: Bastions em outros mundos, Tunnels, Size Increase, temas elementais, Corruption, Dungeon Core e as salas especiais (Commerce, Broadcast, Spawning Pits).
+- **Bastion** (5 DP, uma semana; 0.36.0): o Stronghold cresce para dentro do lugar onde o grupo está, em qualquer mundo. Pronto, é Dominion como a casa: a noite lá cura como em casa, e o Sanctuary, as Laws, o tema e as Spawning Pits valem nas lutas lá dentro.
+- **Tunnel** (5 DP): liga a Citadel a um Bastion pronto. De casa se sai no Bastion, mesmo em outro mundo, e do Bastion se volta para casa, sem gastar período.
+- **Fundo.** O DP não se gasta: fica alocado. Se ele cai (alguém volta ao séquito, é vendida ou morre), no dia seguinte o que passou do fundo desaba: o Gateway em formação, os Tunnels, os Bastions e, por último, as Layers, sempre o mais novo primeiro.
+- **Stronghold Themes** e **Additional Themes:** o elemento escolhido (ver *Elementos*) mexe na noite em casa e vira perigo para quem invade um Dominion: 10% da vida com 10 DP, 20% com 100, 30% com 1.000. Quem é do elemento do tema não sente; quem é do oposto sente em dobro. Os Talents e Defenses grátis do tema ficam com o motor do Builder.
+- **Dungeon Core** dobra o DP dos dedicados. **Spawning Pits** (com 10 DP ou mais): os minions cercam os invasores de um Dominion (-10% de vida e de ataque). **Commerce Room:** a cada 7 dias, o comércio rende 10% do DP total (mínimo 5 créditos). **Icon of Corruption** (pede tema): a cada 7 dias, Loot de 5 créditos por Bastion pronto. **My Precious Temptation:** num mundo com Bastion, quem o grupo conhece já chega com 5 de afinidade. **Broadcast Room** (pede Dungeon Core): a vidência mostra os lugares escondidos dos mundos com Bastion.
+- Ficam só na build: Size Increase (o tamanho não tem peça no jogo) e as partes sexuais das salas.
+
+## Elementos
+
+Os doze Catalog Elements (`dados/elementos.json`, código em `fonte/elementos.js`): Luminal, Umbral, Volcanic, Boreal, Xeric, Pelagic, Storm, Bestial, Jungle, Burial, Cyber e Astral. Cada um tem um oposto: o documento só diz que Volcanic e Boreal, e Bestial e Burial, são opostos; Luminal e Umbral são pelo nome; os outros três pares (Xeric e Pelagic, Jungle e Cyber, Storm e Astral) são leitura do RPG.
+
+- **Na luta:** ação marcada `elemental` (Fúria elemental, sopro de dragão) usa o elemento de quem ataca. Contra o elemento oposto, +50%; contra o mesmo, metade. O contractor tem o elemento do Elemental Shroud e os do Prismatic Shroud (o melhor contra cada alvo). Inimigos genéricos podem ter `elemento` (`dados/inimigos.json`): fera e fera grande são Bestial, espectro é Burial, autômato é Cyber, e assim por diante.
+- **No Stronghold:** ver *Stronghold Themes* acima.
 
 ## Registro
 
@@ -487,6 +498,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 34 (feita, v0.34.0) — figurantes:** inimigos genéricos de gente comum (`figurante: true` em `dados/inimigos.json`) podem ser capturados com o meio do grupo; entram como figurantes (5% do preço, sem venda). Próximas: Sanctuary Laws e o resto das regras do catálogo.
 
 **Etapa 35 (feita, v0.35.0) — Sanctuary e Laws:** quem ataca o grupo dentro de casa perde um tier; seis Laws enfraquecem invasores pela Jurisdiction (tags de defesa), Tax Laws cobram multa e Laws of Reality aceleram o treino em casa; card do Sanctuary na casa. Próximas: Stronghold (Bastions, Tunnels, temas, Corruption) e o sistema elemental.
+
+**Etapa 36 (feita, v0.36.0) — Stronghold e elementos:** Bastions em qualquer mundo, Tunnels sem gastar período, Dungeon Core, temas elementais com perigo para invasores, Spawning Pits, Commerce Room, Icon of Corruption, My Precious Temptation e Broadcast Room; os doze Catalog Elements com opostos na luta. Próximas: Template Stacking, Power Swap, Added Potential e o resto das Other Perks.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

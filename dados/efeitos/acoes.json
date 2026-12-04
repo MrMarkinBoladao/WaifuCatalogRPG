@@ -18,6 +18,7 @@
       "dano": 1.5
     },
     "furia-elemental": {
+      "elemental": true,
       "nome": "Fúria elemental",
       "descricao": "Fogo, gelo, raio ou tempestade em todos os inimigos.",
       "alvo": "inimigos",
@@ -137,6 +138,7 @@
       "tag": "tm"
     },
     "sopro-de-dragao": {
+      "elemental": true,
       "nome": "Sopro de dragão",
       "descricao": "Um sopro elemental em todos os inimigos.",
       "alvo": "inimigos",

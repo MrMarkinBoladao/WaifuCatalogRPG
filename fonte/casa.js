@@ -3,7 +3,8 @@
 // Regras em sanctuaries-e-strongholds/demiplane.md e sanctuary.md; como o RPG aplica, em
 // docs/design.md#a-casa.
 import { efeitosDoGrupo } from './grupo.js';
-import { comodosDoStronghold } from './stronghold.js';
+import { comodosDoStronghold, devotionPoints, temNoStronghold, temStronghold } from './stronghold.js';
+import { temasDoStronghold, definicaoDoElemento } from './elementos.js';
 
 export const LUGAR_DA_CASA = 'casa';
 
@@ -69,6 +70,11 @@ export function efeitoDaNoiteEmCasa(jogo, dados) {
     if (!m.feita || !m.disponivel) continue;
     for (const [k, v] of Object.entries(m.noite || {})) total[k] = (total[k] || 0) + v;
   }
+  // O tema do Stronghold (Stronghold Themes) também mexe na noite (dados/elementos.json).
+  for (const el of temasDoStronghold(jogo, dados)) {
+    const d = definicaoDoElemento(dados, el);
+    for (const [k, v] of Object.entries((d && d.tema && d.tema.noite) || {})) total[k] = (total[k] || 0) + v;
+  }
   return total;
 }
 
@@ -101,9 +107,11 @@ function multiplicar(atr, fatores) {
 // começar) e devolve as linhas para o registro. O Sanctuary sozinho já tira um tier de quem ataca
 // (Infraction Extreme); cada Law soma a sua Consequence a quem cai na Jurisdiction dela.
 export function aplicarLeisDaCasa(jogo, dados, inimigos) {
-  if (!comodosDaCasa(jogo, dados).has('santuario') || !inimigos.length) return [];
+  if (!inimigos.length) return [];
+  const linhas = aplicarDominioDoStronghold(jogo, dados, inimigos);
+  if (!comodosDaCasa(jogo, dados).has('santuario')) return linhas;
   const leis = leisDaCasa(jogo, dados);
-  const linhas = ['O Sanctuary pune quem ataca o grupo dentro dele: os invasores perdem um tier de força.'];
+  linhas.push('O Sanctuary pune quem ataca o grupo dentro dele: os invasores perdem um tier de força.');
   for (const b of inimigos) {
     multiplicar(b.atributos, { pvMax: 1 / 1.5, ataque: 1 / 1.5, defesa: 1 / 1.5 });
     b.atributos.velocidade = Math.max(1, b.atributos.velocidade - 2);
@@ -115,6 +123,36 @@ export function aplicarLeisDaCasa(jogo, dados, inimigos) {
     if (!alvos.length) continue;
     for (const b of alvos) multiplicar(b.atributos, lei.atributos);
     linhas.push(lei.nome + ': ' + lei.texto + '.');
+  }
+  return linhas;
+}
+
+// Perigo do tema (Stronghold Themes, Hazards): o fundo de DP diz a força. 10 DP: 10% da vida de
+// quem invade; 100 DP: 20%; 1.000 DP: 30%. Quem é do elemento do tema não sente; quem é do oposto
+// sente em dobro. Spawning Pits: os minions cercam os invasores (-10% de vida e de ataque).
+export function perigoDoTema(dp) {
+  return dp >= 1000 ? 0.3 : dp >= 100 ? 0.2 : dp >= 10 ? 0.1 : 0;
+}
+
+function aplicarDominioDoStronghold(jogo, dados, inimigos) {
+  if (!temStronghold(jogo, dados)) return [];
+  const linhas = [];
+  const dp = devotionPoints(jogo, dados).total;
+  const temas = temasDoStronghold(jogo, dados);
+  const p = perigoDoTema(dp);
+  if (temas.length && p > 0) {
+    const opostos = temas.map((t) => (definicaoDoElemento(dados, t) || {}).oposto);
+    for (const b of inimigos) {
+      const els = b.elementos || [];
+      if (els.some((e) => temas.includes(e))) continue;
+      const f = els.some((e) => opostos.includes(e)) ? 2 * p : p;
+      multiplicar(b.atributos, { pvMax: 1 - f });
+    }
+    linhas.push('O tema do Stronghold se volta contra os invasores: ' + temas.map((t) => (definicaoDoElemento(dados, t) || {}).tema.perigo).join('; ') + '.');
+  }
+  if (temNoStronghold(jogo, dados, 'spawning-pits') && dp >= 10) {
+    for (const b of inimigos) multiplicar(b.atributos, { pvMax: 0.9, ataque: 0.9 });
+    linhas.push('Os minions das Spawning Pits cercam os invasores.');
   }
   return linhas;
 }

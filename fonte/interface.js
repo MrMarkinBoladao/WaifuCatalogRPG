@@ -4,7 +4,7 @@ import {
   lerBuild, novaPartida, resumoDaBase, resumoDaHistoria, explorar, seguirHistoria, irPara, escolherNaCena, continuar,
   acaoNoCombate, combateAutomatico, descansar, alternarAtivo, trocarNoGrupo, quemFicaForaDaLuta, pedirRideNoApp, resumoDaEquipe, definirFormacao, comprarMelhoriaDaCasa, perfilDaCompanion, enciclopedia, conquistasDaPartida,
   resumoDoPvp, irAoClube, desafiarContractor, invadirMundo, atenderChamado, recusarChamado, venderMembro, categoriasDaLoja, opcoesDaLoja, precoNaLoja, comprarNaLoja, buscarPessoas,
-  precoDePessoa, comprarPessoaDoBanco, mestresPossiveis, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
+  precoDePessoa, comprarPessoaDoBanco, mestresPossiveis, erguerBastionAqui, abrirTunelDoStronghold, atravessarTunel, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
   construirNoStronghold, atravessarGateway, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
@@ -250,6 +250,19 @@ export function iniciarInterface(doc, dados) {
     for (const g of sh.gateways) x += '<p class="apagado">Gateway ' + (g.pronto <= b.dia ? 'pronto' : 'se formando, pronto no dia ' + g.pronto) + '.</p>';
     x += '<div class="linha" style="margin-top:6px"><select id="sh-comodo">' + Object.entries(sh.comodos).map(([k, c]) => '<option value="' + k + '">' + esc(c.nome) + '</option>').join('') + '</select><button class="pequeno" data-acao="construir"' + (sh.livre >= 10 ? '' : ' disabled') + '>Layer</button><button class="pequeno" data-acao="construir" data-oque="gateway"' + (sh.livre >= 5 ? '' : ' disabled') + '>Gateway</button></div>';
     if (b.gatewayPronto && !b.portal) x += '<button class="largo" style="margin-top:8px" data-acao="gateway">Atravessar o Gateway</button>';
+    if (b.temas.length) x += '<p class="apagado">Tema: ' + esc(b.temas.join(', ')) + '.</p>';
+    // Bastions e Tunnels: 5 DP cada.
+    if (sh.bastioes.length) {
+      x += '<h3 style="margin-top:10px">Bastions</h3>';
+      for (const bs of sh.bastioes) {
+        const pronto = bs.pronto <= b.dia;
+        x += '<div class="linha entre" style="margin-top:4px"><span>' + esc(bs.nomeDoLugar) + ' <span class="apagado">(' + esc(bs.mundo) + (pronto ? '' : ', pronto no dia ' + bs.pronto) + ')</span></span>';
+        if (pronto && !bs.tunel) x += '<button class="pequeno" data-acao="tunel" data-i="' + bs.indice + '"' + (sh.livre >= 5 ? '' : ' disabled') + '>Tunnel (5 DP)</button>';
+        else if (bs.tunel && (b.emCasa || (b.bastiaoAqui && b.bastiaoAqui.indice === bs.indice))) x += '<button class="pequeno" data-acao="atravessar-tunel" data-i="' + bs.indice + '">' + (b.emCasa ? 'Ir pelo Tunnel' : 'Voltar à Citadel') + '</button>';
+        x += '</div>';
+      }
+    }
+    if (!b.emCasa && !b.bastiaoAqui) x += '<button class="pequeno" style="margin-top:8px" data-acao="bastion"' + (sh.livre >= 5 ? '' : ' disabled') + '>Erguer um Bastion aqui (5 DP, uma semana)</button>';
     return x + '</div>';
   }
 
@@ -1234,6 +1247,20 @@ export function iniciarInterface(doc, dados) {
     },
     gateway() {
       atravessarGateway(ui.jogo, dados);
+      depoisDaAcao();
+    },
+    bastion() {
+      const r = erguerBastionAqui(ui.jogo, dados);
+      avisar(r.ok ? r.mensagens.join(' ') : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    tunel(d) {
+      const r = abrirTunelDoStronghold(ui.jogo, dados, Number(d.i));
+      avisar(r.ok ? r.mensagens.join(' ') : r.motivo);
+      depoisDaAcao({ topo: false });
+    },
+    'atravessar-tunel'(d) {
+      avisar(atravessarTunel(ui.jogo, dados, Number(d.i)).join(' '));
       depoisDaAcao();
     },
     conversar(d) {

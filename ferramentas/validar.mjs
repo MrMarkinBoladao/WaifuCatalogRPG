@@ -45,6 +45,12 @@ export function validar(dados) {
   for (const c of Object.values(dados.categorias)) for (const o of c.opcoes) opcoes.set(o.id, o);
   const acoes = dados.jogo.acoes.acoes;
   const genericos = dados.jogo.inimigos.inimigos;
+  // Catalog Elements: pares de opostos e elemento dos inimigos genéricos.
+  const elementos = (dados.jogo.elementos && dados.jogo.elementos.elementos) || {};
+  for (const [id, e] of Object.entries(elementos)) {
+    if (!elementos[e.oposto] || elementos[e.oposto].oposto !== id) erros.push('elementos.json: ' + id + ' tem oposto que não volta para ele.');
+  }
+  for (const [id, g] of Object.entries(genericos)) if (g.elemento && !elementos[g.elemento]) erros.push('inimigos.json: ' + id + ' tem elemento desconhecido "' + g.elemento + '".');
   const situacoes = dados.jogo.situacoes;
   const idsSit = new Set();
   const missoes = dados.jogo.missoes;

@@ -84,6 +84,7 @@ export function carregarDadosDoJogo() {
     pvp: lerJson(join(d, 'pvp.json')),
     conquistas: lerJson(join(d, 'conquistas.json')),
     casa: lerJson(join(d, 'casa.json')),
+    elementos: lerJson(join(d, 'elementos.json')),
     elegibilidade: lerJson(join(d, 'elegibilidade.json')),
     personalidades: lerJson(join(d, 'personalidades.json')),
     missoes: carregarMissoes(),

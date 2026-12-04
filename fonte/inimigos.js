@@ -200,6 +200,7 @@ export function resolverInimigos(lista, ctx, vars) {
       // Figurante (Capturing Extras): gente comum sem nome, capturável pelo meio do grupo.
       const base = baseDoInimigo({ nome, obra: '', tier, tags: d.tags || [], acoes: d.acoes || [], capturavel: !!d.figurante }, ctx);
       if (d.figurante) base.figurante = true;
+      if (d.elemento) base.elementos = [d.elemento];
       // World Variance: inimigos comuns um pouco mais duros ou mais fracos neste mundo.
       const fator = fatorDeInimigosDoMundo(ctx.jogo, ctx.local);
       if (fator !== 1) for (const k of Object.keys(base.atributos)) base.atributos[k] = Math.max(1, Math.round(base.atributos[k] * fator));

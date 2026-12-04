@@ -1,5 +1,5 @@
 {
-  "_sobre": "Inimigos genéricos, sem nome no banco. Só os marcados com figurante: true (gente comum, não bicho nem monstro) podem ser capturados, como figurantes (Capturing Extras: 5% do preço, sem valor de venda). tier pode ser número ou expressão com dr (\"dr-1\"). tags dão a habilidade da tag; acoes acrescenta habilidades de dados/efeitos/acoes.json. O mapa de cada mundo (dados/mundos/) pode dar nome e jeito local a cada um: o \"soldado\" de Gensokyo é um youkai.",
+  "_sobre": "Inimigos genéricos, sem nome no banco. Só os marcados com figurante: true (gente comum, não bicho nem monstro) podem ser capturados, como figurantes (Capturing Extras: 5% do preço, sem valor de venda). `elemento`: o Catalog Element do bicho (dados/elementos.json), que pesa contra golpes elementais. tier pode ser número ou expressão com dr (\"dr-1\"). tags dão a habilidade da tag; acoes acrescenta habilidades de dados/efeitos/acoes.json. O mapa de cada mundo (dados/mundos/) pode dar nome e jeito local a cada um: o \"soldado\" de Gensokyo é um youkai.",
   "inimigos": {
     "bandido": {
       "figurante": true,
@@ -32,6 +32,7 @@
       "descricao": "A autoridade local: polícia, milícia, guarda da cidade."
     },
     "fera": {
+      "elemento": "bestial",
       "nome": "Fera",
       "tier": "dr-2",
       "tags": [
@@ -40,6 +41,7 @@
       "descricao": "Um bicho selvagem com fome."
     },
     "fera-grande": {
+      "elemento": "bestial",
       "nome": "Fera grande",
       "tier": "dr",
       "tags": [
@@ -56,6 +58,7 @@
       "descricao": "Uma ameaça típica deste mundo."
     },
     "monstro-venenoso": {
+      "elemento": "jungle",
       "nome": "Monstro venenoso",
       "tier": "dr-1",
       "tags": [
@@ -64,6 +67,7 @@
       "descricao": "Presas, ferrões ou esporos."
     },
     "espectro": {
+      "elemento": "burial",
       "nome": "Espectro",
       "tier": "dr",
       "tags": [
@@ -100,6 +104,7 @@
       "descricao": "Mata por profissão."
     },
     "automato": {
+      "elemento": "cyber",
       "nome": "Autômato",
       "tier": "dr-1",
       "tags": [
@@ -108,6 +113,7 @@
       "descricao": "Máquina de guarda ou de guerra."
     },
     "demonio-menor": {
+      "elemento": "umbral",
       "nome": "Demônio menor",
       "tier": "dr",
       "tags": [
@@ -117,6 +123,7 @@
       "descricao": "Uma criatura de outro plano."
     },
     "elemental": {
+      "elemento": "storm",
       "nome": "Elemental",
       "tier": "dr",
       "tags": [
@@ -125,6 +132,7 @@
       "descricao": "Um espírito de fogo, gelo, raio ou tempestade."
     },
     "gigante": {
+      "elemento": "xeric",
       "nome": "Gigante",
       "tier": "dr+1",
       "acoes": [
@@ -133,6 +141,7 @@
       "descricao": "Grande demais para ser ignorado."
     },
     "dragao-jovem": {
+      "elemento": "volcanic",
       "nome": "Dragão jovem",
       "tier": "dr+1",
       "tags": [

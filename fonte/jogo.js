@@ -11,7 +11,7 @@ import { resultadoDaBuild, localAtual, mundoEhDaObra } from './leitura.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, darExperiencia, estadoDoMembro, marcarAtivo } from './grupo.js';
 import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } from './combate.js';
 import { resolverInimigos } from './inimigos.js';
-import { venderCompanion, preencherRebates, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild, lancarCreditos } from './escrita.js';
+import { registrarMundo, venderCompanion, preencherRebates, simularCompra, comprarOpcao, simularCompraDePessoa, comprarPessoa, estaNaBuild, lancarCreditos } from './escrita.js';
 import {
   atualizarOfertas, aceitarMissao, abandonarMissao, conferirPrazos, registrarEvento, condicoesNoMundo, renovarOfertas, recusarItem,
   renovacoesRestantes, missoesAtivas,
@@ -23,6 +23,7 @@ import {
   conferirPvpNoDia, sortearEncontro, espolioDaInvasao, pagamentoDoChamado, DIAS_ENTRE_INVASOES, DIAS_DE_CONTRA_INVASAO,
 } from './pvp.js';
 import { conferirConquistas, enciclopediaDaPartida, resumoDasConquistas } from './registro.js';
+import { elementosDoContractor, temasDoStronghold, definicaoDoElemento } from './elementos.js';
 import { aplicarEquipe, escolherFormacao, formacaoDoJogo, FORMACOES, paresDaEquipe } from './equipe.js';
 import { conferirRides, viagemDeRide, bonusDeFugaDaRide, pedirRide, resumoDasRides, ridesDoComeco } from './rides.js';
 import {
@@ -41,18 +42,18 @@ import { conviver } from './lures.js';
 import { calendario, eventosHoje, resumoDaReputacao, depoisDeVencerPessoas } from './reputacao.js';
 import {
   estadoDoStronghold, dedicar, nomearComandante, construirCamada, construirGateway, gatewayPronto, usarGateway, acertarFundo,
-  comodosDoStronghold, resumoDoStronghold,
+  comodosDoStronghold, resumoDoStronghold, erguerBastion, abrirTunel, bastiaoEm, bastioesProntos, temNoStronghold, devotionPoints,
 } from './stronghold.js';
 import { estadoDoSalario, pagarSalario, servicosAqui, usarServico } from './servicos.js';
 import {
   estadoDasRelacoes, mudarRelacao, recusaLutar, depoisDaVitoria, depoisDaDerrota, perfilDoMembro, mudarLaco, depoisDoTreino, depoisDaVenda, conferirAusencias, conversar, ligarRomance,
 } from './relacoes.js';
-import { lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa, melhoriasDaCasa, registrarMelhoria, efeitoDaNoiteEmCasa, aplicarLeisDaCasa, multaDaCasa, treinoAceleradoEmCasa, leisDaCasa, LEIS_DA_CASA } from './casa.js';
+import { LUGAR_DA_CASA, lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa, melhoriasDaCasa, registrarMelhoria, efeitoDaNoiteEmCasa, aplicarLeisDaCasa, multaDaCasa, treinoAceleradoEmCasa, leisDaCasa, LEIS_DA_CASA } from './casa.js';
 import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
   mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
 } from './situacoes.js';
-import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, lugarInicial, quemEstaAqui, lugarDescoberto } from './mundo.js';
+import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, lugarInicial, quemEstaAqui, lugarDescoberto, escondidosPorDescobrir, descobrirLugar } from './mundo.js';
 import { avaliarCondicao, pessoaCombina } from './condicoes.js';
 import { capituloAtual, comecarCapitulo, conferirCampanha, situacaoDoCapitulo, atalhoDoCapitulo } from './campanha.js';
 import { paragrafos, variaveisDoTexto } from './textos.js';
@@ -256,6 +257,9 @@ export function resumoDaBase(jogo, dados) {
     salario: estadoDoSalario(jogo).saldo,
     stronghold: resumoDoStronghold(jogo, dados),
     gatewayPronto: !!ctx.lugar.casa && !!gatewayPronto(jogo),
+    emCasa: !!ctx.lugar.casa,
+    bastiaoAqui: ctx.lugar.casa ? null : bastiaoEm(jogo, chaveDoMundo(ctx.local), ctx.lugar.id),
+    temas: temasDoStronghold(jogo, dados).map((t) => (definicaoDoElemento(dados, t) || {}).nome),
     devedor: Math.max(0, ctx.r.resumo.saldoDevedor || 0),
     missoesAtivas: jogo.missoes.filter((m) => m.situacao === 'andamento'),
     variacoes: (jogo.variacoes || {})[chaveDoMundo(ctx.local)] || [],
@@ -274,7 +278,7 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     curarGrupo(jogo, dados, cura);
     if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0; // morto não se cura dormindo
     joiasDoDia(jogo, dados);
-    for (const m of voltou.concat(pagarSalario(jogo, dados), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados), conferirRides(jogo), pvpDoDia(jogo, dados))) {
+    for (const m of voltou.concat(pagarSalario(jogo, dados), acertarFundo(jogo, dados), conferirAusencias(jogo, dados), diaDoContrato(jogo, dados), conferirRenascimentos(jogo), tentarRessurreicao(jogo, dados), conferirRip(jogo), concluirCapturas(jogo, dados), conferirRides(jogo), pvpDoDia(jogo, dados), corrupcaoDoDia(jogo, dados))) {
       msgs.push(m);
       anotar(jogo, m);
     }
@@ -353,9 +357,12 @@ function passarPeriodoSemRebates(jogo, dados) {
     return fim;
   }
   const cura = 30 + efeitosDoGrupo(jogo, dados).descanso;
-  const emCasa = lugarAtual(jogo, dados).casa;
+  const aqui = lugarAtual(jogo, dados);
+  const emCasa = aqui.casa;
+  const noBastion = !emCasa && emDominio(jogo, dados, { lugar: aqui, local: localAtual(jogo.build) });
   const extra = emCasa ? noiteEmCasa(jogo, dados) : { cura: 0, msgs: [] };
-  return [emCasa ? 'A noite passa em casa. Um dia novo começa.' : 'A noite passa. Um dia novo começa.'].concat(extra.msgs, passarDia(jogo, dados, { cura: emCasa ? Math.min(100, curaDaNoiteEmCasa(jogo, dados, cura) + extra.cura) : cura }));
+  const comoEmCasa = emCasa || noBastion; // o Bastion é o Stronghold: a noite lá cura como em casa
+  return [emCasa ? 'A noite passa em casa. Um dia novo começa.' : noBastion ? 'A noite passa no Bastion. Um dia novo começa.' : 'A noite passa. Um dia novo começa.'].concat(extra.msgs, passarDia(jogo, dados, { cura: comoEmCasa ? Math.min(100, curaDaNoiteEmCasa(jogo, dados, cura) + extra.cura) : cura }));
 }
 
 // A noite em casa com as melhorias: relação com o contractor, laços entre o séquito e cura a mais.
@@ -549,10 +556,11 @@ function comecarCombate(jogo, dados, cena, spec) {
     aplicarRamo(ctx, retorno.vitoria || { texto: ['Não há ninguém para enfrentar.'] });
     return jogo.cena;
   }
-  // Dentro de casa, o Sanctuary e as Laws enfraquecem quem ataca o grupo (casa.js).
-  const leis = ctx.lugar.casa && !spec.amistoso ? aplicarLeisDaCasa(jogo, dados, inimigos) : [];
+  // Dentro de casa ou de um Bastion, o Sanctuary, as Laws e o tema enfraquecem quem ataca o grupo (casa.js).
+  const leis = emDominio(jogo, dados, ctx) && !spec.amistoso ? aplicarLeisDaCasa(jogo, dados, inimigos) : [];
   const { lutam, fora } = separarLutadores(jogo, dados, ctx.membros, ctx.local.mundo);
-  const grupo = lutam.map((m) => ({ ...m, pv: Math.max(1, m.pv) }));
+  const elementosDoShroud = elementosDoContractor(jogo, dados);
+  const grupo = lutam.map((m) => ({ ...m, pv: Math.max(1, m.pv), elementos: m.ehContractor ? elementosDoShroud : [] }));
   const g = efeitosDoGrupo(jogo, dados);
   const combate = novoCombate({ grupo, inimigos, defesas: g.defesas, meiosDeCaptura: meiosDisponiveis(jogo, dados, g.captura), podeFugir: spec.podeFugir !== false, bonusFuga: g.fuga + bonusDeFugaDaRide(jogo, dados, ctx.lugar) });
   const equipe = aplicarEquipe(jogo, combate.combatentes);
@@ -1280,6 +1288,88 @@ export function dedicarAoStronghold(jogo, dados, chave, sim) {
 
 export function comandanteDoStronghold(jogo, dados, chave) {
   return nomearComandante(jogo, dados, chave);
+}
+
+// O grupo está num Dominion: em casa ou num Bastion pronto.
+function emDominio(jogo, dados, ctx) {
+  if (ctx.lugar && ctx.lugar.casa) return true;
+  return !!(ctx.lugar && bastiaoEm(jogo, chaveDoMundo(ctx.local), ctx.lugar.id));
+}
+
+// Corruption do Stronghold, a cada dia (stronghold.md, perks de DP):
+//   Commerce Room: a cada 7 dias, o comércio do Stronghold rende 10% do DP total (mínimo 5).
+//   Icon of Corruption (pede tema): a cada 7 dias, Loot do tema aparece em cada Bastion: 5 créditos
+//   por Bastion pronto.
+//   Broadcast Room (pede Dungeon Core): a vidência do Core mostra os lugares escondidos dos mundos
+//   onde há Bastion.
+function corrupcaoDoDia(jogo, dados) {
+  if (!resumoDoStronghold(jogo, dados)) return [];
+  const msgs = [];
+  const semana = jogo.dia % 7 === 0;
+  const dp = devotionPoints(jogo, dados).total;
+  if (semana && temNoStronghold(jogo, dados, 'commerce-room-hotel-california') && dp > 0) {
+    const v = Math.max(5, Math.round(dp * 0.1));
+    lancarCreditos(jogo, 'Commerce Room: a semana do Stronghold', v);
+    msgs.push('O comércio do Stronghold fecha a semana: +' + v + ' créditos.');
+  }
+  const prontos = bastioesProntos(jogo);
+  if (semana && prontos.length && temNoStronghold(jogo, dados, 'icon-of-corruption') && temasDoStronghold(jogo, dados).length) {
+    const v = 5 * prontos.length;
+    lancarCreditos(jogo, 'Icon of Corruption: Loot dos Bastions', v);
+    msgs.push('A corrupção do tema se espalha em volta dos Bastions e deixa Loot: +' + v + ' créditos.');
+  }
+  if (temNoStronghold(jogo, dados, 'broadcast-room-eye-of-sauron') && temNoStronghold(jogo, dados, 'dungeon-core')) {
+    for (const b of prontos) {
+      const local = { mundo: b.mundo, condicao: b.condicao, dr: b.dr };
+      for (const l of escondidosPorDescobrir(jogo, local, mapaDoMundo(dados, local))) {
+        descobrirLugar(jogo, local, l.id);
+        msgs.push('O Dungeon Core enxerga longe: ' + l.nome + ' (' + b.mundo + ').');
+      }
+    }
+  }
+  return msgs;
+}
+
+// Bastion no lugar onde o grupo está (fora de casa).
+export function erguerBastionAqui(jogo, dados) {
+  exigirContrato(jogo);
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes.');
+  const ctx = contextoDoJogo(jogo, dados);
+  if (ctx.lugar.casa) throw new ErroDaPartida('A casa já é a Citadel; o Bastion vai para outro lugar.');
+  const r = erguerBastion(jogo, dados, { chave: chaveDoMundo(ctx.local), mundo: ctx.local.mundo, condicao: ctx.local.condicao || '', dr: ctx.local.dr, lugar: ctx.lugar.id, nomeDoLugar: ctx.lugar.nome });
+  if (r.ok) for (const m of r.mensagens) anotar(jogo, m);
+  return r;
+}
+
+export function abrirTunelDoStronghold(jogo, dados, indice) {
+  exigirContrato(jogo);
+  const r = abrirTunel(jogo, dados, indice);
+  if (r.ok) for (const m of r.mensagens) anotar(jogo, m);
+  return r;
+}
+
+// Pelo Tunnel: de casa até o Bastion (mesmo em outro mundo), ou do Bastion para casa. Não gasta período.
+export function atravessarTunel(jogo, dados, indice) {
+  exigirContractorVivo(jogo);
+  if (jogo.cena) throw new ErroDaPartida('Termine a cena antes.');
+  const b = bastioesProntos(jogo).find((x) => x.indice === indice && x.tunel);
+  if (!b) throw new ErroDaPartida('Não há Tunnel até esse Bastion.');
+  const ctx = contextoDoJogo(jogo, dados);
+  if (ctx.lugar.casa) {
+    if (chaveDoMundo(ctx.local) !== b.chave) {
+      registrarMundo(jogo, { mundo: b.mundo, condicao: b.condicao, dr: b.dr });
+      atualizarOfertas(contextoDoJogo(jogo, dados), efeitosDoGrupo(jogo, dados).missao, { forcar: true });
+    }
+    mudarDeLugar(jogo, dados, b.lugar);
+    anotar(jogo, 'Pelo Tunnel, o grupo sai da Citadel no Bastion de ' + b.nomeDoLugar + '.');
+    return ['O grupo atravessa o Tunnel e sai no Bastion de ' + b.nomeDoLugar + ' (' + b.mundo + ').'].concat(conferirVariacoes(jogo, dados));
+  }
+  if (chaveDoMundo(ctx.local) === b.chave && ctx.lugar.id === b.lugar) {
+    mudarDeLugar(jogo, dados, LUGAR_DA_CASA);
+    anotar(jogo, 'Pelo Tunnel, o grupo volta do Bastion para a Citadel.');
+    return ['O grupo atravessa o Tunnel de volta para a Citadel.'];
+  }
+  throw new ErroDaPartida('O Tunnel liga a Citadel ao Bastion: é preciso estar num dos dois.');
 }
 
 export function construirNoStronghold(jogo, dados, oque) {

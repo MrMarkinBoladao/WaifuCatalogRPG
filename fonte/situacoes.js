@@ -19,7 +19,7 @@ import { castigoDeDialogo } from './contrato.js';
 import { marcarCaptura } from './vinculos.js';
 import { anotarCapturaNoSalario } from './servicos.js';
 import { bonusDeReputacao, mudarReputacao, depoisDeVencerPessoas } from './reputacao.js';
-import { comodosDoStronghold } from './stronghold.js';
+import { comodosDoStronghold, bastioesProntos, temNoStronghold } from './stronghold.js';
 import { bonusDeExploracaoDaRide } from './rides.js';
 
 // Biblioteca e oficina da Citadel (stronghold.js).
@@ -29,7 +29,7 @@ function bonusDoStronghold(jogo, tipo) {
   if (tipo === 'tecnico' && c.has('oficina')) return 1;
   return 0;
 }
-import { mapaDoMundo, lugarAtual, periodoAtual, flagsDoMundo, lugarCombina, periodoCombina, escondidosPorDescobrir, descobrirLugar } from './mundo.js';
+import { mapaDoMundo, lugarAtual, periodoAtual, flagsDoMundo, lugarCombina, periodoCombina, escondidosPorDescobrir, descobrirLugar, chaveDoMundo } from './mundo.js';
 
 export function contextoDoJogo(jogo, dados, alvo = null) {
   const r = resultadoDaBuild(jogo, dados);
@@ -141,7 +141,7 @@ export function iniciarSituacao(ctx, sit, alvoFixo = null) {
     const nova = !jogo.relacoes[alvo.chave];
     const rel = relacaoCom(jogo, alvo);
     // Love Spot: quem vê a pinta pela primeira vez já chega gostando.
-    if (nova && !estaNaBuild(jogo, alvo.nome, alvo.obra)) rel.afinidade = Math.min(99, rel.afinidade + efeitosDoGrupo(jogo, ctx.dados).primeiroEncontro);
+    if (nova && !estaNaBuild(jogo, alvo.nome, alvo.obra)) rel.afinidade = Math.min(99, rel.afinidade + efeitosDoGrupo(jogo, ctx.dados).primeiroEncontro + tentacaoDoStronghold(ctx));
     rel.encontros++;
     rel.ultimoDia = jogo.dia;
   }
@@ -343,6 +343,15 @@ function pessoaDoEfeito(ctx, v) {
     return { nome: v.nome, obra: v.obra || '', tier: v.tier || 1, tags: [], capturavel: true, chave: (v.nome + '|' + (v.obra || '')).toLowerCase() };
   }
   return ctx.alvo || null;
+}
+
+// My Precious Temptation: num mundo com Bastion, quem o grupo conhece já chega tentado pelo
+// Stronghold (um piso de 5 de afinidade).
+export const AFINIDADE_DA_TENTACAO = 5;
+function tentacaoDoStronghold(ctx) {
+  if (!temNoStronghold(ctx.jogo, ctx.dados, 'my-precious-temptation')) return 0;
+  const k = chaveDoMundo(ctx.local);
+  return bastioesProntos(ctx.jogo).some((b) => b.chave === k) ? AFINIDADE_DA_TENTACAO : 0;
 }
 
 // Captura vinda de situação, de combate ou de afinidade. Devolve as mensagens.

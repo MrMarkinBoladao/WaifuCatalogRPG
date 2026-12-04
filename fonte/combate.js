@@ -6,6 +6,7 @@
 //   acoesDoAtor(c, atorAtual(c), dados)    // o que a pessoa pode escolher
 //   agir(c, { acao, alvo }, dados, sorte); // resolve e avança de novo
 //   c.fim → null | 'vitoria' | 'derrota' | 'fuga'
+import { multiplicadorElemental } from './elementos.js';
 import { sortear, sortearDaLista, passouNaChance } from './sorte.js';
 import { chanceDeCaptura } from './regras.js';
 
@@ -54,6 +55,7 @@ export function combatente(base, lado, indice) {
     ehContractor: !!base.ehContractor,
     capturavel: lado === 'inimigos' && !!base.capturavel,
     figurante: !!base.figurante,
+    elementos: base.elementos || [],
     ref: base.ref || null,
     pvMax: a.pvMax,
     pv: base.pv == null ? a.pvMax : Math.max(0, Math.min(a.pvMax, base.pv)),
@@ -289,7 +291,11 @@ function usarHabilidade(c, ator, id, alvo, dados, sorte) {
     let dano = 0;
     if (d.dano) {
       const nivel = hostil ? protecao(c, a, d.tag) : 0;
-      dano = causarDano(c, ator, a, d.dano * (nivel >= 2 ? 0.5 : 1), sorte, { semErro: d.alvo === 'inimigos' });
+      // Golpe elemental (elementos.js): contra o elemento oposto, +50%; contra o mesmo, metade.
+      const el = d.elemental && hostil ? multiplicadorElemental(dados, ator.elementos, a.elementos) : 1;
+      if (el > 1) registrar(c, 'O elemento oposto pega ' + a.nome + ' em cheio.');
+      else if (el < 1) registrar(c, a.nome + ' é do mesmo elemento e aguenta melhor.');
+      dano = causarDano(c, ator, a, d.dano * (nivel >= 2 ? 0.5 : 1) * el, sorte, { semErro: d.alvo === 'inimigos' });
     }
     if (a.fora) continue;
     if (d.dreno && dano > 0) {

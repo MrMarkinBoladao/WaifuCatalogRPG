@@ -5,6 +5,9 @@
 //   O DP é um fundo: Layers (10 DP cada) viram cômodos com efeito; Gateways (5 DP cada) levam uma
 //   semana para se formar e abrem caminho para mundos novos. Se o DP cai, o que passou do fundo
 //   se desfaz (o mais novo primeiro).
+//   Bastions (5 DP, uma semana): o Stronghold cresce para dentro de um lugar de um mundo; lá a noite
+//   cura como em casa e as Laws valem. Tunnels (5 DP): Citadel e Bastion sem gastar período.
+//   Dungeon Core dobra o DP dos dedicados.
 //   Stronghold Commander: uma dedicada triplica o próprio DP, e o fundo se multiplica pelo tier
 //   dela (4 a 6: x2; 7 a 9: x3; 10 ou imaginário: x4).
 import { precoDoTier } from '../vendor/builder/fonte/motor.js';
@@ -19,6 +22,8 @@ export function estadoDoStronghold(jogo) {
   if (!Array.isArray(s.camadas)) s.camadas = [];
   if (!Array.isArray(s.gateways)) s.gateways = []; // { pronto: dia, usado }
   if (s.comandante === undefined) s.comandante = null;
+  if (!Array.isArray(s.bastioes)) s.bastioes = []; // { chave, mundo, condicao, dr, lugar, nomeDoLugar, pronto }
+  if (!Array.isArray(s.tuneis)) s.tuneis = []; // índice do Bastion ligado à Citadel por Tunnel
   return s;
 }
 
@@ -26,8 +31,13 @@ export function temStronghold(jogo, dados) {
   return ((resultadoDaBuild(jogo, dados).posse || {})['sanctuaries-e-strongholds/stronghold'] || 0) > 0;
 }
 
+// Perks do Stronghold na build (Commander, Dungeon Core, Spawning Pits, Commerce Room...).
+export function temNoStronghold(jogo, dados, perk) {
+  return ((resultadoDaBuild(jogo, dados).posse || {})['sanctuaries-e-strongholds/' + perk] || 0) > 0;
+}
+
 function temComandante(jogo, dados) {
-  return ((resultadoDaBuild(jogo, dados).posse || {})['sanctuaries-e-strongholds/stronghold-commander'] || 0) > 0;
+  return temNoStronghold(jogo, dados, 'stronghold-commander');
 }
 
 // DP de um membro: o preço oficial do tier dele, pelo motor do Builder (tier imaginário vale
@@ -51,10 +61,12 @@ export function devotionPoints(jogo, dados) {
   const linhas = [];
   let total = 0;
   let mult = 1;
+  const core = temNoStronghold(jogo, dados, 'dungeon-core');
   for (const [chave, desde] of Object.entries(s.dedicados)) {
     const m = membros.find((x) => x.chave === chave);
     if (!m || desde > jogo.dia) continue;
-    let dp = dpDoTier(dados, m.tierNum);
+    // Dungeon Core: dobra o DP que os dedicados dão.
+    let dp = dpDoTier(dados, m.tierNum) * (core ? 2 : 1);
     if (s.comandante === chave && temComandante(jogo, dados)) {
       dp *= 3;
       mult = multiplicadorDoComandante(m.tierNum);
@@ -62,7 +74,7 @@ export function devotionPoints(jogo, dados) {
     linhas.push({ chave, nome: m.nome, dp });
     total += dp;
   }
-  const usado = s.camadas.length * DP_POR_CAMADA + s.gateways.filter((g) => !g.usado).length * DP_POR_GATEWAY;
+  const usado = s.camadas.length * DP_POR_CAMADA + (s.gateways.filter((g) => !g.usado).length + s.bastioes.length + s.tuneis.length) * DP_POR_GATEWAY;
   return { linhas, base: total, total: total * mult, multiplicador: mult, usado, livre: total * mult - usado };
 }
 
@@ -107,6 +119,38 @@ export function construirGateway(jogo, dados) {
   return { ok: true, mensagens: ['Um Gateway começa a se formar na Citadel. Fica pronto no dia ' + pronto + '.'] };
 }
 
+// Bastion: o demiplane estendido para um lugar de um mundo, preso à Citadel por um Gateway (5 DP,
+// uma semana para se formar). onde: { chave, mundo, condicao, dr, lugar, nomeDoLugar }.
+export function erguerBastion(jogo, dados, onde) {
+  if (!temStronghold(jogo, dados)) return { ok: false, motivo: 'Bastions pedem o Stronghold.' };
+  const s = estadoDoStronghold(jogo);
+  if (s.bastioes.some((b) => b.chave === onde.chave && b.lugar === onde.lugar)) return { ok: false, motivo: 'Já há um Bastion aqui.' };
+  if (devotionPoints(jogo, dados).livre < DP_POR_GATEWAY) return { ok: false, motivo: 'Faltam Devotion Points (o Gateway de um Bastion custa ' + DP_POR_GATEWAY + ').' };
+  const pronto = jogo.dia + DIAS_DO_GATEWAY;
+  s.bastioes.push({ ...onde, pronto });
+  return { ok: true, mensagens: ['O Stronghold começa a crescer para dentro de ' + onde.nomeDoLugar + ': um Bastion, pronto no dia ' + pronto + '.'] };
+}
+
+export function bastioesProntos(jogo) {
+  return estadoDoStronghold(jogo).bastioes.map((b, i) => ({ ...b, indice: i, tunel: estadoDoStronghold(jogo).tuneis.includes(i) })).filter((b) => b.pronto <= jogo.dia);
+}
+
+// O Bastion pronto neste lugar, ou null.
+export function bastiaoEm(jogo, chave, lugar) {
+  return bastioesProntos(jogo).find((b) => b.chave === chave && b.lugar === lugar) || null;
+}
+
+// Tunnel (5 DP): liga a Citadel a um Bastion pronto; ir e voltar por ele não gasta período.
+export function abrirTunel(jogo, dados, indice) {
+  const s = estadoDoStronghold(jogo);
+  const b = s.bastioes[indice];
+  if (!b || b.pronto > jogo.dia) return { ok: false, motivo: 'Esse Bastion ainda não está pronto.' };
+  if (s.tuneis.includes(indice)) return { ok: false, motivo: 'Já há um Tunnel até lá.' };
+  if (devotionPoints(jogo, dados).livre < DP_POR_GATEWAY) return { ok: false, motivo: 'Faltam Devotion Points (um Tunnel custa ' + DP_POR_GATEWAY + ').' };
+  s.tuneis.push(indice);
+  return { ok: true, mensagens: ['Um Tunnel liga a Citadel ao Bastion de ' + b.nomeDoLugar + '.'] };
+}
+
 export function gatewayPronto(jogo) {
   return estadoDoStronghold(jogo).gateways.find((g) => !g.usado && g.pronto <= jogo.dia) || null;
 }
@@ -125,11 +169,17 @@ export function acertarFundo(jogo, dados) {
   if (s.comandante && !s.dedicados[s.comandante]) s.comandante = null;
   const msgs = [];
   let f = devotionPoints(jogo, dados);
-  while (f.livre < 0 && (s.camadas.length || s.gateways.some((g) => !g.usado))) {
+  while (f.livre < 0 && (s.camadas.length || s.bastioes.length || s.gateways.some((g) => !g.usado))) {
     const gi = s.gateways.map((g, i) => (!g.usado ? i : -1)).filter((i) => i >= 0).pop();
     if (gi != null && gi >= 0) {
       s.gateways.splice(gi, 1);
       msgs.push('Sem Devotion para sustentar, um Gateway em formação se desfaz.');
+    } else if (s.tuneis.length) {
+      const t = s.tuneis.pop();
+      msgs.push('Sem Devotion para sustentar, o Tunnel até ' + s.bastioes[t].nomeDoLugar + ' se fecha.');
+    } else if (s.bastioes.length) {
+      const b = s.bastioes.pop();
+      msgs.push('Sem Devotion para sustentar, o Bastion de ' + b.nomeDoLugar + ' perde a energia e desaba.');
     } else {
       const c = s.camadas.pop();
       msgs.push('Sem Devotion para sustentar, a Layer do ' + COMODOS_DO_STRONGHOLD[c].nome.toLowerCase() + ' desaba.');
@@ -154,6 +204,7 @@ export function resumoDoStronghold(jogo, dados) {
     comandante: s.comandante,
     podeComandante: temComandante(jogo, dados),
     camadas: s.camadas.map((c) => ({ id: c, ...COMODOS_DO_STRONGHOLD[c] })),
+    bastioes: s.bastioes.map((b, i) => ({ ...b, indice: i, tunel: s.tuneis.includes(i) })),
     gateways: s.gateways.filter((g) => !g.usado),
     comodos: COMODOS_DO_STRONGHOLD,
   };

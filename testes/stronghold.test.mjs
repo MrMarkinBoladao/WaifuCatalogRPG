@@ -90,3 +90,59 @@ test('partida do formato 7 abre no 8 com o Stronghold', async () => {
   assert.equal(nova.versaoDoFormato, VERSAO_DO_FORMATO);
   assert.deepEqual(nova.stronghold.camadas, []);
 });
+
+test('Bastion (5 DP, uma semana): a noite lá cura como em casa; Tunnel (5 DP) vai e volta sem gastar período', async () => {
+  const { erguerBastionAqui, abrirTunelDoStronghold, atravessarTunel } = await import('../fonte/jogo.js');
+  const { bastioesProntos } = await import('../fonte/stronghold.js');
+  const { lugarAtual } = await import('../fonte/mundo.js');
+  const jogo = await comStronghold();
+  dedicarAoStronghold(jogo, dados, membro(jogo, 'Lucy Heartfilia').chave, true); // 50 DP
+  descansar(jogo, dados);
+  irPara(jogo, dados, 'magnolia');
+  assert.ok(erguerBastionAqui(jogo, dados).ok);
+  assert.ok(!erguerBastionAqui(jogo, dados).ok, 'um Bastion por lugar');
+  assert.equal(devotionPoints(jogo, dados).usado, 5);
+  assert.equal(bastioesProntos(jogo).length, 0);
+  for (let i = 0; i < 7; i++) descansar(jogo, dados);
+  assert.equal(bastioesProntos(jogo).length, 1);
+  assert.ok(resumoDaBase(jogo, dados).bastiaoAqui);
+  assert.ok(abrirTunelDoStronghold(jogo, dados, 0).ok);
+  assert.equal(devotionPoints(jogo, dados).usado, 10);
+  const periodo = jogo.periodo;
+  atravessarTunel(jogo, dados, 0);
+  assert.ok(lugarAtual(jogo, dados).casa);
+  atravessarTunel(jogo, dados, 0);
+  assert.equal(lugarAtual(jogo, dados).id, 'magnolia');
+  assert.equal(jogo.periodo, periodo, 'o Tunnel não gasta período');
+  // Sem Devotion, o Tunnel fecha e o Bastion desaba.
+  dedicarAoStronghold(jogo, dados, membro(jogo, 'Lucy Heartfilia').chave, false);
+  assert.equal(bastioesProntos(jogo).length, 0);
+});
+
+test('Stronghold Themes: o tema pesa nos invasores (imune quem é do elemento, dobro no oposto) e mexe na noite', async () => {
+  const { aplicarLeisDaCasa, efeitoDaNoiteEmCasa } = await import('../fonte/casa.js');
+  const { atributosDoTier } = await import('../fonte/regras.js');
+  const jogo = await comStronghold();
+  jogo.build.compras.push({ id: 'sanctuaries-e-strongholds/stronghold-themes', escolha: ['Volcanic (Fire)'] });
+  dedicarAoStronghold(jogo, dados, membro(jogo, 'Erza Scarlet').chave, true); // 100 DP: perigo de 20%
+  descansar(jogo, dados);
+  const t = atributosDoTier(5);
+  const ini = [{ nome: 'Fogo', elementos: ['volcanic'], atributos: { ...t } }, { nome: 'Gelo', elementos: ['boreal'], atributos: { ...t } }, { nome: 'Gente', atributos: { ...t } }];
+  const linhas = aplicarLeisDaCasa(jogo, dados, ini);
+  assert.ok(linhas.some((l) => /tema do Stronghold/.test(l)));
+  assert.equal(ini[0].atributos.pvMax, t.pvMax);
+  assert.equal(ini[2].atributos.pvMax, Math.round(t.pvMax * 0.8));
+  assert.equal(ini[1].atributos.pvMax, Math.round(t.pvMax * 0.6));
+  assert.equal(efeitoDaNoiteEmCasa(jogo, dados).cura, 10);
+});
+
+test('Dungeon Core dobra o DP; Commerce Room rende toda semana', async () => {
+  const jogo = await comStronghold();
+  jogo.build.compras.push({ id: 'sanctuaries-e-strongholds/dungeon-core' }, { id: 'sanctuaries-e-strongholds/commerce-room-hotel-california' });
+  dedicarAoStronghold(jogo, dados, membro(jogo, 'Lucy Heartfilia').chave, true);
+  descansar(jogo, dados);
+  assert.equal(devotionPoints(jogo, dados).total, 100);
+  const antes = jogo.build.ajustes.length;
+  while (jogo.dia % 7 !== 0) descansar(jogo, dados);
+  assert.ok(jogo.build.ajustes.slice(antes).some((a) => /Commerce Room/.test(a.descricao)));
+});

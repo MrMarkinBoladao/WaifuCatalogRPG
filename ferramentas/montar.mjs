@@ -17,6 +17,7 @@ export const MODULOS = [
   'fonte/sorte.js',
   'fonte/regras.js',
   'fonte/leitura.js',
+  'fonte/elementos.js',
   'fonte/casa.js',
   'fonte/mundo.js',
   'fonte/condicoes.js',
