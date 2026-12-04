@@ -1,6 +1,6 @@
 # Levantamento: o Waifu Catalog oficial no RPG
 
-Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.14.0) do [roteiro](design.md#roteiro).
+Este levantamento compara o Main Sourcebook (resumido em `coletania-fanfics-markin/waifu-catalog-oficial/referencia/`), o motor do Waifu Catalog Builder (`vendor/builder/`) e o que o RPG faz com cada parte. Feito na versão 0.3.0, em dezembro de 2026, e atualizado a cada etapa (última: 0.15.0) do [roteiro](design.md#roteiro).
 
 **Como ler.** Em cada linha:
 

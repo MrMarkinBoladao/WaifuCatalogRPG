@@ -14,6 +14,7 @@ import { dinheiro } from './servicos.js';
 import { resumoDasRelacoes } from './relacoes.js';
 import { separarFala } from './textos.js';
 import { mundoEhDaObra } from './leitura.js';
+import { estaNaBuild, estaNoSequito } from './escrita.js';
 import { resumoDoContrato, opcoesDevolviveis, devolucaoDePessoa } from './contrato.js';
 import { NOME_DA_DIMENSAO, CHANCE_DE_MORTE, custoDaAmarracao, COMPLIANCES_PARA_CAPTURA, CONDICOES_DE_MISSAO, MAX_MISSOES_ATIVAS } from './regras.js';
 import { listarPartidas, gravarPartida, abrirPartidaGuardada, apagarPartida, ultimaPartida, codigoDaPartida, lerCodigoDaPartida, pareceCodigoDaPartida } from './gravacao.js';
@@ -282,6 +283,7 @@ export function iniciarInterface(doc, dados) {
     x += '<div class="cartao"><div class="rotulo-historia">Você está em</div><h2>' + esc(b.lugar.nome) + '</h2><p class="sub">' + esc(b.lugar.descricao) + '</p>' +
       '<p class="apagado">Dia ' + b.dia + ' (' + esc(b.calendario.semana) + ', ' + esc(b.calendario.estacao) + '), ' + esc(NOME_DO_PERIODO[b.periodo]) + '. Explorar e ir a outro lugar gastam um período; depois da noite vem um dia novo.</p>' +
       b.eventos.map((e) => '<p class="evento"><b>Hoje: ' + esc(e.nome) + '</b>' + (e.nomeDoLugar ? ' (' + esc(e.nomeDoLugar) + ')' : '') + '. ' + esc(e.descricao || '') + '</p>').join('') +
+      (b.aquiAgora && b.aquiAgora.length ? '<p class="apagado">Costuma estar aqui a esta hora: ' + b.aquiAgora.map(esc).join(', ') + '.</p>' : '') +
       (b.reputacao.length ? '<p class="apagado">Reputação: ' + b.reputacao.map((r) => esc(r.nome) + ' ' + (r.valor > 0 ? '+' : '') + r.valor).join(' · ') + '</p>' : '') +
       '<div class="acoes-base">' + (b.morte.rip ? '' : '<button class="' + (h && h.podeSeguir ? '' : 'principal') + '" data-acao="explorar">' + (b.lugar.casa ? 'Passar o tempo em casa' : 'Explorar ' + esc(b.lugar.nome)) + '</button>') + '<button data-acao="descansar">' + (b.morte.rip ? 'Esperar até amanhã' : 'Dormir até amanhã') + '</button></div>';
     const vin = resumoDosVinculos(ui.jogo, dados);
@@ -330,7 +332,9 @@ export function iniciarInterface(doc, dados) {
     return '<div class="cartao fino"><div class="linha entre"><b>' + esc(alvo.nome) + '</b><span class="chip tier">T' + esc(alvo.tier) + '</span></div>' +
       '<div class="apagado">' + esc(alvo.sub || alvo.obra) + '</div>' +
       (alvo.tags && alvo.tags.length ? '<div style="margin-top:6px">' + chipsDeTags(alvo.tags, dados) + '</div>' : '') +
-      '<div class="apagado" style="margin-top:6px">Afinidade ' + af + '/100</div><div class="barra afinidade"><i style="width:' + af + '%"></i></div></div>';
+      // Quem já está na build (a cena de atalho da campanha) não tem afinidade a ganhar.
+      (estaNaBuild(ui.jogo, alvo.nome, alvo.obra) ? '<div class="apagado" style="margin-top:6px">' + (estaNoSequito(ui.jogo, alvo.nome, alvo.obra) ? 'No seu séquito.' : 'Já não está neste mundo.') + '</div></div>' :
+        '<div class="apagado" style="margin-top:6px">Afinidade ' + af + '/100</div><div class="barra afinidade"><i style="width:' + af + '%"></i></div></div>');
   }
 
   function telaCena(c) {

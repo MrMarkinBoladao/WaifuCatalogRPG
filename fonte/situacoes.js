@@ -116,7 +116,8 @@ export function iniciarSituacao(ctx, sit, alvoFixo = null) {
   const herda = alvoFixo && (!sit.alvo || sit.alvo.relacao);
   if (herda) alvo = alvoFixo;
   else if (sit.alvo) {
-    alvo = sortearAlvo(sit.alvo, ctx, variaveisDeExpressao(ctx));
+    // O capítulo da campanha vai atrás da pessoa onde ela estiver (não olha a rotina).
+    alvo = sortearAlvo(sit.alvo, sit.capitulo ? { ...ctx, ignorarRotina: true } : ctx, variaveisDeExpressao(ctx));
     if (!alvo) return null;
   }
   if (alvo) {
@@ -321,7 +322,21 @@ export function capturar(ctx, pessoa, como, metodo) {
   return msgs.concat(repMsgs, mensagensDeEventos(ctx, evs));
 }
 
-export const TIPOS_DE_EFEITO = ['creditos', 'curar', 'dano', 'xp', 'flag', 'tirarFlag', 'afinidade', 'capturar', 'combate', 'missao', 'tempo', 'portal', 'diario', 'reputacao'];
+// Põe as flags no ponto em que a condição passa a valer. Só entende `flag` e `todas`; o
+// validador recusa `concluido` de outro tipo em capítulo que pode precisar de atalho.
+export function cumprirCondicaoDeFlag(cond, fl) {
+  if (!cond) return;
+  if (Array.isArray(cond)) {
+    for (const c of cond) cumprirCondicaoDeFlag(c, fl);
+    return;
+  }
+  if (cond.todas) cumprirCondicaoDeFlag(cond.todas, fl);
+  const f = cond.flag;
+  if (typeof f === 'string') fl[f] = Math.max(1, fl[f] || 0);
+  else if (f && f.nome) fl[f.nome] = Math.max(fl[f.nome] || 0, f.min != null ? f.min : 1);
+}
+
+export const TIPOS_DE_EFEITO = ['creditos', 'curar', 'dano', 'xp', 'flag', 'tirarFlag', 'afinidade', 'capturar', 'combate', 'missao', 'tempo', 'portal', 'diario', 'reputacao', 'concluirCapitulo'];
 
 export function aplicarEfeito(ctx, ef, cena) {
   const jogo = ctx.jogo;
@@ -359,6 +374,10 @@ export function aplicarEfeito(ctx, ef, cena) {
       else fl[v.nome] = v.valor != null ? v.valor : 1;
       break;
     }
+    case 'concluirCapitulo':
+      // Só nas cenas de atalho da campanha (campanha.js), que guardam em `cumprir` o `concluido`.
+      if (cena.cumprir) cumprirCondicaoDeFlag(cena.cumprir, flagsDoMundo(jogo, ctx.local));
+      break;
     case 'tirarFlag': {
       const fl = flagsDoMundo(jogo, ctx.local);
       for (const f of Array.isArray(v) ? v : [v]) delete fl[f];

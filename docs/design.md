@@ -48,8 +48,8 @@ O jogo só é bom se o que acontece faz sentido onde e quando acontece. Quatro p
 
 1. **Mapa.** Cada mundo tem lugares ([`mundos.md`](mundos.md)), cada um com tags que dizem o que existe ali (mercado, polícia, máquinas, ermo, sobrenatural). Toda situação diz onde pode acontecer; a feira só acontece onde há mercado, a patrulha só onde há polícia, a emboscada nunca num lugar seguro. Mundos sem mapa usam o genérico (cidade, estrada, ermos).
 2. **Tempo.** O dia tem manhã, tarde e noite. Explorar, seguir a história e ir a outro lugar gastam um período; depois da noite vem um dia novo (com o descanso natural). Situações e capítulos podem exigir um período (a dona da Mansão Scarlet só recebe à noite).
-3. **Campanha.** Cada mundo com mapa tem uma linha da história em capítulos, seguindo os arcos do começo da obra. A base mostra o capítulo, o objetivo e onde ele acontece. Entre os capítulos, o grupo vive o mundo pelo mapa. Parágrafos condicionais fazem o mundo lembrar o que aconteceu.
-4. **Quem aparece.** O mapa separa pessoas de criaturas e define grupos (huntsmen, vilões, shinobi da Folha); cenas que supõem um papel pedem o grupo. Companions sabem se estão em casa; quem está num corpo possuído só é reconhecido no mundo daquele corpo. Flags são de cada mundo.
+3. **Campanha.** Cada mundo com mapa tem uma linha da história em capítulos, seguindo os arcos da obra; um mundo pode ter vários arcos, um depois do outro, com dias de folga entre eles. A base mostra o capítulo, o objetivo e onde ele acontece. Entre os capítulos, o grupo vive o mundo pelo mapa. Parágrafos condicionais fazem o mundo lembrar o que aconteceu, lugares e eventos podem só existir depois de um ponto da história (Hakugyokurou, o hanami). Se a pessoa de um capítulo já está na build, comprada no começo ou capturada antes da hora, o capítulo se resolve por outro caminho, em vez de travar.
+4. **Quem aparece.** O mapa separa pessoas de criaturas e define grupos (huntsmen, vilões, shinobi da Folha); cenas que supõem um papel pedem o grupo. Rotinas dizem onde cada um costuma estar a cada hora: Reimu não aparece no lago de manhã, porque está no santuário. Companions sabem se estão em casa; quem está num corpo possuído só é reconhecido no mundo daquele corpo. Flags são de cada mundo.
 
 O validador cobra essas regras (situação sem `lugar`, lugar ou grupo que não existe, `{companion.obra}` sem dizer se ela está em casa, cena de Possess sem `corpoDaObra`, capítulo que nunca fecha) e mostra quantas situações podem acontecer em cada lugar.
 
@@ -381,6 +381,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 14 (feita, v0.14.0) — fecha a fase 3:** Stronghold com Devotion Points (dedicadas na Citadel, preço do tier como DP, Commander), Layers como cômodos com efeito, Gateways para mundos novos, fundo que desaba quando falta Devotion. Formato de partida 8. **Fase 3 fechada**; a próxima é a fase 4, campanhas principais mais fundas (Touhou, Fairy Tail, Dragon Ball, My Hero Academia, High School DxD).
 
+**Etapa 15 (feita, v0.15.0) — fase 4, Touhou:** mundos vivos no motor (rotinas por período no mapa, lugares e eventos com condição, vários arcos por mundo com dias entre eles, atalho para o capítulo cuja pessoa já está na build, nos oito mundos de campanha) e Gensokyo mais fundo: segundo arco, *A Primavera Roubada* (Letty, Chen, Alice, Youmu e Yuyuko, em cinco capítulos, com Mayohiga e Hakugyokurou no mapa), rotinas de 20 personagens, facções novas (Hakugyokurou, os Yakumo, Eientei, Mokou), o hanami depois do incidente e cenas que lembram o que aconteceu. Próxima: Fairy Tail (16).
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -405,6 +407,14 @@ Relações com dimensões (amizade, confiança, respeito, lealdade, rivalidade e
 ### Fase 4 — Campanhas principais (etapas 15 a 19)
 
 Aprofundar Touhou, Fairy Tail, Dragon Ball, My Hero Academia e High School DxD: arcos longos, facções, personagens com rotina e falas, escolhas com consequência. Os outros mundos ficam com os sistemas universais da fase 3. Depende da fase 3.
+
+| Etapa | Versão | Mundo | Situação |
+|---|---|---|---|
+| 15 | 0.15.0 | Touhou: A Primavera Roubada; rotinas, arcos em sequência, lugares e eventos com condição, atalho de capítulo | **feita** |
+| 16 | 0.16.0 | Fairy Tail | próxima |
+| 17 | 0.17.0 | Dragon Ball | — |
+| 18 | 0.18.0 | My Hero Academia | — |
+| 19 | 0.19.0 | High School DxD | — |
 
 ### Fase 5 — Expansão e refinamento
 

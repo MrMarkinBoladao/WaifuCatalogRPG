@@ -70,6 +70,28 @@ export function periodoAtual(jogo) {
   return PERIODOS[jogo.periodo || 0] || PERIODOS[0];
 }
 
+// Rotinas (docs/mundos.md#rotinas): onde cada personagem costuma estar em cada período.
+// "personagens.rotinas": { "Hakurei Reimu": { "manha": "santuario-hakurei", "tarde": "vila-humana" } }.
+// Período sem lugar: a pessoa não tem lugar fixo nessa hora.
+export function rotinaDe(mapa, nome) {
+  const r = (mapa && mapa.personagens && mapa.personagens.rotinas) || {};
+  const n = normalizarNome(nome);
+  for (const [k, v] of Object.entries(r)) if (normalizarNome(k) === n) return v;
+  return null;
+}
+
+// 'aqui': a rotina põe a pessoa neste lugar agora; 'longe': em outro lugar; null: sem rotina.
+export function ondeEstaPelaRotina(mapa, nome, lugarId, periodo) {
+  const r = rotinaDe(mapa, nome);
+  if (!r || !r[periodo]) return null;
+  return r[periodo] === lugarId ? 'aqui' : 'longe';
+}
+
+export function quemEstaAqui(mapa, lugarId, periodo) {
+  const r = (mapa && mapa.personagens && mapa.personagens.rotinas) || {};
+  return Object.entries(r).filter(([, v]) => v[periodo] === lugarId).map(([k]) => k);
+}
+
 // O lugar combina com a especificação `lugar` de uma situação ou de um capítulo?
 //   "qualquer" | "id" | ["id", "id"] | { ids: [...], tags: [...], semTags: [...] }
 // Tags: basta uma em comum. semTags: nenhuma pode estar no lugar.

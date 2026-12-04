@@ -6,21 +6,39 @@
 // A campanha só avança quando a pessoa escolhe "Seguir a história" no lugar do capítulo.
 import { avaliarCondicao } from './condicoes.js';
 import { chaveDoMundo, lugarCombina, lugarDoMapa } from './mundo.js';
-import { acharSituacao, iniciarSituacao, anotar, mensagensDeEventos } from './situacoes.js';
+import { acharSituacao, iniciarSituacao, anotar, mensagensDeEventos, variaveisDeExpressao } from './situacoes.js';
+import { candidatosDoAlvo, alvoDoRegistro } from './inimigos.js';
+import { estaNaBuild, estaNoSequito } from './escrita.js';
+import { acharNoBanco } from './leitura.js';
 import { registrarEvento } from './missoes.js';
 import { paragrafos, variaveisDoTexto } from './textos.js';
 
-// A campanha do mundo atual: a primeira do mapa cuja condição vale.
+// A campanha do mundo atual. Um mundo pode ter vários arcos, em ordem: o que está em andamento
+// continua; acabado um, vale o próximo da lista cuja condição vale, ainda não feito, e só depois
+// de `depoisDeDias` dias (o tempo entre os arcos da obra). Sem próximo, o último acabado.
 export function campanhaDoMundo(ctx) {
   const lista = (ctx.mapa && ctx.mapa.campanhas) || [];
-  return lista.find((c) => avaliarCondicao(c.quando, ctx)) || null;
+  const est = (ctx.jogo.campanhas || {})[chaveDoMundo(ctx.local)];
+  if (est && !est.concluida) {
+    const atual = lista.find((c) => c.id === est.id);
+    if (atual) return atual;
+  }
+  const feitas = new Set(((est && est.concluidas) || []).concat(est && est.concluida ? [est.id] : []));
+  const desde = est && est.diaConcluida != null ? est.diaConcluida : -Infinity;
+  const prox = lista.find((c) => !feitas.has(c.id) && avaliarCondicao(c.quando, ctx) && (!est || !est.concluida || ctx.jogo.dia >= desde + (c.depoisDeDias || 0)));
+  if (prox) return prox;
+  return est ? lista.find((c) => c.id === est.id) || null : null;
 }
 
 function estadoDaCampanha(ctx, campanha) {
   const jogo = ctx.jogo;
   jogo.campanhas = jogo.campanhas || {};
   const k = chaveDoMundo(ctx.local);
-  if (!jogo.campanhas[k] || jogo.campanhas[k].id !== campanha.id) jogo.campanhas[k] = { id: campanha.id, capitulo: 0, concluida: false };
+  const ant = jogo.campanhas[k];
+  if (!ant || ant.id !== campanha.id) {
+    const concluidas = ((ant && ant.concluidas) || []).concat(ant && ant.concluida ? [ant.id] : []);
+    jogo.campanhas[k] = { id: campanha.id, capitulo: 0, concluida: false, concluidas };
+  }
   return jogo.campanhas[k];
 }
 
@@ -37,16 +55,43 @@ export function capituloAtual(ctx) {
   return { campanha, estado, indice: estado.capitulo, capitulo, total, lugares, aqui: lugarCombina(capitulo.lugar, ctx.lugar) };
 }
 
+// Cenas que contam o capítulo quando a pessoa dele já saiu da história (comprada ou capturada
+// antes da hora): uma para quem está no séquito, outra para quem foi vendida ou morreu.
+export const SITUACAO_DE_QUEM_ESTA_NO_SEQUITO = 'geral/campanha/do-lado-do-grupo';
+export const SITUACAO_DE_QUEM_SAIU_DA_HISTORIA = 'geral/campanha/fora-da-historia';
+
+function situacaoServeAgora(sit, ctx) {
+  if (sit.periodo && !(Array.isArray(sit.periodo) ? sit.periodo : [sit.periodo]).includes(ctx.periodo)) return false;
+  return avaliarCondicao(sit.quando, ctx);
+}
+
 // Situação que conta o capítulo aqui e agora (a primeira da lista que serve), ou null.
+// Situação cujo alvo não tem ninguém para sortear (a pessoa já está na build) não serve.
 export function situacaoDoCapitulo(ctx) {
   const c = capituloAtual(ctx);
   if (!c || !c.capitulo || !c.aqui) return null;
   for (const id of c.capitulo.situacoes || []) {
     const sit = acharSituacao(ctx.dados, id);
-    if (!sit) continue;
-    if (sit.periodo && !(Array.isArray(sit.periodo) ? sit.periodo : [sit.periodo]).includes(ctx.periodo)) continue;
-    if (!avaliarCondicao(sit.quando, ctx)) continue;
+    if (!sit || !situacaoServeAgora(sit, ctx)) continue;
+    if (sit.alvo && !candidatosDoAlvo(sit.alvo, { ...ctx, ignorarRotina: true }, variaveisDeExpressao(ctx)).length) continue;
     return sit;
+  }
+  return null;
+}
+
+// O capítulo era de uma pessoa que já está na build (comprada no começo, capturada antes da
+// hora): sem ela, a campanha travaria. Devolve { sit, alvo } com a cena que resolve o capítulo
+// de outro jeito, ou null.
+export function atalhoDoCapitulo(ctx) {
+  const c = capituloAtual(ctx);
+  if (!c || !c.capitulo || !c.aqui || situacaoDoCapitulo(ctx)) return null;
+  for (const id of c.capitulo.situacoes || []) {
+    const sit = acharSituacao(ctx.dados, id);
+    if (!sit || !sit.alvo || !sit.alvo.nome || sit.alvo.banco || !situacaoServeAgora(sit, ctx)) continue;
+    if (!estaNaBuild(ctx.jogo, sit.alvo.nome, sit.alvo.obra)) continue;
+    const reg = acharNoBanco(ctx.dados, sit.alvo.nome, sit.alvo.obra);
+    const modelo = acharSituacao(ctx.dados, reg && estaNoSequito(ctx.jogo, reg.nome, reg.obra) ? SITUACAO_DE_QUEM_ESTA_NO_SEQUITO : SITUACAO_DE_QUEM_SAIU_DA_HISTORIA);
+    if (reg && modelo) return { sit: modelo, alvo: alvoDoRegistro(reg) };
   }
   return null;
 }
@@ -54,9 +99,18 @@ export function situacaoDoCapitulo(ctx) {
 // Começa o capítulo atual. Devolve a cena ou null (não é aqui, ou não é a hora).
 export function comecarCapitulo(ctx) {
   const sit = situacaoDoCapitulo(ctx);
-  if (!sit) return null;
-  const cena = iniciarSituacao(ctx, sit);
-  if (cena) cena.capitulo = capituloAtual(ctx).indice + 1;
+  const atalho = sit ? null : atalhoDoCapitulo(ctx);
+  if (!sit && !atalho) return null;
+  const cap = capituloAtual(ctx);
+  const cena = atalho ? iniciarSituacao(ctx, atalho.sit, atalho.alvo) : iniciarSituacao(ctx, sit);
+  if (cena) {
+    cena.capitulo = cap.indice + 1;
+    // O efeito `concluirCapitulo` da cena de atalho cumpre o `concluido` deste capítulo.
+    if (atalho) {
+      cena.titulo = cap.capitulo.titulo;
+      cena.cumprir = cap.capitulo.concluido;
+    }
+  }
   return cena;
 }
 
@@ -79,6 +133,7 @@ export function conferirCampanha(ctx) {
       msgs.push('Próximo capítulo: ' + prox.capitulo.titulo + '. ' + paragrafos(prox.capitulo.objetivo, vars, ctx).join(' '));
     } else {
       c.estado.concluida = true;
+      c.estado.diaConcluida = ctx.jogo.dia;
       msgs.push(...paragrafos(c.campanha.fim || 'A história deste mundo chegou ao fim. O mundo continua.', vars, ctx));
       anotar(ctx.jogo, c.campanha.titulo + ': fim.');
     }

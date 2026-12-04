@@ -29,6 +29,7 @@ O arquivo de situações da mesma obra tem o mesmo nome: `dados/situacoes/obras/
 
 - `inicio`: onde o grupo chega ao mundo (um por mapa; sem nenhum, vale o primeiro).
 - `calmo` (opcional): o texto de "Sem novidades", quando nenhuma situação serve ali.
+- `quando` (opcional): o lugar só aparece no mapa (e só dá para ir até lá) quando a condição vale. É assim que a história abre caminho: Hakugyokurou, acima das nuvens, só existe para o grupo depois que a Primavera Roubada chega à fronteira (`{ "flag": { "nome": "primavera", "min": 3 } }`). Antes disso, "Ir para" recusa com "Ainda não há caminho para lá."
 - Ir de um lugar a outro gasta um período do dia.
 
 ### Tags de lugar
@@ -77,6 +78,23 @@ O banco não diz quem é pessoa e quem é bicho, nem quem é herói ou vilão. O
 
 **Regra:** toda cena com alvo sorteado do banco supõe alguma coisa sobre quem aparece. Se supõe um papel, use `grupo` ou `sub`; se supõe uma pessoa, o padrão já garante.
 
+### Rotinas
+
+Quem mora no mundo tem lugar certo a cada hora. A rotina diz onde a pessoa costuma estar de manhã, à tarde e à noite:
+
+```json
+"rotinas": {
+  "Hakurei Reimu": { "manha": "santuario-hakurei", "tarde": "vila-humana", "noite": "santuario-hakurei" },
+  "Cirno": { "manha": "lago-da-nevoa", "tarde": "lago-da-nevoa" }
+}
+```
+
+- Quem a rotina põe em **outro** lugar agora não é sorteado aqui. Período que a rotina não diz (Cirno à noite) deixa a pessoa solta, como quem não tem rotina nenhuma.
+- Vale para toda cena sorteada, também a que pede a pessoa pelo nome ou alguém que o grupo já conhece (`relacao`). Só o capítulo da campanha acha a pessoa fora da rotina: é a história indo atrás dela. A recompensa de missão também não olha a rotina.
+- `"banco": { "rotina": true }` sorteia só quem a rotina põe **aqui, agora**: o encontro de todo dia (`geral/encontros/na-rotina`).
+- A base mostra "Costuma estar aqui a esta hora", com quem não está na build.
+- Os nomes são do banco e os lugares, do mapa; o validador confere os dois.
+
 ---
 
 ## Inimigos locais
@@ -116,11 +134,13 @@ A linha da história do mundo, em capítulos, seguindo os arcos da obra. A pesso
 ]
 ```
 
-- `quando` (opcional): a campanha só vale se a condição for verdadeira (por exemplo, a era do mundo). A primeira que valer é a do mundo.
+- Um mundo pode ter **vários arcos**, em ordem. O arco em andamento continua; acabado um, vale o próximo da lista ainda não feito cuja condição vale, e só `depoisDeDias` dias depois do fim do anterior (o tempo que a obra deixa entre um incidente e outro). Até lá, a tela mostra o fim do arco acabado.
+- `quando` (opcional): o arco só vale se a condição for verdadeira (a era do mundo, ou o arco anterior: `{ "flag": { "nome": "nevoa-escarlate", "min": 6 } }`).
 - `lugar`: um id, uma lista de ids, ou `"qualquer"`. `periodo` (opcional): o capítulo só começa nesse período.
 - `situacoes`: as cenas que contam o capítulo; começa a primeira cuja condição vale. Marque essas situações com `"capitulo": true` para não serem sorteadas fora da história (uma situação pode servir aos dois, sem a marca, como o quadro de missões de Konoha).
 - `concluido`: a condição que fecha o capítulo, conferida ao fim de cada cena. Use uma flag da história do mundo com valores crescentes (1, 2, 3…), e faça **toda** saída de sucesso da cena marcar a flag. Saída de falha deixa o capítulo aberto, para tentar de novo.
 - Capítulos são conferidos em ordem: se uma cena fecha dois de uma vez, os dois avançam.
+- **A pessoa do capítulo já está na build** (comprada no começo, capturada antes da hora): a cena dela não pode acontecer, e a campanha travaria. O motor conta o capítulo por outro caminho, com a pessoa como `{alvo}`: `geral/campanha/do-lado-do-grupo` se ela está no séquito, `geral/campanha/fora-da-historia` se foi vendida ou morreu (essa pede um teste). O efeito `concluirCapitulo` dessas cenas cumpre o `concluido`, por isso o validador exige `concluido` de flag em capítulo cuja cena pede alguém pelo nome.
 - As flags são **do mundo**: a história de Gensokyo fica em Gensokyo quando o grupo viaja, e está lá quando ele volta.
 
 ### Escrevendo uma campanha
@@ -147,4 +167,5 @@ A linha da história do mundo, em capítulos, seguindo os arcos da obra. A pesso
 
 - Membro de facção: quem está no `grupo` do mapa, quem tem o `sub` do banco (um ou uma lista) ou quem está em `nomes`. Rivais têm de ser facções do mesmo mapa. O validador confere os nomes no banco.
 - Evento: `semana` de 1 (segunda) a 7 (domingo), ou `cada` N dias a partir de `deslocamento`, por `duracao` dias. `lugar` é o id de um lugar do mapa ou `{ tags }`; serve para a base dizer onde é. A cena do evento usa `"quando": { "obra": "…", "evento": "id" }` e o lugar dela.
+- `quando` (opcional) no evento: ele só acontece se a condição vale. O hanami de Gensokyo só volta depois que a primavera é devolvida (`{ "flag": { "nome": "primavera", "min": 5 } }`).
 - Luta de treino, duelo ou torneio leva `"amistoso": true` no `combate`: não mexe na reputação. Luta amistosa nunca é letal.

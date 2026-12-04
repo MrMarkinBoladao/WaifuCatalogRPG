@@ -64,6 +64,32 @@
         "ermo",
         "sobrenatural"
       ]
+    },
+    {
+      "id": "mayohiga",
+      "nome": "Mayohiga",
+      "descricao": "Uma vila abandonada no meio das montanhas, cheia de gatos. Dizem que quem se perde às vezes chega até ela, e que levar alguma coisa de lá traz sorte.",
+      "tags": [
+        "povoado",
+        "ermo",
+        "sobrenatural"
+      ]
+    },
+    {
+      "id": "hakugyokurou",
+      "nome": "Hakugyokurou",
+      "descricao": "No Mundo dos Mortos, acima das nuvens: uma escadaria sem fim leva a uma mansão japonesa cercada de cerejeiras, onde espíritos passeiam em silêncio.",
+      "tags": [
+        "sobrenatural",
+        "ceu-aberto"
+      ],
+      "quando": {
+        "flag": {
+          "nome": "primavera",
+          "min": 3
+        }
+      },
+      "calmo": "Pétalas caem devagar sobre a escadaria de Hakugyokurou. Os espíritos passam sem olhar para o grupo."
     }
   ],
   "personagens": {
@@ -82,7 +108,107 @@
       "Maribel Hearn",
       "Usami Renko",
       "Konpaku Youki"
-    ]
+    ],
+    "rotinas": {
+      "Hakurei Reimu": {
+        "manha": "santuario-hakurei",
+        "tarde": "vila-humana",
+        "noite": "santuario-hakurei"
+      },
+      "Kirisame Marisa": {
+        "manha": "floresta-da-magia",
+        "tarde": "santuario-hakurei",
+        "noite": "floresta-da-magia"
+      },
+      "Izayoi Sakuya": {
+        "manha": "mansao-scarlet",
+        "tarde": "vila-humana",
+        "noite": "mansao-scarlet"
+      },
+      "Remilia Scarlet": {
+        "manha": "mansao-scarlet",
+        "tarde": "mansao-scarlet",
+        "noite": "mansao-scarlet"
+      },
+      "Flandre Scarlet": {
+        "manha": "mansao-scarlet",
+        "tarde": "mansao-scarlet",
+        "noite": "mansao-scarlet"
+      },
+      "Patchouli Knowledge": {
+        "manha": "mansao-scarlet",
+        "tarde": "mansao-scarlet",
+        "noite": "mansao-scarlet"
+      },
+      "Hong Meiling": {
+        "manha": "mansao-scarlet",
+        "tarde": "mansao-scarlet",
+        "noite": "mansao-scarlet"
+      },
+      "Koakuma": {
+        "manha": "mansao-scarlet",
+        "tarde": "mansao-scarlet",
+        "noite": "mansao-scarlet"
+      },
+      "Cirno": {
+        "manha": "lago-da-nevoa",
+        "tarde": "lago-da-nevoa"
+      },
+      "Daiyousei": {
+        "manha": "lago-da-nevoa",
+        "tarde": "lago-da-nevoa"
+      },
+      "Alice Margatroid": {
+        "manha": "floresta-da-magia",
+        "tarde": "floresta-da-magia",
+        "noite": "floresta-da-magia"
+      },
+      "Kamishirasawa Keine": {
+        "manha": "vila-humana",
+        "tarde": "vila-humana",
+        "noite": "vila-humana"
+      },
+      "Fujiwara no Mokou": {
+        "manha": "bambuzal",
+        "tarde": "bambuzal",
+        "noite": "bambuzal"
+      },
+      "Houraisan Kaguya": {
+        "manha": "bambuzal",
+        "tarde": "bambuzal",
+        "noite": "bambuzal"
+      },
+      "Yagokoro Eirin": {
+        "manha": "bambuzal",
+        "tarde": "bambuzal",
+        "noite": "bambuzal"
+      },
+      "Reisen Udongein Inaba": {
+        "manha": "bambuzal",
+        "tarde": "vila-humana",
+        "noite": "bambuzal"
+      },
+      "Inaba Tewi": {
+        "manha": "bambuzal",
+        "tarde": "bambuzal",
+        "noite": "bambuzal"
+      },
+      "Chen": {
+        "manha": "mayohiga",
+        "tarde": "mayohiga",
+        "noite": "mayohiga"
+      },
+      "Konpaku Youmu": {
+        "manha": "hakugyokurou",
+        "tarde": "hakugyokurou",
+        "noite": "hakugyokurou"
+      },
+      "Saigyouji Yuyuko": {
+        "manha": "hakugyokurou",
+        "tarde": "hakugyokurou",
+        "noite": "hakugyokurou"
+      }
+    }
   },
   "inimigos": {
     "capanga": {
@@ -161,6 +287,42 @@
         "Hong Meiling",
         "Koakuma"
       ]
+    },
+    "hakugyokurou": {
+      "nome": "Hakugyokurou",
+      "nomes": [
+        "Konpaku Youmu",
+        "Saigyouji Yuyuko"
+      ]
+    },
+    "yakumo": {
+      "nome": "A família Yakumo",
+      "nomes": [
+        "Chen",
+        "Yakumo Ran",
+        "Yakumo Yukari"
+      ]
+    },
+    "eientei": {
+      "nome": "Eientei",
+      "nomes": [
+        "Houraisan Kaguya",
+        "Yagokoro Eirin",
+        "Reisen Udongein Inaba",
+        "Inaba Tewi"
+      ],
+      "rivais": [
+        "mokou"
+      ]
+    },
+    "mokou": {
+      "nome": "Mokou",
+      "nomes": [
+        "Fujiwara no Mokou"
+      ],
+      "rivais": [
+        "eientei"
+      ]
     }
   },
   "eventos": [
@@ -173,6 +335,23 @@
         "deslocamento": 10
       },
       "lugar": "vila-humana"
+    },
+    {
+      "id": "hanami",
+      "nome": "Hanami no santuário",
+      "descricao": "As cerejeiras do Santuário Hakurei estão em flor, e meia Gensokyo sobe a escadaria com comida e saquê.",
+      "dias": {
+        "cada": 30,
+        "deslocamento": 25,
+        "duracao": 2
+      },
+      "lugar": "santuario-hakurei",
+      "quando": {
+        "flag": {
+          "nome": "primavera",
+          "min": 5
+        }
+      }
     }
   ],
   "campanhas": [
@@ -267,6 +446,91 @@
         }
       ],
       "fim": "O sol volta a Gensokyo. A Vila Humana abre as janelas, e a Mansão Scarlet passa a mandar convites para o chá. O incidente acabou, o mundo segue — e agora sabe quem vocês são."
+    },
+    {
+      "id": "primavera-roubada",
+      "titulo": "A Primavera Roubada",
+      "depoisDeDias": 5,
+      "quando": {
+        "flag": {
+          "nome": "nevoa-escarlate",
+          "min": 6
+        }
+      },
+      "capitulos": [
+        {
+          "titulo": "Neve fora de época",
+          "objetivo": "Semanas depois da névoa, a neve volta a cair, quando já devia ser primavera. Na Vila Humana, alguém deve saber o porquê.",
+          "lugar": "vila-humana",
+          "situacoes": [
+            "obras/touhou/neve-fora-de-epoca"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "primavera",
+              "min": 1
+            }
+          }
+        },
+        {
+          "titulo": "A vila dos gatos",
+          "objetivo": "Pétalas de cerejeira brilhantes sobem para as nuvens, e a trilha delas passa por Mayohiga, a vila dos gatos nas montanhas.",
+          "lugar": "mayohiga",
+          "situacoes": [
+            "obras/touhou/mayohiga"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "primavera",
+              "min": 2
+            }
+          }
+        },
+        {
+          "titulo": "A marionetista",
+          "objetivo": "Alguém na Floresta da Magia também anda juntando primavera. As bonecas sabem onde.",
+          "lugar": "floresta-da-magia",
+          "situacoes": [
+            "obras/touhou/marionetista"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "primavera",
+              "min": 3
+            }
+          }
+        },
+        {
+          "titulo": "A escadaria acima das nuvens",
+          "objetivo": "O fluxo da primavera atravessa a fronteira do Mundo dos Mortos. Suba a escadaria de Hakugyokurou, e passe por quem a guarda.",
+          "lugar": "hakugyokurou",
+          "situacoes": [
+            "obras/touhou/escadaria"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "primavera",
+              "min": 4
+            }
+          }
+        },
+        {
+          "titulo": "A cerejeira que não deve florescer",
+          "objetivo": "No jardim de Hakugyokurou, a dona da casa quer ver uma cerejeira antiga florescer. Encontre-a à noite.",
+          "lugar": "hakugyokurou",
+          "periodo": "noite",
+          "situacoes": [
+            "obras/touhou/saigyou-ayakashi"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "primavera",
+              "min": 5
+            }
+          }
+        }
+      ],
+      "fim": "A primavera chega a Gensokyo de uma vez, com semanas de atraso: as cerejeiras do santuário florescem numa única noite. Lá em cima, a Saigyou Ayakashi continua sem flor, e talvez seja melhor assim. O hanami do santuário vai ser o maior em anos."
     }
   ]
 }

@@ -44,8 +44,9 @@ import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
   mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
 } from './situacoes.js';
-import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, lugarInicial } from './mundo.js';
-import { capituloAtual, comecarCapitulo, conferirCampanha, situacaoDoCapitulo } from './campanha.js';
+import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, lugarInicial, quemEstaAqui } from './mundo.js';
+import { avaliarCondicao } from './condicoes.js';
+import { capituloAtual, comecarCapitulo, conferirCampanha, situacaoDoCapitulo, atalhoDoCapitulo } from './campanha.js';
 import { paragrafos, variaveisDoTexto } from './textos.js';
 
 export class ErroDaPartida extends Error {}
@@ -206,7 +207,7 @@ export function resumoDaHistoria(jogo, dados) {
     objetivo: paragrafos(c.capitulo.objetivo, vars, ctx),
     lugares: c.lugares.map((l) => ({ id: l.id, nome: l.nome })),
     aqui: c.aqui,
-    podeSeguir: !!situacaoDoCapitulo(ctx),
+    podeSeguir: !!(situacaoDoCapitulo(ctx) || atalhoDoCapitulo(ctx)),
     periodoCerto: c.capitulo.periodo || null,
   };
 }
@@ -221,7 +222,8 @@ export function resumoDaBase(jogo, dados) {
     contractor: jogo.build.contractor || 'Contractor',
     local: ctx.local,
     lugar: ctx.lugar,
-    lugares: lugarDaCasa(jogo, dados) ? ctx.mapa.lugares.concat([lugarDaCasa(jogo, dados)]) : ctx.mapa.lugares,
+    // Lugar com `quando` (o Mundo dos Mortos só depois de a história chegar lá) aparece quando vale.
+    lugares: ctx.mapa.lugares.filter((l) => !l.quando || avaliarCondicao(l.quando, ctx)).concat(lugarDaCasa(jogo, dados) ? [lugarDaCasa(jogo, dados)] : []),
     ponte: !!ctx.lugar.casa && comodosDaCasa(jogo, dados).has('portais'),
     mapaGenerico: !!ctx.mapa.generico,
     dia: jogo.dia,
@@ -238,7 +240,8 @@ export function resumoDaBase(jogo, dados) {
     morte: resumoDaMorte(jogo, dados),
     servicos: servicosAqui(jogo, dados, ctx.lugar),
     calendario: calendario(jogo.dia),
-    eventos: eventosHoje(ctx.mapa, jogo.dia).map((e) => ({ ...e, nomeDoLugar: nomeDoLugarDoEvento(ctx.mapa, e) })),
+    eventos: eventosHoje(ctx.mapa, jogo.dia, ctx).map((e) => ({ ...e, nomeDoLugar: nomeDoLugarDoEvento(ctx.mapa, e) })),
+    aquiAgora: quemEstaAqui(ctx.mapa, ctx.lugar.id, ctx.periodo).filter((n) => !estaNaBuild(jogo, n, ctx.mapa.obra || '')),
     reputacao: resumoDaReputacao(jogo, ctx.local, ctx.mapa),
     salario: estadoDoSalario(jogo).saldo,
     stronghold: resumoDoStronghold(jogo, dados),
@@ -323,6 +326,8 @@ export function irPara(jogo, dados, id) {
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de sair daqui.');
   const atual = lugarAtual(jogo, dados);
   if (atual.id === id) return [];
+  const alvoDoMapa = mapaDoMundo(dados, localAtual(jogo.build)).lugares.find((l) => l.id === id);
+  if (alvoDoMapa && alvoDoMapa.quando && !avaliarCondicao(alvoDoMapa.quando, contextoDoJogo(jogo, dados))) throw new ErroDaPartida('Ainda não há caminho para lá.');
   const destino = mudarDeLugar(jogo, dados, id);
   if (!destino) throw new ErroDaPartida('Esse lugar não existe neste mundo.');
   anotar(jogo, 'O grupo vai de ' + atual.nome + ' para ' + destino.nome + '.');

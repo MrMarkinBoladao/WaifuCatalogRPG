@@ -358,6 +358,1017 @@
         },
         { "texto": "Ler os registros dela", "resultado": { "texto": ["Páginas sobre youkai perigosos, com conselhos práticos. Leitura útil."], "efeitos": [{ "xp": 6 }] } }
       ]
+    },
+    {
+      "id": "neve-fora-de-epoca",
+      "titulo": "Neve fora de época",
+      "capitulo": true,
+      "lugar": "vila-humana",
+      "alvo": {
+        "nome": "Letty Whiterock",
+        "obra": "Touhou"
+      },
+      "texto": [
+        "Era para as cerejeiras estarem em botão, e a Vila Humana amanhece debaixo de meio metro de neve. Os moradores tiram neve da porta com cara de quem já cansou do inverno.",
+        "No meio da rua, uma mulher de roupas claras gira devagar na nevasca, feliz como ninguém mais na vila.",
+        {
+          "fala": "alvo",
+          "texto": "Que inverno lindo, não acham? Tomara que não acabe nunca."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Desafiar {alvo} para um duelo de spell cards",
+          "resultado": {
+            "texto": [
+              "{alvo} ri, e o vento fica mais frio."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-elemental"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "{alvo} cai sentada na neve, sem fôlego e sem raiva.",
+                      {
+                        "fala": "alvo",
+                        "texto": "Não sou eu quem segura o inverno, sabia? Alguém está juntando a primavera e levando embora. Vi as pétalas subindo para as nuvens."
+                      }
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "primavera",
+                          "valor": 1
+                        }
+                      },
+                      {
+                        "afinidade": 10
+                      },
+                      {
+                        "xp": 15
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo} no fim do duelo, e a primavera que ela guardava escapa por entre os dedos, subindo para as nuvens."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "primavera",
+                          "valor": 1
+                        }
+                      },
+                      {
+                        "xp": 15
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} vence o duelo e manda o grupo embora. Dá para tentar de novo."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar a {alvo} o que ela sabe",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "{alvo} gosta de quem não reclama do frio, e fala à vontade: o inverno é dela, mas a falta de primavera não. Alguém anda colhendo a primavera, pétala por pétala, e as pétalas sobem para o céu, rumo às montanhas."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "primavera",
+                  "valor": 1
+                }
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} só quer falar de como a neve está bonita. Talvez outro dia."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar a vila a tirar a neve",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "Uma manhã inteira de pá e carrinho de mão. No fim, um velho lenhador conta o que viu no caminho das montanhas: pétalas de cerejeira brilhando, subindo contra a neve."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "primavera",
+                  "valor": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "vila-humana",
+                  "valor": 6
+                }
+              },
+              {
+                "xp": 6
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A neve cai mais rápido do que o grupo tira. A vila agradece mesmo assim."
+            ],
+            "efeitos": [
+              {
+                "reputacao": {
+                  "faccao": "vila-humana",
+                  "valor": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir a {companion} que explique o que está acontecendo",
+          "quando": {
+            "companion": {
+              "obra": "Touhou"
+            }
+          },
+          "dica": "Alguém de Gensokyo no séquito",
+          "resultado": {
+            "texto": [
+              {
+                "fala": "companion",
+                "texto": "Isso é um incidente. Alguém está roubando a primavera, e quando é assim, a gente segue o rastro até o culpado."
+              },
+              "{companion} aponta as pétalas que sobem, brilhando, na direção das montanhas."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "primavera",
+                  "valor": 1
+                }
+              },
+              {
+                "xp": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mayohiga",
+      "titulo": "A vila dos gatos",
+      "capitulo": true,
+      "lugar": "mayohiga",
+      "alvo": {
+        "nome": "Chen",
+        "obra": "Touhou"
+      },
+      "texto": [
+        "Mayohiga está como sempre: casas vazias, portas abertas, gatos em todo telhado. As pétalas brilhantes passam por cima da vila sem parar.",
+        "Uma menina-gato de duas caudas pula do telhado e pousa na frente do grupo, de unhas de fora.",
+        {
+          "fala": "alvo",
+          "texto": "Aqui é a casa da Ran-sama! Ninguém entra sem permissão!"
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o desafio de {alvo}",
+          "resultado": {
+            "texto": [
+              "{alvo} sai em disparada, girando como um pião."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-selvagem"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "{alvo} perde o duelo e foge para os telhados, chorando por Ran. No chão, onde ela caiu, fica uma pétala de cerejeira que brilha sozinha: primavera em forma de pétala, presa no caminho para o céu."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "primavera",
+                          "valor": 2
+                        }
+                      },
+                      {
+                        "afinidade": 10
+                      },
+                      {
+                        "xp": 18
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo} no fim do duelo, e a primavera que ela guardava escapa por entre os dedos, subindo para as nuvens."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "primavera",
+                          "valor": 2
+                        }
+                      },
+                      {
+                        "xp": 18
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} vence o duelo e manda o grupo embora. Dá para tentar de novo."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Oferecer comida a {alvo}",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Um peixe seco resolve o que uma luta resolveria. Com a boca cheia, {alvo} conta que as pétalas vêm de todo lado e seguem para a Floresta da Magia antes de subir."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "primavera",
+                  "valor": 2
+                }
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "reputacao": {
+                  "faccao": "yakumo",
+                  "valor": 3
+                }
+              },
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} pega o peixe e some. O grupo fica sem peixe e sem resposta."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 5
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir os gatos pelo atalho",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Os gatos sabem por onde as pétalas passam. O grupo os segue por becos e telhados até ver o rastro descer para a Floresta da Magia."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "primavera",
+                  "valor": 2
+                }
+              },
+              {
+                "xp": 8
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Os gatos levam o grupo em círculos até o fim da tarde. Talvez seja de propósito."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "marionetista",
+      "titulo": "A marionetista",
+      "capitulo": true,
+      "lugar": "floresta-da-magia",
+      "alvo": {
+        "nome": "Alice Margatroid",
+        "obra": "Touhou"
+      },
+      "texto": [
+        "No meio da Floresta da Magia, uma casinha cercada de bonecas. Uma delas segura um vidro cheio de pétalas brilhantes.",
+        "A dona da casa abre a porta antes de o grupo bater.",
+        {
+          "fala": "alvo",
+          "texto": "Se vieram pela primavera, cheguem na fila. Eu só estava estudando. Quem está levando o resto não é tão educado."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Duelo de spell cards pelas pétalas",
+          "resultado": {
+            "texto": [
+              "As bonecas de {alvo} saem das prateleiras, armadas até os dentes."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "analise",
+                        "encanto"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "As bonecas caem uma a uma. {alvo} entrega o vidro sem drama e aponta para cima.",
+                      {
+                        "fala": "alvo",
+                        "texto": "O fluxo sobe até a fronteira do Mundo dos Mortos. Alguém lá em cima quer muita primavera."
+                      }
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "primavera",
+                          "valor": 3
+                        }
+                      },
+                      {
+                        "afinidade": 10
+                      },
+                      {
+                        "xp": 21
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo} no fim do duelo, e a primavera que ela guardava escapa por entre os dedos, subindo para as nuvens."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "primavera",
+                          "valor": 3
+                        }
+                      },
+                      {
+                        "xp": 21
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} vence o duelo e manda o grupo embora. Dá para tentar de novo."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Propor uma troca: ajuda com a pesquisa dela",
+          "teste": {
+            "tipo": "mistico",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Uma tarde inteira medindo pétalas e anotando números. {alvo} chega à conclusão antes do grupo, mas agradece a ajuda: a primavera está sendo puxada para o Mundo dos Mortos, acima das nuvens."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "primavera",
+                  "valor": 3
+                }
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} suspira diante das anotações do grupo e fecha a porta com educação."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ler o rastro do feitiço com quem sabe de informação",
+          "quando": {
+            "tag": "sc"
+          },
+          "dica": "Alguém do séquito com a tag Information",
+          "resultado": {
+            "texto": [
+              "Quem lê informação do séquito segue o fio do feitiço até o fim: ele sobe, atravessa as nuvens e termina numa escadaria sem fim. {alvo} fica impressionada, a contragosto."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "primavera",
+                  "valor": 3
+                }
+              },
+              {
+                "afinidade": 10
+              },
+              {
+                "xp": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "escadaria",
+      "titulo": "A escadaria acima das nuvens",
+      "capitulo": true,
+      "lugar": "hakugyokurou",
+      "alvo": {
+        "nome": "Konpaku Youmu",
+        "obra": "Touhou"
+      },
+      "texto": [
+        "Acima das nuvens, a fronteira do Mundo dos Mortos está aberta, e uma escadaria sem fim sobe entre cerejeiras quase floridas. Espíritos brancos flutuam pelos degraus.",
+        "No meio da subida, uma garota de cabelo prateado, com duas espadas e um espírito redondo ao lado, desce para encontrar o grupo.",
+        {
+          "fala": "alvo",
+          "texto": "A senhora pediu que ninguém subisse. Se querem passar, vão ter que passar por mim."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Duelo de spell cards na escadaria",
+          "resultado": {
+            "texto": [
+              "{alvo} desembainha as duas espadas ao mesmo tempo."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "sangue-frio",
+                        "furia-selvagem"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "A última espada de {alvo} para no ar, a um palmo de {contractor}. Ela embainha, ofegante.",
+                      {
+                        "fala": "alvo",
+                        "texto": "Tudo bem. A senhora vai querer conhecer vocês de qualquer jeito. Ela está no jardim, esperando a noite."
+                      }
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "primavera",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "afinidade": 10
+                      },
+                      {
+                        "xp": 24
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "hakugyokurou",
+                          "valor": 2
+                        }
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo} no fim do duelo, e a primavera que ela guardava escapa por entre os dedos, subindo para as nuvens."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "primavera",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "xp": 24
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} vence o duelo e manda o grupo embora. Dá para tentar de novo."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir passagem com educação",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 6
+          },
+          "sucesso": {
+            "texto": [
+              "{contractor} explica o que a primavera roubada está fazendo lá embaixo. {alvo} hesita, mexe na espada e acaba cedendo: ela também acha que a senhora foi longe demais."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "primavera",
+                  "valor": 4
+                }
+              },
+              {
+                "afinidade": 20
+              },
+              {
+                "reputacao": {
+                  "faccao": "hakugyokurou",
+                  "valor": 4
+                }
+              },
+              {
+                "xp": 14
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              {
+                "fala": "alvo",
+                "texto": "Ordens são ordens."
+              },
+              "{alvo} não se move."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Subir pelas cerejeiras, fora dos degraus",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 6
+          },
+          "sucesso": {
+            "texto": [
+              "Galho por galho, o grupo passa por cima de {alvo} sem ser visto e chega ao topo. Lá de cima, ela ainda guarda a escadaria vazia."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "primavera",
+                  "valor": 4
+                }
+              },
+              {
+                "xp": 14
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um galho estala. {alvo} olha para cima e o grupo desce mais rápido do que subiu."
+            ],
+            "efeitos": [
+              {
+                "dano": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "saigyou-ayakashi",
+      "titulo": "A cerejeira que não deve florescer",
+      "capitulo": true,
+      "lugar": "hakugyokurou",
+      "periodo": "noite",
+      "alvo": {
+        "nome": "Saigyouji Yuyuko",
+        "obra": "Touhou"
+      },
+      "texto": [
+        "No jardim de Hakugyokurou, uma cerejeira enorme e morta ocupa o céu. Toda a primavera roubada de Gensokyo gira em volta dela, quase o bastante para fazê-la florescer.",
+        "Debaixo dela, uma mulher de azul-claro abana um leque, tranquila como quem espera o chá.",
+        {
+          "fala": "alvo",
+          "texto": "Dizem que tem alguém enterrado debaixo dela. Eu só quero ver as flores. Vocês não ficaram curiosos?"
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Duelo de spell cards pela primavera",
+          "resultado": {
+            "texto": [
+              "{alvo} fecha o leque, e borboletas pálidas enchem o ar."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "drenar",
+                        "encanto"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "A última borboleta se desfaz. A primavera que girava em volta da árvore se solta de uma vez e desce, como neve ao contrário.",
+                      {
+                        "fala": "alvo",
+                        "texto": "Ora. Fica para o ano que vem, então."
+                      }
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "primavera",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "afinidade": 10
+                      },
+                      {
+                        "xp": 27
+                      },
+                      {
+                        "creditos": "dr*5"
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "vila-humana",
+                          "valor": 8
+                        }
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo} no fim do duelo, e a primavera que ela guardava escapa por entre os dedos, subindo para as nuvens."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "primavera",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "xp": 27
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} vence o duelo e manda o grupo embora. Dá para tentar de novo."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Convencê-la de que algumas coisas não devem florescer",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 7
+          },
+          "sucesso": {
+            "texto": [
+              "{contractor} fala do que pode estar debaixo da árvore e do preço de acordar o que dorme. {alvo} ouve com um sorriso estranho, e solta a primavera.",
+              {
+                "fala": "alvo",
+                "texto": "Você entende mais do que aparenta. Venha tomar chá um dia desses."
+              }
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "primavera",
+                  "valor": 5
+                }
+              },
+              {
+                "afinidade": 30
+              },
+              {
+                "reputacao": {
+                  "faccao": "hakugyokurou",
+                  "valor": 8
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "vila-humana",
+                  "valor": 8
+                }
+              },
+              {
+                "creditos": "dr*3"
+              },
+              {
+                "xp": 25
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} acha tudo muito interessante e não muda de ideia. A árvore continua esperando."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 5
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Recuar por esta noite",
+          "resultado": {
+            "texto": [
+              "O grupo desce a escadaria. A primavera continua lá em cima, e a noite continua longa."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "hanami-no-santuario",
+      "titulo": "Hanami no santuário",
+      "lugar": "santuario-hakurei",
+      "quando": {
+        "evento": "hanami"
+      },
+      "peso": 40,
+      "intervalo": 10,
+      "alvo": {
+        "banco": {
+          "tipo": "pessoa"
+        }
+      },
+      "texto": [
+        "As cerejeiras do Santuário Hakurei estão em flor, e o pátio está lotado: humanos, youkai, fadas, todo mundo com comida e saquê, e ninguém brigando, por enquanto.",
+        "{alvo} acena do meio de uma toalha estendida no chão, chamando o grupo para sentar."
+      ],
+      "escolhas": [
+        {
+          "texto": "Sentar com {alvo}",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "A tarde passa entre pétalas e conversa. {alvo} conta histórias de outros incidentes, algumas até verdadeiras."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 12
+              },
+              {
+                "curar": 20
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Alguém puxa {alvo} para outra toalha antes de a conversa engrenar. Ainda assim, a vista vale a tarde."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 4
+              },
+              {
+                "curar": 20
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar a servir a comida",
+          "resultado": {
+            "texto": [
+              "Quem serve no hanami conhece todo mundo. Até a dona do santuário agradece, a seu modo: deixando o grupo em paz."
+            ],
+            "efeitos": [
+              {
+                "reputacao": {
+                  "faccao": "vila-humana",
+                  "valor": 4
+                }
+              },
+              {
+                "curar": 20
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Só olhar as flores",
+          "resultado": {
+            "texto": [
+              "As pétalas caem devagar. Por uma tarde, Gensokyo inteira descansa."
+            ],
+            "efeitos": [
+              {
+                "curar": 40
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jardim-de-hakugyokurou",
+      "titulo": "O jardim de Hakugyokurou",
+      "lugar": "hakugyokurou",
+      "quando": {
+        "flag": {
+          "nome": "primavera",
+          "min": 5
+        }
+      },
+      "peso": 10,
+      "intervalo": 5,
+      "alvo": {
+        "nome": "Konpaku Youmu",
+        "obra": "Touhou"
+      },
+      "texto": [
+        "Depois do incidente, Hakugyokurou voltou ao silêncio. No jardim, {alvo} poda uma cerejeira com a mesma espada com que guardava a escadaria.",
+        {
+          "fala": "alvo",
+          "texto": "Ah, vocês. A senhora disse que podiam vir quando quisessem. Eu disse que não era boa ideia."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Treinar espada com {alvo}",
+          "teste": {
+            "tipo": "combate",
+            "dificuldade": 6
+          },
+          "sucesso": {
+            "texto": [
+              "Uma hora de golpes cruzados no meio das pétalas. {alvo} não diz nada, mas embainha a espada com respeito."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 12
+              },
+              {
+                "xp": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} desarma {contractor} três vezes seguidas e sugere, com educação, voltar quando estiver melhor."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 4
+              },
+              {
+                "xp": 4
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar com o jardim",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Duzentos degraus de folhas varridas. {alvo} serve chá no fim, e a dona da casa aparece só para comer os doces."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 10
+              },
+              {
+                "reputacao": {
+                  "faccao": "hakugyokurou",
+                  "valor": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O vento espalha tudo de novo. {alvo} suspira: é assim todo dia."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 4
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

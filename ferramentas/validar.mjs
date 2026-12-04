@@ -9,7 +9,17 @@ import { TIPOS_DE_TESTE, ATRIBUTOS, ESCOPOS, PERIODOS, CHAVES_DE_CLAUSULA, METOD
 import { ESTADOS_DE_COMBATE } from '../fonte/combate.js';
 import { SIGLAS_DE_PODER, indicesDaObra, acharNoBanco } from '../fonte/leitura.js';
 import { lugarCombina } from '../fonte/mundo.js';
+import { SITUACAO_DE_QUEM_ESTA_NO_SEQUITO, SITUACAO_DE_QUEM_SAIU_DA_HISTORIA } from '../fonte/campanha.js';
+
+const SITUACOES_DE_ATALHO = [SITUACAO_DE_QUEM_ESTA_NO_SEQUITO, SITUACAO_DE_QUEM_SAIU_DA_HISTORIA];
 import { normalizarNome, CATEGORIAS_MISSAO } from '../vendor/builder/fonte/motor.js';
+
+// O atalho da campanha (fonte/campanha.js) sabe cumprir `flag` e `todas` de flags.
+function concluidoCumprivel(c) {
+  if (!c) return false;
+  if (Array.isArray(c)) return c.every(concluidoCumprivel);
+  return Object.keys(c).every((k) => (k === 'flag' ? true : k === 'todas' ? concluidoCumprivel(c.todas) : false));
+}
 
 const VARS_TESTE = { dr: 5, intensity: 5, dia: 3, tier: 5, 'alvo.tier': 5, nivel: 2 };
 const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 'afinidade', 'acao', 'exploracao', 'viagem', 'descanso', 'missao', 'defesa', 'regeneracao', 'recarga', 'fuga', 'derrota', 'clausula', 'tatuagem', 'joias', 'ressonancia', 'chantagem', 'convivio', 'primeiroEncontro', 'casa'];
@@ -19,8 +29,8 @@ const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7'];
 const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa'];
 // Vocabulário das tags de lugar (docs/mundos.md#tags-de-lugar).
 export const TAGS_DE_LUGAR = ['cidade', 'povoado', 'mercado', 'taverna', 'lei', 'tecnologia', 'seguro', 'estrada', 'ermo', 'floresta', 'montanha', 'agua', 'ruinas', 'ceu-aberto', 'academia', 'treino', 'guilda', 'templo', 'sobrenatural', 'subterraneo', 'grimm', 'casa'];
-const CHAVES_DE_PERSONAGENS = ['criaturas', 'subsDeCriaturas', 'padroesDeCriaturas', 'foraDosEncontros', 'subsForaDosEncontros', 'grupos'];
-const CHAVES_DE_BANCO = ['tierMin', 'tierMax', 'tag', 'obra', 'nome', 'tipo', 'grupo', 'sub'];
+const CHAVES_DE_PERSONAGENS = ['criaturas', 'subsDeCriaturas', 'padroesDeCriaturas', 'foraDosEncontros', 'subsForaDosEncontros', 'grupos', 'rotinas'];
+const CHAVES_DE_BANCO = ['tierMin', 'tierMax', 'tag', 'obra', 'nome', 'tipo', 'grupo', 'sub', 'rotina'];
 
 export function validar(dados) {
   const erros = [];
@@ -174,6 +184,7 @@ export function validar(dados) {
         else expr(onde + ' (reputacao)', v.valor);
       }
       if (k === 'flag' && typeof v !== 'string' && !(v && v.nome)) erros.push(onde + ': flag precisa de nome.');
+      if (k === 'concluirCapitulo' && !(sit && SITUACOES_DE_ATALHO.includes(sit.id))) erros.push(onde + ': concluirCapitulo só serve nas cenas de atalho da campanha (' + SITUACOES_DE_ATALHO.join(', ') + ').');
       if (k === 'combate') {
         inimigos(onde + ' (combate)', v.inimigos, temAlvo);
         // Morte nunca sem saída: luta letal tem de deixar fugir (docs/design.md#morte-e-garantia).
@@ -194,7 +205,7 @@ export function validar(dados) {
   }
 
   // Mapas e campanhas (antes das situações, para saber quais capítulos existem)
-  const capitulosCitados = new Set();
+  const capitulosCitados = new Set(SITUACOES_DE_ATALHO);
   const idsDeMapa = new Set();
   const todasAsFaccoes = new Set();
   const todosOsEventos = new Set();
@@ -228,6 +239,14 @@ export function validar(dados) {
     for (const k of Object.keys(pers)) if (!CHAVES_DE_PERSONAGENS.includes(k)) erros.push(onde + ': campo de personagens desconhecido "' + k + '".');
     const nomes = (pers.criaturas || []).concat(pers.foraDosEncontros || [], ...Object.values(pers.grupos || {}));
     for (const n of nomes) if (m.obra && !acharNoBanco(dados, n, m.obra)) avisos.push(onde + ': "' + n + '" não está no banco.');
+    // Rotinas: pessoa do banco, período válido e lugar do mapa.
+    for (const [n, r] of Object.entries(pers.rotinas || {})) {
+      if (!acharNoBanco(dados, n, m.obra)) erros.push(onde + ' › rotina: "' + n + '" não está no banco.');
+      for (const [per, l] of Object.entries(r)) {
+        if (!PERIODOS.includes(per)) erros.push(onde + ' › rotina de ' + n + ': período desconhecido "' + per + '".');
+        if (!idsL.has(l)) erros.push(onde + ' › rotina de ' + n + ': lugar "' + l + '" não existe no mapa.');
+      }
+    }
     // Facções e eventos do calendário (docs/mundos.md).
     const fac = m.faccoes || {};
     for (const [id, f] of Object.entries(fac)) {
@@ -265,6 +284,8 @@ export function validar(dados) {
           capitulosCitados.add(id);
           const sit = situacoes.find((x) => x.id === id);
           if (!sit) erros.push(ocap + ': situação desconhecida "' + id + '".');
+          // Pessoa com nome pode já estar na build: o atalho cumpre o `concluido`, que tem de ser de flag.
+          else if (sit.alvo && sit.alvo.nome && !sit.alvo.banco && !concluidoCumprivel(cap.concluido)) erros.push(ocap + ': a situação ' + id + ' pede ' + sit.alvo.nome + ', e o atalho (para quem já está na build) só cumpre `concluido` de flag.');
           else if (sit.periodo && cap.periodo && JSON.stringify([].concat(sit.periodo)) !== JSON.stringify([].concat(cap.periodo))) avisos.push(ocap + ': o período do capítulo e o da situação ' + id + ' não batem.');
         }
       });

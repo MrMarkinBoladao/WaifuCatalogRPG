@@ -68,7 +68,7 @@ const AVALIADORES = {
   campanhaEmAberto: (v, ctx) => campanhaEmAberto(ctx) === !!v,
   // Evento do calendário do mundo ativo hoje (docs/mundos.md#eventos).
   evento: (v, ctx) => {
-    const hoje = eventosHoje(ctx.mapa, ctx.jogo.dia).map((e) => e.id);
+    const hoje = eventosHoje(ctx.mapa, ctx.jogo.dia, ctx).map((e) => e.id);
     return comoLista(v).some((id) => hoje.includes(id));
   },
   // Reputação com uma facção do mundo atual: { faccao, min, max }.

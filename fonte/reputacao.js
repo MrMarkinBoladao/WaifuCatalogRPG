@@ -2,6 +2,7 @@
 // docs/design.md#reputação-e-calendário; formato das facções e dos eventos em docs/mundos.md.
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { chaveDoMundo } from './mundo.js';
+import { avaliarCondicao } from './condicoes.js';
 import {
   DIAS_DA_SEMANA, ESTACOES, DIAS_POR_ESTACAO, REPUTACAO_POR_VITORIA, REPUTACAO_POR_CAPTURA, REPUTACAO_DOS_RIVAIS,
   PASSO_DO_BONUS_DE_REPUTACAO, BONUS_MAXIMO_DE_REPUTACAO,
@@ -31,8 +32,10 @@ function eventoNoDia(ev, dia) {
   return false;
 }
 
-export function eventosHoje(mapa, dia) {
-  return ((mapa && mapa.eventos) || []).filter((ev) => eventoNoDia(ev, dia));
+// ctx (opcional): o evento com `quando` só vale se a condição valer (um festival que só existe
+// depois de um arco da história).
+export function eventosHoje(mapa, dia, ctx = null) {
+  return ((mapa && mapa.eventos) || []).filter((ev) => eventoNoDia(ev, dia) && (!ev.quando || (ctx && avaliarCondicao(ev.quando, ctx))));
 }
 
 // ---------------------------------------------------------------------------

@@ -125,6 +125,8 @@ Cada efeito é um objeto de **uma chave**. Números aceitam [expressões](#expre
 | `tempo` | `{ "tempo": 1 }` | Passa dias a mais ao fim da cena. |
 | `portal` | `{ "portal": true }` | Abre um caminho para outro mundo. |
 | `diario` | `{ "diario": "Texto" }` | Uma linha a mais no diário. |
+| `reputacao` | `{ "reputacao": { "faccao": "vila-humana", "valor": 6 } }` | Muda a reputação com uma facção do mundo ([`mundos.md`](mundos.md#facções-e-eventos)); os rivais sentem o contrário, pela metade. |
+| `concluirCapitulo` | `{ "concluirCapitulo": true }` | Só nas cenas de atalho da campanha (`geral/campanha/…`): cumpre o `concluido` do capítulo cuja pessoa já está na build ([`mundos.md`](mundos.md#campanha)). |
 
 ### Valores de referência (por situação, num mundo de DR 5)
 
@@ -173,6 +175,7 @@ O personagem da cena: aparece num cartão com tier, poderes e afinidade, e serve
 | `{ "banco": { …, "grupo": "huntsmen" } }` | Só quem é do grupo, no mapa do mundo. Use quando a cena supõe um papel. |
 | `{ "banco": { …, "sub": "Pro Heroes" } }` | Só quem tem esse sub-grupo no banco. |
 | `{ "banco": { …, "tipo": "criatura" } }` | Só criaturas (Grimm, bijuus, dragões). `"qualquer"` mistura os dois. |
+| `{ "banco": { "rotina": true } }` | Só quem a [rotina](mundos.md#rotinas) do mapa põe neste lugar agora. Sem a chave, quem a rotina põe em outro lugar fica de fora. |
 | `{ "nome": "Erza Scarlet", "obra": "Fairy Tail" }` | Essa pessoa (a situação some se ela já está na build). |
 | `{ "relacao": true }` | Alguém do mundo atual que o grupo já conhece (afinidade acima de 0). |
 
@@ -211,6 +214,9 @@ Várias chaves no mesmo objeto valem todas juntas. Lista de valores numa chave c
 | `corpoDaObra` | `true` | O contractor está num corpo (Possess, Substitute) que é da obra deste mundo. Toda cena para Possess ou Substitute tem de dizer isso (o validador cobra): ninguém em Gensokyo reconhece um corpo de outra obra. |
 | `lugar` | `"vila-humana"` ou `{ "tags": ["mercado"] }` | O lugar atual. |
 | `periodo` | `"noite"` | O período atual. |
+| `evento` | `"hanami"` | Um evento do mapa acontece hoje ([`mundos.md`](mundos.md#facções-e-eventos)). |
+| `reputacao` | `{ "faccao": "vila-humana", "min": 20 }` | Reputação com a facção do mundo atual nessa faixa. |
+| `campanhaEmAberto` | `true` | A campanha do mundo tem capítulo por fazer. |
 | `alvo` | `{ "tierMin": 7, "tag": "ps" }` ou `true` | Só em escolha: o alvo da cena combina. |
 | `afinidade` | `{ "min": 60 }` | Só em escolha: afinidade com o alvo. |
 | `todas`, `alguma`, `nao` | `{ "nao": { "tem": "outros-perks/paper-trail" } }` | Combinações. |

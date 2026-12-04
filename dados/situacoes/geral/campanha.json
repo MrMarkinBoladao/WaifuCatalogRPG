@@ -1,0 +1,64 @@
+{
+  "_sobre": "Cenas que a campanha usa quando a pessoa de um capítulo já saiu da história: está no séquito (comprada no começo, capturada antes da hora) ou foi vendida, ou morreu. O motor escolhe a cena (fonte/campanha.js, atalhoDoCapitulo) e passa a pessoa como {alvo}; nunca são sorteadas. O efeito concluirCapitulo cumpre o `concluido` do capítulo.",
+  "situacoes": [
+    {
+      "id": "do-lado-do-grupo",
+      "titulo": "Outro caminho",
+      "capitulo": true,
+      "lugar": "qualquer",
+      "alvo": { "relacao": true },
+      "texto": [
+        "Este pedaço da história era de {alvo}. Só que {alvo} agora faz parte do séquito de {contractor}, e a história deste mundo já não é a mesma.",
+        "Quem viveu este capítulo por dentro sabe o que vem a seguir, e por onde."
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {alvo} mostrar o caminho",
+          "resultado": {
+            "texto": ["{alvo} leva o grupo pelos atalhos que só quem é daqui conhece. Antes do fim do período, o que tinha de acontecer acontece, de outro jeito."],
+            "efeitos": [{ "concluirCapitulo": true }, { "xp": 8 }]
+          }
+        },
+        {
+          "texto": "Deixar para depois",
+          "resultado": {
+            "texto": ["A história espera. Ela sempre espera."],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "fora-da-historia",
+      "titulo": "Uma ausência",
+      "capitulo": true,
+      "lugar": "qualquer",
+      "alvo": { "relacao": true },
+      "texto": [
+        "Este pedaço da história era de {alvo}, e {alvo} já não está neste mundo. O que devia acontecer aqui ficou sem ninguém para acontecer.",
+        "Ainda assim, o mundo dá um jeito: alguém sabe o que {alvo} sabia, e as coisas que deviam mudar continuam querendo mudar."
+      ],
+      "escolhas": [
+        {
+          "texto": "Procurar outro caminho",
+          "teste": { "tipo": "exploracao", "dificuldade": "3 + dr/3" },
+          "sucesso": {
+            "texto": ["Leva tempo, mas o grupo junta as pontas soltas, e a história segue em frente sem {alvo}."],
+            "efeitos": [{ "concluirCapitulo": true }, { "xp": 8 }]
+          },
+          "falha": {
+            "texto": ["Nenhuma pista hoje. Dá para tentar de novo outra hora."],
+            "efeitos": []
+          }
+        },
+        {
+          "texto": "Deixar para depois",
+          "resultado": {
+            "texto": ["A história espera."],
+            "efeitos": []
+          }
+        }
+      ]
+    }
+  ]
+}

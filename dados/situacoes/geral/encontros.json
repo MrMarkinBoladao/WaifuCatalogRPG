@@ -617,6 +617,93 @@
           }
         }
       ]
+    },
+    {
+      "id": "na-rotina",
+      "titulo": "No lugar de sempre",
+      "lugar": "qualquer",
+      "peso": 12,
+      "intervalo": 2,
+      "alvo": {
+        "banco": {
+          "rotina": true
+        }
+      },
+      "texto": [
+        "{alvo} está em {lugar}, como quase sempre a esta hora. Quem mora neste mundo tem seus hábitos, e {contractor} começa a conhecê-los."
+      ],
+      "escolhas": [
+        {
+          "texto": "Puxar conversa",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": "2 + alvo.tier/3"
+          },
+          "sucesso": {
+            "texto": [
+              "{alvo} não se surpreende em ver {contractor} ali de novo, e a conversa vai longe."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 15
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} tem coisas a fazer e despacha a conversa logo."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 4
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar com o que {alvo} estiver fazendo",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "2 + alvo.tier/3"
+          },
+          "sucesso": {
+            "texto": [
+              "Uma mão a mais sempre ajuda. {alvo} agradece do seu jeito, e {contractor} aprende um pouco de como as coisas funcionam por aqui."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 10
+              },
+              {
+                "xp": 4
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A ajuda atrapalha mais do que ajuda. {alvo} agradece a intenção."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Só cumprimentar e seguir",
+          "resultado": {
+            "texto": [
+              "Um aceno de longe. {alvo} responde."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 2
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

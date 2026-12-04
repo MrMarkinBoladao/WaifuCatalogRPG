@@ -76,7 +76,8 @@ function itemDa(modelo, ctx) {
     return op ? { tipo: 'perk', id: op.id, nome: op.nome } : null;
   }
   const marcadas = new Set(((ctx.jogo.missoes || []).concat(ctx.jogo.ofertas || [])).map((m) => m.item && m.item.nome).filter(Boolean));
-  const lista = candidatosDoBanco(spec.banco || {}, ctx, { dr: ctx.local.dr }).filter((p) => !marcadas.has(p.nome));
+  // Recompensa não depende de onde a pessoa está agora.
+  const lista = candidatosDoBanco(spec.banco || {}, { ...ctx, ignorarRotina: true }, { dr: ctx.local.dr }).filter((p) => !marcadas.has(p.nome));
   if (!lista.length) return null;
   const p = sortearDaLista(ctx.jogo.sorte, lista);
   return { tipo: 'companion', nome: p.nome, obra: p.obra, tier: p.tier };

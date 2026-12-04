@@ -6,7 +6,7 @@ import { calcularExpressao } from './textos.js';
 import { sortearDaLista, sortearInteiro, hashDoTexto } from './sorte.js';
 import { atributosDoTier, tierComoNumero, VARIACAO_PESSOAL } from './regras.js';
 import { estaNaBuild } from './escrita.js';
-import { inimigoLocal } from './mundo.js';
+import { inimigoLocal, ondeEstaPelaRotina, periodoAtual } from './mundo.js';
 
 function limitarTier(t) {
   return Math.min(10, Math.max(1, Math.round(t)));
@@ -76,16 +76,30 @@ export function candidatosDoBanco(filtro, ctx, vars) {
     const nomes = (Array.isArray(filtro.nome) ? filtro.nome : [filtro.nome]).map(normalizarNome);
     lista = lista.filter((p) => nomes.includes(normalizarNome(p.nome)));
   }
+  // Rotina: quem a rotina põe em outro lugar agora não aparece aqui; `rotina: true` pede só quem
+  // a rotina põe aqui. Capítulo da campanha e recompensa de missão (ctx.ignorarRotina) vão atrás
+  // da pessoa onde ela estiver.
+  if (ctx.lugar && (filtro.rotina || !ctx.ignorarRotina)) {
+    lista = lista.filter((p) => {
+      const onde = ondeEstaPelaRotina(ctx.mapa, p.nome, ctx.lugar.id, periodoAtual(ctx.jogo));
+      return filtro.rotina ? onde === 'aqui' : onde !== 'longe';
+    });
+  }
   // Quem já está na build não aparece como alvo novo.
   const marcadas = new Set(((ctx.jogo.vinculos && ctx.jogo.vinculos.emAndamento) || []).map((x) => x.chave));
   return lista.filter((p) => !estaNaBuild(ctx.jogo, p.nome, p.obra) && !marcadas.has(chaveDaPessoa(p.nome, p.obra)));
+}
+
+// A rotina põe a pessoa em outro lugar agora (e a cena não é da campanha)?
+function longeAgora(p, ctx) {
+  return !ctx.ignorarRotina && !!ctx.lugar && ondeEstaPelaRotina(ctx.mapa, p.nome, ctx.lugar.id, periodoAtual(ctx.jogo)) === 'longe';
 }
 
 // Alvo de uma situação a partir da especificação `alvo`.
 export function candidatosDoAlvo(spec, ctx, vars) {
   if (spec.nome && !spec.banco) {
     const b = acharNoBanco(ctx.dados, spec.nome, spec.obra);
-    if (!b || estaNaBuild(ctx.jogo, b.nome, b.obra)) return [];
+    if (!b || estaNaBuild(ctx.jogo, b.nome, b.obra) || longeAgora(b, ctx)) return [];
     return [b];
   }
   if (spec.relacao) {
@@ -93,7 +107,7 @@ export function candidatosDoAlvo(spec, ctx, vars) {
       .filter((r) => !r.capturada && r.afinidade > 0 && !estaNaBuild(ctx.jogo, r.nome, r.obra))
       .filter((r) => personagensDaObra(ctx.dados, ctx.local.mundo, { tierMin: 1, tierMax: 10 }).some((p) => p.nome === r.nome && !ehCriatura(p, ctx.mapa)))
       .map((r) => acharNoBanco(ctx.dados, r.nome, r.obra))
-      .filter(Boolean);
+      .filter((b) => b && !longeAgora(b, ctx));
   }
   return candidatosDoBanco(spec.banco || {}, ctx, vars);
 }
