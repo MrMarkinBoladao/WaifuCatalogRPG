@@ -1,0 +1,119 @@
+{
+  "_sobre": "Nekopara, só o material para todas as idades (o anime de 2020 e as versões all-ages da visual novel): o Japão de hoje, onde catgirls vivem com as famílias, e a La Soleil, a pâtisserie que Kashou Minaduki abre sozinho e que logo ganha ajudantes. Mundo fora da lista oficial: o DR 2 vem da tabela não oficial (tão seguro quanto as cidades de hoje). Sem romance e sem nada sugestivo: a história é a confeitaria, a família e as catgirls aprendendo a viver por conta própria.",
+  "id": "nekopara",
+  "obra": "Nekopara",
+  "foraDaLista": { "dr": 2, "condicao": "", "fonte": "DR 2 da Unofficial DR Chart: tão seguro quanto as áreas civilizadas de hoje." },
+  "moeda": { "formato": "¥{v}", "porDolar": 150 },
+  "lugares": [
+    {
+      "id": "rua-comercial",
+      "nome": "Rua comercial",
+      "descricao": "Uma rua de lojas pequenas, com toldo, bicicleta encostada e catgirls de sino no pescoço fazendo compras sozinhas.",
+      "tags": ["cidade", "mercado", "lei", "seguro"],
+      "inicio": true,
+      "calmo": "A rua segue no ritmo de sempre {periodo}: entregas, conversa de balcão e cheiro de pão."
+    },
+    {
+      "id": "la-soleil",
+      "nome": "La Soleil",
+      "descricao": "A pâtisserie de Kashou Minaduki: vitrine de doces, cozinha que nunca para e um salão pequeno onde catgirls servem as mesas.",
+      "tags": ["mercado", "seguro"],
+      "calmo": "Na La Soleil, a vitrine se esvazia e se enche de novo {periodo}."
+    },
+    {
+      "id": "casa-minaduki",
+      "nome": "Casa Minaduki",
+      "descricao": "A casa da família Minaduki, uma confeitaria tradicional japonesa com quintal grande, onde as catgirls da família cresceram.",
+      "tags": ["seguro"]
+    },
+    {
+      "id": "beira-rio",
+      "nome": "Beira do rio",
+      "descricao": "Um gramado comprido na margem do rio, com ponte, gente correndo de manhã e lugar de sobra para ensaiar sem incomodar ninguém.",
+      "tags": ["agua", "ceu-aberto", "seguro"]
+    },
+    {
+      "id": "centro-de-licencas",
+      "nome": "Centro de licenças",
+      "descricao": "O prédio público onde catgirls fazem a prova do sino, que dá a elas o direito de sair sem o dono.",
+      "tags": ["cidade", "lei", "seguro"]
+    },
+    {
+      "id": "vielas",
+      "nome": "Vielas atrás da estação",
+      "descricao": "Becos estreitos atrás da estação, com caixas, gatos de rua e, às vezes, quem não devia estar ali.",
+      "tags": ["cidade"],
+      "escondido": true
+    }
+  ],
+  "personagens": {
+    "grupos": {
+      "catgirls": ["Vanilla & Chocola", "Azuki", "Maple", "Cinnamon", "Coconut", "Fraise"],
+      "minaduki": ["Shigure Minaduki", "Vanilla & Chocola", "Azuki", "Maple", "Cinnamon", "Coconut"]
+    },
+    "rotinas": {
+      "Vanilla & Chocola": { "manha": "la-soleil", "tarde": "la-soleil", "noite": "la-soleil" },
+      "Shigure Minaduki": { "manha": "casa-minaduki", "noite": "casa-minaduki" },
+      "Maple": { "tarde": "beira-rio" }
+    }
+  },
+  "inimigos": {
+    "bandido": { "nome": "Ladrão de bolsa" },
+    "capanga": { "nome": "Valentão" },
+    "guarda": { "nome": "Policial" },
+    "fera": { "nome": "Gato de rua", "figurante": false },
+    "fera-grande": { "nome": "Cachorro bravo", "figurante": false }
+  },
+  "faccoes": {
+    "la-soleil": { "nome": "La Soleil", "grupo": "catgirls" },
+    "casa-minaduki": { "nome": "Família Minaduki", "grupo": "minaduki" }
+  },
+  "eventos": [
+    {
+      "id": "fim-de-semana-na-la-soleil",
+      "nome": "Fim de semana na La Soleil",
+      "descricao": "Sábado é dia de fila na porta da La Soleil: doce novo na vitrine e todas as mãos na cozinha.",
+      "dias": { "semana": 6 },
+      "lugar": "la-soleil",
+      "quando": { "flag": { "nome": "la-soleil", "min": 2 } }
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "la-soleil",
+      "titulo": "La Soleil abre as portas",
+      "capitulos": [
+        {
+          "titulo": "Bagagem a mais",
+          "objetivo": "Na rua comercial, uma pâtisserie nova está sendo montada. Vá até a La Soleil.",
+          "lugar": "la-soleil",
+          "situacoes": ["obras/nekopara/bagagem-a-mais"],
+          "concluido": { "flag": { "nome": "la-soleil", "min": 1 } }
+        },
+        {
+          "titulo": "A inauguração",
+          "objetivo": "A La Soleil abre de manhã. Esteja lá para ajudar.",
+          "lugar": "la-soleil",
+          "periodo": "manha",
+          "situacoes": ["obras/nekopara/inauguracao"],
+          "concluido": { "flag": { "nome": "la-soleil", "min": 2 } }
+        },
+        {
+          "titulo": "Reforço da casa Minaduki",
+          "objetivo": "Shigure mandou ajuda da casa da família. Vá até a Casa Minaduki buscar as catgirls que vêm trabalhar.",
+          "lugar": "casa-minaduki",
+          "situacoes": ["obras/nekopara/reforco"],
+          "concluido": { "flag": { "nome": "la-soleil", "min": 3 } }
+        },
+        {
+          "titulo": "A prova do sino",
+          "objetivo": "Chocola e Vanilla querem sair sozinhas. A prova do sino é no Centro de licenças.",
+          "lugar": "centro-de-licencas",
+          "situacoes": ["obras/nekopara/prova-do-sino"],
+          "concluido": { "flag": { "nome": "la-soleil", "min": 4 } }
+        }
+      ],
+      "fim": "A La Soleil tem fila na porta, uma cozinha cheia e duas catgirls a mais com sino no pescoço. Kashou ainda trabalha demais, mas agora não está sozinho."
+    }
+  ]
+}

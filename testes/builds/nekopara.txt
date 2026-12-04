@@ -1,0 +1,46 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.1.0
+
+## Resumo
+Contractor: Mio
+Mundo inicial: Nekopara
+DR: 2
+Intensity: 3
+Budget inicial: 30
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 30
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 30
+Subtotal: 0
+
+## Lures
+- Sticky Fingers | custo 5 | saldo 25
+Subtotal: 5
+
+## Talents
+- Soul Talent | custo 15 | saldo 10
+Subtotal: 15
+
+## Conferência
+Budget inicial: 30
+Empréstimo: 0
+Ganhos: 0
+Gastos: 20
+Saldo final: 10
+Dívida: não
+
+## Avisos
+- nenhum
+

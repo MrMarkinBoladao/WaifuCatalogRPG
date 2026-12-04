@@ -90,6 +90,7 @@
       ],
       "recompensa": "8 + dr*5",
       "prazoDias": 7
-    }
+    },
+    {"id": "encomendas-da-la-soleil", "titulo": "Encomendas da La Soleil", "escopo": "quick", "categoria": "Contractor Requests", "quando": {"obra": "Nekopara", "flag": {"nome": "la-soleil", "min": 2}}, "descricao": ["A La Soleil vende mais do que entrega. A Company paga um extra a quem ajudar a confeitaria a dar conta da semana: rode o bairro e resolva o que aparecer."], "objetivos": [{"tipo": "explorar", "quantidade": 3, "descricao": "Explorar o bairro"}, {"tipo": "teste", "quantidade": 2, "filtro": {"tipo": "social"}, "descricao": "Passar em testes sociais"}], "recompensa": "10 + dr*5", "prazoDias": 7}
   ]
 }

@@ -381,7 +381,7 @@ export function iniciarInterface(doc, dados) {
     const rel = ui.jogo.relacoes[alvo.chave];
     const af = rel ? rel.afinidade : 0;
     return '<div class="cartao fino"><div class="linha entre"><b>' + esc(alvo.nome) + '</b><span class="chip tier">T' + esc(alvo.tier) + '</span></div>' +
-      '<div class="apagado">' + esc(alvo.sub || alvo.obra) + '</div>' +
+      '<div class="apagado">' + esc(subVisivel(alvo)) + '</div>' +
       (alvo.tags && alvo.tags.length ? '<div style="margin-top:6px">' + chipsDeTags(alvo.tags, dados) + '</div>' : '') +
       // Quem já está na build (a cena de atalho da campanha) não tem afinidade a ganhar.
       (estaNaBuild(ui.jogo, alvo.nome, alvo.obra) ? '<div class="apagado" style="margin-top:6px">' + (estaNoSequito(ui.jogo, alvo.nome, alvo.obra) ? 'No seu séquito.' : 'Já não está neste mundo.') + '</div></div>' :
@@ -479,6 +479,12 @@ export function iniciarInterface(doc, dados) {
 
   // -------------------------------------------------------------------------
   // Séquito
+
+  // Sub-grupo do banco para a tela. O banco marca obras inteiras com rótulo de conteúdo adulto
+  // ("Hentai"); o jogo só usa o material para todas as idades, então mostra a obra no lugar.
+  function subVisivel(p) {
+    return p.sub && !/^hentai$/i.test(String(p.sub).trim()) ? p.sub : p.obra;
+  }
 
   function telaPerfil(p) {
     const INT = (dados.jogo.personalidades && dados.jogo.personalidades.interesses) || {};
@@ -755,7 +761,7 @@ export function iniciarInterface(doc, dados) {
     if (!lista.length) h += '<p class="apagado">Nada para mostrar.</p>';
     lista.forEach((p, i) => {
       const sel = L.pessoaSel && L.pessoaSel.i === i;
-      h += '<div class="item"><div class="linha entre"><span><b>' + esc(p.nome) + '</b> <span class="chip tier">T' + p.tier + '</span></span><span class="preco">' + (p.preco == null ? '—' : p.preco) + '</span></div><div class="apagado">' + esc(p.sub || p.obra) + '</div>';
+      h += '<div class="item"><div class="linha entre"><span><b>' + esc(p.nome) + '</b> <span class="chip tier">T' + p.tier + '</span></span><span class="preco">' + (p.preco == null ? '—' : p.preco) + '</span></div><div class="apagado">' + esc(subVisivel(p)) + '</div>';
       if (p.naBuild) h += '<div class="apagado">Já está na build.</div>';
       else if (sel) {
         const s = L.pessoaSel.sim;

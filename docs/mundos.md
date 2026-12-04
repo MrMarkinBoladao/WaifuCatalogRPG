@@ -18,6 +18,7 @@ O arquivo de situações da mesma obra tem o mesmo nome: `dados/situacoes/obras/
 ```
 
 - `obra`: o nome do mundo na lista oficial (ou da obra no banco). O mapa vale para todas as condições desse mundo, a menos que traga `condicao` (para eras diferentes, como "Boruto" ou "Post-Fall of Beacon", crie outro arquivo com `condicao`).
+- `foraDaLista` (opcional): para obra que **não** está na lista oficial de mundos (Nekopara): `{ "dr": 2, "condicao": "", "fonte": "…" }`. O DR vem da tabela não oficial (`tiers-e-dr-nao-oficiais.md` na referência), com a fonte dita. O mundo entra no sorteio do portal como os da lista (`mundosForaDaLista`, em `fonte/viagem.js`) e pode ser o mundo inicial da build (o Builder aceita qualquer nome com DR). O validador recusa `foraDaLista` em obra que está na lista.
 
 ---
 

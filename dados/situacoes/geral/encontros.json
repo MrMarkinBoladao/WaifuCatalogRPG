@@ -373,6 +373,7 @@
       "id": "desafio",
       "titulo": "Desafio",
       "lugar": "qualquer",
+      "quando": { "dr": { "min": 3 } },
       "peso": 8,
       "alvo": {
         "banco": {

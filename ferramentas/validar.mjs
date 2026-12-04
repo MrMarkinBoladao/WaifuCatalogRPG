@@ -249,6 +249,12 @@ export function validar(dados) {
     if (idsDeMapa.has(m.id)) erros.push(onde + ': id de mapa repetido.');
     idsDeMapa.add(m.id);
     if (!m.generico && !m.obra) erros.push(onde + ': mapa sem `obra` (ou marque `generico`).');
+    if (m.foraDaLista) {
+      const f = m.foraDaLista;
+      if (!Number.isInteger(f.dr) || f.dr < 1 || f.dr > 10) erros.push(onde + ': foraDaLista.dr tem de ser um inteiro de 1 a 10.');
+      if (!f.fonte) erros.push(onde + ': foraDaLista sem fonte do DR (a tabela não oficial).');
+      if (obrasConhecidas.has(normalizarNome(m.obra))) erros.push(onde + ': "' + m.obra + '" está na lista oficial; foraDaLista é só para mundo fora dela.');
+    }
     if (m.obra && !obrasConhecidas.has(normalizarNome(m.obra)) && !indicesDaObra(dados, m.obra).length) avisos.push(onde + ': obra "' + m.obra + '" não está na lista de mundos nem no banco.');
     if (!Array.isArray(m.lugares) || !m.lugares.length) {
       erros.push(onde + ': mapa sem lugares.');

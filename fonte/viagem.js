@@ -11,9 +11,15 @@ export function progressoDoPortal(jogo, local) {
   return (jogo.portal.progresso && jogo.portal.progresso[chaveDoMundo(local)]) || 0;
 }
 
+// Mundos com mapa que não estão na lista oficial (Nekopara): o mapa diz o DR, pela tabela não
+// oficial (`foraDaLista` em dados/mundos/<id>.json). Entram no sorteio do portal como os outros.
+export function mundosForaDaLista(dados) {
+  return ((dados.jogo && dados.jogo.mundos) || []).filter((m) => m.foraDaLista && m.obra).map((m) => ({ mundo: m.obra, condicao: m.foraDaLista.condicao || '', dr: m.foraDaLista.dr }));
+}
+
 function opcoesDeMundo(jogo, ctx, n) {
   const atual = chaveDoMundo(ctx.local);
-  const todos = listaDeMundos(ctx.dados).filter((m) => chaveDoMundo(m) !== atual && Math.abs(m.dr - ctx.local.dr) <= 1);
+  const todos = listaDeMundos(ctx.dados).concat(mundosForaDaLista(ctx.dados)).filter((m) => chaveDoMundo(m) !== atual && Math.abs(m.dr - ctx.local.dr) <= 1);
   const restantes = todos.slice();
   const out = [];
   while (out.length < n && restantes.length) {

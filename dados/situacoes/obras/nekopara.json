@@ -1,0 +1,440 @@
+{
+  "_sobre": "Nekopara (a La Soleil e a vizinhança), só com o material para todas as idades. Capítulos da campanha (flag la-soleil; ver dados/mundos/nekopara.json) e o dia a dia da confeitaria. Sem romance e sem nada sugestivo: as catgirls são gente da família Minaduki, aprendendo a trabalhar e a viver por conta própria. A obra não dá a idade de ninguém, e ninguém aqui tem romance (dados/idades/nekopara.json).",
+  "comum": { "quando": { "obra": "Nekopara" } },
+  "situacoes": [
+    {
+      "id": "bagagem-a-mais",
+      "titulo": "Bagagem a mais",
+      "capitulo": true,
+      "lugar": "la-soleil",
+      "alvo": { "nome": "Vanilla & Chocola", "obra": "Nekopara" },
+      "texto": [
+        "A La Soleil ainda está em caixas. Kashou Minaduki, o confeiteiro que acabou de sair da casa da família para abrir a própria loja, abre uma caixa grande marcada \"sinos\" e para no meio do gesto.",
+        "Dentro dela, duas catgirls piscam para a luz: Chocola, sorrindo como quem foi pega numa travessura, e Vanilla, sem expressão nenhuma. Vieram junto na mudança, sem pedir a ninguém.",
+        { "fala": "Kashou", "texto": "Vocês não podiam ter vindo assim. A casa toda deve estar procurando." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar a montar a loja enquanto Kashou liga para casa",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Prateleiras no lugar, forno ligado, vitrine limpa. Quando Kashou desliga o telefone, a loja já parece uma loja, e as duas foram as primeiras a ajudar."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 10 }, { "flag": { "nome": "la-soleil", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["Uma prateleira cai, outra fica torta. Chocola ri, Vanilla aponta o parafuso que sobrou. Kashou diz que amanhã termina."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 5 }, { "flag": { "nome": "la-soleil", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Ajudar Chocola e Vanilla a convencer Kashou a deixá-las ficar",
+          "teste": { "tipo": "social", "dificuldade": 4, "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["As duas prometem trabalhar, aprender e não sair sozinhas. Kashou suspira, liga para a família e, no fim, diz que podem ficar. Chocola pula; Vanilla segura a manga de {contractor} por um segundo."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 20 }, { "flag": { "nome": "la-soleil", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["Kashou não se convence com o argumento, mas também não tem coragem de mandá-las de volta hoje. Amanhã ele decide. Elas já sabem que vão ficar."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 8 }, { "flag": { "nome": "la-soleil", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Organizar o estoque e a papelada da abertura",
+          "quando": { "tem": "talents/administrative-talent" },
+          "dica": "Administrative Talent: alvará, fornecedores e estoque, tudo em ordem num dia.",
+          "resultado": {
+            "texto": ["A papelada que ia levar uma semana fica pronta antes do jantar. Kashou olha a pilha resolvida como quem vê um milagre e, com o tempo que sobra, aceita as duas ajudantes."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 12 }, { "reputacao": { "faccao": "la-soleil", "valor": 6 } }, { "flag": { "nome": "la-soleil", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inauguracao",
+      "titulo": "A inauguração",
+      "capitulo": true,
+      "lugar": "la-soleil",
+      "periodo": "manha",
+      "texto": [
+        "Primeiro dia da La Soleil. A fila começa antes de a porta abrir: vizinhos curiosos, estudantes, uma senhora que veio só olhar a vitrine.",
+        "Kashou está na cozinha, as mãos brancas de farinha. Chocola e Vanilla, de uniforme novo, olham para o salão cheio como se ele fosse muito maior do que é."
+      ],
+      "escolhas": [
+        {
+          "texto": "Atender no balcão",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Pedido atrás de pedido, troco certo, sorriso no lugar. No fim da manhã, a vitrine está vazia e a caixa, cheia. O app da Company converte a parte de {contractor} sem perguntar nada."],
+            "efeitos": [{ "xp": 5 }, { "creditos": "dr*2" }, { "reputacao": { "faccao": "la-soleil", "valor": 8 } }, { "flag": { "nome": "la-soleil", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["Dois pedidos trocados e um bolo entregue na mesa errada. Ninguém reclama muito: a confeitaria é boa demais para isso."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr" }, { "flag": { "nome": "la-soleil", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Ajudar Kashou na cozinha",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Massa batida no ponto, forno no tempo certo. Kashou só diz \"bom\", mas repete duas vezes."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr" }, { "reputacao": { "faccao": "la-soleil", "valor": 6 } }, { "flag": { "nome": "la-soleil", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["Uma fornada de madeleines sai escura. Kashou a separa sem uma palavra e começa outra. O grupo come as queimadas no intervalo."],
+            "efeitos": [{ "xp": 3 }, { "curar": 10 }, { "flag": { "nome": "la-soleil", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Decorar a vitrine com os doces do dia",
+          "quando": { "tem": "talents/aesthetic-talent" },
+          "dica": "Aesthetic Talent: a vitrine vira um quadro.",
+          "resultado": {
+            "texto": ["Cores em degradê, cada doce no lugar certo. Gente que só passava pela rua para e entra. Kashou tira uma foto da vitrine antes de vender o primeiro bolo."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr*2" }, { "reputacao": { "faccao": "la-soleil", "valor": 10 } }, { "flag": { "nome": "la-soleil", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reforco",
+      "titulo": "Reforço da casa Minaduki",
+      "capitulo": true,
+      "lugar": "casa-minaduki",
+      "texto": [
+        "No portão da casa Minaduki, quatro catgirls esperam com malas: Azuki, a mais velha, de braços cruzados; Coconut, a mais alta, tentando parecer séria; Maple, elegante; e Cinnamon, distraída com uma borboleta.",
+        "Shigure, a irmã de Kashou, explica que a família achou melhor mandar ajuda. A La Soleil não aguenta só com duas ajudantes."
+      ],
+      "escolhas": [
+        {
+          "texto": "Dividir as tarefas entre as quatro antes de ir",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Azuki no caixa, Coconut na limpeza pesada, Maple no salão, Cinnamon na vitrine. Ninguém discute (muito). No fim da semana, a La Soleil funciona como relógio."],
+            "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "casa-minaduki", "valor": 8 } }, { "flag": { "nome": "la-soleil", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["Azuki e Coconut discutem quem fica com o quê até o ônibus chegar. A divisão sai no caminho, aos gritos, e funciona mesmo assim."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "la-soleil", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Carregar as malas e deixar elas se acertarem sozinhas",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["As malas chegam inteiras, as quatro chegam brigando, e a loja ganha quatro ajudantes que sabem o que fazem quando querem."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "la-soleil", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["Uma mala abre na calçada. Cinnamon ajuda a juntar tudo, Azuki reclama, Coconut finge que não viu. Chegam atrasadas, mas chegam."],
+            "efeitos": [{ "xp": 2 }, { "dano": 5 }, { "flag": { "nome": "la-soleil", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Conversar com Shigure sobre o irmão",
+          "quando": { "tem": "talents/communication-talent" },
+          "dica": "Communication Talent: você ouve o que ela não diz.",
+          "resultado": {
+            "texto": ["Shigure fala de Kashou com orgulho e preocupação: ele trabalha demais e não pede ajuda a ninguém. Ela pede a {contractor} que fique de olho. Na volta, as quatro catgirls já sabem que {contractor} é de confiança."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": { "valor": 15, "nome": "Shigure Minaduki", "obra": "Nekopara" } }, { "reputacao": { "faccao": "casa-minaduki", "valor": 10 } }, { "flag": { "nome": "la-soleil", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "prova-do-sino",
+      "titulo": "A prova do sino",
+      "capitulo": true,
+      "lugar": "centro-de-licencas",
+      "alvo": { "nome": "Vanilla & Chocola", "obra": "Nekopara" },
+      "texto": [
+        "Catgirl só pode andar pela cidade sem o dono depois de passar na prova do sino: regras de trânsito, como pedir ajuda, o que fazer quando se perde, e uma parte prática na rua.",
+        "Chocola e Vanilla estudaram a semana inteira. Na porta do Centro de licenças, Chocola já está nervosa; Vanilla, como sempre, parece calma demais."
+      ],
+      "escolhas": [
+        {
+          "texto": "Revisar a matéria com as duas antes da prova",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Uma última rodada de perguntas na sala de espera, e as respostas saem sem pensar. As duas saem da prova com sino novo no pescoço e correm para mostrar a Kashou."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 25 }, { "reputacao": { "faccao": "la-soleil", "valor": 8 } }, { "flag": { "nome": "la-soleil", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["Chocola erra uma questão de trânsito e quase chora; Vanilla erra a mesma de propósito para não passar sem a irmã. Na segunda tentativa, à tarde, as duas passam juntas."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 15 }, { "flag": { "nome": "la-soleil", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Acompanhar a parte prática de longe",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Do outro lado da rua, {contractor} vê as duas atravessarem no sinal, pedirem informação e voltarem sozinhas. Ninguém percebeu a companhia, e as duas passam por mérito próprio."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "flag": { "nome": "la-soleil", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["Chocola vê {contractor} atrás de um poste e acena no meio da prova. A examinadora finge que não viu. Passam, com uma anotação na ficha."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 10 }, { "flag": { "nome": "la-soleil", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Cuidar da inscrição e dos documentos",
+          "quando": { "tem": "talents/administrative-talent" },
+          "dica": "Administrative Talent: a fila da burocracia anda para quem sabe onde empurrar.",
+          "resultado": {
+            "texto": ["Formulário certo, carimbo certo, horário bom. As duas fazem a prova descansadas, passam, e Kashou ganha uma manhã inteira que ia perder na fila."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 20 }, { "reputacao": { "faccao": "la-soleil", "valor": 10 } }, { "flag": { "nome": "la-soleil", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fila-de-sabado",
+      "titulo": "Fila de sábado",
+      "lugar": "la-soleil",
+      "periodo": ["manha", "tarde"],
+      "quando": { "evento": "fim-de-semana-na-la-soleil" },
+      "peso": 14,
+      "intervalo": 6,
+      "texto": [
+        "Sábado na La Soleil: fila até a esquina, vitrine esvaziando mais rápido do que a cozinha enche.",
+        { "quando": { "flag": { "nome": "la-soleil", "min": 3 } }, "texto": "Azuki conta o troco como se cada iene fosse pessoal; Coconut carrega bandejas demais de uma vez." },
+        { "fala": "Kashou", "texto": "Se alguém tiver duas mãos sobrando, a cozinha agradece." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar na cozinha",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Três fornadas a mais saem a tempo. A fila acaba antes do almoço, e Kashou separa uma parte do dia para o grupo."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr*2" }, { "reputacao": { "faccao": "la-soleil", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O grupo ajuda mais a lavar louça do que a assar, e ajuda mesmo assim."],
+            "efeitos": [{ "xp": 2 }, { "creditos": "dr" }]
+          }
+        },
+        {
+          "texto": "Organizar a fila lá fora",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["Senha na mão, conversa com quem espera, ninguém fura a fila. A vizinhança comenta a organização da loja nova."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr" }, { "reputacao": { "faccao": "la-soleil", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Duas senhoras discutem quem chegou primeiro, e as duas levam o último bolo pela metade."],
+            "efeitos": [{ "xp": 2 }]
+          }
+        },
+        { "texto": "Comprar um doce e seguir o dia", "resultado": { "texto": ["Um mille-feuille, comido em pé na calçada. Vale cada iene."], "efeitos": [{ "curar": 15 }] } }
+      ]
+    },
+    {
+      "id": "ensaio-de-maple",
+      "titulo": "Ensaio na beira do rio",
+      "lugar": "beira-rio",
+      "periodo": "tarde",
+      "quando": { "flag": { "nome": "la-soleil", "min": 3 } },
+      "peso": 10,
+      "intervalo": 4,
+      "alvo": { "nome": "Maple", "obra": "Nekopara" },
+      "texto": [
+        "Debaixo da ponte, onde o eco ajuda, {alvo} canta sozinha. Para quando percebe que tem plateia.",
+        { "fala": "alvo", "texto": "Não era para ninguém ouvir. Ainda não está bom." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Dar umas dicas de palco",
+          "quando": { "tem": "talents/performance-talent" },
+          "dica": "Performance Talent: respiração, postura e onde olhar.",
+          "resultado": {
+            "texto": ["Meia hora de exercício de respiração e uma música inteira sem parar. {alvo} agradece de um jeito formal, e volta no dia seguinte, no mesmo horário."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 20 }]
+          }
+        },
+        {
+          "texto": "Dizer que estava bom, sim, e pedir mais uma",
+          "teste": { "tipo": "social", "dificuldade": 3, "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["{alvo} hesita, depois canta de novo, mais firme. No fim, até sorri."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 12 }]
+          },
+          "falha": {
+            "texto": ["{alvo} não acredita no elogio, mas guarda a partitura com cuidado."],
+            "efeitos": [{ "afinidade": 4 }]
+          }
+        },
+        { "texto": "Pedir desculpa e deixar ensaiar em paz", "resultado": { "texto": ["Atrás do grupo, a música recomeça."], "efeitos": [{ "afinidade": 3 }] } }
+      ]
+    },
+    {
+      "id": "coconut-e-o-bolo",
+      "titulo": "O bolo de Coconut",
+      "lugar": "la-soleil",
+      "quando": { "flag": { "nome": "la-soleil", "min": 3 } },
+      "peso": 10,
+      "intervalo": 4,
+      "alvo": { "nome": "Coconut", "obra": "Nekopara" },
+      "texto": [
+        "Na cozinha, {alvo} tenta decorar um bolo de aniversário encomendado. Quer que fique bonito e elegante. O creme não colabora, e a mão grande de quem é forte demais aperta o saco de confeitar com força demais.",
+        { "fala": "alvo", "texto": "Eu dou conta. Eu dou conta sozinha." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Mostrar como segurar o saco de confeitar",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Mão leve, pulso firme, um giro de cada vez. O bolo sai bonito, e {alvo} decide que foi ideia dela. Tudo bem."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 15 }]
+          },
+          "falha": {
+            "texto": ["O segundo bolo também sai torto. Kashou passa, olha e diz que o cliente vai gostar. O cliente gosta."],
+            "efeitos": [{ "afinidade": 6 }]
+          }
+        },
+        {
+          "texto": "Fazer a decoração junto, em dupla",
+          "quando": { "tem": "talents/aesthetic-talent" },
+          "dica": "Aesthetic Talent: o desenho sai antes do creme.",
+          "resultado": {
+            "texto": ["Um esboço no papel, cores escolhidas, cada uma faz metade. O bolo vai para a vitrine em vez de ir para a entrega, de tão bonito, e Kashou faz outro para o cliente."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 20 }, { "reputacao": { "faccao": "la-soleil", "valor": 3 } }]
+          }
+        },
+        { "texto": "Deixar {alvo} provar que dá conta", "resultado": { "texto": ["Depois de três tentativas, dá. {alvo} fica orgulhosa o resto do dia."], "efeitos": [{ "afinidade": 5 }] } }
+      ]
+    },
+    {
+      "id": "briga-de-irmas",
+      "titulo": "Briga de irmãs",
+      "lugar": ["la-soleil", "rua-comercial"],
+      "quando": { "flag": { "nome": "la-soleil", "min": 3 } },
+      "peso": 8,
+      "intervalo": 5,
+      "alvo": { "nome": "Azuki", "obra": "Nekopara" },
+      "texto": [
+        "{alvo} e Coconut discutem de novo, desta vez sobre quem quebrou um prato. As outras catgirls já nem olham: é a terceira vez na semana.",
+        { "fala": "alvo", "texto": "Não fui eu. E mesmo se fosse, ela estava no caminho." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Separar as duas e ouvir cada uma",
+          "teste": { "tipo": "social", "dificuldade": 4, "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["Foi o vento da porta, no fim, e as duas se acusaram por reflexo. {alvo} não pede desculpa, mas divide o doce da tarde com Coconut. Para ela, é a mesma coisa."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 15 }, { "reputacao": { "faccao": "casa-minaduki", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["As duas se unem contra quem tentou ajudar, e voltam ao trabalho juntas, reclamando de {contractor}. Funcionou, de um jeito torto."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 4 }]
+          }
+        },
+        { "texto": "Deixar que se resolvam", "resultado": { "texto": ["Cinco minutos depois, estão rindo de outra coisa. Irmãs."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "visita-de-shigure",
+      "titulo": "Visita de Shigure",
+      "lugar": "la-soleil",
+      "periodo": "tarde",
+      "quando": { "flag": { "nome": "la-soleil", "min": 2 } },
+      "peso": 8,
+      "intervalo": 6,
+      "alvo": { "nome": "Shigure Minaduki", "obra": "Nekopara" },
+      "texto": [
+        "{alvo} aparece sem avisar, com uma caixa de doces da casa Minaduki e uma lista de perguntas: Kashou está comendo direito? Dormindo? As catgirls estão se comportando?",
+        { "fala": "alvo", "texto": "Ele nunca me conta nada. Então eu venho ver." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Contar como vai a loja, com detalhes",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["Vendas boas, fila no sábado, as catgirls aprendendo. {alvo} anota tudo e vai embora mais tranquila, deixando os doces para o grupo."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 15 }, { "reputacao": { "faccao": "casa-minaduki", "valor": 5 } }, { "curar": 10 }]
+          },
+          "falha": {
+            "texto": ["{alvo} percebe que {contractor} não sabe se Kashou jantou ontem, e vai perguntar direto para ele. Pelo barulho da cozinha, a resposta foi não."],
+            "efeitos": [{ "afinidade": 5 }]
+          }
+        },
+        { "texto": "Chamar Kashou e deixar os irmãos conversarem", "resultado": { "texto": ["Os dois conversam na porta da cozinha. Kashou promete descansar. Ninguém acredita, mas é bom ouvir."], "efeitos": [{ "xp": 2 }] } }
+      ]
+    },
+    {
+      "id": "gatinha-perdida",
+      "titulo": "Sem sino, sem caminho",
+      "lugar": { "tags": ["cidade"] },
+      "peso": 8,
+      "intervalo": 4,
+      "texto": [
+        "Uma catgirl sem sino está parada numa esquina, olhando para os lados. Sem a licença, ela não devia estar sozinha na rua, e sabe disso: parece com mais medo de ser vista do que de estar perdida.",
+        "Ela só sabe dizer que a casa tem um portão azul e um pé de caqui."
+      ],
+      "escolhas": [
+        {
+          "texto": "Procurar o portão azul pelo bairro",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Três ruas depois, o pé de caqui por cima do muro. A dona abre o portão correndo e agradece até {contractor} dobrar a esquina."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr" }, { "reputacao": { "faccao": "la-soleil", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["Nenhum portão azul. O grupo leva a catgirl ao posto policial, onde a dona já estava fazendo a ocorrência."],
+            "efeitos": [{ "xp": 2 }]
+          }
+        },
+        {
+          "texto": "Levar até o posto policial",
+          "resultado": {
+            "texto": ["O policial conhece o caso e liga para a dona. A catgirl espera sentada, agarrada a um copo de chá."],
+            "efeitos": [{ "xp": 2 }]
+          }
+        },
+        {
+          "texto": "Perguntar aos gatos da rua",
+          "quando": { "tem": "talents/land-talent" },
+          "dica": "Land Talent: os bichos do lugar sabem o caminho.",
+          "resultado": {
+            "texto": ["Um gato rajado vai na frente sem olhar para trás, até um portão azul. A catgirl olha para {contractor} como quem viu mágica."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr" }, { "reputacao": { "faccao": "la-soleil", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vielas",
+      "titulo": "Barulho nas vielas",
+      "lugar": "vielas",
+      "periodo": ["tarde", "noite"],
+      "peso": 8,
+      "intervalo": 3,
+      "texto": [
+        "Atrás da estação, dois valentões encurralam um entregador e o carrinho de encomendas dele. Uma das caixas tem o carimbo da La Soleil."
+      ],
+      "escolhas": [
+        {
+          "texto": "Mandar os dois embora",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Os dois pesam a situação e decidem que não vale a pena. O entregador segue com a carga inteira."],
+            "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "la-soleil", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["Eles não vão embora."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 2 }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os dois fogem pela outra ponta do beco. O entregador agradece e deixa um doce amassado de recompensa."], "efeitos": [{ "xp": 5 }, { "curar": 5 }] },
+                  "derrota": { "texto": ["O grupo apanha, mas faz barulho bastante para a polícia chegar. Os valentões somem."] },
+                  "fuga": { "texto": ["O grupo puxa o entregador para fora do beco, e o carrinho fica para trás. A polícia recupera de manhã."] }
+                }
+              }
+            ]
+          }
+        },
+        { "texto": "Chamar a polícia", "resultado": { "texto": ["A viatura chega em dez minutos. Os valentões, em cinco, já tinham ido."], "efeitos": [{ "xp": 1 }] } }
+      ]
+    }
+  ]
+}

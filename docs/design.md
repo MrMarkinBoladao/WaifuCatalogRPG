@@ -358,7 +358,7 @@ O banco do Builder não traz idade nem época de ninguém (só nome, obra, subgr
 - **Dado novo.** Quem é *desconhecida* hoje é reavaliada assim que a obra ganha dados, pela versão marcada quando entrou. Partida antiga sem versão marcada marca na primeira vez que abre.
 - **Na tela.** O Séquito e o perfil mostram a idade e o estado ("17 anos · menor de idade", "17 a 18 anos · depende da versão", "adulta"), com o motivo e a fonte; Mais → Romance explica a regra e conta o séquito por estado.
 
-Obras com idade registrada (v0.39.0): Fairy Tail, KonoSuba, Naruto, My Hero Academia, RWBY, Dragon Ball, High School DxD e Touhou (esta, sem ninguém: a obra quase nunca dá idade). Toda outra obra fica com idade desconhecida até ganhar dados.
+Obras com idade registrada: Fairy Tail, KonoSuba, Naruto, My Hero Academia, RWBY, Dragon Ball, High School DxD, Touhou e Nekopara (estas duas sem ninguém: a obra não dá idade). Toda outra obra fica com idade desconhecida até ganhar dados.
 
 ## Modo administrador
 
@@ -549,7 +549,9 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 39 (feita, v0.39.0) — Idade e romance:** a lista manual de elegíveis (`dados/elegibilidade.json`) saiu. A elegibilidade virou regra de idade (`fonte/idades.js`) com quatro estados (adulta, menor, desconhecida, depende da versão), sobre fatos com fonte por obra e época em `dados/idades/`; a versão de cada companion fica marcada quando ela entra, e a idade avança com o calendário (aniversário quando a obra dá a data). Relações e histórico ficam intactos. O validador confere obra, épocas contra a lista oficial de mundos, nomes no banco e fonte. Próximo: idades das obras dos mundos novos junto com cada mundo.
 
-**Etapa 40 (feita, v0.40.0) — Modo administrador:** em Mais, só para a partida aberta (fica no save): créditos e IMG por ajuste marcado Homebrew, a build inteira editável pelo importador do Builder, e idade à mão para quem a obra não registra (com fonte) ou versão escolhida para quem depende da versão. Quem a obra registra como menor, colegial ou corpo de criança continua bloqueado. A partida fica marcada como homebrew. Próximo: mundos novos.
+**Etapa 40 (feita, v0.40.0) — Modo administrador:** em Mais, só para a partida aberta (fica no save): créditos e IMG por ajuste marcado Homebrew, a build inteira editável pelo importador do Builder, e idade à mão para quem a obra não registra (com fonte) ou versão escolhida para quem depende da versão. Quem a obra registra como menor, colegial ou corpo de criança continua bloqueado. A partida fica marcada como homebrew.
+
+**Etapa 41 (feita, v0.41.0) — Nekopara:** o primeiro mundo fora da lista oficial (`foraDaLista`, DR 2 pela tabela não oficial), que o portal sorteia e que pode ser o mundo inicial. Só o material para todas as idades: a La Soleil, a casa Minaduki, a beira do rio, o Centro de licenças e as vielas atrás da estação; a campanha "La Soleil abre as portas" (a mudança, a inauguração, o reforço da casa Minaduki e a prova do sino) e cenas do dia a dia. Sem romance: a obra não dá a idade de ninguém, e `dados/idades/nekopara.json` registra isso. O desafio de rua genérico passou a pedir DR 3 ou mais. Próximo: o próximo mundo que o Marcos escolher.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
