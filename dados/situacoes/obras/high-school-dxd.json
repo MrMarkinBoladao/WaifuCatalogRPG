@@ -569,6 +569,742 @@
           }
         }
       ]
+    },
+    {
+      "id": "o-noivo",
+      "titulo": "O noivo",
+      "capitulo": true,
+      "lugar": "academia-kuoh",
+      "alvo": {
+        "nome": "Riser Phenex",
+        "obra": "High School DxD"
+      },
+      "texto": [
+        "No prédio antigo da Academia Kuoh, um círculo mágico em chamas se abre no meio da sala do clube. Dele sai um rapaz loiro, de terno aberto, com o sorriso de quem é dono do lugar: {alvo}, da Casa Phenex.",
+        {
+          "quando": {
+            "nao": {
+              "naBuild": "Rias Gremory"
+            }
+          },
+          "texto": "Ele veio buscar a noiva: Rias Gremory, que nunca aceitou o noivado que as duas casas arranjaram."
+        },
+        {
+          "quando": {
+            "companion": {
+              "nome": "Rias Gremory"
+            }
+          },
+          "texto": "Ele veio buscar a noiva, e a noiva está no séquito de {contractor}. Rias cruza os braços."
+        },
+        {
+          "fala": "alvo",
+          "texto": "Chega de brincar de clube, Rias. O casamento sai, por bem ou por Rating Game."
+        },
+        "A criada da Casa Gremory, que veio junto, marca a data sem mudar a expressão: um Rating Game em dez dias. Quem vencer decide."
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar no Rating Game do lado de Rias",
+          "resultado": {
+            "texto": [
+              "{alvo} ri de {contractor} de cima a baixo, e vai embora pelo mesmo fogo por onde veio.",
+              {
+                "fala": "alvo",
+                "texto": "Tragam quem quiserem. Fênix não perde."
+              }
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "noivado",
+                  "valor": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "casa-gremory",
+                  "valor": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Provocar {alvo} diante de todos",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "A provocação acerta onde dói: no orgulho. {alvo} perde a calma, e a criada da Casa Gremory precisa pôr a mão no ombro dele. O jogo está marcado, e agora é pessoal."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "noivado",
+                  "valor": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "casa-gremory",
+                  "valor": 6
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} estala os dedos, e uma das peças dele joga {contractor} contra a parede. O jogo está marcado mesmo assim."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "noivado",
+                  "valor": 1
+                }
+              },
+              {
+                "dano": 10
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar Rias responder",
+          "quando": {
+            "companion": {
+              "nome": "Rias Gremory"
+            }
+          },
+          "dica": "Rias Gremory no séquito",
+          "resultado": {
+            "texto": [
+              {
+                "fala": "Rias Gremory",
+                "texto": "Eu não vou me casar com você, Riser. Nem agora, nem depois do jogo."
+              },
+              "{alvo} sorri sem graça. O jogo está marcado."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "noivado",
+                  "valor": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "casa-gremory",
+                  "valor": 6
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dez-dias",
+      "titulo": "Dez dias nas montanhas",
+      "capitulo": true,
+      "lugar": "casa-de-campo",
+      "texto": [
+        "Na casa de campo, os dias começam antes do sol: corrida na montanha, magia no pátio, estratégia à noite, em volta de um tabuleiro de xadrez.",
+        "Dez dias não fazem ninguém invencível. Mas fazem diferença."
+      ],
+      "escolhas": [
+        {
+          "texto": "Treinar luta com a corte da Casa Gremory",
+          "teste": {
+            "tipo": "combate",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "No fim do décimo dia, o grupo luta como um só. A corte da Casa Gremory olha para vocês de outro jeito."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "noivado",
+                  "valor": 2
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "casa-gremory",
+                  "valor": 4
+                }
+              },
+              {
+                "xp": 24
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Mais hematomas do que progresso. Amanhã de novo."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Estudar a magia da Casa Phenex",
+          "teste": {
+            "tipo": "mistico",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "A regeneração de uma fênix tem limite: o espírito de quem regenera. Quebre a vontade, e o fogo apaga. É um começo de plano."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "noivado",
+                  "valor": 2
+                }
+              },
+              {
+                "xp": 24
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Os livros da casa de campo são velhos e difíceis. Amanhã de novo."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Planejar o jogo no tabuleiro",
+          "teste": {
+            "tipo": "mental",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Noite após noite, as peças de Riser vão para um lado e as de Rias para o outro. No décimo dia, há um plano que pode dar certo."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "noivado",
+                  "valor": 2
+                }
+              },
+              {
+                "xp": 20
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Riser tem peças demais. Todo plano termina com xeque."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rating-game",
+      "titulo": "O Rating Game",
+      "capitulo": true,
+      "lugar": "campo-do-jogo",
+      "alvo": {
+        "nome": "Yubelluna",
+        "obra": "High School DxD"
+      },
+      "texto": [
+        "A réplica da Academia Kuoh é perfeita, até o cheiro dos corredores. Pelo alto-falante, a voz da criada da Casa Gremory anuncia as regras: quem cai é retirado do campo, inteiro.",
+        "No pátio, flutuando sobre as peças de Riser, a rainha dele: {alvo}, a que faz explodir o que toca.",
+        {
+          "fala": "alvo",
+          "texto": "Rendam-se agora e ninguém precisa sair queimado."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar {alvo} e as peças de Riser",
+          "resultado": {
+            "texto": [
+              "O pátio explode em fogo."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-elemental"
+                      ]
+                    },
+                    {
+                      "nome": "Peão de Riser",
+                      "tier": "dr - 2",
+                      "quantidade": 2
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "{alvo} é retirada do campo num brilho vermelho, e as peças dela também. O caminho até o terraço está aberto."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "noivado",
+                          "valor": 3
+                        }
+                      },
+                      {
+                        "afinidade": 5
+                      },
+                      {
+                        "xp": 18
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo}, e o juiz do jogo não sabe o que anunciar. O caminho até o terraço está aberto."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "noivado",
+                          "valor": 3
+                        }
+                      },
+                      {
+                        "xp": 18
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O grupo é retirado do pátio num brilho vermelho e reaparece no ponto de partida. O jogo continua; dá para tentar outro caminho."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Contornar o pátio pelo prédio velho",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Pela réplica do prédio do clube, que o grupo conhece de cor, até a escada do terraço. {alvo} explode um pátio vazio."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "noivado",
+                  "valor": 3
+                }
+              },
+              {
+                "xp": 14
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Uma peça de Riser vigia a escada. O grupo volta antes de ser visto."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "rei-phenex",
+      "titulo": "O rei Phenex",
+      "capitulo": true,
+      "lugar": "campo-do-jogo",
+      "alvo": {
+        "nome": "Riser Phenex",
+        "obra": "High School DxD"
+      },
+      "texto": [
+        "No terraço, {alvo} espera de asas de fogo abertas, sem pressa nenhuma.",
+        {
+          "fala": "alvo",
+          "texto": "Cortem, queimem, explodam. Eu volto. Fênix não perde."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar até a fênix não voltar mais",
+          "resultado": {
+            "texto": [
+              "As asas de {alvo} enchem o terraço de fogo."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-elemental",
+                        "autorreparo"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Na décima vez que cai, {alvo} não levanta. O fogo dele apaga devagar, e o juiz anuncia: vitória da Casa Gremory. O noivado está desfeito."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "noivado",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "casa-gremory",
+                          "valor": 12
+                        }
+                      },
+                      {
+                        "creditos": "dr*4"
+                      },
+                      {
+                        "xp": 28
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo}, e o fogo dele apaga. O juiz anuncia, sem saber bem como: vitória da Casa Gremory. O noivado está desfeito."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "noivado",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "casa-gremory",
+                          "valor": 8
+                        }
+                      },
+                      {
+                        "xp": 28
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O grupo cai, e cai de novo. Para poupar todos, Rias se rende. O juiz anuncia a vitória da Casa Phenex, e a festa de noivado é marcada para logo."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "noivado",
+                          "valor": 4
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Quebrar a vontade da fênix, não o corpo",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 6
+          },
+          "sucesso": {
+            "texto": [
+              "Entre um golpe e outro, as palavras certas: a fênix volta enquanto acreditar que vai voltar. {alvo} hesita, o fogo vacila, e um último golpe o deixa no chão. Vitória da Casa Gremory, e o noivado está desfeito."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "noivado",
+                  "valor": 5
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "casa-gremory",
+                  "valor": 12
+                }
+              },
+              {
+                "xp": 24
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} ri e volta, mais quente. O jogo continua."
+            ],
+            "efeitos": [
+              {
+                "dano": 15
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Render-se para poupar o grupo",
+          "resultado": {
+            "texto": [
+              "Rias olha o grupo machucado e ergue a mão antes de todos. O juiz anuncia a vitória da Casa Phenex, e a festa de noivado é marcada para logo. Ainda não acabou."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "noivado",
+                  "valor": 4
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "festa-de-noivado",
+      "titulo": "A festa de noivado",
+      "capitulo": true,
+      "lugar": "salao-phenex",
+      "alvo": {
+        "nome": "Riser Phenex",
+        "obra": "High School DxD"
+      },
+      "texto": [
+        "O salão da Casa Phenex está cheio de nobres de olhos vermelhos e taças de fogo. No palco, {alvo} ergue a taça.",
+        {
+          "quando": {
+            "nao": {
+              "naBuild": "Rias Gremory"
+            }
+          },
+          "texto": "Ao lado dele, Rias, de vestido branco, sem sorrir."
+        },
+        {
+          "quando": {
+            "companion": {
+              "nome": "Rias Gremory"
+            }
+          },
+          "texto": "Rias foi chamada de volta pela própria casa para a festa, e olha para {contractor} do outro lado do salão, de vestido branco, sem sorrir."
+        },
+        "Quando o grupo entra, o salão inteiro se vira."
+      ],
+      "escolhas": [
+        {
+          "texto": "Desafiar {alvo} diante de todos",
+          "resultado": {
+            "texto": [
+              "O irmão de Rias, o Maou, levanta a mão do fundo do salão e autoriza o duelo, com um meio sorriso. Os nobres abrem espaço."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": [
+                    {
+                      "alvo": true,
+                      "acoes": [
+                        "furia-elemental",
+                        "autorreparo"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Diante de todo o Submundo, {alvo} cai e não levanta. O irmão de Rias anuncia, sem esconder o gosto: o noivado está desfeito."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "noivado",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "casa-gremory",
+                          "valor": 15
+                        }
+                      },
+                      {
+                        "creditos": "dr*4"
+                      },
+                      {
+                        "xp": 28
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O vínculo fecha sobre {alvo} no meio do salão. Ninguém sabe o que dizer, até o irmão de Rias rir alto: o noivado está desfeito."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": {
+                          "nome": "noivado",
+                          "valor": 5
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "casa-gremory",
+                          "valor": 10
+                        }
+                      },
+                      {
+                        "xp": 28
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "{alvo} vence, e os nobres aplaudem. Mas ninguém tira os olhos de quem teve coragem de entrar. Ainda há tempo antes do fim da festa."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Apagar o fogo da fênix com magia",
+          "teste": {
+            "tipo": "mistico",
+            "dificuldade": "dr + 1"
+          },
+          "sucesso": {
+            "texto": [
+              "O que o grupo estudou nas montanhas funciona: o fogo de {alvo} apaga e não volta. Diante de todos, ele cai de joelhos, e o irmão de Rias declara o noivado desfeito."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "noivado",
+                  "valor": 5
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "casa-gremory",
+                  "valor": 12
+                }
+              },
+              {
+                "xp": 24
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A magia esbarra no fogo e volta. {alvo} ri, e os nobres também."
+            ],
+            "efeitos": [
+              {
+                "dano": 15
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "festival-escolar",
+      "titulo": "O festival da Academia Kuoh",
+      "lugar": "academia-kuoh",
+      "quando": {
+        "evento": "festival-escolar"
+      },
+      "peso": 40,
+      "intervalo": 10,
+      "alvo": {
+        "banco": {
+          "rotina": true
+        }
+      },
+      "texto": [
+        "A Academia Kuoh virou feira: barracas dos clubes, uma peça no ginásio, música no pátio e a cidade inteira passeando pelos corredores.",
+        "Na barraca de um dos clubes, {alvo} atende quem passa."
+      ],
+      "escolhas": [
+        {
+          "texto": "Passear pelas barracas",
+          "resultado": {
+            "texto": [
+              "Doces, jogos e uma casa assombrada que, em Kuoh, talvez seja assombrada de verdade."
+            ],
+            "efeitos": [
+              {
+                "curar": 20
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar {alvo} na barraca",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "A fila anda, a barraca vende tudo, e {alvo} agradece no fim do dia."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 12
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O troco sai errado duas vezes. {alvo} ri e assume o caixa."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 4
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }

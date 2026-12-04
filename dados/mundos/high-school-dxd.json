@@ -44,6 +44,56 @@
         "ruinas",
         "sobrenatural"
       ]
+    },
+    {
+      "id": "casa-de-campo",
+      "nome": "Casa de campo da Casa Gremory",
+      "descricao": "Uma mansão de madeira nas montanhas, longe de Kuoh, que a Casa Gremory usa para treinar a sua corte longe de olhos humanos.",
+      "tags": [
+        "montanha",
+        "floresta",
+        "treino",
+        "seguro"
+      ],
+      "quando": {
+        "flag": {
+          "nome": "noivado",
+          "min": 1
+        }
+      },
+      "calmo": "Pássaros, vento nas árvores e o barulho de alguém treinando no pátio {periodo}."
+    },
+    {
+      "id": "campo-do-jogo",
+      "nome": "Campo do Rating Game",
+      "descricao": "Uma réplica perfeita da Academia Kuoh, numa dimensão à parte, onde as casas demoníacas jogam com as suas cortes como peças de xadrez.",
+      "tags": [
+        "sobrenatural",
+        "treino"
+      ],
+      "quando": {
+        "flag": {
+          "nome": "noivado",
+          "min": 2
+        }
+      },
+      "calmo": "Corredores vazios, céu de outra cor e um silêncio que não é de escola {periodo}."
+    },
+    {
+      "id": "salao-phenex",
+      "nome": "Salão da Casa Phenex",
+      "descricao": "No Submundo, um salão de festas de mármore e chamas douradas, onde a nobreza demoníaca celebra noivados e alianças.",
+      "tags": [
+        "sobrenatural",
+        "cidade"
+      ],
+      "quando": {
+        "flag": {
+          "nome": "noivado",
+          "min": 4
+        }
+      },
+      "calmo": "Lustres de fogo e nobres de olhos vermelhos conversando baixo {periodo}."
     }
   ],
   "personagens": {
@@ -72,7 +122,33 @@
       "Nyx",
       "Kunou",
       "Millicas Gremory"
-    ]
+    ],
+    "rotinas": {
+      "Rias Gremory": {
+        "manha": "academia-kuoh",
+        "tarde": "academia-kuoh"
+      },
+      "Himejima Akeno": {
+        "manha": "academia-kuoh",
+        "tarde": "academia-kuoh"
+      },
+      "Yuuto Kiba": {
+        "manha": "academia-kuoh",
+        "tarde": "academia-kuoh"
+      },
+      "Toujou Shirone (\"Koneko\")": {
+        "manha": "academia-kuoh",
+        "tarde": "academia-kuoh"
+      },
+      "Sona Sitri": {
+        "manha": "academia-kuoh",
+        "tarde": "academia-kuoh"
+      },
+      "Shinra Tsubaki": {
+        "manha": "academia-kuoh",
+        "tarde": "academia-kuoh"
+      }
+    }
   },
   "inimigos": {
     "capanga": {
@@ -162,6 +238,23 @@
       "rivais": [
         "casa-gremory"
       ]
+    },
+    "casa-phenex": {
+      "nome": "Casa Phenex",
+      "nomes": [
+        "Riser Phenex",
+        "Ravel Phenex",
+        "Lady Phenex",
+        "Yubelluna",
+        "Mira",
+        "Isabela",
+        "Karlamine",
+        "Siris",
+        "Xuelan"
+      ],
+      "rivais": [
+        "casa-gremory"
+      ]
     }
   },
   "campanhas": [
@@ -229,6 +322,125 @@
         }
       ],
       "fim": "A igreja fica vazia de novo, e a casa Gremory passa a contar com o grupo. Em Kuoh, ninguém mais anda no escuro sem saber que vocês existem."
+    },
+    {
+      "id": "noivado",
+      "titulo": "O noivado de Rias",
+      "depoisDeDias": 8,
+      "quando": {
+        "todas": [
+          {
+            "flag": {
+              "nome": "igreja-abandonada",
+              "min": 2
+            }
+          },
+          {
+            "alguma": [
+              {
+                "companion": {
+                  "nome": "Rias Gremory"
+                }
+              },
+              {
+                "nao": {
+                  "naBuild": "Rias Gremory"
+                }
+              }
+            ]
+          },
+          {
+            "nao": {
+              "naBuild": "Riser Phenex"
+            }
+          }
+        ]
+      },
+      "capitulos": [
+        {
+          "titulo": "O noivo",
+          "objetivo": "Um círculo mágico em chamas abriu no clube de ocultismo, e a Casa Gremory chamou o grupo com pressa. Vá à Academia Kuoh.",
+          "lugar": "academia-kuoh",
+          "situacoes": [
+            "obras/high-school-dxd/o-noivo"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "noivado",
+              "min": 1
+            }
+          }
+        },
+        {
+          "titulo": "Dez dias nas montanhas",
+          "objetivo": "Dez dias até o Rating Game. A Casa Gremory leva a corte, e o grupo, para a casa de campo nas montanhas. Treine.",
+          "lugar": "casa-de-campo",
+          "situacoes": [
+            "obras/high-school-dxd/dez-dias"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "noivado",
+              "min": 2
+            }
+          }
+        },
+        {
+          "titulo": "O Rating Game",
+          "objetivo": "O jogo começou numa réplica da Academia Kuoh. A rainha de Riser guarda o caminho até ele.",
+          "lugar": "campo-do-jogo",
+          "situacoes": [
+            "obras/high-school-dxd/rating-game"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "noivado",
+              "min": 3
+            }
+          }
+        },
+        {
+          "titulo": "O rei Phenex",
+          "objetivo": "No terraço da réplica, Riser espera. Uma fênix não morre fácil.",
+          "lugar": "campo-do-jogo",
+          "situacoes": [
+            "obras/high-school-dxd/rei-phenex"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "noivado",
+              "min": 4
+            }
+          }
+        },
+        {
+          "titulo": "A festa de noivado",
+          "objetivo": "O jogo terminou com Rias se rendendo, e a festa de noivado é hoje, no Submundo. Ainda dá para desfazer isso, diante de todos.",
+          "lugar": "salao-phenex",
+          "situacoes": [
+            "obras/high-school-dxd/festa-de-noivado"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "noivado",
+              "min": 5
+            }
+          }
+        }
+      ],
+      "fim": "O noivado entre a Casa Gremory e a Casa Phenex está desfeito, no tabuleiro ou no salão de festas, e o Submundo inteiro fala de quem ajudou a desfazê-lo. Em Kuoh, o clube de ocultismo volta à rotina, se é que um dia teve uma."
+    }
+  ],
+  "eventos": [
+    {
+      "id": "festival-escolar",
+      "nome": "Festival da Academia Kuoh",
+      "descricao": "Barracas dos clubes, uma peça no ginásio e a cidade inteira passeando pelos corredores da Academia Kuoh.",
+      "dias": {
+        "cada": 120,
+        "deslocamento": 75
+      },
+      "lugar": "academia-kuoh"
     }
   ]
 }

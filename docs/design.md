@@ -389,6 +389,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Etapa 18 (feita, v0.18.0) — fase 4, My Hero Academia:** segundo arco, *A Liga dos Vilões* (o vídeo de Hosu e o Spinner, o Muscular no campo de treinamento, o fogo azul e o Mr. Compress, o bar do Kurogiri e Kamino, com o All For One), escrito para os três casos do All Might (no Japão, no séquito, fora da história), com duas saídas sem luta no fim; o campo de treinamento e Kamino abrem no mapa quando a história chega lá; facção da Liga; rotinas das Wild Wild Pussycats e do detetive; o Festival Esportivo nos telões. Próxima: High School DxD (19).
 
+**Etapa 19 (feita, v0.19.0) — fecha a fase 4, High School DxD:** segundo arco, *O noivado de Rias* (Riser no clube, dez dias na casa de campo, o Rating Game contra a rainha e contra Riser, e a festa de noivado no Submundo), com desvio: vencer o jogo encerra o arco ali; perder leva à festa. Escrito para Rias em Kuoh ou no séquito (fora da história, o arco não começa). Casa de campo, campo do jogo e salão da Casa Phenex no mapa; facção da Casa Phenex; rotinas do clube e do conselho; o festival da Academia Kuoh. **Fase 4 fechada**: os cinco mundos principais têm dois arcos cada, rotinas, facções e eventos. A próxima é a fase 5 (etapa 20 em diante).
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial
@@ -410,7 +412,7 @@ Medir com o simulador quanto crédito entra e sai por semana de jogo em cada mun
 
 Relações com dimensões (amizade, confiança, respeito, lealdade, rivalidade e, só entre adultos com elegibilidade declarada no dado do personagem, romance opcional e não explícito), relações entre companions, reações do séquito presente (venda, ausência, decisões), personalidade, cenas com fala por personagem, memória de NPC, rotinas, reputação por facção, calendário com eventos, combate em equipe com papéis, geradores de exploração e de missão. Depende das fases 1 e 2.
 
-### Fase 4 — Campanhas principais (etapas 15 a 19)
+### Fase 4 — Campanhas principais (etapas 15 a 19) — feita
 
 Aprofundar Touhou, Fairy Tail, Dragon Ball, My Hero Academia e High School DxD: arcos longos, facções, personagens com rotina e falas, escolhas com consequência. Os outros mundos ficam com os sistemas universais da fase 3. Depende da fase 3.
 
@@ -420,8 +422,8 @@ Aprofundar Touhou, Fairy Tail, Dragon Ball, My Hero Academia e High School DxD: 
 | 16 | 0.16.0 | Fairy Tail: A Torre do Paraíso; Akane, rotinas da guilda, Fantasia, quem fica fora dos encontros | **feita** |
 | 17 | 0.17.0 | Dragon Ball: O Rei Demônio Piccolo; elenco da época, Capital Central, escolas de luta, feira de cápsulas | **feita** |
 | 18 | 0.18.0 | My Hero Academia: A Liga dos Vilões; campo de treinamento, Kamino, Festival Esportivo | **feita** |
-| 19 | 0.19.0 | High School DxD | próxima |
+| 19 | 0.19.0 | High School DxD: O noivado de Rias; casa de campo, Rating Game, Submundo, festival da Academia Kuoh | **feita** |
 
-### Fase 5 — Expansão e refinamento
+### Fase 5 — Expansão e refinamento (etapa 20 em diante)
 
 Mais mundos, PvP e Eye Orbs, World Variance e Dimensional Resonance, Shipwright e Rides, revisão de texto e de interface.

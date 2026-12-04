@@ -153,7 +153,7 @@ A linha da história do mundo, em capítulos, seguindo os arcos da obra. A pesso
 - `lugar`: um id, uma lista de ids, ou `"qualquer"`. `periodo` (opcional): o capítulo só começa nesse período.
 - `situacoes`: as cenas que contam o capítulo; começa a primeira cuja condição vale. Marque essas situações com `"capitulo": true` para não serem sorteadas fora da história (uma situação pode servir aos dois, sem a marca, como o quadro de missões de Konoha).
 - `concluido`: a condição que fecha o capítulo, conferida ao fim de cada cena. Use uma flag da história do mundo com valores crescentes (1, 2, 3…), e faça **toda** saída de sucesso da cena marcar a flag. Saída de falha deixa o capítulo aberto, para tentar de novo.
-- Capítulos são conferidos em ordem: se uma cena fecha dois de uma vez, os dois avançam.
+- Capítulos são conferidos em ordem: se uma cena fecha dois de uma vez, os dois avançam. Isso faz desvio: no Rating Game, a vitória marca a flag do último capítulo (o arco acaba ali) e a derrota marca a do capítulo seguinte (a festa de noivado, onde ainda dá para virar).
 - **A pessoa do capítulo já está na build** (comprada no começo, capturada antes da hora): a cena dela não pode acontecer, e a campanha travaria. O motor conta o capítulo por outro caminho, com a pessoa como `{alvo}`: `geral/campanha/do-lado-do-grupo` se ela está no séquito, `geral/campanha/fora-da-historia` se foi vendida ou morreu (essa pede um teste). O efeito `concluirCapitulo` dessas cenas cumpre o `concluido`, por isso o validador exige `concluido` de flag em capítulo cuja cena pede alguém pelo nome.
 - As flags são **do mundo**: a história de Gensokyo fica em Gensokyo quando o grupo viaja, e está lá quando ele volta.
 

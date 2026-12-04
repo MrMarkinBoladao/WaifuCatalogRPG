@@ -81,11 +81,11 @@ test('Kamino fala do All Might conforme ele esteja no Japão, no séquito ou for
   assert.ok(!/chega o Símbolo da Paz|Esse aí é meu/.test(fora));
 });
 
-test('o Festival Esportivo passa nos telões de Musutafu uma vez por ano', async () => {
+test('o Festival Esportivo passa nos telões de Musutafu uma vez por ano, no fim da primavera', async () => {
   const jogo = await partidaDe('my-hero-academia');
-  assert.ok(eventosHoje(mapa, 40).some((e) => e.id === 'festival-esportivo'));
-  assert.ok(!eventosHoje(mapa, 41).some((e) => e.id === 'festival-esportivo'));
-  jogo.dia = 160;
+  assert.ok(eventosHoje(mapa, 25).some((e) => e.id === 'festival-esportivo'));
+  assert.ok(!eventosHoje(mapa, 26).some((e) => e.id === 'festival-esportivo'));
+  jogo.dia = 145;
   irPara(jogo, dados, 'musutafu');
   const sit = dados.jogo.situacoes.find((s) => s.id === 'obras/my-hero-academia/telao-do-festival');
   assert.ok(situacaoElegivel(sit, contextoDoJogo(jogo, dados)));
