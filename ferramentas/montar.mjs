@@ -16,6 +16,7 @@ export const MODULOS = [
   'vendor/builder/fonte/interactive.js',
   'fonte/sorte.js',
   'fonte/regras.js',
+  'fonte/nome.js',
   'fonte/leitura.js',
   'fonte/elementos.js',
   'fonte/casa.js',

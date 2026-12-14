@@ -2,6 +2,7 @@
 // Regras: regras-adicionais.md#rip, negociacoes-intensity.md#death e #warranty-plan,
 // outros-perks.md#warranty-plan e #express-delivery, defenses.md#fatality-defense.
 // Como o RPG as aplica: docs/design.md#morte-e-garantia.
+import { nomeDoContractor } from './nome.js';
 import { resultadoDaBuild, chaveDaPessoa, acharNoBanco } from './leitura.js';
 import { efeitosDoGrupo, membrosDaPartida, estadoDoMembro } from './grupo.js';
 import { passouNaChance } from './sorte.js';
@@ -124,11 +125,11 @@ function trazerDeVolta(jogo, dados, p) {
   const contractor = membrosDaPartida(jogo, dados).find((m) => m.ehContractor);
   if (contractor) estadoDoMembro(jogo, contractor.chave).pv = 1;
   jogo.rip = null;
-  return trocarMarcadores(p.como, { contractor: jogo.build.contractor || 'o contractor' }) + ' ' + (jogo.build.contractor || 'O contractor') + ' volta a respirar.';
+  return trocarMarcadores(p.como, { contractor: nomeDoContractor(jogo, 'o contractor') }) + ' ' + nomeDoContractor(jogo, 'O contractor') + ' volta a respirar.';
 }
 
 function morrerContractor(jogo, dados, g, mortos = null) {
-  const nome = jogo.build.contractor || 'O contractor';
+  const nome = nomeDoContractor(jogo, 'O contractor');
   // Fatality Defense: a alma se agarra à vida e volta depois de um tempo (ressurreição automática).
   if (temFatalityDefense(g)) {
     jogo.diasPendentes = (jogo.diasPendentes || 0) + DIAS_COMO_ESPIRITO;
@@ -154,7 +155,7 @@ export function tentarRessurreicao(jogo, dados) {
 // A cada período que passa: o prazo do R.I.P. acabou?
 export function conferirRip(jogo) {
   if (!jogo.rip || periodoAbsoluto(jogo) <= jogo.rip.limite) return [];
-  return encerrarContrato(jogo, 'O prazo do R.I.P. acabou. O contrato de ' + (jogo.build.contractor || 'o contractor') + ' foi encerrado: o séquito está livre, e os perks da Company se apagaram.');
+  return encerrarContrato(jogo, 'O prazo do R.I.P. acabou. O contrato de ' + nomeDoContractor(jogo, 'o contractor') + ' foi encerrado: o séquito está livre, e os perks da Company se apagaram.');
 }
 
 export function encerrarContrato(jogo, motivo) {

@@ -1,5 +1,6 @@
 // A partida: criar a partir da build, as ações da base, a loja, o combate das situações,
 // a viagem e a exportação. Puro: sem DOM. A interface (interface.js) só chama estas funções.
+import { nomeDoContractor } from './nome.js';
 import { humorDaCompanion } from './dialogos.js';
 import { vozesDaAbertura, vozDoResultado, vozesDaLuta, vozesDoFimDaLuta } from './narrativa.js';
 import { normalizarNome, calcular, precoDoTier, normalizarTier, ehTierImaginario, trocaDeImg } from '../vendor/builder/fonte/motor.js';
@@ -11,7 +12,7 @@ import { pareceBuildCurta, lerBuildCurta } from './build-curta.js';
 import { FORMATO_PARTIDA, VERSAO_JOGO, VERSAO_DO_FORMATO, PERIODOS, RELACAO_INICIAL, tierComoNumero } from './regras.js';
 import { resultadoDaBuild, localAtual, mundoEhDaObra } from './leitura.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, darExperiencia, estadoDoMembro, marcarAtivo } from './grupo.js';
-import { ligarAdministrador, ajusteDeAdministrador, aplicarBuildEditada, definirIdadeManual, apagarIdadeManual, idadeManualPermitida, resumoDoAdministrador, estadoDoAdministrador } from './administrador.js';
+import { ligarAdministrador, anotarMudancasDoAdministrador, limparMarcasAntigasDoAdministrador, ajusteDeAdministrador, aplicarBuildEditada, definirIdadeManual, apagarIdadeManual, idadeManualPermitida, resumoDoAdministrador, estadoDoAdministrador } from './administrador.js';
 import { conferirIdades, estadoDaIdade, textoDaIdade } from './idades.js';
 import { novoCombate, avancar, agir, lutarAutomatico, experienciaDoCombate } from './combate.js';
 import { resolverInimigos } from './inimigos.js';
@@ -173,8 +174,8 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
   estadoDaMemoria(jogo);
   estadoDoDiretor(jogo);
   const ctx = contextoDoJogo(jogo, dados);
-  lembrarFato(jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'chegada', texto: (build.contractor || 'O contractor') + ' chegou a ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.', chave: 'chegada' });
-  anotar(jogo, (build.contractor || 'O contractor') + ' começa a jornada em ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.');
+  lembrarFato(jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'chegada', texto: nomeDoContractor(jogo, 'O contractor') + ' chegou a ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.', chave: 'chegada' });
+  anotar(jogo, nomeDoContractor(jogo, 'O contractor') + ' começa a jornada em ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.');
   atualizarOfertas(ctx, efeitosDoGrupo(jogo, dados).missao, { forcar: true });
   return jogo;
 }
@@ -191,6 +192,7 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
 //   formato 8 → 9: memória de longo prazo e Diretor de Aventura (a memória começa com o que o
 //   diário conta: capturas e capítulos).
 export function migrarPartida(jogo) {
+  limparMarcasAntigasDoAdministrador(jogo); // vale para qualquer formato (0.53.0)
   const versao = jogo.versaoDoFormato || 1;
   if (versao >= VERSAO_DO_FORMATO) return jogo;
   if (versao < 2) {
@@ -221,7 +223,7 @@ export function migrarPartida(jogo) {
 
 export function nomeDaPartida(jogo) {
   const l = localAtual(jogo.build);
-  return (jogo.build.contractor || 'Contractor') + ' — ' + l.mundo + ', dia ' + jogo.dia;
+  return nomeDoContractor(jogo, 'Contractor') + ' — ' + l.mundo + ', dia ' + jogo.dia;
 }
 
 // A história deste mundo, para a tela: capítulo, objetivo e onde acontece.
@@ -255,7 +257,7 @@ export function resumoDaBase(jogo, dados) {
   const ctx = contextoDoJogo(jogo, dados);
   const g = efeitosDoGrupo(jogo, dados);
   return {
-    contractor: jogo.build.contractor || 'Contractor',
+    contractor: nomeDoContractor(jogo, 'Contractor'),
     local: ctx.local,
     lugar: ctx.lugar,
     // Lugar com `quando` (o Mundo dos Mortos só depois de a história chegar lá) aparece quando vale.
@@ -1278,7 +1280,7 @@ export function chantagearConhecido(jogo, dados, chave) {
   const msgs = [];
   if (!r.cedeu) msgs.push(r.nome + ' não cede. Os registros continuam guardados.');
   else if (r.capturou) {
-    msgs.push(r.nome + ' cede pela quinta vez e não consegue mais pensar em desafiar ' + (jogo.build.contractor || 'o contractor') + '.');
+    msgs.push(r.nome + ' cede pela quinta vez e não consegue mais pensar em desafiar ' + nomeDoContractor(jogo, 'o contractor') + '.');
     msgs.push(...capturar(contextoDoJogo(jogo, dados), r.pessoa, 'entra em Compliance para sempre', 'imediato'));
   } else msgs.push(r.nome + ' cede e entra em Compliance (' + r.compliances + ' de 5).');
   r.mensagens = msgs.concat(passarPeriodo(jogo, dados));
@@ -1645,21 +1647,27 @@ export function ficarNoMundo(jogo) {
 // Modo administrador (administrador.js): só desta partida; cada uso fica no diário.
 
 export function definirAdministrador(jogo, ligado) {
-  const antes = !!(jogo.homebrew && jogo.homebrew.desde != null);
-  const ativo = ligarAdministrador(jogo, ligado);
-  if (ativo && !antes) anotar(jogo, 'Modo administrador ligado: esta partida passa a ser homebrew.');
-  return ativo;
+  return ligarAdministrador(jogo, ligado);
+}
+
+export function definirNotasDoAdministrador(jogo, ligado) {
+  return anotarMudancasDoAdministrador(jogo, ligado);
+}
+
+// O diário só registra o que o administrador muda se o jogador quiser (Mais → Administrador).
+function anotarDoAdministrador(jogo, texto) {
+  if (estadoDoAdministrador(jogo).notas) anotar(jogo, texto);
 }
 
 export function ajustarComoAdministrador(jogo, dados, pedido) {
   const r = ajusteDeAdministrador(jogo, dados, pedido);
-  if (r.ok) anotar(jogo, 'Homebrew: ' + [r.creditos ? (r.creditos > 0 ? '+' : '') + r.creditos + ' créditos' : '', r.img ? (r.img > 0 ? '+' : '') + r.img + ' IMG' : ''].filter(Boolean).join(' e ') + ' (' + r.descricao + ').');
+  if (r.ok) anotarDoAdministrador(jogo, 'Ajuste: ' + [r.creditos ? (r.creditos > 0 ? '+' : '') + r.creditos + ' créditos' : '', r.img ? (r.img > 0 ? '+' : '') + r.img + ' IMG' : ''].filter(Boolean).join(' e ') + ' (' + r.descricao + ').');
   return r;
 }
 
 export function trocarBuildComoAdministrador(jogo, dados, texto) {
   const r = aplicarBuildEditada(jogo, dados, texto);
-  if (r.ok) anotar(jogo, 'Homebrew: a build da partida foi editada à mão.');
+  if (r.ok) anotarDoAdministrador(jogo, 'A build da partida foi editada à mão.');
   return r;
 }
 
@@ -1679,7 +1687,7 @@ export function idadeComoAdministrador(jogo, dados, chave, escolha) {
   const m = membrosDaPartida(jogo, dados).find((x) => x.chave === chave);
   if (!m) return { ok: false, motivo: 'Essa pessoa não está no séquito.' };
   const r = escolha ? definirIdadeManual(jogo, dados, m, escolha) : apagarIdadeManual(jogo, m);
-  if (r.ok) anotar(jogo, escolha ? 'Homebrew: idade de ' + m.nome + ' definida à mão.' : 'Homebrew: idade de ' + m.nome + ' volta ao dado da obra.');
+  if (r.ok) anotarDoAdministrador(jogo, escolha ? 'Idade de ' + m.nome + ' definida à mão.' : 'Idade de ' + m.nome + ' volta ao dado da obra.');
   return r;
 }
 

@@ -7,7 +7,7 @@ import {
   precoDePessoa, comprarPessoaDoBanco, mestresPossiveis, trocarImgPorCreditos, erguerBastionAqui, abrirTunelDoStronghold, atravessarTunel, trocarPoder, fazerMetaShift, abrirParaleloNovo, ligarParaOSuporte, ofertasDeMissao, aceitarOferta, desistirDaMissao, viajarPeloPortal, ficarNoMundo,
   exportarBuild, ErroDaPartida, pedirEmprestimo, quitarEmprestimo, devolverNaLoja, devolverMembro, recomprarIntensity,
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
-  definirAdministrador, ajustarComoAdministrador, trocarBuildComoAdministrador, idadeComoAdministrador, painelDoAdministrador,
+  definirAdministrador, definirNotasDoAdministrador, ajustarComoAdministrador, trocarBuildComoAdministrador, idadeComoAdministrador, painelDoAdministrador,
   construirNoStronghold, atravessarGateway, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
   painelDaAventura, mapaDaPartida, cronicaDaPartida,
 } from './jogo.js';
@@ -20,6 +20,7 @@ const FORMACOES_DA_TELA = Object.fromEntries(Object.entries(FORMACOES).map(([k, 
 import { resumoDosVinculos } from './vinculos.js';
 import { dinheiro, moedaDoMundo } from './servicos.js';
 import { resumoDasRelacoes } from './relacoes.js';
+import { nomeDoContractor, nomeDaBuild, painelDoNome, definirNomeDeTela } from './nome.js';
 import { separarFala } from './textos.js';
 import { mundoEhDaObra } from './leitura.js';
 import { estaNaBuild, estaNoSequito } from './escrita.js';
@@ -201,7 +202,7 @@ export function iniciarInterface(doc, dados) {
     }
     const b = resumoDaBase(ui.jogo, dados);
     el.topo.innerHTML =
-      '<div class="topo-texto"><div class="topo-linha"><span class="marca">' + esc(b.contractor) + '</span><span class="creditos">' + b.creditos + ' créditos' + (b.img ? ' · ' + b.img + ' IMG' : '') + (ui.jogo.homebrew && ui.jogo.homebrew.desde != null ? ' · homebrew' : '') + '</span></div>' +
+      '<div class="topo-texto"><div class="topo-linha"><span class="marca">' + esc(b.contractor) + '</span><span class="creditos">' + b.creditos + ' créditos' + (b.img ? ' · ' + b.img + ' IMG' : '') + '</span></div>' +
       '<div class="topo-sub"><span class="mundo">' + esc(b.local.mundo) + '</span><span>' + esc(b.lugar.nome) + '</span><span>Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '</span></div></div>' +
       '<button class="botao-painel pequeno" data-acao="painel" aria-label="Abrir o painel da aventura">Painel' + (p && p.fios.some((f) => f.urgente) ? ' •' : '') + '</button>';
     medirTopo();
@@ -313,7 +314,7 @@ export function iniciarInterface(doc, dados) {
     const comps = (l.estado.companions || []).filter((c) => (c.estado || 'no séquito') === 'no séquito');
     const erros = (l.avisos || []).filter((a) => a.etiqueta === 'ERRO');
     const outros = (l.avisos || []).filter((a) => a.etiqueta !== 'ERRO' && a.etiqueta !== 'INFO');
-    let h = '<h3>' + esc(l.estado.contractor || 'Contractor') + '</h3>' +
+    let h = '<h3>' + esc(nomeDaBuild(l.estado, null)) + '</h3>' +
       '<p class="sub">' + esc(l.estado.mundo || '?') + (l.estado.condicao ? ' · ' + esc(l.estado.condicao) : '') + ' · DR ' + esc(l.estado.dr) + ' · Intensity ' + r.resumo.intensity + '</p>' +
       '<p>Lida do ' + esc(l.origem) + '. <span class="creditos">' + r.conferencia.saldoFinal + ' créditos</span> para começar, ' + (l.estado.compras || []).length + ' compras, ' + comps.length + ' no séquito.</p>';
     if (comps.length) h += '<p class="sub">Séquito: ' + comps.map((c) => esc(c.nome) + ' (T' + esc(c.tier) + ')').join(', ') + '</p>';
@@ -421,7 +422,7 @@ export function iniciarInterface(doc, dados) {
     const marcaNovo = marcar ? ' data-novo' : '';
     // Frases da antiga caixa de texto livre, em partidas gravadas antes da 0.51.0.
     if (e.tipo === 'jogador') {
-      return '<div class="balao jogador"' + marcaNovo + '><span class="avatar" aria-hidden="true">' + esc(iniciaisDoNome(ui.jogo.build.contractor || 'Você')) + '</span><div class="corpo"><p>' + esc(e.texto) + '</p>' +
+      return '<div class="balao jogador"' + marcaNovo + '><span class="avatar" aria-hidden="true">' + esc(iniciaisDoNome(nomeDoContractor(ui.jogo, 'Você'))) + '</span><div class="corpo"><p>' + esc(e.texto) + '</p>' +
         (e.entendido ? '<div class="entendido">Entendido: ' + esc(e.entendido) + '</div>' : '') + '</div></div>';
     }
     if (e.tipo === 'sistema') {
@@ -446,7 +447,7 @@ export function iniciarInterface(doc, dados) {
     }
     // Resultado de uma escolha ou de uma luta.
     let h = '';
-    if (e.escolha) h += '<div class="balao jogador"' + marcaNovo + '><span class="avatar" aria-hidden="true">' + esc(iniciaisDoNome(ui.jogo.build.contractor || 'Você')) + '</span><div class="corpo"><p>' + esc(e.escolha) + '</p></div></div>';
+    if (e.escolha) h += '<div class="balao jogador"' + marcaNovo + '><span class="avatar" aria-hidden="true">' + esc(iniciaisDoNome(nomeDoContractor(ui.jogo, 'Você'))) + '</span><div class="corpo"><p>' + esc(e.escolha) + '</p></div></div>';
     h += '<div class="bloco-cena"' + (e.escolha ? '' : marcaNovo) + '>';
     if (e.teste) h += '<div class="teste-resultado ' + (e.teste.sucesso ? 'ok' : 'falha') + '">' + esc(e.teste.nome) + ' · ' + esc(e.teste.membro) + ' · ' + pct(e.teste.chance) + ': ' + (e.teste.sucesso ? 'sucesso' : 'falha') + '</div>';
     if (e.fim) h += '<div class="teste-resultado ' + (e.fim === 'vitoria' ? 'ok' : 'falha') + '">' + ({ vitoria: 'Vitória', derrota: 'Derrota', fuga: 'Fuga' }[e.fim] || '') + '</div>';
@@ -802,7 +803,7 @@ export function iniciarInterface(doc, dados) {
     h += '<p style="margin:0 0 6px"><b>Idade:</b> ' + esc(p.idade.texto) + ' <span class="apagado">(' + esc(p.idade.motivo) + (p.idade.fonte ? ' Fonte: ' + esc(p.idade.fonte) : '') + ')</span></p>';
     h += p.tracos.length ? '<p style="margin:0"><b>Jeito:</b> ' + p.tracos.map((t) => '<span class="chip">' + esc(t) + '</span>').join(' ') + '</p>' : '<p class="apagado" style="margin:0">Sem traço de personalidade registrado: reage do jeito padrão.</p>';
     if (p.interesses.length) h += '<p style="margin:6px 0 0"><b>Gosta de:</b> ' + p.interesses.map((t) => esc(t) + (INT[t] ? ' <span class="apagado">(' + esc(INT[t].descricao) + ')</span>' : '')).join(', ') + '</p>';
-    h += '</div><h2>O que sente por ' + esc(ui.jogo.build.contractor || 'você') + '</h2><div class="cartao fino">';
+    h += '</div><h2>O que sente por ' + esc(nomeDoContractor(ui.jogo, 'você')) + '</h2><div class="cartao fino">';
     const dims = ['amizade', 'confianca', 'respeito', 'lealdade'].concat(p.relacao.rivalidade ? ['rivalidade'] : [], p.romancePossivel ? ['romance'] : []);
     for (const k of dims) h += '<div class="linha entre"><span>' + esc(NOME_DA_DIMENSAO[k]) + '</span><span>' + (p.relacao[k] || 0) + '</span></div><div class="barra afinidade"><i style="width:' + (p.relacao[k] || 0) + '%"></i></div>';
     h += '</div>';
@@ -863,7 +864,7 @@ export function iniciarInterface(doc, dados) {
         const dims = ['amizade', 'confianca', 'respeito', 'lealdade'].concat(rel.relacao.rivalidade ? ['rivalidade'] : [], rel.romancePossivel ? ['romance'] : []);
         if (rel.tracos.length) h += '<div style="margin-top:6px">' + rel.tracos.map((t) => '<span class="chip">' + esc(t) + '</span>').join(' ') + '</div>';
         h += '<div class="apagado" style="margin-top:6px">' + esc(rel.idade.texto) + ' · ' + dims.map((k) => esc(NOME_DA_DIMENSAO[k]) + ' ' + rel.relacao[k]).join(' · ') + '</div>';
-        if (rel.recusa) h += '<p class="erro">Ainda não confia em ' + esc(ui.jogo.build.contractor || 'você') + ' para lutar junto (lealdade baixa: use Conversar).</p>';
+        if (rel.recusa) h += '<p class="erro">Ainda não confia em ' + esc(nomeDoContractor(ui.jogo, 'você')) + ' para lutar junto (lealdade baixa: use Conversar).</p>';
         h += '<button class="pequeno" style="margin-top:6px;margin-right:6px" data-acao="perfil" data-id="' + esc(m.chave) + '">Perfil</button>';
         if (!b.morte.rip) h += '<button class="pequeno" style="margin-top:6px" data-acao="conversar" data-id="' + esc(m.chave) + '"' + (rel.conversouHoje ? ' disabled' : '') + '>' + (rel.conversouHoje ? 'Já conversaram hoje' : 'Conversar') + '</button>';
         if (b.stronghold) {
@@ -1192,15 +1193,29 @@ export function iniciarInterface(doc, dados) {
     return h;
   }
 
-  // Modo administrador (homebrew): só desta partida.
+  // Nome do contractor (nome.js): como o jogo o chama nesta partida. A build não muda.
+  function cartaoDoNome() {
+    const n = painelDoNome(ui.jogo);
+    let h = '<div class="cartao"><h3>Nome do contractor</h3>';
+    h += '<p class="sub">Como o jogo chama você nesta partida. A build não muda: o Builder continua com o nome que está lá.' +
+      (n.daBuildLegivel ? '' : ' O nome da build não dá para ler, então ele não aparece no jogo.') + '</p>';
+    h += '<label class="campo"><span>Nome</span><input type="text" id="nome-proprio" maxlength="60" autocomplete="off" placeholder="' + esc(n.daBuildLegivel ? n.daBuild : 'Contractor') + '" value="' + esc(n.nome) + '"></label>';
+    h += '<label class="campo"><span>Nome do corpo</span><input type="text" id="nome-corpo" maxlength="60" autocomplete="off" placeholder="' + esc(n.corpoDaOrigem || 'para Walk-in, Extra, Dropout...') + '" value="' + esc(n.corpo) + '"></label>';
+    h += '<label class="campo"><span>Mostrar</span><select id="nome-modo">' + n.modos.map((m) => '<option value="' + m.id + '"' + (n.modo === m.id ? ' selected' : '') + '>' + esc(m.nome) + '</option>').join('') + '</select></label>';
+    h += '<p class="apagado" style="margin:6px 0">Agora aparece: <b>' + esc(n.exibido) + '</b>. Deixe um campo vazio para usar o da build' + (n.corpoDaOrigem ? ' (o corpo vem da origem: ' + esc(n.corpoDaOrigem) + ')' : '') + '.</p>';
+    return h + '<button class="pequeno" data-acao="nome-salvar">Salvar o nome</button></div>';
+  }
+
+  // Modo administrador: ferramentas para ajustar a partida do seu jeito. Só desta partida.
   function cartaoDoAdministrador() {
     const a = painelDoAdministrador(ui.jogo, dados);
-    let h = '<div class="cartao"><h3>Administrador (homebrew)</h3>';
+    let h = '<div class="cartao"><h3>Modo administrador</h3>';
     if (!a.ativo) {
-      h += '<p class="sub">Ferramentas para personalizar esta partida fora das regras: créditos e IMG, a build inteira (opções, Intensity, companions, mundos) e a idade de quem a obra não registra. Vale só para esta partida; as outras gravadas no navegador não mudam.' + (a.homebrew ? ' Esta partida já é homebrew (desde o dia ' + a.desde + ').' : ' Ligar marca esta partida como homebrew para sempre.') + '</p>';
+      h += '<p class="sub">Ajuste esta partida do seu jeito: créditos e IMG, a build inteira (opções, Intensity, companions, mundos) e a idade de quem a obra não registra. Vale só para esta partida. Dá para ligar e desligar quando quiser: desligar só esconde as ferramentas, e o que você mudou fica.</p>';
       return h + '<button class="pequeno" data-acao="adm-ligar">Ligar o modo administrador</button></div>';
     }
-    h += '<p class="sub">Partida homebrew desde o dia ' + a.desde + ' · ' + a.usos + ' mudanças. Cada uma fica no diário.</p>';
+    h += '<p class="sub">' + (a.usos ? a.usos + (a.usos === 1 ? ' mudança' : ' mudanças') + ' nesta partida.' : 'Nada mudado ainda.') + ' Desligar esconde as ferramentas e mantém tudo.</p>';
+    h += '<label class="ajuste"><span>Anotar no diário o que eu mudar</span><input type="checkbox" data-acao="adm-notas"' + (a.notas ? ' checked' : '') + '></label>';
     h += '<h4>Créditos e IMG</h4><input type="number" id="adm-creditos" inputmode="numeric" placeholder="créditos (+ ou -)">' +
       '<input type="number" id="adm-img" inputmode="numeric" placeholder="IMG (+ ou -)" style="margin-top:6px"><input type="text" id="adm-motivo" placeholder="motivo (aparece na build)" style="margin-top:6px"><button class="pequeno" style="margin-top:6px" data-acao="adm-ajustar">Lançar</button>';
     h += '<h4>Build da partida</h4><p class="apagado" style="margin:0 0 6px">Edite o texto do Builder (opções, Intensity, companions, mundos, missões) e aplique. O motor do Builder recalcula tudo; relações, dia e diário ficam.</p>';
@@ -1264,6 +1279,7 @@ export function iniciarInterface(doc, dados) {
       (rs.length ? '<p class="apagado" style="margin:0 0 6px">No séquito: ' + [['maior', 'adultas'], ['menor', 'menores ou no colegial'], ['depende-da-versao', 'dependem da versão'], ['desconhecida', 'com idade desconhecida']].map(([e, n]) => porEstado(e).length + ' ' + n).join(' · ') + '.</p>' : '') +
       '<details><summary>Obras com idade registrada</summary><p class="apagado">' + obrasComIdade.map(esc).join(', ') + '. Idade vem de fato da obra, com fonte (dados/idades). As outras obras ficam com idade desconhecida até ganharem dados.</p></details>' +
       '<button class="pequeno" data-acao="romance">' + (ui.jogo.opcoes && ui.jogo.opcoes.romance ? 'Desligar o romance' : 'Ligar o romance') + '</button></div>';
+    h += cartaoDoNome();
     h += cartaoDoAdministrador();
     h += '<div class="cartao"><h3>Números</h3><p class="sub">' + e.situacoes + ' situações · ' + e.lutas + ' lutas (' + e.vitorias + ' vitórias, ' + e.derrotas + ' derrotas) · ' + e.capturas + ' capturas</p></div>';
     h += '<div class="cartao"><button class="largo" data-acao="sair">Voltar para o início</button><p class="apagado" style="margin-top:8px">A partida fica gravada neste navegador.</p></div>';
@@ -1842,7 +1858,6 @@ export function iniciarInterface(doc, dados) {
       ACOES.explorar();
     },
     'adm-ligar'() {
-      if (!(ui.jogo.homebrew && ui.jogo.homebrew.desde != null) && !window.confirm('Ligar o modo administrador? Esta partida fica marcada como homebrew para sempre. As outras partidas não mudam.')) return;
       definirAdministrador(ui.jogo, true);
       depoisDaAcao({ topo: false });
     },
@@ -1851,6 +1866,17 @@ export function iniciarInterface(doc, dados) {
       ui.admBuild = null;
       ui.admAvisos = null;
       depoisDaAcao({ topo: false });
+    },
+    'adm-notas'() {
+      const ligado = definirNotasDoAdministrador(ui.jogo, !(painelDoAdministrador(ui.jogo, dados).notas));
+      avisar(ligado ? 'O diário volta a anotar as mudanças.' : 'O diário deixa de anotar as mudanças.');
+      depoisDaAcao({ topo: false });
+    },
+    'nome-salvar'() {
+      const val = (id) => (doc.getElementById(id) || {}).value || '';
+      const r = definirNomeDeTela(ui.jogo, { nome: val('nome-proprio'), corpo: val('nome-corpo'), modo: val('nome-modo') || 'nome' });
+      avisar(r.ok ? 'Agora o jogo chama você de ' + r.nome + '.' : r.motivo);
+      if (r.ok) depoisDaAcao({ topo: false });
     },
     'adm-ajustar'() {
       const val = (id) => (doc.getElementById(id) || {}).value;
@@ -1900,7 +1926,7 @@ export function iniciarInterface(doc, dados) {
     },
     ressuscitar(d) {
       const p = resumoDaBase(ui.jogo, dados).morte.rip.ressuscitadores.find((x) => x.nome === d.nome);
-      if (!p || !window.confirm('Comprar ' + p.nome + ' para trazer ' + (ui.jogo.build.contractor || 'o contractor') + ' de volta?')) return;
+      if (!p || !window.confirm('Comprar ' + p.nome + ' para trazer ' + nomeDoContractor(ui.jogo, 'o contractor') + ' de volta?')) return;
       const r = comprarPessoaDoBanco(ui.jogo, dados, { nome: p.nome, obra: p.obra, tier: p.tier });
       ui.msgsBase = r.ok ? (r.mensagens && r.mensagens.length ? r.mensagens : [p.nome + (r.entrega && r.entrega.lugar ? ' foi solta por Yeet em ' + r.entrega.nomeDoLugar + '.' : ' chega no dia ' + (r.entrega ? r.entrega.chega : ui.jogo.dia) + '.')]) : ['Não deu para comprar.'];
       depoisDaAcao();

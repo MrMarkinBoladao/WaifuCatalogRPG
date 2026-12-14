@@ -3,6 +3,7 @@
 // `armazem` é o localStorage ou qualquer objeto com getItem/setItem/removeItem (os testes usam um Map).
 import { FORMATO_PARTIDA } from './regras.js';
 import { nomeDaPartida, lerPartida, ErroDaPartida } from './jogo.js';
+import { nomeLegivel, NOME_PADRAO_DO_CONTRACTOR } from './nome.js';
 
 const CHAVE_LISTA = 'wcrpg/partidas';
 const CHAVE_PARTIDA = 'wcrpg/partida/';
@@ -19,7 +20,16 @@ function lerJsonGuardado(armazem, chave, padrao) {
 
 export function listarPartidas(armazem) {
   const l = lerJsonGuardado(armazem, CHAVE_LISTA, []);
-  return Array.isArray(l) ? l.slice().sort((a, b) => String(b.atualizadaEm).localeCompare(String(a.atualizadaEm))) : [];
+  return Array.isArray(l) ? l.map(comNomeLegivel).sort((a, b) => String(b.atualizadaEm).localeCompare(String(a.atualizadaEm))) : [];
+}
+
+// Partidas gravadas antes da 0.53.0 podem ter na lista um nome que não se lê ("●●●●● — ...").
+// Até a partida ser aberta de novo (e gravar o nome de tela), a lista mostra "Contractor".
+function comNomeLegivel(p) {
+  const nome = String((p && p.nome) || '');
+  const i = nome.indexOf(' — ');
+  if (i < 0 || nomeLegivel(nome.slice(0, i))) return p;
+  return { ...p, nome: NOME_PADRAO_DO_CONTRACTOR + nome.slice(i) };
 }
 
 export function gravarPartida(armazem, jogo, agora = new Date()) {

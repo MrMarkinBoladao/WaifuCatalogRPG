@@ -1,6 +1,7 @@
 // O séquito: quem são os membros, com que atributos, poderes e bônus, a partir da build.
 // Os efeitos de cada opção vêm de dados/efeitos/opcoes.json; os poderes das tags, de
 // dados/efeitos/tags.json (docs/design.md#como-as-opções-viram-mecânica).
+import { nomeDoContractor, nomeDaBuild } from './nome.js';
 import { estadoDoPotencial, membrosBifurcados, BONUS_DO_POTENCIAL } from './perks.js';
 import { normalizarNome, recompensasDeMissoes } from '../vendor/builder/fonte/motor.js';
 import { acharNoBanco, chaveDaPessoa, resultadoDaBuild, localAtual } from './leitura.js';
@@ -50,7 +51,7 @@ export function pessoasDaBuild(build, dados) {
     // Substitute é sempre alguém do mundo de partida.
     if (origemId === 'origens/substitute' && !obraDoCorpo) obraDoCorpo = build.mundo;
   }
-  const nomeContractor = String(build.contractor || '').trim() || 'Contractor';
+  const nomeContractor = nomeDaBuild(build, null);
   out.push({
     chave: 'contractor',
     nome: nomeContractor,
@@ -251,6 +252,8 @@ export function membrosDaPartida(jogo, dados) {
   const aCaminho = new Set((jogo.entregas || []).filter((e) => e.tipo === 'pessoa').map((e) => e.chave));
   for (const chave of Object.keys(jogo.ausentes || {})) aCaminho.add(chave); // espíritos (Fatality Defense)
   const pessoas = pessoasDaBuild(jogo.build, dados).filter((p) => !aCaminho.has(p.chave));
+  // O nome de tela (Ajustes) vale para o contractor; as tags manuais seguem a build.
+  for (const p of pessoas) if (p.ehContractor) p.nome = nomeDoContractor(jogo);
   const efeitos = efeitosDaBuild(jogo, dados);
   const tagsDados = (dados.jogo && dados.jogo.tags && dados.jogo.tags.tags) || {};
   const posse = resultadoDaBuild(jogo, dados).posse || {};

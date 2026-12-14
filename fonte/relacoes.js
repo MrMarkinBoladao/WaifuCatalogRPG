@@ -5,6 +5,7 @@
 // só onde o jogador ligou e a pessoa é adulta em toda versão possível (idades.js), romance.
 // Quem não tem idade conhecida fica de fora: o jogo nunca supõe.
 // Laço entre duas companions: amizade e rivalidade.
+import { nomeDoContractor } from './nome.js';
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { resultadoDaBuild } from './leitura.js';
 import { membrosDaPartida } from './grupo.js';
@@ -194,7 +195,7 @@ export function reacaoAoCombate(jogo, dados, ms, resultado) {
   const lista = reacoes[traco || 'padrao'] || [];
   if (!lista.length) return [];
   const texto = lista[(jogo.dia + ms.length) % lista.length];
-  return [trocarMarcadores(texto, { companion: m.nome, contractor: jogo.build.contractor || 'o contractor' })];
+  return [trocarMarcadores(texto, { companion: m.nome, contractor: nomeDoContractor(jogo, 'o contractor') })];
 }
 
 // Treino junto: amizade.
@@ -215,7 +216,7 @@ export function depoisDaVenda(jogo, dados, vendida) {
     if (tem(dados, m, 'calculista')) golpe = Math.round(golpe / 2);
     mudarRelacao(jogo, dados, m, { confianca: -golpe, lealdade: -Math.ceil(golpe / 2) });
     if (l.amizade >= 40) anotarNaFicha(jogo, m.chave, 'Sentiu muito a venda de ' + vendida.nome + '.');
-    if (l.amizade >= 40) msgs.push(m.nome + ' não fala com ' + (jogo.build.contractor || 'o contractor') + ' pelo resto do dia: ' + vendida.nome + ' era amiga.');
+    if (l.amizade >= 40) msgs.push(m.nome + ' não fala com ' + nomeDoContractor(jogo, 'o contractor') + ' pelo resto do dia: ' + vendida.nome + ' era amiga.');
     else if (l.rivalidade > l.amizade && l.rivalidade >= 30) msgs.push(m.nome + ' não parece sentir falta de ' + vendida.nome + '.');
   }
   return msgs;
@@ -266,7 +267,7 @@ export function conversar(jogo, dados, chave) {
   let falas = [];
   if (arco) {
     mudarRelacao(jogo, dados, m, arco.relacao);
-    anotarNaFicha(jogo, chave, 'Abriu-se com ' + (jogo.build.contractor || 'o contractor') + ': ' + arco.titulo + '.');
+    anotarNaFicha(jogo, chave, 'Abriu-se com ' + nomeDoContractor(jogo, 'o contractor') + ': ' + arco.titulo + '.');
     falas = arco.falas;
   } else {
     const f = falaDeConversa(jogo, dados, m);
@@ -276,7 +277,7 @@ export function conversar(jogo, dados, chave) {
   anotarNaFicha(jogo, chave, 'Conversaram, ' + tom + '.');
   return {
     ok: true, nome: m.nome, relacao: r,
-    mensagens: [(jogo.build.contractor || 'O contractor') + ' e ' + m.nome + ' conversam um tempo, ' + tom + '.'],
+    mensagens: [nomeDoContractor(jogo, 'O contractor') + ' e ' + m.nome + ' conversam um tempo, ' + tom + '.'],
     falas,
     arco: arco ? { traco: arco.traco, etapa: arco.etapa, titulo: arco.titulo, relacao: arco.relacao } : null,
   };

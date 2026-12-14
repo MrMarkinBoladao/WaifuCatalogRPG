@@ -7,6 +7,7 @@
 // (jogo.sorte), sem consumir a sequência principal, para que uma fala a mais não mude o sorteio de
 // lutas e cenas. As últimas falas ficam em jogo.falasRecentes (para não repetir a mesma fala nem a
 // mesma voz), e o progresso dos arcos em jogo.arcos[chave da companion].
+import { nomeDoContractor } from './nome.js';
 import { membrosDaPartida } from './grupo.js';
 import { localAtual } from './leitura.js';
 import { lugarAtual, chaveDoMundo } from './mundo.js';
@@ -77,7 +78,7 @@ export function estadoDasFalas(jogo) {
 }
 
 function contractorDaFala(jogo) {
-  return String((jogo.build && jogo.build.contractor) || '').trim() || 'Contractor';
+  return nomeDoContractor(jogo);
 }
 
 // Membro completo (com vida e atributos) a partir do membro, de um objeto com chave ou da chave.
