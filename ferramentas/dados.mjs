@@ -35,6 +35,8 @@ function ajustarRamo(ramo, prefixo) {
   if (ramo.seguir && !ramo.seguir.includes('/')) ramo.seguir = prefixo + ramo.seguir;
   for (const ef of ramo.efeitos || []) {
     if (ef.combate) for (const k of ['vitoria', 'derrota', 'fuga', 'captura']) ajustarRamo(ef.combate[k], prefixo);
+    // Consequência com id local aponta para a situação do mesmo arquivo.
+    if (ef.consequencia && ef.consequencia.situacao && !ef.consequencia.situacao.includes('/')) ef.consequencia.situacao = prefixo + ef.consequencia.situacao;
   }
 }
 
@@ -74,6 +76,15 @@ export function carregarIdades(pasta = join(raiz, 'dados', 'idades')) {
   return arquivosJson(pasta).map((arq) => ({ ...lerJson(arq), arquivo: relative(raiz, arq).split(sep).join('/') }));
 }
 
+// Personalidades: dados/personalidades.json (traços, interesses, abordagens, reações) mais as
+// pessoas de dados/personalidades/*.json (uma lista `pessoas` por obra).
+export function carregarPersonalidades(d = join(raiz, 'dados')) {
+  const base = lerJson(join(d, 'personalidades.json'));
+  const pasta = join(d, 'personalidades');
+  if (existsSync(pasta)) for (const arq of arquivosJson(pasta)) base.pessoas = (base.pessoas || []).concat(lerJson(arq).pessoas || []);
+  return base;
+}
+
 export function carregarDadosDoJogo() {
   const d = join(raiz, 'dados');
   return {
@@ -91,7 +102,7 @@ export function carregarDadosDoJogo() {
     casa: lerJson(join(d, 'casa.json')),
     elementos: lerJson(join(d, 'elementos.json')),
     idades: carregarIdades(),
-    personalidades: lerJson(join(d, 'personalidades.json')),
+    personalidades: carregarPersonalidades(),
     missoes: carregarMissoes(),
     situacoes: carregarSituacoes(),
   };

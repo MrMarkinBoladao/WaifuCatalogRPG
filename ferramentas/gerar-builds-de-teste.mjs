@@ -1,7 +1,7 @@
 // Gera as builds de teste de um mundo por obra (testes/builds/<obra>.txt), usando o motor do
 // Builder, metade no texto completo e metade no texto curto. Rode de novo se o Builder mudar preços.
 // Uso: node ferramentas/gerar-builds-de-teste.mjs
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { carregarTudo, raiz } from './dados.mjs';
 import { estadoVazio, calcular } from '../vendor/builder/fonte/motor.js';
@@ -23,7 +23,15 @@ const builds = [
   { arq: 'konosuba', contractor: 'Kai', mundo: 'Konosuba', condicao: '', dr: 5, intensity: ['intensity/hardcore','intensity/50-50'], origem: { id: 'origens/drop-in' },
     compras: ['bindings/seal-of-approval','talents/soul-talent','lures/sticky-fingers'], comps: [['Wiz','KonoSuba',6],['Yunyun','KonoSuba',5]], formato: 'wcb' },
 ];
+// Builds dos mundos novos: uma especificação por arquivo em testes/builds/especificacoes/<id>.json,
+// no mesmo formato da lista acima ({ arq, contractor, mundo, condicao, dr, intensity, origem, compras, comps, formato }).
+const pastaDeEspecificacoes = join(raiz, 'testes', 'builds', 'especificacoes');
+if (existsSync(pastaDeEspecificacoes)) {
+  for (const f of readdirSync(pastaDeEspecificacoes).filter((x) => x.endsWith('.json')).sort()) builds.push(JSON.parse(readFileSync(join(pastaDeEspecificacoes, f), 'utf8')));
+}
+const soEstas = process.argv.slice(2);
 for (const b of builds) {
+  if (soEstas.length && !soEstas.includes(b.arq)) continue;
   const e = estadoVazio();
   Object.assign(e, { contractor: b.contractor, mundo: b.mundo, condicao: b.condicao, dr: b.dr, intensity: b.intensity, origem: b.origem });
   for (const c of b.compras) { if (!ids.has(c)) throw new Error(c); e.compras.push({ id: c }); }
