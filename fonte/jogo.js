@@ -60,6 +60,8 @@ import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, luga
 import { avaliarCondicao, pessoaCombina } from './condicoes.js';
 import { capituloAtual, comecarCapitulo, conferirCampanha, situacaoDoCapitulo, atalhoDoCapitulo, fimEscolhido, textoDoFim } from './campanha.js';
 import { paragrafos, variaveisDoTexto } from './textos.js';
+import { estadoDaMemoria, lembrarFato, conferirMemoriaNoDia, memoriaDaPartidaAntiga, resumoDaAventura, cronicaDaAventura, pessoasMarcantes, fatosLembrados } from './memoria.js';
+import { estadoDoDiretor, escolherPeloDiretor, ecoDoMundo, diretorNoDia, mudarTensao, fiosDaHistoria, categoriaDaSituacao } from './diretor.js';
 
 export class ErroDaPartida extends Error {}
 
@@ -156,6 +158,9 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
     conversas: {}, // chave -> dia da última conversa
     opcoes: { romance: false }, // romance opcional, desligado por padrão
     stronghold: {}, // Devotion, Layers e Gateways (stronghold.js)
+    memoria: {}, // fatos, pessoas, promessas e consequências (memoria.js)
+    diretor: {}, // ritmo das cenas e tensão (diretor.js)
+    conversa: [], // a linha do tempo da tela de Aventura (conversa.js)
   };
   estadoDoContrato(jogo);
   aplicarDinheiroManda(jogo, dados);
@@ -163,7 +168,10 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
   conferirVariacoes(jogo, dados);
   ridesDoComeco(jogo, dados);
   conferirIdades(jogo, dados, membrosDaPartida(jogo, dados)); // marca a versão de quem começa no séquito
+  estadoDaMemoria(jogo);
+  estadoDoDiretor(jogo);
   const ctx = contextoDoJogo(jogo, dados);
+  lembrarFato(jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'chegada', texto: (build.contractor || 'O contractor') + ' chegou a ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.', chave: 'chegada' });
   anotar(jogo, (build.contractor || 'O contractor') + ' começa a jornada em ' + ctx.local.mundo + (ctx.local.condicao ? ' (' + ctx.local.condicao + ')' : '') + ', em ' + ctx.lugar.nome + '.');
   atualizarOfertas(ctx, efeitosDoGrupo(jogo, dados).missao, { forcar: true });
   return jogo;
@@ -178,6 +186,8 @@ export function novaPartida(estado, dados, { semente = Date.now() >>> 0, agora =
 //   formato 5 → 6: salário (o primeiro cai no dia seguinte).
 //   formato 6 → 7: relações (dimensões, laços, romance desligado).
 //   formato 7 → 8: Stronghold (Devotion, Layers, Gateways).
+//   formato 8 → 9: memória de longo prazo e Diretor de Aventura (a memória começa com o que o
+//   diário conta: capturas e capítulos).
 export function migrarPartida(jogo) {
   const versao = jogo.versaoDoFormato || 1;
   if (versao >= VERSAO_DO_FORMATO) return jogo;
@@ -197,6 +207,12 @@ export function migrarPartida(jogo) {
   estadoDoSalario(jogo);
   estadoDasRelacoes(jogo);
   estadoDoStronghold(jogo);
+  if (versao < 9) {
+    estadoDaMemoria(jogo);
+    memoriaDaPartidaAntiga(jogo, localAtual(jogo.build));
+    estadoDoDiretor(jogo);
+    if (!Array.isArray(jogo.conversa)) jogo.conversa = [];
+  }
   jogo.versaoDoFormato = VERSAO_DO_FORMATO;
   return jogo;
 }
@@ -297,6 +313,8 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     if (jogo.encerrada) break;
   }
   jogo.periodo = 0;
+  diretorNoDia(jogo);
+  msgs.push(...consequenciasDaMemoria(jogo, dados));
   if (jogo.portal.aberto && jogo.portal.aberto.motivo === 'portal') {
     fecharPortal(jogo);
     msgs.push('O portal do Exit Stage Left se fechou.');
@@ -320,6 +338,21 @@ function passarDia(jogo, dados, { dias = 1, cura = 30 } = {}) {
     anotar(jogo, m);
   }
   return msgs;
+}
+
+// Promessas que venceram: quem recebeu a promessa perde afinidade com o grupo.
+function consequenciasDaMemoria(jogo, dados) {
+  const { mensagens, quebradas } = conferirMemoriaNoDia(jogo);
+  for (const p of quebradas) {
+    if (!p.pessoa) continue;
+    const rel = jogo.relacoes[p.pessoa.chave];
+    if (rel && !rel.capturada) {
+      rel.afinidade = Math.max(0, rel.afinidade - 10);
+      mensagens.push(p.pessoa.nome + ' esperava mais do grupo (afinidade -10).');
+    }
+  }
+  for (const m of mensagens) anotar(jogo, m);
+  return mensagens;
 }
 
 // O período passa; depois da noite, um dia novo (com o descanso natural). Devolve as mensagens.
@@ -398,6 +431,7 @@ export function descansar(jogo, dados) {
   if (jogo.cena) throw new ErroDaPartida('Termine a cena antes de descansar.');
   const extra = lugarAtual(jogo, dados).casa ? noiteEmCasa(jogo, dados) : { msgs: [] };
   const msgs = extra.msgs.concat(passarDia(jogo, dados, { cura: 100 }));
+  mudarTensao(jogo, -25);
   anotar(jogo, 'O grupo descansa em ' + lugarAtual(jogo, dados).nome + '.');
   return [jogo.rip || jogo.encerrada ? 'O séquito espera até a manhã seguinte.' : 'O grupo descansa até a manhã seguinte e acorda inteiro.'].concat(msgs);
 }
@@ -483,7 +517,7 @@ export function explorar(jogo, dados) {
   const encontro = sortearEncontro(jogo, g.contrato.encontros, ctx.lugar);
   if (encontro) return encontroComContractor(jogo, dados, ctx, encontro, avisos);
   const sitInvasao = invasao ? acharSituacao(dados, 'geral/ressonancia/invasao-dimensional') : null;
-  let cena = sitInvasao ? iniciarSituacao(ctx, sitInvasao) : sortearSituacao(ctx);
+  let cena = sitInvasao ? iniciarSituacao(ctx, sitInvasao) : escolherPeloDiretor(ctx);
   if (!cena) {
     const vars = variaveisDoTexto(ctx);
     cena = jogo.cena = {
@@ -500,6 +534,9 @@ export function explorar(jogo, dados) {
     avisos.push('Neste mundo, ' + cena.alvo.nome + ' existe como versão local (no cânone, é de ' + cena.alvo.obra + ').');
   }
   cena.avisos = avisos.concat(cena.avisos || []);
+  // O mundo comenta o que o grupo fez aqui antes (diretor.js).
+  const eco = cena.id ? ecoDoMundo(ctx) : null;
+  if (eco) cena.eco = eco;
   cena.gastaPeriodo = true;
   return cena;
 }
@@ -684,6 +721,14 @@ function terminarCombate(jogo, dados) {
     if (jogo.rip) estadoDoMembro(jogo, 'contractor').pv = 0;
   }
   // Quem capturou o alvo usa o ramo `captura`, se a situação tiver um; senão, o da vitória.
+  // Memória e ritmo: a luta mexe na tensão; derrota, quem caiu e o alvo vencido ficam lembrados.
+  mudarTensao(jogo, fim === 'vitoria' ? 10 : fim === 'derrota' ? 25 : 12);
+  const caidos = c.combatentes.filter((x) => x.lado === 'grupo' && x.chave && x.fora && !x.ehContractor);
+  if (!c.amistoso) {
+    if (fim === 'derrota') lembrarFato(jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'derrota', texto: 'O grupo perdeu a luta em "' + cena.titulo + '".', pessoas: cena.alvo ? [cena.alvo] : [] });
+    else if (fim === 'vitoria' && cena.alvo) lembrarFato(jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'vitoria', texto: 'O grupo venceu ' + cena.alvo.nome + ' em "' + cena.titulo + '".', pessoas: [cena.alvo] });
+    for (const x of caidos) lembrarFato(jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'ferimento', texto: x.nome + ' caiu na luta em "' + cena.titulo + '".', pessoas: [{ nome: x.nome, obra: x.obra || '', chave: x.chave }], chave: 'ferimento:' + x.chave });
+  }
   const capturouAlvo = cena.alvo && c.capturados.some((x) => x.ref && x.ref.chave === cena.alvo.chave);
   const ramos = cena.retorno || {};
   const ramo = (capturouAlvo && ramos.captura) || ramos[fim] || RAMOS_PADRAO[fim] || RAMOS_PADRAO.fuga;
@@ -699,6 +744,7 @@ function terminarCombate(jogo, dados) {
     fimDoCombate: fim,
     gastaPeriodo: jogo.rip || jogo.encerrada ? false : cena.gastaPeriodo,
     capitulo: cena.capitulo,
+    caidos: caidos.map((x) => x.chave),
   };
   const ctxFim = { ...contextoDoJogo(jogo, dados, cena.alvo), companion: cena.companion || null };
   aplicarRamo(ctxFim, ramo);
@@ -1567,6 +1613,10 @@ export function viajarPeloPortal(jogo, dados, indice) {
   const destino = viajar(jogo, indice);
   if (!destino) return null;
   anotar(jogo, 'Viagem para ' + destino.mundo + (destino.condicao ? ' (' + destino.condicao + ')' : '') + ', DR ' + destino.dr + '.');
+  {
+    const c = contextoDoJogo(jogo, dados);
+    lembrarFato(jogo, { local: c.local, lugar: c.lugar, tipo: 'chegada', texto: 'O grupo chegou a ' + destino.mundo + (destino.condicao ? ' (' + destino.condicao + ')' : '') + ', em ' + c.lugar.nome + '.', chave: 'chegada' });
+  }
   destino.mensagens = conferirVariacoes(jogo, dados);
   atualizarOfertas(contextoDoJogo(jogo, dados), efeitosDoGrupo(jogo, dados).missao, { forcar: true });
   return destino;

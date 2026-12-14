@@ -2,7 +2,9 @@
 // Rode antes de todo commit que mexe em dados/: npm run validar
 import { carregarTudo } from './dados.mjs';
 import { CHAVES_DE_CONDICAO, percorrerCondicao } from '../fonte/condicoes.js';
-import { TIPOS_DE_EFEITO, QUEM_DA_RELACAO } from '../fonte/situacoes.js';
+import { TIPOS_DE_EFEITO, QUEM_DA_RELACAO, QUEM_DA_MEMORIA } from '../fonte/situacoes.js';
+import { TIPOS_DE_FATO } from '../fonte/memoria.js';
+import { CATEGORIAS_DE_SITUACAO } from '../fonte/diretor.js';
 import { DIMENSOES } from '../fonte/regras.js';
 import { CHAVES_DO_PLACAR } from '../fonte/registro.js';
 import { TIPOS_DE_OBJETIVO } from '../fonte/missoes.js';
@@ -30,7 +32,7 @@ const TIPOS_DE_EFEITO_DE_OPCAO = ['atributo', 'teste', 'tierMinimo', 'captura', 
 const ALCANCES = ['contractor', 'sequito', 'companions', 'talento'];
 const ALVOS_DE_ACAO = ['inimigo', 'inimigos', 'aliado', 'aliados', 'proprio'];
 const MODOS_DE_VIAGEM = ['portal', 'voltar', 'escolher7', 'calibracao', 'calibracao2'];
-const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa', 'traco', 'relacao', 'interesse', 'aniversario'];
+const CHAVES_DE_PESSOA = ['nome', 'obra', 'tierMin', 'tierMax', 'tag', 'papel', 'ativo', 'min', 'max', 'emCasa', 'foraDeCasa', 'traco', 'relacao', 'interesse', 'aniversario', 'ferida'];
 const CHAVES_DE_DUPLA = ['outra', 'laco'];
 // Vocabulário das tags de lugar (docs/mundos.md#tags-de-lugar).
 export const TAGS_DE_LUGAR = ['cidade', 'povoado', 'mercado', 'taverna', 'lei', 'tecnologia', 'seguro', 'estrada', 'ermo', 'floresta', 'montanha', 'agua', 'ruinas', 'ceu-aberto', 'academia', 'treino', 'guilda', 'templo', 'sobrenatural', 'subterraneo', 'grimm', 'casa'];
@@ -138,6 +140,9 @@ export function validar(dados) {
       if (k === 'naBuild') for (const n of Array.isArray(v) ? v : [v]) if (typeof n !== 'string' || !acharNoBanco(dados, n)) erros.push(onde + ': naBuild pede o nome de alguém do banco ("' + n + '").');
       if (k === 'evento') for (const id of Array.isArray(v) ? v : [v]) if (!todosOsEventos.has(id)) erros.push(onde + ': evento desconhecido "' + id + '".');
       if (k === 'reputacao' && !todasAsFaccoes.has(v.faccao)) erros.push(onde + ': facção desconhecida "' + v.faccao + '".');
+      if (k === 'fato' && (!v || !TIPOS_DE_FATO[v.tipo])) erros.push(onde + ': condição fato precisa de um `tipo` conhecido (' + Object.keys(TIPOS_DE_FATO).join(', ') + ').');
+      if (k === 'memoriaDoAlvo') for (const kk of Object.keys(v || {})) if (!['conhecido', 'ajudas', 'ofensas', 'promessasQuebradas'].includes(kk)) erros.push(onde + ': memoriaDoAlvo não conhece "' + kk + '".');
+      if (k === 'promessa' && typeof v === 'object' && v.estado && !['aberta', 'cumprida', 'quebrada'].includes(v.estado)) erros.push(onde + ': promessa.estado é aberta, cumprida ou quebrada.');
       if (k === 'missaoAtiva' || k === 'missaoConcluida') for (const id of Array.isArray(v) ? v : [v]) if (!idsMissao.has(id)) erros.push(onde + ': missão desconhecida "' + id + '".');
     });
   }
@@ -166,6 +171,7 @@ export function validar(dados) {
   }
 
   const seguires = [];
+  const consequencias = [];
   function ramo(onde, r, temAlvo, sit) {
     if (!r) return;
     if (typeof r !== 'object' || Array.isArray(r)) return erros.push(onde + ': o ramo tem de ser um objeto { texto, efeitos, seguir }.');
@@ -199,6 +205,30 @@ export function validar(dados) {
         if ('romance' in mud && !(pedeRomance && quem === 'companion')) erros.push(onde + ': relacao romance só em cena cuja companion pede romance mínimo (companion.relacao.romance.min).');
         for (const [d, n] of Object.entries(mud)) if (!DIMENSOES.includes(d) || typeof n !== 'number') erros.push(onde + ': relacao "' + d + '" inválida (dimensões: amizade, confianca, respeito, lealdade, rivalidade, romance; valor numérico).');
       }
+      if (k === 'lembrar') {
+        const spec = typeof v === 'string' ? { texto: v } : v || {};
+        if (!spec.texto) erros.push(onde + ': lembrar precisa de texto.');
+        else textos(onde + ' (lembrar)', spec.texto, temAlvo);
+        if (spec.tipo && !TIPOS_DE_FATO[spec.tipo]) erros.push(onde + ': tipo de fato desconhecido "' + spec.tipo + '" (' + Object.keys(TIPOS_DE_FATO).join(', ') + ').');
+        if (spec.pessoa && typeof spec.pessoa === 'string' && !QUEM_DA_MEMORIA.includes(spec.pessoa)) erros.push(onde + ': lembrar.pessoa é ' + QUEM_DA_MEMORIA.join(', ') + ' ou { nome, obra }.');
+        if (spec.pessoa === 'alvo' && !temAlvo) erros.push(onde + ': lembrar.pessoa "alvo" numa situação sem alvo.');
+        if (spec.pessoa === 'companion' && !(sit && (sit.companion || sit.dupla))) erros.push(onde + ': lembrar.pessoa "companion" numa situação sem companion.');
+        if (spec.chave != null && !/^[a-z0-9:-]+$/.test(spec.chave)) erros.push(onde + ': chave do fato só com minúsculas, números, hífen e dois-pontos.');
+        if (spec.peso != null && ![1, 2, 3].includes(spec.peso)) erros.push(onde + ': peso do fato é 1, 2 ou 3.');
+      }
+      if (k === 'consequencia') {
+        if (!v || !v.situacao) erros.push(onde + ': consequencia precisa de `situacao`.');
+        else consequencias.push([onde, v.situacao]);
+        if (v && v.motivo) textos(onde + ' (motivo)', v.motivo, temAlvo);
+        if (v && v.dias != null && typeof v.dias === 'object' && (v.dias.min == null || v.dias.max == null)) erros.push(onde + ': consequencia.dias é número ou { min, max }.');
+        if (v && v.validade != null && !(v.validade >= 1)) erros.push(onde + ': consequencia.validade é um número de dias (1 ou mais).');
+      }
+      if (k === 'promessa') {
+        if (!v || !v.chave || !v.texto) erros.push(onde + ': promessa precisa de `chave` e `texto`.');
+        if (v && v.pessoa === 'alvo' && !temAlvo) erros.push(onde + ': promessa.pessoa "alvo" numa situação sem alvo.');
+        if (v && v.prazo != null && !(v.prazo >= 1)) erros.push(onde + ': promessa.prazo é um número de dias.');
+      }
+      if (k === 'cumprirPromessa' && typeof v !== 'string') erros.push(onde + ': cumprirPromessa é a chave da promessa.');
       if (k === 'descobrir' && typeof v !== 'string') erros.push(onde + ': descobrir é "qualquer" ou o id de um lugar escondido.');
       if (k === 'laco') {
         if (!(sit && sit.dupla)) erros.push(onde + ': laco só serve em situação com `dupla`.');
@@ -358,6 +388,8 @@ export function validar(dados) {
     if (idsSit.has(s.id)) erros.push(onde + ': id repetido.');
     idsSit.add(s.id);
     if (!s.titulo) erros.push(onde + ': sem título.');
+    if (s.categoria != null && !CATEGORIAS_DE_SITUACAO[s.categoria]) erros.push(onde + ': categoria desconhecida "' + s.categoria + '" (' + Object.keys(CATEGORIAS_DE_SITUACAO).join(', ') + ').');
+    if (s.raro != null && typeof s.raro !== 'boolean') erros.push(onde + ': raro é true ou false.');
     if (!s.texto) erros.push(onde + ': sem texto.');
     if (!Array.isArray(s.escolhas) || !s.escolhas.length) {
       erros.push(onde + ': sem escolhas.');
@@ -450,6 +482,11 @@ export function validar(dados) {
     });
   }
   for (const [onde, id] of seguires) if (!idsSit.has(id)) erros.push(onde + ': `seguir` aponta para uma situação que não existe: ' + id + '.');
+  for (const [onde, id] of consequencias) {
+    const alvoSit = situacoes.find((x) => x.id === id);
+    if (!alvoSit) erros.push(onde + ': `consequencia` aponta para uma situação que não existe: ' + id + '.');
+    else if (!alvoSit.encadeada) erros.push(onde + ': a situação da consequência (' + id + ') tem de ser `encadeada`, para só aparecer quando a consequência chegar.');
+  }
 
   // Cobertura: quanta coisa pode acontecer em cada lugar de cada mapa (sem contar condições).
   for (const m of mapas) {

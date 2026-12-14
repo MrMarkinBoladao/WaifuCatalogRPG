@@ -11,6 +11,7 @@ import { candidatosDoAlvo, alvoDoRegistro } from './inimigos.js';
 import { estaNaBuild, estaNoSequito } from './escrita.js';
 import { acharNoBanco } from './leitura.js';
 import { registrarEvento } from './missoes.js';
+import { lembrarFato } from './memoria.js';
 import { paragrafos, variaveisDoTexto } from './textos.js';
 
 // A campanha do mundo atual. Um mundo pode ter vários arcos, em ordem: o que está em andamento
@@ -132,6 +133,7 @@ export function conferirCampanha(ctx) {
     // Diversions: missões que pedem que a história do mundo ande.
     msgs.push(...mensagensDeEventos(ctx, registrarEvento(ctx.jogo, { tipo: 'capitulo', local: ctx.local.mundo })));
     anotar(ctx.jogo, c.campanha.titulo + ' — capítulo concluído: ' + c.capitulo.titulo + '.');
+    lembrarFato(ctx.jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'capitulo', texto: c.campanha.titulo + ': ' + c.capitulo.titulo + ' (capítulo ' + (c.indice + 1) + ' de ' + c.total + ').', chave: 'capitulo:' + c.campanha.id + ':' + (c.indice + 1), unico: true });
     const prox = capituloAtual(ctx);
     const vars = variaveisDoTexto(ctx);
     if (prox && prox.capitulo) {
@@ -143,6 +145,7 @@ export function conferirCampanha(ctx) {
       if (fim && fim.titulo) msgs.push('Final: ' + fim.titulo + '.');
       msgs.push(...paragrafos(textoDoFim(c.campanha, c.estado), vars, ctx));
       anotar(ctx.jogo, c.campanha.titulo + ': fim' + (fim && fim.titulo ? ' (' + fim.titulo + ')' : '') + '.');
+      lembrarFato(ctx.jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'final', texto: 'A história de ' + c.campanha.titulo + ' chegou ao fim' + (fim && fim.titulo ? ': ' + fim.titulo : '') + '.', chave: 'final:' + c.campanha.id, unico: true });
     }
   }
   return msgs;
