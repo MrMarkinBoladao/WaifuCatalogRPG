@@ -213,6 +213,7 @@ export function iniciarInterface(doc, dados) {
   function desenharTopo(p) {
     if (!ui.jogo) {
       el.topo.innerHTML = '<div class="topo-texto"><div class="topo-linha"><span class="marca">Waifu Catalog <b>RPG</b></span><span class="apagado">v' + esc(VERSAO_JOGO) + '</span></div></div>';
+      medirTopo();
       return;
     }
     const b = resumoDaBase(ui.jogo, dados);
@@ -220,6 +221,14 @@ export function iniciarInterface(doc, dados) {
       '<div class="topo-texto"><div class="topo-linha"><span class="marca">' + esc(b.contractor) + '</span><span class="creditos">' + b.creditos + ' créditos' + (b.img ? ' · ' + b.img + ' IMG' : '') + (ui.jogo.homebrew && ui.jogo.homebrew.desde != null ? ' · homebrew' : '') + '</span></div>' +
       '<div class="topo-sub"><span class="mundo">' + esc(b.local.mundo) + '</span><span>' + esc(b.lugar.nome) + '</span><span>Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '</span></div></div>' +
       '<button class="botao-painel pequeno" data-acao="painel" aria-label="Abrir o painel da aventura">Painel' + (p && p.fios.some((f) => f.urgente) ? ' •' : '') + '</button>';
+    medirTopo();
+  }
+
+  // O trilho e o painel grudam logo abaixo do topo. O topo muda de altura (duas linhas, quebra no celular),
+  // então a medida vem da página e não de um número fixo no CSS; sem isso o painel fica com o começo escondido.
+  function medirTopo() {
+    const h = el.topo.offsetHeight;
+    if (h > 0) doc.documentElement.style.setProperty('--topo-h', h + 'px');
   }
 
   function desenharAbas() {
@@ -2140,6 +2149,8 @@ export function iniciarInterface(doc, dados) {
       }
     }, 250);
   });
+
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(medirTopo).observe(el.topo);
 
   // Abre direto a última partida, se houver.
   const ultima = ultimaPartida(armazem);

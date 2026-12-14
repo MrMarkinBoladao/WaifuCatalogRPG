@@ -3,6 +3,7 @@
 // página num navegador de verdade (layout, celular), só pega erros de lógica da tela.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { dados as base, textoDaBuild } from './ajuda.mjs';
 import { iniciarInterface } from '../fonte/interface.js';
 
@@ -245,4 +246,15 @@ test('luta pela tela: agir e escolher alvo até o fim, com a luta na conversa', 
   }
   assert.ok(lutou, 'houve uma luta');
   assert.ok(ui.jogo.conversa.some((e) => e.tipo === 'luta'), 'a luta entrou na conversa');
+});
+
+test('estilo: o botão principal mantém fundo claro dentro de grupos de botões (Continuar legível)', () => {
+  const css = readFileSync(new URL('../fonte/estilo.css', import.meta.url), 'utf8');
+  assert.match(css, /#app button\.principal\s*\{[^}]*background:[^}]*color:\s*#160f14/);
+  // Nenhum outro seletor com id pinta o fundo de botões e passaria por cima do principal.
+  for (const m of css.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
+    const sel = m[1].trim();
+    if (!/background/.test(m[2]) || sel.includes('principal')) continue;
+    for (const parte of sel.split(',')) if (/#\w/.test(parte) && /button/.test(parte)) assert.ok(/#abas|#folha/.test(parte), 'seletor com id pinta botão: ' + parte);
+  }
 });
