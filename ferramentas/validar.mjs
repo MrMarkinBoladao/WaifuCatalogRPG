@@ -302,6 +302,12 @@ export function validar(dados) {
     if (m.lugares.filter((l) => l.inicio).length > 1) erros.push(onde + ': mais de um lugar com `inicio`.');
     if (m.moeda && (typeof m.moeda.formato !== 'string' || !m.moeda.formato.includes('{v}') || !(m.moeda.porDolar > 0))) erros.push(onde + ': `moeda` precisa de `formato` com {v} e `porDolar` maior que zero.');
     if (!m.generico && !m.moeda) avisos.push(onde + ': mapa sem `moeda` (o salário aparece em dólares).');
+    // Identidade visual do mundo na tela (docs/mundos.md#tema).
+    if (m.tema) {
+      for (const k of Object.keys(m.tema)) if (!['destaque', 'segunda', 'clima'].includes(k)) erros.push(onde + ': tema só tem destaque, segunda e clima.');
+      for (const k of ['destaque', 'segunda']) if (m.tema[k] != null && !/^#[0-9a-fA-F]{6}$/.test(m.tema[k])) erros.push(onde + ': tema.' + k + ' é uma cor #rrggbb.');
+      if (m.tema.clima != null && typeof m.tema.clima !== 'string') erros.push(onde + ': tema.clima é uma frase curta.');
+    }
     for (const [id, def] of Object.entries(m.inimigos || {})) {
       if (!genericos[id]) erros.push(onde + ': inimigo local "' + id + '" não existe em inimigos.json.');
       if (def.tags) sigla(onde + ' › inimigos › ' + id, def.tags);
