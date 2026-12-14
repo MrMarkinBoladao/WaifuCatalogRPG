@@ -20,6 +20,33 @@ O arquivo de situações da mesma obra tem o mesmo nome: `dados/situacoes/obras/
 - `obra`: o nome do mundo na lista oficial (ou da obra no banco). O mapa vale para todas as condições desse mundo, a menos que traga `condicao` (para eras diferentes, como "Boruto" ou "Post-Fall of Beacon", crie outro arquivo com `condicao`).
 - `foraDaLista` (opcional): para obra que **não** está na lista oficial de mundos (Nekopara): `{ "dr": 2, "condicao": "", "fonte": "…" }`. O DR vem da tabela não oficial (`tiers-e-dr-nao-oficiais.md` na referência), com a fonte dita. O mundo entra no sorteio do portal como os da lista (`mundosForaDaLista`, em `fonte/viagem.js`) e pode ser o mundo inicial da build (o Builder aceita qualquer nome com DR). O validador recusa `foraDaLista` em obra que está na lista.
 
+## Mundos com mapa
+
+28 mundos têm mapa, facções e campanha próprios; o resto usa o genérico. Os 18 da etapa 43 (v0.50.0) seguem o mesmo molde: 7 ou 8 lugares (um escondido), facções e antagonistas, uma campanha de 6 capítulos, missões e situações próprias. Tudo vem do banco: personagem ou DR que o banco não tem fica de fora, e a limitação está dita abaixo.
+
+| Mundo (condição) | Limitações |
+|---|---|
+| One Piece (Four Seas) | Paradise e New World usam o mapa genérico. |
+| Bleach (Standard) | Hueco Mundo usa o genérico; elenco até a Soul Society; o Hollow do começo fica sem nome. |
+| Kimetsu no Yaiba (Taishou-era Japan) | Tamayo não está no banco; elenco até o Trem Infinito; a moeda é o sen. |
+| Chainsaw Man (Earth) | Parte 2 fora; Hell usa o genérico. |
+| Frieren (present day) | Demon King Wars usa o genérico; Lange fora. |
+| Genshin Impact (Mondstadt) | Só Mondstadt. |
+| Honkai: Star Rail (Belobog) | Welt, Oleg e Natalia não estão no banco. |
+| Re:Zero | Elenco até o arco 3. |
+| Overlord (Canon Start) | Nigun, Lizzie e os goblins sem nome; Ainz só no texto. |
+| Sword Art Online (Aincrad) | As outras condições usam o genérico; Diabel e Kibaou sem nome. |
+| Pokémon (canon storyline) | Só Kanto; Jessie, Erika e Pikachu, entre outros, não estão no banco. |
+| Fullmetal Alchemist | Rose só existe na versão de 2003. |
+| Black Clover | Secre fora. |
+| Danganronpa (Fall of Hope's Peak) | Jin e Juzo não estão no banco. |
+| League of Legends | Só Piltover e Zaun. |
+| The Witcher (Games continuity) | Uma rota de final depende da reputação com Skellige. |
+| Danmachi (Canon Era) | Sem Falna. |
+| Evangelion (main series) | O grupo nunca pilota EVA; Toji e SEELE não estão no banco. |
+
+Os dez anteriores (Fairy Tail, Touhou, Dragonball, My Hero Academia, High School DxD, RWBY, Naruto, KonoSuba, Nekopara e The Walking Dead) estão no roteiro de [`design.md`](design.md#roteiro).
+
 ---
 
 ## Moeda

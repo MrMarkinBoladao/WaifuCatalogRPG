@@ -134,6 +134,9 @@ Cada efeito é um objeto de **uma chave**. Números aceitam [expressões](#expre
 | `descobrir` | `{ "descobrir": "qualquer" }` ou o id | Revela um lugar escondido do mapa (`escondido: true`, [`mundos.md`](mundos.md)): o primeiro que falta, ou o do id. |
 | `laco` | `{ "laco": { "amizade": 5, "rivalidade": -3 } }` | Só com `dupla`: muda o laço entre `{companion}` e `{companion2}`. |
 | `concluirCapitulo` | `{ "concluirCapitulo": true }` | Só nas cenas de atalho da campanha (`geral/campanha/…`): cumpre o `concluido` do capítulo cuja pessoa já está na build ([`mundos.md`](mundos.md#campanha)). |
+| `lembrar` | `{ "lembrar": { "tipo": "ajuda", "texto": "…", "pessoa": "alvo", "chave": "x", "eco": "…" } }` | Um fato para a memória de longo prazo; `eco` é o que o narrador diz quando o grupo volta ao lugar ([`memoria.md`](memoria.md#efeitos-novos)). |
+| `consequencia` | `{ "consequencia": { "situacao": "obras/x/volta", "dias": { "min": 2, "max": 4 }, "motivo": "…" } }` | Marca uma situação `encadeada` para voltar dias depois, com o mesmo alvo ([`memoria.md`](memoria.md#efeitos-novos)). |
+| `promessa`, `cumprirPromessa` | `{ "promessa": { "chave": "x", "texto": "…", "prazo": 5, "pessoa": "alvo" } }` | Promessa com prazo; vencida, vira abandono e a pessoa perde afinidade ([`memoria.md`](memoria.md#efeitos-novos)). |
 
 ### Valores de referência (por situação, num mundo de DR 5)
 
@@ -232,11 +235,18 @@ Várias chaves no mesmo objeto valem todas juntas. Lista de valores numa chave c
 | `lugarEscondido` | `true` | O mapa do mundo atual ainda tem lugar escondido por descobrir. |
 | `estatistica` | `{ "vitorias": { "min": 5 } }` | Contadores da partida (lutas, vitorias, derrotas, capturas, situacoes) nessas faixas. |
 | `campanhaEmAberto` | `true` | A campanha do mundo tem capítulo por fazer. |
+| `lembra` | `"incendio-do-mercado"` ou `{ "chave": "x", "qualquerMundo": true, "min": 2 }` | A memória tem um fato com essa chave ([`memoria.md`](memoria.md#condições-novas)). |
+| `promessa` | `"x"` ou `{ "chave": "x", "estado": "quebrada" }` | Uma promessa nesse estado (aberta por padrão). |
+| `fato` | `{ "tipo": "resgate", "dias": 10 }` | Há fatos desse tipo no mundo atual (nos últimos `dias`). |
+| `tensao` | `{ "min": 60 }` | A tensão do Diretor de Aventura (0 a 100). |
+| `memoriaDoAlvo` | `{ "ofensas": { "min": 1 } }` | Só em escolha e texto: a ficha do alvo da cena (ajudas, ofensas, promessas). |
 | `alvo` | `{ "tierMin": 7, "tag": "ps" }` ou `true` | Só em escolha: o alvo da cena combina. |
 | `afinidade` | `{ "min": 60 }` | Só em escolha: afinidade com o alvo. |
 | `todas`, `alguma`, `nao` | `{ "nao": { "tem": "outros-perks/paper-trail" } }` | Combinações. |
 
 Siglas de tag: `st` Body, `hr` Wild, `hz` Environmental, `mt` Creature, `cl` Stress, `ml` Addiction, `ps` Mind, `bj` Possession, `dr` Drain, `id` Fatality, `pl` Polymorph, `ur` Wyldscape, `cr` Corruption, `sc` Information, `di` Trace, `fm` Destiny, `tm` Paradox, `dg` Dragon, `lu` Lunarian, `mc` Machina, `th` Theos.
+
+Situação também aceita `categoria` (o tipo de cena, para o ritmo do Diretor de Aventura) e `raro: true` (aparece muito menos); veja [`memoria.md`](memoria.md#campos-novos-da-situação). O que o séquito diz em volta da cena vem de [`dialogos.md`](dialogos.md), sem precisar escrever na situação.
 
 ## Marcadores
 
