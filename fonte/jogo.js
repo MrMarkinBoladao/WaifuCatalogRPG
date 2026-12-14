@@ -1,5 +1,6 @@
 // A partida: criar a partir da build, as ações da base, a loja, o combate das situações,
 // a viagem e a exportação. Puro: sem DOM. A interface (interface.js) só chama estas funções.
+import { humorDaCompanion } from './dialogos.js';
 import { vozesDaAbertura, vozDoResultado, vozesDaLuta, vozesDoFimDaLuta } from './narrativa.js';
 import { normalizarNome, calcular, precoDoTier, normalizarTier, ehTierImaginario, trocaDeImg } from '../vendor/builder/fonte/motor.js';
 import { importarEConferir, exportarTexto } from '../vendor/builder/fonte/texto.js';
@@ -55,7 +56,7 @@ import {
 import { LUGAR_DA_CASA, lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa, melhoriasDaCasa, registrarMelhoria, efeitoDaNoiteEmCasa, aplicarLeisDaCasa, multaDaCasa, treinoAceleradoEmCasa, leisDaCasa, LEIS_DA_CASA } from './casa.js';
 import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
-  mensagensDeEventos, variaveisDeExpressao, aplicarEfeito, infoDoTeste,
+  mensagensDeEventos, variaveisDeExpressao, aplicarEfeito, infoDoTeste, escolhasDaCena,
 } from './situacoes.js';
 import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, lugarInicial, quemEstaAqui, lugarDescoberto, escondidosPorDescobrir, descobrirLugar } from './mundo.js';
 import { avaliarCondicao, pessoaCombina } from './condicoes.js';
@@ -1837,4 +1838,104 @@ export function improvisar(jogo, dados, { modelo: id, companion = null } = {}) {
   cena.vozes = vozDoResultado(jogo, dados, cena, ctx0);
   anotar(jogo, modelo.nome + ' (' + t.nome + ', ' + (sucesso ? 'sucesso' : 'falha') + ')');
   return cena;
+}
+
+// ---------------------------------------------------------------------------
+// Para a tela: o painel da aventura, o mapa, a crônica e o contexto do interpretador de texto livre.
+
+const NOME_DO_HUMOR = { ferida: 'ferida', distante: 'distante', proxima: 'próxima', neutra: 'tranquila' };
+
+export function painelDaAventura(jogo, dados) {
+  const ctx = contextoDoJogo(jogo, dados);
+  const h = resumoDaHistoria(jogo, dados);
+  const tema = ctx.mapa.tema || null;
+  return {
+    mundo: ctx.local.mundo,
+    condicao: ctx.local.condicao || '',
+    dr: ctx.local.dr,
+    clima: tema && tema.clima ? tema.clima : '',
+    tema,
+    lugar: { id: ctx.lugar.id, nome: ctx.lugar.nome, tags: ctx.lugar.tags || [] },
+    dia: jogo.dia,
+    periodo: ctx.periodo,
+    historia: h && !h.concluida ? { titulo: h.titulo, capitulo: h.capitulo, numero: h.numero, total: h.total, podeSeguir: h.podeSeguir } : h ? { titulo: h.titulo, concluida: true, final: h.final } : null,
+    fios: fiosDaHistoria(jogo, ctx),
+    grupo: ctx.membros.filter((m) => m.ativo).map((m) => ({
+      chave: m.chave,
+      nome: m.nome,
+      ehContractor: !!m.ehContractor,
+      pv: m.pv,
+      pvMax: m.atributos.pvMax,
+      nivel: m.nivel,
+      humor: m.ehContractor ? null : NOME_DO_HUMOR[humorDaCompanion(jogo, dados, m)] || null,
+    })),
+    porPerto: quemEstaAqui(ctx.mapa, ctx.lugar.id, ctx.periodo).filter((n) => !estaNaBuild(jogo, n, ctx.mapa.obra || '')),
+    eventos: eventosHoje(ctx.mapa, jogo.dia, ctx).map((e) => e.nome),
+    tensao: estadoDoDiretor(jogo).tensao,
+    missoes: jogo.missoes.filter((m) => m.situacao === 'andamento').map((m) => ({ id: m.id, titulo: m.titulo, prazo: m.prazo })),
+  };
+}
+
+export function mapaDaPartida(jogo, dados) {
+  const ctx = contextoDoJogo(jogo, dados);
+  const h = resumoDaHistoria(jogo, dados);
+  const daHistoria = new Set(h && !h.concluida ? h.lugares.map((l) => l.id) : []);
+  const eventos = eventosHoje(ctx.mapa, jogo.dia, ctx);
+  const casa = lugarDaCasa(jogo, dados);
+  const visiveis = ctx.mapa.lugares.filter((l) => (!l.quando || avaliarCondicao(l.quando, ctx)) && lugarDescoberto(jogo, ctx.local, l)).concat(casa ? [casa] : []);
+  const lugares = visiveis.map((l) => ({
+    id: l.id,
+    nome: l.nome,
+    descricao: l.descricao || '',
+    tags: l.tags || [],
+    aqui: l.id === ctx.lugar.id,
+    historia: daHistoria.has(l.id),
+    escondido: !!l.escondido,
+    casa: !!l.casa,
+    gente: quemEstaAqui(ctx.mapa, l.id, ctx.periodo).filter((n) => !estaNaBuild(jogo, n, ctx.mapa.obra || '')).slice(0, 4),
+    eventos: eventos.filter((e) => nomeDoLugarDoEvento(ctx.mapa, e) === l.nome).map((e) => e.nome),
+    lembrancas: fatosLembrados(jogo, { mundo: chaveDoMundo(ctx.local), limite: 200 }).filter((f) => f.lugar === l.id && f.peso >= 2).length,
+  }));
+  return { mundo: ctx.local.mundo, generico: !!ctx.mapa.generico, porDescobrir: escondidosPorDescobrir(jogo, ctx.local, ctx.mapa).length || 0, lugares, tema: ctx.mapa.tema || null };
+}
+
+export function cronicaDaPartida(jogo, dados) {
+  const ctx = contextoDoJogo(jogo, dados);
+  const contractor = ctx.membros.find((m) => m.ehContractor);
+  return {
+    resumo: resumoDaAventura(jogo, { contractor: contractor ? contractor.nome : 'O contractor', mundoAtual: ctx.local.mundo }),
+    cronica: cronicaDaAventura(jogo),
+    marcantes: pessoasMarcantes(jogo),
+  };
+}
+
+// O contexto que o interpretador de texto livre (interpretador.js) recebe: só nomes, ids e números
+// do que está na tela agora. Nada da build vai junto.
+export function contextoParaInterpretar(jogo, dados, { combate = null } = {}) {
+  const ctx = contextoDoJogo(jogo, dados);
+  const c = jogo.cena;
+  const tela = !c ? 'base' : c.tipo === 'combate' ? 'combate' : 'cena';
+  const h = !c ? resumoDaHistoria(jogo, dados) : null;
+  const visiveis = ctx.mapa.lugares.filter((l) => (!l.quando || avaliarCondicao(l.quando, ctx)) && lugarDescoberto(jogo, ctx.local, l));
+  const out = {
+    tela,
+    lugarAtual: ctx.lugar.id,
+    lugares: visiveis.map((l) => ({ id: l.id, nome: l.nome, tags: l.tags || [] })),
+    sequito: ctx.membros.filter((m) => !m.ehContractor).map((m) => ({ chave: m.chave, nome: m.nome, ativo: !!m.ativo, tags: m.tags || [] })),
+    pessoasAqui: quemEstaAqui(ctx.mapa, ctx.lugar.id, ctx.periodo),
+    escolhas: [],
+    acoesDeCombate: [],
+    alvosDeCombate: [],
+    podeSeguirHistoria: !!(h && h.podeSeguir),
+    missoes: jogo.missoes.filter((m) => m.situacao === 'andamento').map((m) => ({ id: m.id, titulo: m.titulo })),
+    contractor: (ctx.membros.find((m) => m.ehContractor) || {}).nome || '',
+  };
+  if (tela === 'cena' && c.fase === 'escolha') {
+    out.escolhas = escolhasDaCena(ctx).map((e) => ({ indice: e.indice, texto: e.texto, teste: e.teste ? { tipo: e.teste.tipo, nome: e.teste.nome, chance: e.teste.chance } : undefined }));
+  }
+  if (tela === 'combate' && combate) {
+    out.acoesDeCombate = combate.acoes.map((a) => ({ id: a.id, nome: a.nome }));
+    out.alvosDeCombate = c.combate.combatentes.filter((x) => x.lado === 'inimigos' && !x.fora && !x.capturado).map((x) => ({ indice: x.id, nome: x.nome, pv: x.pv }));
+  }
+  return out;
 }

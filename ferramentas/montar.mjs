@@ -57,7 +57,7 @@ export const MODULOS = [
   'fonte/interface.js',
 ];
 
-export const EXEMPLOS = ['alvin', 'argento-vampir', 'rwby', 'naruto', 'dragonball', 'my-hero-academia', 'high-school-dxd', 'konosuba'];
+export const EXEMPLOS = ['alvin', 'argento-vampir', 'one-piece', 'frieren', 'kimetsu-no-yaiba', 'pokemon', 'the-witcher', 'rwby', 'naruto', 'dragonball', 'my-hero-academia', 'high-school-dxd', 'konosuba'];
 
 export function limparModulo(src) {
   return src

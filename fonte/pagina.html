@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0f0d14">
 <title>Waifu Catalog RPG</title>
 <style>/*ESTILO*/</style>
 </head>
 <body>
 <div id="app">
   <header id="topo"></header>
-  <main id="tela"><p class="carregando">Carregando…</p></main>
-  <nav id="abas" hidden></nav>
+  <div id="corpo">
+    <nav id="abas" aria-label="Seções" hidden></nav>
+    <main id="tela"><p class="carregando">Carregando…</p></main>
+    <aside id="painel" aria-label="Painel da aventura" hidden></aside>
+  </div>
+  <div id="veu"></div>
+  <div id="folha" role="dialog" aria-label="Mais seções" hidden></div>
 </div>
 <div id="aviso" role="status" aria-live="polite" hidden></div>
 <script>window.DADOS = /*DADOS*/;</script>

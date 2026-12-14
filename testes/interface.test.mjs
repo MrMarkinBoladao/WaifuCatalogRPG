@@ -1,0 +1,248 @@
+// A interface com um DOM de mentira: desenha cada aba, toca os botões que aparecem e usa a caixa de
+// texto livre, conferindo que nada quebra e que a conversa da aventura anda. Não substitui olhar a
+// página num navegador de verdade (layout, celular), só pega erros de lógica da tela.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { dados as base, textoDaBuild } from './ajuda.mjs';
+import { iniciarInterface } from '../fonte/interface.js';
+
+// Como no montar: a página traz as builds de exemplo.
+const dados = { ...base, exemplos: ['one-piece'].map((id) => ({ id, texto: textoDaBuild(id) })) };
+
+function elementoFalso(id = '') {
+  const classes = new Set();
+  const ouvintes = {};
+  return {
+    id,
+    innerHTML: '',
+    textContent: '',
+    hidden: false,
+    value: '',
+    dataset: {},
+    style: { setProperty() {}, removeProperty() {} },
+    scrollTop: 0,
+    scrollHeight: 0,
+    classList: {
+      add: (c) => classes.add(c),
+      remove: (c) => classes.delete(c),
+      toggle: (c) => (classes.has(c) ? classes.delete(c) : classes.add(c)),
+      contains: (c) => classes.has(c),
+    },
+    ouvintes,
+    addEventListener(tipo, f) {
+      (ouvintes[tipo] = ouvintes[tipo] || []).push(f);
+    },
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    scrollIntoView() {},
+    appendChild() {},
+    remove() {},
+    focus() {},
+    setSelectionRange() {},
+    select() {},
+  };
+}
+
+function montarPaginaFalsa() {
+  const fixos = Object.fromEntries(['app', 'topo', 'tela', 'abas', 'aviso', 'painel', 'folha', 'veu'].map((id) => [id, elementoFalso(id)]));
+  const avulsos = {};
+  const doc = {
+    documentElement: elementoFalso('html'),
+    createElement: () => elementoFalso(),
+    getElementById(id) {
+      if (fixos[id]) return fixos[id];
+      // Elementos de dentro da tela só existem se o HTML desenhado tem esse id.
+      if (!fixos.tela.innerHTML.includes('id="' + id + '"')) return null;
+      return (avulsos[id] = avulsos[id] || elementoFalso(id));
+    },
+  };
+  const guardado = new Map();
+  globalThis.window = {
+    localStorage: { getItem: (k) => (guardado.has(k) ? guardado.get(k) : null), setItem: (k, v) => guardado.set(k, String(v)), removeItem: (k) => guardado.delete(k) },
+    scrollTo() {},
+    scrollBy() {},
+    matchMedia: () => ({ matches: false }),
+    confirm: () => true,
+  };
+  return { doc, el: fixos, avulsos, guardado };
+}
+
+// Botões da tela desenhada: data-acao e os outros data-*.
+function botoes(html) {
+  const out = [];
+  for (const m of html.matchAll(/<(?:button|g)\b([^>]*)>/g)) {
+    const attrs = m[1];
+    if (/\sdisabled\b/.test(attrs)) continue;
+    const dataset = {};
+    for (const a of attrs.matchAll(/data-([a-z-]+)="([^"]*)"/g)) dataset[a[1].replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = a[2].replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+    if (dataset.acao || dataset.aba) out.push(dataset);
+  }
+  return out;
+}
+
+async function tocar(el, dataset) {
+  const alvo = { disabled: false, dataset };
+  const ev = { target: { closest: (sel) => (sel === '[data-acao]' ? (dataset.acao ? alvo : null) : sel === '[data-aba]' ? (dataset.aba ? alvo : null) : null) } };
+  for (const f of el.app.ouvintes.click) await f(ev);
+}
+
+function escrever(pagina, texto) {
+  pagina.doc.getElementById('livre-texto').value = texto;
+  for (const f of pagina.el.tela.ouvintes.submit) f({ target: { id: 'livre' }, preventDefault() {} });
+}
+
+async function comecarPartida() {
+  const pagina = montarPaginaFalsa();
+  const ui = iniciarInterface(pagina.doc, dados);
+  assert.match(pagina.el.tela.innerHTML, /Jogue a sua build/);
+  const exemplo = botoes(pagina.el.tela.innerHTML).find((b) => b.acao === 'exemplo');
+  await tocar(pagina.el, exemplo);
+  await tocar(pagina.el, { acao: 'comecar' });
+  assert.ok(ui.jogo, 'a partida começou');
+  return { pagina, ui };
+}
+
+test('a página inicial mostra os mundos com campanha e as builds de exemplo', () => {
+  const pagina = montarPaginaFalsa();
+  iniciarInterface(pagina.doc, dados);
+  assert.match(pagina.el.tela.innerHTML, /mundos-vitrine/);
+  assert.match(pagina.el.tela.innerHTML, /One Piece/);
+  assert.ok(botoes(pagina.el.tela.innerHTML).some((b) => b.acao === 'exemplo'));
+});
+
+test('todas as abas desenham sem erro e sem cartão vazio', async () => {
+  const { pagina } = await comecarPartida();
+  for (const aba of ['aventura', 'mapa', 'sequito', 'missoes', 'diario', 'loja', 'enciclopedia', 'config']) {
+    await tocar(pagina.el, { aba });
+    const h = pagina.el.tela.innerHTML;
+    assert.ok(h.length > 200, aba + ' desenhou');
+    assert.doesNotMatch(h, /<div class="cartao[^"]*"><\/div>/, aba + ' sem cartão vazio');
+    assert.doesNotMatch(h, /undefined|NaN|\[object Object\]/, aba + ' sem valor quebrado');
+  }
+  assert.match(pagina.el.painel.innerHTML, /Fios soltos/);
+  assert.match(pagina.el.abas.innerHTML, /data-acao="folha"/);
+});
+
+test('jogar pela tela: a conversa registra cenas, escolhas e falas, e grava', async () => {
+  const { pagina, ui } = await comecarPartida();
+  let passos = 0;
+  for (let i = 0; i < 80 && passos < 60; i++) {
+    const bs = botoes(pagina.el.tela.innerHTML);
+    const pref = ['escolher', 'continuar', 'automatico', 'explorar', 'seguir'];
+    const b = pref.map((a) => bs.filter((x) => x.acao === a)).find((l) => l.length);
+    if (!b) break;
+    await tocar(pagina.el, b[i % b.length]);
+    passos++;
+  }
+  const conv = ui.jogo.conversa;
+  assert.ok(conv.length >= 5, 'a conversa cresceu: ' + conv.length);
+  assert.ok(conv.some((e) => e.tipo === 'cena'));
+  assert.ok(conv.some((e) => e.tipo === 'resultado'));
+  assert.match(pagina.el.tela.innerHTML, /class="feed"/);
+  assert.doesNotMatch(pagina.el.tela.innerHTML, /undefined|NaN|\[object Object\]/);
+  // A conversa vai junto na partida gravada.
+  const gravada = [...pagina.guardado.entries()].find(([k]) => k.includes(ui.jogo.id));
+  assert.ok(gravada && gravada[1].includes('"conversa"'));
+});
+
+test('texto livre: ação clara roda direto, ambígua mostra as leituras, e nada é feito sem confirmar', async () => {
+  const { pagina, ui } = await comecarPartida();
+  if (ui.jogo.cena) await tocar(pagina.el, { aba: 'aventura' });
+  // Sai de qualquer cena até a base.
+  for (let i = 0; i < 30 && ui.jogo.cena; i++) {
+    const bs = botoes(pagina.el.tela.innerHTML);
+    const b = bs.find((x) => x.acao === 'continuar') || bs.find((x) => x.acao === 'automatico') || bs.find((x) => x.acao === 'escolher');
+    await tocar(pagina.el, b);
+  }
+  assert.equal(ui.jogo.cena, null);
+  const outro = ui.jogo && botoes(pagina.el.tela.innerHTML).length;
+  assert.ok(outro);
+
+  escrever(pagina, 'abrir o mapa');
+  assert.equal(ui.tela, 'mapa');
+
+  await tocar(pagina.el, { aba: 'aventura' });
+  const antes = ui.jogo.conversa.length;
+  const dia = [ui.jogo.dia, ui.jogo.periodo].join();
+  escrever(pagina, 'blablabla xyzzy');
+  assert.ok(ui.livre && !ui.livre.entendido, 'frase sem sentido mostra a ajuda');
+  assert.match(pagina.el.tela.innerHTML, /Não consegui ler isso/);
+  assert.equal([ui.jogo.dia, ui.jogo.periodo].join(), dia, 'nada aconteceu');
+  await tocar(pagina.el, { acao: 'livre-cancelar' });
+  assert.equal(ui.livre, null);
+
+  // Uma tentativa improvisada sempre pede confirmação e mostra o teste antes.
+  const membro = ui.jogo.build.companions.find((c) => (c.estado || 'no séquito') === 'no séquito');
+  escrever(pagina, (membro ? membro.nome.split(' ')[0] + ' tenta ' : '') + 'procurar pistas escondidas');
+  if (ui.livre && ui.livre.opcoes && ui.livre.opcoes.length) {
+    assert.equal([ui.jogo.dia, ui.jogo.periodo].join(), dia, 'ainda não fez nada');
+    assert.match(pagina.el.tela.innerHTML, /data-acao="livre-fazer"/);
+    const i = ui.livre.opcoes.findIndex((o) => o.acao === 'improvisar' && !o.indisponivel);
+    if (i >= 0) {
+      assert.match(pagina.el.tela.innerHTML, /Gasta um período/);
+      await tocar(pagina.el, { acao: 'livre-fazer', i: String(i) });
+      const ult = ui.jogo.conversa.slice(-3);
+      assert.ok(ult.some((e) => e.tipo === 'jogador'));
+      assert.ok(ult.some((e) => e.tipo === 'resultado' && e.teste));
+    }
+  }
+  assert.ok(ui.jogo.conversa.length > antes);
+});
+
+test('painel, folha e preferências de leitura', async () => {
+  const { pagina, ui } = await comecarPartida();
+  await tocar(pagina.el, { acao: 'painel' });
+  assert.ok(pagina.el.app.classList.contains('painel-aberto'));
+  await tocar(pagina.el, { acao: 'folha' });
+  assert.ok(!pagina.el.app.classList.contains('painel-aberto'));
+  assert.match(pagina.el.folha.innerHTML, /Enciclopédia/);
+  await tocar(pagina.el, { aba: 'config' });
+  assert.equal(pagina.el.folha.hidden, true);
+  assert.match(pagina.el.tela.innerHTML, /data-pref="digitar"/);
+  for (const f of pagina.el.tela.ouvintes.change) f({ target: { dataset: { pref: 'velocidade' }, type: 'select-one', value: 'rapida' } });
+  assert.equal(ui.prefs.velocidade, 'rapida');
+  assert.match(pagina.guardado.get('wcrpg_preferencias'), /rapida/);
+});
+
+test('mapa: viajar por um cartão leva para a Aventura e registra a viagem na conversa', async () => {
+  const { pagina, ui } = await comecarPartida();
+  for (let i = 0; i < 30 && ui.jogo.cena; i++) {
+    const bs = botoes(pagina.el.tela.innerHTML);
+    await tocar(pagina.el, bs.find((x) => x.acao === 'continuar') || bs.find((x) => x.acao === 'automatico') || bs.find((x) => x.acao === 'escolher'));
+  }
+  await tocar(pagina.el, { aba: 'mapa' });
+  assert.match(pagina.el.tela.innerHTML, /<svg class="mapa-svg"/);
+  const ir = botoes(pagina.el.tela.innerHTML).find((b) => b.acao === 'ir');
+  assert.ok(ir, 'há para onde viajar');
+  const antes = ui.jogo.conversa.length;
+  await tocar(pagina.el, ir);
+  assert.equal(ui.tela, 'aventura');
+  assert.ok(ui.jogo.conversa.length > antes);
+});
+
+test('luta pela tela: agir e escolher alvo até o fim, com a luta na conversa', async () => {
+  const { pagina, ui } = await comecarPartida();
+  let lutou = false;
+  let conjunto = false;
+  for (let i = 0; i < 400; i++) {
+    const bs = botoes(pagina.el.tela.innerHTML);
+    let b;
+    const emLuta = ui.jogo.cena && ui.jogo.cena.tipo === 'combate';
+    if (emLuta) {
+      lutou = true;
+      const agir = bs.filter((x) => x.acao === 'agir');
+      b = bs.find((x) => x.acao === 'alvo') || agir.find((x) => /conjunt/.test(x.id)) || agir[i % Math.max(1, agir.length)];
+      if (b && /conjunt/.test(b.id || '')) conjunto = true;
+      if (!b) b = bs.find((x) => x.acao === 'automatico');
+    } else {
+      if (lutou && !ui.jogo.cena) break;
+
+      b = bs.find((x) => x.acao === 'lutar') || bs.find((x) => x.acao === 'continuar') || bs.find((x) => x.acao === 'escolher') || bs.find((x) => x.acao === 'explorar');
+    }
+    if (!b) break;
+    await tocar(pagina.el, b);
+    assert.doesNotMatch(pagina.el.tela.innerHTML, /undefined|NaN|\[object Object\]/);
+  }
+  assert.ok(lutou, 'houve uma luta');
+  assert.ok(ui.jogo.conversa.some((e) => e.tipo === 'luta'), 'a luta entrou na conversa');
+});
