@@ -1,0 +1,13 @@
+{
+  "_sobre": "Traços e interesses de quem Fullmetal Alchemist define com clareza (só traços e interesses de dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Edward Elric", "obra": "Fullmetal Alchemist", "tracos": ["orgulhosa", "leal", "competitiva"], "interesses": ["leitura", "magia", "comida"] },
+    { "nome": "Alphonse Elric", "obra": "Fullmetal Alchemist", "tracos": ["gentil", "leal"], "interesses": ["natureza", "leitura"] },
+    { "nome": "Winry Rockbell", "obra": "Fullmetal Alchemist", "tracos": ["alegre", "leal", "orgulhosa"], "interesses": ["tecnologia", "compras"] },
+    { "nome": "Roy Mustang/Flame Alchemist", "obra": "Fullmetal Alchemist", "tracos": ["calculista", "orgulhosa"], "interesses": ["magia", "festa"] },
+    { "nome": "Riza Hawkeye", "obra": "Fullmetal Alchemist", "tracos": ["seria", "leal"], "interesses": ["treino"] },
+    { "nome": "Maes Hughes", "obra": "Fullmetal Alchemist", "tracos": ["alegre", "leal"], "interesses": ["festa", "leitura"] },
+    { "nome": "Sheska", "obra": "Fullmetal Alchemist", "tracos": ["timida", "gentil"], "interesses": ["leitura"] },
+    { "nome": "Paninya", "obra": "Fullmetal Alchemist", "tracos": ["alegre", "competitiva"], "interesses": ["tecnologia", "treino"] }
+  ]
+}

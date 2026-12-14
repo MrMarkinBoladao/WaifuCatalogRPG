@@ -418,6 +418,22 @@ Código em `fonte/registro.js` e, para o perfil, em `fonte/relacoes.js`.
 - **Enciclopédia** (Diário → Enciclopédia): cada mundo por onde o grupo passou, com os lugares (os visitados com descrição; os outros só pelo nome, para dar vontade de ir), as histórias (concluída, em andamento, ainda não começou), as facções com a reputação e quem o grupo conhece de lá. Os lugares visitados ficam em `jogo.lugaresVistos`.
 - **Conquistas** (Diário → Conquistas): `dados/conquistas.json`, cada uma com faixas sobre o placar da partida (vitórias, capturas, mundos, lugares, histórias concluídas, laços, reputação, dias, contatos de PvP…). São conferidas a cada período e a cada dia, entram no diário e ficam com o dia em que vieram.
 
+## Memória e Diretor de Aventura
+
+O jogo lembra o que o grupo fez (fatos datados, quem ajudou e quem foi ofendido, promessas, problemas deixados para trás) e devolve isso na história: o narrador comenta ao voltar a um lugar, NPCs reagem pela ficha, consequências voltam dias depois com o mesmo alvo, e o Diretor de Aventura escolhe a próxima cena pelo ritmo e pela tensão. O painel mostra os fios em aberto; o Diário, a crônica e o resumo da aventura. Detalhes em [`memoria.md`](memoria.md).
+
+## Falas do séquito
+
+As companions abrem as cenas, sugerem a escolha que combina com a habilidade delas, reagem ao resultado, falam antes e depois da luta e conversam entre si, pelo traço, pelo humor e pelo que o grupo viveu. Cada uma tem um arco pessoal de três etapas. Detalhes em [`dialogos.md`](dialogos.md).
+
+## Texto livre
+
+Além dos botões, o jogador escreve o que quer fazer. Um interpretador local (sem LLM e sem rede) lê a frase e devolve as leituras possíveis; a tela roda direto só o que é claro e reversível e, no resto, mostra o que vai acontecer e espera confirmação. Uma tentativa fora das escolhas ("a Nami tenta escalar o muro") vira uma ação improvisada, com o mesmo teste das cenas (atributos e bônus da build de quem tenta), um período gasto e nenhum custo além disso quando falha. Detalhes em [`interpretador.md`](interpretador.md).
+
+## A tela
+
+A Aventura é uma conversa com a cena atual embaixo; painel lateral com mundo, lugar, história, fios soltos, grupo e missões; oito abas, com barra inferior no celular e trilho no desktop; tema escuro com a cor de cada mundo. Detalhes em [`interface.md`](interface.md).
+
 ## Gravação e exportação
 
 - A partida grava sozinha no navegador depois de cada ação (`localStorage`), com várias partidas lado a lado.
@@ -465,6 +481,11 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `reputacao.js` | Calendário (dia da semana, estação, eventos) e reputação por facção. |
 | `relacoes.js` | Relações do séquito: dimensões com o contractor, laços entre companions, reações a venda e ausência, romance opcional. |
 | `missoes.js` | Ofertas, progresso e conclusão das missões. |
+| `memoria.js` | Memória de longo prazo: fatos, fichas de pessoas, promessas, consequências, crônica e resumo. |
+| `diretor.js` | Diretor de Aventura: ritmo, tensão e escolha da próxima cena; fios da história. |
+| `dialogos.js` | Falas do séquito por traço, humor, relação e memória; conversas entre companions e arcos. |
+| `interpretador.js` | Leitura local de texto livre: interpretações com confiança, sem executar nada. |
+| `narrativa.js` | A conversa da Aventura: entradas de cena, resultado, luta e fala, e as vozes do séquito em cada uma. |
 | `jogo.js` | A partida: criar a partir da build, ações da base, loja, viagem, exportar. |
 | `gravacao.js` | Gravar, listar e levar partidas. |
 | `interface.js` | A página. |
@@ -552,6 +573,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Etapa 40 (feita, v0.40.0) — Modo administrador:** em Mais, só para a partida aberta (fica no save): créditos e IMG por ajuste marcado Homebrew, a build inteira editável pelo importador do Builder, e idade à mão para quem a obra não registra (com fonte) ou versão escolhida para quem depende da versão. Quem a obra registra como menor, colegial ou corpo de criança continua bloqueado. A partida fica marcada como homebrew.
 
 **Etapa 41 (feita, v0.41.0) — Nekopara:** o primeiro mundo fora da lista oficial (`foraDaLista`, DR 2 pela tabela não oficial), que o portal sorteia e que pode ser o mundo inicial. Só o material para todas as idades: a La Soleil, a casa Minaduki, a beira do rio, o Centro de licenças e as vielas atrás da estação; a campanha "La Soleil abre as portas" (a mudança, a inauguração, o reforço da casa Minaduki e a prova do sino) e cenas do dia a dia. Sem romance: a obra não dá a idade de ninguém, e `dados/idades/nekopara.json` registra isso. O desafio de rua genérico passou a pedir DR 3 ou mais. **Etapa 42 (feita, v0.42.0) — The Walking Dead (Telltale Games) e campanhas com finais:** o motor de campanha ganhou rotas (capítulo com `quando`, que fica para trás quando a condição não vale) e vários finais (`fins`, o primeiro cujo `quando` vale, gravado e mostrado na tela e no diário). O primeiro mundo a usar: The Walking Dead na condição Telltale Games, fora da lista oficial com o DR 4 que o Marcos deu, nos primeiros dias do surto. Campanha original "Os primeiros dias", em que a flag `humanidade` soma o jeito do contractor (ajudar, dividir e dizer a verdade sobem; tomar, largar e mentir descem): ela escolhe a rota do quarto capítulo (remédios no hospital ou a despensa do posto) e, com a reputação no ginásio, um de cinco finais (Comunidade, Os que restaram, O lobo, Sozinho e o padrão). Não repete os episódios do jogo; gente do banco aparece nos encontros (elenco do começo do surto), e Clementine fica fora dos encontros. Próximo: o próximo mundo que o Marcos escolher.
+
+**Etapa 43 (feita, v0.50.0) — diretor narrativo, mundos novos e tela nova:** memória de longo prazo (fatos datados, ficha de cada pessoa marcante, promessas com prazo, consequências que voltam dias depois, crônica e resumo da aventura; formato de partida 9, com migração) e o Diretor de Aventura, que escolhe a próxima cena pelo ritmo, pela tensão, pelas missões, pelas consequências e pelo que o grupo viveu ([`memoria.md`](memoria.md)); 18 mundos novos jogáveis, cada um com mapa, lugar secreto, facções, antagonistas, campanha de 4 a 6 capítulos, missões e situações próprias (One Piece, Bleach, Kimetsu no Yaiba, Chainsaw Man, Frieren, Genshin Impact, Honkai: Star Rail, Re:Zero, Overlord, Sword Art Online, Pokémon, Fullmetal Alchemist, Black Clover, Danganronpa, League of Legends, The Witcher, Danmachi e Evangelion; [`mundos.md`](mundos.md)); falas do séquito por traço, humor, relação, memória e quem está junto, conversas entre companions e arcos pessoais ([`dialogos.md`](dialogos.md)); interpretador local de texto livre, sem LLM, que mostra as leituras e só age depois de confirmar ([`interpretador.md`](interpretador.md)), com ações improvisadas que usam as habilidades da build fora da luta; tela nova: Aventura em forma de conversa com efeito de digitar opcional, painel lateral, mapa desenhado, crônica, navegação de celular e tema por mundo ([`interface.md`](interface.md)).
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 

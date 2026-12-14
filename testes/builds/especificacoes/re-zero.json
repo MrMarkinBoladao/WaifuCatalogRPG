@@ -1,0 +1,12 @@
+{
+  "arq": "re-zero",
+  "contractor": "Lia",
+  "mundo": "Re:Zero",
+  "condicao": "Canon",
+  "dr": 6,
+  "intensity": ["intensity/hardcore", "intensity/50-50"],
+  "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/soul-talent", "talents/covert-talent"],
+  "comps": [["Mimi Pearlbaton", "Re:Zero", 5], ["Frederica Baumann", "Re:Zero", 4], ["Julius Juukulius", "Re:Zero", 6]],
+  "formato": "wcb"
+}

@@ -1,0 +1,216 @@
+{
+  "_sobre": "Re:Zero, condição Canon: o Reino de Lugnica no começo da Seleção Real, dos arcos 1 a 3 (a insígnia roubada na capital, a mansão Roswaal e a maldição de Arlam, a Baleia Branca e o Culto da Bruxa). A campanha segue esses arcos com gente de fora no meio; o grupo não tem o Retorno pela Morte de ninguém, e o que acontece fica acontecido. O elenco é o da época; as Bruxas, o Império de Vollachia, a Torre Plêiade e os arcebispos dos arcos seguintes não aparecem por sorteio. Gente da obra que não está no banco (o vendedor de frutas, as crianças de Arlam além de Petra) fica sem nome.",
+  "id": "re-zero",
+  "obra": "Re:Zero",
+  "moeda": { "formato": "{v} moedas de cobre", "porDolar": 10 },
+  "tema": { "destaque": "#b9a3f5", "segunda": "#e6c47a", "clima": "Um reino à espera de uma rainha, e a sombra de uma bruxa cujo nome ninguém ousa dizer." },
+  "lugares": [
+    {
+      "id": "distrito-comercial",
+      "nome": "Distrito comercial da capital",
+      "descricao": "As ruas largas da capital de Lugnica: bancas de fruta, carruagens puxadas por dragões de terra, cavaleiros da guarda e meia-humanos que todo mundo finge não ver.",
+      "tags": ["cidade", "mercado", "lei", "taverna", "seguro"],
+      "inicio": true,
+      "calmo": "A capital ferve {periodo}: pregões, cheiro de pão, o tropel de um dragão de terra puxando uma carruagem. Nada que precise do grupo."
+    },
+    {
+      "id": "bairros-pobres",
+      "nome": "Bairros pobres",
+      "descricao": "Os becos da capital onde a guarda só entra em grupo: casas tortas, ladrões de bolso e um velho armazém onde se compra e se vende o que foi roubado.",
+      "tags": ["cidade", "taverna"],
+      "calmo": "Nos bairros pobres, {periodo}, as janelas se fecham quando o grupo passa, e se abrem de novo depois."
+    },
+    {
+      "id": "mansao-karsten",
+      "nome": "Mansão Karsten",
+      "descricao": "A residência da casa ducal Karsten na capital: pátio de treino, cavaleiros de serviço e a candidata Crusch Karsten decidindo a guerra entre uma xícara de chá e outra.",
+      "tags": ["cidade", "lei", "treino"],
+      "calmo": "No pátio da Mansão Karsten, {periodo}, só se ouve espada de madeira batendo em espada de madeira."
+    },
+    {
+      "id": "estrada-de-liphas",
+      "nome": "Estrada de Liphas",
+      "descricao": "A estrada grande entre a capital e o interior, de campos abertos e postos de troca. Viajantes evitam passar por ela quando a névoa sobe.",
+      "tags": ["estrada", "ermo", "ceu-aberto"],
+      "calmo": "Carroças passam devagar pela Estrada de Liphas {periodo}. O céu está limpo, e todo mundo olha para ele de vez em quando, por via das dúvidas."
+    },
+    {
+      "id": "vila-de-arlam",
+      "nome": "Vila de Arlam",
+      "descricao": "A vila mais perto da mansão do margrave Roswaal: casas de madeira, uma praça com poço e crianças que correm até a cerca do bosque e voltam.",
+      "tags": ["povoado", "mercado"],
+      "calmo": "Arlam está tranquila {periodo}. Um velho cochila na porta de casa e as galinhas atravessam a praça como donas do lugar."
+    },
+    {
+      "id": "mansao-roswaal",
+      "nome": "Mansão Roswaal",
+      "descricao": "A mansão exagerada do margrave Roswaal L. Mathers, com corredores que parecem não acabar, duas criadas gêmeas e uma biblioteca que só aparece para quem ela quer.",
+      "tags": ["sobrenatural", "seguro"],
+      "calmo": "A mansão está em ordem {periodo}: chão encerado, cheiro de chá e, em algum corredor, uma porta que não estava ali ontem."
+    },
+    {
+      "id": "floresta-de-arlam",
+      "nome": "Bosque além da barreira",
+      "descricao": "O bosque que cerca Arlam, separado da vila por uma barreira de cristais mágicos que alguém deixou enfraquecer. Do lado de lá, os mabeasts caçam.",
+      "tags": ["floresta", "ermo", "sobrenatural"],
+      "calmo": "O bosque está quieto {periodo}, mas de um jeito que parece estar prestando atenção no grupo."
+    },
+    {
+      "id": "esconderijo-do-culto",
+      "nome": "Caverna do Culto da Bruxa",
+      "descricao": "Uma caverna funda no bosque, com velas pretas, cheiro de cera e paredes riscadas com o nome de uma bruxa que o reino prefere esquecer.",
+      "tags": ["subterraneo", "sobrenatural", "ermo"],
+      "escondido": true,
+      "calmo": "Na caverna, {periodo}, a cera escorre devagar das velas apagadas. Alguém esteve aqui há pouco tempo."
+    }
+  ],
+  "personagens": {
+    "criaturas": ["Puck", "Volcanica"],
+    "foraDosEncontros": ["Puck", "Petra Leyte", "Satella", "Elsa Granhiert", "Petelgeuse Romanée-Conti"],
+    "elencoDaEpoca": [
+      {
+        "nomes": [
+          "Emilia", "Felt", "Valga \"Rom\" Cromwell", "Reinhard Van Astrea", "Rem & Ram", "Beatrice", "Roswaal L Mathers",
+          "Crusch Karsten", "Felix Argyle", "Wilhelm van Astrea", "Julius Juukulius", "Anastasia Hoshin", "Priscilla Barielle",
+          "Otto Suwen", "Natsuki Subaru", "Mimi Pearlbaton", "Camberley", "Rachins Hoffman", "Gaston"
+        ]
+      }
+    ],
+    "grupos": {
+      "campo-emilia": ["Emilia", "Rem & Ram", "Beatrice", "Roswaal L Mathers", "Natsuki Subaru"],
+      "campo-crusch": ["Crusch Karsten", "Felix Argyle", "Wilhelm van Astrea"],
+      "campo-anastasia": ["Anastasia Hoshin", "Julius Juukulius", "Mimi Pearlbaton"],
+      "campo-felt": ["Felt", "Reinhard Van Astrea", "Valga \"Rom\" Cromwell"],
+      "cavaleiros": ["Reinhard Van Astrea", "Julius Juukulius", "Felix Argyle", "Wilhelm van Astrea"],
+      "bandidos": ["Camberley", "Rachins Hoffman", "Gaston"],
+      "candidatas": ["Emilia", "Felt", "Crusch Karsten", "Anastasia Hoshin", "Priscilla Barielle"]
+    },
+    "rotinas": {
+      "Emilia": { "manha": "mansao-roswaal", "tarde": "mansao-roswaal" },
+      "Rem & Ram": { "manha": "vila-de-arlam", "tarde": "mansao-roswaal", "noite": "mansao-roswaal" },
+      "Beatrice": { "manha": "mansao-roswaal", "tarde": "mansao-roswaal", "noite": "mansao-roswaal" },
+      "Roswaal L Mathers": { "manha": "mansao-roswaal", "noite": "mansao-roswaal" },
+      "Felt": { "manha": "bairros-pobres", "tarde": "distrito-comercial", "noite": "bairros-pobres" },
+      "Valga \"Rom\" Cromwell": { "tarde": "bairros-pobres", "noite": "bairros-pobres" },
+      "Reinhard Van Astrea": { "manha": "distrito-comercial", "tarde": "distrito-comercial" },
+      "Crusch Karsten": { "manha": "mansao-karsten", "tarde": "mansao-karsten" },
+      "Wilhelm van Astrea": { "manha": "mansao-karsten", "tarde": "mansao-karsten" },
+      "Felix Argyle": { "manha": "mansao-karsten" },
+      "Julius Juukulius": { "tarde": "distrito-comercial" },
+      "Anastasia Hoshin": { "tarde": "distrito-comercial" },
+      "Otto Suwen": { "manha": "estrada-de-liphas" },
+      "Camberley": { "noite": "bairros-pobres" },
+      "Rachins Hoffman": { "noite": "bairros-pobres" },
+      "Gaston": { "noite": "bairros-pobres" }
+    }
+  },
+  "inimigos": {
+    "fera": { "nome": "Ulgarm", "figurante": false },
+    "fera-grande": { "nome": "Ulgarm alfa", "figurante": false },
+    "monstro": { "nome": "Mabeast", "figurante": false },
+    "cultista": { "nome": "Dedo do Culto da Bruxa" },
+    "feiticeiro": { "nome": "Clérigo do Culto da Bruxa" },
+    "assassino": { "nome": "Assassino de aluguel" },
+    "bandido": { "nome": "Ladrão dos becos" },
+    "capanga": { "nome": "Capanga dos bairros pobres" },
+    "guarda": { "nome": "Guarda da capital" },
+    "soldado": { "nome": "Soldado do reino" }
+  },
+  "faccoes": {
+    "campo-emilia": { "nome": "Campo de Emilia", "grupo": "campo-emilia", "rivais": ["culto-da-bruxa"] },
+    "campo-crusch": { "nome": "Campo de Crusch Karsten", "grupo": "campo-crusch", "rivais": ["culto-da-bruxa"] },
+    "culto-da-bruxa": { "nome": "Culto da Bruxa", "nomes": ["Petelgeuse Romanée-Conti"], "rivais": ["campo-emilia", "campo-crusch"] }
+  },
+  "eventos": [
+    {
+      "id": "feira-de-arlam",
+      "nome": "Dia de feira em Arlam",
+      "descricao": "Uma vez por semana, Arlam monta barracas na praça: legumes, tecido, ferramentas, e as criadas da mansão descendo para as compras.",
+      "dias": { "semana": 3 },
+      "lugar": "vila-de-arlam"
+    },
+    {
+      "id": "nevoa-da-baleia",
+      "nome": "A névoa na estrada",
+      "descricao": "De tempos em tempos uma névoa espessa sobe na Estrada de Liphas. Quem conhece a estrada sabe o que nada dentro dela.",
+      "dias": { "cada": 12, "deslocamento": 5, "duracao": 1 },
+      "lugar": "estrada-de-liphas",
+      "quando": { "semFlag": "baleia-caida" }
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "lugnica",
+      "titulo": "Um Reino sem Rainha",
+      "capitulos": [
+        {
+          "titulo": "A insígnia roubada",
+          "objetivo": "Na capital, uma moça de cabelo prateado procura alguém pela rua, aflita. Vá ao distrito comercial.",
+          "lugar": "distrito-comercial",
+          "periodo": ["manha", "tarde"],
+          "situacoes": ["obras/re-zero/a-insignia-roubada"],
+          "concluido": { "flag": { "nome": "lugnica", "min": 1 } }
+        },
+        {
+          "titulo": "O armazém dos becos",
+          "objetivo": "A insígnia foi parar num armazém de coisas roubadas nos bairros pobres. Chegue lá à noite, antes que alguém a compre.",
+          "lugar": "bairros-pobres",
+          "periodo": "noite",
+          "situacoes": ["obras/re-zero/o-armazem-dos-becos"],
+          "concluido": { "flag": { "nome": "lugnica", "min": 2 } }
+        },
+        {
+          "titulo": "A maldição de Arlam",
+          "objetivo": "O margrave Roswaal convidou o grupo para a mansão dele, e a vila de Arlam, ao lado, acordou com crianças doentes. Vá até a vila.",
+          "lugar": "vila-de-arlam",
+          "situacoes": ["obras/re-zero/a-maldicao-de-arlam"],
+          "concluido": { "flag": { "nome": "lugnica", "min": 3 } }
+        },
+        {
+          "titulo": "A caça à Baleia Branca",
+          "objetivo": "O campo de Crusch Karsten aceita a ajuda do grupo: a Baleia Branca vai passar pela Estrada de Liphas. Esteja lá.",
+          "lugar": "estrada-de-liphas",
+          "quando": { "flag": { "nome": "aliancas", "min": 1 } },
+          "situacoes": ["obras/re-zero/a-caca-a-baleia"],
+          "concluido": { "flag": { "nome": "lugnica", "min": 4 } }
+        },
+        {
+          "titulo": "Rastro dos Dedos",
+          "objetivo": "Ninguém quis ouvir o grupo, então o grupo vai sozinho: há gente de manto rondando o bosque além da barreira. Siga o rastro.",
+          "lugar": "floresta-de-arlam",
+          "quando": { "flag": { "nome": "aliancas", "max": 0 } },
+          "situacoes": ["obras/re-zero/rastro-dos-dedos"],
+          "concluido": { "flag": { "nome": "lugnica", "min": 4 } }
+        },
+        {
+          "titulo": "O Arcebispo da Preguiça",
+          "objetivo": "O Culto da Bruxa vem para Arlam, atrás da moça de cabelo prateado. Volte à vila antes deles.",
+          "lugar": "vila-de-arlam",
+          "situacoes": ["obras/re-zero/o-arcebispo-da-preguica"],
+          "concluido": { "flag": { "nome": "lugnica", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "alianca-das-candidatas",
+          "titulo": "A aliança das candidatas",
+          "quando": { "todas": [{ "flag": { "nome": "aliancas", "min": 3 } }, { "reputacao": { "faccao": "campo-crusch", "min": 10 } }] },
+          "texto": "A Baleia caiu e o Arcebispo também, e as duas coisas têm o mesmo nome escrito embaixo: a aliança entre o campo de Emilia e o de Crusch Karsten, que {contractor} ajudou a costurar. A Seleção Real continua, as candidatas continuam rivais, mas agora sentam à mesma mesa. Em Lugnica, isso é quase um milagre."
+        },
+        {
+          "id": "a-vila-de-arlam",
+          "titulo": "A vila de Arlam",
+          "quando": { "flag": "vila-salva" },
+          "texto": "Nenhum aldeão de Arlam morreu naquela noite. A vila reconstrói as casas queimadas em um mês, e na praça, ao lado do poço, as crianças fazem uma placa torta com o nome de quem tirou todo mundo de lá a tempo. Emilia passa a descer para a feira. Ainda olham para ela de lado, mas menos."
+        },
+        {
+          "id": "sem-bandeira",
+          "titulo": "Sem bandeira",
+          "quando": { "flag": { "nome": "aliancas", "max": -2 } },
+          "texto": "O Culto recua, e ninguém no reino sabe direito o que {contractor} fez ou por quê. Nenhuma candidata confia em {contractor}, e nenhuma deixa de pagar quando precisa de alguém sem bandeira. Lugnica continua sem rainha, e {contractor} continua sem dono."
+        }
+      ],
+      "fim": "O Arcebispo da Preguiça não volta a Arlam. A Seleção Real segue seu caminho, cheia de perigos ainda sem nome, e o grupo de fora já faz parte da história do reino, quer o reino goste ou não."
+    }
+  ]
+}

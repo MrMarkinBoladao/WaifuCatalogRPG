@@ -1,0 +1,192 @@
+{
+  "_sobre": "League of Legends: Runeterra é grande demais para um mapa só, e a lista oficial não divide o mundo em condições; este mapa cobre Piltover e Zaun, a cidade do progresso e a cidade de baixo, na versão do jogo (Caitlyn xerife, Vi ao lado dela, Jinx solta, hextec contra quimtec). Gente de outras regiões e a versão Arcane de quem tem duas fichas no banco ficam fora do elenco. A campanha 'Cristal e fumaça' é original: um cristal hextec roubado da Academia leva o grupo até o fundo de Zaun, e a flag zaun soma o jeito do contractor (ajudar a cidade de baixo e desmentir culpado fácil sobem; entregar zaunita, vender a barões da quimtec e lucrar com o caos descem). A moeda é aproximação do RPG.",
+  "id": "league-of-legends",
+  "obra": "League of Legends",
+  "moeda": { "formato": "{v} moedas de Piltover", "porDolar": 2 },
+  "tema": { "destaque": "#dcab45", "segunda": "#2f9a8e", "clima": "Bronze e cristal azul lá em cima, fumaça verde lá embaixo, e um elevador entre os dois." },
+  "lugares": [
+    {
+      "id": "piltover",
+      "nome": "Avenida do Progresso",
+      "descricao": "O coração de Piltover: torres de bronze e vidro, vitrines de hextec, clãs mercantes e a Guarda patrulhando com fuzil no ombro.",
+      "tags": ["cidade", "mercado", "lei", "tecnologia"],
+      "inicio": true,
+      "calmo": "A Avenida do Progresso brilha {periodo}. Um dirigível passa baixo, e ninguém olha para cima, porque ali isso é normal."
+    },
+    {
+      "id": "academia",
+      "nome": "Academia de Piltover",
+      "descricao": "Salas de aula, laboratórios e oficinas onde se estuda hextec, com professores famosos e alunos dormindo em cima das bancadas.",
+      "tags": ["academia", "tecnologia", "seguro"],
+      "calmo": "Na Academia, {periodo}, alguma coisa explode baixinho num laboratório, alguém pede desculpas, e a aula continua."
+    },
+    {
+      "id": "elevadores",
+      "nome": "Elevadores entre as cidades",
+      "descricao": "As plataformas gigantes que sobem e descem entre Piltover e Zaun, com fiscal da Guarda em cima e cheiro de quimtec embaixo.",
+      "tags": ["estrada", "tecnologia"],
+      "calmo": "O elevador range {periodo}. A meio caminho, o ar muda de cor, e todo mundo finge que não percebeu."
+    },
+    {
+      "id": "entressol",
+      "nome": "Entressol de Zaun",
+      "descricao": "O andar do meio de Zaun: feiras penduradas em passarelas, bares sem nome, oficinas que consertam qualquer coisa e luz verde por todo lado.",
+      "tags": ["cidade", "mercado", "taverna"],
+      "calmo": "O Entressol ferve {periodo}: gritos de vendedor, música de um bar, um químico vendendo tônico de procedência duvidosa."
+    },
+    {
+      "id": "fosso",
+      "nome": "O Fosso",
+      "descricao": "O fundo de Zaun, onde a névoa de quimtec assenta, a água tem cor de remédio e quem mora ali aprendeu a não respirar fundo.",
+      "tags": ["subterraneo", "ruinas", "ermo"],
+      "calmo": "O Fosso está quieto {periodo}. Lá de cima, pinga alguma coisa que não é chuva."
+    },
+    {
+      "id": "fabricas",
+      "nome": "Fábricas de quimtec",
+      "descricao": "Galpões dos barões da quimtec, com chaminés verdes, tanques borbulhando e operários que trabalham de máscara porque não têm escolha.",
+      "tags": ["tecnologia", "ruinas"],
+      "calmo": "As fábricas apitam a troca de turno {periodo}. Os operários saem tossindo, e outros entram."
+    },
+    {
+      "id": "porto",
+      "nome": "Docas dos Portões do Sol",
+      "descricao": "O porto de Piltover, junto aos Portões do Sol: navios do mundo inteiro, armazéns de clã, contrabandistas que conhecem cada fiscal pelo nome.",
+      "tags": ["agua", "mercado", "estrada"],
+      "calmo": "Nas docas, {periodo}, um navio de Bilgewater descarrega caixas sem etiqueta. O fiscal olha para o outro lado."
+    },
+    {
+      "id": "esconderijo-vagalumes",
+      "nome": "Esconderijo dos Vagalumes",
+      "descricao": "Um refúgio escondido nas profundezas de Zaun, em volta de uma árvore enorme que cresce sem sol, onde jovens zaunitas se escondem dos barões.",
+      "tags": ["subterraneo", "floresta"],
+      "escondido": true,
+      "calmo": "No esconderijo, {periodo}, luzinhas verdes piscam entre as folhas da árvore. Alguém pinta uma parede inteira com spray, devagar."
+    }
+  ],
+  "personagens": {
+    "criaturas": ["Warwick"],
+    "foraDosEncontros": ["Caitlyn Kiramman", "Jan'ahrem/Janna", "Jan'ahrem"],
+    "elencoDaEpoca": [
+      {
+        "nomes": ["Caitlyn", "Vi", "Jinx", "Jayce Talis", "Viktor", "Heimerdinger", "Ekko", "Singed", "Camille Ferros", "Orianna Reveck", "Blitzcrank", "Seraphine", "Zeri", "Renata Glasc", "Dr. Mundo", "Twitch", "Urgot", "Ziggs", "Ezreal", "Warwick"]
+      }
+    ],
+    "grupos": {
+      "piltover": ["Caitlyn", "Vi", "Jayce Talis", "Heimerdinger", "Camille Ferros", "Ezreal", "Orianna Reveck", "Seraphine"],
+      "zaun": ["Ekko", "Zeri", "Viktor", "Blitzcrank", "Ziggs", "Dr. Mundo", "Twitch", "Urgot", "Singed", "Renata Glasc", "Jinx"],
+      "inventores": ["Jayce Talis", "Viktor", "Heimerdinger", "Ziggs", "Orianna Reveck", "Ezreal", "Zeri"],
+      "guarda": ["Caitlyn", "Vi"],
+      "vagalumes": ["Ekko"],
+      "quimbaroes": ["Renata Glasc", "Singed"]
+    },
+    "rotinas": {
+      "Caitlyn": { "manha": "piltover", "tarde": "piltover" },
+      "Vi": { "tarde": "piltover", "noite": "entressol" },
+      "Heimerdinger": { "manha": "academia", "tarde": "academia" },
+      "Jayce Talis": { "manha": "academia", "tarde": "piltover" },
+      "Viktor": { "manha": "academia", "noite": "fabricas" },
+      "Ekko": { "tarde": "entressol", "noite": "esconderijo-vagalumes" },
+      "Singed": { "noite": "fabricas" },
+      "Renata Glasc": { "tarde": "entressol" }
+    }
+  },
+  "inimigos": {
+    "bandido": { "nome": "Punk da quimtec" },
+    "capanga": { "nome": "Capanga de barão" },
+    "veterano": { "nome": "Executor dos barões" },
+    "guarda": { "nome": "Guarda de Piltover" },
+    "soldado": { "nome": "Guarda de Piltover armado" },
+    "monstro-venenoso": { "nome": "Mutante do Fosso", "figurante": false },
+    "fera": { "nome": "Rato do Fosso", "figurante": false },
+    "automato": { "nome": "Autômato de clã" }
+  },
+  "faccoes": {
+    "piltover": { "nome": "Piltover e a Guarda", "grupo": "piltover", "rivais": ["quimbaroes"] },
+    "vagalumes": { "nome": "Vagalumes de Zaun", "grupo": "vagalumes", "rivais": ["quimbaroes"] },
+    "quimbaroes": { "nome": "Barões da quimtec", "grupo": "quimbaroes", "rivais": ["piltover", "vagalumes"] }
+  },
+  "eventos": [
+    {
+      "id": "dia-do-progresso",
+      "nome": "Dia do Progresso",
+      "descricao": "Piltover celebra as próprias invenções: desfile na Avenida, vitrines abertas, discursos de clã e, à noite, fogos que dá para ver de Zaun.",
+      "dias": { "cada": 30, "deslocamento": 10, "duracao": 1 },
+      "lugar": "piltover"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "cristal",
+      "titulo": "Cristal e fumaça",
+      "capitulos": [
+        {
+          "titulo": "O roubo na Academia",
+          "objetivo": "Um cristal hextec sumiu de um laboratório da Academia de Piltover, e a Company aceitou ajudar a achar. Vá até a Academia.",
+          "lugar": "academia",
+          "periodo": ["manha", "tarde"],
+          "situacoes": ["obras/league-of-legends/o-roubo"],
+          "concluido": { "flag": { "nome": "cristal", "min": 1 } }
+        },
+        {
+          "titulo": "Descendo",
+          "objetivo": "O rastro do cristal desce para Zaun. Pegue os elevadores entre as cidades.",
+          "lugar": "elevadores",
+          "situacoes": ["obras/league-of-legends/descendo"],
+          "concluido": { "flag": { "nome": "cristal", "min": 2 } }
+        },
+        {
+          "titulo": "O comprador",
+          "objetivo": "No Entressol, alguém quer comprar o cristal, e alguém quer impedir. Vá até lá antes do leilão.",
+          "lugar": "entressol",
+          "situacoes": ["obras/league-of-legends/o-comprador"],
+          "concluido": { "flag": { "nome": "cristal", "min": 3 } }
+        },
+        {
+          "titulo": "Veneno no Fosso",
+          "objetivo": "Os barões estão usando o cristal para fazer uma quimtec nova, e testando no Fosso. Desça até o fundo de Zaun.",
+          "lugar": "fosso",
+          "quando": { "flag": { "nome": "zaun", "min": 1 } },
+          "situacoes": ["obras/league-of-legends/veneno-no-fosso"],
+          "concluido": { "flag": { "nome": "cristal", "min": 4 } }
+        },
+        {
+          "titulo": "A batida",
+          "objetivo": "A Guarda de Piltover vai invadir as fábricas de quimtec atrás do cristal, e quer o grupo junto. Vá até as fábricas.",
+          "lugar": "fabricas",
+          "quando": { "flag": { "nome": "zaun", "max": 0 } },
+          "situacoes": ["obras/league-of-legends/a-batida"],
+          "concluido": { "flag": { "nome": "cristal", "min": 4 } }
+        },
+        {
+          "titulo": "Dia do Progresso",
+          "objetivo": "O que sobrou do cristal virou uma arma, e o alvo é a cerimônia do Dia do Progresso. Volte à Avenida.",
+          "lugar": "piltover",
+          "situacoes": ["obras/league-of-legends/dia-do-progresso"],
+          "concluido": { "flag": { "nome": "cristal", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "mercenario",
+          "titulo": "Mercenário das duas cidades",
+          "quando": { "flag": { "nome": "zaun", "max": -2 } },
+          "texto": "Piltover pagou, os barões pagaram, e quem pagou o resto foi o Fosso. {contractor} tem conta num banco de clã e um apelido no Entressol que ninguém diz na frente. Os elevadores continuam subindo e descendo, e {contractor} sempre desce com guarda-costas."
+        },
+        {
+          "id": "ponte",
+          "titulo": "A ponte",
+          "quando": { "todas": [{ "flag": { "nome": "zaun", "min": 2 } }, { "reputacao": { "faccao": "piltover", "min": 10 } }] },
+          "texto": "No Dia do Progresso seguinte, um conselheiro de Piltover agradece em público ao grupo de {contractor}, e no mesmo dia, no Entressol, os Vagalumes pintam o rosto de {contractor} num muro. Ninguém resolveu nada entre as duas cidades. Mas agora existe gente que os dois lados escutam."
+        },
+        {
+          "id": "vagalume",
+          "titulo": "Lenda do Entressol",
+          "quando": { "flag": { "nome": "zaun", "min": 2 } },
+          "texto": "Piltover não sabe bem o que pensar de {contractor}. Zaun sabe: nos bares do Entressol, a história do cristal e do Fosso já tem três versões, e em todas o grupo desce quando ninguém mais desceu."
+        }
+      ],
+      "fim": "O cristal se apagou, a cerimônia acabou, e as duas cidades voltaram a não se olhar. {contractor} sobe o elevador uma última vez naquela semana, com o ar limpando aos poucos no caminho."
+    }
+  ]
+}

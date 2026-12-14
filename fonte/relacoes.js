@@ -11,6 +11,7 @@ import { membrosDaPartida } from './grupo.js';
 import { trocarMarcadores } from './textos.js';
 import { estadoDaIdade, textoDaIdade } from './idades.js';
 import { DIMENSOES, RELACAO_INICIAL, LEALDADE_MINIMA_PARA_LUTAR, DIAS_ATE_SENTIR_FALTA } from './regras.js';
+import { etapaDeArco, falaDeConversa } from './dialogos.js';
 
 // Traços de personalidade de quem a obra define (dados/personalidades.json). Sem sorteio.
 export function tracosDe(dados, membro) {
@@ -259,9 +260,26 @@ export function conversar(jogo, dados, chave) {
   if (podeTerRomance(jogo, dados, m) && relacaoDoMembro(jogo, dados, m).amizade >= 50) mud.romance = 2;
   const r = mudarRelacao(jogo, dados, m, mud);
   if (r.lealdade < 100 && semLealdadeDeBinding(jogo, dados)) r.lealdade = limitar(r.lealdade + 3);
+  // O que ela diz (dialogos.js): a próxima etapa do arco dela, se destravou; senão, uma lembrança
+  // ou uma fala do humor. A etapa do arco mexe um pouco na relação (nunca em romance).
+  const arco = etapaDeArco(jogo, dados, m);
+  let falas = [];
+  if (arco) {
+    mudarRelacao(jogo, dados, m, arco.relacao);
+    anotarNaFicha(jogo, chave, 'Abriu-se com ' + (jogo.build.contractor || 'o contractor') + ': ' + arco.titulo + '.');
+    falas = arco.falas;
+  } else {
+    const f = falaDeConversa(jogo, dados, m);
+    if (f) falas = [f];
+  }
   const tom = r.amizade >= 70 ? 'como velhos amigos' : r.amizade >= 40 ? 'à vontade' : 'ainda medindo as palavras';
   anotarNaFicha(jogo, chave, 'Conversaram, ' + tom + '.');
-  return { ok: true, nome: m.nome, relacao: r, mensagens: [(jogo.build.contractor || 'O contractor') + ' e ' + m.nome + ' conversam um tempo, ' + tom + '.'] };
+  return {
+    ok: true, nome: m.nome, relacao: r,
+    mensagens: [(jogo.build.contractor || 'O contractor') + ' e ' + m.nome + ' conversam um tempo, ' + tom + '.'],
+    falas,
+    arco: arco ? { traco: arco.traco, etapa: arco.etapa, titulo: arco.titulo, relacao: arco.relacao } : null,
+  };
 }
 
 // Para a tela: a relação de cada companion, e os laços mais fortes.

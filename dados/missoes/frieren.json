@@ -1,0 +1,42 @@
+{
+  "_sobre": "Missões da Company em Frieren: Beyond Journey's End (condições present day): só são oferecidas na estrada para o norte.",
+  "missoes": [
+    {
+      "id": "monstros-da-estrada",
+      "titulo": "Monstros da estrada do norte",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Frieren: Beyond Journey's End", "condicaoDoMundo": "present day" },
+      "descricao": ["As vilas do norte pagam pouco e precisam muito: monstros que sobraram da guerra atacam as caravanas. A Company completa o pagamento. Vença três lutas e ajude onde der."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 8
+    },
+    {
+      "id": "magias-inuteis",
+      "titulo": "Colecionando magias inúteis",
+      "escopo": "quick",
+      "categoria": "Contractor Requests",
+      "quando": { "obra": "Frieren: Beyond Journey's End", "condicaoDoMundo": "present day" },
+      "descricao": ["Um contractor colecionador quer feitiços pequenos, desses que ninguém ensina em academia. Converse com quem sabe e prove que aprendeu: passe em testes sociais e místicos."],
+      "objetivos": [
+        { "tipo": "teste", "quantidade": 2, "filtro": { "tipo": "social" }, "descricao": "Passar em testes sociais" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "mistico" }, "descricao": "Passar num teste místico" }
+      ],
+      "recompensa": "10 + dr*5",
+      "prazoDias": 10
+    },
+    {
+      "id": "selo-de-primeira-classe",
+      "titulo": "O selo de primeira classe",
+      "escopo": "standard",
+      "categoria": "Challenge Runs",
+      "quando": { "obra": "Frieren: Beyond Journey's End", "condicaoDoMundo": "present day", "campanhaEmAberto": true, "flag": { "nome": "jornada", "min": 2 } },
+      "descricao": ["Alguém na Company apostou que um grupo de fora passaria no exame de mago de primeira classe da Associação Mágica Continental. Chegue até o fim da segunda prova."],
+      "objetivos": [{ "tipo": "flag", "flag": "jornada", "quantidade": 5, "descricao": "Passar pela segunda prova do exame" }],
+      "recompensa": "40 + dr*25",
+      "prazoDias": 25,
+      "unica": true
+    }
+  ]
+}

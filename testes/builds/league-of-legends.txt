@@ -1,0 +1,23 @@
+Contractor: Lio
+Starting World: League of Legends [DR 6]
+Starting budget 205
+
+Intensity [3]
+50%/50% -1
+Hardcore +3
+
+Origin
+Drop-In free [205]
+
+Bindings
+Seal of Approval free [205]
+
+Talents
+Communication Talent -10 [195]
+Engineering Talent -20 [175]
+
+Companions
+Seraphine(T5)[buy] from League of Legends -20 [155]
+Zeri(T5)[buy] from League of Legends -20 [135]
+
+Final balance 135

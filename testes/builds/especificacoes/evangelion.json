@@ -1,0 +1,3 @@
+{ "arq": "evangelion", "contractor": "Noor", "mundo": "Evangelion", "condicao": "main series", "dr": 7, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/communication-talent", "talents/engineering-talent", "talents/algorithm-talent", "defenses/mind-defense"],
+  "comps": [["Ayanami Rei", "Evangelion", 5], ["Souryuu Asuka Langley", "Evangelion", 3], ["Shinji Ikari", "Evangelion", 3]], "formato": "wcb" }

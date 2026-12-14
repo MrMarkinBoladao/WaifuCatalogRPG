@@ -1,0 +1,12 @@
+{
+  "pessoas": [
+    { "nome": "Enri Emmot", "obra": "Overlord (LN)", "tracos": ["gentil", "leal", "seria"], "interesses": ["natureza", "comida"] },
+    { "nome": "Nfirea Bareare", "obra": "Overlord (LN)", "tracos": ["timida", "gentil"], "interesses": ["magia", "natureza"] },
+    { "nome": "Gazef Stronoff", "obra": "Overlord (LN)", "tracos": ["leal", "seria"], "interesses": ["treino"] },
+    { "nome": "Brain Unglaus", "obra": "Overlord (LN)", "tracos": ["competitiva", "orgulhosa"], "interesses": ["treino"] },
+    { "nome": "Ninya", "obra": "Overlord (LN)", "tracos": ["seria", "leal"], "interesses": ["magia", "leitura"] },
+    { "nome": "Lakyus Alvein Dale Aindra", "obra": "Overlord (LN)", "tracos": ["leal", "orgulhosa"], "interesses": ["magia", "leitura"] },
+    { "nome": "Evileye/Keno Fasris Invern", "obra": "Overlord (LN)", "tracos": ["orgulhosa", "calculista"], "interesses": ["magia"] },
+    { "nome": "Yuri Alpha", "obra": "Overlord (LN)", "tracos": ["gentil", "seria", "leal"], "interesses": ["leitura"] }
+  ]
+}

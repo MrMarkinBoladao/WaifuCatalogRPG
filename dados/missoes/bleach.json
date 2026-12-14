@@ -1,0 +1,41 @@
+{
+  "_sobre": "Missões da Company em Bleach (condição Standard): Karakura e Soul Society. Formato em docs/situacoes.md#missões.",
+  "missoes": [
+    {
+      "id": "turno-de-patrulha",
+      "titulo": "Turno de patrulha",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Bleach", "condicaoDoMundo": "Standard" },
+      "descricao": ["Karakura tem Hollows demais para um Shinigami só. A Company aluga o grupo como reforço de patrulha: vença três lutas na cidade ou na margem do rio."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 7
+    },
+    {
+      "id": "relatorio-do-seireitei",
+      "titulo": "Relatório do Seireitei",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Bleach", "condicaoDoMundo": "Standard", "campanhaEmAberto": true },
+      "descricao": ["A Company quer saber como a Soul Society funciona por dentro, de Karakura ao Seireitei. Feche dois capítulos da história e explore o caminho."],
+      "objetivos": [
+        { "tipo": "capitulo", "quantidade": 2, "descricao": "Fechar capítulos da história" },
+        { "tipo": "explorar", "quantidade": 3, "descricao": "Explorar" }
+      ],
+      "recompensa": "30 + dr*20",
+      "prazoDias": 18
+    },
+    {
+      "id": "recrutamento-na-soul-society",
+      "titulo": "Recrutamento na Soul Society",
+      "escopo": "quick",
+      "categoria": "Incursions",
+      "quando": { "obra": "Bleach", "condicaoDoMundo": "Standard" },
+      "descricao": ["Um cliente da Company quer um oficial da Soul Society no próprio séquito. Capture alguém de Bleach de tier 5 ou mais."],
+      "objetivos": [{ "tipo": "capturar", "quantidade": 1, "filtro": { "tierMin": 5, "obra": "Bleach" }, "descricao": "Capturar alguém de Bleach, de tier 5 ou mais" }],
+      "recompensa": "15 + dr*8",
+      "prazoDias": 10
+    }
+  ]
+}

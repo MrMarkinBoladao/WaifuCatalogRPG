@@ -20,6 +20,7 @@ export const MODULOS = [
   'fonte/elementos.js',
   'fonte/casa.js',
   'fonte/mundo.js',
+  'fonte/memoria.js',
   'fonte/condicoes.js',
   'fonte/grupo.js',
   'fonte/textos.js',
@@ -33,6 +34,7 @@ export const MODULOS = [
   'fonte/lures.js',
   'fonte/servicos.js',
   'fonte/relacoes.js',
+  'fonte/dialogos.js',
   'fonte/reputacao.js',
   'fonte/idades.js',
   'fonte/variancia.js',
@@ -45,14 +47,17 @@ export const MODULOS = [
   'fonte/viagem.js',
   'fonte/combate.js',
   'fonte/situacoes.js',
+  'fonte/diretor.js',
   'fonte/campanha.js',
   'fonte/build-curta.js',
+  'fonte/narrativa.js',
+  'fonte/interpretador.js',
   'fonte/jogo.js',
   'fonte/gravacao.js',
   'fonte/interface.js',
 ];
 
-export const EXEMPLOS = ['alvin', 'argento-vampir', 'rwby', 'naruto', 'dragonball', 'my-hero-academia', 'high-school-dxd', 'konosuba'];
+export const EXEMPLOS = ['alvin', 'argento-vampir', 'one-piece', 'frieren', 'kimetsu-no-yaiba', 'pokemon', 'the-witcher', 'rwby', 'naruto', 'dragonball', 'my-hero-academia', 'high-school-dxd', 'konosuba'];
 
 export function limparModulo(src) {
   return src

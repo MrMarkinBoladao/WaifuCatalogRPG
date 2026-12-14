@@ -1,0 +1,12 @@
+{
+  "pessoas": [
+    { "nome": "Bronya Rand", "obra": "Honkai: Star Rail", "tracos": ["seria", "leal", "orgulhosa"], "interesses": ["leitura", "treino"] },
+    { "nome": "Seele", "obra": "Honkai: Star Rail", "tracos": ["competitiva", "orgulhosa", "leal"], "interesses": ["treino", "comida"] },
+    { "nome": "Natasha", "obra": "Honkai: Star Rail", "tracos": ["gentil", "seria"], "interesses": ["leitura", "descanso"] },
+    { "nome": "Serval Landau", "obra": "Honkai: Star Rail", "tracos": ["alegre", "gentil"], "interesses": ["musica", "tecnologia"] },
+    { "nome": "Gepard Landau", "obra": "Honkai: Star Rail", "tracos": ["seria", "leal"], "interesses": ["treino"] },
+    { "nome": "Pelageya \"Pela\" Sergeyevna", "obra": "Honkai: Star Rail", "tracos": ["calculista", "seria", "timida"], "interesses": ["leitura", "tecnologia"] },
+    { "nome": "Hook", "obra": "Honkai: Star Rail", "tracos": ["orgulhosa", "alegre", "competitiva"], "interesses": ["festa", "comida"] },
+    { "nome": "March 7th", "obra": "Honkai: Star Rail", "tracos": ["alegre", "gentil"], "interesses": ["compras", "festa"] }
+  ]
+}

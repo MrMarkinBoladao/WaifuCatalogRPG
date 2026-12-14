@@ -1,0 +1,3 @@
+{ "arq": "bleach", "contractor": "Bia", "mundo": "Bleach", "condicao": "Standard", "dr": 6, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/soul-talent", "talents/communication-talent", "talents/athletic-talent"],
+  "comps": [["Matsumoto Rangiku", "Bleach", 6], ["Arisawa Tatsuki", "Bleach", 2]], "formato": "wcb" }

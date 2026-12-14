@@ -1,0 +1,196 @@
+{
+  "_sobre": "Chainsaw Man, condição Earth: Tóquio nos dias da Divisão Especial 4 da Segurança Pública, do hotel do oitavo andar até os assassinos estrangeiros que vêm atrás do coração de motosserra. A condição Hell (o Inferno) usa o mapa genérico. O grupo é gente de fora contratada como caçadora de demônios. Quem só aparece na segunda parte do mangá, os demônios primordiais e as versões posteriores ficam fora dos encontros. Violência sem detalhe gráfico.",
+  "id": "chainsaw-man",
+  "obra": "Chainsaw Man",
+  "condicao": "Earth",
+  "moeda": { "formato": "{v} ienes", "porDolar": 150 },
+  "tema": { "destaque": "#f26b38", "segunda": "#6d8fb3", "clima": "Tóquio, anos 90: sirenes, cigarro barato e contratos assinados com sangue." },
+  "lugares": [
+    {
+      "id": "ruas-de-toquio",
+      "nome": "Ruas de Tóquio",
+      "descricao": "Avenidas cheias, vielas de bar, cartazes de recompensa por demônio colados nos postes e uma viatura da polícia em cada esquina.",
+      "tags": ["cidade", "mercado", "taverna", "lei"],
+      "inicio": true,
+      "calmo": "Tóquio segue barulhenta {periodo}, e nenhum demônio resolve aparecer. Os cartazes de recompensa continuam nos postes."
+    },
+    {
+      "id": "sede-da-seguranca",
+      "nome": "Sede da Segurança Pública",
+      "descricao": "Um prédio de escritórios cinza onde os caçadores de demônios do governo batem ponto, entregam relatório e recebem contrato novo.",
+      "tags": ["lei", "seguro", "tecnologia"],
+      "calmo": "Telefones tocando, papelada, café frio. Na sede, {periodo}, ninguém tem tempo para o grupo."
+    },
+    {
+      "id": "apartamento",
+      "nome": "Apartamento da Divisão 4",
+      "descricao": "Um apartamento apertado dividido por caçadores da Divisão 4: louça na pia, uma televisão velha e alguém sempre dormindo no sofá.",
+      "tags": ["seguro"],
+      "calmo": "O apartamento está quieto {periodo}. Alguém deixou arroz na panela."
+    },
+    {
+      "id": "hotel",
+      "nome": "Hotel do oitavo andar",
+      "descricao": "Um hotel comercial onde a Divisão 4 já ficou presa num corredor que não acabava. A gerência reabriu, mas o oitavo andar continua interditado.",
+      "tags": ["cidade", "sobrenatural"],
+      "calmo": "O elevador para no sétimo andar {periodo} e se recusa a subir. Melhor assim."
+    },
+    {
+      "id": "cafe",
+      "nome": "Café do bairro",
+      "descricao": "Um café pequeno perto de uma cabine telefônica, com balcão de madeira, cheiro de grão torrado e uma atendente que sabe o pedido de todo mundo.",
+      "tags": ["cidade", "taverna"],
+      "calmo": "O café está vazio {periodo}. Lá fora, começa a garoar."
+    },
+    {
+      "id": "zona-interditada",
+      "nome": "Zona interditada",
+      "descricao": "Quarteirões cercados depois de um ataque de demônio: prédios rachados, carros esmagados e fitas amarelas que ninguém respeita.",
+      "tags": ["ruinas", "sobrenatural", "ermo"],
+      "calmo": "Nada se mexe entre os prédios rachados {periodo}. Nem os ratos."
+    },
+    {
+      "id": "loja-de-departamentos",
+      "nome": "Loja de departamentos",
+      "descricao": "Oito andares de vitrines, escadas rolantes e manequins. No fim do expediente, as luzes se apagam andar por andar.",
+      "tags": ["cidade", "mercado"],
+      "calmo": "Música ambiente, ar-condicionado e gente olhando vitrine {periodo}. Os manequins estão onde sempre estiveram."
+    },
+    {
+      "id": "celas-do-subsolo",
+      "nome": "Celas do subsolo",
+      "descricao": "Um andar que não aparece no elevador da sede: celas onde a Segurança Pública guarda demônios capturados, e onde alguns caçadores vão fechar contratos.",
+      "tags": ["subterraneo", "sobrenatural", "lei"],
+      "escondido": true,
+      "calmo": "Corrente arrastando no escuro, {periodo}. Ninguém abre a cela do fundo."
+    }
+  ],
+  "personagens": {
+    "criaturas": ["Darkness Devil", "Gun Devil", "Future Devil", "Ghost Devil", "Hell Devil", "Death Devil", "Chainsaw Devil/Pochita", "Falling Devil", "Tomato Devil"],
+    "foraDosEncontros": ["Darkness Devil", "Gun Devil", "Hell Devil", "Death Devil", "Chainsaw Devil/Pochita", "Falling Devil", "Aki Hayakawa (Gun Fiend)", "Nayuta", "Mitaka Asa", "Yoru", "Fami", "Yuko", "Miri Sugo/Sword Man", "Fumiko Mifune", "Tsugihagi", "Whip Hybrid"],
+    "grupos": {
+      "divisao-4": ["Makima", "Aki Hayakawa", "Power", "Himeno", "Higashiyama Kobeni", "Denji/Chainsaw Man", "Kishibe", "Angel Devil", "Beam", "Galgali", "Prinz", "Michiko Tendo"],
+      "cacadores": ["Aki Hayakawa", "Power", "Himeno", "Higashiyama Kobeni", "Denji/Chainsaw Man", "Kishibe", "Angel Devil", "Beam", "Galgali", "Michiko Tendo", "Hirofumi Yoshida"],
+      "seguidores-da-arma": ["Katana Man", "Sawatari Akane"],
+      "assassinos": ["Quanxi", "Pingsti", "Long", "Cosmo", "Santa Claus", "Reze"]
+    },
+    "rotinas": {
+      "Makima": { "manha": "sede-da-seguranca", "tarde": "sede-da-seguranca" },
+      "Aki Hayakawa": { "manha": "ruas-de-toquio", "tarde": "sede-da-seguranca", "noite": "apartamento" },
+      "Power": { "manha": "apartamento", "tarde": "ruas-de-toquio", "noite": "apartamento" },
+      "Denji/Chainsaw Man": { "manha": "apartamento", "tarde": "ruas-de-toquio", "noite": "apartamento" },
+      "Himeno": { "manha": "sede-da-seguranca", "tarde": "ruas-de-toquio", "noite": "ruas-de-toquio" },
+      "Higashiyama Kobeni": { "manha": "sede-da-seguranca", "tarde": "ruas-de-toquio" },
+      "Kishibe": { "manha": "sede-da-seguranca", "noite": "ruas-de-toquio" },
+      "Reze": { "manha": "cafe", "tarde": "cafe" },
+      "Hirofumi Yoshida": { "tarde": "ruas-de-toquio", "noite": "cafe" }
+    }
+  },
+  "inimigos": {
+    "fera": { "nome": "Demônio pequeno", "figurante": false },
+    "fera-grande": { "nome": "Demônio de rua", "figurante": false },
+    "monstro": { "nome": "Demônio solto", "figurante": false },
+    "demonio-menor": { "nome": "Demônio contratado" },
+    "capanga": { "nome": "Capanga da yakuza" },
+    "veterano": { "nome": "Caçador renegado" },
+    "assassino": { "nome": "Assassino estrangeiro" },
+    "guarda": { "nome": "Policial de Tóquio" },
+    "cultista": { "nome": "Devoto do Demônio da Arma" }
+  },
+  "faccoes": {
+    "seguranca-publica": { "nome": "Segurança Pública (Divisão 4)", "grupo": "divisao-4", "rivais": ["seguidores-da-arma", "assassinos"] },
+    "seguidores-da-arma": { "nome": "Seguidores do Demônio da Arma", "grupo": "seguidores-da-arma", "rivais": ["seguranca-publica"] },
+    "assassinos": { "nome": "Assassinos estrangeiros", "grupo": "assassinos", "rivais": ["seguranca-publica"] }
+  },
+  "eventos": [
+    {
+      "id": "dia-de-pagamento",
+      "nome": "Dia de pagamento",
+      "descricao": "Todo dia 25, a Segurança Pública paga os caçadores, e meia Divisão 4 vai beber no mesmo bar.",
+      "dias": { "cada": 30, "deslocamento": 24, "duracao": 1 },
+      "lugar": "ruas-de-toquio"
+    },
+    {
+      "id": "festival-de-verao",
+      "nome": "Festival de verão",
+      "descricao": "Barracas de comida, fogos sobre o rio e uma multidão inteira de quimono, que a Segurança Pública tem de vigiar.",
+      "dias": { "cada": 45, "deslocamento": 20, "duracao": 2 },
+      "lugar": "ruas-de-toquio",
+      "quando": { "flag": { "nome": "divisao-4", "min": 2 } }
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "divisao-4",
+      "titulo": "Caçadores da Divisão 4",
+      "capitulos": [
+        {
+          "titulo": "A coleira",
+          "objetivo": "A Segurança Pública quer conhecer os forasteiros que andam matando demônios de graça. Vá até a sede.",
+          "lugar": "sede-da-seguranca",
+          "situacoes": ["obras/chainsaw-man/a-coleira"],
+          "concluido": { "flag": { "nome": "divisao-4", "min": 1 } }
+        },
+        {
+          "titulo": "O oitavo andar",
+          "objetivo": "Um demônio procurado se escondeu num hotel comercial. A Divisão 4 vai entrar, e o grupo vai junto. Vá até o hotel.",
+          "lugar": "hotel",
+          "situacoes": ["obras/chainsaw-man/oitavo-andar"],
+          "concluido": { "flag": { "nome": "divisao-4", "min": 2 } }
+        },
+        {
+          "titulo": "Lâmina na noite",
+          "objetivo": "Corre o boato de que alguém quer o coração de motosserra e vai atacar a Divisão 4 numa noite de folga. Fique de olho nas ruas, à noite.",
+          "lugar": "ruas-de-toquio",
+          "periodo": "noite",
+          "situacoes": ["obras/chainsaw-man/lamina-na-noite"],
+          "concluido": { "flag": { "nome": "divisao-4", "min": 3 } }
+        },
+        {
+          "titulo": "A garota do café",
+          "objetivo": "A atendente do café do bairro sorri demais para quem caça demônios. Alguém do grupo quer entender por quê. Vá até o café.",
+          "lugar": "cafe",
+          "quando": { "flag": { "nome": "parceiros", "min": 1 } },
+          "situacoes": ["obras/chainsaw-man/garota-do-cafe"],
+          "concluido": { "flag": { "nome": "divisao-4", "min": 4 } }
+        },
+        {
+          "titulo": "A lista",
+          "objetivo": "A chefia da Divisão 4 tem um serviço que não vai para o relatório: uma lista de nomes ligados ao Demônio da Arma. Pegue a lista na sede.",
+          "lugar": "sede-da-seguranca",
+          "quando": { "flag": { "nome": "parceiros", "max": 0 } },
+          "situacoes": ["obras/chainsaw-man/a-lista"],
+          "concluido": { "flag": { "nome": "divisao-4", "min": 4 } }
+        },
+        {
+          "titulo": "Os assassinos",
+          "objetivo": "Assassinos de vários países chegaram a Tóquio atrás do coração de motosserra. A emboscada vai ser na loja de departamentos. Vá até lá.",
+          "lugar": "loja-de-departamentos",
+          "situacoes": ["obras/chainsaw-man/os-assassinos"],
+          "concluido": { "flag": { "nome": "divisao-4", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "preco-de-um-cao",
+          "titulo": "O preço de um cão",
+          "quando": { "flag": "vendeu-o-coracao" },
+          "texto": "O dinheiro dos assassinos dá para sumir de Tóquio por um bom tempo, e é isso que {contractor} faz. A Segurança Pública põe o nome do grupo num cartaz de recompensa, ao lado dos demônios. Ninguém da Divisão 4 rasga o cartaz."
+        },
+        {
+          "id": "familia",
+          "titulo": "Família de mentira",
+          "quando": { "todas": [{ "flag": { "nome": "parceiros", "min": 3 } }, { "reputacao": { "faccao": "seguranca-publica", "min": 20 } }] },
+          "texto": "A loja de departamentos fica de pé, e todo mundo da Divisão 4 também. Naquela noite, o apartamento lota: gente sentada no chão, panela de sukiyaki no meio, briga por causa do último pedaço de carne. Ninguém ali é parente de ninguém, e {contractor} tem lugar cativo na mesa."
+        },
+        {
+          "id": "cao-da-chefia",
+          "titulo": "Cão de guarda",
+          "quando": { "flag": { "nome": "coleira", "min": 3 } },
+          "texto": "A chefia da Divisão 4 elogia o grupo no relatório e manda um contrato novo na mesma tarde. {contractor} faz tudo o que pedem, rápido e sem perguntar, e é por isso mesmo que ninguém da divisão senta perto do grupo no refeitório. Funciona. Por enquanto."
+        }
+      ],
+      "fim": "Os assassinos vão embora de Tóquio, ou para baixo da terra. A Divisão 4 conta os seus e volta ao trabalho, porque demônio não tira folga. {contractor} tem um crachá da Segurança Pública no bolso, e isso, em Tóquio, é quase um lar."
+    }
+  ]
+}

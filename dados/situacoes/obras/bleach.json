@@ -1,0 +1,847 @@
+{
+  "_sobre": "Bleach (condição Standard): a campanha 'A sentença da colina' (flags soul-society, rebeldia e aizen-exposto; ver dados/mundos/bleach.json) e a vida entre Karakura e a Soul Society. A flag rebeldia soma o jeito do contractor: entrar pela força, por baixo e por cima do muro sobe; pedir passagem, papel e audiência desce. Ela escolhe se o grupo atravessa o Seireitei como invasor ou como réu. A campanha tem três versões dos parágrafos sobre a condenada (Kuchiki Rukia no mundo, Rukia com o grupo, Rukia fora da história) e duas sobre o capitão por trás de tudo (Sosuke Aizen no mundo ou na build).",
+  "comum": { "quando": { "obra": "Bleach", "condicaoDoMundo": "Standard" } },
+  "situacoes": [
+    {
+      "id": "hollow-em-karakura",
+      "titulo": "Um Hollow em Karakura",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "karakura",
+      "periodo": "noite",
+      "alvo": { "nome": "Kuchiki Rukia", "obra": "Bleach" },
+      "texto": [
+        "Um uivo que ninguém na rua escuta, e uma parede de casa que racha sozinha. No meio da poeira, uma criatura de máscara branca e buraco no peito agarra uma alma de criança que estava no ponto de ônibus.",
+        "Do telhado desce {alvo}, de quimono preto e espada curta, e para no ar quando vê o grupo. Gente viva não devia conseguir ver nada disso. O grupo vê tudo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar ao lado da Shinigami",
+          "resultado": {
+            "texto": ["{alvo} grita para o grupo sair do caminho. O grupo não sai."],
+            "efeitos": [
+              { "flag": { "nome": "soul-society", "valor": 1 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera-grande", "quantidade": 1 }, { "inimigo": "fera", "quantidade": 1 }],
+                  "vitoria": {
+                    "texto": ["A máscara racha ao meio e o Hollow se desfaz em fumaça. {alvo} encosta a empunhadura na testa da alma da criança, que some em paz, e depois olha para o grupo como quem tem um relatório muito difícil para escrever."],
+                    "efeitos": [{ "xp": 10 }, { "afinidade": 20 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo lutou ao lado de {alvo} contra um Hollow em Karakura.", "pessoa": "alvo", "chave": "rukia-salva", "peso": 2, "eco": "Em {lugar}, a parede rachada da noite do Hollow ainda não foi consertada, e o grupo sabe por quê." } }]
+                  },
+                  "derrota": { "texto": ["O grupo cai na calçada, mas segurou o Hollow tempo bastante. {alvo} termina sozinha o que o grupo começou e, antes de sumir, apaga o rastro da briga com um aparelho esquisito."], "efeitos": [{ "afinidade": 10 }] },
+                  "fuga": { "texto": ["O grupo recua para a outra rua. Ouve o fim da luta, e depois um silêncio limpo."], "efeitos": [{ "afinidade": -5 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Tirar os vivos da rua enquanto ela luta",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Uma família do sobrado, um entregador de moto, um senhor que não ouvia nada. Quando o último sai, o Hollow já caiu. {alvo} encara o grupo com respeito e desconfiança, nessa ordem."],
+            "efeitos": [{ "xp": 7 }, { "afinidade": 12 }, { "reputacao": { "faccao": "karakura", "valor": 8 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou os vivos da rua na noite do Hollow em Karakura.", "chave": "rukia-salva", "peso": 2, "eco": "Em {lugar}, a família do sobrado ainda fala do grupo que apareceu do nada naquela noite." } }, { "flag": { "nome": "soul-society", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["Uma viga cai antes de o grupo chegar à família. Ninguém morre, mas ninguém sai sem arranhão, e o grupo também não."],
+            "efeitos": [{ "xp": 4 }, { "dano": 15 }, { "reputacao": { "faccao": "karakura", "valor": 4 } }, { "flag": { "nome": "soul-society", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Esconder a Shinigami ferida dos olhos da Soul Society",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["{alvo} gastou o que tinha. O grupo a leva para um depósito vazio e cobre o rastro de reiatsu com o que dá. De manhã, {alvo} diz que a Soul Society não vai gostar, e agradece mesmo assim."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 18 }, { "flag": { "nome": "rebeldia", "somar": 1 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo escondeu {alvo}, ferida, da Soul Society.", "pessoa": "alvo", "chave": "rukia-salva", "peso": 2 } }, { "flag": { "nome": "soul-society", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["Uma borboleta preta pousa na janela do depósito antes do amanhecer. A Soul Society sabe onde ela está, e agora sabe do grupo."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 10 }, { "flag": { "nome": "rebeldia", "somar": 1 } }, { "reputacao": { "faccao": "gotei", "valor": -5 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo tentou esconder {alvo}, ferida, da Soul Society.", "pessoa": "alvo", "chave": "rukia-salva", "peso": 2 } }, { "flag": { "nome": "soul-society", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Guiar a alma da criança para longe do Hollow",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/psychic-talent"] },
+          "dica": "Soul ou Psychic Talent: você enxerga almas e sabe como acalmá-las.",
+          "resultado": {
+            "texto": ["Com a criança longe, o Hollow perde a isca e erra o bote. {alvo} só precisa de um golpe. Depois pergunta, curiosa, como um vivo sabe acalmar uma alma assim."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 15 }, { "lembrar": { "tipo": "resgate", "texto": "O grupo afastou a alma de uma criança do Hollow, ao lado de {alvo}.", "pessoa": "alvo", "chave": "rukia-salva", "peso": 2, "eco": "No ponto de ônibus de {lugar}, alguém deixa flores para uma criança que já não está lá." } }, { "flag": { "nome": "soul-society", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "loja-de-doces",
+      "titulo": "A loja de doces",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "loja-urahara",
+      "alvo": { "nome": "Kisuke Urahara", "obra": "Bleach" },
+      "texto": [
+        { "quando": { "nao": { "naBuild": "Kuchiki Rukia" } }, "texto": "Duas noites depois, um capitão e um tenente da Soul Society levaram Kuchiki Rukia de volta, presa por ter passado os poderes a um humano. Central 46 já decidiu: execução na colina Sōkyoku." },
+        { "quando": { "companion": { "nome": "Kuchiki Rukia" } }, "texto": "Duas noites depois, uma borboleta preta trouxe a ordem: Central 46 condenou Rukia à execução na colina Sōkyoku. Ela leu, dobrou o papel e disse que vai lá, com o grupo, para ouvir a sentença na cara de quem a escreveu." },
+        { "quando": { "todas": [{ "naBuild": "Kuchiki Rukia" }, { "nao": { "companion": { "nome": "Kuchiki Rukia" } } }] }, "texto": "A Shinigami da noite do Hollow não está mais ao alcance de ninguém, mas a Soul Society quer uma cabeça. Central 46 condenou no lugar dela a oficial que cobriu os relatórios de Karakura: execução na colina Sōkyoku." },
+        "Na Loja Urahara, um homem de chapéu listrado e tamancos abana um leque atrás do balcão. {alvo} já sabia que o grupo vinha. Sabe também que só há um jeito de chegar à Soul Society sem morrer, e que ele não vende isso a qualquer um."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o teste de {alvo} no porão da loja",
+          "resultado": {
+            "texto": ["Embaixo da loja há um deserto inteiro, com céu pintado. {alvo} tira a bengala da espada e diz que só quer ver se o grupo sobrevive três minutos."],
+            "efeitos": [
+              { "flag": { "nome": "soul-society", "valor": 2 } },
+              {
+                "combate": {
+                  "inimigos": [{ "alvo": true, "acoes": ["analise"] }],
+                  "amistoso": true,
+                  "vitoria": { "texto": ["Três minutos e meio. {alvo} guarda a espada, ri por trás do leque e diz que o portão fica pronto em uma semana. Vai cobrar depois."], "efeitos": [{ "xp": 12 }, { "afinidade": 15 }, { "flag": { "nome": "rebeldia", "somar": 1 } }] },
+                  "derrota": { "texto": ["Dois minutos. {alvo} serve chá aos caídos e diz que dá para trabalhar com isso. O portão fica pronto do mesmo jeito, só com mais sermão."], "efeitos": [{ "xp": 6 }, { "afinidade": 5 }, { "flag": { "nome": "rebeldia", "somar": 1 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir que {alvo} avise a Soul Society que o grupo vem para ser ouvido",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["{alvo} fecha o leque devagar. Diz que é uma ideia ingênua e interessante, e manda uma borboleta preta por um canal que não devia ter. O portão se abre do mesmo jeito, mas do outro lado alguém vai estar esperando para ouvir."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 10 }, { "flag": { "nome": "rebeldia", "somar": -1 } }, { "reputacao": { "faccao": "gotei", "valor": 5 } }, { "flag": { "nome": "soul-society", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} ri e diz que a Soul Society não ouve forasteiro, só prende. Abre o portão mesmo assim. Do outro lado, ninguém vai estar esperando."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "soul-society", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Pagar o portão com o que a Company tem no caixa",
+          "resultado": {
+            "texto": ["{alvo} conta o dinheiro duas vezes, com um sorriso de quem já sabia o valor. O portão fica pronto em três dias, sem teste e sem sermão."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "0 - dr" }, { "afinidade": 5 }, { "flag": { "nome": "soul-society", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Ajudar a calibrar o portão com o que a build sabe de almas",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/engineering-talent"] },
+          "dica": "Soul ou Engineering Talent: um portão de almas também é uma máquina.",
+          "resultado": {
+            "texto": ["Uma noite inteira no porão, entre fórmulas de kidō e fios de cobre. {alvo} para no meio de uma frase e olha para {contractor} com um interesse que não é de comerciante. O portão fica estável o bastante para atravessar sem pressa."],
+            "efeitos": [{ "xp": 9 }, { "afinidade": 18 }, { "flag": { "nome": "atravessia-calma", "valor": 1 } }, { "flag": { "nome": "soul-society", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "travessia-do-dangai",
+      "titulo": "O Dangai",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "dangai",
+      "texto": [
+        "O portão se abre num corredor sem fim de paredes que escorrem devagar, como tinta grossa. O tempo aqui corre diferente: ficar parado é ficar velho.",
+        "Lá atrás, uma luz grande vem varrendo o corredor, apagando tudo o que encontra. O limpador do Dangai. Lá na frente, a saída cai direto no Rukongai, a um passo do muro do Seireitei.",
+        { "quando": { "flag": "atravessia-calma" }, "texto": "O portão calibrado segura as paredes um pouco mais longe. Dá tempo de pensar antes de correr." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Correr, sair no Rukongai e entrar no Seireitei por cima do muro, no canhão de Shiba Kuukaku",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O grupo sai do Dangai rolando na poeira do Rukongai. Dois dias depois, uma mulher de um braço só e fogos de artifício na cabeça dispara o grupo numa bala de reishi por cima do muro. A Soul Society inteira vê a explosão."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "rebeldia", "somar": 1 } }, { "reputacao": { "faccao": "gotei", "valor": -8 } }, { "reputacao": { "faccao": "ryoka", "valor": 8 } }, { "flag": { "nome": "soul-society", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["A luz encosta nas costas do grupo antes da saída. Ninguém fica para trás, mas todos saem com a roupa queimada e a cabeça zunindo. O canhão, dois dias depois, dispara do mesmo jeito."],
+            "efeitos": [{ "xp": 6 }, { "dano": 20 }, { "flag": { "nome": "rebeldia", "somar": 1 } }, { "reputacao": { "faccao": "gotei", "valor": -8 } }, { "flag": { "nome": "soul-society", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Firmar o chão com reishi, sair devagar e bater no portão oeste pedindo passagem",
+          "teste": { "tipo": "mistico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["O chão endurece sob os pés, e o grupo sai do Dangai em fila. No portão oeste, o grupo se apresenta ao guardião gigante e pede para ser levado a um capitão. Ele pensa muito, coça a cabeça e manda chamar alguém."],
+            "efeitos": [{ "xp": 9 }, { "flag": { "nome": "rebeldia", "somar": -1 } }, { "reputacao": { "faccao": "gotei", "valor": 10 } }, { "flag": { "nome": "soul-society", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["O reishi escorrega e o grupo corre o último trecho do mesmo jeito. Mas, no portão oeste, ainda pede passagem em vez de pular o muro, e isso conta."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }, { "flag": { "nome": "rebeldia", "somar": -1 } }, { "reputacao": { "faccao": "gotei", "valor": 5 } }, { "flag": { "nome": "soul-society", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Atravessar o Dangai de uma vez, sem que o limpador alcance ninguém",
+          "quando": { "temAlguma": ["talents/athletic-talent", "talents/exploration-talent"] },
+          "dica": "Athletic ou Exploration Talent: você acha o ritmo do corredor.",
+          "resultado": {
+            "texto": ["O corredor tem padrão, e a build de {contractor} enxerga: três passos, uma curva, três passos. O grupo sai do Dangai antes da luz chegar perto e escolhe com calma como entrar. Pelo canhão, que é mais rápido."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "rebeldia", "somar": 1 } }, { "flag": { "nome": "soul-society", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "invasores-no-seireitei",
+      "titulo": "Invasores no Seireitei",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "seireitei",
+      "alvo": { "nome": "Abarai Renji", "obra": "Bleach" },
+      "texto": [
+        "O alarme toca em todas as divisões: ryoka dentro dos muros. Num corredor branco que parece igual a todos os outros, {alvo}, de cabelo vermelho preso e tatuagens na testa, fecha o caminho com a zanpakutō já desembainhada.",
+        { "quando": { "nao": { "naBuild": "Kuchiki Rukia" } }, "texto": "{alvo} quer saber por que forasteiros arriscam a pele por Rukia. Pela cara, sabe a resposta melhor que o grupo." },
+        { "quando": { "companion": { "nome": "Kuchiki Rukia" } }, "texto": "{alvo} vê Rukia atrás do grupo e baixa a espada um palmo. Depois levanta de novo. Ordem é ordem." },
+        { "quando": { "todas": [{ "naBuild": "Kuchiki Rukia" }, { "nao": { "companion": { "nome": "Kuchiki Rukia" } } }] }, "texto": "{alvo} quer saber por que forasteiros arriscam a pele por uma oficial que nem conhecem. Não espera resposta." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Passar por {alvo} na marra",
+          "resultado": {
+            "texto": ["{alvo} solta a espada, que se estica em segmentos como uma cobra de lâminas."],
+            "efeitos": [
+              { "flag": { "nome": "soul-society", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "letal": false,
+                  "vitoria": {
+                    "texto": ["{alvo} cai de costas no corredor e fica ali, olhando o céu, rindo de raiva. Antes de o grupo seguir, pede uma coisa só: que salvem a condenada, já que ele não conseguiu."],
+                    "efeitos": [{ "xp": 14 }, { "afinidade": 15 }, { "reputacao": { "faccao": "gotei", "valor": -5 } }, { "flag": { "nome": "rebeldia", "somar": 1 } }]
+                  },
+                  "derrota": { "texto": ["O grupo acorda numa cela da 6ª Divisão. Um Shinigami miúdo da 4ª vem trocar os curativos e, sem querer, deixa a porta destrancada."], "efeitos": [{ "reputacao": { "faccao": "gotei", "valor": -3 } }] },
+                  "fuga": { "texto": ["O grupo some pelos telhados. {alvo} não corre atrás. Fica no corredor, pensando."] },
+                  "captura": {
+                    "texto": ["{alvo} solta a zanpakutō no chão do corredor, sem fôlego e sem ordem que valha a pena cumprir. O contrato fecha ali mesmo, e o tenente da 6ª Divisão entra no grupo dizendo que só quer ver a colina de perto."],
+                    "efeitos": [{ "xp": 12 }, { "reputacao": { "faccao": "gotei", "valor": -8 } }]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar a {alvo} se ele concorda com a sentença",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "pressao" },
+          "sucesso": {
+            "texto": ["{alvo} não responde. Embainha a espada, aponta um corredor à esquerda e diz que, se alguém perguntar, ele não viu ninguém. O grupo segue até a torre onde a condenada está presa e acha, no caminho, a sala de um capitão morto ontem, pregado num muro. Alguma coisa ali não bate."],
+            "efeitos": [{ "xp": 12 }, { "afinidade": 20 }, { "flag": "pista-de-aizen" }, { "flag": { "nome": "soul-society", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} manda o grupo calar a boca e ataca. O grupo sai do corredor ferido, por uma janela, e perde meio dia se escondendo nos esgotos do Seireitei."],
+            "efeitos": [{ "xp": 6 }, { "dano": 20 }, { "afinidade": -5 }, { "flag": { "nome": "soul-society", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Dar a volta pelos esgotos do Seireitei",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Os esgotos do Seireitei são da 4ª Divisão, e ninguém olha para a 4ª. O grupo sai na base da torre de prisão sem cruzar com {alvo}, e com um mapa desenhado por um faxineiro muito nervoso."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "rebeldia", "somar": 1 } }, { "flag": { "nome": "soul-society", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["Um tenente de patrulha vê o grupo descer. O alarme toca de novo, e o grupo passa o dia fugindo de corredor em corredor até achar a torre."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }, { "reputacao": { "faccao": "gotei", "valor": -5 } }, { "flag": { "nome": "soul-society", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Ler o reiatsu do corredor e achar o que está errado no Seireitei",
+          "quando": { "temAlguma": ["talents/psychic-talent", "talents/soul-talent", "defenses/mind-defense"] },
+          "dica": "Psychic, Soul ou Mind Defense: ilusão bem-feita ainda tem cheiro.",
+          "resultado": {
+            "texto": ["No muro onde o capitão da 5ª Divisão foi achado morto, o reiatsu está errado: é de um corpo que nunca viveu. {contractor} mostra a {alvo}, que fica branco. Ele abre o caminho sem dizer nada."],
+            "efeitos": [{ "xp": 12 }, { "afinidade": 15 }, { "flag": "pista-de-aizen" }, { "flag": { "nome": "soul-society", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "audiencia-no-seireitei",
+      "titulo": "Audiência no Seireitei",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "seireitei",
+      "alvo": { "nome": "Unohana Retsu", "obra": "Bleach" },
+      "texto": [
+        "O grupo entrou pelo portão e foi entregue à 4ª Divisão, que cuida de quem não sabe para onde mandar. {alvo}, capitã de trança na frente do peito e sorriso que não mexe, serve chá enquanto o processo anda.",
+        { "quando": { "nao": { "naBuild": "Kuchiki Rukia" } }, "texto": "O pedido do grupo, ser ouvido por Central 46 antes da execução de Kuchiki Rukia, subiu ontem. Não voltou. Nem a recusa." },
+        { "quando": { "companion": { "nome": "Kuchiki Rukia" } }, "texto": "Rukia está na sala ao lado, sob custódia da 4ª, por insistência de {alvo}. O pedido do grupo, que a sentença seja dita em público, subiu ontem e não voltou." },
+        { "quando": { "todas": [{ "naBuild": "Kuchiki Rukia" }, { "nao": { "companion": { "nome": "Kuchiki Rukia" } } }] }, "texto": "O pedido do grupo, ser ouvido antes da execução da oficial condenada no lugar de outra, subiu ontem. Não voltou." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pedir a {alvo} para ir junto até a câmara de Central 46",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["{alvo} pousa a xícara. Diz que também estranhou o silêncio. A câmara de Central 46 está trancada por dentro, e o que tem lá dentro é o que ninguém devia ver: os quarenta e seis juízes, mortos há dias. Alguém vem dando ordens em nome deles."],
+            "efeitos": [{ "xp": 14 }, { "afinidade": 20 }, { "flag": "pista-de-aizen" }, { "reputacao": { "faccao": "gotei", "valor": 10 } }, { "flag": { "nome": "soul-society", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} sorri do mesmo jeito e diz que a 4ª Divisão não tem autoridade para isso. O grupo espera mais dois dias, e a resposta chega de uma vez: execução antecipada."],
+            "efeitos": [{ "xp": 6 }, { "tempo": 1 }, { "flag": { "nome": "soul-society", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Escrever a defesa da condenada para os capitães, um por um",
+          "teste": { "tipo": "administrativo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Treze cópias, à mão, levadas por um Shinigami miúdo da 4ª que anda mais depressa do que parece. Dois capitães respondem. Um deles, o da 13ª, pede para conhecer o grupo antes da colina."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 10 }, { "reputacao": { "faccao": "gotei", "valor": 15 } }, { "flag": { "nome": "rebeldia", "somar": -1 } }, { "flag": { "nome": "soul-society", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["As cópias chegam. Ninguém responde. Mas o grupo passou a semana do jeito certo, e isso alguém anotou."],
+            "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "gotei", "valor": 5 } }, { "flag": { "nome": "soul-society", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Ajudar a 4ª Divisão com os feridos enquanto espera",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Blessed ou Soul Talent: cura é uma língua que a 4ª Divisão entende.",
+          "resultado": {
+            "texto": ["Três dias de enfermaria. {alvo} observa sem dizer nada e, no quarto dia, leva o grupo para dentro de uma sala que não aparece em nenhuma planta: a câmara de Central 46, onde todos os juízes estão mortos há dias."],
+            "efeitos": [{ "xp": 12 }, { "afinidade": 25 }, { "flag": "pista-de-aizen" }, { "reputacao": { "faccao": "gotei", "valor": 12 } }, { "flag": { "nome": "soul-society", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "colina-sokyoku",
+      "titulo": "A colina Sōkyoku",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "colina-sokyoku",
+      "texto": [
+        "A execução foi antecipada para o meio-dia. Na colina, capitães e tenentes em fila, e a alabarda gigante acordando: ela vira uma ave de fogo antes do golpe.",
+        { "quando": { "nao": { "naBuild": "Kuchiki Rukia" } }, "texto": "No cadafalso, Kuchiki Rukia olha para baixo e vê o grupo. Não pede nada." },
+        { "quando": { "companion": { "nome": "Kuchiki Rukia" } }, "texto": "Rukia sobe a colina ao lado do grupo, de cabeça erguida, para se entregar diante de todos e exigir que a sentença seja dita em voz alta." },
+        { "quando": { "todas": [{ "naBuild": "Kuchiki Rukia" }, { "nao": { "companion": { "nome": "Kuchiki Rukia" } } }] }, "texto": "No cadafalso, a oficial que cobriu os relatórios de Karakura espera a ave de fogo sem entender direito por que está ali." },
+        { "quando": { "todas": [{ "flag": "pista-de-aizen" }, { "nao": { "naBuild": "Sosuke Aizen" } }] }, "texto": "O grupo sabe o que os capitães não sabem: Central 46 está morta há dias, e o capitão da 5ª Divisão, enterrado com honras, nunca morreu." },
+        { "quando": { "naBuild": "Sosuke Aizen" }, "texto": "Sem o capitão que armou tudo isso por trás, a sentença é só a burocracia de mil anos fazendo o que sempre fez: errar com convicção." },
+        { "quando": { "lembra": "rukia-salva" }, "texto": "Lá embaixo, um capitão de cabelo branco, doente, reconhece o grupo do relatório de Karakura e dá um passo para fora da fila." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Revelar diante de todos o que Central 46 escondia",
+          "quando": { "todas": [{ "flag": "pista-de-aizen" }, { "nao": { "naBuild": "Sosuke Aizen" } }] },
+          "dica": "O grupo viu a câmara, ou o corpo que nunca viveu.",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A colina fica em silêncio. Um capitão manda verificar. Quando a verdade volta da câmara, o céu se abre sobre a colina e o capitão que todos enterraram aparece no alto, sorrindo, levando a ave de fogo embora com um aceno. A execução não acontece, e a Soul Society sabe a quem agradecer pelo aviso."],
+            "efeitos": [{ "xp": 18 }, { "flag": "aizen-exposto" }, { "reputacao": { "faccao": "gotei", "valor": 20 } }, { "lembrar": { "tipo": "segredo", "texto": "O grupo revelou na colina Sōkyoku que Central 46 estava morta.", "chave": "verdade-na-colina", "peso": 3, "eco": "No {lugar}, os Shinigami ainda contam que foram forasteiros os primeiros a falar da câmara vazia." } }, { "flag": { "nome": "soul-society", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Ninguém escuta forasteiro. A ave de fogo levanta voo, e o grupo tem de fazer do jeito difícil: no último segundo, um escudo, uma corda, um capitão que se mexe. A condenada desce viva, e a verdade aparece logo depois, sozinha."],
+            "efeitos": [{ "xp": 12 }, { "dano": 25 }, { "flag": { "nome": "soul-society", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Parar a ave de fogo antes do golpe",
+          "resultado": {
+            "texto": ["O grupo sobe no cadafalso. A guarda da colina sobe atrás."],
+            "efeitos": [
+              { "flag": { "nome": "rebeldia", "somar": 1 } },
+              { "flag": { "nome": "soul-society", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "veterano", "quantidade": 2 }, { "inimigo": "guarda", "quantidade": 2 }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["A guarda cai, e a ave de fogo bate num escudo que dois capitães velhos erguem ao mesmo tempo, como se tivessem combinado. A condenada desce viva. Ninguém na colina tem coragem de prender o grupo agora."], "efeitos": [{ "xp": 16 }, { "reputacao": { "faccao": "ryoka", "valor": 15 } }] },
+                  "derrota": { "texto": ["O grupo cai no cadafalso, mas segurou o tempo que faltava: dois capitães velhos erguem o escudo contra a ave. A condenada desce viva, e o grupo acorda na enfermaria da 4ª."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Exigir que a sentença seja lida em voz alta, com o nome de quem a assinou",
+          "teste": { "tipo": "administrativo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O Comandante-Geral ouve o pedido e, para surpresa de todos, concorda: a sentença é lida. A assinatura não é de Central 46. A execução para no meio, e o resto do dia é dos capitães, gritando uns com os outros."],
+            "efeitos": [{ "xp": 14 }, { "reputacao": { "faccao": "gotei", "valor": 15 } }, { "flag": { "nome": "rebeldia", "somar": -1 } }, { "flag": { "nome": "soul-society", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["O pedido é negado com um gesto. A ave levanta voo, e o grupo pula no cadafalso do mesmo jeito. No caos, a condenada desce viva, e o grupo desce ferido."],
+            "efeitos": [{ "xp": 10 }, { "dano": 20 }, { "flag": { "nome": "soul-society", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "alma-da-esquina",
+      "titulo": "A alma da esquina",
+      "categoria": "investigacao",
+      "lugar": "karakura",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 5,
+      "texto": [
+        "Numa esquina com um vaso de flores murchas, a alma de um senhor de terno, com uma corrente quebrada saindo do peito, espera o ônibus que o atropelou há três meses. Só o grupo vê. A corrente já está meio comida: daqui a pouco, ele vira outra coisa."
+      ],
+      "escolhas": [
+        {
+          "texto": "Conversar até ele aceitar ir embora",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Ele fala da filha, da loja, do guarda-chuva esquecido. No fim, entende. Quando uma Shinigami de patrulha passa, ele mesmo pede para ir. O vaso fica com flores novas."],
+            "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "gotei", "valor": 3 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo ajudou a alma da esquina a seguir em frente.", "chave": "alma-da-esquina", "eco": "Na esquina de {lugar}, o vaso de flores nunca mais murchou." } }]
+          },
+          "falha": {
+            "texto": ["Ele se assusta e foge pela rua. A corrente quebra mais um elo. O grupo avisa a Loja Urahara, e torce para alguém chegar antes."],
+            "efeitos": [{ "xp": 2 }]
+          }
+        },
+        {
+          "texto": "Achar a filha dele e trazer o guarda-chuva esquecido",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Dois bairros, uma floricultura, uma moça de olhos vermelhos. O guarda-chuva vai para o vaso da esquina, e o senhor sorri pela primeira vez. Some sozinho, em paz, antes de qualquer Shinigami passar."],
+            "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "karakura", "valor": 6 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo levou à alma da esquina o guarda-chuva da filha.", "chave": "alma-da-esquina", "eco": "Na esquina de {lugar}, um guarda-chuva velho fica no vaso, e ninguém tem coragem de tirar." } }]
+          },
+          "falha": { "texto": ["A floricultura fechou. Ninguém sabe da moça. O senhor continua esperando o ônibus."], "efeitos": [{ "xp": 2 }] }
+        },
+        {
+          "texto": "Mandar a alma em paz, do jeito que um Shinigami faria",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/blessed-talent"] },
+          "dica": "Soul ou Blessed Talent: você sabe abrir o caminho para uma alma.",
+          "resultado": {
+            "texto": ["Um toque na testa, do jeito que a build de {contractor} sabe fazer. O senhor fica leve, agradece com uma mesura antiga e some. Na Loja Urahara, mais tarde, alguém comenta que um vivo fez um konsō na esquina da padaria."],
+            "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "gotei", "valor": 5 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo mandou em paz a alma da esquina.", "chave": "alma-da-esquina", "eco": "Na esquina de {lugar}, o vaso de flores nunca mais murchou." } }]
+          }
+        },
+        { "texto": "Deixar para os Shinigami", "resultado": { "texto": ["O senhor continua no ponto. O ônibus passa e não para."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "hollow-na-margem",
+      "titulo": "Hollow na margem",
+      "categoria": "conflito",
+      "lugar": "margem-do-rio",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 3,
+      "texto": [
+        "No campo de futebol da margem, as traves rangem sem vento. Uma criatura de máscara branca, do tamanho de um ônibus, fareja o ar procurando a coisa que tem mais reiatsu por perto. Está olhando para o grupo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar o Hollow no campo aberto",
+          "resultado": {
+            "texto": ["O Hollow uiva e vem."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera-grande", "quantidade": 1 }, { "inimigo": "fera", "quantidade": "0-2" }],
+                  "vitoria": { "texto": ["A máscara racha, e o corpo vira fumaça sobre o rio. As traves param de ranger."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "karakura", "valor": 3 } }] },
+                  "derrota": { "texto": ["Um Shinigami de patrulha chega no último segundo e termina o serviço, resmungando sobre vivos que se metem onde não devem."] },
+                  "fuga": { "texto": ["O grupo atravessa a ponte correndo. O Hollow perde o rastro na água."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Esconder o reiatsu e deixar o Hollow passar",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": { "texto": ["Respiração lenta, pensamento parado. O Hollow fareja o campo inteiro, desiste e mergulha no rio atrás de outra coisa."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["O reiatsu escapa num pico de medo. O Hollow vira, dá um bote e acerta de raspão antes de o grupo sumir debaixo da ponte."], "efeitos": [{ "xp": 2 }, { "dano": 20 }] }
+        },
+        {
+          "texto": "Atrair o Hollow para longe das casas, até o barranco",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Pelo barranco, pelo matagal, até a curva do rio onde não mora ninguém. Lá, uma Shinigami de patrulha espera, avisada pela confusão, e cuida do resto."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "gotei", "valor": 4 } }, { "reputacao": { "faccao": "karakura", "valor": 4 } }] },
+          "falha": { "texto": ["O Hollow corta caminho pelo campo e derruba a cerca de três quintais antes de perder o interesse."], "efeitos": [{ "xp": 2 }, { "dano": 10 }, { "reputacao": { "faccao": "karakura", "valor": -3 } }] }
+        }
+      ]
+    },
+    {
+      "id": "alguem-me-segue",
+      "titulo": "Alguém me segue",
+      "categoria": "conversa",
+      "lugar": "karakura",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 6,
+      "alvo": { "banco": { "tierMax": "dr", "grupo": "humanos" } },
+      "texto": [
+        "{alvo} para o grupo na saída da estação, sem graça. Faz três noites que sente alguém atrás, no caminho de casa. Nunca vê ninguém. Ontem, o poste da esquina amassou sozinho.",
+        "Quem sente isso, em Karakura, quase sempre sente certo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer acompanhar {alvo} até em casa nas próximas noites",
+          "resultado": {
+            "texto": ["{alvo} solta o ar como quem segurava faz dias. Passa o endereço, o horário, e um número de telefone anotado na mão do grupo."],
+            "efeitos": [
+              { "xp": 3 },
+              { "afinidade": 12 },
+              { "promessa": { "chave": "vigia-de-karakura", "texto": "Acompanhar {alvo} até em casa à noite", "prazo": 6, "pessoa": "alvo" } },
+              { "lembrar": { "tipo": "promessa", "texto": "O grupo prometeu proteger {alvo} no caminho de casa.", "pessoa": "alvo", "chave": "vigia-prometida" } },
+              { "consequencia": { "situacao": "obras/bleach/o-que-seguia", "dias": { "min": 1, "max": 3 }, "validade": 4, "motivo": "O que segue {alvo} à noite ainda não apareceu." } }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir o rastro agora, de dia, enquanto está fresco",
+          "teste": { "tipo": "mistico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Um rastro de reiatsu podre do poste amassado até um terreno baldio. Lá dentro, um Hollow pequeno, ainda fraco, dormindo de dia. O grupo resolve antes que ele acorde, e {alvo} dorme tranquilo pela primeira vez na semana."],
+            "efeitos": [{ "xp": 7 }, { "afinidade": 18 }, { "lembrar": { "tipo": "resgate", "texto": "O grupo achou e acabou com o Hollow que seguia {alvo}.", "pessoa": "alvo", "chave": "vigia-prometida", "eco": "Em {lugar}, o terreno baldio perto da estação ganhou cerca nova, e ninguém sabe quem pôs." } }]
+          },
+          "falha": {
+            "texto": ["O rastro some no meio do bairro. {alvo} agradece a tentativa, com a cara de quem vai voltar para casa sozinho mesmo assim."],
+            "efeitos": [{ "xp": 2 }, { "consequencia": { "situacao": "obras/bleach/o-que-seguia", "dias": { "min": 1, "max": 3 }, "validade": 4, "motivo": "O que segue {alvo} à noite ainda não apareceu." } }]
+          }
+        },
+        {
+          "texto": "Dizer a {alvo} que deve ser impressão",
+          "resultado": {
+            "texto": ["{alvo} ri sem graça, concorda e vai embora depressa. Na esquina, olha para trás duas vezes."],
+            "efeitos": [
+              { "afinidade": -8 },
+              { "lembrar": { "tipo": "ofensa", "texto": "O grupo disse a {alvo} que o medo era impressão.", "pessoa": "alvo", "chave": "vigia-negada" } },
+              { "consequencia": { "situacao": "obras/bleach/o-que-seguia", "dias": { "min": 1, "max": 3 }, "validade": 4, "motivo": "{alvo} pediu ajuda contra algo que segue de noite, e o grupo não acreditou." } }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-que-seguia",
+      "titulo": "O que seguia",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": "karakura",
+      "alvo": { "relacao": true },
+      "texto": [
+        "Um grito na rua de trás. Um Hollow magro, com máscara de pássaro, desceu do telhado em cima de {alvo}, que corre com a mochila na frente do corpo, como escudo.",
+        { "quando": { "lembra": "vigia-prometida" }, "texto": "{alvo} vê o grupo chegando e corre na direção dele, sem nem pensar: o grupo prometeu, e o grupo veio." },
+        { "quando": { "memoriaDoAlvo": { "ofensas": { "min": 1 } } }, "texto": "{alvo} vê o grupo e, por um instante, hesita. Foi esse grupo que disse que era impressão." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar entre {alvo} e o Hollow",
+          "resultado": {
+            "texto": ["O Hollow abre as asas e vem."],
+            "efeitos": [
+              { "cumprirPromessa": "vigia-de-karakura" },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera-grande", "quantidade": 1 }],
+                  "vitoria": {
+                    "texto": ["A máscara de pássaro se parte no asfalto. {alvo} fica um tempo sentado na calçada, tremendo, e depois ri de nervoso. Daqui para a frente, o caminho de casa tem companhia certa."],
+                    "efeitos": [{ "xp": 9 }, { "afinidade": 25 }, { "reputacao": { "faccao": "karakura", "valor": 6 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo salvou {alvo} do Hollow que a seguia.", "pessoa": "alvo", "chave": "seguidor-vencido", "peso": 2, "eco": "Em {lugar}, a rua de trás da estação tem um poste novo, e {alvo} passa por ele sem olhar para trás." } }]
+                  },
+                  "derrota": { "texto": ["O grupo cai, mas o barulho chama uma Shinigami de patrulha, que termina o serviço. {alvo} fica com o grupo até a ambulância chegar."], "efeitos": [{ "afinidade": 12 }] },
+                  "fuga": { "texto": ["O grupo pega {alvo} pelo braço e corre até a Loja Urahara, onde o Hollow não entra. Passam a noite ali, ouvindo o bicho rondar."], "efeitos": [{ "afinidade": 8 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Tirar {alvo} da rua e deixar o Hollow para a patrulha",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Uma porta de garagem, uma escada de incêndio, um telhado. O Hollow perde os dois de vista, e a patrulha da Soul Society cuida dele meia hora depois."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "cumprirPromessa": "vigia-de-karakura" }]
+          },
+          "falha": {
+            "texto": ["O Hollow acerta as costas de quem carrega {alvo}. Os dois escapam, machucados, e a patrulha chega tarde para pegar o bicho."],
+            "efeitos": [{ "xp": 3 }, { "dano": 20 }, { "afinidade": 10 }, { "cumprirPromessa": "vigia-de-karakura" }]
+          }
+        },
+        {
+          "texto": "Pedir desculpas depois, se der tempo",
+          "quando": { "memoriaDoAlvo": { "ofensas": { "min": 1 } } },
+          "dica": "{alvo} lembra o que o grupo disse.",
+          "resultado": {
+            "texto": ["O grupo não chega a tempo de nada além de ver a patrulha terminar o serviço. {alvo} está inteiro, por sorte, e não diz uma palavra para o grupo."],
+            "efeitos": [{ "afinidade": -10 }, { "reputacao": { "faccao": "karakura", "valor": -4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reiatsu-demais",
+      "titulo": "Reiatsu demais",
+      "categoria": "build",
+      "lugar": ["karakura", "loja-urahara"],
+      "quando": { "temAlguma": ["talents/soul-talent", "talents/psychic-talent", "defenses/trace-defense"] },
+      "intervalo": 6,
+      "texto": [
+        "A build de {contractor} faz barulho no mundo espiritual: desde que o grupo chegou, os Hollows de Karakura andam em círculos pelo bairro, farejando. Na Loja Urahara, um homem de bigode e avental, enorme e educado, oferece uma aula de como baixar o volume."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aprender a esconder o reiatsu com a aula do lojista",
+          "resultado": {
+            "texto": ["Uma tarde de exercícios de respiração e um selo de kidō desenhado no pulso. O que a build já sabia de almas (o Soul Talent, a percepção, o rastro apagado) faz o resto: o bairro fica quieto. Os Hollows vão farejar em outra freguesia."],
+            "efeitos": [{ "xp": 7 }, { "reputacao": { "faccao": "karakura", "valor": 5 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo aprendeu a esconder o reiatsu na Loja Urahara.", "chave": "reiatsu-escondido" } }]
+          }
+        },
+        {
+          "texto": "Usar o reiatsu como isca e limpar o bairro de uma vez",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Uma noite inteira de isca no telhado, três Hollows a menos. A patrulha da Soul Society anota a coincidência e não pergunta nada."], "efeitos": [{ "xp": 9 }, { "reputacao": { "faccao": "karakura", "valor": 5 } }, { "reputacao": { "faccao": "gotei", "valor": -3 } }] },
+          "falha": { "texto": ["Vieram cinco, não três. O grupo dá conta, mas a rua amanhece com dois carros amassados e ninguém sabe explicar."], "efeitos": [{ "xp": 4 }, { "dano": 20 }, { "reputacao": { "faccao": "karakura", "valor": -3 } }] }
+        },
+        { "texto": "Agradecer e recusar", "resultado": { "texto": ["O lojista se curva, educado. Os Hollows continuam em círculos."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "agua-do-distrito",
+      "titulo": "A água do distrito",
+      "categoria": "conflito",
+      "lugar": "rukongai",
+      "intervalo": 4,
+      "texto": [
+        "Nos distritos de fora, longe do Seireitei, a água vem de um poço só. Três valentões do distrito cobram por balde, e uma fila de almas magras espera, sem dinheiro para pagar."
+      ],
+      "escolhas": [
+        {
+          "texto": "Tirar os valentões do poço",
+          "resultado": {
+            "texto": ["Os três largam os baldes e pegam pedaços de pau."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 2 }, { "inimigo": "bandido", "quantidade": 1 }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os valentões fogem para o distrito vizinho. A fila anda, e uma velha de mãos tortas divide com o grupo um bolinho de arroz que guardava fazia dias."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "ryoka", "valor": 4 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo devolveu o poço ao distrito.", "chave": "poco-do-distrito", "eco": "No {lugar}, o poço ganhou uma placa de madeira com um desenho tosco do grupo." } }] },
+                  "derrota": { "texto": ["O grupo acorda no chão, e as almas da fila trazem água para quem tentou ajudar."] },
+                  "fuga": { "texto": ["O grupo recua. A fila não diz nada."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Organizar a fila e um turno de vigia para o poço",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": { "texto": ["Turnos, uma tábua com os nomes, um sino. Quando os valentões voltam, acham vinte almas de pau na mão e desistem. O distrito aprende a se cuidar."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "ryoka", "valor": 5 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo organizou o distrito para guardar o próprio poço.", "chave": "poco-do-distrito", "eco": "No {lugar}, alguém ainda toca o sino do poço na troca de turno." } }] },
+          "falha": { "texto": ["As almas não confiam umas nas outras, e o turno dura um dia. Os valentões voltam na semana seguinte."], "efeitos": [{ "xp": 2 }] }
+        },
+        { "texto": "Pagar os baldes da fila e seguir", "resultado": { "texto": ["Os valentões contam o dinheiro, rindo. A fila bebe hoje."], "efeitos": [{ "creditos": -2 }, { "xp": 1 }] } }
+      ]
+    },
+    {
+      "id": "casa-dos-fogos",
+      "titulo": "A casa dos fogos",
+      "categoria": "encontro",
+      "lugar": "rukongai",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 5,
+      "alvo": { "nome": "Shiba Kuukaku", "obra": "Bleach" },
+      "texto": [
+        "Uma casa com dois braços de pedra gigantes segurando uma faixa com o nome da família na frente. Lá dentro, {alvo}, de um braço só e cachimbo, prepara uma bala de fogos do tamanho de uma carroça e reclama que ninguém mais aprecia uma explosão bem-feita."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar a montar a bala de fogos",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["A pólvora espiritual no lugar certo, o pavio na medida. À noite, o céu do Rukongai inteiro se pinta de verde e dourado. {alvo} dá uma risada que se ouve no distrito vizinho."], "efeitos": [{ "xp": 5 }, { "afinidade": 18 }] },
+          "falha": { "texto": ["O pavio acende antes da hora. A explosão é pequena, mas é dentro de casa. {alvo} ri do mesmo jeito, chamuscada."], "efeitos": [{ "xp": 2 }, { "dano": 10 }, { "afinidade": 8 }] }
+        },
+        {
+          "texto": "Perguntar a {alvo} sobre o Seireitei",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "pressao" },
+          "sucesso": { "texto": ["{alvo} fala de um irmão que foi Shinigami e não voltou, e de um muro que ela adoraria explodir. Diz que, se o grupo um dia precisar passar por cima dele, sabe onde ela mora."], "efeitos": [{ "xp": 4 }, { "afinidade": 15 }, { "reputacao": { "faccao": "ryoka", "valor": 4 } }] },
+          "falha": { "texto": ["{alvo} solta a fumaça do cachimbo na cara do grupo e muda de assunto. Os fogos são mais interessantes."], "efeitos": [{ "xp": 1 }, { "afinidade": -3 }] }
+        },
+        { "texto": "Ver os fogos de longe", "resultado": { "texto": ["Do morro, o céu do Rukongai explode em cores. Bonito, mesmo de longe."], "efeitos": [{ "curar": 10 }] } }
+      ]
+    },
+    {
+      "id": "corredores-brancos",
+      "titulo": "Corredores brancos",
+      "categoria": "faccao",
+      "lugar": "seireitei",
+      "intervalo": 3,
+      "alvo": { "banco": { "tierMin": "dr - 2", "tierMax": "dr", "grupo": "tenentes" } },
+      "texto": [
+        "Um corredor branco, outro corredor branco, e no terceiro {alvo}, de braçadeira de tenente, pedindo ao grupo os papéis de trânsito. Ninguém no Seireitei anda sem papel.",
+        { "quando": { "reputacao": { "faccao": "gotei", "min": 15 } }, "texto": "{alvo} reconhece o grupo da lista dos que pediram audiência, e o tom fica mais leve." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Mostrar o papel certo, com carimbo e tudo",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": { "texto": ["{alvo} confere o carimbo, a data, a divisão. Devolve com um aceno e um conselho: o corredor da esquerda é mais curto."], "efeitos": [{ "xp": 4 }, { "afinidade": 8 }, { "reputacao": { "faccao": "gotei", "valor": 5 } }] },
+          "falha": { "texto": ["O carimbo é da divisão errada. {alvo} escolta o grupo até a saída do setor, educadamente, e anota o nome de todo mundo."], "efeitos": [{ "xp": 1 }, { "reputacao": { "faccao": "gotei", "valor": -3 } }] }
+        },
+        {
+          "texto": "Passar por cima de {alvo}",
+          "resultado": {
+            "texto": ["{alvo} desembainha a zanpakutō sem pressa."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "letal": false,
+                  "vitoria": { "texto": ["{alvo} fica sentado no corredor, ofegante. O alarme do setor toca. O grupo já está dois corredores à frente."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "gotei", "valor": -8 } }, { "reputacao": { "faccao": "ryoka", "valor": 5 } }] },
+                  "derrota": { "texto": ["O grupo passa a noite numa cela do setor e é solto de manhã com um sermão de três horas."], "efeitos": [{ "reputacao": { "faccao": "gotei", "valor": -3 } }] },
+                  "fuga": { "texto": ["O grupo some pelos telhados. {alvo} anota tudo num relatório."] },
+                  "captura": { "texto": ["{alvo} ajoelha no corredor branco, a braçadeira de tenente torta no braço. O contrato fecha antes que o alarme do setor termine de tocar, e a divisão vai ter de explicar onde foi parar o tenente."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "gotei", "valor": -10 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Conversar com {alvo} sobre o trabalho, e não sobre o papel",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": { "texto": ["{alvo} reclama do capitão, da papelada e do refeitório. Esquece de pedir o papel. No fim, indica o caminho e diz para o grupo aparecer na hora do chá."], "efeitos": [{ "xp": 4 }, { "afinidade": 15 }] },
+          "falha": { "texto": ["{alvo} não tem tempo para conversa. Papel, ou saída."], "efeitos": [{ "xp": 1 }] }
+        }
+      ]
+    },
+    {
+      "id": "cha-na-13a",
+      "titulo": "Chá na 13ª Divisão",
+      "categoria": "conversa",
+      "lugar": "seireitei",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 5,
+      "alvo": { "nome": "Ukitake Juushirou", "obra": "Bleach" },
+      "texto": [
+        "No jardim da 13ª Divisão, à beira de um lago com carpas, {alvo}, capitão de cabelo branco e tosse frequente, convida o grupo para um chá. Diz que gosta de conhecer gente de quem os relatórios falam.",
+        { "quando": { "lembra": "rukia-salva" }, "texto": "{alvo} sabe da noite do Hollow em Karakura. Agradece, antes de qualquer outra coisa, pelo que o grupo fez pela subordinada dele." },
+        { "quando": { "lembra": "verdade-na-colina" }, "texto": "Desde a colina, {alvo} manda chá para o grupo toda semana, por um mensageiro que nunca explica de onde vem." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o chá e ouvir o que ele tem a dizer",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": { "texto": ["Uma tarde de conversa mansa sobre carpas, sobre um tenente que morreu há anos e sobre a Soul Society que ele gostaria de ver. {alvo} manda embrulhar doces para o grupo levar."], "efeitos": [{ "xp": 5 }, { "afinidade": 20 }, { "curar": 15 }, { "reputacao": { "faccao": "gotei", "valor": 5 } }] },
+          "falha": { "texto": ["Uma crise de tosse interrompe a conversa. Os dois terceiros oficiais dele chegam correndo, brigando entre si, e o grupo é educadamente dispensado."], "efeitos": [{ "xp": 2 }, { "afinidade": 5 }] }
+        },
+        {
+          "texto": "Contar o que o grupo viu na noite do Hollow",
+          "quando": { "lembra": "rukia-salva" },
+          "dica": "A noite em Karakura ficou na memória dos dois lados.",
+          "resultado": {
+            "texto": ["{alvo} ouve tudo sem interromper. No fim, diz que vai pedir a revisão da sentença, mesmo sabendo que ninguém revê nada em Central 46. Pela primeira vez, um capitão está do lado do grupo."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 22 }, { "reputacao": { "faccao": "gotei", "valor": 10 } }]
+          }
+        },
+        {
+          "texto": "Cuidar da tosse dele com o que a build sabe de cura",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Blessed ou Soul Talent: não cura a doença, mas alivia o dia.",
+          "resultado": {
+            "texto": ["Não é cura, e ninguém finge que é. Mas a tarde passa sem uma tosse, e {alvo} ri como quem esqueceu como era."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 25 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo aliviou a tosse de {alvo} numa tarde de chá.", "pessoa": "alvo", "chave": "cha-de-ukitake" } }]
+          }
+        },
+        { "texto": "Agradecer e recusar com educação", "resultado": { "texto": ["{alvo} acena do jardim e volta às carpas."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "vento-na-colina",
+      "titulo": "Vento na colina",
+      "categoria": "exploracao",
+      "lugar": "colina-sokyoku",
+      "quando": { "lugarEscondido": true },
+      "intervalo": 3,
+      "texto": [
+        "No pé da colina Sōkyoku, atrás de uma pedra solta, sai um ar morno com cheiro de enxofre. Água quente, em algum lugar lá embaixo, e um espaço grande o bastante para ecoar."
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir o ar morno pela fenda",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["A fenda desce, alarga, e abre numa caverna enorme com céu pintado no teto, rochas marcadas de golpe e uma fonte termal borbulhando. Alguém treinou aqui, muito tempo atrás, escondido de todo mundo."], "efeitos": [{ "xp": 5 }, { "descobrir": "esconderijo-da-colina" }] },
+          "falha": { "texto": ["A fenda aperta, e o grupo volta com os joelhos ralados. Mas agora sabe onde fica. Amanhã, com uma corda."], "efeitos": [{ "xp": 2 }, { "dano": 10 }] }
+        },
+        {
+          "texto": "Sentir o reiatsu antigo da pedra",
+          "teste": { "tipo": "mistico", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Dois reiatsu velhos, entrelaçados como de quem cresceu treinando junto. Eles levam até uma porta escondida na pedra, que abre para uma caverna enorme."], "efeitos": [{ "xp": 5 }, { "descobrir": "esconderijo-da-colina" }] },
+          "falha": { "texto": ["Só vento e enxofre. O que estava aqui foi bem escondido."], "efeitos": [{ "xp": 1 }] }
+        },
+        { "texto": "Deixar a pedra quieta", "resultado": { "texto": ["O ar morno continua saindo da fenda, paciente."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "marcas-na-rocha",
+      "titulo": "As marcas na rocha",
+      "categoria": "exploracao",
+      "raro": true,
+      "unica": true,
+      "lugar": "esconderijo-da-colina",
+      "texto": [
+        "No fundo do esconderijo, numa parede lisa, alguém riscou com a ponta da espada uma lista de nomes de golpes, cada um com um traço ao lado: tentativas. Uma letra é caprichada, a outra é de quem tinha pressa. Embaixo, uma frase: 'quem chegar aqui, treine'.",
+        "A fonte termal do lado está quente na medida de quem sai de uma luta."
+      ],
+      "escolhas": [
+        {
+          "texto": "Treinar os golpes da lista, um por um",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Três dias de treino, entre a parede e a fonte. Quando o grupo sobe de volta, alguma coisa no jeito de se mexer mudou, e ninguém sabe explicar o quê."], "efeitos": [{ "xp": 20 }, { "tempo": 2 }, { "curar": 30 }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo treinou no esconderijo sob a colina Sōkyoku, com os golpes riscados na parede.", "chave": "treino-escondido", "peso": 2, "eco": "No {lugar}, a lista da parede ganhou uma linha nova, com a letra de alguém do grupo." } }] },
+          "falha": { "texto": ["A lista é mais difícil do que parece. O grupo sai com o corpo moído e metade dos golpes aprendida."], "efeitos": [{ "xp": 10 }, { "tempo": 2 }, { "dano": 15 }] }
+        },
+        {
+          "texto": "Descansar na fonte termal",
+          "resultado": { "texto": ["A água tira o cansaço de semanas. Por uma tarde inteira, ninguém pensa na Soul Society."], "efeitos": [{ "curar": 60 }, { "xp": 4 }] }
+        },
+        {
+          "texto": "Acrescentar uma linha à lista",
+          "resultado": {
+            "texto": ["Com a ponta de uma lâmina, o grupo risca o nome de um golpe próprio e um traço ao lado. Quem vier depois que tente."],
+            "efeitos": [{ "xp": 6 }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo deixou o próprio golpe riscado na parede do esconderijo sob a colina.", "chave": "treino-escondido", "peso": 2, "eco": "No {lugar}, a lista da parede termina com a letra de alguém do grupo." } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "noite-de-fogos",
+      "titulo": "Noite de fogos",
+      "categoria": "evento",
+      "lugar": "margem-do-rio",
+      "periodo": "noite",
+      "quando": { "evento": "festival-de-fogos" },
+      "intervalo": 10,
+      "companion": {},
+      "texto": [
+        "A margem do rio está coberta de barracas: peixinho dourado, algodão-doce, máscara de raposa. Quando o primeiro fogo estoura, uma menina de yukata azul aparece chorando no meio da multidão: perdeu os pais.",
+        "{companion} se abaixa até a altura dela antes de qualquer um, e já tem uma ideia do próprio jeito."
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} achar os pais do jeito que sabe",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["{companion} usa o que tem de melhor: um jeito de olhar a multidão, de perguntar, de ouvir. Em dez minutos, um casal desesperado corre pela margem, e a menina se joga no colo da mãe. O pai insiste em pagar um peixinho dourado para {companion}."], "efeitos": [{ "xp": 4 }, { "relacao": { "quem": "companion", "amizade": 4, "respeito": 2 } }, { "reputacao": { "faccao": "karakura", "valor": 4 } }] },
+          "falha": { "texto": ["A multidão é grande demais. Quem acha os pais é o posto da polícia, uma hora depois. A menina dorme no ombro de {companion} até lá."], "efeitos": [{ "xp": 2 }, { "relacao": { "quem": "companion", "amizade": 2 } }] }
+        },
+        {
+          "texto": "Levar a menina ao posto da polícia",
+          "resultado": { "texto": ["Os pais chegam em meia hora, e o grupo assiste ao resto dos fogos da ponte de ferro."], "efeitos": [{ "xp": 2 }, { "curar": 15 }] }
+        },
+        { "texto": "Só olhar os fogos", "resultado": { "texto": ["Alguém mais perto ajuda a menina. Os fogos são bonitos do mesmo jeito, ou quase."], "efeitos": [{ "curar": 15 }, { "relacao": { "quem": "companion", "amizade": -1 } }] } }
+      ]
+    },
+    {
+      "id": "clinica-kurosaki",
+      "titulo": "Clínica Kurosaki",
+      "categoria": "calmaria",
+      "lugar": "karakura",
+      "intervalo": 4,
+      "companion": { "ferida": true },
+      "alvo": { "nome": "Isshin Kurosaki", "obra": "Bleach" },
+      "texto": [
+        "{companion} está pior do que admite, e a única clínica aberta no bairro é uma casa de família com placa na porta. {alvo}, de jaleco e barba por fazer, examina o ferimento e não pergunta nada sobre como alguém se machuca assim numa cidade sem guerra.",
+        "Pelo jeito como olha, sabe exatamente como."
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} internado uma noite na clínica",
+          "resultado": {
+            "texto": ["Soro, curativo e uma sopa feita pela filha mais nova da casa. De manhã, {companion} está de pé, e {alvo} cobra metade do preço, porque sim."],
+            "efeitos": [{ "curar": 45 }, { "creditos": -2 }, { "afinidade": 10 }, { "relacao": { "quem": "companion", "confianca": 3 } }]
+          }
+        },
+        {
+          "texto": "Perguntar a {alvo} como um médico de bairro reconhece ferida espiritual",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": { "texto": ["{alvo} ri alto, faz uma piada ruim e muda de assunto. Mas, ao entregar a receita, escreve no verso o endereço de uma loja de doces numa rua sem saída."], "efeitos": [{ "xp": 4 }, { "curar": 30 }, { "afinidade": 15 }] },
+          "falha": { "texto": ["{alvo} finge que não entendeu tão bem que quase convence. Cuida de {companion} do mesmo jeito."], "efeitos": [{ "xp": 1 }, { "curar": 30 }] }
+        },
+        { "texto": "Agradecer e cuidar de {companion} em casa", "resultado": { "texto": ["{alvo} manda um pacote de gaze e um conselho: repouso de verdade, não de mentira."], "efeitos": [{ "curar": 20 }, { "relacao": { "quem": "companion", "confianca": 1 } }] } }
+      ]
+    }
+  ]
+}

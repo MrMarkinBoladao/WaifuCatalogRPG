@@ -1,0 +1,200 @@
+{
+  "_sobre": "Danganronpa, condição Fall of Hope's Peak: a Academia Pico da Esperança nos meses antes da Tragédia, com a turma 77 matando aula, o Curso de Reserva pagando a conta dos talentosos e alguém, no escuro, empurrando tudo para o desespero. As outras condições oficiais (First two games, Ultra Despair Girls, V3) são jogos de morte fechados ou uma cidade em ruínas, e usam o mapa genérico. A campanha 'A Queda do Pico da Esperança' segue os acontecimentos da época sem impedir o cânone: o grupo de fora decide quem ele protege e quem ele vende, pela flag esperanca. Crianças da obra (os Guerreiros da Esperança de Towa) ficam fora dos encontros. Nada de romance: quase todo mundo ali é estudante.",
+  "id": "danganronpa",
+  "obra": "Danganronpa",
+  "condicao": "Fall of Hope's Peak",
+  "moeda": { "formato": "¥{v}", "porDolar": 150 },
+  "tema": { "destaque": "#ef4f86", "segunda": "#5560c9", "clima": "A escola que promete a esperança do mundo, e um porão que ninguém deveria abrir." },
+  "lugares": [
+    {
+      "id": "bairro-da-academia",
+      "nome": "Bairro da academia",
+      "descricao": "Ruas estreitas em volta dos muros da Pico da Esperança: lojas de conveniência, uma estação de trem e cartazes com o rosto dos alunos mais famosos do país.",
+      "tags": ["cidade", "mercado", "lei"],
+      "inicio": true,
+      "calmo": "O bairro segue apressado {periodo}. Turistas tiram foto do portão da academia como quem fotografa um templo."
+    },
+    {
+      "id": "cafe-da-estacao",
+      "nome": "Café da estação",
+      "descricao": "Um café pequeno ao lado da estação, com mesas de canto, uma dona que não faz pergunta e café requentado a preço justo.",
+      "tags": ["taverna", "seguro"],
+      "calmo": "O café está quase vazio {periodo}. A dona enche a xícara sem perguntar e volta para o jornal."
+    },
+    {
+      "id": "predio-principal",
+      "nome": "Prédio principal da academia",
+      "descricao": "O prédio do Curso Principal, onde estudam os Ultimates: corredores largos, laboratórios de talento, câmeras em todo canto e seguranças na entrada.",
+      "tags": ["academia", "lei", "tecnologia"],
+      "calmo": "Nos corredores do Curso Principal, {periodo}, um aluno passa ensaiando uma fala, outro carregando um robô no colo. Ninguém estranha nada."
+    },
+    {
+      "id": "curso-reserva",
+      "nome": "Prédio do Curso de Reserva",
+      "descricao": "Um prédio separado, mais novo e mais sem graça, onde estudam os alunos sem talento que pagam caro para vestir o mesmo uniforme dos Ultimates.",
+      "tags": ["academia"],
+      "calmo": "No Curso de Reserva, {periodo}, as janelas dão para o prédio principal. Muita gente olha para elas mais do que para o quadro."
+    },
+    {
+      "id": "praca-da-fonte",
+      "nome": "Pátio da fonte",
+      "descricao": "O pátio entre os dois prédios, com uma fonte no meio e bancos à sombra, único lugar onde alunos dos dois cursos se cruzam sem querer.",
+      "tags": ["academia", "ceu-aberto"],
+      "calmo": "A fonte corre {periodo}. Num banco, alguém joga videogame portátil sem levantar a cabeça."
+    },
+    {
+      "id": "predio-antigo",
+      "nome": "Prédio antigo da academia",
+      "descricao": "O prédio original da Pico da Esperança, fechado há anos, com carteiras empilhadas, janelas pregadas e boatos de que ainda há gente lá dentro à noite.",
+      "tags": ["ruinas", "academia"],
+      "calmo": "O prédio antigo range {periodo}. A poeira no corredor tem pegadas recentes, que não são do grupo."
+    },
+    {
+      "id": "docas",
+      "nome": "Armazéns do cais",
+      "descricao": "Os armazéns do cais da cidade, onde o clã Kuzuryuu manda sem precisar dizer que manda e onde ninguém vê nada depois que escurece.",
+      "tags": ["agua", "estrada"],
+      "calmo": "O cais está quieto {periodo}. Um homem de terno fuma perto de um contêiner e acompanha o grupo com os olhos até ele sumir."
+    },
+    {
+      "id": "laboratorio-kamukura",
+      "nome": "Subsolo do Projeto Kamukura",
+      "descricao": "Andares secretos embaixo do prédio principal, com portas de aço, salas brancas e arquivos de um projeto para fabricar um talento artificial.",
+      "tags": ["subterraneo", "tecnologia"],
+      "escondido": true,
+      "calmo": "O subsolo zumbe {periodo}. As luzes brancas não fazem sombra, e isso é pior do que escuro."
+    }
+  ],
+  "personagens": {
+    "foraDosEncontros": ["Kamukura Izuru", "Monaca Towa", "Jataro Kemuri", "Masaru Daimon", "Kotoko Utsugi", "Nagisa Shingetsu", "Haiji Towa", "Naegi Komaru", "Hagakure Hiroko", "Otonashi Ryouku", "Fukawa Touko (w/ Genocide Jill)"],
+    "elencoDaEpoca": [
+      {
+        "nomes": [
+          "Koizumi Mahiru", "Mioda Ibuki", "Nanami Chiaki", "Saionji Hiyoko", "Sonia Nevermind", "Tsumiki Mikan", "Pekoyama Peko", "Owari Akane", "Hanamura Teruteru", "Fuyuhiko Kuzuryu", "Kazuichi Souda", "Gundham Tanaka", "Nekomaru Nidai", "Nagito Komaeda",
+          "Asahina Aoi", "Celestia Ludenberg", "Kirigiri Kyouko", "Maizono Sayaka", "Fukawa Touko", "Oogami Sakura", "Chihiro Fujisaki", "Makoto Naegi", "Kiyotaka Ishimaru", "Hifumi Yamada", "Mondo Owada", "Yasuhiro Hagakure", "Byakuya Togami", "Leon Kuwata", "Ikusaba Mukuro", "Enoshima Junko",
+          "Yukizome Chisa", "Kyosuke Munakata", "Gekkogahara Miaya", "Andou Ruruka", "Kimura Seiko", "Ryota Mitarai", "Yasuke Matsuda",
+          "Hajime Hinata"
+        ]
+      }
+    ],
+    "grupos": {
+      "turma-77": ["Koizumi Mahiru", "Mioda Ibuki", "Nanami Chiaki", "Saionji Hiyoko", "Sonia Nevermind", "Tsumiki Mikan", "Pekoyama Peko", "Owari Akane", "Hanamura Teruteru", "Fuyuhiko Kuzuryu", "Kazuichi Souda", "Gundham Tanaka", "Nekomaru Nidai", "Nagito Komaeda"],
+      "alunos": [
+        "Koizumi Mahiru", "Mioda Ibuki", "Nanami Chiaki", "Saionji Hiyoko", "Sonia Nevermind", "Tsumiki Mikan", "Owari Akane", "Hanamura Teruteru", "Kazuichi Souda", "Gundham Tanaka", "Nekomaru Nidai",
+        "Asahina Aoi", "Celestia Ludenberg", "Kirigiri Kyouko", "Maizono Sayaka", "Fukawa Touko", "Oogami Sakura", "Chihiro Fujisaki", "Makoto Naegi", "Kiyotaka Ishimaru", "Hifumi Yamada", "Mondo Owada", "Yasuhiro Hagakure", "Byakuya Togami", "Leon Kuwata",
+        "Andou Ruruka", "Kimura Seiko", "Ryota Mitarai", "Yasuke Matsuda"
+      ],
+      "academia": ["Yukizome Chisa", "Kyosuke Munakata", "Gekkogahara Miaya"],
+      "reserva": ["Hajime Hinata"],
+      "desespero": ["Enoshima Junko", "Ikusaba Mukuro"],
+      "kuzuryuu": ["Fuyuhiko Kuzuryu", "Pekoyama Peko"]
+    },
+    "rotinas": {
+      "Yukizome Chisa": { "manha": "predio-principal", "tarde": "predio-principal" },
+      "Kyosuke Munakata": { "manha": "predio-principal", "tarde": "predio-principal" },
+      "Hajime Hinata": { "manha": "curso-reserva", "tarde": "praca-da-fonte" },
+      "Nanami Chiaki": { "manha": "predio-principal", "tarde": "praca-da-fonte" },
+      "Fuyuhiko Kuzuryu": { "noite": "docas" },
+      "Pekoyama Peko": { "noite": "docas" }
+    }
+  },
+  "inimigos": {
+    "bandido": { "nome": "Delinquente do bairro" },
+    "capanga": { "nome": "Capanga do cais" },
+    "veterano": { "nome": "Executor do clã" },
+    "guarda": { "nome": "Segurança da academia" },
+    "soldado": { "nome": "Segurança armado da academia" },
+    "cultista": { "nome": "Aluno em desespero" },
+    "fera": { "nome": "Cão de guarda", "figurante": false },
+    "automato": { "nome": "Robô de segurança" }
+  },
+  "faccoes": {
+    "academia": { "nome": "Academia Pico da Esperança", "grupo": "academia", "rivais": ["desespero"] },
+    "reserva": { "nome": "Alunos do Curso de Reserva", "grupo": "reserva", "rivais": ["desespero"] },
+    "desespero": { "nome": "Os que espalham o desespero", "grupo": "desespero", "rivais": ["academia", "reserva"] }
+  },
+  "eventos": [
+    {
+      "id": "festival-escolar",
+      "nome": "Festival escolar",
+      "descricao": "Dois dias em que a Pico da Esperança abre os portões ao público: barracas das turmas, apresentações de talento e filas que dobram o quarteirão.",
+      "dias": { "cada": 30, "deslocamento": 18, "duracao": 2 },
+      "lugar": "predio-principal"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "queda",
+      "titulo": "A Queda do Pico da Esperança",
+      "capitulos": [
+        {
+          "titulo": "O portão principal",
+          "objetivo": "A Company arrumou papéis de funcionários temporários para o grupo. Vá ao prédio principal e passe pela segurança.",
+          "lugar": "predio-principal",
+          "periodo": ["manha", "tarde"],
+          "situacoes": ["obras/danganronpa/o-portao"],
+          "concluido": { "flag": { "nome": "queda", "min": 1 } }
+        },
+        {
+          "titulo": "A turma que matava aula",
+          "objetivo": "A professora da turma 77 quer os alunos de volta na sala, e precisa de ajuda. Ela está no prédio principal.",
+          "lugar": "predio-principal",
+          "periodo": ["manha", "tarde"],
+          "situacoes": ["obras/danganronpa/a-turma-77"],
+          "concluido": { "flag": { "nome": "queda", "min": 2 } }
+        },
+        {
+          "titulo": "Boatos na reserva",
+          "objetivo": "Alguém está espalhando mensagens anônimas entre os alunos do Curso de Reserva. Descubra quem, no prédio deles.",
+          "lugar": "curso-reserva",
+          "situacoes": ["obras/danganronpa/boatos-na-reserva"],
+          "concluido": { "flag": { "nome": "queda", "min": 3 } }
+        },
+        {
+          "titulo": "A reunião trancada",
+          "objetivo": "O conselho estudantil vai se reunir numa sala sem janelas, e o grupo sabe que é uma armadilha. Volte ao prédio principal.",
+          "lugar": "predio-principal",
+          "quando": { "flag": { "nome": "esperanca", "min": 1 } },
+          "situacoes": ["obras/danganronpa/reuniao-trancada"],
+          "concluido": { "flag": { "nome": "queda", "min": 4 } }
+        },
+        {
+          "titulo": "A marcha",
+          "objetivo": "As mensagens viraram multidão: os alunos do Curso de Reserva marcham sobre o pátio da fonte. Vá até lá.",
+          "lugar": "praca-da-fonte",
+          "quando": { "flag": { "nome": "esperanca", "max": 0 } },
+          "situacoes": ["obras/danganronpa/a-marcha"],
+          "concluido": { "flag": { "nome": "queda", "min": 4 } }
+        },
+        {
+          "titulo": "A Tragédia",
+          "objetivo": "A academia está desmoronando por dentro e o bairro já ouviu os gritos. Volte ao prédio principal enquanto ainda há o que salvar.",
+          "lugar": "predio-principal",
+          "situacoes": ["obras/danganronpa/a-tragedia"],
+          "concluido": { "flag": { "nome": "queda", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "desespero",
+          "titulo": "Os que venderam o fim",
+          "quando": { "flag": { "nome": "esperanca", "max": -2 } },
+          "texto": "As imagens da Tragédia correm o mundo, e uma parte delas foi vendida por {contractor}. O dinheiro está numa conta que ninguém rastreia. Às vezes, numa tela de loja, aparece um ursinho metade branco, metade preto, e {contractor} muda de calçada."
+        },
+        {
+          "id": "abrigo",
+          "titulo": "A escola-abrigo",
+          "quando": { "todas": [{ "flag": { "nome": "esperanca", "min": 3 } }, { "reputacao": { "faccao": "academia", "min": 20 } }] },
+          "texto": "As portas do prédio principal se fecham com alunos vivos lá dentro, e quem fechou sabe o nome de {contractor}. Lá fora, o mundo está pegando fogo. Lá dentro, por enquanto, há esperança, e um grupo de fora que ajudou a guardar as chaves."
+        },
+        {
+          "id": "testemunhas",
+          "titulo": "Testemunhas",
+          "quando": { "flag": { "nome": "esperanca", "min": 1 } },
+          "texto": "{contractor} não salvou a academia, porque ninguém salvaria. Mas tirou gente do pátio, levou recados que chegaram a tempo e viu tudo. Um dia, quando alguém perguntar o que aconteceu na Pico da Esperança, vai haver uma testemunha que não mente."
+        }
+      ],
+      "fim": "A Pico da Esperança cai como caem as coisas grandes: devagar, e depois de uma vez. {contractor} sai do bairro com o grupo inteiro, e é tudo o que dá para dizer por enquanto."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_sobre": "Missões da Company em The Witcher (condição Games continuity). Formato em docs/situacoes.md#missões.",
+  "missoes": [
+    {
+      "id": "contrato-de-bruxo",
+      "titulo": "Contrato de bruxo",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "The Witcher" },
+      "descricao": ["A Company pegou três contratos de monstro que nenhum bruxo quis, em {mundo}: afogadores num moinho, um necrófago num cemitério e alguma coisa no poço de uma aldeia. Vença três lutas e traga a prova."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "10 + dr*5",
+      "prazoDias": 8
+    },
+    {
+      "id": "magos-em-fuga",
+      "titulo": "Magos em fuga",
+      "escopo": "quick",
+      "categoria": "Contractor Requests",
+      "quando": { "obra": "The Witcher", "condicaoDoMundo": "Games continuity" },
+      "descricao": ["Um contractor que já passou por Novigrad pediu à Company que alguém tirasse da cidade os magos que ele não conseguiu salvar. Ache uma feiticeira escondida e passe por uma patrulha sem ser visto."],
+      "objetivos": [
+        { "tipo": "situacao", "quantidade": 1, "filtro": { "id": "obras/the-witcher/feiticeira-no-porao" }, "descricao": "Encontrar a feiticeira escondida em Novigrad" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "furtivo" }, "descricao": "Passar num teste furtivo" }
+      ],
+      "recompensa": "12 + dr*6",
+      "prazoDias": 10
+    },
+    {
+      "id": "rastro-da-andorinha",
+      "titulo": "O rastro da andorinha",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "The Witcher", "condicaoDoMundo": "Games continuity", "campanhaEmAberto": true },
+      "descricao": ["A Company quer saber para onde vai a moça que a Caçada Selvagem persegue, e paga para o grupo ficar no rastro. Avance dois capítulos da história."],
+      "objetivos": [{ "tipo": "capitulo", "quantidade": 2, "descricao": "Fechar capítulos da história" }],
+      "recompensa": "40 + dr*20",
+      "prazoDias": 20
+    }
+  ]
+}

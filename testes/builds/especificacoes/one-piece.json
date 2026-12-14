@@ -1,0 +1,3 @@
+{ "arq": "one-piece", "contractor": "Bia", "mundo": "One Piece", "condicao": "Four Seas", "dr": 5, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/exploration-talent", "talents/communication-talent", "talents/engineering-talent"],
+  "comps": [["Nami", "One Piece", 6], ["Carrot", "One Piece", 5]], "formato": "wcb" }

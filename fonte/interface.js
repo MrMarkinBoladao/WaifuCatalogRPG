@@ -9,7 +9,11 @@ import {
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
   definirAdministrador, ajustarComoAdministrador, trocarBuildComoAdministrador, idadeComoAdministrador, painelDoAdministrador,
   construirNoStronghold, atravessarGateway, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
+  painelDaAventura, mapaDaPartida, cronicaDaPartida, contextoParaInterpretar, previaDoImproviso, improvisar,
 } from './jogo.js';
+import { acompanharCena, registrarJogador, registrarSistema, registrarNaConversa, estadoDaConversa } from './narrativa.js';
+import { interpretarTexto } from './interpretador.js';
+import { nomeDaCategoria } from './diretor.js';
 import { CONVIVIOS, conviviosDaBuild } from './lures.js';
 import { FORMACOES } from './equipe.js';
 
@@ -36,14 +40,56 @@ const SERVICOS = [
   ['contrato', 'Contrato e Intensity'],
 ];
 
+// As oito seções. No celular, as quatro primeiras ficam na barra de baixo e o resto numa folha ("Mais");
+// do tablet deitado para cima, todas ficam no trilho da esquerda.
 const ABAS = [
-  { id: 'jogo', nome: 'Jogo', ico: '✦' },
+  { id: 'aventura', nome: 'Aventura', ico: '✦' },
+  { id: 'mapa', nome: 'Mapa', ico: '⌖' },
   { id: 'sequito', nome: 'Séquito', ico: '♥' },
-  { id: 'loja', nome: 'Loja', ico: '◈' },
   { id: 'missoes', nome: 'Missões', ico: '✉' },
-  { id: 'diario', nome: 'Diário', ico: '☰' },
-  { id: 'mais', nome: 'Mais', ico: '⋯' },
+  { id: 'diario', nome: 'Diário', ico: '☰', extra: true },
+  { id: 'loja', nome: 'Inventário', ico: '◈', extra: true },
+  { id: 'enciclopedia', nome: 'Enciclopédia', ico: '❖', extra: true },
+  { id: 'config', nome: 'Saves e ajustes', curto: 'Ajustes', ico: '⚙', extra: true },
 ];
+
+// Telas que o interpretador de texto livre sabe abrir (interpretador.js) e a aba de cada uma.
+const ABA_DA_TELA_LIVRE = { diario: 'diario', mapa: 'mapa', sequito: 'sequito', missoes: 'missoes', inventario: 'loja', enciclopedia: 'enciclopedia', configuracoes: 'config', resumo: 'diario' };
+
+// Ações que o texto livre pode fazer sem pedir confirmação quando a leitura é clara: nenhuma delas
+// decide uma cena, ataca ou gasta créditos. Escolhas, golpes e tentativas improvisadas sempre mostram antes.
+const LIVRE_DIRETO = ['explorar', 'ir', 'conversar', 'abrir', 'resumo', 'ajuda', 'seguirHistoria', 'descansar', 'treinar'];
+
+const EXEMPLOS_DO_TEXTO_LIVRE = [
+  'explorar o porto',
+  'ir para a taverna',
+  'conversar com (nome de alguém do séquito)',
+  '(nome) tenta convencer o guarda',
+  'procurar pistas no beco',
+  'escolho a segunda opção',
+  'atacar o mais forte',
+  'abrir o mapa · o que aconteceu até agora?',
+];
+
+const PREFERENCIAS_PADRAO = { digitar: true, velocidade: 'normal' };
+const VELOCIDADE_DE_DIGITAR = { lenta: 1, normal: 2, rapida: 5 };
+
+// Cor estável a partir de um nome (avatar das falas e tema dos mundos sem tema próprio).
+function matizDoNome(nome) {
+  let h = 0;
+  for (const ch of String(nome || '')) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  return h % 360;
+}
+
+function iniciaisDoNome(nome) {
+  const partes = String(nome || '?').replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  if (!partes.length) return '?';
+  return (partes[0][0] + (partes.length > 1 ? partes[partes.length - 1][0] : '')).toUpperCase();
+}
+
+function corValidaDoTema(c) {
+  return typeof c === 'string' && /^#[0-9a-f]{3,8}$/i.test(c) ? c : null;
+}
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -78,7 +124,16 @@ function chipsDeTags(tags, dados) {
 
 export function iniciarInterface(doc, dados) {
   const armazem = abrirArmazem();
-  const el = { topo: doc.getElementById('topo'), tela: doc.getElementById('tela'), abas: doc.getElementById('abas'), aviso: doc.getElementById('aviso') };
+  const el = {
+    app: doc.getElementById('app'),
+    topo: doc.getElementById('topo'),
+    tela: doc.getElementById('tela'),
+    abas: doc.getElementById('abas'),
+    aviso: doc.getElementById('aviso'),
+    painel: doc.getElementById('painel'),
+    folha: doc.getElementById('folha'),
+    veu: doc.getElementById('veu'),
+  };
   const ui = {
     jogo: null,
     tela: 'inicio',
@@ -89,8 +144,30 @@ export function iniciarInterface(doc, dados) {
     exportado: '',
     codigo: '',
     perfil: null, // chave da companion cujo perfil está aberto no Séquito
-    diarioAba: 'diario', // 'diario' | 'enciclopedia' | 'conquistas'
+    diarioAba: 'cronica', // 'cronica' | 'diario' | 'conquistas'
+    livre: null, // { texto, opcoes, entendido }: o que o texto livre entendeu e espera confirmação
+    feedTodos: false, // mostrar a conversa inteira (até 160 entradas) em vez das últimas 30
+    digitadoAte: 0, // n da última entrada da conversa que já apareceu (o efeito de digitar só vale para as novas)
+    lugarVisto: null, // lugar destacado no mapa
+    prefs: lerPreferencias(),
   };
+  let digitacao = null; // { timer, alvos } enquanto o efeito de digitar roda
+
+  function lerPreferencias() {
+    try {
+      return { ...PREFERENCIAS_PADRAO, ...JSON.parse(armazem.getItem('wcrpg_preferencias') || '{}') };
+    } catch (e) {
+      return { ...PREFERENCIAS_PADRAO };
+    }
+  }
+
+  function gravarPreferencias() {
+    try {
+      armazem.setItem('wcrpg_preferencias', JSON.stringify(ui.prefs));
+    } catch (e) {
+      // Sem armazenamento: vale só nesta visita.
+    }
+  }
   let avisoTimer = null;
 
   function avisar(texto) {
@@ -119,15 +196,30 @@ export function iniciarInterface(doc, dados) {
   // -------------------------------------------------------------------------
   // Topo e abas
 
-  function desenharTopo() {
+  // Cores do mundo atual: as do "tema" do mapa ou, sem tema, um par tirado do nome do mundo.
+  function aplicarTemaDoMundo(p) {
+    const raiz = doc.documentElement;
+    if (!p) {
+      raiz.style.removeProperty('--destaque');
+      raiz.style.removeProperty('--segunda');
+      return;
+    }
+    const tema = p.tema || {};
+    const h = matizDoNome(p.mundo);
+    raiz.style.setProperty('--destaque', corValidaDoTema(tema.destaque) || 'hsl(' + h + ' 62% 64%)');
+    raiz.style.setProperty('--segunda', corValidaDoTema(tema.segunda) || 'hsl(' + ((h + 150) % 360) + ' 52% 58%)');
+  }
+
+  function desenharTopo(p) {
     if (!ui.jogo) {
-      el.topo.innerHTML = '<div class="topo-linha"><span class="marca">Waifu Catalog <b>RPG</b></span><span class="apagado">v' + esc(VERSAO_JOGO) + '</span></div>';
+      el.topo.innerHTML = '<div class="topo-texto"><div class="topo-linha"><span class="marca">Waifu Catalog <b>RPG</b></span><span class="apagado">v' + esc(VERSAO_JOGO) + '</span></div></div>';
       return;
     }
     const b = resumoDaBase(ui.jogo, dados);
     el.topo.innerHTML =
-      '<div class="topo-linha"><span class="marca">' + esc(b.contractor) + '</span><span class="creditos">' + b.creditos + ' créditos' + (b.img ? ' · ' + b.img + ' IMG' : '') + (ui.jogo.homebrew && ui.jogo.homebrew.desde != null ? ' · homebrew' : '') + '</span></div>' +
-      '<div class="topo-sub"><span>' + esc(b.lugar.nome) + '</span><span>' + esc(b.local.mundo) + ' · DR ' + b.local.dr + '</span><span>Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '</span></div>';
+      '<div class="topo-texto"><div class="topo-linha"><span class="marca">' + esc(b.contractor) + '</span><span class="creditos">' + b.creditos + ' créditos' + (b.img ? ' · ' + b.img + ' IMG' : '') + (ui.jogo.homebrew && ui.jogo.homebrew.desde != null ? ' · homebrew' : '') + '</span></div>' +
+      '<div class="topo-sub"><span class="mundo">' + esc(b.local.mundo) + '</span><span>' + esc(b.lugar.nome) + '</span><span>Dia ' + b.dia + ', ' + esc(NOME_DO_PERIODO[b.periodo]) + '</span></div></div>' +
+      '<button class="botao-painel pequeno" data-acao="painel" aria-label="Abrir o painel da aventura">Painel' + (p && p.fios.some((f) => f.urgente) ? ' •' : '') + '</button>';
   }
 
   function desenharAbas() {
@@ -136,10 +228,55 @@ export function iniciarInterface(doc, dados) {
       return;
     }
     el.abas.hidden = false;
+    const extraAtual = ABAS.some((a) => a.extra && a.id === ui.tela);
     el.abas.innerHTML =
       '<div class="abas-dentro">' +
-      ABAS.map((a) => '<button data-aba="' + a.id + '" aria-current="' + (ui.tela === a.id) + '"><span class="ico">' + a.ico + '</span>' + a.nome + '</button>').join('') +
+      ABAS.map((a) => '<button' + (a.extra ? ' class="so-largo"' : '') + ' data-aba="' + a.id + '" aria-current="' + (ui.tela === a.id) + '"><span class="ico" aria-hidden="true">' + a.ico + '</span>' + esc(a.curto || a.nome) + '</button>').join('') +
+      '<button class="so-estreito" data-acao="folha" aria-current="' + extraAtual + '"><span class="ico" aria-hidden="true">⋯</span>Mais</button>' +
       '</div>';
+  }
+
+  // Folha "Mais" do celular: as seções que não cabem na barra de baixo.
+  function desenharFolha() {
+    if (!ui.folha) {
+      el.folha.hidden = true;
+      el.app.classList.remove('folha-aberta');
+      return;
+    }
+    el.folha.hidden = false;
+    el.app.classList.add('folha-aberta');
+    el.folha.innerHTML = '<div class="alca"></div><div class="grade-folha">' +
+      ABAS.filter((a) => a.extra).map((a) => '<button data-aba="' + a.id + '"><span class="ico" aria-hidden="true">' + a.ico + '</span>' + esc(a.nome) + '</button>').join('') +
+      '<button data-acao="painel"><span class="ico" aria-hidden="true">◐</span>Painel da aventura</button>' +
+      '</div>';
+  }
+
+  // Painel da aventura: mundo, lugar, período, história, fios soltos, grupo, gente por perto e missões.
+  function desenharPainel(p) {
+    if (!ui.jogo || !p) {
+      el.painel.hidden = true;
+      el.app.classList.remove('painel-aberto');
+      return;
+    }
+    el.painel.hidden = false;
+    let h = '<button class="pequeno fantasma fechar-painel" data-acao="painel" aria-label="Fechar o painel">✕</button>';
+    h += '<div class="painel-bloco"><div class="painel-titulo">Mundo</div><div class="painel-mundo">' + esc(p.mundo) + '</div>' +
+      '<div class="apagado">' + (p.condicao ? esc(p.condicao) + ' · ' : '') + 'DR ' + p.dr + '</div>' +
+      (p.clima ? '<p class="sub" style="font-style:italic;margin:6px 0 0">' + esc(p.clima) + '</p>' : '') + '</div>';
+    h += '<div class="painel-bloco"><div class="painel-titulo">Agora</div><div><b>' + esc(p.lugar.nome) + '</b></div><div class="apagado">Dia ' + p.dia + ', ' + esc(NOME_DO_PERIODO[p.periodo]) + '</div>' +
+      (p.eventos.length ? '<div class="evento" style="font-size:.88rem">Hoje: ' + p.eventos.map(esc).join(', ') + '</div>' : '') +
+      (p.porPerto.length ? '<div class="apagado" style="margin-top:4px">Por perto: ' + p.porPerto.map(esc).join(', ') + '</div>' : '<div class="apagado" style="margin-top:4px">Ninguém conhecido costuma estar aqui a esta hora.</div>') + '</div>';
+    if (p.historia) {
+      h += '<div class="painel-bloco"><div class="painel-titulo">História</div>' + (p.historia.concluida ? '<div>' + esc(p.historia.titulo) + ' <span class="chip bom">concluída</span></div>' :
+        '<div>' + esc(p.historia.titulo) + '</div><div class="apagado">Capítulo ' + p.historia.numero + ' de ' + p.historia.total + ': ' + esc(p.historia.capitulo) + '</div><div class="barra xp" style="margin-top:6px"><i style="width:' + Math.round(((p.historia.numero - 1) / p.historia.total) * 100) + '%"></i></div>') + '</div>';
+    }
+    h += '<div class="painel-bloco"><div class="painel-titulo">Fios soltos</div>' + (p.fios.length ? p.fios.slice(0, 6).map((f) => '<div class="fio' + (f.urgente ? ' urgente' : '') + '">' + esc(f.texto) + (f.detalhe ? '<div class="apagado">' + esc(f.detalhe) + '</div>' : '') + '</div>').join('') :
+      '<div class="apagado">Nenhuma promessa, dívida ou desafeto pendente. O que ficar para depois aparece aqui.</div>') + '</div>';
+    h += '<div class="painel-bloco"><div class="painel-titulo">Grupo</div>' + p.grupo.map((m) => '<div class="membro-mini"><div class="linha entre"><span>' + esc(m.nome) + (m.humor ? ' <span class="humor ' + esc(m.humor === 'próxima' ? 'proxima' : m.humor) + '">' + esc(m.humor) + '</span>' : '') + '</span><span class="apagado">' + m.pv + '/' + m.pvMax + '</span></div>' + barraDeVida(m.pv, m.pvMax) + '</div>').join('') + '</div>';
+    h += '<div class="painel-bloco"><div class="painel-titulo">Missões</div>' + (p.missoes.length ? '<ul class="painel-lista">' + p.missoes.map((m) => '<li><span>' + esc(m.titulo) + '</span><span class="apagado">dia ' + m.prazo + '</span></li>').join('') + '</ul>' :
+      '<div class="apagado">Nenhuma em andamento. O app da Company oferece novas na aba Missões.</div>') + '</div>';
+    h += '<div class="painel-bloco"><div class="painel-titulo">Clima da aventura</div><div class="tensao"><i style="left:calc(' + Math.max(0, Math.min(100, p.tensao)) + '% - 2px)"></i></div><div class="apagado">' + (p.tensao >= 70 ? 'Tenso: o mundo está reagindo ao grupo.' : p.tensao >= 40 ? 'Movimentado.' : 'Calmo: bom para conversar e descansar.') + '</div></div>';
+    el.painel.innerHTML = h;
   }
 
   // -------------------------------------------------------------------------
@@ -147,7 +284,9 @@ export function iniciarInterface(doc, dados) {
 
   function telaInicio() {
     const partidas = listarPartidas(armazem);
-    let h = '<h1>Jogue a sua build</h1><p class="sub">Cole a build do Waifu Catalog Builder e jogue com aquele contractor, aquele séquito, naquele mundo. Tudo o que acontecer volta para a build.</p>';
+    const mundos = ((dados.jogo && dados.jogo.mundos) || []).filter((m, i, l) => !m.generico && (m.campanhas || []).length && l.findIndex((x) => x.obra === m.obra) === i);
+    let h = '<div class="inicio-heroi"><div class="marca-grande">Waifu Catalog RPG</div><h1>Jogue a sua build</h1><p class="sub">Cole a build do Waifu Catalog Builder e viva a aventura com aquele contractor, aquele séquito, naquele mundo. Tudo o que acontecer volta para a build.</p>' +
+      (mundos.length ? '<div class="mundos-vitrine">' + mundos.map((m) => '<span class="chip" style="border-color:' + esc(corValidaDoTema(m.tema && m.tema.destaque) || 'hsl(' + matizDoNome(m.obra) + ' 50% 50%)') + '">' + esc(m.obra) + '</span>').join('') + '</div><p class="apagado">' + mundos.length + ' mundos com mapa e campanha próprios. Os outros usam um mapa genérico.</p>' : '') + '</div>';
     if (armazem.temporario) h += '<p class="apagado">Este navegador não deixa gravar: a partida some ao fechar a página. Use o código da partida (em Mais) para guardar.</p>';
     if (partidas.length) {
       h += '<h2>Continuar</h2>';
@@ -195,11 +334,144 @@ export function iniciarInterface(doc, dados) {
   // -------------------------------------------------------------------------
   // Jogo: base, cena e combate
 
-  function telaJogo() {
+  // -------------------------------------------------------------------------
+  // Aventura: o herói do mundo, a conversa (cenas, falas, escolhas, avisos), o palco com o que dá
+  // para fazer agora e a caixa de texto livre.
+
+  function telaAventura(p) {
+    let h = heroiDoMundo(p);
+    h += feedDaConversa();
+    h += '<div class="palco">' + palcoDaAventura() + '</div>';
+    if (ui.livre) h += cartaoDaInterpretacao();
+    h += caixaDeTextoLivre();
+    return h;
+  }
+
+  function heroiDoMundo(p) {
+    return '<section class="heroi"><div class="mundo">' + esc(p.mundo) + (p.condicao ? ' · ' + esc(p.condicao) : '') + ' · DR ' + p.dr + '</div>' +
+      '<div class="lugar-nome">' + esc(p.lugar.nome) + '</div>' +
+      (p.clima ? '<p class="clima">' + esc(p.clima) + '</p>' : '') +
+      '<div class="quando"><span>Dia ' + p.dia + ', ' + esc(NOME_DO_PERIODO[p.periodo]) + '</span>' +
+      (p.historia && !p.historia.concluida ? '<span>' + esc(p.historia.titulo) + ' · cap. ' + p.historia.numero + '/' + p.historia.total + '</span>' : '') +
+      (p.eventos.length ? '<span>Hoje: ' + p.eventos.map(esc).join(', ') + '</span>' : '') + '</div></section>';
+  }
+
+  function balaoDeFala(quem, texto, novo) {
+    return '<div class="balao" style="--cor:hsl(' + matizDoNome(quem) + ' 55% 52%)"><span class="avatar" aria-hidden="true">' + esc(iniciaisDoNome(quem)) + '</span>' +
+      '<div class="corpo"><span class="quem">' + esc(quem) + '</span><p' + (novo ? ' data-digitar' : '') + '>' + esc(texto) + '</p></div></div>';
+  }
+
+  function vozesDaEntrada(vozes, novo) {
+    return (vozes || []).filter((v) => v && v.texto).map((v) => balaoDeFala(v.fala || '', v.texto, novo)).join('');
+  }
+
+  function paragrafosDaEntrada(lista, novo) {
+    return (lista || []).map((t) => {
+      const f = separarFala(t);
+      if (f) return balaoDeFala(f.quem, f.texto, novo);
+      return '<p' + (novo ? ' data-digitar' : '') + '>' + esc(t) + '</p>';
+    }).join('');
+  }
+
+  // Uma entrada de jogo.conversa (narrativa.js) em HTML. As falas soltas da narrativa viram balões.
+  function htmlDaEntrada(e, novo, marcar) {
+    const marcaNovo = marcar ? ' data-novo' : '';
+    if (e.tipo === 'jogador') {
+      return '<div class="balao jogador"' + marcaNovo + '><span class="avatar" aria-hidden="true">' + esc(iniciaisDoNome(ui.jogo.build.contractor || 'Você')) + '</span><div class="corpo"><p>' + esc(e.texto) + '</p>' +
+        (e.entendido ? '<div class="entendido">Entendido: ' + esc(e.entendido) + '</div>' : '') + '</div></div>';
+    }
+    if (e.tipo === 'sistema') {
+      return '<div class="nota-sistema"' + marcaNovo + '>' + (e.titulo ? '<b>' + esc(e.titulo) + '</b>' : '') + (e.linhas || []).map((l) => '<div>' + esc(l) + '</div>').join('') + '</div>';
+    }
+    if (e.tipo === 'luta') {
+      return '<div class="bloco-cena luta"' + marcaNovo + '><div class="rotulo-historia">Luta</div><div class="cena-titulo">' + esc(e.titulo) + '</div>' +
+        (e.inimigos && e.inimigos.length ? '<p class="apagado" style="margin:0">Contra ' + e.inimigos.map(esc).join(', ') + '.</p>' : '') + '</div>' + vozesDaEntrada(e.vozes, novo);
+    }
+    if (e.tipo === 'cena') {
+      const etiquetas = [];
+      if (e.capitulo) etiquetas.push('<span class="chip rosa">Capítulo ' + esc(e.capitulo) + '</span>');
+      if (e.categoria && e.categoria !== 'campanha') etiquetas.push('<span class="chip">' + esc(nomeDaCategoria(e.categoria)) + '</span>');
+      if (e.alvo) etiquetas.push('<span class="chip azul">' + esc(e.alvo) + '</span>');
+      return '<div class="bloco-cena"' + marcaNovo + '>' + (etiquetas.length ? '<div class="etiquetas">' + etiquetas.join('') + '</div>' : '') +
+        '<div class="cena-titulo">' + esc(e.titulo) + '</div>' +
+        (e.retorno ? '<p class="evento" style="margin-top:0">' + esc(e.retorno) + '</p>' : '') +
+        (e.eco ? '<p class="sub" style="font-style:italic">' + esc(e.eco) + '</p>' : '') +
+        '<div class="narrativa">' + paragrafosDaEntrada(e.paragrafos, novo) + '</div>' +
+        (e.avisos && e.avisos.length ? '<ul class="mudancas avisos-base">' + e.avisos.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>' : '') + '</div>' +
+        vozesDaEntrada(e.vozes, novo);
+    }
+    // Resultado de uma escolha, de uma tentativa livre ou de uma luta.
+    let h = '';
+    if (e.escolha) h += '<div class="balao jogador"' + marcaNovo + '><span class="avatar" aria-hidden="true">' + esc(iniciaisDoNome(ui.jogo.build.contractor || 'Você')) + '</span><div class="corpo"><p>' + esc(e.escolha) + '</p></div></div>';
+    h += '<div class="bloco-cena"' + (e.escolha ? '' : marcaNovo) + '>';
+    if (e.teste) h += '<div class="teste-resultado ' + (e.teste.sucesso ? 'ok' : 'falha') + '">' + esc(e.teste.nome) + ' · ' + esc(e.teste.membro) + ' · ' + pct(e.teste.chance) + ': ' + (e.teste.sucesso ? 'sucesso' : 'falha') + '</div>';
+    if (e.fim) h += '<div class="teste-resultado ' + (e.fim === 'vitoria' ? 'ok' : 'falha') + '">' + ({ vitoria: 'Vitória', derrota: 'Derrota', fuga: 'Fuga' }[e.fim] || '') + '</div>';
+    h += '<div class="narrativa">' + paragrafosDaEntrada(e.paragrafos, novo) + '</div>';
+    if (e.mudancas && e.mudancas.length) h += '<ul class="mudancas">' + e.mudancas.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
+    if (e.avisos && e.avisos.length) h += '<ul class="mudancas avisos-base">' + e.avisos.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
+    return h + '</div>' + vozesDaEntrada(e.vozes, novo);
+  }
+
+  function feedDaConversa() {
+    const todas = estadoDaConversa(ui.jogo);
+    const lista = ui.feedTodos ? todas : todas.slice(-30);
+    let h = '<div class="feed" aria-live="polite">';
+    if (todas.length > lista.length) h += '<button class="pequeno feed-mais" data-acao="feed-mais">Ver a conversa desde o começo (' + todas.length + ')</button>';
+    let ultimoDia = null;
+    let primeiroNovo = true;
+    for (const e of lista) {
+      const marco = e.dia + '|' + e.periodo;
+      if (marco !== ultimoDia) {
+        h += '<div class="marco">Dia ' + e.dia + ' · ' + esc(NOME_DO_PERIODO[e.periodo] || e.periodo) + '</div>';
+        ultimoDia = marco;
+      }
+      const novo = (e.n || 0) > ui.digitadoAte;
+      h += htmlDaEntrada(e, novo, novo && primeiroNovo);
+      if (novo) primeiroNovo = false;
+    }
+    return h + '</div>';
+  }
+
+  // O que dá para fazer agora: as escolhas da cena, a luta, o Continuar ou as ações da base.
+  function palcoDaAventura() {
     const c = ui.jogo.cena;
     if (!c) return telaBase();
     if (c.tipo === 'combate') return telaCombate(c);
     return telaCena(c);
+  }
+
+  function caixaDeTextoLivre() {
+    return '<form class="livre" id="livre" autocomplete="off"><label for="livre-texto" class="apagado" style="position:absolute;left:-9999px">O que você faz?</label>' +
+      '<input type="text" id="livre-texto" maxlength="200" enterkeyhint="send" placeholder="O que você faz? Ex.: ' + esc(EXEMPLOS_DO_TEXTO_LIVRE[(ui.jogo.dia + (ui.jogo.periodo || 0)) % EXEMPLOS_DO_TEXTO_LIVRE.length]) + '">' +
+      '<button class="principal" type="submit">Fazer</button></form>';
+  }
+
+  function explicacaoDaOpcao(o) {
+    if (o.acao !== 'improvisar' || o.indisponivel) return o.explicacao;
+    try {
+      return previaDoImproviso(ui.jogo, dados, { modelo: o.params.modelo, companion: o.params.companion }).texto;
+    } catch (e) {
+      return o.explicacao;
+    }
+  }
+
+  function cartaoDaInterpretacao() {
+    const l = ui.livre;
+    let h = '<div class="cartao interpretacao" id="interpretacao"><div class="linha entre"><span class="rotulo-historia">Você escreveu</span><button class="pequeno fantasma" data-acao="livre-cancelar">Cancelar</button></div>' +
+      '<p style="margin:4px 0 8px">“' + esc(l.texto) + '”</p>';
+    if (!l.entendido) {
+      h += '<p class="sub">Não consegui ler isso como uma ação. O jogo entende frases curtas com um verbo e, se quiser, um lugar, uma pessoa ou uma escolha. Exemplos:</p><ul>' + EXEMPLOS_DO_TEXTO_LIVRE.map((x) => '<li class="apagado">' + esc(x) + '</li>').join('') + '</ul>';
+      return h + '</div>';
+    }
+    h += '<p class="apagado" style="margin:0 0 4px">' + (l.opcoes.length > 1 ? 'Pode ser mais de uma coisa. Qual delas?' : 'Confira antes:') + '</p>';
+    l.opcoes.forEach((o, i) => {
+      if (o.acao === 'ajuda') return;
+      h += '<div class="opcao-livre"><div class="linha entre"><b>' + esc(o.rotulo) + '</b><span class="confianca">' + Math.round((o.confianca || 0) * 100) + '% de certeza</span></div>' +
+        '<div class="explicacao">' + esc(explicacaoDaOpcao(o)) + '</div>' +
+        (o.irreversivel ? '<div class="aviso-irreversivel">Não dá para desfazer depois de fazer.</div>' : '') +
+        (o.indisponivel ? '<div class="apagado">Não dá para fazer isso agora.</div>' : '<button class="pequeno' + (i === 0 ? ' principal' : '') + '" data-acao="livre-fazer" data-i="' + i + '">' + (o.acao === 'improvisar' ? 'Tentar' : 'Fazer isso') + '</button>') + '</div>';
+    });
+    return h + '</div>';
   }
 
   function cartaoDaHistoria(h, b) {
@@ -306,7 +578,6 @@ export function iniciarInterface(doc, dados) {
     const b = resumoDaBase(ui.jogo, dados);
     const h = resumoDaHistoria(ui.jogo, dados);
     let x = '';
-    if (ui.msgsBase.length) x += '<ul class="mudancas avisos-base">' + ui.msgsBase.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
     if (b.morte.encerrada) return x + cartaoDaMorte(b);
     if (b.morte.rip) x += cartaoDaMorte(b);
     if (!b.morte.rip) x += cartaoDaHistoria(h, b);
@@ -314,7 +585,7 @@ export function iniciarInterface(doc, dados) {
     if (b.entregas.length) {
       x += '<div class="cartao fino"><div class="rotulo-historia">A caminho</div>' + b.entregas.map((e) => '<p>' + esc(e.texto) + (e.lugar ? (e.chega <= b.dia ? ' espera em <b>' + esc(e.nomeDoLugar) + '</b>' : ' chega por Yeet no dia ' + e.chega + ', em ' + esc(e.nomeDoLugar)) : ' chega no dia ' + e.chega) + '.</p>').join('') + '</div>';
     }
-    x += '<div class="cartao"><div class="rotulo-historia">Você está em</div><h2>' + esc(b.lugar.nome) + '</h2><p class="sub">' + esc(b.lugar.descricao) + '</p>' +
+    x += '<div class="cartao"><div class="rotulo-historia">Aqui agora</div><p class="sub" style="margin-top:4px">' + esc(b.lugar.descricao) + '</p>' +
       '<p class="apagado">Dia ' + b.dia + ' (' + esc(b.calendario.semana) + ', ' + esc(b.calendario.estacao) + '), ' + esc(NOME_DO_PERIODO[b.periodo]) + '. Explorar e ir a outro lugar gastam um período; depois da noite vem um dia novo.</p>' +
       b.eventos.map((e) => '<p class="evento"><b>Hoje: ' + esc(e.nome) + '</b>' + (e.nomeDoLugar ? ' (' + esc(e.nomeDoLugar) + ')' : '') + '. ' + esc(e.descricao || '') + '</p>').join('') +
       (b.aquiAgora && b.aquiAgora.length ? '<p class="apagado">Costuma estar aqui a esta hora: ' + b.aquiAgora.map(esc).join(', ') + '.</p>' : '') +
@@ -357,22 +628,7 @@ export function iniciarInterface(doc, dados) {
         '<button class="largo" data-acao="ficar">Ficar em ' + esc(b.local.mundo) + '</button></div></div>';
     }
     const outros = b.lugares.filter((l) => l.id !== b.lugar.id);
-    if (outros.length) {
-      const daHistoria = new Set(h && !h.concluida ? h.lugares.map((l) => l.id) : []);
-      x += '<h3>Outros lugares</h3><div class="pilha">';
-      for (const l of outros) {
-        x += '<button class="largo lugar" data-acao="ir" data-id="' + esc(l.id) + '"><span class="linha entre"><b>' + esc(l.nome) + '</b>' + (daHistoria.has(l.id) ? '<span class="chip rosa">história</span>' : '') + '</span><span class="apagado">' + esc(l.descricao) + '</span></button>';
-      }
-      x += '</div>';
-    }
-    x += '<h3>Séquito</h3>';
-    for (const m of b.membros.filter((y) => y.ativo)) {
-      x += '<div class="cartao fino"><div class="linha entre"><span>' + esc(m.nome) + ' <span class="chip tier">T' + esc(tierComoTexto(m.tierNum)) + '</span> <span class="chip">nível ' + m.nivel + '</span></span><span class="apagado">' + m.pv + '/' + m.atributos.pvMax + ' PV</span></div>' + barraDeVida(m.pv, m.atributos.pvMax) + '</div>';
-    }
-    if (b.missoesAtivas.length) {
-      x += '<h3>Missões em andamento</h3>';
-      for (const m of b.missoesAtivas) x += '<div class="cartao fino"><div class="linha entre"><b>' + esc(m.titulo) + '</b><span class="preco">' + m.recompensa + '</span></div><div class="apagado">' + m.objetivos.map((o) => esc(descreverObjetivo(o, ui.jogo, m))).join(' · ') + ' · até o dia ' + m.prazo + '</div></div>';
-    }
+    if (outros.length && !b.morte.encerrada) x += '<button class="largo" style="margin-top:4px" data-aba="mapa">Ver o mapa (' + outros.length + ' outro' + (outros.length > 1 ? 's lugares' : ' lugar') + ')</button>';
     return x;
   }
 
@@ -390,28 +646,22 @@ export function iniciarInterface(doc, dados) {
 
   function telaCena(c) {
     let h = '';
-    if (c.avisos && c.avisos.length) h += '<ul class="mudancas avisos-base">' + c.avisos.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
-    if (c.capitulo) h += '<div class="rotulo-historia">Capítulo ' + c.capitulo + '</div>';
-    h += '<div class="cena-titulo">' + esc(c.titulo) + '</div>';
     if (c.alvo) h += cartaoDoAlvo(c.alvo);
     if (c.fase === 'escolha') {
-      h += '<div class="narrativa">' + c.paragrafos.map(paragrafoDaCena).join('') + '</div>';
       const es = escolhasDaCena(contextoDoJogo(ui.jogo, dados));
-      h += '<div class="escolhas">';
+      const sugestao = (c.vozes || []).find((v) => v.momento === 'sugestao' && v.indice != null);
+      h += '<div class="palco-titulo">O que fazer</div><div class="escolhas">';
       for (const e of es) {
         let lado = '';
         if (e.teste) lado = '<span class="chance">' + esc(e.teste.nome) + ' · ' + pct(e.teste.chance) + '<br>' + esc(e.teste.membro.nome) + '</span>';
-        h += '<button data-acao="escolher" data-i="' + e.indice + '"><span>' + esc(e.texto) + (e.dica ? '<span class="dica">' + esc(e.dica) + '</span>' : '') + '</span>' + lado + '</button>';
+        const sugerida = sugestao && sugestao.indice === e.indice;
+        h += '<button data-acao="escolher" data-i="' + e.indice + '"' + (sugerida ? ' class="sugerida"' : '') + '><span>' + esc(e.texto) + (e.dica ? '<span class="dica">' + esc(e.dica) + '</span>' : '') +
+          (sugerida ? '<span class="sugestao">' + esc(sugestao.fala) + ' sugere isto</span>' : '') + '</span>' + lado + '</button>';
       }
-      h += '</div>';
+      h += '</div><p class="apagado" style="margin-top:8px">Ou escreva o que quer fazer, com as suas palavras, na caixa abaixo.</p>';
       return h;
     }
-    if (c.escolha) h += '<div class="escolha-feita">→ ' + esc(c.escolha) + '</div>';
-    if (c.teste) h += '<div class="teste-resultado ' + (c.teste.sucesso ? 'ok' : 'falha') + '">' + esc(c.teste.nome) + ' (' + esc(c.teste.membro) + ', ' + pct(c.teste.chance) + '): ' + (c.teste.sucesso ? 'sucesso' : 'falha') + '</div>';
-    if (c.fimDoCombate) h += '<div class="teste-resultado ' + (c.fimDoCombate === 'vitoria' ? 'ok' : 'falha') + '">' + ({ vitoria: 'Vitória', derrota: 'Derrota', fuga: 'Fuga' }[c.fimDoCombate] || '') + '</div>';
-    h += '<div class="narrativa">' + (c.paragrafos || []).map(paragrafoDaCena).join('') + '</div>';
-    if (c.mudancas && c.mudancas.length) h += '<ul class="mudancas">' + c.mudancas.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
-    if (c.logDoCombate && c.logDoCombate.length) h += '<details><summary>Como foi a luta</summary><div class="log">' + c.logDoCombate.map((l) => '<div>' + esc(l) + '</div>').join('') + '</div></details>';
+    if (c.logDoCombate && c.logDoCombate.length) h += '<details class="cartao fino"><summary>Como foi a luta (' + c.logDoCombate.length + ' lances)</summary><div class="log">' + c.logDoCombate.map((l) => '<div>' + esc(l) + '</div>').join('') + '</div></details>';
     const pend = c.pendente && c.pendente.tipo === 'combate';
     h += '<div class="escolhas"><button class="principal" data-acao="continuar">' + (pend ? 'Lutar!' : 'Continuar') + '</button></div>';
     return h;
@@ -436,20 +686,24 @@ export function iniciarInterface(doc, dados) {
     const comb = c.combate;
     const ator = atorAtual(comb);
     const sel = ui.selecao;
-    let h = '<div class="cena-titulo">' + esc(c.titulo) + ' — luta</div>';
+    let h = '<div class="palco-titulo">Luta: ' + esc(c.titulo) + '</div>';
     if (comb.foraDaLuta && comb.foraDaLuta.length) h += '<p class="apagado letal">Fora desta luta: ' + comb.foraDaLuta.map((f) => esc(f.nome) + ' (' + esc(f.motivo) + ')').join('; ') + '.</p>';
-    if ((comb.formacao && comb.formacao !== 'equilibrada') || (comb.sinergias && comb.sinergias.length)) h += '<p class="apagado">' + [comb.formacao && comb.formacao !== 'equilibrada' ? 'Formação ' + esc(FORMACOES_DA_TELA[comb.formacao] || comb.formacao) : ''].concat((comb.sinergias || []).map(esc)).filter(Boolean).join('. ') + '.</p>';
+    const etiquetasDaLuta = [comb.formacao && comb.formacao !== 'equilibrada' ? '<span class="chip azul">Formação ' + esc(FORMACOES_DA_TELA[comb.formacao] || comb.formacao) + '</span>' : ''].concat((comb.sinergias || []).map((x) => '<span class="chip rosa">' + esc(x) + '</span>'));
+    const pares = Object.entries(comb.parceiros || {}).filter(([, l]) => l && l.length).length;
+    if (pares) etiquetasDaLuta.push('<span class="chip bom">Ataque conjunto disponível</span>');
+    if (etiquetasDaLuta.some(Boolean)) h += '<div class="sinergias">' + etiquetasDaLuta.filter(Boolean).join('') + '</div>';
     if (comb.letal) h += '<p class="erro letal">Luta de verdade: se o grupo perder, cada um que caiu pode morrer (' + Math.round((comb.chanceDeMorte != null ? comb.chanceDeMorte : CHANCE_DE_MORTE) * 100) + '%). Se o contractor morrer e ninguém trouxer de volta, é fim de jogo. Fugir ainda é possível.</p>';
-    h += '<div class="lado-titulo">Inimigos</div>';
+    h += '<div class="arena"><div><div class="lado-titulo">Inimigos</div>';
     for (const x of comb.combatentes.filter((y) => y.lado === 'inimigos')) {
       const pode = sel && sel.alvo === 'inimigo' && !x.fora && !x.capturado && (sel.acao !== 'capturar' || x.capturavel);
       h += cartaoCombatente(x, comb, ator, pode);
     }
-    h += '<div class="lado-titulo">Séquito</div>';
+    h += '</div><div><div class="lado-titulo">Séquito</div>';
     for (const x of comb.combatentes.filter((y) => y.lado === 'grupo')) {
       const pode = sel && sel.alvo === 'aliado' && !x.fora;
       h += cartaoCombatente(x, comb, ator, pode);
     }
+    h += '</div></div>';
     if (ator && ator.lado === 'grupo') {
       const acoes = acoesDoAtor(comb, ator, dados);
       h += '<div class="cartao fino"><div class="linha entre"><b>Vez de ' + esc(ator.nome) + '</b>' + (sel ? '<button class="pequeno" data-acao="cancelar-alvo">Cancelar</button>' : '') + '</div>';
@@ -461,7 +715,9 @@ export function iniciarInterface(doc, dados) {
         let rot = esc(a.nome);
         if (a.recarga > 0) rot += ' (' + a.recarga + ')';
         if (a.chance != null) rot += ' · ' + pct(a.chance);
-        return '<button data-acao="agir" data-id="' + esc(a.id) + '"' + (a.pronta ? '' : ' disabled') + (sel && sel.acao === a.id ? ' class="marcada"' : '') + ' title="' + esc(a.descricao) + '">' + rot + '</button>';
+        const classes = [sel && sel.acao === a.id ? 'marcada' : '', a.id === 'conjunto' ? 'conjunto' : ''].filter(Boolean).join(' ');
+        if (a.id === 'conjunto' && a.parceira) rot = 'Ataque conjunto com ' + esc(a.parceira);
+        return '<button data-acao="agir" data-id="' + esc(a.id) + '"' + (a.pronta ? '' : ' disabled') + (classes ? ' class="' + classes + '"' : '') + ' title="' + esc(a.descricao) + '">' + rot + '</button>';
       };
       const FIXAS = [['atacar', 'Atacar'], ['defender', 'Defender'], ['capturar', 'Capturar'], ['fugir', 'Fugir']];
       h += '<div class="acoes-fixas">' + FIXAS.map(([id, rot]) => botao(acoes.find((a) => a.id === id), rot)).join('') + '</div>';
@@ -473,8 +729,70 @@ export function iniciarInterface(doc, dados) {
       else h += '<div>';
       h += '</div><button class="largo" style="margin-top:8px" data-acao="automatico">Automático até o fim</button></div>';
     }
-    if (comb.log.length) h += '<div class="log">' + comb.log.slice(-10).map((l) => '<div>' + esc(l) + '</div>').join('') + '</div>';
+    if (comb.log.length) h += '<div class="lado-titulo">Lances</div><div class="log" id="log-da-luta">' + comb.log.slice(-14).map((l) => '<div>' + esc(l) + '</div>').join('') + '</div>';
     return h;
+  }
+
+  // -------------------------------------------------------------------------
+  // Mapa: os lugares conhecidos ao redor de onde o grupo está, e um cartão para cada um.
+
+  function svgDoMapa(m) {
+    const aqui = m.lugares.find((l) => l.aqui) || m.lugares[0];
+    const outros = m.lugares.filter((l) => l !== aqui);
+    const W = 360;
+    const H = outros.length > 6 ? 300 : 260;
+    const cx = W / 2;
+    const cy = H / 2;
+    const rx = W / 2 - 52;
+    const ry = H / 2 - 34;
+    const pos = new Map([[aqui.id, [cx, cy]]]);
+    outros.forEach((l, i) => {
+      const ang = -Math.PI / 2 + (i / outros.length) * Math.PI * 2;
+      pos.set(l.id, [cx + Math.cos(ang) * rx, cy + Math.sin(ang) * ry]);
+    });
+    let svg = '<svg class="mapa-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Mapa de ' + esc(m.mundo) + '">';
+    outros.forEach((l, i) => {
+      const [x, y] = pos.get(l.id);
+      svg += '<line class="ligacao daqui" x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
+      const prox = outros[(i + 1) % outros.length];
+      if (outros.length > 2 && prox !== l) {
+        const [x2, y2] = pos.get(prox.id);
+        svg += '<line class="ligacao" x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '"/>';
+      }
+    });
+    for (const l of m.lugares) {
+      const [x, y] = pos.get(l.id);
+      const cls = ['no', l.aqui ? 'aqui' : '', l.historia ? 'historia' : '', l.escondido ? 'secreto' : ''].filter(Boolean).join(' ');
+      const nome = l.nome.length > 22 ? l.nome.slice(0, 21) + '…' : l.nome;
+      svg += '<g class="' + cls + '" data-acao="ver-lugar" data-id="' + esc(l.id) + '" tabindex="0" role="button" aria-label="' + esc(l.nome) + '"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (l.aqui ? 11 : 8) + '"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y + (l.aqui ? 26 : 22)).toFixed(1) + '">' + esc(nome) + '</text></g>';
+    }
+    return svg + '</svg>';
+  }
+
+  function telaMapa(p) {
+    const m = mapaDaPartida(ui.jogo, dados);
+    const emCena = !!ui.jogo.cena;
+    let h = heroiDoMundo(p);
+    h += '<h1>Mapa</h1>';
+    if (m.generico) h += '<p class="apagado">Este mundo ainda não tem um mapa próprio no jogo: estes são lugares comuns a qualquer mundo.</p>';
+    h += '<div class="cartao fino">' + svgDoMapa(m) + '<p class="apagado" style="margin:0;text-align:center">Toque num lugar para ver o que há lá. Contorno dourado: a história passa por ali.' + (m.porDescobrir ? ' Ainda há ' + (m.porDescobrir > 1 ? m.porDescobrir + ' lugares escondidos' : 'um lugar escondido') + ' por descobrir.' : '') + '</p></div>';
+    if (emCena) h += '<p class="evento">Termine a cena atual na Aventura antes de viajar.</p>';
+    h += '<div class="lugares-grade">';
+    const ordem = m.lugares.slice().sort((a, b) => (b.aqui - a.aqui) || (b.historia - a.historia));
+    for (const l of ordem) {
+      const chips = [l.aqui ? '<span class="chip grupo">você está aqui</span>' : '', l.historia ? '<span class="chip rosa">história</span>' : '', l.escondido ? '<span class="chip azul">secreto</span>' : '', l.casa ? '<span class="chip">casa</span>' : ''].filter(Boolean).join(' ');
+      h += '<div class="cartao cartao-lugar' + (l.aqui ? ' aqui' : '') + '" id="lugar-' + esc(l.id) + '"' + (ui.lugarVisto === l.id ? ' style="box-shadow:0 0 0 2px var(--destaque)"' : '') + '>' +
+        '<div class="linha entre"><h3 style="margin:0">' + esc(l.nome) + '</h3></div>' + (chips ? '<div>' + chips + '</div>' : '') +
+        (l.descricao ? '<p class="descricao">' + esc(l.descricao) + '</p>' : '') +
+        (l.tags.length ? '<div>' + chipsDeTags(l.tags, dados) + '</div>' : '') +
+        (l.eventos.length ? '<div class="evento" style="margin:0">Hoje: ' + l.eventos.map(esc).join(', ') + '</div>' : '') +
+        (l.gente.length ? '<div class="apagado">Costuma estar lá agora: ' + l.gente.map(esc).join(', ') + '</div>' : '') +
+        (l.lembrancas ? '<div class="apagado">O grupo tem ' + l.lembrancas + ' lembrança' + (l.lembrancas > 1 ? 's' : '') + ' daqui.</div>' : '') +
+        (l.aqui ? '<button data-acao="explorar-aqui"' + (emCena ? ' disabled' : '') + '>' + (l.casa ? 'Passar o tempo em casa' : 'Explorar aqui') + '</button>' :
+          '<button class="principal" data-acao="ir" data-id="' + esc(l.id) + '"' + (emCena ? ' disabled' : '') + '>Viajar para cá</button>') + '</div>';
+    }
+    return h + '</div>';
   }
 
   // -------------------------------------------------------------------------
@@ -817,10 +1135,27 @@ export function iniciarInterface(doc, dados) {
     return h;
   }
 
+  function telaCronica() {
+    const c = cronicaDaPartida(ui.jogo, dados);
+    let h = '<div class="cartao historia"><div class="rotulo-historia">A aventura até aqui</div>' + c.resumo.map((f) => '<p style="margin:6px 0 0">' + esc(f) + '</p>').join('') + '</div>';
+    const pessoa = (x) => '<li><span>' + esc(x.nome) + '</span><span class="apagado">' + [x.ajudas ? x.ajudas + ' ajuda' + (x.ajudas > 1 ? 's' : '') : '', x.ofensas ? x.ofensas + ' ofensa' + (x.ofensas > 1 ? 's' : '') : '', x.promessasQuebradas ? x.promessasQuebradas + ' promessa quebrada' : ''].filter(Boolean).join(', ') + '</span></li>';
+    if (c.marcantes.aliados.length || c.marcantes.desafetos.length) {
+      h += '<div class="grade2">' +
+        '<div class="cartao fino"><div class="painel-titulo">Quem lembra bem do grupo</div>' + (c.marcantes.aliados.length ? '<ul class="painel-lista">' + c.marcantes.aliados.map(pessoa).join('') + '</ul>' : '<p class="apagado" style="margin:0">Ninguém ainda.</p>') + '</div>' +
+        '<div class="cartao fino"><div class="painel-titulo">Quem guarda rancor</div>' + (c.marcantes.desafetos.length ? '<ul class="painel-lista">' + c.marcantes.desafetos.map(pessoa).join('') + '</ul>' : '<p class="apagado" style="margin:0">Ninguém, por enquanto.</p>') + '</div></div>';
+    }
+    if (!c.cronica.length) return h + '<p class="apagado">Os momentos marcantes (capítulos, alianças, traições, promessas) entram aqui conforme acontecem.</p>';
+    for (const w of c.cronica.slice().reverse()) {
+      h += '<div class="cronica-mundo"><h3 style="margin:0 0 4px">' + esc(w.mundo) + '</h3><div class="apagado">Dias ' + w.primeiroDia + (w.ultimoDia !== w.primeiroDia ? ' a ' + w.ultimoDia : '') + '</div>' +
+        w.fatos.slice().reverse().map((f) => '<div class="cronica-fato"><span class="quando">Dia ' + f.dia + '<br>' + esc(f.nomeDoTipo || '') + '</span><span>' + esc(f.texto) + '</span></div>').join('') + '</div>';
+    }
+    return h;
+  }
+
   function telaDiario() {
-    const ABAS_DO_DIARIO = [['diario', 'Diário'], ['enciclopedia', 'Enciclopédia'], ['conquistas', 'Conquistas']];
-    let h = '<h1>Diário</h1><div class="linha" style="gap:6px;margin-bottom:10px">' + ABAS_DO_DIARIO.map(([id, n]) => '<button class="pequeno' + (ui.diarioAba === id ? ' principal' : '') + '" data-acao="diario-aba" data-id="' + id + '">' + n + '</button>').join('') + '</div>';
-    if (ui.diarioAba === 'enciclopedia') return h + telaEnciclopedia();
+    const ABAS_DO_DIARIO = [['cronica', 'Crônica'], ['diario', 'Diário de bordo'], ['conquistas', 'Conquistas']];
+    let h = '<h1>Diário</h1><div class="abas-internas">' + ABAS_DO_DIARIO.map(([id, n]) => '<button class="pequeno' + (ui.diarioAba === id ? ' principal' : '') + '" data-acao="diario-aba" data-id="' + id + '">' + n + '</button>').join('') + '</div>';
+    if (ui.diarioAba === 'cronica') return h + telaCronica();
     if (ui.diarioAba === 'conquistas') return h + telaConquistas();
     let dia = null;
     for (const e of ui.jogo.diario.slice().reverse()) {
@@ -893,7 +1228,14 @@ export function iniciarInterface(doc, dados) {
 
   function telaMais() {
     const e = ui.jogo.estatisticas;
-    let h = '<h1>Mais</h1>';
+    let h = '<h1>Saves e ajustes</h1>';
+    h += '<div class="cartao"><h3>Leitura</h3>' +
+      '<label class="ajuste"><span>Texto aparecendo aos poucos<br><span class="apagado">Só nas falas e cenas novas. Um toque ou o botão Pular mostra tudo.</span></span><input type="checkbox" data-pref="digitar"' + (ui.prefs.digitar ? ' checked' : '') + '></label>' +
+      '<label class="ajuste"><span>Velocidade</span><select data-pref="velocidade">' + [['lenta', 'Lenta'], ['normal', 'Normal'], ['rapida', 'Rápida']].map(([v, n]) => '<option value="' + v + '"' + (ui.prefs.velocidade === v ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label></div>';
+    const partidas = listarPartidas(armazem);
+    h += '<div class="cartao"><h3>Partidas neste navegador</h3>' + (partidas.length ? partidas.map((x) => '<div class="linha entre" style="padding:6px 0;border-top:1px solid var(--borda)"><div><div>' + esc(x.nome) + (x.id === ui.jogo.id ? ' <span class="chip grupo">jogando</span>' : '') + '</div><div class="apagado">' + esc(new Date(x.atualizadaEm).toLocaleString('pt-BR')) + '</div></div>' +
+      (x.id === ui.jogo.id ? '' : '<div class="linha"><button class="pequeno" data-acao="abrir" data-id="' + esc(x.id) + '">Abrir</button><button class="pequeno perigo" data-acao="apagar" data-id="' + esc(x.id) + '">Apagar</button></div>') + '</div>').join('') : '<p class="apagado">Só a partida atual.</p>') +
+      '<p class="apagado" style="margin:8px 0 0">A partida grava sozinha a cada ação.' + (armazem.temporario ? ' Este navegador não deixa gravar: use o código da partida abaixo.' : '') + '</p></div>';
     h += '<div class="cartao"><h3>Levar a build para o Builder</h3><p class="sub">O texto completo, com capturas, vendas, missões, compras e mundos novos. Cole no Builder para ver tudo no Caderno.</p>' +
       '<button data-acao="exportar">Gerar texto da build</button>' +
       (ui.exportado ? '<textarea readonly id="exportado" style="margin-top:8px">' + esc(ui.exportado) + '</textarea><button class="pequeno" data-acao="copiar" data-alvo="exportado">Copiar</button>' : '') + '</div>';
@@ -934,23 +1276,95 @@ export function iniciarInterface(doc, dados) {
   // Desenhar
 
   function desenhar() {
-    desenharTopo();
+    pararDigitacao();
+    const p = ui.jogo ? painelDaAventura(ui.jogo, dados) : null;
+    aplicarTemaDoMundo(p);
+    desenharTopo(p);
     desenharAbas();
+    desenharPainel(p);
+    desenharFolha();
     let h;
     if (!ui.jogo) h = telaInicio();
     else if (ui.tela === 'sequito') h = telaSequito();
     else if (ui.tela === 'loja') h = telaLoja();
     else if (ui.tela === 'missoes') h = telaMissoes();
     else if (ui.tela === 'diario') h = telaDiario();
-    else if (ui.tela === 'mais') h = telaMais();
-    else h = telaJogo();
+    else if (ui.tela === 'enciclopedia') h = '<h1>Enciclopédia</h1><p class="sub">Os mundos por onde o grupo passou: lugares vistos, histórias, facções e gente conhecida.</p>' + telaEnciclopedia();
+    else if (ui.tela === 'config') h = telaMais();
+    else if (ui.tela === 'mapa') h = telaMapa(p);
+    else h = telaAventura(p);
     el.tela.innerHTML = h;
+    const log = doc.getElementById('log-da-luta');
+    if (log) log.scrollTop = log.scrollHeight;
+    if (ui.jogo && ui.tela === 'aventura') comecarDigitacao();
   }
 
+  // Leva para a conversa o que aconteceu (avisos da base e a cena nova), grava e desenha.
   function depoisDaAcao({ topo = true } = {}) {
+    if (ui.jogo) {
+      if (ui.msgsBase.length) registrarSistema(ui.jogo, ui.msgsBase);
+      ui.msgsBase = [];
+      acompanharCena(ui.jogo);
+    }
     gravar();
     desenhar();
-    if (topo) window.scrollTo({ top: 0 });
+    if (ui.jogo && ui.tela === 'aventura') rolarParaONovo();
+    else if (topo) window.scrollTo({ top: 0 });
+  }
+
+  // Na Aventura, a tela vai até o começo do que acabou de acontecer (ou o fim da conversa).
+  function rolarParaONovo() {
+    const novo = el.tela.querySelector('[data-novo]') || el.tela.querySelector('.palco');
+    if (novo) novo.scrollIntoView({ block: 'start', behavior: 'auto' });
+    window.scrollBy({ top: -70 });
+  }
+
+  // -------------------------------------------------------------------------
+  // Efeito de digitar: só nas entradas novas, pulável com um toque ou com o botão "Pular".
+
+  function pararDigitacao() {
+    if (!digitacao) return;
+    clearInterval(digitacao.timer);
+    for (const a of digitacao.alvos) {
+      a.el.textContent = a.texto;
+      a.el.classList.remove('digitando');
+    }
+    if (digitacao.botao) digitacao.botao.remove();
+    digitacao = null;
+  }
+
+  function comecarDigitacao() {
+    const alvos = [...el.tela.querySelectorAll('[data-digitar]')].map((e) => ({ el: e, texto: e.textContent }));
+    const ultimo = estadoDaConversa(ui.jogo).reduce((m, e) => Math.max(m, e.n || 0), 0);
+    ui.digitadoAte = Math.max(ui.digitadoAte, ultimo);
+    const reduzir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!alvos.length || !ui.prefs.digitar || reduzir) return;
+    for (const a of alvos) a.el.textContent = '';
+    const botao = doc.createElement('button');
+    botao.className = 'pular pequeno';
+    botao.dataset.acao = 'pular';
+    botao.textContent = 'Pular ▸▸';
+    el.tela.appendChild(botao);
+    const passo = VELOCIDADE_DE_DIGITAR[ui.prefs.velocidade] || 2;
+    let i = 0;
+    let pos = 0;
+    alvos[0].el.classList.add('digitando');
+    digitacao = {
+      alvos,
+      botao,
+      timer: setInterval(() => {
+        const a = alvos[i];
+        pos += passo;
+        a.el.textContent = a.texto.slice(0, pos);
+        if (pos >= a.texto.length) {
+          a.el.classList.remove('digitando');
+          i += 1;
+          pos = 0;
+          if (i >= alvos.length) return pararDigitacao();
+          alvos[i].el.classList.add('digitando');
+        }
+      }, 16),
+    };
   }
 
   // -------------------------------------------------------------------------
@@ -959,8 +1373,113 @@ export function iniciarInterface(doc, dados) {
   function comecarComEstado(estado) {
     ui.jogo = novaPartida(estado, dados, { semente: (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0 });
     ui.leitura = null;
-    ui.tela = 'jogo';
+    ui.tela = 'aventura';
     ui.msgsBase = ['A jornada começa. Explore para encontrar situações, pessoas e missões.'];
+    depoisDaAcao();
+  }
+
+  // Partida aberta (gravada ou por código): a conversa ganha um resumo se estiver vazia (partida de
+  // antes da conversa existir) e o que já estava na tela não é digitado de novo.
+  function prepararConversa() {
+    if (!ui.jogo) return;
+    if (!estadoDaConversa(ui.jogo).length) registrarSistema(ui.jogo, cronicaDaPartida(ui.jogo, dados).resumo, 'Retomando a aventura');
+    acompanharCena(ui.jogo);
+    ui.digitadoAte = estadoDaConversa(ui.jogo).reduce((m, e) => Math.max(m, e.n || 0), 0);
+    ui.livre = null;
+    ui.feedTodos = false;
+  }
+
+  function conversarNaAventura(chave) {
+    const r = conversarCom(ui.jogo, dados, chave);
+    if (!r.ok) {
+      avisar(r.motivo);
+      return r;
+    }
+    registrarNaConversa(ui.jogo, { tipo: 'resultado', titulo: 'Conversa', paragrafos: [r.mensagens[0]], mudancas: r.mensagens.slice(1), vozes: r.falas || [] });
+    return r;
+  }
+
+  // -------------------------------------------------------------------------
+  // Texto livre: lê a frase com o interpretador local (interpretador.js). Se a leitura é clara e a
+  // ação não decide nada que não dá para desfazer, faz direto; senão mostra as leituras para escolher.
+
+  function acoesDoCombateParaOTexto() {
+    const c = ui.jogo.cena;
+    if (!c || c.tipo !== 'combate') return null;
+    const ator = atorAtual(c.combate);
+    return ator && ator.lado === 'grupo' ? { acoes: acoesDoAtor(c.combate, ator, dados) } : null;
+  }
+
+  function lerTextoLivre(bruto) {
+    const texto = String(bruto || '').trim();
+    if (!texto || !ui.jogo) return;
+    const ctx = contextoParaInterpretar(ui.jogo, dados, { combate: acoesDoCombateParaOTexto() });
+    const r = interpretarTexto(texto, ctx, dados);
+    const validas = r.opcoes.filter((o) => o.acao !== 'ajuda' && !o.indisponivel);
+    const a = validas[0];
+    // Abrir uma tela não muda nada no jogo, então basta ser a única leitura.
+    const minimo = a && a.acao === 'abrir' ? 0.5 : 0.75;
+    const clara = a && r.entendido && !r.ambiguo && !a.irreversivel && LIVRE_DIRETO.includes(a.acao) && (a.confianca || 0) >= minimo && (validas.length === 1 || (validas[1].confianca || 0) <= a.confianca - 0.15);
+    if (clara) {
+      ui.livre = { texto };
+      executarOpcaoLivre(a);
+      return;
+    }
+    ui.livre = { texto, opcoes: r.opcoes.filter((o) => o.acao !== 'ajuda').slice(0, 4), entendido: r.entendido && r.opcoes.some((o) => o.acao !== 'ajuda') };
+    desenhar();
+    const c = doc.getElementById('interpretacao');
+    if (c) c.scrollIntoView({ block: 'center' });
+  }
+
+  function executarOpcaoLivre(o) {
+    const texto = ui.livre ? ui.livre.texto : '';
+    ui.livre = null;
+    if (!o || o.indisponivel) return desenhar();
+    if (o.acao === 'abrir') {
+      ui.tela = ABA_DA_TELA_LIVRE[o.params.tela] || 'aventura';
+      if (o.params.tela === 'resumo') ui.diarioAba = 'cronica';
+      desenhar();
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    registrarJogador(ui.jogo, texto, o.rotulo);
+    ui.tela = 'aventura';
+    try {
+      const pr = o.params || {};
+      if (o.acao === 'explorar') explorar(ui.jogo, dados);
+      else if (o.acao === 'ir') ui.msgsBase = irPara(ui.jogo, dados, pr.lugar);
+      else if (o.acao === 'descansar') ui.msgsBase = descansar(ui.jogo, dados);
+      else if (o.acao === 'treinar') ui.msgsBase = treinar(ui.jogo, dados);
+      else if (o.acao === 'seguirHistoria') seguirHistoria(ui.jogo, dados);
+      else if (o.acao === 'conversar') conversarNaAventura(pr.chave);
+      else if (o.acao === 'escolha') escolherNaCena(ui.jogo, dados, Number(pr.indice));
+      else if (o.acao === 'improvisar') improvisar(ui.jogo, dados, { modelo: pr.modelo, companion: pr.companion });
+      else if (o.acao === 'resumo') registrarSistema(ui.jogo, cronicaDaPartida(ui.jogo, dados).resumo, 'A aventura até aqui');
+      else if (o.acao === 'ajuda') registrarSistema(ui.jogo, EXEMPLOS_DO_TEXTO_LIVRE, 'O que dá para escrever');
+      else if (o.acao === 'combate') {
+        const comb = ui.jogo.cena && ui.jogo.cena.combate;
+        const ator = comb && atorAtual(comb);
+        const a = ator && acoesDoAtor(comb, ator, dados).find((x) => x.id === pr.acao);
+        if (!a || !a.pronta) throw new ErroDaPartida('Essa ação não está disponível agora.');
+        let alvo = pr.alvo;
+        if (alvo == null && a.alvo === 'inimigo') {
+          const vivos = comb.combatentes.filter((x) => x.lado === 'inimigos' && !x.fora && !x.capturado && (a.id !== 'capturar' || x.capturavel));
+          if (vivos.length === 1) alvo = vivos[0].id;
+          else {
+            ui.selecao = { acao: a.id, alvo: 'inimigo' };
+            return depoisDaAcao({ topo: false });
+          }
+        }
+        if (alvo == null && a.alvo === 'aliado') {
+          ui.selecao = { acao: a.id, alvo: 'aliado' };
+          return depoisDaAcao({ topo: false });
+        }
+        ui.selecao = null;
+        acaoNoCombate(ui.jogo, dados, { acao: a.id, alvo: alvo != null ? alvo : ator.id });
+      }
+    } catch (e) {
+      erro(e);
+    }
     depoisDaAcao();
   }
 
@@ -1000,9 +1519,10 @@ export function iniciarInterface(doc, dados) {
     abrir(d) {
       try {
         ui.jogo = abrirPartidaGuardada(armazem, d.id);
-        ui.tela = 'jogo';
+        ui.tela = 'aventura';
         ui.msgsBase = [];
-        desenhar();
+        prepararConversa();
+        depoisDaAcao();
       } catch (e) {
         erro(e);
       }
@@ -1017,7 +1537,8 @@ export function iniciarInterface(doc, dados) {
       try {
         if (!pareceCodigoDaPartida(t)) throw new ErroDaPartida('Isso não é um código de partida: ele começa com WCRPG1.');
         ui.jogo = await lerCodigoDaPartida(t);
-        ui.tela = 'jogo';
+        ui.tela = 'aventura';
+        prepararConversa();
         ui.msgsBase = ['Partida aberta a partir do código.'];
         depoisDaAcao();
       } catch (e) {
@@ -1036,6 +1557,7 @@ export function iniciarInterface(doc, dados) {
     },
     ir(d) {
       ui.msgsBase = irPara(ui.jogo, dados, d.id);
+      ui.tela = 'aventura';
       depoisDaAcao();
     },
     descansar() {
@@ -1093,19 +1615,19 @@ export function iniciarInterface(doc, dados) {
       depoisDaAcao();
     },
     'pvp-clube'() {
-      try { irAoClube(ui.jogo, dados); ui.tela = 'jogo'; } catch (e) { erro(e); }
+      try { irAoClube(ui.jogo, dados); ui.tela = 'aventura'; } catch (e) { erro(e); }
       depoisDaAcao();
     },
     'pvp-duelo'(d) {
-      try { desafiarContractor(ui.jogo, dados, d.id); ui.tela = 'jogo'; } catch (e) { erro(e); }
+      try { desafiarContractor(ui.jogo, dados, d.id); ui.tela = 'aventura'; } catch (e) { erro(e); }
       depoisDaAcao();
     },
     'pvp-invadir'() {
-      try { invadirMundo(ui.jogo, dados); ui.tela = 'jogo'; } catch (e) { erro(e); }
+      try { invadirMundo(ui.jogo, dados); ui.tela = 'aventura'; } catch (e) { erro(e); }
       depoisDaAcao();
     },
     'pvp-atender'() {
-      try { atenderChamado(ui.jogo, dados); ui.tela = 'jogo'; } catch (e) { erro(e); }
+      try { atenderChamado(ui.jogo, dados); ui.tela = 'aventura'; } catch (e) { erro(e); }
       depoisDaAcao();
     },
     'pvp-recusar'() {
@@ -1357,9 +1879,45 @@ export function iniciarInterface(doc, dados) {
       depoisDaAcao();
     },
     conversar(d) {
-      const r = conversarCom(ui.jogo, dados, d.id);
-      avisar(r.ok ? r.mensagens[0] : r.motivo);
-      depoisDaAcao({ topo: false });
+      const r = conversarNaAventura(d.id);
+      if (r.ok) avisar(r.mensagens[0] + ' (a conversa está na Aventura)');
+      gravar();
+      desenhar();
+    },
+    painel() {
+      ui.folha = false;
+      el.app.classList.toggle('painel-aberto');
+      desenharFolha();
+    },
+    folha() {
+      el.app.classList.remove('painel-aberto');
+      ui.folha = !ui.folha;
+      desenharFolha();
+    },
+    pular() {
+      pararDigitacao();
+    },
+    'feed-mais'() {
+      ui.feedTodos = true;
+      desenhar();
+    },
+    'ver-lugar'(d) {
+      ui.lugarVisto = d.id;
+      desenhar();
+      const c = doc.getElementById('lugar-' + d.id);
+      if (c) c.scrollIntoView({ block: 'center' });
+    },
+    'explorar-aqui'() {
+      ui.tela = 'aventura';
+      ACOES.explorar();
+    },
+    'livre-fazer'(d) {
+      if (!ui.livre || !ui.livre.opcoes) return;
+      executarOpcaoLivre(ui.livre.opcoes[Number(d.i)]);
+    },
+    'livre-cancelar'() {
+      ui.livre = null;
+      desenhar();
     },
     'adm-ligar'() {
       if (!(ui.jogo.homebrew && ui.jogo.homebrew.desde != null) && !window.confirm('Ligar o modo administrador? Esta partida fica marcada como homebrew para sempre. As outras partidas não mudam.')) return;
@@ -1481,20 +2039,80 @@ export function iniciarInterface(doc, dados) {
     },
   };
 
-  el.tela.addEventListener('click', async (ev) => {
+  function irParaAba(aba) {
+    ui.tela = aba;
+    ui.perfil = null;
+    ui.exportado = '';
+    ui.codigo = '';
+    ui.folha = false;
+    ui.lugarVisto = null;
+    el.app.classList.remove('painel-aberto');
+    desenhar();
+    if (aba === 'aventura') rolarParaONovo();
+    else window.scrollTo({ top: 0 });
+  }
+
+  // Um só ouvinte para a página toda: botões com data-acao (tela, topo, painel, folha) e abas (data-aba).
+  el.app.addEventListener('click', async (ev) => {
+    if (digitacao && ev.target.closest('.feed')) {
+      pararDigitacao();
+      return;
+    }
+    if (ev.target === el.veu) {
+      ui.folha = false;
+      el.app.classList.remove('painel-aberto');
+      desenharFolha();
+      return;
+    }
     const b = ev.target.closest('[data-acao]');
-    if (!b || b.disabled) return;
-    const f = ACOES[b.dataset.acao];
-    if (!f) return;
+    if (b && !b.disabled) {
+      const f = ACOES[b.dataset.acao];
+      if (!f) return;
+      try {
+        await f({ ...b.dataset });
+      } catch (e) {
+        erro(e);
+        desenhar();
+      }
+      return;
+    }
+    const a = ev.target.closest('[data-aba]');
+    if (a) irParaAba(a.dataset.aba);
+  });
+
+  el.app.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && (ui.folha || el.app.classList.contains('painel-aberto'))) {
+      ui.folha = false;
+      el.app.classList.remove('painel-aberto');
+      desenharFolha();
+      return;
+    }
+    const g = ev.target.closest && ev.target.closest('[role="button"][data-acao]');
+    if (g && (ev.key === 'Enter' || ev.key === ' ')) {
+      ev.preventDefault();
+      g.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }
+  });
+
+  el.tela.addEventListener('submit', (ev) => {
+    if (ev.target.id !== 'livre') return;
+    ev.preventDefault();
+    const campo = doc.getElementById('livre-texto');
     try {
-      await f({ ...b.dataset });
+      lerTextoLivre(campo ? campo.value : '');
     } catch (e) {
       erro(e);
-      desenhar();
     }
   });
 
   el.tela.addEventListener('change', (ev) => {
+    const pref = ev.target.dataset && ev.target.dataset.pref;
+    if (pref) {
+      ui.prefs[pref] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value;
+      gravarPreferencias();
+      avisar('Ajuste guardado.');
+      return;
+    }
     if (ev.target.id === 'loja-cat') {
       ui.loja.cat = ev.target.value;
       ui.loja.sel = null;
@@ -1523,23 +2141,13 @@ export function iniciarInterface(doc, dados) {
     }, 250);
   });
 
-  el.abas.addEventListener('click', (ev) => {
-    const b = ev.target.closest('[data-aba]');
-    if (!b) return;
-    ui.tela = b.dataset.aba;
-    ui.perfil = null;
-    ui.exportado = '';
-    ui.codigo = '';
-    desenhar();
-    window.scrollTo({ top: 0 });
-  });
-
   // Abre direto a última partida, se houver.
   const ultima = ultimaPartida(armazem);
   if (ultima) {
     try {
       ui.jogo = abrirPartidaGuardada(armazem, ultima);
-      ui.tela = 'jogo';
+      ui.tela = 'aventura';
+      prepararConversa();
     } catch (e) {
       ui.jogo = null;
     }

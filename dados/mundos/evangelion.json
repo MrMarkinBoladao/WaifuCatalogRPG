@@ -1,0 +1,195 @@
+{
+  "_sobre": "Evangelion, condição main series: Tóquio-3 no ano 2015 da série de TV, com o Geofront da NERV embaixo da cidade, a escola dos pilotos, o lago Ashi e os Anjos chegando um depois do outro. As outras condições (End of Evangelion e Rebuild post-timeskip) usam o mapa genérico. O grupo vem de fora, não pilota EVA e não toma o lugar de nenhum piloto: chega no dia do Terceiro Anjo e vira gente que a NERV prefere ter por perto a perder de vista. A campanha vai do Terceiro Anjo até o ataque de Zeruel ao Geofront, com rota pela confiança na NERV (o teste da Unidade 03 em Matsushiro, ou o que Kaji sabe). Os pilotos e os colegas da escola que o banco não traz (como Toji) só aparecem sem nome; SEELE nunca aparece em cena. Os Anjos, as Unidades EVA, Nagisa Kaworu, Yui, Kyouko e Naoko não são sorteados; as versões de Rebuild também ficam fora.",
+  "id": "evangelion",
+  "obra": "Evangelion",
+  "condicao": "main series",
+  "moeda": { "formato": "¥ {v}", "porDolar": 120 },
+  "tema": { "destaque": "#a98be8", "segunda": "#8fd16a", "clima": "Cigarras num verão que não acaba, sirenes de alerta e uma cidade que afunda no chão para se proteger." },
+  "lugares": [
+    {
+      "id": "tokyo-3",
+      "nome": "Tóquio-3",
+      "descricao": "A cidade-fortaleza construída para os Anjos: prédios que descem para o subsolo, lojas de conveniência, trens elevados e alto-falantes que anunciam a próxima evacuação.",
+      "tags": ["cidade", "mercado", "lei", "tecnologia"],
+      "inicio": true,
+      "calmo": "Tóquio-3 {periodo}: cigarras, um trem quase vazio e um telão repetindo as regras de evacuação. Nenhum alarme, por enquanto."
+    },
+    {
+      "id": "nerv",
+      "nome": "Geofront e QG da NERV",
+      "descricao": "Uma caverna gigante embaixo da cidade, com floresta, lago e a pirâmide negra do quartel-general. Lá dentro, corredores que se repetem, a sala de comando e as gaiolas dos EVAs.",
+      "tags": ["tecnologia", "lei", "seguro", "subterraneo"],
+      "calmo": "No Geofront, a luz que desce pelos espelhos da cidade é a mesma {periodo}. Técnicos passam com pranchetas, e ninguém olha duas vezes para o grupo."
+    },
+    {
+      "id": "escola",
+      "nome": "Escola Municipal Primeira de Tóquio-3",
+      "descricao": "A escola onde os pilotos fingem ser alunos comuns: salas com metade das carteiras vazias por causa das evacuações e um terraço onde ninguém sobe.",
+      "tags": ["academia"],
+      "calmo": "A escola {periodo}: um professor velho falando do Segundo Impacto para uma turma que dorme. O grupo passa pelo portão sem ser notado."
+    },
+    {
+      "id": "lago-ashi",
+      "nome": "Lago Ashi",
+      "descricao": "O lago ao lado de Tóquio-3, com a encosta dos montes, mirantes, barcos de pesca parados e as baterias de defesa escondidas no mato.",
+      "tags": ["agua", "montanha", "ceu-aberto"],
+      "calmo": "O lago Ashi {periodo}: água parada, cigarras e a cidade espelhada lá embaixo. Dá para esquecer que há uma guerra."
+    },
+    {
+      "id": "matsushiro",
+      "nome": "Segunda Base de Matsushiro",
+      "descricao": "A instalação de testes da NERV no interior: hangares no meio do campo, cabos grossos como troncos e uma estrada só de caminhões militares.",
+      "tags": ["tecnologia", "ermo"],
+      "calmo": "Em Matsushiro, {periodo}, só o zumbido dos geradores e o vento nos arrozais abandonados."
+    },
+    {
+      "id": "litoral",
+      "nome": "Orla submersa",
+      "descricao": "A costa depois do Segundo Impacto: cidades inteiras debaixo d'água até o terceiro andar, placas de rua saindo do mar e o velho Tóquio em ruínas ao longe.",
+      "tags": ["ruinas", "agua", "ermo"],
+      "calmo": "A orla {periodo}: ondas batendo em janelas de prédio afundado e um silêncio que nenhuma cidade devia ter."
+    },
+    {
+      "id": "terminal-dogma",
+      "nome": "Terminal Dogma",
+      "descricao": "O fundo da NERV, abaixo de tudo o que aparece nas plantas: corredores de cartão vermelho, um mar de LCL e uma porta que nenhum técnico comum sabe que existe.",
+      "tags": ["subterraneo", "tecnologia", "sobrenatural"],
+      "escondido": true,
+      "calmo": "Terminal Dogma {periodo}: um cheiro de sangue que vem do mar laranja e o eco de passos que não são do grupo."
+    }
+  ],
+  "personagens": {
+    "criaturas": ["Sachiel", "Shamshel", "Ramiel", "Gaghiel", "Israfel", "Sahaquiel", "Matarael", "Ireul", "Leliel", "Eva 03 - Bardiel", "Zeruel", "Arael", "Armisael", "Tunniel", "Adam", "Ayanami Rei-1/EVA-00", "Ikari Yui/EVA-01", "Souryuu Kyouko Zeppelin/EVA-02"],
+    "foraDosEncontros": ["Nagisa Kaworu", "Ikari Yui", "Souryuu Kyouko Zeppelin", "Akagi Naoko", "Ayanami Rei-2", "Ayanami Rei-3", "Ayanami Rei-Q", "Rei Q", "Makinari Mari Illustrious", "Mari Makinami Illustrious", "Shikinami Asuka", "Suzuhara Sakura", "Kitakami Midori", "Suzunami Kotone", "Marie Vincennes"],
+    "elencoDaEpoca": [
+      {
+        "condicao": "main series",
+        "nomes": ["Shinji Ikari", "Souryuu Asuka Langley", "Ayanami Rei", "Katsuragi Misato", "Akagi Ritsuko", "Ibuki Maya", "Gendo Ikari", "Ryoji Kaji", "Horaki Hikari", "Kensuke Aida", "Horaki Kodama", "Horaki Nozomi"]
+      }
+    ],
+    "grupos": {
+      "nerv": ["Katsuragi Misato", "Akagi Ritsuko", "Ibuki Maya", "Gendo Ikari", "Ryoji Kaji"],
+      "pilotos": ["Shinji Ikari", "Souryuu Asuka Langley", "Ayanami Rei"],
+      "escola": ["Shinji Ikari", "Souryuu Asuka Langley", "Ayanami Rei", "Horaki Hikari", "Kensuke Aida"],
+      "civis": ["Horaki Hikari", "Kensuke Aida", "Horaki Kodama", "Horaki Nozomi"],
+      "tecnicos": ["Akagi Ritsuko", "Ibuki Maya"]
+    },
+    "rotinas": {
+      "Shinji Ikari": { "manha": "escola", "tarde": "nerv", "noite": "tokyo-3" },
+      "Souryuu Asuka Langley": { "manha": "escola", "tarde": "nerv", "noite": "tokyo-3" },
+      "Ayanami Rei": { "manha": "escola", "tarde": "nerv", "noite": "nerv" },
+      "Horaki Hikari": { "manha": "escola", "tarde": "tokyo-3", "noite": "tokyo-3" },
+      "Kensuke Aida": { "manha": "escola", "tarde": "lago-ashi" },
+      "Horaki Kodama": { "tarde": "tokyo-3", "noite": "tokyo-3" },
+      "Horaki Nozomi": { "manha": "tokyo-3", "tarde": "tokyo-3", "noite": "tokyo-3" },
+      "Katsuragi Misato": { "manha": "nerv", "tarde": "nerv", "noite": "tokyo-3" },
+      "Akagi Ritsuko": { "manha": "nerv", "tarde": "nerv", "noite": "nerv" },
+      "Ibuki Maya": { "manha": "nerv", "tarde": "nerv" },
+      "Gendo Ikari": { "manha": "nerv", "tarde": "nerv", "noite": "nerv" },
+      "Ryoji Kaji": { "manha": "nerv", "tarde": "nerv", "noite": "tokyo-3" }
+    }
+  },
+  "inimigos": {
+    "bandido": { "nome": "Saqueador das ruínas" },
+    "capanga": { "nome": "Agente sem crachá" },
+    "soldado": { "nome": "Soldado da JSSDF" },
+    "veterano": { "nome": "Comando da JSSDF" },
+    "guarda": { "nome": "Segurança da Seção 2" },
+    "fera": { "nome": "Cão selvagem das ruínas", "figurante": false },
+    "automato": { "nome": "Drone de reconhecimento", "figurante": false }
+  },
+  "faccoes": {
+    "nerv": { "nome": "NERV", "grupo": "nerv", "rivais": ["governo"] },
+    "governo": { "nome": "Governo japonês e JSSDF", "rivais": ["nerv"] },
+    "moradores": { "nome": "Moradores de Tóquio-3", "grupo": "civis" }
+  },
+  "eventos": [
+    {
+      "id": "exercicio-de-evacuacao",
+      "nome": "Exercício de evacuação",
+      "descricao": "Toda quarta, as sirenes tocam de mentira: a cidade inteira desce para os abrigos, os prédios afundam no chão e a NERV cronometra tudo.",
+      "dias": { "semana": 3 },
+      "lugar": "tokyo-3"
+    },
+    {
+      "id": "festival-do-lago",
+      "nome": "Festival de verão do lago Ashi",
+      "descricao": "Barracas, lanternas na água e fogos sobre o lago: num país em que é verão o ano todo, o festival volta todo mês.",
+      "dias": { "cada": 30, "deslocamento": 15, "duracao": 2 },
+      "lugar": "lago-ashi"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "anjos",
+      "titulo": "Os Anjos de Tóquio-3",
+      "capitulos": [
+        {
+          "titulo": "O Terceiro Anjo",
+          "objetivo": "O grupo chegou a Tóquio-3 no dia errado: as sirenes tocam, e uma coisa gigante sai do mar. Comece pela cidade.",
+          "lugar": "tokyo-3",
+          "situacoes": ["obras/evangelion/o-terceiro-anjo"],
+          "concluido": { "flag": { "nome": "anjos", "min": 1 } }
+        },
+        {
+          "titulo": "Perguntas no Geofront",
+          "objetivo": "A NERV recolheu o grupo depois do ataque e quer saber quem são essas pessoas que não constam em lugar nenhum. Vá ao Geofront.",
+          "lugar": "nerv",
+          "situacoes": ["obras/evangelion/interrogatorio-no-geofront"],
+          "concluido": { "flag": { "nome": "anjos", "min": 2 } }
+        },
+        {
+          "titulo": "Operação Yashima",
+          "objetivo": "Um Anjo em forma de cristal perfura o chão rumo ao Geofront, e a NERV vai tirar a energia do Japão inteiro para um tiro só, da encosta do lago. Vá ao lago Ashi.",
+          "lugar": "lago-ashi",
+          "situacoes": ["obras/evangelion/operacao-yashima"],
+          "concluido": { "flag": { "nome": "anjos", "min": 3 } }
+        },
+        {
+          "titulo": "O teste de Matsushiro",
+          "objetivo": "A NERV confia no grupo o bastante para chamá-lo ao teste de ativação da Unidade 03, em Matsushiro. Vá até a base.",
+          "lugar": "matsushiro",
+          "quando": { "flag": { "nome": "confia-nerv", "min": 1 } },
+          "situacoes": ["obras/evangelion/o-teste-de-matsushiro"],
+          "concluido": { "flag": { "nome": "anjos", "min": 4 } }
+        },
+        {
+          "titulo": "O que Kaji sabe",
+          "objetivo": "A NERV não confia no grupo, e um homem de barba por fazer acha isso ótimo. Kaji quer mostrar uma coisa no fundo do Geofront. Vá ao Geofront.",
+          "lugar": "nerv",
+          "quando": { "flag": { "nome": "confia-nerv", "max": 0 } },
+          "situacoes": ["obras/evangelion/o-que-kaji-sabe"],
+          "concluido": { "flag": { "nome": "anjos", "min": 4 } }
+        },
+        {
+          "titulo": "O Anjo mais forte",
+          "objetivo": "Um Anjo atravessou as placas de blindagem da cidade numa tacada só e está descendo para o Geofront. Vá ao quartel-general.",
+          "lugar": "nerv",
+          "situacoes": ["obras/evangelion/o-anjo-mais-forte"],
+          "concluido": { "flag": { "nome": "anjos", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "longe-do-geofront",
+          "titulo": "Longe do Geofront",
+          "quando": { "flag": "fugiu" },
+          "texto": "Da estrada da serra, {contractor} vê a pirâmide da NERV soltar fumaça e o céu de Tóquio-3 ficar laranja. O grupo não ficou para ver o fim. Os Anjos continuam vindo, a cidade continua afundando no chão a cada sirene, e a história segue sem o nome de ninguém que veio de fora."
+        },
+        {
+          "id": "guardioes-de-toquio-3",
+          "titulo": "Guardiões de Tóquio-3",
+          "quando": { "flag": { "nome": "civis", "min": 3 } },
+          "texto": "O Geofront sobrevive, e a cidade lá em cima também. Nenhum telão fala do grupo, mas no abrigo da escola, na vila do lago e nos corredores da NERV há gente viva que sabe quem segurou a porta. Os EVAs lutam as batalhas grandes; {contractor} ficou com as pequenas, que são as que têm nome."
+        },
+        {
+          "id": "quem-sabe-demais",
+          "titulo": "Quem sabe demais",
+          "quando": { "flag": { "nome": "verdade", "min": 2 } },
+          "texto": "O Geofront sobrevive, e o grupo sai dele sabendo o que há no fundo de Terminal Dogma e para que servem, de verdade, os EVAs. A Seção 2 passa a seguir {contractor} de longe, todos os dias. Ninguém faz nada. Por enquanto, saber é a única proteção que o grupo tem."
+        }
+      ],
+      "fim": "O Anjo mais forte cai no Geofront, e a NERV conta os mortos e os danos em silêncio. {contractor} viu de perto uma guerra que não era do grupo, contra coisas que ninguém explica, e deixou nela o que pôde: algumas vidas, algumas perguntas."
+    }
+  ]
+}

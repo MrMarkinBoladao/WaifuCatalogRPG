@@ -1,0 +1,3 @@
+{ "arq": "frieren", "contractor": "Lio", "mundo": "Frieren: Beyond Journey's End", "condicao": "Southern Kingdoms (present day)", "dr": 6, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/soul-talent", "talents/exploration-talent", "defenses/mind-defense"],
+  "comps": [["Laufen", "Frieren: Beyond Journey's End", 5], ["Edel", "Frieren: Beyond Journey's End", 5], ["Wirbel", "Frieren: Beyond Journey's End", 5]], "formato": "wcb" }

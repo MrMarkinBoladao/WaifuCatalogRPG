@@ -1,0 +1,3 @@
+{ "arq": "danmachi", "contractor": "Irena", "mundo": "Danmachi", "condicao": "Canon Era", "dr": 7, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/administrative-talent", "talents/communication-talent", "talents/blessed-talent", "talents/exploration-talent", "defenses/mind-defense"],
+  "comps": [["Aisha Belka", "Danmachi", 6], ["Lefiya Viridis", "Danmachi", 6], ["Welf Crozzo", "Danmachi", 5], ["Yamato Mikoto", "Danmachi", 4]], "formato": "wcb" }

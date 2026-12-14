@@ -1,0 +1,955 @@
+{
+  "_sobre": "Danmachi (condição Canon Era): a campanha 'A Masmorra chama' (flags masmorra e xenos; ver dados/mundos/danmachi.json) e a vida em Orario e na Masmorra. A flag xenos soma o jeito do contractor com os monstros que falam: proteger sobe, vender e caçar desce; ela escolhe a rota do quarto capítulo e o final. O grupo não tem Falna nem deus: entra na Masmorra pelo registro da Guilda.",
+  "comum": { "quando": { "obra": "Danmachi", "condicaoDoMundo": "Canon Era" } },
+  "situacoes": [
+    {
+      "id": "um-nome-na-guilda",
+      "titulo": "Um nome na Guilda",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "guilda",
+      "alvo": { "nome": "Eina Tulle", "obra": "Danmachi" },
+      "texto": [
+        "No balcão da Guilda, {alvo} folheia o formulário do grupo três vezes. Nenhum deus, nenhuma familia, nenhum Falna. Pela regra, gente assim não desce à Masmorra: morre no terceiro andar e dá trabalho para a Guilda recolher.",
+        { "fala": "alvo", "texto": "Eu não posso registrar quem não tem familia. E se eu pudesse, não deveria. Vocês sabem o que tem lá embaixo?" },
+        "Atrás do grupo, a fila cresce. Na praça, a boca da Masmorra fica bem embaixo da Torre Babel, com guardas da Ganesha Familia na escadaria."
+      ],
+      "escolhas": [
+        {
+          "texto": "Mostrar do que o grupo é capaz e pedir um registro de prova",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["{alvo} escuta, faz perguntas difíceis e, no fim, abre uma exceção com cara de quem vai se arrepender: um registro provisório, com a obrigação de passar no balcão a cada volta. E de assistir às aulas dela."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 10 }, { "reputacao": { "faccao": "guilda", "valor": 10 } }, { "flag": { "nome": "masmorra", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} não se convence, mas também não consegue mandar embora gente que ia descer de qualquer jeito. Um dia de papelada depois, o grupo sai com um registro provisório e uma lista de regras do tamanho de um braço."],
+            "efeitos": [{ "xp": 3 }, { "tempo": 1 }, { "reputacao": { "faccao": "guilda", "valor": 5 } }, { "flag": { "nome": "masmorra", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Descer pela escadaria de Babel de madrugada, sem registro",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Os guardas da Ganesha Familia trocam de turno, e o grupo passa. Três andares e uma pilha de pedras mágicas depois, volta para vender, e a Guilda descobre. {alvo} registra o grupo para não ter de explicar ao chefe como gente sem registro vendeu pedra no balcão dela."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr/2" }, { "afinidade": -5 }, { "reputacao": { "faccao": "guilda", "valor": -5 } }, { "flag": { "nome": "masmorra", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["Um guarda da Ganesha Familia segura {contractor} pelo colarinho no primeiro degrau. Multa, sermão e, no fim, um registro provisório assinado por {alvo}, que não esconde a irritação."],
+            "efeitos": [{ "xp": 2 }, { "creditos": "-dr/2" }, { "afinidade": -5 }, { "reputacao": { "faccao": "guilda", "valor": -10 } }, { "flag": { "nome": "masmorra", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Montar a papelada como quem já fez isso a vida toda",
+          "quando": { "temAlguma": ["talents/administrative-talent", "talents/communication-talent"] },
+          "dica": "Um Talent de papelada ou de conversa: a Guilda é uma repartição, e repartição se vence no formulário.",
+          "resultado": {
+            "texto": ["Termos de responsabilidade, uma cláusula de risco assumido e um parágrafo citando um precedente de três anos atrás. {alvo} lê tudo, fica muito quieta e carimba. Depois pede uma cópia do modelo."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "reputacao": { "faccao": "guilda", "valor": 15 } }, { "flag": { "nome": "masmorra", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-touro-no-quinto-andar",
+      "titulo": "O touro no quinto andar",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "masmorra-alta",
+      "texto": [
+        "No quinto andar, um corredor inteiro de paredes rachadas e um rugido que não é de kobold. Um minotauro, monstro de andar quinze, encurralou três novatos de familias pequenas num beco sem saída.",
+        "Ele está ferido de espada boa, de quem estava atrás dele lá embaixo. Os novatos já largaram as armas."
+      ],
+      "escolhas": [
+        {
+          "texto": "Segurar o minotauro enquanto os novatos fogem",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O minotauro cai de joelhos no meio do corredor, e os três novatos saem correndo para a escada. Um deles volta só para gritar o próprio nome e o da familia, para o grupo saber quem deve a vida."],
+            "efeitos": [
+              { "xp": 12 },
+              { "reputacao": { "faccao": "guilda", "valor": 10 } },
+              { "flag": { "nome": "masmorra", "valor": 2 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo segurou o minotauro do quinto andar para três novatos fugirem.", "chave": "minotauro-do-quinto", "peso": 2, "eco": "Na Guilda, os novatos ainda contam do minotauro do quinto andar e de quem ficou para trás para eles fugirem." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Os novatos fogem, e o minotauro vira toda a raiva para quem ficou."],
+            "efeitos": [
+              { "reputacao": { "faccao": "guilda", "valor": 10 } },
+              { "flag": { "nome": "masmorra", "valor": 2 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo enfrentou o minotauro do quinto andar para três novatos fugirem.", "chave": "minotauro-do-quinto", "peso": 2, "eco": "Na Guilda, os novatos ainda contam do minotauro do quinto andar e de quem ficou para trás para eles fugirem." } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera-grande" }],
+                  "letal": false,
+                  "vitoria": { "texto": ["O minotauro desaba e vira pedra mágica e um chifre enorme. Os novatos já estão na escada."], "efeitos": [{ "xp": 12 }] },
+                  "derrota": { "texto": ["Uma loira de espada fina aparece do nada e corta o minotauro em pedaços. Some antes de alguém agradecer. O grupo se arrasta para cima, vivo."] },
+                  "fuga": { "texto": ["O grupo corre atrás dos novatos. Na escada, um aventureiro da Loki Familia passa por eles na outra direção, sem nem olhar."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Levar os novatos por um corredor lateral, sem lutar",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr-1" },
+          "sucesso": {
+            "texto": ["Uma passagem estreita demais para um touro, e os cinco saem no quarto andar, sujos e inteiros. Os novatos não sabem se agradecem ou se pedem para o grupo ensinar o caminho."],
+            "efeitos": [
+              { "xp": 8 },
+              { "reputacao": { "faccao": "guilda", "valor": 5 } },
+              { "flag": { "nome": "masmorra", "valor": 2 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou três novatos do caminho do minotauro do quinto andar.", "chave": "minotauro-do-quinto", "peso": 2, "eco": "Na Guilda, os novatos ainda contam do minotauro do quinto andar e de quem conhecia o atalho." } }
+            ]
+          },
+          "falha": {
+            "texto": ["O corredor lateral termina numa parede. O minotauro termina o resto. O grupo sai do quinto andar carregando um novato no colo e com hematomas do tamanho de cascos."],
+            "efeitos": [
+              { "xp": 5 },
+              { "dano": 25 },
+              { "flag": { "nome": "masmorra", "valor": 2 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou três novatos do caminho do minotauro do quinto andar.", "chave": "minotauro-do-quinto", "peso": 2, "eco": "Na Guilda, os novatos ainda contam do minotauro do quinto andar." } }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar o minotauro para quem o perdeu e seguir descendo",
+          "resultado": {
+            "texto": ["O grupo desvia pelo corredor de cima. Minutos depois, um grito, um corte limpo, e o rugido para. Na volta, ninguém sabe dizer se os novatos chegaram à escada."],
+            "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "guilda", "valor": -5 } }, { "flag": { "nome": "masmorra", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-menina-de-asas",
+      "titulo": "A menina de asas",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "masmorra-media",
+      "alvo": { "nome": "Wienne", "obra": "Danmachi" },
+      "texto": [
+        "Entre as raízes da Grande Floresta, no 20º andar, um choro que parece de criança. Encolhida num buraco, {alvo}: pele azulada, asas pequenas, uma pedra vermelha na testa e um ferimento de flecha no ombro. Uma vouivre, monstro raro, que olha o grupo e diz uma palavra.",
+        { "fala": "alvo", "texto": "Dói." },
+        "Lá em cima, vozes de homens e latidos. Caçadores de uma familia que vende monstros raros no mercado negro, e que pagam bem por uma vouivre viva."
+      ],
+      "escolhas": [
+        {
+          "texto": "Esconder a menina e despistar os caçadores",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Os caçadores passam a dez passos, xingando o cheiro do andar. Quando somem, uma figura de manto negro e sem rosto sai da sombra das raízes, agradece com voz de velho e entrega um mapa: há um lugar onde {alvo} vai ficar segura, e quem a salvou é esperado lá."],
+            "efeitos": [
+              { "xp": 12 },
+              { "afinidade": 25 },
+              { "flag": { "nome": "xenos", "somar": 2 } },
+              { "flag": { "nome": "masmorra", "valor": 3 } },
+              { "descobrir": "xenos" },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo escondeu {alvo} dos caçadores de monstros nos andares médios.", "pessoa": "alvo", "chave": "protegeu-wienne", "peso": 3 } }
+            ]
+          },
+          "falha": {
+            "texto": ["Um cão late para o buraco. Os caçadores cercam as raízes com as redes prontas."],
+            "efeitos": [
+              { "flag": { "nome": "xenos", "somar": 2 } },
+              { "flag": { "nome": "masmorra", "valor": 3 } },
+              { "descobrir": "xenos" },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo lutou contra caçadores para proteger {alvo} nos andares médios.", "pessoa": "alvo", "chave": "protegeu-wienne", "peso": 3 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 2 }, { "inimigo": "veterano" }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os caçadores fogem andar acima. Uma figura de manto negro e sem rosto sai das raízes, agradece com voz de velho e entrega um mapa para um lugar seguro, onde {alvo} vai ficar e onde o grupo é esperado."], "efeitos": [{ "xp": 12 }, { "afinidade": 25 }] },
+                  "derrota": { "texto": ["Os caçadores deixam o grupo caído e levam as redes vazias: no meio da briga, uma figura de manto negro sumiu com {alvo}. No bolso de {contractor}, um mapa que não estava lá antes."], "efeitos": [{ "afinidade": 15 }] },
+                  "fuga": { "texto": ["O grupo corre com {alvo} no colo até perder os latidos. Uma figura de manto negro espera numa bifurcação, toma a menina com cuidado e deixa um mapa."], "efeitos": [{ "afinidade": 20 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Fechar a ferida dela com o que a build sabe fazer",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent", "outros-perks/body-tune-up"] },
+          "dica": "Cura ou toque místico: uma flecha de caçador não é nada para quem sabe fechar ferida.",
+          "resultado": {
+            "texto": ["A ferida fecha sob a mão de {contractor}, e {alvo} para de chorar para olhar, fascinada. Quando os caçadores chegam, a vouivre já voou para o alto das raízes, e uma figura de manto negro deixa um mapa no chão para o grupo, com um agradecimento escrito à mão."],
+            "efeitos": [
+              { "xp": 12 },
+              { "afinidade": 30 },
+              { "flag": { "nome": "xenos", "somar": 2 } },
+              { "flag": { "nome": "masmorra", "valor": 3 } },
+              { "descobrir": "xenos" },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo curou {alvo} e a tirou do alcance dos caçadores.", "pessoa": "alvo", "chave": "protegeu-wienne", "peso": 3 } }
+            ]
+          }
+        },
+        {
+          "texto": "Entregar a vouivre aos caçadores pela recompensa",
+          "resultado": {
+            "texto": ["Os caçadores pagam em pedra mágica, rindo, e enfiam {alvo} numa jaula de ferro pequena demais. A menina olha para o grupo até a jaula sumir na curva. O chefe deles deixa um endereço na Rua Dédalo, para negócios futuros."],
+            "efeitos": [
+              { "xp": 6 },
+              { "creditos": "dr*2" },
+              { "flag": { "nome": "xenos", "somar": -2 } },
+              { "flag": { "nome": "masmorra", "valor": 3 } },
+              { "lembrar": { "tipo": "traicao", "texto": "O grupo vendeu {alvo} aos caçadores de monstros raros.", "pessoa": "alvo", "chave": "vendeu-wienne", "peso": 3 } }
+            ]
+          }
+        },
+        {
+          "texto": "Levar a vouivre para a Company",
+          "resultado": {
+            "texto": ["{alvo} entende a intenção antes da primeira palavra e abre as asas, chorando de raiva."],
+            "efeitos": [
+              { "flag": { "nome": "xenos", "somar": -1 } },
+              { "flag": { "nome": "masmorra", "valor": 3 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "letal": false,
+                  "vitoria": { "texto": ["A vouivre foge para o alto das raízes, ferida de novo, e some. Os caçadores encontram o grupo depois e deixam um endereço na Rua Dédalo: quem caça vouivre é sócio em potencial."], "efeitos": [{ "xp": 8 }] },
+                  "captura": { "texto": ["O pincel fecha a marca no ombro de {alvo}, por cima do ferimento. A menina para de lutar e fica só olhando, sem entender o que mudou. Os caçadores chegam tarde, e deixam um endereço na Rua Dédalo para negócios futuros."] },
+                  "derrota": { "texto": ["Um grito agudo, e o grupo está no chão. Quando levanta, a vouivre sumiu, e os caçadores, rindo, deixam um endereço na Rua Dédalo."] },
+                  "fuga": { "texto": ["O grupo recua. Os caçadores, que viram tudo, deixam um endereço na Rua Dédalo."] }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-refugio",
+      "titulo": "O refúgio",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "xenos",
+      "texto": [
+        "O mapa leva a uma parede que não é parede. Do outro lado, uma câmara cheia de musgo luminoso e de monstros que não atacam: um lagarto de armadura, uma sirene de asas cinza, uma harpia que sorri, uma sereia num lago. Todos olham para o grupo como gente olha para estranhos na porta de casa.",
+        { "quando": { "lembra": "protegeu-wienne" }, "texto": "A menina de asas corre pelo meio deles e se agarra no braço de {contractor}. Ninguém mais no refúgio precisa de explicação." },
+        "A figura de manto negro se apresenta como Fels, a serviço do deus que manda na Guilda de verdade. Os caçadores estão levando Xenos para um labirinto escondido embaixo da Rua Dédalo. O refúgio precisa de aliados que andem na superfície."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar a aliança com os Xenos",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O lagarto de armadura bate a lança no chão três vezes, e o refúgio inteiro canta. O grupo sai de lá com um sinal secreto, um apito de osso e a palavra de um povo que nunca teve palavra de ninguém."],
+            "efeitos": [
+              { "xp": 12 },
+              { "flag": { "nome": "xenos", "somar": 1 } },
+              { "flag": { "nome": "masmorra", "valor": 4 } },
+              { "lembrar": { "tipo": "alianca", "texto": "O grupo fechou aliança com os Xenos no refúgio dos andares médios.", "chave": "alianca-xenos", "peso": 3, "eco": "Nos andares médios, às vezes, um canto quase humano acompanha o grupo de longe." } }
+            ]
+          },
+          "falha": {
+            "texto": ["A sirene de asas cinza não confia em humano nenhum e diz isso em voz alta. Mas o lagarto aceita a ajuda, e o refúgio aceita o lagarto. O grupo sai com o apito de osso e um olhar cinzento nas costas."],
+            "efeitos": [
+              { "xp": 8 },
+              { "flag": { "nome": "xenos", "somar": 1 } },
+              { "flag": { "nome": "masmorra", "valor": 4 } },
+              { "lembrar": { "tipo": "alianca", "texto": "O grupo fechou aliança com os Xenos, apesar da desconfiança da sirene.", "chave": "alianca-xenos", "peso": 3, "eco": "Nos andares médios, às vezes, um canto quase humano acompanha o grupo de longe." } }
+            ]
+          }
+        },
+        {
+          "texto": "Treinar com os Xenos para a luta que vem",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Uma tarde de lanças, garras e risadas que ecoam na câmara. No fim, o lagarto chama o grupo de irmãos de batalha, que entre os Xenos é a palavra mais séria que existe."],
+            "efeitos": [{ "xp": 14 }, { "flag": { "nome": "xenos", "somar": 1 } }, { "flag": { "nome": "masmorra", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O grupo apanha muito e aprende bastante. Os Xenos acham graça de humanos que levantam toda vez, e isso já é um começo."],
+            "efeitos": [{ "xp": 10 }, { "dano": 20 }, { "flag": { "nome": "xenos", "somar": 1 } }, { "flag": { "nome": "masmorra", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Prometer ajuda de longe e voltar para a superfície",
+          "resultado": {
+            "texto": ["Fels agradece sem emoção nenhuma na voz que não tem rosto. A menina de asas acompanha o grupo até a parede falsa e não diz nada."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "masmorra", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gaiolas-na-rua-dedalo",
+      "titulo": "Gaiolas na Rua Dédalo",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "rua-dedalo",
+      "texto": [
+        "O endereço dos caçadores é um porão no meio dos becos da Rua Dédalo. Lá dentro, jaulas: um lagarto de armadura, uma harpia com as asas amarradas, alguma coisa que canta baixinho no escuro.",
+        { "quando": { "lembra": "vendeu-wienne" }, "texto": "Numa jaula pequena, a menina de asas reconhece o grupo e para de cantar." },
+        "O chefe dos caçadores oferece sociedade: a Guilda não sabe, os deuses que compram pagam muito, e o grupo desce mais fundo que qualquer um deles."
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar no negócio dos caçadores",
+          "resultado": {
+            "texto": ["Um aperto de mão sujo e uma parte dos lucros. O grupo passa a saber onde ficam as entradas de um labirinto de pedra embaixo da Rua Dédalo, onde a Guilda nunca pôs os pés."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr*2" }, { "flag": { "nome": "xenos", "somar": -1 } }, { "flag": { "nome": "masmorra", "valor": 4 } }, { "reputacao": { "faccao": "evilus", "valor": 10 } }]
+          }
+        },
+        {
+          "texto": "Denunciar o porão à Guilda",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Uma conselheira escuta, empalidece e manda a Ganesha Familia. As jaulas estão vazias quando eles chegam, mas o porão fica fechado, e o nome do grupo fica no relatório do lado certo."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "masmorra", "valor": 4 } }, { "reputacao": { "faccao": "guilda", "valor": 15 } }]
+          },
+          "falha": {
+            "texto": ["A Guilda anota, agradece e não faz nada, ou faz algo que ninguém vê. O porão continua lá, e os caçadores sabem quem falou."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "masmorra", "valor": 4 } }, { "reputacao": { "faccao": "guilda", "valor": 5 } }, { "reputacao": { "faccao": "evilus", "valor": -10 } }]
+          }
+        },
+        {
+          "texto": "Abrir as jaulas de madrugada",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Fechadura por fechadura, sem um ruído. Os monstros saem pelos becos em silêncio, e uma voz de velho, de algum telhado, agradece."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "xenos", "somar": 2 } }, { "flag": { "nome": "masmorra", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O alarme é um sino velho, mas funciona. Os caçadores descem com tochas."],
+            "efeitos": [
+              { "flag": { "nome": "xenos", "somar": 2 } },
+              { "flag": { "nome": "masmorra", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 3 }, { "inimigo": "veterano" }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os caçadores fogem para o labirinto. Os monstros já se foram pelos becos."], "efeitos": [{ "xp": 10 }] },
+                  "derrota": { "texto": ["O grupo apanha no porão, mas as jaulas ficaram abertas. Quando os caçadores voltam a atenção para elas, estão vazias."] },
+                  "fuga": { "texto": ["O grupo some pelos becos atrás dos monstros soltos."] }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-cidade-contra-os-monstros",
+      "titulo": "A cidade contra os monstros",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "rua-dedalo",
+      "texto": [
+        "Um sino toca, depois outro. Um Xenos foi visto nos becos da Rua Dédalo, e a notícia correu Orario em uma hora: monstros na superfície. Aventureiros de toda familia descem para os becos, a Loki Familia nos telhados, a Ganesha Familia fechando as saídas.",
+        { "quando": { "flag": { "nome": "xenos", "min": 1 } }, "texto": "No apito de osso, um som que só o grupo escuta: os Xenos estão encurralados num pátio, e a menina de asas está com eles." },
+        { "quando": { "flag": { "nome": "xenos", "max": 0 } }, "texto": "Os caçadores com quem o grupo cruzou estão nos becos também, com redes e jaulas, querendo chegar antes da Guilda." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar entre os Xenos e a cidade",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O grupo põe o corpo na frente do pátio e a voz na frente das espadas. Ninguém de Orario entende por que gente da superfície defende monstro, mas hesitam o suficiente. No meio da hesitação, os Xenos somem por uma passagem que só eles conhecem."],
+            "efeitos": [{ "xp": 18 }, { "flag": { "nome": "xenos", "somar": 1 } }, { "flag": { "nome": "masmorra", "valor": 5 } }, { "reputacao": { "faccao": "guilda", "valor": -5 } }]
+          },
+          "falha": {
+            "texto": ["Ninguém escuta. Mas uma aventureira loira de olhos dourados olha para a menina de asas atrás do grupo, abaixa a espada e se vira para outro lado. É o suficiente para os Xenos fugirem."],
+            "efeitos": [{ "xp": 12 }, { "dano": 20 }, { "flag": { "nome": "xenos", "somar": 1 } }, { "flag": { "nome": "masmorra", "valor": 5 } }, { "reputacao": { "faccao": "guilda", "valor": -10 } }]
+          }
+        },
+        {
+          "texto": "Abrir caminho de volta para a Masmorra pelos becos",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["A Rua Dédalo engana quem não sabe ler os becos. O grupo sabe, ou aprende na hora: leva os Xenos por escadas, porões e um bueiro até a borda da Masmorra, longe de todo mundo."],
+            "efeitos": [{ "xp": 16 }, { "flag": { "nome": "xenos", "somar": 1 } }, { "flag": { "nome": "masmorra", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Os becos se repetem, e a multidão vem atrás. O grupo leva os Xenos até a Masmorra a muito custo, com metade de Orario gritando nas costas."],
+            "efeitos": [{ "xp": 12 }, { "dano": 25 }, { "flag": { "nome": "xenos", "somar": 1 } }, { "flag": { "nome": "masmorra", "valor": 5 } }, { "reputacao": { "faccao": "guilda", "valor": -10 } }]
+          }
+        },
+        {
+          "texto": "Caçar os monstros junto com a cidade",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O grupo chega primeiro ao pátio. O que acontece ali vira história de taverna, e a Guilda manda um bônus com uma carta de agradecimento. Ninguém pergunta por que alguns dos monstros falavam."],
+            "efeitos": [{ "xp": 16 }, { "creditos": "dr" }, { "flag": { "nome": "xenos", "somar": -2 } }, { "flag": { "nome": "masmorra", "valor": 5 } }, { "reputacao": { "faccao": "guilda", "valor": 15 } }]
+          },
+          "falha": {
+            "texto": ["No pátio, um lagarto de armadura bloqueia a passagem, de lança em punho."],
+            "efeitos": [
+              { "flag": { "nome": "xenos", "somar": -2 } },
+              { "flag": { "nome": "masmorra", "valor": 5 } },
+              { "reputacao": { "faccao": "guilda", "valor": 10 } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Lagarto de armadura", "tier": "dr-1" }, { "nome": "Harpia", "tier": "dr-2", "quantidade": 2 }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["Os monstros caem. Um deles, antes de virar pedra, diz alguma coisa que parece um nome. A Guilda manda um bônus e uma carta de agradecimento."], "efeitos": [{ "xp": 16 }, { "creditos": "dr" }] },
+                  "derrota": { "texto": ["O grupo cai no pátio, e os monstros fogem por cima dele. Quando a Loki Familia chega, só encontra aventureiros feridos."] }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aulas-da-guilda",
+      "titulo": "Aula particular na Guilda",
+      "categoria": "conversa",
+      "lugar": "guilda",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 4,
+      "alvo": { "banco": { "tierMin": "1", "tierMax": "dr", "grupo": "guilda" } },
+      "texto": [
+        "{alvo} chama o grupo para uma sala dos fundos da Guilda, com um quadro-negro, uma pilha de livros sobre monstros e a expressão de quem vai cobrar a lição.",
+        { "quando": { "memoriaDoAlvo": { "conhecido": true } }, "texto": "Hoje a lição é sobre os andares médios. {alvo} lembra do grupo e já separou o livro certo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Estudar a sério os monstros dos andares médios",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Duas horas de pontos fracos, comportamentos e drops. No fim, {alvo} faz uma prova oral e sorri na última resposta."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 15 }, { "lembrar": { "tipo": "conversa", "texto": "O grupo estudou os andares médios com {alvo} na Guilda.", "pessoa": "alvo", "chave": "aulas-da-guilda" } }]
+          },
+          "falha": {
+            "texto": ["O grupo confunde um hellhound com um lobo comum duas vezes. {alvo} suspira e marca outra aula."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Trocar a aula por histórias de onde o grupo veio",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["{alvo} esquece o quadro-negro e escuta tudo com o queixo apoiado na mão. No fim, finge bronca por não terem estudado."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 20 }]
+          },
+          "falha": {
+            "texto": ["{alvo} escuta dois minutos e devolve o livro aberto na página certa. A aula continua."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 3 }]
+          }
+        },
+        {
+          "texto": "Pedir desculpas e ir embora",
+          "resultado": { "texto": ["{alvo} anota a falta numa ficha com o nome do grupo. Há uma coluna inteira só para faltas."] }
+        }
+      ]
+    },
+    {
+      "id": "briga-na-fertilidade",
+      "titulo": "Briga na Dama da Fertilidade",
+      "categoria": "conflito",
+      "lugar": "fertilidade",
+      "periodo": "noite",
+      "intervalo": 4,
+      "texto": [
+        "Uma mesa de aventureiros de nível 2 de uma familia barulhenta bebe demais e começa a rir de quem não tem Falna. O grupo é o assunto.",
+        { "quando": { "lembra": "minotauro-do-quinto" }, "texto": "Numa mesa do canto, um dos novatos do quinto andar levanta e manda calarem a boca: foi aquela gente que segurou o minotauro." },
+        "Atrás do balcão, a dona cruza os braços. A regra da casa é simples: quem quebra, paga; quem briga, sai."
+      ],
+      "escolhas": [
+        {
+          "texto": "Levantar e resolver ali mesmo",
+          "resultado": {
+            "texto": ["Cadeiras arrastam. As garçonetes tiram as bandejas do caminho sem pressa nenhuma."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "soldado", "quantidade": 3 }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os três saem pela porta, um carregando o outro. A dona entrega a conta das cadeiras ao grupo e, junto, uma caneca por conta da casa."], "efeitos": [{ "xp": 7 }, { "creditos": "-dr/2" }] },
+                  "derrota": { "texto": ["O grupo acorda na calçada da Avenida Oeste, com a conta das cadeiras presa na roupa."], "efeitos": [{ "creditos": "-dr/2" }] },
+                  "fuga": { "texto": ["O grupo sai pela porta dos fundos, e a conta vai junto, pelas mãos de uma garçonete muito rápida."], "efeitos": [{ "creditos": "-dr/2" }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Responder com uma rodada para a mesa deles",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Rodada paga, brinde feito e, meia hora depois, a mesa barulhenta conta ao grupo onde ficam os melhores corredores do décimo andar."],
+            "efeitos": [{ "xp": 5 }, { "creditos": "-dr/3" }]
+          },
+          "falha": {
+            "texto": ["Eles bebem a rodada e continuam rindo. Pelo menos a dona viu quem tentou ser educado."],
+            "efeitos": [{ "xp": 2 }, { "creditos": "-dr/3" }]
+          }
+        },
+        {
+          "texto": "Ignorar e terminar o jantar",
+          "resultado": { "texto": ["Uma garçonete de cabelo verde-claro esbarra 'sem querer' na mesa barulhenta, e a cerveja deles vai inteira para o colo do mais falante. Ela pede desculpas sem cara nenhuma de quem pede desculpas."], "efeitos": [{ "curar": 10 }] }
+        }
+      ]
+    },
+    {
+      "id": "encomenda-na-forja",
+      "titulo": "Encomenda na forja",
+      "categoria": "conversa",
+      "lugar": "babel",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 6,
+      "alvo": { "banco": { "tierMin": "dr-4", "tierMax": "dr", "grupo": "ferreiros" } },
+      "texto": [
+        "Num dos andares de lojas de Babel, {alvo} martela uma lâmina que ainda brilha de quente. Para a próxima peça, precisa de chifres de minotauro, e nenhum aventureiro de confiança vai aos andares médios esta semana.",
+        "Em troca, oferece o que um ferreiro oferece: uma arma bem feita, ou o conserto de todas as que o grupo tiver."
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer trazer os chifres",
+          "resultado": {
+            "texto": ["{alvo} aperta a mão de {contractor} com a mão de quem forja, e anota o nome do grupo num quadro na parede da forja, com um prazo do lado."],
+            "efeitos": [
+              { "xp": 3 },
+              { "afinidade": 10 },
+              { "promessa": { "chave": "chifres-para-a-forja", "texto": "Trazer chifres de minotauro para {alvo}", "prazo": 8, "pessoa": "alvo" } },
+              { "lembrar": { "tipo": "encontro", "texto": "O grupo aceitou uma encomenda de {alvo} na forja de Babel.", "pessoa": "alvo", "chave": "encomenda-na-forja" } }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar no fole e aprender alguma coisa",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Uma tarde de fole, carvão e pancada certa. {alvo} conserta o equipamento do grupo de graça e diz que, se não fosse a falta de Falna, contrataria."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "curar": 10 }]
+          },
+          "falha": {
+            "texto": ["O grupo deixa o fogo apagar duas vezes. {alvo} ri, manda embora e pede para voltarem quando souberem a diferença entre brasa e cinza."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Agradecer e seguir",
+          "resultado": { "texto": ["{alvo} já voltou ao martelo antes de o grupo chegar à escada."] }
+        }
+      ]
+    },
+    {
+      "id": "chifres-de-minotauro",
+      "titulo": "Chifres de minotauro",
+      "categoria": "conflito",
+      "lugar": ["masmorra-media", "rivira"],
+      "quando": { "promessa": "chifres-para-a-forja" },
+      "intervalo": 1,
+      "texto": [
+        "O quadro da forja não sai da cabeça do grupo. Nos andares médios, um rugido de touro vem de uma clareira entre as raízes: três minotauros disputando um pedaço de carne.",
+        "Em Rivira, um vendedor diz ter chifres de minotauro à venda, pelo preço de uma casa na superfície."
+      ],
+      "escolhas": [
+        {
+          "texto": "Caçar os minotauros da clareira",
+          "resultado": {
+            "texto": ["Os três viram a cabeça ao mesmo tempo."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera-grande", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["Três chifres, embrulhados em couro e mandados para Babel pelo primeiro aventureiro que subiu. A resposta da forja chega pelo mesmo caminho: um bilhete com 'combinado é combinado'."], "efeitos": [{ "xp": 12 }, { "cumprirPromessa": "chifres-para-a-forja" }, { "curar": 15 }] },
+                  "derrota": { "texto": ["Os minotauros vencem, e o grupo se arrasta até Rivira de mãos vazias."] },
+                  "fuga": { "texto": ["O grupo recua entre as raízes. Os chifres continuam na cabeça dos donos."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pagar o preço de Rivira",
+          "resultado": {
+            "texto": ["O vendedor conta o dinheiro duas vezes e entrega os chifres embrulhados num pano sujo. Vão para Babel no mesmo dia. Promessa é promessa, e Rivira é Rivira."],
+            "efeitos": [{ "creditos": "-dr" }, { "cumprirPromessa": "chifres-para-a-forja" }]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": { "texto": ["O prazo no quadro da forja continua correndo."] }
+        }
+      ]
+    },
+    {
+      "id": "sangue-em-rivira",
+      "titulo": "Sangue em Rivira",
+      "categoria": "investigacao",
+      "lugar": "rivira",
+      "unica": true,
+      "texto": [
+        "Rivira fechou as saídas: um aventureiro de nível 4 apareceu morto num quarto de estalagem, com o pescoço quebrado por mãos nuas. A última pessoa vista com ele foi uma mulher de capuz, e ninguém sabe o rosto dela.",
+        "Os chefes de Rivira querem um culpado antes do anoitecer do cristal. Qualquer culpado."
+      ],
+      "escolhas": [
+        {
+          "texto": "Examinar o quarto e o corpo",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Um fio de cabelo vermelho, marcas de dedos fortes demais para gente comum e uma bolsa revirada: a assassina procurava uma coisa que o morto trouxe de baixo, e não era dinheiro. O grupo entrega o relatório à Guilda, e o nome dele fica num arquivo que pouca gente lê."],
+            "efeitos": [
+              { "xp": 10 },
+              { "reputacao": { "faccao": "guilda", "valor": 10 } },
+              { "reputacao": { "faccao": "evilus", "valor": -10 } },
+              { "lembrar": { "tipo": "descoberta", "texto": "O grupo descobriu que a assassina de Rivira procurava algo trazido das profundezas.", "chave": "assassina-de-rivira", "peso": 2, "eco": "Em Rivira, ainda se fala do grupo que achou o fio de cabelo vermelho." } }
+            ]
+          },
+          "falha": {
+            "texto": ["O quarto já foi revirado por meia Rivira antes de o grupo chegar. Nada que preste, só a certeza de que a assassina não era humana comum."],
+            "efeitos": [{ "xp": 4 }]
+          }
+        },
+        {
+          "texto": "Impedir que Rivira enforque o primeiro suspeito",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O 'culpado' é um carregador sem familia que estava no lugar errado. O grupo fala alto o bastante para Rivira hesitar, e o rapaz foge escada acima antes de mudarem de ideia."],
+            "efeitos": [{ "xp": 8 }, { "lembrar": { "tipo": "resgate", "texto": "O grupo impediu que Rivira enforcasse um carregador inocente.", "chave": "carregador-de-rivira", "eco": "Em Rivira, um carregador acena para o grupo e não cobra pelo serviço." } }]
+          },
+          "falha": {
+            "texto": ["Rivira não quer ouvir forasteiro. Na confusão, o rapaz consegue fugir sozinho, e os chefes de Rivira passam a cobrar o dobro do grupo."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "-dr/3" }]
+          }
+        },
+        {
+          "texto": "Ler a última coisa que o quarto viu",
+          "quando": { "temAlguma": ["talents/psychic-talent", "outros-perks/target-tracker"] },
+          "dica": "Psychic Talent ou Target Tracker: o rastro de quem passou ainda está ali.",
+          "resultado": {
+            "texto": ["Por um instante, {contractor} vê: uma mulher de cabelo vermelho, olhos verdes de monstro, e uma esfera com alguma coisa viva dentro. A visão some com um gosto de sangue na boca. A Guilda recebe o relatório e pede, por favor, que o grupo não conte a mais ninguém."],
+            "efeitos": [
+              { "xp": 12 },
+              { "reputacao": { "faccao": "guilda", "valor": 10 } },
+              { "lembrar": { "tipo": "segredo", "texto": "O grupo viu, numa visão, a assassina de cabelo vermelho de Rivira.", "chave": "assassina-de-rivira", "peso": 2 } }
+            ]
+          }
+        },
+        {
+          "texto": "Ficar fora disso",
+          "resultado": { "texto": ["Rivira enforca alguém ao anoitecer do cristal. O grupo não vai olhar quem."] }
+        }
+      ]
+    },
+    {
+      "id": "monsterphilia",
+      "titulo": "Monsterphilia",
+      "categoria": "evento",
+      "lugar": "babel",
+      "quando": { "evento": "monsterphilia" },
+      "intervalo": 20,
+      "texto": [
+        "Orario inteira está na Avenida Leste para ver a Ganesha Familia domar monstros no anfiteatro. No meio da festa, um grito: um silverback escapou das jaulas e corre pelas barracas, com crianças no caminho.",
+        "Ninguém sabe quem abriu a jaula. Uma deusa de cabelo prateado, numa sacada, assiste com um sorriso que não combina com o pânico."
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar na frente do silverback",
+          "resultado": {
+            "texto": ["O macaco de pelo prateado para, bufa e vem."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "monstro" }],
+                  "vitoria": { "texto": ["O silverback cai no meio da avenida, e as crianças saem de baixo das barracas. A Ganesha Familia agradece com um banquete e, por baixo da mesa, uma bolsa."], "efeitos": [{ "xp": 10 }, { "creditos": "dr/2" }, { "reputacao": { "faccao": "guilda", "valor": 8 } }] },
+                  "fuga": { "texto": ["O grupo tira as crianças do caminho e deixa o bicho para a Ganesha Familia, que chega com redes."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Acalmar o bicho em vez de matar",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O silverback senta no meio da avenida como um cão cansado. Os domadores da Ganesha Familia olham para o grupo com inveja profissional, e a multidão aplaude como se fosse parte do show."],
+            "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "guilda", "valor": 10 } }]
+          },
+          "falha": {
+            "texto": ["O bicho não se acalma, mas se confunde o bastante para as crianças fugirem. A Ganesha Familia termina o trabalho."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }]
+          }
+        },
+        {
+          "texto": "Ficar na arquibancada",
+          "resultado": { "texto": ["Um garoto de cabelo branco atravessa a avenida correndo, atrás do monstro, com uma faca na mão e uma deusa pequena gritando atrás dele."] }
+        }
+      ]
+    },
+    {
+      "id": "cobranca-da-soma",
+      "titulo": "Cobrança da Soma Familia",
+      "categoria": "conflito",
+      "lugar": ["rua-dedalo", "babel"],
+      "periodo": ["tarde", "noite"],
+      "intervalo": 6,
+      "alvo": { "banco": { "tierMin": "dr-4", "tierMax": "dr", "grupo": "aventureiros" } },
+      "texto": [
+        "Num beco, três membros da Soma Familia encostaram {alvo} na parede. Querem a parte do drop de hoje para o fundo do vinho do deus deles, e mais um pouco pelo incômodo.",
+        "Quem bebe o vinho de Soma faz qualquer coisa por mais um copo. Esses três já beberam muito."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar a 'taxa' por {alvo}",
+          "resultado": {
+            "texto": ["As moedas tilintam na mão do maior deles. Vão embora rindo, e um olha para trás, guardando a cara do grupo. {alvo} agradece, com vergonha de precisar."],
+            "efeitos": [
+              { "creditos": "-dr/2" },
+              { "afinidade": 15 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo pagou a taxa da Soma Familia no lugar de {alvo}.", "pessoa": "alvo", "chave": "taxa-da-soma", "eco": "Na Rua Dédalo, sabem que o grupo paga a dívida de quem está encostado na parede." } },
+              { "consequencia": { "situacao": "soma-volta", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "Os cobradores da Soma Familia viram que o grupo paga, e vão querer de novo." } }
+            ]
+          }
+        },
+        {
+          "texto": "Botar os três para correr",
+          "teste": { "tipo": "combate", "dificuldade": "dr-2" },
+          "sucesso": {
+            "texto": ["Uma pancada, um empurrão, e os três somem no labirinto de becos, um mancando. {alvo} solta o ar que estava prendendo."],
+            "efeitos": [
+              { "xp": 6 },
+              { "afinidade": 20 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo botou os cobradores da Soma Familia para correr por {alvo}.", "pessoa": "alvo", "chave": "taxa-da-soma", "eco": "Na Rua Dédalo, sabem que o grupo não deixa ninguém encostado na parede." } },
+              { "consequencia": { "situacao": "soma-volta", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "Os cobradores da Soma Familia que apanharam juraram voltar com mais gente." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Os três são mais duros do que parecem, e o vinho tira o medo deles. A briga acaba empatada, com todo mundo sangrando e ninguém pagando nada."],
+            "efeitos": [{ "dano": 20 }, { "afinidade": 10 }]
+          }
+        },
+        {
+          "texto": "Lembrar aos três que a Guilda pune extorsão",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["A palavra Guilda, dita com a voz certa, funciona melhor que espada. Os três vão embora resmungando, e {alvo} nem precisou abrir a bolsa."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 15 }]
+          },
+          "falha": {
+            "texto": ["Eles riem da Guilda e levam o drop de {alvo} mesmo assim."],
+            "efeitos": [{ "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Não se meter",
+          "resultado": { "texto": ["O grupo segue pela rua principal. No beco, {alvo} entrega o drop do dia."] }
+        }
+      ]
+    },
+    {
+      "id": "soma-volta",
+      "titulo": "A Soma Familia volta",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["rua-dedalo", "babel", "fertilidade"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "{alvo} vem atrás do grupo com a respiração curta: os cobradores da Soma Familia voltaram, agora cinco, e o chefe deles, de olhar vazio de quem bebeu demais, quer falar com quem se meteu da última vez.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": { "min": 1 } } }, "texto": "{alvo} não veio pedir socorro. Veio avisar, e ficar do lado, porque da outra vez o grupo ficou do lado de {alvo}." },
+        { "quando": { "lembra": "taxa-da-soma" }, "texto": "Os cobradores reconhecem o grupo do beco, e já chegam com a mão no cabo da arma." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Encerrar o assunto de vez",
+          "resultado": {
+            "texto": ["Cinco contra o grupo, num beco da Rua Dédalo."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 4 }, { "inimigo": "veterano" }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os cobradores somem de vez daquele pedaço da cidade. {alvo} conta a história no balcão da Guilda para quem quiser ouvir, e a história cresce a cada vez."], "efeitos": [{ "xp": 10 }, { "afinidade": 15 }] },
+                  "derrota": { "texto": ["Os cobradores levam o que querem e deixam o recado de que agora está pago. {alvo} ajuda o grupo a levantar."], "efeitos": [{ "creditos": "-dr/2" }, { "afinidade": 10 }] },
+                  "fuga": { "texto": ["O grupo e {alvo} somem nos becos. A Rua Dédalo protege quem sabe andar nela."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Levar o caso à Ganesha Familia",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A Ganesha Familia, que cuida da ordem em Orario, ouve {alvo} e o grupo e vai bater à porta da Soma Familia. Os cobradores não voltam mais."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 10 }, { "reputacao": { "faccao": "guilda", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["A Ganesha Familia anota o caso entre outros cem. Os cobradores ficam sabendo e cobram o dobro, e o grupo paga para encerrar."],
+            "efeitos": [{ "creditos": "-dr/2" }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Dizer a {alvo} que agora é com quem deve",
+          "resultado": {
+            "texto": ["{alvo} fica no meio do beco, sem se mexer, olhando o grupo ir embora, enquanto os cobradores chegam."],
+            "efeitos": [{ "afinidade": -25 }, { "lembrar": { "tipo": "abandono", "texto": "O grupo deixou {alvo} sem ajuda diante dos cobradores da Soma Familia.", "pessoa": "alvo", "chave": "largou-na-soma" } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "acampamento-no-18",
+      "titulo": "Noite de cristal",
+      "categoria": "calmaria",
+      "lugar": ["rivira", "masmorra-media"],
+      "periodo": "noite",
+      "intervalo": 3,
+      "companion": {},
+      "texto": [
+        "O teto de cristal do 18º andar escurece como um céu de verdade. O grupo acampa à beira do lago, longe dos preços de Rivira, com o barulho dos andares médios lá embaixo.",
+        "{companion} olha o lago, as árvores e o caminho dos monstros que sobem para beber, e tem uma ideia para a noite."
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} cuidar da noite",
+          "resultado": {
+            "texto": ["{companion} resolve do jeito de quem conhece o próprio ofício: o acampamento fica protegido, a comida fica melhor que a de Rivira, e a noite passa com conversa em vez de vigia nervosa."],
+            "efeitos": [{ "curar": 30 }, { "xp": 3 }, { "relacao": { "quem": "companion", "confianca": 3, "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Dormir em Rivira, pagando o preço",
+          "resultado": {
+            "texto": ["Uma cama de palha pelo preço de um quarto bom na superfície. Mas é uma cama."],
+            "efeitos": [{ "creditos": "-dr/3" }, { "curar": 35 }]
+          }
+        },
+        {
+          "texto": "Fazer vigia em turnos",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr-2" },
+          "sucesso": {
+            "texto": ["Um grupo de lagartos sobe para beber, olha o fogo e desiste. A noite passa."],
+            "efeitos": [{ "curar": 20 }, { "xp": 3 }]
+          },
+          "falha": {
+            "texto": ["Quem estava de vigia cochila. Os lagartos não desistem."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["Os lagartos voltam para baixo, menos alguns. O resto da noite é curto."], "efeitos": [{ "xp": 4 }, { "curar": 10 }] }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "farmacia-azul",
+      "titulo": "A Farmácia Azul",
+      "categoria": "companion",
+      "lugar": "babel",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 3,
+      "companion": { "ferida": true },
+      "alvo": { "nome": "Naaza Erisuis", "obra": "Danmachi" },
+      "texto": [
+        "{companion} está com uma ferida de garra que não fechou direito, e anda como quem não quer que ninguém perceba. Todo mundo percebeu.",
+        "Na Farmácia Azul da Miach Familia, {alvo} examina o ferimento com um braço prateado e uma cara de comerciante que já calculou o preço da poção antes de abrir a boca."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar a poção alta sem discutir",
+          "resultado": {
+            "texto": ["A poção desce amarga, e a ferida fecha em minutos. {alvo} conta o dinheiro duas vezes e põe um frasco de brinde no balcão, com o primeiro sorriso do dia."],
+            "efeitos": [{ "creditos": "-dr/2" }, { "curar": 50 }, { "afinidade": 10 }, { "relacao": { "quem": "companion", "confianca": 2 } }]
+          }
+        },
+        {
+          "texto": "Pechinchar com {alvo}",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "troca" },
+          "sucesso": {
+            "texto": ["Uma troca de favores, um elogio à farmácia e a promessa de trazer ervas dos andares médios: a poção sai pela metade. {alvo} parece até gostar de ter perdido."],
+            "efeitos": [{ "creditos": "-dr/4" }, { "curar": 50 }, { "afinidade": 15 }]
+          },
+          "falha": {
+            "texto": ["{alvo} não cede um vali. {companion}, sem paciência para a negociação, bebe a poção de uma vez e manda pagar."],
+            "efeitos": [{ "creditos": "-dr/2" }, { "curar": 50 }, { "relacao": { "quem": "companion", "amizade": 1 } }]
+          }
+        },
+        {
+          "texto": "Cuidar de {companion} com o que o grupo já tem",
+          "resultado": {
+            "texto": ["Uma noite de curativo caseiro e conversa ao pé da cama. A ferida fecha devagar, e {companion} finge que não gostou da atenção."],
+            "efeitos": [{ "curar": 20 }, { "tempo": 1 }, { "relacao": { "quem": "companion", "amizade": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-deusa-na-torre",
+      "titulo": "O olhar do alto de Babel",
+      "categoria": "encontro",
+      "raro": true,
+      "unica": true,
+      "lugar": "babel",
+      "periodo": "noite",
+      "alvo": { "nome": "Freya", "obra": "Danmachi" },
+      "texto": [
+        "Um homem enorme com orelhas de javali para o grupo na praça de Babel e diz, sem explicar, que a deusa dele quer vê-los. No último andar da torre, {alvo} espera na janela, com a cidade inteira aos pés.",
+        "Ela não olha para o grupo. Olha através dele, como quem procura a cor de uma alma. Uma deusa da beleza com uma familia que manda em Orario, entediada, e de repente muito interessada."
+      ],
+      "escolhas": [
+        {
+          "texto": "Sustentar o olhar dela",
+          "teste": { "tipo": "mental", "dificuldade": 6 },
+          "sucesso": {
+            "texto": ["Por um longo minuto, {contractor} não desvia. {alvo} ri, baixinho, encantada com alguém que não se ajoelha. Deixa o grupo ir com um presente pequeno e um aviso: vai observar."],
+            "efeitos": [{ "xp": 12 }, { "afinidade": 15 }, { "creditos": "dr" }, { "lembrar": { "tipo": "segredo", "texto": "{alvo} chamou o grupo ao alto de Babel e ficou interessada nele.", "pessoa": "alvo", "chave": "olhar-de-freya", "peso": 3 } }]
+          },
+          "falha": {
+            "texto": ["O olhar dela entra e fica. Quando o grupo percebe, está na praça, de madrugada, sem lembrar de ter descido a escada, e com a sensação de ter dito sim a alguma coisa."],
+            "efeitos": [{ "xp": 5 }, { "dano": 10 }, { "lembrar": { "tipo": "segredo", "texto": "{alvo} chamou o grupo ao alto de Babel, e ninguém lembra direito do que foi dito.", "pessoa": "alvo", "chave": "olhar-de-freya", "peso": 3 } }]
+          }
+        },
+        {
+          "texto": "Deixar o encanto escorregar",
+          "quando": { "tem": "defenses/mind-defense" },
+          "dica": "Mind Defense: o charme de uma deusa da beleza é controle de mente, e o grupo está protegido.",
+          "resultado": {
+            "texto": ["O encanto bate e volta. {alvo} pisca, surpresa como não fica há séculos, e depois sorri de verdade. Pergunta de onde o grupo veio e escuta a resposta inteira, sem pressa."],
+            "efeitos": [{ "xp": 12 }, { "afinidade": 20 }, { "lembrar": { "tipo": "segredo", "texto": "O encanto de {alvo} não pegou no grupo, e ela ficou curiosa.", "pessoa": "alvo", "chave": "olhar-de-freya", "peso": 3 } }]
+          }
+        },
+        {
+          "texto": "Agradecer o convite e descer a escada",
+          "resultado": {
+            "texto": ["{alvo} deixa ir, com um aceno de mão. Lá embaixo, o homem de orelhas de javali acompanha o grupo com os olhos até a praça."],
+            "efeitos": [{ "xp": 3 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "atalho-nao-mapeado",
+      "titulo": "Um corredor que não está no mapa",
+      "categoria": "build",
+      "lugar": ["masmorra-alta", "masmorra-media"],
+      "quando": { "temAlguma": ["talents/exploration-talent", "talents/land-talent", "outros-perks/mapper"] },
+      "intervalo": 6,
+      "texto": [
+        "O mapa da Guilda diz parede. O chão diz outra coisa: marcas de garra que não são de nenhum monstro dos manuais, todas indo para o mesmo lado, e uma corrente de ar onde não devia haver ar.",
+        { "quando": { "lembra": "aulas-da-guilda" }, "texto": "As aulas na Guilda ensinaram que a Masmorra muda, mas não desse jeito. Isso não está em livro nenhum." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir as marcas como quem sabe ler o chão",
+          "dica": "Exploration Talent, Land Talent ou Mapper: a Masmorra tem caminhos que o mapa da Guilda não conhece.",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr-1" },
+          "sucesso": {
+            "texto": ["Uma parede que cede ao toque, uma passagem baixa e, no fim, longe, um canto quase humano. O grupo marca o caminho no próprio mapa e volta antes de ser visto. Seja o que for que vive lá, agora o grupo sabe chegar."],
+            "efeitos": [{ "xp": 8 }, { "descobrir": "xenos" }]
+          },
+          "falha": {
+            "texto": ["As marcas somem num salão cheio de ovos de formiga assassina. O grupo sai de lá depressa, com as formigas atrás."],
+            "efeitos": [{ "xp": 4 }, { "dano": 15 }]
+          }
+        },
+        {
+          "texto": "Anotar o lugar para a Guilda e seguir",
+          "resultado": {
+            "texto": ["A conselheira agradece a anotação e a guarda numa gaveta. O grupo nunca mais ouve falar dela."],
+            "efeitos": [{ "xp": 2 }, { "reputacao": { "faccao": "guilda", "valor": 3 } }]
+          }
+        }
+      ]
+    }
+  ]
+}

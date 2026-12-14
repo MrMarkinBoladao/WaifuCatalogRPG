@@ -6,10 +6,11 @@
 // { jogo, dados, r, posse, membros, local, mapa, lugar, periodo, flags, alvo, companion }.
 import { normalizarNome } from '../vendor/builder/fonte/motor.js';
 import { mundoEhDaObra } from './leitura.js';
-import { lugarCombina, periodoCombina, escondidosPorDescobrir } from './mundo.js';
+import { lugarCombina, periodoCombina, escondidosPorDescobrir, chaveDoMundo } from './mundo.js';
 import { tierComoNumero, RELACAO_INICIAL } from './regras.js';
 import { eventosHoje, reputacaoCom, ehAniversario } from './reputacao.js';
 import { estadoDaIdade } from './idades.js';
+import { lembraDe, promessaAberta, promessaCumprida, memoriaDaPessoa, fatosLembrados, estadoDaMemoria } from './memoria.js';
 
 function faixa(v, f) {
   if (f == null) return true;
@@ -53,6 +54,12 @@ export function pessoaCombina(p, f, ctx) {
     // Pedir romance pede também romance ligado e idade adulta (idades.js) agora, não só o valor
     // guardado: quem ficou fora (romance desligado, versão incerta) não entra em cena de romance.
     if (f.relacao.romance != null && !romanceLiberado(ctx, p)) return false;
+  }
+  // Ferida: menos de 40% da vida (só quem tem atributos, isto é, gente do séquito).
+  if (f.ferida != null) {
+    const pvMax = (p.atributos && p.atributos.pvMax) || 0;
+    const ferida = pvMax > 0 && p.pv / pvMax < 0.4;
+    if (ferida !== !!f.ferida) return false;
   }
   if ((f.emCasa != null || f.foraDeCasa != null) && ctx) {
     const emCasa = !!p.obra && obraCombina(ctx, p.obra);
@@ -188,6 +195,35 @@ const AVALIADORES = {
     const rel = chave && ctx.jogo.relacoes[chave];
     return faixa(rel ? rel.afinidade : 0, v);
   },
+  // Memória de longo prazo (memoria.js, docs/memoria.md)
+  // O grupo lembra de um fato com esta chave (no mundo atual; `qualquerMundo` olha todos).
+  lembra: (v, ctx) => {
+    if (typeof v === 'string' || Array.isArray(v)) return comoLista(v).some((k) => lembraDe(ctx.jogo, ctx.local, k) > 0);
+    return faixa(lembraDe(ctx.jogo, ctx.local, v.chave, { qualquerMundo: !!v.qualquerMundo }), { min: v.min != null ? v.min : 1, max: v.max });
+  },
+  // Promessa com esta chave no mundo atual: "chave" (aberta) ou { chave, estado: aberta | cumprida | quebrada }.
+  promessa: (v, ctx) => {
+    const spec = typeof v === 'string' ? { chave: v, estado: 'aberta' } : v;
+    if ((spec.estado || 'aberta') === 'aberta') return !!promessaAberta(ctx.jogo, ctx.local, spec.chave);
+    if (spec.estado === 'cumprida') return promessaCumprida(ctx.jogo, ctx.local, spec.chave);
+    const mundo = chaveDoMundo(ctx.local);
+    return estadoDaMemoria(ctx.jogo).promessas.some((p) => p.chave === spec.chave && p.mundo === mundo && p.situacao === 'quebrada');
+  },
+  // O que o grupo já fez ao alvo: { conhecido, ajudas, ofensas, promessasQuebradas } (números são mínimos).
+  memoriaDoAlvo: (v, ctx) => {
+    if (!ctx.alvo) return false;
+    const ficha = memoriaDaPessoa(ctx.jogo, ctx.alvo.chave);
+    if (v.conhecido != null && !!ficha !== !!v.conhecido) return false;
+    for (const k of ['ajudas', 'ofensas', 'promessasQuebradas']) if (v[k] != null && !faixa(ficha ? ficha[k] || 0 : 0, v[k])) return false;
+    return true;
+  },
+  // Fatos de um tipo no mundo atual: { tipo, min, max, dias } (dias: só os dos últimos N dias).
+  fato: (v, ctx) => {
+    const fatos = fatosLembrados(ctx.jogo, { mundo: chaveDoMundo(ctx.local), tipo: v.tipo }).filter((f) => v.dias == null || ctx.jogo.dia - f.dia <= v.dias);
+    return faixa(fatos.length, { min: v.min != null ? v.min : 1, max: v.max });
+  },
+  // Tensão do Diretor de Aventura (0 a 100): { min, max }.
+  tensao: (v, ctx) => faixa((ctx.jogo.diretor && ctx.jogo.diretor.tensao) || 0, v),
   // Combinações
   todas: (v, ctx) => v.every((c) => avaliarCondicao(c, ctx)),
   alguma: (v, ctx) => v.some((c) => avaliarCondicao(c, ctx)),

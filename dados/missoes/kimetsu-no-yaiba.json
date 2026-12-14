@@ -1,0 +1,41 @@
+{
+  "_sobre": "Missões da Company no Japão da era Taishō (Kimetsu no Yaiba / Demon Slayer). Formato em docs/situacoes.md#missões.",
+  "missoes": [
+    {
+      "id": "ordens-do-corvo",
+      "titulo": "Ordens do corvo",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Kimetsu no Yaiba/Demon Slayer", "condicaoDoMundo": "Taishou-era Japan" },
+      "descricao": ["O corvo do Corpo não para de gritar nomes de vilas. A Company aceita o trabalho no lugar de um esquadrão desfalcado: vença três lutas contra o que anda à noite."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 7
+    },
+    {
+      "id": "relatorio-da-glicinia",
+      "titulo": "Relatório da glicínia",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Kimetsu no Yaiba/Demon Slayer", "condicaoDoMundo": "Taishou-era Japan", "campanhaEmAberto": true },
+      "descricao": ["A Company quer entender como o Corpo de Caçadores funciona por dentro. Feche dois capítulos da história e explore o caminho entre as casas da glicínia."],
+      "objetivos": [
+        { "tipo": "capitulo", "quantidade": 2, "descricao": "Fechar capítulos da história" },
+        { "tipo": "explorar", "quantidade": 3, "descricao": "Explorar" }
+      ],
+      "recompensa": "30 + dr*20",
+      "prazoDias": 18
+    },
+    {
+      "id": "lamina-para-a-company",
+      "titulo": "Uma lâmina para a Company",
+      "escopo": "quick",
+      "categoria": "Incursions",
+      "quando": { "obra": "Kimetsu no Yaiba/Demon Slayer", "condicaoDoMundo": "Taishou-era Japan" },
+      "descricao": ["Um cliente da Company quer alguém da era Taishō no séquito, caçador ou demônio, tanto faz. Capture alguém de Kimetsu no Yaiba de tier 4 ou mais."],
+      "objetivos": [{ "tipo": "capturar", "quantidade": 1, "filtro": { "tierMin": 4, "obra": "Kimetsu no Yaiba/Demon Slayer" }, "descricao": "Capturar alguém de Kimetsu no Yaiba, de tier 4 ou mais" }],
+      "recompensa": "15 + dr*8",
+      "prazoDias": 10
+    }
+  ]
+}

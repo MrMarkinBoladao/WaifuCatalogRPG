@@ -1,0 +1,55 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.1.0
+
+## Resumo
+Contractor: Ivo
+Mundo inicial: Honkai: Star Rail [Belobog]
+DR: 8
+Intensity: 3
+Budget inicial: 530
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 530
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 530
+Subtotal: 0
+
+## Talents
+- Engineering Talent | custo 20 | saldo 510
+Subtotal: 20
+
+## Defenses
+- Environmental Defense | custo 20 | saldo 490
+Subtotal: 20
+
+## Other Perks
+- Body Tune-Up | custo 5 | saldo 485
+Subtotal: 5
+
+## Companions
+- March 7th | obra Honkai: Star Rail | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 465
+- Dan Heng | obra Honkai: Star Rail | tier 7 | entrada compra | papel companion | estado no séquito | custo 100 | saldo 365
+- Lynx Landau | obra Honkai: Star Rail | tier 4 | entrada compra | papel companion | estado no séquito | custo 10 | saldo 355
+Subtotal: 130
+
+## Conferência
+Budget inicial: 530
+Empréstimo: 0
+Ganhos: 0
+Gastos: 175
+Saldo final: 355
+Dívida: não
+
+## Avisos
+- nenhum

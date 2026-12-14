@@ -1,0 +1,809 @@
+{
+  "_sobre": "Chainsaw Man (condição Earth): a campanha 'Caçadores da Divisão 4' (flags divisao-4, parceiros e coleira; ver dados/mundos/chainsaw-man.json) e a vida de caçador de demônios em Tóquio. A flag parceiros soma o cuidado com os colegas e com os civis; coleira soma a obediência cega à chefia. Parceiros escolhe a rota do quarto capítulo; as duas, com a reputação na Segurança Pública, escolhem o final. Quem pode estar na build (Makima, Denji, Power, Aki, Himeno) só aparece pelo nome nos capítulos em parágrafos condicionais.",
+  "comum": { "quando": { "obra": "Chainsaw Man", "condicaoDoMundo": "Earth" } },
+  "situacoes": [
+    {
+      "id": "a-coleira",
+      "titulo": "A coleira",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "sede-da-seguranca",
+      "texto": [
+        "Uma sala de reunião sem janela, uma pasta com fotos do grupo matando demônios em três bairros diferentes, e uma pergunta simples: trabalhar para o governo ou continuar trabalhando de graça, até alguém da Segurança Pública decidir que o grupo é um problema.",
+        { "quando": { "nao": { "naBuild": "Makima" } }, "texto": "Quem pergunta é Makima, a chefe da Divisão Especial 4. Ela sorri com educação, fala baixo, e a sala inteira parece se inclinar na direção dela." },
+        { "quando": { "naBuild": "Makima" }, "texto": "Quem pergunta é um oficial de terno barato, que lê tudo de uma folha e não levanta os olhos." },
+        "O contrato está na mesa: salário, apartamento, e uma linha sobre obedecer às ordens da chefia sem discutir."
+      ],
+      "escolhas": [
+        {
+          "texto": "Assinar do jeito que está",
+          "resultado": {
+            "texto": ["A caneta já estava destampada. O crachá vem no mesmo dia, junto com a primeira ordem. Ninguém explica o que acontece com quem não cumpre."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr" }, { "flag": { "nome": "coleira", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "flag": { "nome": "divisao-4", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Negociar os termos: folga, salário e o direito de recusar uma ordem",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A chefia ouve tudo, risca uma linha do contrato e acrescenta outra à mão. O grupo pode recusar uma ordem por mês. Na saída, um caçador mais velho comenta que nunca tinha visto aquilo."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr" }, { "reputacao": { "faccao": "seguranca-publica", "valor": 8 } }, { "flag": { "nome": "divisao-4", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["A chefia escuta com paciência e devolve o contrato exatamente como estava. O grupo assina, porque a alternativa ficou bem clara sem ninguém dizer em voz alta."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "coleira", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "flag": { "nome": "divisao-4", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Sustentar o olhar da chefia e ler o contrato inteiro antes de assinar",
+          "quando": { "tem": "defenses/mind-defense" },
+          "dica": "Mind Defense: a vontade de concordar que pesa na sala não entra.",
+          "resultado": {
+            "texto": ["A vontade de concordar com tudo bate na Mind Defense e escorre. {contractor} lê cada linha, aponta duas, e assina só depois de riscá-las. Do outro lado da mesa, o sorriso não muda, mas a pasta do grupo ganha uma anotação nova."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "coleira", "somar": -1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "lembrar": { "tipo": "segredo", "texto": "{contractor} resistiu ao peso da chefia da Divisão 4 na primeira reunião.", "chave": "resistiu-a-chefia", "peso": 2 } }, { "flag": { "nome": "divisao-4", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oitavo-andar",
+      "titulo": "O oitavo andar",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "hotel",
+      "texto": [
+        "O corredor do oitavo andar tem trinta portas. Depois da trigésima, tem o começo do corredor de novo. A escada desce para o oitavo andar; a janela dá para o oitavo andar. O relógio de todo mundo parou na mesma hora.",
+        { "quando": { "nao": { "naBuild": "Aki Hayakawa" } }, "texto": "Aki Hayakawa tenta manter a equipe em ordem, contando cigarros e munição como se desse para racionar o tempo." },
+        "No terceiro dia, as paredes começam a falar: o demônio do andar solta todo mundo se receber um caçador de presente. Os olhos da equipe vão, devagar, para quem tem o coração de motosserra."
+      ],
+      "escolhas": [
+        {
+          "texto": "Segurar o corredor junto com a equipe até o demônio cansar",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O grupo e a Divisão 4 fazem turnos na frente de cada porta. Quando a carne das paredes se abre para morder, encontra alguém acordado. No quinto dia, o corredor acaba numa escada que desce de verdade."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo segurou o corredor do oitavo andar junto com a Divisão 4.", "chave": "oitavo-andar", "peso": 2, "eco": "Em {lugar}, os caçadores da Divisão 4 ainda contam como o grupo segurou o corredor do oitavo andar." } }, { "flag": { "nome": "divisao-4", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["As paredes mordem mais rápido do que o grupo segura. Todo mundo sai do oitavo andar, no fim, mas sai carregado, e ninguém dorme direito por uma semana."],
+            "efeitos": [{ "xp": 6 }, { "dano": 25 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo saiu ferido do oitavo andar, mas ninguém foi entregue ao demônio.", "chave": "oitavo-andar", "peso": 2, "eco": "Em {lugar}, os caçadores da Divisão 4 ainda contam do oitavo andar, e de quem não entregou ninguém." } }, { "flag": { "nome": "divisao-4", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Entregar ao demônio o caçador que ele pede",
+          "resultado": {
+            "texto": ["O grupo ajuda a empurrar o garoto da motosserra para dentro da boca da parede. Ele sai de lá por dentro, três horas depois, coberto de sangue e muito vivo, e o corredor se desfaz. Ninguém da equipe olha para o grupo no caminho de volta."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "parceiros", "somar": -2 } }, { "flag": { "nome": "coleira", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": -10 } }, { "lembrar": { "tipo": "traicao", "texto": "No oitavo andar, o grupo entregou um colega ao demônio.", "chave": "oitavo-andar-entregou", "peso": 2 } }, { "flag": { "nome": "divisao-4", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Procurar o coração do demônio dentro das paredes",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Todo corredor sem fim tem um ponto onde a costura aparece. {membro} acha o lugar onde o papel de parede pulsa, enfia a mão, e o oitavo andar inteiro grita e solta."],
+            "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo achou o coração do demônio do oitavo andar.", "chave": "oitavo-andar", "peso": 2, "eco": "Em {lugar}, a gerência do hotel ainda não deixa ninguém tirar o papel de parede do oitavo andar." } }, { "flag": { "nome": "divisao-4", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["A mão de {membro} entra na parede e a parede fecha em volta. Custa sangue sair, e mais um dia preso. No fim, o demônio enjoa da brincadeira e cospe todo mundo na escada."],
+            "efeitos": [{ "xp": 5 }, { "dano": 20 }, { "tempo": 1 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "flag": { "nome": "divisao-4", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Achar a porta que o demônio esconde",
+          "quando": { "temAlguma": ["talents/exploration-talent", "talents/psychic-talent"] },
+          "dica": "Um Talent de percepção: todo labirinto deixa uma pista de onde começou.",
+          "resultado": {
+            "texto": ["As trinta portas são iguais, menos uma: a fechadura dela está ao contrário. {contractor} gira a maçaneta para o lado errado e a equipe inteira sai na recepção do hotel, piscando para a luz do dia."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou a Divisão 4 do oitavo andar por uma porta que ninguém viu.", "chave": "oitavo-andar", "peso": 2, "eco": "Em {lugar}, os caçadores da Divisão 4 ainda contam da porta com a fechadura ao contrário." } }, { "flag": { "nome": "divisao-4", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lamina-na-noite",
+      "titulo": "Lâmina na noite",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "ruas-de-toquio",
+      "periodo": "noite",
+      "alvo": { "nome": "Katana Man", "obra": "Chainsaw Man" },
+      "texto": [
+        "Uma noite de folga, um bar com a Divisão 4 inteira, e um homem de terno que entra pela porta errada. Quando ele puxa a corda que sai do próprio peito, a cabeça vira lâmina, e os tiros começam lá fora.",
+        { "quando": { "nao": { "naBuild": "Himeno" } }, "texto": "Himeno é a primeira a cair, protegendo um colega com o corpo." },
+        "Do outro lado da rua, uma mulher de casaco comanda uma serpente enorme. Ela é quem planejou o ataque; {alvo} é só a lâmina."
+      ],
+      "escolhas": [
+        {
+          "texto": "Cobrir os caçadores feridos e tirá-los do bar",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O grupo arrasta quem caiu para trás do balcão e depois para a viela dos fundos, debaixo de bala. Todo mundo que entrou no bar sai respirando. {alvo} foge com a mulher da serpente antes de a polícia chegar."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "lembrar": { "tipo": "resgate", "texto": "Na noite do ataque ao bar, o grupo tirou os caçadores feridos debaixo de bala.", "chave": "noite-do-bar", "peso": 3, "eco": "Em {lugar}, o dono do bar mostra os furos de bala na parede e diz que ninguém morreu ali por causa de forasteiros." } }, { "flag": { "nome": "divisao-4", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["O grupo chega a todos, mas leva tiro no caminho. A Divisão 4 passa a semana no hospital, e o grupo também."],
+            "efeitos": [{ "xp": 6 }, { "dano": 25 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "lembrar": { "tipo": "resgate", "texto": "Na noite do ataque ao bar, o grupo levou tiro para tirar os caçadores dali.", "chave": "noite-do-bar", "peso": 3, "eco": "Em {lugar}, o dono do bar ainda guarda o casaco furado que alguém do grupo esqueceu." } }, { "flag": { "nome": "divisao-4", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Enfrentar {alvo} no meio da rua",
+          "resultado": {
+            "texto": ["{alvo} gira a lâmina e sorri como quem já matou gente melhor."],
+            "efeitos": [
+              { "flag": { "nome": "divisao-4", "valor": 3 } },
+              {
+                "combate": {
+                  "inimigos": [{ "alvo": true, "acoes": ["golpe-fatal"] }, { "inimigo": "capanga", "quantidade": 2 }],
+                  "vitoria": { "texto": ["{alvo} cai de joelhos no asfalto, sem corda para puxar. A Segurança Pública leva o que sobrou dele para as celas, e a mulher da serpente some na noite."], "efeitos": [{ "xp": 12 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "reputacao": { "faccao": "seguidores-da-arma", "valor": -10 } }] },
+                  "captura": { "texto": ["O vínculo prende {alvo} com a lâmina ainda erguida. Ele olha para o próprio braço, depois para o grupo, e guarda a corda no peito com um suspiro de quem perdeu uma aposta. Os capangas saem correndo sem esperar ordem."], "efeitos": [{ "xp": 12 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }] },
+                  "derrota": { "texto": ["A lâmina passa perto demais, várias vezes. Quando a polícia chega, {alvo} já foi embora, e o grupo está no chão, vivo por pouco."], "efeitos": [{ "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }] },
+                  "fuga": { "texto": ["O grupo recua para dentro do bar. {alvo} não segue: o serviço dele era outro, e a noite já rendeu."], "efeitos": [{ "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar os feridos e seguir a mulher da serpente, como manda o protocolo",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Três quarteirões, duas vielas, um carro preto. O grupo volta com a placa, o endereço do esconderijo e o nome da mulher. A chefia adora o relatório. No hospital, ninguém pergunta onde o grupo estava."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "coleira", "somar": 1 } }, { "flag": { "nome": "parceiros", "somar": -1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "flag": { "nome": "divisao-4", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["A serpente percebe o grupo primeiro. A mulher some, e o grupo volta ao bar tarde demais para ajudar alguém."],
+            "efeitos": [{ "xp": 4 }, { "dano": 15 }, { "flag": { "nome": "coleira", "somar": 1 } }, { "flag": { "nome": "parceiros", "somar": -1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "flag": { "nome": "divisao-4", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Ler o corte de {alvo} antes de ele vir",
+          "quando": { "tem": "talents/martial-talent" },
+          "dica": "Martial Talent: todo espadachim rápido repete o mesmo começo de movimento.",
+          "resultado": {
+            "texto": ["{alvo} sempre puxa a corda antes de atacar. {contractor} percebe no segundo golpe e, no terceiro, já está dentro da guarda dele. A lâmina para a um palmo do pescoço de um caçador caído, e {alvo} foge pela janela, sem entender o que deu errado."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "flag": { "nome": "divisao-4", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "garota-do-cafe",
+      "titulo": "A garota do café",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "cafe",
+      "alvo": { "nome": "Reze", "obra": "Chainsaw Man" },
+      "texto": [
+        "{alvo} serve o café, lembra o nome de todo mundo e pergunta demais sobre o trabalho da Divisão 4. Numa tarde de chuva, ela tira do pescoço uma gargantilha com um pino, como quem tira um brinco.",
+        "Ninguém no café sabe o que aquilo é. O grupo sabe: a Segurança Pública recebeu o aviso de uma assassina estrangeira com o poder de uma bomba. O café está cheio."
+      ],
+      "escolhas": [
+        {
+          "texto": "Conversar com {alvo} antes que alguém puxe o pino",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["{alvo} ouve, ri, e guarda a gargantilha de volta. Diz que o grupo é esquisito para caçador de demônio. No dia seguinte, o café está fechado, e no balcão há um bilhete com uma flor desenhada e nenhuma assinatura."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 20 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "reputacao": { "faccao": "assassinos", "valor": 5 } }, { "lembrar": { "tipo": "conversa", "texto": "O grupo convenceu {alvo} a não explodir o café do bairro.", "pessoa": "alvo", "chave": "cafe-sem-explosao", "peso": 2, "eco": "Em {lugar}, os fregueses do café nunca souberam do que escaparam naquela tarde de chuva." } }, { "flag": { "nome": "divisao-4", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} sorri com pena e puxa o pino. O grupo tem meio segundo para tirar a explosão de dentro do café."],
+            "efeitos": [
+              { "flag": { "nome": "parceiros", "somar": 1 } },
+              { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } },
+              { "flag": { "nome": "divisao-4", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": [{ "alvo": true, "acoes": ["furia-elemental"] }],
+                  "vitoria": { "texto": ["A luta acaba no rio, longe da gente. {alvo} afunda, volta à tona sem a gargantilha e é levada pela Segurança Pública. O café perde a vitrine, e mais nada."], "efeitos": [{ "xp": 14 }, { "reputacao": { "faccao": "assassinos", "valor": -10 } }] },
+                  "captura": { "texto": ["Debaixo da chuva, com o pino ainda na mão, {alvo} sente o vínculo fechar e começa a rir. Diz que, de todas as maneiras de largar o serviço, essa é a mais boba. Joga o pino no rio."], "efeitos": [{ "xp": 14 }] },
+                  "derrota": { "texto": ["A explosão joga o grupo do outro lado da rua. {alvo} some na chuva, e o café nunca mais abre. Ninguém lá dentro morreu, porque o grupo estava na frente."], "efeitos": [{ "dano": 10 }] },
+                  "fuga": { "texto": ["O grupo puxa os fregueses para fora e corre. {alvo} não persegue: o alvo dela nunca foi aquela gente."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Levar a luta com {alvo} para longe da multidão",
+          "teste": { "tipo": "combate", "dificuldade": "alvo.tier" },
+          "sucesso": {
+            "texto": ["O grupo arrasta a briga para a beira do rio antes da primeira explosão. A água engole o pior. {alvo} desaparece entre os barcos, ferida, e o café fica inteiro."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "reputacao": { "faccao": "assassinos", "valor": -10 } }, { "flag": { "nome": "divisao-4", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["A primeira explosão acontece na porta do café. Vidro para todo lado, gente ferida, e {alvo} some na fumaça. O grupo passa a noite ajudando a ambulância."],
+            "efeitos": [{ "xp": 6 }, { "dano": 25 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "flag": { "nome": "divisao-4", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Avisar a chefia e cercar o café com a Divisão 4",
+          "teste": { "tipo": "administrativo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Em vinte minutos, o quarteirão está fechado sem que ninguém lá dentro perceba. {alvo} vê o cerco pela vitrine, larga o avental no balcão e se entrega com as mãos para cima, sorrindo para o grupo como quem anota um nome."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "coleira", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 15 } }, { "reputacao": { "faccao": "assassinos", "valor": -10 } }, { "flag": { "nome": "divisao-4", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O cerco chega atrasado. {alvo} já saiu pela porta dos fundos, e o café explode vazio às três da manhã, como recado."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "coleira", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "flag": { "nome": "divisao-4", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-lista",
+      "titulo": "A lista",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "sede-da-seguranca",
+      "texto": [
+        "Um envelope pardo sem timbre. Dentro, doze nomes: chefes da yakuza que fizeram negócio com o Demônio da Arma, endereços, horários. Nenhuma ordem escrita, só uma frase dita na porta da sala: que nenhum deles chegue ao fim de semana.",
+        { "quando": { "nao": { "naBuild": "Makima" } }, "texto": "Makima entrega o envelope pessoalmente e agradece antes de o grupo aceitar, como se a resposta já fosse conhecida." },
+        { "quando": { "lembra": "oitavo-andar-entregou" }, "texto": "Quem entregou um colega no oitavo andar, a chefia acha, não vai ter problema com doze desconhecidos." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Cumprir a lista inteira até sexta",
+          "resultado": {
+            "texto": ["Doze endereços, quatro noites. A yakuza de Tóquio perde a cabeça de uma vez, e o Demônio da Arma perde os sócios. No relatório da semana, a Divisão 4 só registra 'operação concluída'."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "coleira", "somar": 2 } }, { "flag": { "nome": "parceiros", "somar": -1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "reputacao": { "faccao": "seguidores-da-arma", "valor": -20 } }, { "flag": { "nome": "divisao-4", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Prender os doze em vez de matar, com provas que segurem no tribunal",
+          "teste": { "tipo": "administrativo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Livros-caixa, fitas de telefone, um contador assustado que fala tudo. Os doze vão presos na mesma madrugada. A chefia lê o relatório, fecha a pasta e não diz nada, o que é pior do que uma bronca."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "reputacao": { "faccao": "seguidores-da-arma", "valor": -15 } }, { "flag": { "nome": "divisao-4", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["As provas não fecham a tempo, e seis dos doze somem do país. Os outros seis são achados no domingo, sem que o grupo tenha encostado neles. Alguém cumpriu a lista no lugar do grupo."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "coleira", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": -5 } }, { "flag": { "nome": "divisao-4", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Devolver o envelope fechado",
+          "resultado": {
+            "texto": ["O envelope volta para a mesa da chefia sem ter sido aberto de novo. Ela agradece do mesmo jeito. No domingo, os doze nomes aparecem no jornal, e o grupo passa a ser vigiado no corredor da sede."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "coleira", "somar": -2 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": -10 } }, { "flag": { "nome": "divisao-4", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Seguir o dinheiro, e não os nomes",
+          "quando": { "temAlguma": ["talents/covert-talent", "talents/algorithm-talent"] },
+          "dica": "Um Talent de investigação: doze nomes, uma conta bancária só.",
+          "resultado": {
+            "texto": ["Os doze pagam o mesmo intermediário, e o intermediário paga um culto que reza para o Demônio da Arma. {contractor} entrega à chefia um endereço só, em vez de doze corpos. A lista vira uma batida limpa, e o culto perde o caixa."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "reputacao": { "faccao": "seguidores-da-arma", "valor": -15 } }, { "flag": { "nome": "divisao-4", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "os-assassinos",
+      "titulo": "Os assassinos",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "loja-de-departamentos",
+      "texto": [
+        "Fim de expediente na loja de departamentos. As luzes se apagam andar por andar, e os manequins, que estavam de costas, agora estão de frente. Os clientes que ficaram para trás andam devagar, de olhos vazios, como bonecos.",
+        "Lá em cima, assassinos de vários países esperam a Divisão 4 trazer o coração de motosserra. Um deles mandou um recado ao grupo, em japonês ruim: quem entregar o coração sai rico.",
+        { "quando": { "reputacao": { "faccao": "seguranca-publica", "min": 20 } }, "texto": "Os caçadores da Divisão 4 olham para {contractor} antes de subir a escada rolante parada. Estão esperando a ordem do grupo." },
+        { "quando": { "flag": { "nome": "coleira", "min": 3 } }, "texto": "O rádio chia com a voz da chefia: os civis são aceitáveis como perda, o coração não." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Tirar os civis enquanto os caçadores seguram os andares",
+          "teste": { "tipo": "administrativo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Saída por saída, o grupo puxa os clientes-boneco para a rua, onde o feitiço afrouxa. Quando os assassinos percebem, a loja está vazia de gente, e cheia de caçador. A luta dura até de manhã, e a Divisão 4 vence."],
+            "efeitos": [{ "xp": 15 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 15 } }, { "reputacao": { "faccao": "assassinos", "valor": -15 } }, { "flag": { "nome": "divisao-4", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Nem todo mundo sai a tempo. Os que ficam viram escudo dos assassinos, e o grupo precisa abrir caminho no braço até o último andar. De manhã, a loja está em ruínas, mas os civis estão vivos."],
+            "efeitos": [{ "xp": 10 }, { "dano": 25 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "flag": { "nome": "divisao-4", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Subir e enfrentar os assassinos junto com a Divisão 4",
+          "resultado": {
+            "texto": ["Escada rolante parada, andar por andar, manequim por manequim."],
+            "efeitos": [
+              { "flag": { "nome": "parceiros", "somar": 1 } },
+              { "flag": { "nome": "divisao-4", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "assassino", "quantidade": 2 }, { "inimigo": "monstro", "quantidade": 1 }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["O último assassino cai do oitavo andar no átrio, em cima de uma pilha de manequins. Os clientes acordam, sem saber onde estão. A Divisão 4 conta os seus, e estão todos ali."], "efeitos": [{ "xp": 16 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 15 } }, { "reputacao": { "faccao": "assassinos", "valor": -15 } }] },
+                  "derrota": { "texto": ["O grupo cai no sexto andar. Quem termina a luta são os caçadores da Divisão 4, que carregam o grupo para fora nos ombros. Ninguém deixa ninguém para trás."], "efeitos": [{ "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Usar os clientes enfeitiçados como isca, como manda a chefia",
+          "resultado": {
+            "texto": ["Os clientes-boneco vão na frente, para os assassinos gastarem munição. Funciona. O coração de motosserra sai da loja inteiro, e o relatório elogia a eficiência. Na rua, um caçador novato vomita atrás de uma viatura."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "coleira", "somar": 1 } }, { "flag": { "nome": "parceiros", "somar": -2 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "reputacao": { "faccao": "assassinos", "valor": -10 } }, { "flag": { "nome": "divisao-4", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Vender aos assassinos o caminho até o coração de motosserra",
+          "resultado": {
+            "texto": ["Um bilhete deixado no provador, uma mala de dinheiro no armário 14 da estação. Os assassinos sabem exatamente onde a Divisão 4 vai estar. O grupo não espera para ver o que acontece."],
+            "efeitos": [{ "xp": 6 }, { "flag": "vendeu-o-coracao" }, { "flag": { "nome": "parceiros", "somar": -3 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": -40 } }, { "reputacao": { "faccao": "assassinos", "valor": 20 } }, { "lembrar": { "tipo": "traicao", "texto": "O grupo vendeu aos assassinos o caminho até o coração de motosserra.", "chave": "vendeu-o-coracao", "peso": 3 } }, { "flag": { "nome": "divisao-4", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patrulha",
+      "titulo": "Patrulha a dois",
+      "categoria": "encontro",
+      "lugar": ["ruas-de-toquio", "loja-de-departamentos"],
+      "periodo": ["manha", "tarde"],
+      "intervalo": 4,
+      "alvo": { "banco": { "grupo": "cacadores", "tierMax": "dr + 1" } },
+      "texto": [
+        "{alvo} faz a patrulha sem parceiro, porque o parceiro foi para o hospital ontem. Um rádio da polícia acabou de avisar de um demônio dentro de um mercadinho, com o dono trancado no depósito.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": 1 } }, "texto": "{alvo} reconhece o grupo e já entrega a lanterna sem perguntar nada." },
+        { "quando": { "memoriaDoAlvo": { "ofensas": { "min": 1 } } }, "texto": "{alvo} reconhece o grupo e fecha a cara. Mas não está em posição de recusar ajuda." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar no mercadinho junto com {alvo}",
+          "teste": { "tipo": "combate", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["O demônio é pequeno e burro, e cai entre a geladeira de refrigerante e o caixa. O dono sai do depósito chorando. {alvo} divide a recompensa do cartaz com o grupo sem discutir, e diz que fica devendo."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr" }, { "afinidade": 15 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo entrou com {alvo} no mercadinho do demônio.", "pessoa": "alvo", "chave": "patrulha-do-mercadinho", "peso": 2, "eco": "Em {lugar}, o dono do mercadinho dá desconto para quem anda com o grupo." } }, { "consequencia": { "situacao": "patrulha-volta", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "{alvo} disse que ficava devendo a patrulha do mercadinho." } }]
+          },
+          "falha": {
+            "texto": ["O demônio era maior do que o rádio disse. O grupo tira o dono do depósito, mas leva mordida no caminho, e o bicho foge pelo esgoto. {alvo} agradece mesmo assim, e anota o caminho do esgoto."],
+            "efeitos": [{ "xp": 4 }, { "dano": 15 }, { "afinidade": 10 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo levou mordida no mercadinho para tirar o dono de lá com {alvo}.", "pessoa": "alvo", "chave": "patrulha-do-mercadinho", "peso": 2, "eco": "Em {lugar}, o dono do mercadinho ainda conta da mordida que alguém levou no lugar dele." } }, { "consequencia": { "situacao": "patrulha-volta", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "O demônio do mercadinho fugiu pelo esgoto, e {alvo} ficou de procurar." } }]
+          }
+        },
+        {
+          "texto": "Convencer {alvo} a esperar reforço e tirar o dono pelos fundos",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Uma janela basculante, um homem gordo e assustado, e silêncio absoluto. O demônio fica lá dentro comendo salgadinho até o reforço chegar. {alvo} acha a solução covarde, e funcionou."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 10 }]
+          },
+          "falha": {
+            "texto": ["O basculante range. O demônio vem pelo corredor dos enlatados, e {alvo} precisa lutar de mau jeito. Ninguém morre, mas ninguém gosta do plano."],
+            "efeitos": [{ "xp": 3 }, { "dano": 10 }, { "afinidade": -5 }]
+          }
+        },
+        {
+          "texto": "Dizer que não é serviço do grupo",
+          "resultado": {
+            "texto": ["{alvo} dá de ombros e entra sozinho. Meia hora depois, o rádio da polícia diz que o demônio morreu. Não diz como ficou o caçador."],
+            "efeitos": [{ "afinidade": -5 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "patrulha-volta",
+      "titulo": "A dívida da patrulha",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["ruas-de-toquio", "cafe", "sede-da-seguranca", "apartamento"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "{alvo} aparece com dois cafés de máquina e um envelope.",
+        { "quando": { "lembra": "patrulha-do-mercadinho" }, "texto": "É a dívida do mercadinho: o demônio que fugiu pelo esgoto fez ninho debaixo de uma escola, e {alvo} quer o grupo junto, porque da última vez o grupo entrou sem pensar duas vezes." },
+        { "quando": { "nao": { "lembra": "patrulha-do-mercadinho" } }, "texto": "{alvo} achou um ninho de demônio debaixo de uma escola e não confia em mais ninguém para ir junto." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Descer no esgoto com {alvo}",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O ninho fica num cano de concreto do tamanho de um corredor. O grupo e {alvo} limpam tudo antes de o sinal da escola tocar. No envelope, a parte da recompensa que {alvo} guardou para o grupo desde o mercadinho."],
+            "efeitos": [{ "xp": 8 }, { "creditos": "dr*2" }, { "afinidade": 20 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "lembrar": { "tipo": "alianca", "texto": "O grupo e {alvo} limparam o ninho debaixo da escola.", "pessoa": "alvo", "chave": "ninho-da-escola", "peso": 2, "eco": "Em {lugar}, um zelador de escola jura que forasteiros desceram no esgoto com alguém da Segurança Pública e voltaram sorrindo." } }]
+          },
+          "falha": {
+            "texto": ["O cano desaba numa parte, e o ninho se espalha. O grupo e {alvo} saem sujos e mordidos, com metade do serviço feito. A escola fecha por uma semana, mas ninguém lá dentro se machuca."],
+            "efeitos": [{ "xp": 5 }, { "dano": 20 }, { "afinidade": 10 }]
+          }
+        },
+        {
+          "texto": "Aceitar o envelope e passar o serviço adiante",
+          "resultado": {
+            "texto": ["{alvo} entrega o envelope sem reclamar. Mas vai sozinho para o esgoto, e a próxima vez que cruza com o grupo, cumprimenta de longe."],
+            "efeitos": [{ "creditos": "dr" }, { "afinidade": -10 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "conversa-no-cafe",
+      "titulo": "Café com quem caça",
+      "categoria": "conversa",
+      "lugar": ["cafe", "apartamento"],
+      "periodo": ["tarde", "noite"],
+      "intervalo": 5,
+      "alvo": { "banco": { "grupo": "cacadores", "tierMax": "dr + 2" } },
+      "texto": [
+        "{alvo} está numa mesa de canto, com o cigarro apagado e uma xícara fria. O antigo parceiro morreu na zona interditada no mês passado, e a espada curta que ele carregava ficou lá, num prédio que a Segurança Pública não deixa ninguém entrar.",
+        { "quando": { "lembra": "noite-do-bar" }, "texto": "{alvo} ouviu falar do grupo na noite do bar, e é por isso que puxa a cadeira." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer trazer a espada de volta",
+          "resultado": {
+            "texto": ["{alvo} desenha num guardanapo o prédio, o andar e a sala. Não agradece em voz alta. Paga os cafés."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 10 }, { "promessa": { "chave": "espada-do-parceiro", "texto": "Trazer de volta da zona interditada a espada do parceiro de {alvo}", "prazo": 6, "pessoa": "alvo" } }]
+          }
+        },
+        {
+          "texto": "Perguntar sobre o parceiro, e só ouvir",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["A história vem devagar: o parceiro roncava, odiava café e salvou {alvo} duas vezes. Quando acaba, a xícara está vazia e o cigarro, aceso."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 20 }]
+          },
+          "falha": {
+            "texto": ["{alvo} começa a falar e para no meio. Pede desculpas e vai embora. Fica o guardanapo com o desenho de um prédio."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Deixar {alvo} em paz",
+          "resultado": { "texto": ["Tem dor que não quer companhia. O grupo paga a conta da mesa do canto ao sair."], "efeitos": [{ "afinidade": 5 }] }
+        }
+      ]
+    },
+    {
+      "id": "zona-interditada",
+      "titulo": "Fita amarela",
+      "categoria": "exploracao",
+      "lugar": "zona-interditada",
+      "intervalo": 2,
+      "texto": [
+        "Os prédios da zona interditada ainda têm roupa no varal, de gente que saiu correndo. Os caçadores dizem que demônio gosta de lugar onde muita gente teve medo ao mesmo tempo.",
+        { "quando": { "promessa": "espada-do-parceiro" }, "texto": "O prédio do guardanapo está a duas quadras, com a fachada rachada de cima a baixo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Buscar a espada prometida no prédio rachado",
+          "quando": { "promessa": "espada-do-parceiro" },
+          "dica": "Você prometeu trazer a espada de volta.",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Terceiro andar, sala dos fundos, debaixo de uma mesa virada. A espada curta está lá, embainhada, com o nome do dono riscado no cabo. O grupo leva para o café e deixa no balcão, com um recado para a mesa do canto."],
+            "efeitos": [{ "xp": 8 }, { "cumprirPromessa": "espada-do-parceiro" }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo trouxe da zona interditada a espada de um caçador morto.", "chave": "espada-devolvida", "peso": 2, "eco": "Em {lugar}, os caçadores comentam que o grupo cumpre o que promete, até na zona interditada." } }]
+          },
+          "falha": {
+            "texto": ["O prédio tem morador: um demônio que mora no medo de quem morreu ali. O grupo sai com a espada, mas sai sangrando, e o prédio desaba atrás."],
+            "efeitos": [{ "xp": 6 }, { "dano": 20 }, { "cumprirPromessa": "espada-do-parceiro" }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo trouxe, ferido, a espada de um caçador morto da zona interditada.", "chave": "espada-devolvida", "peso": 2, "eco": "Em {lugar}, os caçadores comentam que o grupo cumpre o que promete, mesmo sangrando." } }]
+          }
+        },
+        {
+          "texto": "Vasculhar os apartamentos atrás de rastro de demônio",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Arranhões no teto, um cheiro de ferro, uma porta com cadeado novo. Nada vivo, mas um relatório que a sede paga bem por ler."],
+            "efeitos": [{ "xp": 5 }, { "creditos": "dr" }]
+          },
+          "falha": {
+            "texto": ["O rastro está fresco. Fresco demais."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "fera", "quantidade": "2-3" }], "vitoria": { "texto": ["Os demônios pequenos se desfazem em carne e fumaça. A sede paga o cartaz de cada um."], "efeitos": [{ "xp": 5 }, { "creditos": "dr" }] }, "derrota": { "texto": ["O grupo se arrasta até a fita amarela e passa por baixo dela. Os bichos não passam."] } } }]
+          }
+        },
+        {
+          "texto": "Voltar antes de escurecer",
+          "resultado": { "texto": ["A fita amarela fica para trás. Uma camisa no varal balança sem vento."], "efeitos": [] }
+        }
+      ]
+    },
+    {
+      "id": "devotos-da-arma",
+      "titulo": "Oferta de devoto",
+      "categoria": "faccao",
+      "lugar": ["ruas-de-toquio", "cafe"],
+      "periodo": ["tarde", "noite"],
+      "quando": { "flag": { "nome": "divisao-4", "min": 1 } },
+      "intervalo": 6,
+      "texto": [
+        "Um homem de terno bom senta na mesa do grupo sem pedir licença. Representa gente que reza para o Demônio da Arma, e paga bem por qualquer coisa sobre a Divisão 4: escala de plantão, endereço, quem dorme onde."
+      ],
+      "escolhas": [
+        {
+          "texto": "Vender a escala de plantão",
+          "resultado": {
+            "texto": ["Um envelope gordo, um aperto de mão úmido. Na semana seguinte, dois caçadores levam tiro na saída de casa, num horário que só a escala sabia."],
+            "efeitos": [{ "xp": 2 }, { "creditos": "dr" }, { "reputacao": { "faccao": "seguidores-da-arma", "valor": 15 } }, { "reputacao": { "faccao": "seguranca-publica", "valor": -10 } }, { "flag": { "nome": "parceiros", "somar": -1 } }]
+          }
+        },
+        {
+          "texto": "Vender uma escala falsa e avisar a sede",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A escala falsa leva os atiradores direto para uma emboscada da Segurança Pública. O homem de terno não aparece mais. Os devotos, agora, sabem o rosto de quem enganou."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr" }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "reputacao": { "faccao": "seguidores-da-arma", "valor": -15 } }, { "lembrar": { "tipo": "inimizade", "texto": "O grupo vendeu uma escala falsa aos devotos do Demônio da Arma.", "chave": "enganou-os-devotos", "peso": 2, "eco": "Em {lugar}, um caçador da Divisão 4 brinda ao grupo pela escala falsa." } }]
+          },
+          "falha": {
+            "texto": ["O homem de terno percebe a mentira no meio do aperto de mão. Sorri, guarda o envelope e vai embora. Ele não esquece rosto."],
+            "efeitos": [{ "xp": 3 }, { "reputacao": { "faccao": "seguidores-da-arma", "valor": -10 } }, { "lembrar": { "tipo": "inimizade", "texto": "Os devotos do Demônio da Arma pegaram o grupo mentindo.", "chave": "enganou-os-devotos", "peso": 2 } }]
+          }
+        },
+        {
+          "texto": "Prender o homem ali mesmo",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Ele tenta sacar alguma coisa e não chega a tirar a mão do paletó. A sede agradece o presente e descobre, pelo caderninho dele, três endereços do culto."],
+            "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "reputacao": { "faccao": "seguidores-da-arma", "valor": -10 } }]
+          },
+          "falha": {
+            "texto": ["Ele foge pela cozinha, deixando o paletó na mão de {contractor}. No bolso, só um isqueiro com o desenho de um revólver."],
+            "efeitos": [{ "xp": 2 }]
+          }
+        },
+        {
+          "texto": "Mandar o homem embora",
+          "resultado": { "texto": ["Ele deixa um cartão na mesa, para o caso de o grupo mudar de ideia."], "efeitos": [] }
+        }
+      ]
+    },
+    {
+      "id": "devotos-voltam",
+      "titulo": "Os devotos lembram",
+      "categoria": "conflito",
+      "lugar": { "tags": ["cidade"], "semTags": ["seguro"] },
+      "periodo": "noite",
+      "quando": { "lembra": "enganou-os-devotos" },
+      "unica": true,
+      "texto": [
+        "Um carro preto anda devagar demais ao lado do grupo. A janela de trás desce. O homem de terno não está lá, mas quem está segura um isqueiro com o desenho de um revólver.",
+        "Os devotos do Demônio da Arma não esqueceram a escala falsa."
+      ],
+      "escolhas": [
+        {
+          "texto": "Responder ao fogo",
+          "resultado": {
+            "texto": ["As portas do carro abrem todas de uma vez."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "cultista", "quantidade": 2 }, { "inimigo": "capanga", "quantidade": "1-2" }],
+                  "letal": true,
+                  "vitoria": { "texto": ["O carro fica na rua, crivado. No porta-luvas, uma lista com o nome de três caçadores da Divisão 4, e o do grupo no topo. A sede agradece e risca os nomes."], "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 10 } }, { "reputacao": { "faccao": "seguidores-da-arma", "valor": -10 } }] },
+                  "derrota": { "texto": ["O grupo acorda no chão de uma viela, sem carteira, com um isqueiro deixado em cima do peito de {contractor}. Recado dado."] },
+                  "fuga": { "texto": ["Um portão de garagem, um muro, uma rua de mão única. O carro não consegue seguir."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Despistar o carro pelas vielas",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": { "texto": ["Uma viela estreita demais para carro, uma escada de incêndio, um telhado. Lá de cima, o grupo anota a placa e entrega na sede de manhã."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }] },
+          "falha": { "texto": ["O carro conhece as vielas melhor. Os tiros pegam de raspão, e o grupo passa a noite costurando ponto no apartamento."], "efeitos": [{ "dano": 20 }] }
+        }
+      ]
+    },
+    {
+      "id": "contrato-de-sangue",
+      "titulo": "Um contrato de sangue",
+      "categoria": "build",
+      "lugar": ["zona-interditada", "ruas-de-toquio"],
+      "intervalo": 5,
+      "texto": [
+        "Uma estudante de uniforme está ajoelhada num beco, falando com uma sombra no bueiro. A mãe dela está no hospital, e a sombra promete cura em troca de 'um pedacinho só'. Ela já está com o estilete na mão.",
+        "Contrato com demônio é assim em Tóquio: legal, comum, e quase sempre um mau negócio."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ler o contrato que o demônio oferece, cláusula por cláusula",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/psychic-talent"] },
+          "dica": "Um Talent da alma: dá para ouvir o que o demônio não diz em voz alta.",
+          "resultado": {
+            "texto": ["O 'pedacinho' é o tempo de vida da garota, e a cura é só para a dor, não para a doença. {contractor} repete tudo em voz alta, devagar. A garota larga o estilete. A sombra no bueiro xinga e afunda."],
+            "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo desfez o contrato de uma estudante com um demônio de bueiro.", "chave": "contrato-desfeito", "peso": 2, "eco": "Em {lugar}, uma estudante de uniforme cumprimenta o grupo com uma reverência funda." } }]
+          }
+        },
+        {
+          "texto": "Arrancar o demônio do bueiro antes do corte",
+          "teste": { "tipo": "combate", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["A sombra sai do bueiro e é um demônio de verdade, magro e cheio de dente. Não dura muito. A garota chora de alívio e de raiva, e vai para o hospital do jeito difícil, sem atalho."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr" }]
+          },
+          "falha": {
+            "texto": ["O demônio puxa a garota para dentro do bueiro pela mão. O grupo puxa de volta e consegue, mas o braço dela fica com uma cicatriz em forma de mordida, e o bicho foge pelo encanamento."],
+            "efeitos": [{ "xp": 3 }, { "dano": 15 }]
+          }
+        },
+        {
+          "texto": "Convencer a garota a guardar o estilete",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Ela escuta, porque quer ouvir alguém dizer que existe outro jeito. O grupo leva a garota até o hospital e o demônio fica falando sozinho."], "efeitos": [{ "xp": 4 }] },
+          "falha": { "texto": ["Ela corta o dedo antes do fim da conversa. O demônio leva o 'pedacinho' e some. Ninguém sabe ainda o que ela perdeu."], "efeitos": [{ "xp": 1 }] }
+        }
+      ]
+    },
+    {
+      "id": "noite-no-apartamento",
+      "titulo": "Noite de apartamento",
+      "categoria": "calmaria",
+      "lugar": "apartamento",
+      "periodo": "noite",
+      "intervalo": 3,
+      "texto": [
+        "Panela no fogão, televisão ligada sem som, alguém disputando o controle remoto com alguém que não sabe usar o controle remoto. O apartamento da Divisão 4 nunca está vazio de verdade.",
+        { "quando": { "lembra": "oitavo-andar" }, "texto": "Na mesa, alguém começa a contar a história do oitavo andar, e o grupo descobre que já virou anedota: cada versão tem mais portas que a anterior." },
+        { "quando": { "lembra": "oitavo-andar-entregou" }, "texto": "Quando o grupo entra, a conversa sobre o oitavo andar para no meio da frase." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Cozinhar para todo mundo",
+          "resultado": {
+            "texto": ["Arroz, ovo, o que sobrou da geladeira. Ninguém elogia, mas ninguém deixa no prato, e alguém lava a louça sem ser mandado."],
+            "efeitos": [{ "xp": 2 }, { "curar": 25 }, { "flag": { "nome": "parceiros", "somar": 1 } }, { "relacao": { "quem": "sequito", "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Dormir cedo, que amanhã tem plantão",
+          "resultado": { "texto": ["O sofá é curto, o barulho da televisão é longo. Mesmo assim, é o melhor sono da semana."], "efeitos": [{ "curar": 35 }] }
+        }
+      ]
+    },
+    {
+      "id": "dia-de-pagamento",
+      "titulo": "Dia de pagamento",
+      "categoria": "evento",
+      "lugar": "ruas-de-toquio",
+      "periodo": "noite",
+      "quando": { "evento": "dia-de-pagamento" },
+      "intervalo": 20,
+      "texto": [
+        "Dia 25. O bar de sempre está cheio de caçador da Segurança Pública com o salário no bolso e a vontade de esquecer o mês. Alguém já está cantando no karaokê, e não é bem.",
+        { "quando": { "lembra": "noite-do-bar" }, "texto": "O dono do bar aponta os furos de bala consertados na parede e manda a primeira rodada para a mesa do grupo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar uma rodada para a mesa inteira",
+          "resultado": {
+            "texto": ["A mesa inteira brinda ao grupo. Um caçador veterano conta, enrolando a língua, onde fica a entrada de serviço do subsolo da sede."],
+            "efeitos": [{ "xp": 3 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 8 } }, { "descobrir": "celas-do-subsolo" }]
+          }
+        },
+        {
+          "texto": "Disputar o karaokê",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["O bar inteiro canta o refrão junto. Por uma noite, ninguém fala de demônio."], "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "seguranca-publica", "valor": 5 } }, { "curar": 15 }] },
+          "falha": { "texto": ["O microfone apita, a letra some da tela, e a vaia é carinhosa. Mais ou menos."], "efeitos": [{ "xp": 1 }] }
+        },
+        { "texto": "Ir embora antes da segunda rodada", "resultado": { "texto": ["Lá fora, a cidade está quieta. Dentro, alguém começa outra música."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "sugestao-da-companion",
+      "titulo": "O demônio do elevador",
+      "categoria": "companion",
+      "lugar": ["loja-de-departamentos", "hotel", "ruas-de-toquio"],
+      "intervalo": 4,
+      "companion": {},
+      "texto": [
+        "Um prédio comercial interditou o elevador: ele para entre andares sozinho, e quem entra sai diferente, com medo de porta fechada. A recompensa está no cartaz há um mês, porque ninguém quer entrar numa caixa de metal com um demônio.",
+        { "fala": "companion", "texto": "Eu não entro aí. Mas tenho uma ideia melhor do que entrar." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Fazer do jeito de {companion}",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["{companion} usa o que sabe fazer do lado de fora do poço, e o demônio, que vive de gente presa, fica sem ninguém para prender. Ele sobe sozinho até o último andar e sai pelo telhado, onde o grupo espera."],
+            "efeitos": [{ "xp": 8 }, { "creditos": "dr" }, { "relacao": { "quem": "companion", "confianca": 3, "respeito": 2 } }, { "lembrar": { "tipo": "ajuda", "texto": "{companion} resolveu o demônio do elevador sem ninguém entrar na caixa.", "pessoa": "companion", "chave": "elevador-de-fora", "peso": 1 } }]
+          },
+          "falha": {
+            "texto": ["A ideia de {companion} quase funciona. O demônio sai do poço, sim, mas pela porta do terceiro andar, no meio do escritório. O grupo resolve no braço, entre mesas e computadores."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }, { "relacao": { "quem": "companion", "confianca": 1 } }]
+          }
+        },
+        {
+          "texto": "Entrar no elevador e lutar lá dentro",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Trinta segundos de escuro e barulho de metal. Quando a porta abre, o demônio é só uma mancha no teto da cabine."], "efeitos": [{ "xp": 6 }, { "creditos": "dr" }] },
+          "falha": { "texto": ["O elevador cai dois andares com o grupo dentro. O demônio morre no impacto. O grupo, quase."], "efeitos": [{ "xp": 4 }, { "dano": 25 }] }
+        },
+        { "texto": "Deixar o cartaz para outro", "resultado": { "texto": ["{companion} solta um suspiro de alívio. O elevador continua parado entre andares."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "companion-ferida",
+      "titulo": "Remendo de caçador",
+      "categoria": "companion",
+      "lugar": ["apartamento", "sede-da-seguranca"],
+      "intervalo": 3,
+      "companion": { "ferida": true },
+      "texto": [
+        "{companion} está pior do que diz. O sangue atravessou o curativo e o casaco, e a respiração tem um assobio que não estava lá ontem.",
+        "Na enfermaria da sede, um médico cansado oferece duas opções: repouso de verdade, ou uma injeção feita com sangue de demônio, que fecha qualquer coisa e às vezes abre outras."
+      ],
+      "escolhas": [
+        {
+          "texto": "Repouso, nem que o grupo perca o plantão",
+          "resultado": {
+            "texto": ["Dois dias de cama, sopa e reclamação. {companion} se levanta sem dor, e um pouco sem graça com tanto cuidado."],
+            "efeitos": [{ "curar": 50 }, { "tempo": 1 }, { "relacao": { "quem": "companion", "confianca": 3, "lealdade": 2 } }]
+          }
+        },
+        {
+          "texto": "A injeção, que o trabalho não espera",
+          "teste": { "tipo": "mistico", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["A ferida fecha em uma hora, com um chiado. {companion} sente o gosto de ferro na boca por uma semana, mas está de pé."], "efeitos": [{ "curar": 40 }, { "relacao": { "quem": "companion", "confianca": -1 } }] },
+          "falha": { "texto": ["A ferida fecha, e {companion} passa a noite com febre e sonhando com dentes. De manhã, a febre baixa. Os sonhos, não."], "efeitos": [{ "curar": 25 }, { "relacao": { "quem": "companion", "confianca": -2 } }] }
+        },
+        {
+          "texto": "Cuidar da ferida com as próprias mãos",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Um Talent de cura: dá para fazer melhor que o médico cansado.",
+          "resultado": { "texto": ["{contractor} troca o curativo, limpa o que o médico não limpou e fica acordado do lado da cama. De manhã, o assobio na respiração sumiu."], "efeitos": [{ "curar": 50 }, { "relacao": { "quem": "companion", "amizade": 3, "confianca": 3 } }] }
+        }
+      ]
+    },
+    {
+      "id": "barulho-no-subsolo",
+      "titulo": "Barulho no subsolo",
+      "categoria": "investigacao",
+      "lugar": "sede-da-seguranca",
+      "periodo": ["tarde", "noite"],
+      "quando": { "lugarEscondido": true },
+      "intervalo": 3,
+      "texto": [
+        "No fim do corredor da sede, o elevador de carga desce para um andar que não existe no painel. À noite, quem fica até tarde ouve corrente arrastando lá embaixo, e alguém, ou alguma coisa, rindo baixo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir o elevador de carga com o crachá emprestado de um zelador",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": { "texto": ["O elevador desce mais do que devia. A porta abre para um corredor de celas, com guardas que acham que o grupo foi mandado ali."], "efeitos": [{ "xp": 5 }, { "descobrir": "celas-do-subsolo" }] },
+          "falha": { "texto": ["Um guarda pega o grupo na porta do elevador e anota os nomes. Ninguém é punido, mas a chefia fica sabendo."], "efeitos": [{ "xp": 1 }, { "reputacao": { "faccao": "seguranca-publica", "valor": -5 } }] }
+        },
+        {
+          "texto": "Perguntar a um caçador veterano o que tem lá embaixo",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["O veterano olha para os lados e desenha num papel de bala a entrada de serviço. Diz que lá embaixo tem demônio que fala, e que o grupo não deve acreditar em nada do que ouvir."], "efeitos": [{ "xp": 4 }, { "descobrir": "celas-do-subsolo" }] },
+          "falha": { "texto": ["O veterano finge que não ouviu e vai embora mais cedo."], "efeitos": [] }
+        },
+        { "texto": "Ir para casa", "resultado": { "texto": ["O riso baixo continua lá embaixo, mesmo depois que a luz do corredor apaga."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "o-demonio-do-futuro",
+      "titulo": "A cela do fundo",
+      "categoria": "exploracao",
+      "raro": true,
+      "unica": true,
+      "lugar": "celas-do-subsolo",
+      "alvo": { "nome": "Future Devil", "obra": "Chainsaw Man" },
+      "texto": [
+        "A última cela do corredor não tem grade, tem uma porta de cofre. Lá dentro, preso por correntes, {alvo} canta sozinho uma música sobre o futuro, que ele repete sem parar.",
+        "Caçadores descem até aqui para fechar contrato com ele. Ele empresta os olhos para o que vai acontecer, e cobra caro."
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {alvo} olhar o futuro do grupo",
+          "teste": { "tipo": "mistico", "dificuldade": "alvo.tier" },
+          "sucesso": {
+            "texto": ["{alvo} ri muito e conta um pedaço só do que viu, o suficiente para o grupo saber de que lado vai vir o próximo golpe. O preço, diz ele, já foi pago: ver a cara do grupo agora."],
+            "efeitos": [{ "xp": 12 }, { "lembrar": { "tipo": "segredo", "texto": "{alvo} contou ao grupo um pedaço do futuro.", "pessoa": "alvo", "chave": "visao-do-futuro", "peso": 3, "eco": "Em {lugar}, a canção da cela do fundo parece ter um verso novo, sobre o grupo." } }]
+          },
+          "falha": {
+            "texto": ["O que {alvo} mostra é demais de uma vez: o grupo sai da cela com dor de cabeça, sangue no nariz e a certeza de ter visto algo terrível que já não consegue lembrar."],
+            "efeitos": [{ "xp": 6 }, { "dano": 20 }]
+          }
+        },
+        {
+          "texto": "Recusar e fechar a porta do cofre",
+          "resultado": { "texto": ["A canção continua do outro lado da porta, mais alta, como se {alvo} soubesse que o grupo ia voltar."], "efeitos": [{ "xp": 2 }] }
+        }
+      ]
+    }
+  ]
+}

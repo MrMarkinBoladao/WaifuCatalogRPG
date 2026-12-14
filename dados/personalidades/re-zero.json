@@ -1,0 +1,12 @@
+{
+  "pessoas": [
+    { "nome": "Emilia", "obra": "Re:Zero", "tracos": ["gentil", "timida", "leal"], "interesses": ["natureza", "magia"] },
+    { "nome": "Rem & Ram", "obra": "Re:Zero", "tracos": ["leal", "orgulhosa", "seria"], "interesses": ["comida", "compras"] },
+    { "nome": "Beatrice", "obra": "Re:Zero", "tracos": ["orgulhosa", "timida"], "interesses": ["leitura", "magia"] },
+    { "nome": "Felt", "obra": "Re:Zero", "tracos": ["competitiva", "orgulhosa", "alegre"], "interesses": ["comida", "compras"] },
+    { "nome": "Crusch Karsten", "obra": "Re:Zero", "tracos": ["seria", "leal"], "interesses": ["treino", "leitura"] },
+    { "nome": "Felix Argyle", "obra": "Re:Zero", "tracos": ["alegre", "leal", "calculista"], "interesses": ["magia", "festa"] },
+    { "nome": "Anastasia Hoshin", "obra": "Re:Zero", "tracos": ["calculista", "alegre"], "interesses": ["compras", "tecnologia"] },
+    { "nome": "Otto Suwen", "obra": "Re:Zero", "tracos": ["gentil", "calculista"], "interesses": ["compras", "comida"] }
+  ]
+}

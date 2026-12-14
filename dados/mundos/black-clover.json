@@ -1,0 +1,205 @@
+{
+  "_sobre": "Black Clover, condição Start of canon: o Reino do Trevo no ano em que Asta e Yuno fazem o exame dos Cavaleiros Mágicos, da vila de Hage à Floresta das Bruxas. A campanha 'O Olho do Sol da Meia-Noite' segue os primeiros arcos (exame, primeira missão, masmorra, ataque à Cidade-Castelo, Floresta das Bruxas) com o grupo de fora entrando na história; a flag honra soma o jeito do contractor (proteger, dividir e cumprir a palavra sobem; vender, saquear e trair descem) e escolhe a rota do quarto capítulo e o final. O elenco da época deixa de fora quem só aparece em arcos posteriores (Reino Espada, elfos reencarnados, demônios).",
+  "id": "black-clover",
+  "obra": "Black Clover",
+  "moeda": { "formato": "{v} yul", "porDolar": 150 },
+  "tema": { "destaque": "#e0b84a", "segunda": "#3f7a46", "clima": "Grimórios de trevo, mana no ar e um reino que mede gente pela magia que tem." },
+  "lugares": [
+    {
+      "id": "hage",
+      "nome": "Vila de Hage",
+      "descricao": "Uma vila pobre na borda do Reino Comum, com uma igreja que é também orfanato e, ao longe, a Torre dos Grimórios.",
+      "tags": ["povoado", "seguro", "templo"],
+      "inicio": true,
+      "calmo": "Hage segue no ritmo de sempre {periodo}: crianças correndo atrás da igreja, roupa secando, a torre lá no alto."
+    },
+    {
+      "id": "capital",
+      "nome": "Cidade-Castelo da Capital Real",
+      "descricao": "A Cidade-Castelo, no Reino Nobre: ruas largas, vitrines de grimórios, guardas na esquina e plebeu olhado de cima.",
+      "tags": ["cidade", "mercado", "lei", "taverna"],
+      "calmo": "Na Cidade-Castelo, {periodo}, carruagens de brasão passam sem diminuir a velocidade. Ninguém olha duas vezes para o grupo."
+    },
+    {
+      "id": "base-touros-negros",
+      "nome": "Base dos Touros Negros",
+      "descricao": "O quartel do esquadrão mais malfalado do reino: paredes chamuscadas, um pátio de treino esburacado e barulho a qualquer hora.",
+      "tags": ["guilda", "treino", "seguro"],
+      "calmo": "A base dos Touros Negros está barulhenta {periodo}, como sempre, mas ninguém briga com quem chegou."
+    },
+    {
+      "id": "saussy",
+      "nome": "Vila de Saussy",
+      "descricao": "Uma vila de plantações no Reino Comum, onde os pedidos de ajuda aos Cavaleiros Mágicos costumam esperar semanas.",
+      "tags": ["povoado", "mercado"],
+      "calmo": "Saussy cuida das plantações {periodo}. Uma senhora oferece água a quem passa, como quem já viu muito forasteiro."
+    },
+    {
+      "id": "masmorra",
+      "nome": "Masmorra da fronteira",
+      "descricao": "Uma masmorra antiga que surgiu perto da divisa com o Reino Diamante, cheia de armadilhas de mana e tesouros de antes do reino.",
+      "tags": ["ruinas", "subterraneo", "sobrenatural"],
+      "calmo": "Os corredores da masmorra estão quietos {periodo}. A mana nas paredes pulsa devagar, como respiração."
+    },
+    {
+      "id": "fronteira",
+      "nome": "Planícies de Kiten",
+      "descricao": "Campos abertos e estradas de terra na divisa com o Reino Diamante, onde as tropas dos dois lados se testam há anos.",
+      "tags": ["estrada", "ermo", "ceu-aberto"],
+      "calmo": "Nas planícies de Kiten, {periodo}, só o vento e uma patrulha distante, pequena demais para saber de que lado é."
+    },
+    {
+      "id": "floresta-das-bruxas",
+      "nome": "Floresta das Bruxas",
+      "descricao": "A floresta fechada onde as bruxas vivem sob a Rainha das Bruxas, atrás de uma névoa de mana que confunde quem entra sem convite.",
+      "tags": ["floresta", "sobrenatural", "ermo"],
+      "calmo": "A névoa da Floresta das Bruxas se abre um pouco {periodo}, o bastante para o grupo saber que está sendo observado."
+    },
+    {
+      "id": "templo-submerso",
+      "nome": "Templo Submerso",
+      "descricao": "Um templo no fundo de um lago, dentro de uma bolha de ar, onde sacerdotes guardam pedras mágicas e jogam batalhas como quem joga xadrez.",
+      "tags": ["agua", "ruinas", "sobrenatural"],
+      "escondido": true,
+      "calmo": "No Templo Submerso, {periodo}, peixes passam do lado de fora da bolha. Lá dentro, alguém treina feitiço de água sem pressa."
+    }
+  ],
+  "personagens": {
+    "foraDosEncontros": ["Secre Swallowtail", "Acier Silva", "Acieer Silva", "Julius Novachrono", "Fana (Elf)", "Lucius Zogratis", "Liebe", "Lucifero", "Zagred"],
+    "elencoDaEpoca": [
+      {
+        "nomes": [
+          "Asta", "Noelle Silva", "Yami Sukehiro", "Vanessa Enoteca", "Finral Roulacase", "Luck Voltia", "Magna Swing", "Charmy Pappitson", "Gordon Agrippa", "Grey", "Gauche Adlai",
+          "Yuno Grinberryall", "Klaus Lunettes", "Mimosa Vermillion", "William Vangeance",
+          "Fuegoleon Vermillion", "Leopold Vermillion", "Mereoleona Vermillion", "Kirsch Vermillion", "Charlotte Roselei", "Sol Marron", "Nozel Silva", "Nebra Silva", "Dorothy Unsworth", "Jack the Ripper", "Sekke Bronzazza",
+          "Sally", "Fana (Human)", "Witch Queen"
+        ]
+      }
+    ],
+    "grupos": {
+      "cavaleiros": [
+        "Asta", "Noelle Silva", "Yami Sukehiro", "Vanessa Enoteca", "Finral Roulacase", "Luck Voltia", "Magna Swing", "Charmy Pappitson", "Gordon Agrippa", "Grey", "Gauche Adlai",
+        "Yuno Grinberryall", "Klaus Lunettes", "Mimosa Vermillion", "William Vangeance",
+        "Fuegoleon Vermillion", "Leopold Vermillion", "Mereoleona Vermillion", "Kirsch Vermillion", "Charlotte Roselei", "Sol Marron", "Nozel Silva", "Dorothy Unsworth", "Jack the Ripper", "Julius Novachrono"
+      ],
+      "touros-negros": ["Asta", "Noelle Silva", "Yami Sukehiro", "Vanessa Enoteca", "Finral Roulacase", "Luck Voltia", "Magna Swing", "Charmy Pappitson", "Gordon Agrippa", "Grey", "Gauche Adlai"],
+      "aurora-dourada": ["Yuno Grinberryall", "Klaus Lunettes", "Mimosa Vermillion", "William Vangeance"],
+      "olho": ["Sally", "Fana (Human)"]
+    },
+    "rotinas": {
+      "Asta": { "manha": "base-touros-negros", "tarde": "base-touros-negros", "noite": "base-touros-negros" },
+      "Yami Sukehiro": { "manha": "base-touros-negros", "tarde": "capital", "noite": "base-touros-negros" },
+      "Noelle Silva": { "manha": "base-touros-negros", "noite": "base-touros-negros" },
+      "Vanessa Enoteca": { "tarde": "base-touros-negros", "noite": "base-touros-negros" },
+      "Yuno Grinberryall": { "manha": "capital", "tarde": "capital" },
+      "Fuegoleon Vermillion": { "manha": "capital", "tarde": "capital" },
+      "Witch Queen": { "manha": "floresta-das-bruxas", "tarde": "floresta-das-bruxas", "noite": "floresta-das-bruxas" }
+    }
+  },
+  "inimigos": {
+    "bandido": { "nome": "Ladrão de estrada" },
+    "capanga": { "nome": "Mago mercenário" },
+    "soldado": { "nome": "Mago do Reino Diamante" },
+    "veterano": { "nome": "Mago do Olho do Sol da Meia-Noite" },
+    "guarda": { "nome": "Guarda da Cidade-Castelo" },
+    "fera": { "nome": "Javali de mana", "figurante": false },
+    "fera-grande": { "nome": "Fera de mana", "figurante": false },
+    "monstro": { "nome": "Guardião da masmorra", "figurante": false },
+    "cultista": { "nome": "Seguidor do Olho" }
+  },
+  "faccoes": {
+    "cavaleiros": { "nome": "Cavaleiros Mágicos do Reino do Trevo", "grupo": "cavaleiros", "rivais": ["olho", "diamante"] },
+    "olho": { "nome": "Olho do Sol da Meia-Noite", "grupo": "olho", "rivais": ["cavaleiros"] },
+    "diamante": { "nome": "Reino Diamante", "rivais": ["cavaleiros"] }
+  },
+  "eventos": [
+    {
+      "id": "festival-das-estrelas",
+      "nome": "Festival das Estrelas",
+      "descricao": "A Cidade-Castelo enfeita as ruas para a contagem de estrelas dos esquadrões; o povo aposta, os nobres desfilam.",
+      "dias": { "cada": 30, "deslocamento": 12, "duracao": 2 },
+      "lugar": "capital"
+    },
+    {
+      "id": "missa-de-hage",
+      "nome": "Domingo na igreja de Hage",
+      "descricao": "Todo domingo, a igreja de Hage abre as portas e divide a sopa com quem aparecer.",
+      "dias": { "semana": 7 },
+      "lugar": "hage"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "olho-do-sol",
+      "titulo": "O Olho do Sol da Meia-Noite",
+      "capitulos": [
+        {
+          "titulo": "O exame",
+          "objetivo": "O exame de ingresso dos Cavaleiros Mágicos acontece na Capital Real. Vá até a Cidade-Castelo e veja de perto como o reino escolhe seus magos.",
+          "lugar": "capital",
+          "periodo": ["manha", "tarde"],
+          "situacoes": ["obras/black-clover/o-exame"],
+          "concluido": { "flag": { "nome": "olho", "min": 1 } }
+        },
+        {
+          "titulo": "A primeira missão",
+          "objetivo": "Saussy pediu ajuda aos Cavaleiros Mágicos e ninguém foi. Vá até a vila.",
+          "lugar": "saussy",
+          "situacoes": ["obras/black-clover/a-vila-de-saussy"],
+          "concluido": { "flag": { "nome": "olho", "min": 2 } }
+        },
+        {
+          "titulo": "A masmorra",
+          "objetivo": "Uma masmorra surgiu na fronteira, e o Reino Diamante também quer o que tem lá dentro. Entre antes deles.",
+          "lugar": "masmorra",
+          "situacoes": ["obras/black-clover/a-masmorra"],
+          "concluido": { "flag": { "nome": "olho", "min": 3 } }
+        },
+        {
+          "titulo": "A Cidade-Castelo em chamas",
+          "objetivo": "O Olho do Sol da Meia-Noite atacou a Cidade-Castelo. Volte à capital e ajude a segurar as ruas.",
+          "lugar": "capital",
+          "quando": { "flag": { "nome": "honra", "min": 1 } },
+          "situacoes": ["obras/black-clover/cidade-em-chamas"],
+          "concluido": { "flag": { "nome": "olho", "min": 4 } }
+        },
+        {
+          "titulo": "O preço da informação",
+          "objetivo": "Alguém do Olho do Sol da Meia-Noite quer comprar o que o grupo sabe da masmorra. O encontro é nas planícies de Kiten.",
+          "lugar": "fronteira",
+          "quando": { "flag": { "nome": "honra", "max": 0 } },
+          "situacoes": ["obras/black-clover/preco-da-informacao"],
+          "concluido": { "flag": { "nome": "olho", "min": 4 } }
+        },
+        {
+          "titulo": "A Floresta das Bruxas",
+          "objetivo": "O Olho do Sol da Meia-Noite marchou para a Floresta das Bruxas atrás de alguma coisa que a Rainha guarda. Vá até lá.",
+          "lugar": "floresta-das-bruxas",
+          "situacoes": ["obras/black-clover/floresta-das-bruxas"],
+          "concluido": { "flag": { "nome": "olho", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "sombra",
+          "titulo": "Do lado da sombra",
+          "quando": { "flag": { "nome": "honra", "max": -2 } },
+          "texto": "O Olho do Sol da Meia-Noite recua, e o nome de {contractor} fica numa lista dos Cavaleiros Mágicos, a dos que ninguém sabe direito de que lado estão. O ouro veio, as portas da capital se fecharam, e em Kiten sempre há alguém disposto a pagar por um mapa."
+        },
+        {
+          "id": "cavaleiros",
+          "titulo": "Manto sem esquadrão",
+          "quando": { "todas": [{ "flag": { "nome": "honra", "min": 3 } }, { "reputacao": { "faccao": "cavaleiros", "min": 20 } }] },
+          "texto": "Na contagem do Festival das Estrelas seguinte, um capitão lê em voz alta o nome de {contractor}, que não é de esquadrão nenhum, entre os que seguraram a Floresta das Bruxas. Os plebeus de Hage contam a história do jeito deles, e cada vez ela fica maior."
+        },
+        {
+          "id": "estrangeiros",
+          "titulo": "Os de fora",
+          "quando": { "flag": { "nome": "honra", "min": 1 } },
+          "texto": "O reino não sabe bem o que fazer com {contractor}: não tem grimório de trevo, não deve nada a nobre nenhum, e mesmo assim apareceu em todo lugar onde o Olho atacou. Em Saussy, deixam a porta aberta. Na capital, pelo menos, já não pedem documento."
+        }
+      ],
+      "fim": "O Olho do Sol da Meia-Noite some na névoa da floresta, com menos gente do que tinha. O Reino do Trevo segue com seus nobres e seus plebeus, e {contractor} segue com ele, por enquanto."
+    }
+  ]
+}

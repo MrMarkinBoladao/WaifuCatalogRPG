@@ -1,0 +1,44 @@
+{
+  "missoes": [
+    {
+      "id": "estrada-segura",
+      "titulo": "Uma estrada sem mabeasts",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Re:Zero" },
+      "descricao": ["Os comerciantes que sobem a Estrada de Liphas perdem carga e dragões de terra para os mabeasts que descem das florestas. Um cliente da Company quer a rota mais tranquila antes da próxima feira. Vença três lutas."],
+      "objetivos": [
+        { "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }
+      ],
+      "recompensa": "10 + dr*5",
+      "prazoDias": 7
+    },
+    {
+      "id": "cartas-da-selecao",
+      "titulo": "Cartas da Seleção Real",
+      "escopo": "quick",
+      "categoria": "Retrievals",
+      "quando": { "obra": "Re:Zero" },
+      "descricao": ["Alguém na Company acompanha a Seleção Real de Lugnica como quem acompanha corrida de cavalo, e quer informação de primeira mão. Converse com gente do reino e passe por um teste social sem perder a compostura."],
+      "objetivos": [
+        { "tipo": "explorar", "quantidade": 2, "descricao": "Explorar" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "social" }, "descricao": "Passar num teste social" }
+      ],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 8
+    },
+    {
+      "id": "um-reino-sem-rainha",
+      "titulo": "Um reino sem rainha",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Re:Zero", "campanhaEmAberto": true },
+      "descricao": ["Um cliente apostou que gente de fora consegue pesar na Seleção Real de Lugnica sem ser engolida por ela. Faça a história deste mundo andar dois capítulos."],
+      "objetivos": [
+        { "tipo": "capitulo", "quantidade": 2, "descricao": "Concluir capítulos da história deste mundo" }
+      ],
+      "recompensa": "50 + dr*25",
+      "prazoDias": 14
+    }
+  ]
+}

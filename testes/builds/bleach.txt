@@ -1,0 +1,48 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.1.0
+
+## Resumo
+Contractor: Bia
+Mundo inicial: Bleach [Standard]
+DR: 6
+Intensity: 3
+Budget inicial: 205
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 205
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 205
+Subtotal: 0
+
+## Talents
+- Athletic Talent | custo 5 | saldo 200
+- Communication Talent | custo 10 | saldo 190
+- Soul Talent | custo 15 | saldo 175
+Subtotal: 30
+
+## Companions
+- Matsumoto Rangiku | obra Bleach | tier 6 | entrada compra | papel companion | estado no séquito | custo 50 | saldo 125
+- Arisawa Tatsuki | obra Bleach | tier 2 | entrada compra | papel companion | estado no séquito | custo 2 | saldo 123
+Subtotal: 52
+
+## Conferência
+Budget inicial: 205
+Empréstimo: 0
+Ganhos: 0
+Gastos: 82
+Saldo final: 123
+Dívida: não
+
+## Avisos
+- nenhum

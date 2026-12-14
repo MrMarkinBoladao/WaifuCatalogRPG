@@ -1,0 +1,48 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.1.0
+
+## Resumo
+Contractor: Lia
+Mundo inicial: Re:Zero [Canon]
+DR: 6
+Intensity: 3
+Budget inicial: 205
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 205
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 205
+Subtotal: 0
+
+## Talents
+- Covert Talent | custo 10 | saldo 195
+- Soul Talent | custo 15 | saldo 180
+Subtotal: 25
+
+## Companions
+- Mimi Pearlbaton | obra Re:Zero | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 160
+- Frederica Baumann | obra Re:Zero | tier 4 | entrada compra | papel companion | estado no séquito | custo 10 | saldo 150
+- Julius Juukulius | obra Re:Zero | tier 6 | entrada compra | papel companion | estado no séquito | custo 50 | saldo 100
+Subtotal: 80
+
+## Conferência
+Budget inicial: 205
+Empréstimo: 0
+Ganhos: 0
+Gastos: 105
+Saldo final: 100
+Dívida: não
+
+## Avisos
+- nenhum

@@ -1,0 +1,13 @@
+{
+  "_sobre": "Traços e interesses de gente de Chainsaw Man (vocabulário em dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Makima", "obra": "Chainsaw Man", "tracos": ["calculista", "seria"], "interesses": ["comida", "leitura"] },
+    { "nome": "Power", "obra": "Chainsaw Man", "tracos": ["orgulhosa", "competitiva", "alegre"], "interesses": ["comida", "festa"] },
+    { "nome": "Aki Hayakawa", "obra": "Chainsaw Man", "tracos": ["seria", "leal"], "interesses": ["treino", "descanso"] },
+    { "nome": "Himeno", "obra": "Chainsaw Man", "tracos": ["alegre", "leal"], "interesses": ["festa", "comida"] },
+    { "nome": "Higashiyama Kobeni", "obra": "Chainsaw Man", "tracos": ["timida", "gentil"], "interesses": ["comida", "descanso"] },
+    { "nome": "Denji/Chainsaw Man", "obra": "Chainsaw Man", "tracos": ["alegre", "leal"], "interesses": ["comida", "festa"] },
+    { "nome": "Reze", "obra": "Chainsaw Man", "tracos": ["alegre", "calculista"], "interesses": ["natureza", "leitura"] },
+    { "nome": "Kishibe", "obra": "Chainsaw Man", "tracos": ["seria", "calculista"], "interesses": ["treino", "festa"] }
+  ]
+}

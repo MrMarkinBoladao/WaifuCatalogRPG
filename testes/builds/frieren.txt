@@ -1,0 +1,52 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.1.0
+
+## Resumo
+Contractor: Lio
+Mundo inicial: Frieren: Beyond Journey's End [Southern Kingdoms (present day)]
+DR: 6
+Intensity: 3
+Budget inicial: 205
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 205
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 205
+Subtotal: 0
+
+## Talents
+- Exploration Talent | custo 5 | saldo 200
+- Soul Talent | custo 15 | saldo 185
+Subtotal: 20
+
+## Defenses
+- Mind Defense | custo 20 | saldo 165
+Subtotal: 20
+
+## Companions
+- Laufen | obra Frieren: Beyond Journey's End | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 145
+- Edel | obra Frieren: Beyond Journey's End | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 125
+- Wirbel | obra Frieren: Beyond Journey's End | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 105
+Subtotal: 60
+
+## Conferência
+Budget inicial: 205
+Empréstimo: 0
+Ganhos: 0
+Gastos: 100
+Saldo final: 105
+Dívida: não
+
+## Avisos
+- nenhum

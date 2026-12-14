@@ -1,0 +1,48 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.1.0
+
+## Resumo
+Contractor: Bia
+Mundo inicial: One Piece [Four Seas]
+DR: 5
+Intensity: 3
+Budget inicial: 125
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 125
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 125
+Subtotal: 0
+
+## Talents
+- Exploration Talent | custo 5 | saldo 120
+- Communication Talent | custo 10 | saldo 110
+- Engineering Talent | custo 20 | saldo 90
+Subtotal: 35
+
+## Companions
+- Nami | obra One Piece | tier 6 | entrada compra | papel companion | estado no séquito | custo 50 | saldo 40
+- Carrot | obra One Piece | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 20
+Subtotal: 70
+
+## Conferência
+Budget inicial: 125
+Empréstimo: 0
+Ganhos: 0
+Gastos: 105
+Saldo final: 20
+Dívida: não
+
+## Avisos
+- nenhum

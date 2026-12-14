@@ -1,0 +1,849 @@
+{
+  "_sobre": "Overlord (New World, Canon Start): a campanha 'Sombras sobre E-Rantel' (flags novo-mundo e heroismo; ver dados/mundos/overlord.json) e a vida na fronteira do Reino. A flag heroismo soma o jeito do contractor: arriscar-se pelos outros sobe, tirar proveito desce; ela escolhe a rota do quarto capítulo (a noite do cemitério ou o encontro com Clementine) e o final. Cadeia de consequência: Brain Unglaus na estrada (brain-na-estrada → brain-volta). Promessa: a irmã de Ninya (fogueira-das-espadas → tuare-na-capital).",
+  "comum": { "quando": { "obra": "Overlord (Maruyama)", "condicaoDoMundo": "Canon Start" } },
+  "situacoes": [
+    {
+      "id": "fogo-em-carne",
+      "titulo": "Fogo em Carne",
+      "capitulo": true,
+      "lugar": "vila-de-carne",
+      "alvo": { "nome": "Enri Emmot", "obra": "Overlord (LN)" },
+      "texto": [
+        "Cavaleiros de armadura com o brasão do Império entram em Carne a galope, espada em punho, e não perguntam nada antes de matar. Os aldeões correm para todo lado. No meio da fumaça, uma moça de trança puxa a irmã pequena pela mão em direção ao bosque: Enri Emmot e Nemu, com dois cavaleiros atrás.",
+        "Alguma coisa não bate. Cavaleiros do Império não atacam vilas do Reino assim, sem bandeira e sem motivo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar contra os cavaleiros e proteger as irmãs",
+          "resultado": {
+            "texto": ["O grupo se põe entre Enri e as espadas."],
+            "efeitos": [
+              { "flag": { "nome": "heroismo", "somar": 1 } },
+              { "flag": "carne-salva" },
+              { "flag": { "nome": "novo-mundo", "valor": 1 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo lutou contra os cavaleiros que atacaram Carne e protegeu Enri e Nemu.", "pessoa": "alvo", "chave": "carne-salva", "peso": 3, "eco": "Em Carne, os aldeões tiram o chapéu quando o grupo passa. Foram eles que ficaram na frente das espadas." } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "veterano", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["Os cavaleiros caem, e por baixo de um dos elmos o grupo encontra um rosto que não é do Império: um soldado da Teocracia de Slane, disfarçado. Quando a fumaça baixa, um conjurador de máscara estranha e manto escuro aparece na praça com uma guerreira de armadura negra, olha o estrago e se apresenta como Ainz Ooal Gown. Ele parece satisfeito de ver que alguém chegou primeiro."], "efeitos": [{ "xp": 10 }, { "afinidade": 15 }] },
+                  "derrota": { "texto": ["O grupo cai, e um cavaleiro ergue a espada sobre Enri. A espada nunca desce: um conjurador de máscara estranha aparece do nada e o cavaleiro morre de pé, sem um corte. O mascarado se apresenta como Ainz Ooal Gown e manda curar o grupo, como quem conserta uma ferramenta."], "efeitos": [{ "afinidade": 8 }] },
+                  "fuga": { "texto": ["O grupo arrasta as irmãs para a borda da floresta e se esconde atrás de um tronco caído. Lá da vila, os gritos param de repente. Alguém muito mais forte chegou."], "efeitos": [{ "afinidade": 6 }] },
+                  "captura": { "texto": ["O cavaleiro capturado arranca o elmo e implora em nome dos deuses da Teocracia, não do Império. A farsa acabou."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Esconder Enri e Nemu no bosque e despistar os cavaleiros",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr - 2" },
+          "sucesso": {
+            "texto": ["Um galho quebrado para o lado errado, uma capa jogada no riacho, e os cavaleiros seguem a pista falsa. Enri e Nemu ficam encolhidas atrás de uma raiz até um conjurador mascarado limpar a vila. Enri agradece segurando a mão de {contractor} com força demais."],
+            "efeitos": [
+              { "xp": 8 },
+              { "afinidade": 12 },
+              { "flag": { "nome": "heroismo", "somar": 1 } },
+              { "flag": "carne-salva" },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo escondeu Enri e Nemu dos cavaleiros que atacaram Carne.", "pessoa": "alvo", "chave": "carne-salva", "peso": 3, "eco": "Em Carne, os aldeões tiram o chapéu quando o grupo passa. Foram eles que tiraram as irmãs Emmot da frente das espadas." } },
+              { "flag": { "nome": "novo-mundo", "valor": 1 } }
+            ]
+          },
+          "falha": {
+            "texto": ["Um cavaleiro acha o esconderijo, e o grupo tem que tirá-lo de cima das irmãs no braço. Sai com um corte feio, e as duas saem inteiras."],
+            "efeitos": [{ "xp": 5 }, { "dano": 20 }, { "afinidade": 10 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "flag": "carne-salva" }, { "flag": { "nome": "novo-mundo", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Segurar a rua principal sozinho enquanto a vila foge",
+          "quando": { "tem": "talents/martial-talent" },
+          "dica": "Martial Talent: uma rua estreita, um de cada vez.",
+          "teste": { "tipo": "combate", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["A rua é estreita e o Martial Talent faz o resto: um cavaleiro de cada vez, e nenhum passa. Atrás de {contractor}, a vila inteira chega à mata. Os aldeões contam essa história por anos, cada vez com mais cavaleiros."],
+            "efeitos": [{ "xp": 12 }, { "afinidade": 12 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "flag": "carne-salva" }, { "flag": { "nome": "novo-mundo", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["Os cavaleiros são muitos para uma rua só. {contractor} segura o bastante para a vila fugir, e cai sangrando quando um conjurador mascarado chega e termina a luta com uma palavra."],
+            "efeitos": [{ "xp": 7 }, { "dano": 30 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "flag": "carne-salva" }, { "flag": { "nome": "novo-mundo", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Esperar de longe para ver quem vence",
+          "resultado": {
+            "texto": ["O grupo assiste do alto de um morro. Antes que os cavaleiros terminem, um conjurador de máscara estranha surge na vila com uma guerreira de armadura negra e acaba com tudo em minutos, com uma facilidade que dá frio na espinha. Quando o grupo desce, Enri olha para {contractor} e não diz nada."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": -8 }, { "flag": { "nome": "heroismo", "somar": -1 } }, { "flag": { "nome": "novo-mundo", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "os-anjos-da-escritura",
+      "titulo": "Os anjos da Escritura",
+      "capitulo": true,
+      "lugar": "vila-de-carne",
+      "periodo": ["tarde", "noite"],
+      "alvo": { "nome": "Gazef Stronoff", "obra": "Overlord (LN)" },
+      "texto": [
+        "Gazef Stronoff, o capitão-guerreiro do Reino, chega a Carne com um punhado de soldados, caçando os cavaleiros falsos. Ao anoitecer, a vila está cercada: homens de manto da Escritura da Luz Solar, a tropa secreta da Teocracia, e diante deles anjos de asas de chamas, flutuando em silêncio. Foi tudo uma isca, e a presa é Gazef.",
+        { "quando": { "lembra": "carne-salva" }, "texto": "Gazef já ouviu dos aldeões o que o grupo fez de manhã. Ele não pede ajuda: só aperta a mão de {contractor} antes de montar." },
+        "O conjurador mascarado observa tudo da porta de uma casa, como quem assiste a uma peça."
+      ],
+      "escolhas": [
+        {
+          "texto": "Cavalgar ao lado de Gazef contra os anjos",
+          "resultado": {
+            "texto": ["Gazef grita o nome do Reino e avança. O grupo vai junto."],
+            "efeitos": [
+              { "flag": { "nome": "heroismo", "somar": 1 } },
+              { "flag": { "nome": "novo-mundo", "valor": 2 } },
+              { "reputacao": { "faccao": "reino", "valor": 10 } },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo lutou ao lado de Gazef Stronoff contra os anjos da Escritura da Luz Solar.", "pessoa": "alvo", "chave": "ao-lado-de-gazef", "peso": 3, "eco": "Na capital, um soldado do Reino conta que o capitão-guerreiro fala do grupo como fala dos seus melhores homens." } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Anjo de chamas invocado", "tier": "dr - 1", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["Os anjos se desfazem em faíscas. Gazef, de pé por pura teimosia, olha para o grupo com um sorriso torto. A Escritura recua para o escuro, e o mascarado sai da porta, devagar, como quem decide que agora é a vez dele."], "efeitos": [{ "xp": 14 }, { "afinidade": 15 }] },
+                  "derrota": { "texto": ["O grupo cai com Gazef, os dois cobertos de queimaduras. Quando acordam, estão numa casa de Carne, e quem tratou deles foi o mascarado. Lá fora, da Escritura da Luz Solar não sobrou ninguém para contar."], "efeitos": [{ "afinidade": 8 }] },
+                  "fuga": { "texto": ["O grupo puxa Gazef para trás das casas, contra a vontade dele. Do campo, vem uma luz que não é de anjo, e depois silêncio."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Romper o cerco pelo bosque e trazer os aldeões para dentro",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["O grupo acha o buraco no cerco onde ninguém olhava e traz os aldeões que estavam nos campos para dentro da vila antes que os anjos fechem o anel. Gazef cai lutando e é salvo por um conjurador que troca de lugar com ele no último instante. Ninguém de Carne morre naquela noite."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "reputacao": { "faccao": "reino", "valor": 6 } }, { "afinidade": 8 }, { "flag": { "nome": "novo-mundo", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["O cerco se fecha antes do que o grupo esperava, e é preciso abrir caminho no braço até a vila. Dentro das casas, aldeões e grupo esperam a noite acabar, ouvindo uma luta que não parece de gente."],
+            "efeitos": [{ "xp": 5 }, { "dano": 20 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "flag": { "nome": "novo-mundo", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Carregar os soldados feridos de Gazef para fora do fogo",
+          "quando": { "tem": "talents/athletic-talent" },
+          "dica": "Athletic Talent: dois homens no ombro e ainda dá para correr.",
+          "resultado": {
+            "texto": ["Enquanto os anjos derrubam a tropa do Reino, {contractor} entra e sai do campo de batalha várias vezes, com um soldado no ombro a cada volta. Seis homens que deviam ter morrido acordam em Carne no dia seguinte. Gazef, quando sabe, faz uma reverência inteira."],
+            "efeitos": [
+              { "xp": 12 },
+              { "afinidade": 15 },
+              { "flag": { "nome": "heroismo", "somar": 1 } },
+              { "reputacao": { "faccao": "reino", "valor": 12 } },
+              { "lembrar": { "tipo": "resgate", "texto": "{contractor} tirou seis soldados de Gazef Stronoff do meio dos anjos da Escritura.", "pessoa": "alvo", "chave": "ao-lado-de-gazef", "peso": 3, "eco": "Na capital, um soldado do Reino conta que o capitão-guerreiro fala do grupo como fala dos seus melhores homens." } },
+              { "flag": { "nome": "novo-mundo", "valor": 2 } }
+            ]
+          }
+        },
+        {
+          "texto": "Negociar com a Escritura a entrega do capitão em troca de passagem",
+          "resultado": {
+            "texto": ["O comandante da Escritura escuta, aceita e deixa o grupo passar pelo cerco com um saquinho de ouro, como se paga um guia. De longe, o grupo vê Gazef lutar sozinho. Depois vê uma luz de outro mundo, e a Escritura desaparecer. Ninguém de lá vai cobrar a dívida. Gazef, talvez."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr" }, { "afinidade": -15 }, { "flag": { "nome": "heroismo", "somar": -2 } }, { "flag": "vendeu-gazef" }, { "reputacao": { "faccao": "reino", "valor": -10 } }, { "flag": { "nome": "novo-mundo", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aventureiros-de-e-rantel",
+      "titulo": "Aventureiros de E-Rantel",
+      "capitulo": true,
+      "lugar": "e-rantel",
+      "periodo": ["manha", "tarde"],
+      "alvo": { "nome": "Nfirea Bareare", "obra": "Overlord (LN)" },
+      "texto": [
+        "Na guilda de E-Rantel, um rapaz de franja comprida demais pede escolta até Carne para colher ervas na borda de Tob. Nfirea Bareare, neto da melhor herborista da cidade e dono de um talento raro: ele consegue usar qualquer item mágico, até os que ninguém mais consegue.",
+        "Uma equipe de placa de prata, as Espadas das Trevas, já aceitou ir. Da mesa ao lado, Ninya, quem conjura as magias da equipe, acena para o grupo de {contractor}.",
+        { "quando": { "flag": "vendeu-gazef" }, "texto": "Na porta da guilda, um soldado do Reino olha o grupo de cima a baixo e cospe no chão. Notícia corre." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar a escolta junto com as Espadas das Trevas",
+          "resultado": {
+            "texto": ["A estrada até Carne é longa e boa: piadas de Lukrut, histórias de Peter, a voz grave de Dyne cuidando das ervas e Ninya explicando magia de tier para quem quiser ouvir. Nfirea conta, corado, que vai a Carne por causa de uma moça chamada Enri."],
+            "efeitos": [
+              { "xp": 6 },
+              { "afinidade": 10 },
+              { "flag": { "nome": "heroismo", "somar": 1 } },
+              { "reputacao": { "faccao": "guilda", "valor": 6 } },
+              { "lembrar": { "tipo": "conversa", "texto": "O grupo fez a escolta de Nfirea Bareare até Carne junto com as Espadas das Trevas.", "pessoa": { "nome": "Ninya", "obra": "Overlord (LN)" }, "chave": "espadas-das-trevas", "peso": 2, "eco": "Na guilda de E-Rantel, alguém das Espadas das Trevas sempre guarda uma cadeira para o grupo." } },
+              { "flag": { "nome": "novo-mundo", "valor": 3 } }
+            ]
+          }
+        },
+        {
+          "texto": "Notar quem anda atrás de Nfirea pela cidade",
+          "quando": { "tem": "talents/covert-talent" },
+          "dica": "Covert Talent: você sabe quando alguém está seguindo outra pessoa.",
+          "resultado": {
+            "texto": ["Uma mulher de capa, de cabelo curto e sorriso fácil, aparece três vezes no mesmo dia nos lugares por onde Nfirea passa. O Covert Talent reconhece o jeito: ela não está passeando. O grupo aceita a escolta de olho aberto, e conta para Nfirea e para as Espadas das Trevas."],
+            "efeitos": [
+              { "xp": 8 },
+              { "afinidade": 10 },
+              { "flag": { "nome": "heroismo", "somar": 1 } },
+              { "flag": "viu-a-mulher-de-capa" },
+              { "reputacao": { "faccao": "guilda", "valor": 8 } },
+              { "lembrar": { "tipo": "conversa", "texto": "O grupo escoltou Nfirea Bareare e avisou as Espadas das Trevas da mulher que o seguia.", "pessoa": { "nome": "Ninya", "obra": "Overlord (LN)" }, "chave": "espadas-das-trevas", "peso": 2, "eco": "Na guilda de E-Rantel, alguém das Espadas das Trevas sempre guarda uma cadeira para o grupo." } },
+              { "flag": { "nome": "novo-mundo", "valor": 3 } }
+            ]
+          }
+        },
+        {
+          "texto": "Cobrar o dobro, porque a floresta é perigosa",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/2", "abordagem": "troca" },
+          "sucesso": {
+            "texto": ["Nfirea paga, nervoso, e a viagem até Carne corre sem problemas. As Espadas das Trevas acham o grupo caro, mas competente."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr" }, { "reputacao": { "faccao": "guilda", "valor": 2 } }, { "flag": { "nome": "novo-mundo", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["Nfirea recusa, educado. As Espadas das Trevas fecham com ele e o grupo vai junto pelo preço normal, com cara de quem tentou."],
+            "efeitos": [{ "xp": 2 }, { "flag": { "nome": "novo-mundo", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Vender à mulher de capa a informação sobre onde Nfirea vai estar",
+          "resultado": {
+            "texto": ["Uma mulher de cabelo curto e sorriso fácil paga em ouro para saber o caminho e os horários de Nfirea. Faz perguntas demais sobre o talento do rapaz. Quando ela vai embora, cantarolando, o grupo percebe que a capa dela tem placas de aventureiro costuradas por dentro, como troféus."],
+            "efeitos": [{ "xp": 2 }, { "creditos": "dr * 2" }, { "flag": { "nome": "heroismo", "somar": -2 } }, { "flag": "vendeu-nfirea" }, { "flag": { "nome": "novo-mundo", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-noite-do-cemiterio",
+      "titulo": "A noite do cemitério",
+      "capitulo": true,
+      "lugar": "cemiterio-de-e-rantel",
+      "periodo": "noite",
+      "alvo": { "nome": "Khajiit Dale Badantel", "obra": "Overlord (LN)" },
+      "texto": [
+        "Nfirea foi levado da loja da avó, e no mesmo dia os mortos do cemitério de E-Rantel começam a sair da terra: centenas, milhares, batendo no muro interno. No centro do cemitério, num mausoléu, um homem careca de manto vermelho conduz um ritual: Khajiit Dale Badantel, do Zurrernorn, usando o talento de Nfirea para fazer da cidade inteira um ninho de mortos.",
+        { "quando": { "flag": "viu-a-mulher-de-capa" }, "texto": "Ao lado dele, girando uma adaga, a mulher de capa que seguia Nfirea. Ela se chama Clementine, e ri quando reconhece o grupo." },
+        { "quando": { "lembra": "espadas-das-trevas" }, "texto": "As Espadas das Trevas seguram a porta do muro ao lado do grupo. Ninya respira fundo e diz que não vão recuar desta vez." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Abrir caminho até o mausoléu e enfrentar Khajiit",
+          "resultado": {
+            "texto": ["Khajiit ergue uma pérola negra, e os mortos do caminho se viram todos para o grupo."],
+            "efeitos": [
+              { "flag": { "nome": "heroismo", "somar": 1 } },
+              { "flag": { "nome": "novo-mundo", "valor": 4 } },
+              { "reputacao": { "faccao": "guilda", "valor": 8 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "espectro", "quantidade": 2 }],
+                  "vitoria": { "texto": ["Khajiit cai, e a pérola rola até a mão de {contractor}, fria. Os mortos param de andar. Nfirea está vivo, de olhos vazios, mas vivo. Lá dentro, contam depois, o aventureiro de armadura negra cuidou da mulher da adaga."], "efeitos": [{ "xp": 16 }, { "reputacao": { "faccao": "zurrernorn", "valor": -15 } }, { "flag": "nfirea-salvo" }] },
+                  "derrota": { "texto": ["O grupo cai entre os túmulos. Quando acorda, a noite acabou: o aventureiro de armadura negra e sua parceira de cabelo preto entraram no mausoléu e saíram com Nfirea nos braços. A cidade comemora o herói de armadura. O grupo ajudou a segurar o muro, e é isso."], "efeitos": [{ "reputacao": { "faccao": "guilda", "valor": 2 } }] },
+                  "fuga": { "texto": ["O grupo recua para o muro e segura os mortos lá. Do mausoléu, vem uma luz verde, depois silêncio. Alguém mais forte foi buscar Nfirea."] },
+                  "captura": { "texto": ["Khajiit tenta morrer, e o contrato não deixa. Ele passa a noite xingando a pérola, o grupo e o deus da morte, nessa ordem. Os mortos param de andar."], "efeitos": [{ "flag": "nfirea-salvo" }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Segurar o portão do muro interno com a guarda até o amanhecer",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["A noite inteira no portão, ombro a ombro com a guarda de E-Rantel. Nenhum morto passa. De manhã, o aventureiro de armadura negra sai do cemitério com Nfirea no colo, e a cidade inteira sabe quem segurou o muro."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "reputacao": { "faccao": "guilda", "valor": 10 } }, { "flag": { "nome": "novo-mundo", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["Os mortos passam pelo portão duas vezes, e duas vezes o grupo os empurra de volta, cada vez mais machucado. De manhã, a guarda conta os seus, e o grupo está entre os de pé, por pouco."],
+            "efeitos": [{ "xp": 8 }, { "dano": 30 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "reputacao": { "faccao": "guilda", "valor": 6 } }, { "flag": { "nome": "novo-mundo", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Cortar o fio do ritual que prende Nfirea",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Um Talent de cura: o ritual usa a alma de Nfirea como ponte.",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O ritual é uma ponte, e Nfirea é o pilar dela. {contractor} acha o fio que o prende e corta. A ponte desaba, os mortos caem onde estão, e Khajiit grita de raiva no mausoléu antes de fugir pelos túneis."],
+            "efeitos": [{ "xp": 14 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "flag": "nfirea-salvo" }, { "reputacao": { "faccao": "guilda", "valor": 10 } }, { "reputacao": { "faccao": "zurrernorn", "valor": -10 } }, { "flag": { "nome": "novo-mundo", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O fio queima a mão de {contractor} e não solta. Mas o ritual vacila o bastante para a guarda ganhar a noite, e alguém mais forte desce ao mausoléu."],
+            "efeitos": [{ "xp": 7 }, { "dano": 25 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "reputacao": { "faccao": "guilda", "valor": 6 } }, { "flag": { "nome": "novo-mundo", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-preco-de-nfirea",
+      "titulo": "O preço de Nfirea",
+      "capitulo": true,
+      "lugar": "estrada-do-reino",
+      "alvo": { "nome": "Clementine", "obra": "Overlord (LN)" },
+      "texto": [
+        "Numa curva da estrada, sentada numa pedra e balançando as pernas, a mulher de capa espera o grupo. Clementine, ex-membro da Escritura Negra da Teocracia, hoje do Zurrernorn. Atrás dela, amarrado e de olhos vendados, está Nfirea.",
+        { "quando": { "flag": "vendeu-nfirea" }, "texto": "Ela agradece pela informação, de verdade. Diz que gente que vende os outros tão fácil merece uma segunda proposta." },
+        { "fala": "alvo", "texto": "Preciso de mãos para levar o garoto até o cemitério sem chamar a guarda. Pago bem. Ou então eu mato vocês, também serve." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar Clementine ali mesmo",
+          "resultado": {
+            "texto": ["Clementine sorri de verdade pela primeira vez e saca as adagas."],
+            "efeitos": [
+              { "flag": { "nome": "novo-mundo", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "letal": true,
+                  "vitoria": { "texto": ["Clementine recua, sangrando e furiosa, e some na mata sem Nfirea. O rapaz, desamarrado, não para de agradecer. Talvez o grupo ainda tenha conserto."], "efeitos": [{ "xp": 14 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "flag": "nfirea-salvo" }, { "reputacao": { "faccao": "zurrernorn", "valor": -10 } }] },
+                  "derrota": { "texto": ["As adagas de Clementine são rápidas demais. O grupo acorda na beira da estrada, vivo porque ela achou mais divertido assim. Nfirea sumiu com ela. Naquela noite, E-Rantel quase cai, e quem a salva é um aventureiro de armadura negra."] },
+                  "fuga": { "texto": ["O grupo foge pela estrada, e Clementine nem se dá ao trabalho de perseguir. Leva Nfirea para o cemitério, assobiando."] },
+                  "captura": { "texto": ["O contrato fecha sobre Clementine no meio de uma risada. Ela olha para {contractor} com interesse genuíno, e isso assusta mais do que a faca. Nfirea está livre."], "efeitos": [{ "flag": "nfirea-salvo" }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Aceitar o serviço e entregar Nfirea no cemitério",
+          "resultado": {
+            "texto": ["O grupo leva o rapaz pela porta dos fundos do cemitério, como combinado, e recebe o pagamento na mão. Naquela noite, os mortos de E-Rantel se levantam. A cidade sobrevive por causa de um aventureiro de armadura negra, e nunca descobre quem carregou Nfirea até lá."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr * 3" }, { "flag": { "nome": "heroismo", "somar": -2 } }, { "reputacao": { "faccao": "zurrernorn", "valor": 10 } }, { "flag": { "nome": "novo-mundo", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Fingir que aceita e avisar a guilda no caminho",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Um bilhete deixado num posto da guarda, na passagem, e a guilda chega ao cemitério antes do ritual começar. Clementine percebe tarde demais e foge, cuspindo o nome de {contractor}. Nfirea volta para a avó naquela mesma noite."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "flag": "nfirea-salvo" }, { "reputacao": { "faccao": "guilda", "valor": 8 } }, { "reputacao": { "faccao": "zurrernorn", "valor": -10 } }, { "flag": { "nome": "novo-mundo", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["Clementine vê o bilhete antes de ele sair da mão de {contractor}. Ela ri, corta o braço de quem o escreveu e some com Nfirea. A guilda chega tarde, mas chega, e a cidade aguenta a noite."],
+            "efeitos": [{ "xp": 6 }, { "dano": 25 }, { "reputacao": { "faccao": "guilda", "valor": 4 } }, { "flag": { "nome": "novo-mundo", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-verdadeira-vampira",
+      "titulo": "A verdadeira vampira",
+      "capitulo": true,
+      "lugar": "floresta-de-tob",
+      "alvo": { "nome": "Shalltear Bloodfallen", "obra": "Overlord (LN)" },
+      "texto": [
+        "Na borda de Tob, o que sobrou de um acampamento de mercenários: lanças quebradas, sangue seco e nenhum corpo inteiro. No meio da clareira, parada, uma menina pálida de vestido escuro e cabelo prateado, de olhos vermelhos sem foco. Shalltear Bloodfallen não se mexe, não respira e não olha para ninguém. Parece esperar uma ordem que não vem.",
+        "Quem tem juízo sente: ela é de outro nível. De outro mundo.",
+        { "quando": { "flag": "nfirea-salvo" }, "texto": "Pela trilha, chegam reforços da guilda, chamados pelo nome que o grupo ganhou na noite do cemitério." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Atacar a vampira antes que ela desperte",
+          "resultado": {
+            "texto": ["O primeiro golpe acorda Shalltear, e ela sorri."],
+            "efeitos": [
+              { "flag": { "nome": "novo-mundo", "valor": 5 } },
+              { "reputacao": { "faccao": "guilda", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["Por um instante, Shalltear cambaleia, ferida de verdade, e olha para o grupo com surpresa. Depois some num redemoinho de sombra. Dias depois, a guilda anuncia que o aventureiro de armadura negra destruiu a vampira sozinho. O grupo sabe o que viu, e guarda para si."], "efeitos": [{ "xp": 20 }, { "flag": { "nome": "heroismo", "somar": 1 } }] },
+                  "derrota": { "texto": ["Shalltear derruba o grupo sem esforço e para, de novo vazia, com a mão erguida para o golpe final. O golpe não vem. Na beira da clareira está o aventureiro de armadura negra, e ela não tira os olhos dele. O grupo é arrastado para longe por quem veio da guilda."] },
+                  "fuga": { "texto": ["O grupo corre e ela não persegue. Volta a ficar parada no meio da clareira, esperando a ordem que não vem."] },
+                  "captura": { "texto": ["O contrato tenta se fechar sobre Shalltear e algo mais antigo e mais forte já está preso nela. Por um momento, o feitiço de outra pessoa se parte, e os olhos dela ficam lúcidos de pavor. Ela some num redemoinho de sombra, livre, e o que a controlava some com ela."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Recuar em silêncio e levar o aviso à guilda",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["O grupo sai da clareira sem que ela vire a cabeça. Na guilda, o relatório vai direto para a mesa do mestre, que manda chamar a equipe de adamantite da cidade: um aventureiro de armadura negra e sua parceira. Ninguém mais morre na floresta."],
+            "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "guilda", "valor": 10 } }, { "flag": { "nome": "novo-mundo", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Um galho estala. Shalltear vira o rosto, e o grupo sente a morte passar perto. Ela não se mexe. O grupo chega a E-Rantel tremendo, com o aviso e com a certeza de que foi poupado por acaso."],
+            "efeitos": [{ "xp": 6 }, { "dano": 15 }, { "reputacao": { "faccao": "guilda", "valor": 6 } }, { "flag": { "nome": "novo-mundo", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Olhar nos olhos dela e ver o que a prende",
+          "quando": { "tem": "defenses/mind-defense" },
+          "dica": "Mind Defense: você reconhece uma mente presa, e não se deixa prender junto.",
+          "resultado": {
+            "texto": ["Os olhos de Shalltear puxam a mente de quem olha, e a Mind Defense segura {contractor} do lado de fora. Dali, dá para ver: ela não está esperando, está presa. Alguém pôs uma coleira na mente dela, e a coleira não é deste mundo. O relatório de {contractor} chega à guilda e, dias depois, a quem precisava saber. O aventureiro de armadura negra agradece, seco, como quem anota uma dívida."],
+            "efeitos": [{ "xp": 16 }, { "flag": { "nome": "heroismo", "somar": 1 } }, { "reputacao": { "faccao": "guilda", "valor": 10 } }, { "lembrar": { "tipo": "conversa", "texto": "{contractor} viu que a vampira da floresta estava sob controle de outra pessoa.", "chave": "coleira-da-vampira", "eco": "Na guilda, dizem que o aventureiro de armadura negra perguntou pelo nome do grupo." } }, { "flag": { "nome": "novo-mundo", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "quadro-da-guilda",
+      "titulo": "Segunda de contratos",
+      "categoria": "evento",
+      "lugar": "e-rantel",
+      "periodo": "manha",
+      "quando": { "evento": "dia-de-contratos" },
+      "intervalo": 5,
+      "companion": {},
+      "texto": [
+        "O quadro da guilda amanhece cheio de papel novo, e os aventureiros se acotovelam na frente dele. A atendente grita para fazerem fila, e ninguém faz. Uma escolta de mercadores, uma caçada a ogros na borda de Tob, um pedido estranho de um nobre para recuperar um anel no cemitério.",
+        { "quando": { "flag": { "nome": "novo-mundo", "min": 5 } }, "texto": "Desde a vampira da floresta, a guilda olha para o grupo de outro jeito. A atendente separa um papel antes que os outros cheguem." },
+        "{companion} já leu o quadro inteiro por cima das cabeças, e aponta um papel com cara de quem decidiu por todo mundo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pegar o contrato que {companion} escolheu",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["A escolha de {companion} é boa: um mercador que paga bem, uma estrada tranquila e uma tarde de folga no fim. {companion} faz questão de lembrar quem escolheu."],
+            "efeitos": [{ "xp": 5 }, { "creditos": "dr" }, { "reputacao": { "faccao": "guilda", "valor": 3 } }, { "relacao": { "quem": "companion", "confianca": 2, "respeito": 2 } }]
+          },
+          "falha": {
+            "texto": ["O contrato é bom, mas um grupo de placa de ferro chega ao balcão primeiro. {companion} passa o resto da manhã emburrado com a injustiça do mundo."],
+            "efeitos": [{ "xp": 1 }, { "relacao": { "quem": "companion", "confianca": 1 } }]
+          }
+        },
+        {
+          "texto": "Pegar a caçada aos ogros",
+          "resultado": {
+            "texto": ["O grupo pega o papel da caçada. Na borda de Tob, os ogros esperam."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "fera-grande", "quantidade": "1-2" }], "vitoria": { "texto": ["Duas orelhas de ogro no balcão e a recompensa contada na hora."], "efeitos": [{ "xp": 6 }, { "creditos": "dr" }, { "reputacao": { "faccao": "guilda", "valor": 4 } }] }, "derrota": { "texto": ["O grupo volta à guilda carregado e sem orelha nenhuma. A atendente finge que não viu."] }, "fuga": { "texto": ["O grupo volta da floresta sem os ogros e com uma história que ninguém pede para ouvir."] } } }]
+          }
+        },
+        { "texto": "Deixar o quadro para os outros hoje", "resultado": { "texto": ["O grupo toma o café da manhã vendo os outros brigarem pelo quadro. Também é um bom programa."], "efeitos": [{ "curar": 10 }] } }
+      ]
+    },
+    {
+      "id": "fogueira-das-espadas",
+      "titulo": "Em volta da fogueira",
+      "categoria": "conversa",
+      "lugar": "estrada-do-reino",
+      "periodo": "noite",
+      "intervalo": 6,
+      "alvo": { "nome": "Ninya", "obra": "Overlord (LN)" },
+      "texto": [
+        "Um acampamento na beira da estrada, e as Espadas das Trevas chamam o grupo para dividir a fogueira. Lukrut conta vantagem, Peter manda ele calar a boca, Dyne mexe o ensopado. Ninya, quem conjura as magias da equipe, olha o fogo em silêncio.",
+        { "quando": { "lembra": "espadas-das-trevas" }, "texto": "Desde a escolta de Nfirea, as Espadas tratam o grupo como uma quinta parte da equipe." },
+        { "quando": { "promessa": "irma-de-ninya" }, "texto": "Ninya pergunta, baixinho, se o grupo já passou pela capital." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Perguntar a Ninya o que pesa tanto",
+          "quando": { "nao": { "promessa": "irma-de-ninya" } },
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["Ninya conta, com a voz firme de quem ensaiou: uma irmã mais velha, levada por um nobre quando ainda eram crianças, como quem leva um cavalo. Ninya entrou para a guilda para ficar forte o bastante e ir buscá-la. Ninguém na fogueira faz piada. O grupo promete procurar por ela na capital."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 15 }, { "promessa": { "chave": "irma-de-ninya", "texto": "Procurar na capital a irmã de Ninya, levada por um nobre anos atrás", "prazo": 12, "pessoa": "alvo" } }]
+          },
+          "falha": {
+            "texto": ["Ninya agradece a pergunta e diz que não é nada. Mas, quando a fogueira baixa, fala de uma irmã que ficou para trás, e o grupo promete procurar."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 8 }, { "promessa": { "chave": "irma-de-ninya", "texto": "Procurar na capital a irmã de Ninya, levada por um nobre anos atrás", "prazo": 12, "pessoa": "alvo" } }]
+          }
+        },
+        {
+          "texto": "Trocar histórias de aventura até a lenha acabar",
+          "resultado": {
+            "texto": ["Lukrut inventa metade, o grupo inventa a outra metade, e Dyne finge acreditar em tudo. É a melhor noite em semanas."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 6 }, { "curar": 15 }]
+          }
+        },
+        {
+          "texto": "Ficar de vigia para os outros dormirem",
+          "resultado": {
+            "texto": ["Nada aparece na estrada, e de manhã as Espadas acordam descansadas. Peter deixa a melhor parte do pão para o grupo."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 4 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tuare-na-capital",
+      "titulo": "Uma criada que não sai de casa",
+      "categoria": "investigacao",
+      "lugar": "capital-real",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 6,
+      "alvo": { "nome": "Tuareninya Veyron", "obra": "Overlord (LN)" },
+      "texto": [
+        "Numa casa alugada de bairro nobre da capital, um mordomo idoso de barba branca e costas retas abre a porta e mede o grupo de alto a baixo. Atrás dele, uma moça magra de olhos assustados recolhe a louça. Chama-se Tuare. Foi tirada, quase morta, de um bordel dos Oito Dedos, e o mordomo a protege desde então.",
+        { "quando": { "promessa": "irma-de-ninya" }, "texto": "O nome inteiro dela é Tuareninya Veyron. Tem os mesmos olhos de Ninya." },
+        { "quando": { "nao": { "promessa": "irma-de-ninya" } }, "texto": "O mordomo deixa claro que a moça não recebe visitas, e que ele não precisa de ajuda com nada." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Contar a Tuare que Ninya está em E-Rantel procurando por ela",
+          "quando": { "promessa": "irma-de-ninya" },
+          "dica": "Você prometeu a Ninya, na fogueira da estrada.",
+          "resultado": {
+            "texto": ["Tuare deixa cair a louça. O mordomo não reclama dos cacos. Ela pede para o grupo repetir o nome duas vezes, e escreve uma carta com a mão tremendo, para Ninya, na guilda de E-Rantel. O mordomo garante, com uma reverência perfeita, que a carta vai chegar."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 15 }, { "cumprirPromessa": "irma-de-ninya" }, { "afinidade": { "valor": 15, "nome": "Ninya", "obra": "Overlord (LN)" } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo achou Tuare, a irmã de Ninya, na capital e levou a notícia a quem a procurava.", "chave": "irmas-reunidas", "eco": "Na guilda de E-Rantel, Ninya mostra a todo mundo uma carta com letra tremida, e diz o nome do grupo junto." } }]
+          }
+        },
+        {
+          "texto": "Investigar quem a machucou e onde os Oito Dedos guardam as outras",
+          "teste": { "tipo": "mental", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Duas tardes de perguntas certas nos lugares errados, e o grupo tem o endereço de outra casa dos Oito Dedos e o nome do nobre que a protege. O mordomo recebe a informação sem expressão nenhuma, e naquela noite a casa pega fogo."],
+            "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "reino", "valor": 5 } }, { "afinidade": 8 }]
+          },
+          "falha": {
+            "texto": ["As perguntas chegam aos ouvidos errados, e dois capangas dos Oito Dedos seguem o grupo por três ruas. Não fazem nada. Desta vez."],
+            "efeitos": [{ "xp": 3 }]
+          }
+        },
+        { "texto": "Pedir desculpas pelo incômodo e ir embora", "resultado": { "texto": ["O mordomo fecha a porta com educação impecável."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "brain-na-estrada",
+      "titulo": "Um espadachim quebrado",
+      "categoria": "encontro",
+      "lugar": "estrada-do-reino",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 8,
+      "alvo": { "nome": "Brain Unglaus", "obra": "Overlord (LN)" },
+      "texto": [
+        "Sentado na beira da estrada, um homem de cabelo azulado e katana na cintura treme como se estivesse com febre. As roupas estão rasgadas, as mãos sujas de terra. Brain Unglaus, o espadachim que um dia empatou com Gazef Stronoff, não consegue nem segurar a garrafa de água.",
+        { "fala": "alvo", "texto": "Eu passei a vida achando que estava perto do topo. Aí eu vi o topo. Era uma menina de vestido." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Sentar ao lado dele e ouvir",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["Brain fala por uma hora: do esconderijo dos mercenários, da menina de vestido que quebrou a espada dele com a unha, dos anos de treino que viraram nada. O grupo não diz que vai ficar tudo bem. Diz que ele ainda está vivo, e que isso é um começo. Brain se levanta, sem tremer, e pega a estrada da capital."],
+            "efeitos": [
+              { "xp": 6 },
+              { "afinidade": 15 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo ouviu Brain Unglaus na beira da estrada, quando ele não conseguia nem segurar a espada.", "pessoa": "alvo", "chave": "brain-na-estrada", "eco": "Num posto da estrada, o dono comenta que um espadachim de cabelo azul passou perguntando pelo grupo." } },
+              { "consequencia": { "situacao": "brain-volta", "dias": { "min": 3, "max": 5 }, "validade": 8, "motivo": "Brain Unglaus foi para a capital procurar Gazef Stronoff." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Brain não quer ouvir nada. Mas aceita o pão e a água, e quando o grupo vai embora ele já está de pé, olhando para a estrada da capital."],
+            "efeitos": [
+              { "xp": 3 },
+              { "afinidade": 8 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo dividiu pão e água com Brain Unglaus na beira da estrada.", "pessoa": "alvo", "chave": "brain-na-estrada" } },
+              { "consequencia": { "situacao": "brain-volta", "dias": { "min": 3, "max": 5 }, "validade": 8, "motivo": "Brain Unglaus foi para a capital procurar Gazef Stronoff." } }
+            ]
+          }
+        },
+        {
+          "texto": "Desafiar Brain para um duelo de treino, para ele lembrar quem é",
+          "resultado": {
+            "texto": ["Brain olha para a espada como se fosse uma cobra. Depois desembainha, devagar."],
+            "efeitos": [
+              { "consequencia": { "situacao": "brain-volta", "dias": { "min": 3, "max": 5 }, "validade": 8, "motivo": "Brain Unglaus foi para a capital procurar Gazef Stronoff." } },
+              { "combate": { "inimigos": ["alvo"], "letal": false, "vitoria": { "texto": ["Brain perde, e ri pela primeira vez em dias. Diz que perder para gente de carne e osso é quase um alívio."], "efeitos": [{ "xp": 8 }, { "afinidade": 12 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo duelou com Brain Unglaus na beira da estrada e o fez segurar a espada de novo.", "pessoa": "alvo", "chave": "brain-na-estrada" } }] }, "derrota": { "texto": ["Brain vence, e olha para a própria mão como quem não acredita. Agradece o duelo e vai embora mais reto do que chegou."], "efeitos": [{ "afinidade": 10 }] }, "fuga": { "texto": ["O grupo baixa a arma antes do fim. Brain entende, e guarda a dele."] }, "captura": { "texto": ["Brain não resiste ao contrato. Diz que, se o mundo tem monstros assim, melhor estar ao lado de alguém."] } } }
+            ]
+          }
+        },
+        { "texto": "Seguir caminho", "resultado": { "texto": ["Brain não percebe o grupo passar."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "brain-volta",
+      "titulo": "O espadachim de pé",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["capital-real", "e-rantel"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "Alguém chama o grupo pelo nome no meio da rua. {alvo}, de roupa limpa e katana nova na cintura, atravessa a multidão com um meio sorriso. Está morando na casa de Gazef Stronoff e treina com ele todo dia antes do sol nascer.",
+        { "quando": { "lembra": "brain-na-estrada" }, "texto": "Ele diz que não esqueceu a beira da estrada, e que veio pagar a dívida do único jeito que sabe." },
+        { "quando": { "memoriaDoAlvo": { "ajudas": 1 } }, "texto": "Brain admite, olhando para o chão, que se o grupo não tivesse parado naquele dia ele teria ficado sentado ali até morrer." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar uma manhã de treino com ele",
+          "resultado": {
+            "texto": ["Brain ensina o grupo a ver a espada do outro antes de ela sair da bainha. No fim, conta que a menina de vestido ainda aparece nos sonhos dele, mas agora ele acorda e vai treinar."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 10 }, { "reputacao": { "faccao": "reino", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Perguntar o que ele viu no esconderijo dos mercenários",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["Brain conta sem tremer: a menina de vestido tinha olhos vermelhos e servas pálidas, e mencionou um 'Senhor' a quem servia. Não era bicho de Tob. Era coisa de outro lugar, organizada, com nome e hierarquia. O grupo guarda cada palavra."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 8 }, { "flag": "sabe-da-vampira" }]
+          },
+          "falha": {
+            "texto": ["Brain começa a contar e para no meio. Pede desculpas e muda de assunto, e o grupo deixa."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 5 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pocao-vermelha",
+      "titulo": "A poção vermelha",
+      "categoria": "build",
+      "lugar": "e-rantel",
+      "periodo": "manha",
+      "intervalo": 5,
+      "alvo": { "nome": "Nfirea Bareare", "obra": "Overlord (LN)" },
+      "texto": [
+        "Na loja de poções dos Bareare, o ar é verde de vapor. Nfirea mostra ao grupo, com cuidado de quem segura um ovo, um frasco de poção vermelha como sangue. Toda poção deste mundo é azul. Esta não envelhece, não perde força, e ninguém em E-Rantel sabe fazer igual.",
+        { "quando": { "lembra": "carne-salva" }, "texto": "Nfirea conta que Enri falou do grupo. Diz isso duas vezes, e fica vermelho como a poção." },
+        { "quando": { "flag": "nfirea-salvo" }, "texto": "Desde a noite do cemitério, Nfirea trata o grupo como família. A avó dele também, do jeito dela: cobrando metade." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar a montar o alambique para tentar copiar a poção",
+          "quando": { "tem": "talents/engineering-talent" },
+          "dica": "Engineering Talent: um alambique é uma máquina como outra qualquer.",
+          "resultado": {
+            "texto": ["{contractor} redesenha o alambique da loja: menos calor, mais tempo, uma serpentina de vidro no lugar do cobre. O resultado não é vermelho, mas é roxo, e roxo nunca ninguém tinha conseguido. Nfirea quase chora, e dá ao grupo as três primeiras doses."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 15 }, { "curar": 40 }, { "lembrar": { "tipo": "ajuda", "texto": "{contractor} ajudou Nfirea Bareare a chegar mais perto da poção vermelha.", "pessoa": "alvo", "chave": "alambique-de-nfirea" } }]
+          }
+        },
+        {
+          "texto": "Comprar poções azuis comuns",
+          "resultado": {
+            "texto": ["Nfirea vende pelo preço de custo, por amizade, e embala com palha."],
+            "efeitos": [{ "creditos": "-2" }, { "curar": 30 }]
+          }
+        },
+        {
+          "texto": "Perguntar de onde veio a poção vermelha",
+          "resultado": {
+            "texto": ["Nfirea baixa a voz: veio de Carne, das mãos de um conjurador mascarado que salvou a vila. Ele e a avó acham que é obra de alguém do tempo dos deuses. O grupo pensa nas colinas novas perto da vila, e não diz nada."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 5 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "carne-depois-do-fogo",
+      "titulo": "Ervas de Enri",
+      "categoria": "calmaria",
+      "lugar": "vila-de-carne",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 5,
+      "alvo": { "nome": "Enri Emmot", "obra": "Overlord (LN)" },
+      "companion": { "ferida": true },
+      "texto": [
+        "Carne reconstrói a cerca com troncos mais grossos que antes. Uma pequena tropa de goblins, invocados por uma corneta que o conjurador mascarado deu a Enri, carrega madeira e obedece a ela como a uma general. Enri vê {companion} mancando e larga tudo.",
+        { "quando": { "lembra": "carne-salva" }, "texto": "Ela não aceita discussão: quem salvou a vila é tratado na casa dela, com as melhores ervas, e janta lá." },
+        { "quando": { "nao": { "lembra": "carne-salva" } }, "texto": "Ela não conhece o grupo direito, mas ferido é ferido, e em Carne ninguém fica sem cuidado." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar Enri cuidar de {companion}",
+          "resultado": {
+            "texto": ["Um emplastro de ervas de Tob, uma faixa limpa e um caldo quente. {companion} protesta que já está bem, e Enri ignora com a firmeza de quem cria uma irmã sozinha."],
+            "efeitos": [{ "curar": 50 }, { "afinidade": 8 }, { "relacao": { "quem": "companion", "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Ajudar a erguer a cerca enquanto {companion} descansa",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 2" },
+          "sucesso": {
+            "texto": ["Uma tarde de troncos e cordas ao lado dos goblins, que acabam aceitando o grupo como mão de obra decente. Enri cuida de {companion} e manda um pão a mais para todos."],
+            "efeitos": [{ "xp": 4 }, { "curar": 40 }, { "afinidade": 10 }]
+          },
+          "falha": {
+            "texto": ["Um tronco escapa e cai no pé de quem não devia. Agora são dois feridos na casa de Enri, e ela suspira com paciência infinita."],
+            "efeitos": [{ "xp": 1 }, { "dano": 5 }, { "curar": 30 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nevoa-de-katze",
+      "titulo": "Os mortos de Katze",
+      "categoria": "exploracao",
+      "lugar": "planicies-de-katze",
+      "quando": { "evento": "nevoa-de-katze" },
+      "intervalo": 5,
+      "texto": [
+        "A névoa de Katze engrossa até o grupo mal ver as próprias mãos. Do chão, ossos se juntam e se levantam, sem pressa, de todos os lados. Em algum lugar ali dentro, há ruínas de uma fortaleza antiga com coisa de valor, e é por isso que gente viva ainda vem aqui.",
+        { "quando": { "fato": { "tipo": "resgate" } }, "texto": "O grupo já tirou gente de situação pior. A névoa não assusta tanto." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Achar o caminho das ruínas pela névoa",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Uma parede caída, um arco de pedra, uma escada para o porão: o grupo acha as ruínas e um baú de moedas antigas que os mortos não se interessam em guardar."],
+            "efeitos": [{ "xp": 8 }, { "creditos": "dr * 2" }]
+          },
+          "falha": {
+            "texto": ["A névoa engana, e o grupo anda em círculo até tropeçar numa cova aberta. Os esqueletos chegam antes do caminho de volta."],
+            "efeitos": [{ "xp": 3 }, { "combate": { "inimigos": [{ "inimigo": "espectro", "quantidade": "2-4" }], "vitoria": { "texto": ["Os ossos se desfazem de novo, e a névoa clareia o bastante para o grupo sair."], "efeitos": [{ "xp": 5 }] }, "fuga": { "texto": ["O grupo corre até ver o sol de novo, e só para lá."] } } }]
+          }
+        },
+        {
+          "texto": "Usar a névoa a favor e seguir os mortos até a toca deles",
+          "quando": { "tem": "talents/exploration-talent" },
+          "dica": "Exploration Talent: até os mortos andam por caminhos.",
+          "resultado": {
+            "texto": ["Os esqueletos não andam a esmo: voltam sempre para o mesmo ponto. O Exploration Talent lê o padrão, e o grupo encontra uma câmara que nenhum mapa do Reino marca, com armas antigas e uma placa de aventureiro de mithril, de alguém que não teve a mesma sorte."],
+            "efeitos": [{ "xp": 10 }, { "creditos": "dr * 2" }, { "reputacao": { "faccao": "guilda", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Esperar a névoa baixar fora das planícies",
+          "resultado": { "texto": ["Dois dias de acampamento na borda. Quando a névoa baixa, o lugar parece de novo só uma planície triste."], "efeitos": [{ "curar": 20 }] }
+        }
+      ]
+    },
+    {
+      "id": "mortos-no-muro",
+      "titulo": "Barulho atrás do muro",
+      "categoria": "conflito",
+      "lugar": "cemiterio-de-e-rantel",
+      "periodo": "noite",
+      "intervalo": 5,
+      "texto": [
+        "Arranhões do outro lado do muro do cemitério. Um coveiro chega correndo: três covas abertas de dentro para fora, e o guarda da ronda não voltou.",
+        { "quando": { "flag": { "nome": "novo-mundo", "min": 4 } }, "texto": "Desde a noite do Zurrernorn, a cidade tem medo do cemitério. O coveiro olha para o grupo como quem olha para a guarda inteira." },
+        { "quando": { "fato": { "tipo": "resgate" } }, "texto": "O coveiro ouviu falar do grupo, e não pede duas vezes." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar e pôr os mortos para dormir de novo",
+          "resultado": {
+            "texto": ["Entre as lápides, os mortos esperam."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "espectro", "quantidade": "2-3" }], "vitoria": { "texto": ["Os mortos voltam para a terra, e o guarda da ronda aparece escondido em cima de um mausoléu, vivo e envergonhado."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "guilda", "valor": 3 } }] }, "derrota": { "texto": ["O grupo sai pelo portão carregado pela guarda, que chegou com tochas e reforço. Os mortos voltam a dormir até de manhã."] }, "fuga": { "texto": ["O grupo bate o portão e segura a trava até a guarda chegar."] } } }]
+          }
+        },
+        {
+          "texto": "Procurar quem abriu as covas",
+          "teste": { "tipo": "mental", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Cera vermelha, um círculo de sal mal apagado e pegadas de sandália: um discípulo do Zurrernorn que sobrou, tentando sozinho o que o mestre não conseguiu. O grupo acha o rapaz escondido no ossuário e o entrega à guarda, tremendo."],
+            "efeitos": [{ "xp": 7 }, { "reputacao": { "faccao": "zurrernorn", "valor": -6 } }, { "reputacao": { "faccao": "reino", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["As pistas não levam a lugar nenhum, e o barulho para sozinho antes do amanhecer. Isso não tranquiliza ninguém."],
+            "efeitos": [{ "xp": 2 }]
+          }
+        },
+        {
+          "texto": "Chamar a guarda e deixar com eles",
+          "resultado": { "texto": ["A guarda chega com tochas e reclama do horário. Resolve, mas reclama."], "efeitos": [{ "xp": 1 }] }
+        }
+      ]
+    },
+    {
+      "id": "rosas-azuis",
+      "titulo": "As Rosas Azuis",
+      "categoria": "faccao",
+      "lugar": ["capital-real", "e-rantel"],
+      "periodo": ["tarde", "noite"],
+      "intervalo": 6,
+      "alvo": { "banco": { "grupo": "rosas-azuis" } },
+      "texto": [
+        "Na taverna dos aventureiros, uma mesa inteira se cala quando o grupo entra. É a Rosa Azul, uma das duas equipes de adamantite do Reino, e {alvo} vem até o grupo direto, sem rodeio.",
+        "Os Oito Dedos estão plantando uma droga nos campos do Reino, e os nobres que deviam proibir estão no bolso deles. A Rosa Azul precisa de gente de fora, que ninguém na capital conhece, para entrar num armazém.",
+        { "quando": { "lembra": "ao-lado-de-gazef" }, "texto": "{alvo} sabe o que o grupo fez em Carne ao lado do capitão-guerreiro. É por isso que a proposta está sendo feita." },
+        { "quando": { "flag": "vendeu-gazef" }, "texto": "{alvo} também sabe o que o grupo fez com Gazef em Carne, e não esconde: a proposta é porque o grupo não tem fama nenhuma a perder." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar no armazém dos Oito Dedos",
+          "resultado": {
+            "texto": ["À meia-noite, pela porta dos fundos. Os capangas estão acordados."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "capanga", "quantidade": "2-3" }, { "inimigo": "assassino", "quantidade": 1 }], "vitoria": { "texto": ["O armazém pega fogo com a colheita inteira dentro. {alvo} paga o combinado e ainda deixa um convite para beber com a equipe."], "efeitos": [{ "xp": 10 }, { "creditos": "dr" }, { "afinidade": 12 }, { "reputacao": { "faccao": "reino", "valor": 6 } }, { "reputacao": { "faccao": "guilda", "valor": 4 } }] }, "derrota": { "texto": ["O grupo é jogado na rua, mas a distração bastou: a Rosa Azul entrou pela frente e queimou tudo. {alvo} paga metade e diz que já viu estreia pior."], "efeitos": [{ "creditos": "dr / 2" }, { "afinidade": 6 }] }, "fuga": { "texto": ["O grupo sai pelo telhado com os capangas atrás. Do outro lado da rua, o armazém começa a pegar fogo do mesmo jeito."] } } }]
+          }
+        },
+        {
+          "texto": "Levantar os nomes dos nobres que protegem o armazém",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Uma semana de bares, portas dos fundos e cocheiros falantes, e o grupo entrega à Rosa Azul uma lista de nomes que ela não conseguiria sozinha. {alvo} lê, pálida, e diz que a princesa Renner vai querer ver isto."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 15 }, { "reputacao": { "faccao": "reino", "valor": 8 } }]
+          },
+          "falha": {
+            "texto": ["Os cocheiros falam, mas falam também para os Oito Dedos. O grupo descobre pouco e é seguido de volta até a estalagem. {alvo} agradece mesmo assim, e manda trocar de estalagem."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Recusar: isso é política do Reino, não do grupo",
+          "resultado": { "texto": ["{alvo} acena, sem mágoa, e volta para a mesa. Pela cara da equipe, ninguém esperava outra coisa de gente de fora."], "efeitos": [] }
+        }
+      ]
+    },
+    {
+      "id": "colinas-novas",
+      "titulo": "Uma colina que não estava ali",
+      "categoria": "exploracao",
+      "lugar": ["vila-de-carne", "floresta-de-tob"],
+      "periodo": ["manha", "tarde"],
+      "intervalo": 6,
+      "texto": [
+        "Um caçador de Carne comenta, coçando a cabeça: entre a vila e a floresta tem umas colinas que ele jura que não estavam ali no inverno passado. A grama é nova demais, e os bichos não pastam por perto.",
+        { "quando": { "flag": "sabe-da-vampira" }, "texto": "O grupo lembra do que Brain contou sobre a menina de vestido e o 'Senhor' a quem ela servia." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir até as colinas e olhar de perto",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Por baixo da grama, pedra branca. Atrás de um morro, um mausoléu grande demais para uma vila de fronteira, e uma escada descendo para o escuro. O grupo sai dali sem descer. Não é preciso ser sábio para entender que aquele lugar está habitado."],
+            "efeitos": [{ "xp": 8 }, { "descobrir": "tumba-de-nazarick" }]
+          },
+          "falha": {
+            "texto": ["As colinas parecem colinas. Mas o grupo volta com a nuca arrepiada e a certeza de ter sido olhado o tempo todo."],
+            "efeitos": [{ "xp": 3 }]
+          }
+        },
+        {
+          "texto": "Ler o terreno e achar a entrada escondida",
+          "quando": { "tem": "talents/exploration-talent" },
+          "dica": "Exploration Talent: terra mexida não engana.",
+          "resultado": {
+            "texto": ["A grama foi plantada, não nasceu, e a terra de baixo tem marca de algo enorme enterrado de propósito. O Exploration Talent leva o grupo direto até um mausoléu de pedra branca escondido entre os morros. A escada desce. Ninguém do grupo tem pressa de descer junto."],
+            "efeitos": [{ "xp": 10 }, { "descobrir": "tumba-de-nazarick" }]
+          }
+        },
+        {
+          "texto": "Deixar as colinas em paz",
+          "resultado": { "texto": ["Tem coisas no mundo que não precisam do grupo. O caçador concorda, aliviado."], "efeitos": [] }
+        }
+      ]
+    },
+    {
+      "id": "a-empregada-da-tumba",
+      "titulo": "Visitas não esperadas",
+      "categoria": "encontro",
+      "raro": true,
+      "unica": true,
+      "lugar": "tumba-de-nazarick",
+      "periodo": "noite",
+      "alvo": { "nome": "Yuri Alpha", "obra": "Overlord (LN)" },
+      "texto": [
+        "Na porta do mausoléu, à noite, uma mulher alta de uniforme de empregada, óculos e luvas de ferro espera com as mãos cruzadas, como se o grupo tivesse hora marcada. Yuri Alpha, das Plêiades, cumprimenta com uma reverência impecável.",
+        { "fala": "alvo", "texto": "O senhor desta casa não recebe visitas sem convite. Mas eu posso, com muito gosto, acompanhá-los até a saída." },
+        { "quando": { "lembra": "coleira-da-vampira" }, "texto": "Ela olha para {contractor} um segundo a mais. Diz que certas pessoas aqui dentro sabem quem descobriu a coleira na floresta, e que isso foi anotado com gratidão." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Agradecer e aceitar a escolta até a saída",
+          "resultado": {
+            "texto": ["Yuri acompanha o grupo até a estrada, conversando com educação sobre o tempo e a colheita de Carne. Na despedida, dá um conselho: não voltar sem convite. Parece sincero, e parece um favor."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 15 }]
+          }
+        },
+        {
+          "texto": "Perguntar, com cuidado, quem é o senhor da casa",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/2", "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["Yuri pensa, ajeita os óculos e responde que é o ser mais gentil e mais terrível que existe, e que a vila de Carne está sob a proteção dele. Depois pede, com firmeza, que o grupo não pergunte mais nada."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 10 }]
+          },
+          "falha": {
+            "texto": ["Yuri sorri e não responde. Do escuro da escada, outros olhos acendem. O grupo vai embora antes que a educação dela acabe."],
+            "efeitos": [{ "xp": 3 }]
+          }
+        }
+      ]
+    }
+  ]
+}

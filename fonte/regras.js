@@ -1,11 +1,11 @@
 // Constantes e contas das regras do jogo. Explicação de cada número em docs/design.md.
 
-export const VERSAO_JOGO = '0.42.0';
+export const VERSAO_JOGO = '0.50.0';
 export const FORMATO_PARTIDA = 'wcrpg-partida/1';
 
 export const MAX_ATIVOS = 4; // membros que lutam, com o contractor
 export const TIER_CONTRACTOR_PADRAO = 2;
-export const VERSAO_DO_FORMATO = 8; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas; 4: morte; 5: bindings; 6: salário; 7: relações; 8: stronghold
+export const VERSAO_DO_FORMATO = 9; // 2: lugares, períodos, flags e campanhas por mundo; 3: contrato e entregas; 4: morte; 5: bindings; 6: salário; 7: relações; 8: stronghold; 9: memória e diretor
 
 // O dia tem três períodos. Explorar, seguir a história e ir a outro lugar gastam um período;
 // depois da noite, vem um dia novo.

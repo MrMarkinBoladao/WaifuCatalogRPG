@@ -1,0 +1,13 @@
+{
+  "_sobre": "Traços e interesses de quem Pokémon (Kanto) define com clareza (só traços e interesses de dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Leader Misty/Kasumi", "obra": "Pokemon", "tracos": ["orgulhosa", "competitiva", "leal"], "interesses": ["natureza", "treino"] },
+    { "nome": "Rocko/Brock", "obra": "Pokemon", "tracos": ["gentil", "leal"], "interesses": ["comida", "natureza"] },
+    { "nome": "Professor Samuel Oak", "obra": "Pokemon", "tracos": ["gentil", "seria"], "interesses": ["leitura", "natureza"] },
+    { "nome": "Giovanni", "obra": "Pokemon", "tracos": ["calculista", "orgulhosa"], "interesses": ["treino", "compras"] },
+    { "nome": "Officer Jenny", "obra": "Pokemon", "tracos": ["seria", "leal"], "interesses": ["treino"] },
+    { "nome": "Nurse Joy (Any)", "obra": "Pokemon", "tracos": ["gentil", "alegre"], "interesses": ["descanso", "natureza"] },
+    { "nome": "James", "obra": "Pokemon", "tracos": ["alegre", "orgulhosa"], "interesses": ["compras", "festa"] },
+    { "nome": "Bill", "obra": "Pokemon", "tracos": ["alegre", "calculista"], "interesses": ["tecnologia", "leitura"] }
+  ]
+}

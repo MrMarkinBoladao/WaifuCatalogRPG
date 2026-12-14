@@ -1,0 +1,41 @@
+{
+  "_sobre": "Missões da Company em Danmachi (condição Canon Era nas duas últimas). Formato em docs/situacoes.md#missões.",
+  "missoes": [
+    {
+      "id": "pedras-para-a-guilda",
+      "titulo": "Pedras para a Guilda",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Danmachi" },
+      "descricao": ["A Company quer pedras mágicas de Orario para estudar, e paga por cada lote que passar pelo balcão da Guilda. Desça à Masmorra de {mundo} e vença três lutas."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "10 + dr*5",
+      "prazoDias": 8
+    },
+    {
+      "id": "o-assassinato-de-rivira",
+      "titulo": "O assassinato de Rivira",
+      "escopo": "quick",
+      "categoria": "Contractor Requests",
+      "quando": { "obra": "Danmachi", "condicaoDoMundo": "Canon Era" },
+      "descricao": ["Um contractor que perdeu um contato em Rivira quer saber quem o matou. Vá ao 18º andar, olhe a cena do crime e passe num teste de raciocínio."],
+      "objetivos": [
+        { "tipo": "situacao", "quantidade": 1, "filtro": { "id": "obras/danmachi/sangue-em-rivira" }, "descricao": "Investigar o assassinato em Rivira" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "mental" }, "descricao": "Passar num teste mental" }
+      ],
+      "recompensa": "12 + dr*6",
+      "prazoDias": 12
+    },
+    {
+      "id": "os-monstros-que-falam",
+      "titulo": "Os monstros que falam",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Danmachi", "condicaoDoMundo": "Canon Era", "campanhaEmAberto": true },
+      "descricao": ["Há boatos de monstros que falam nos andares médios, e a Company quer alguém perto quando a história estourar. Avance dois capítulos da história."],
+      "objetivos": [{ "tipo": "capitulo", "quantidade": 2, "descricao": "Fechar capítulos da história" }],
+      "recompensa": "40 + dr*20",
+      "prazoDias": 20
+    }
+  ]
+}

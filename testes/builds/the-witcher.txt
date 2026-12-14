@@ -1,0 +1,54 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.1.0
+
+## Resumo
+Contractor: Vesna
+Mundo inicial: The Witcher [Games continuity]
+DR: 7
+Intensity: 3
+Budget inicial: 330
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 330
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 330
+Subtotal: 0
+
+## Talents
+- Exploration Talent | custo 5 | saldo 325
+- Communication Talent | custo 10 | saldo 315
+- Soul Talent | custo 15 | saldo 300
+Subtotal: 30
+
+## Defenses
+- Mind Defense | custo 20 | saldo 280
+Subtotal: 20
+
+## Companions
+- Triss Merigold | obra The Witcher | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 260
+- Keira Metz | obra The Witcher | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 240
+- Lambert | obra The Witcher | tier 4 | entrada compra | papel companion | estado no séquito | custo 10 | saldo 230
+- Yennefer of Vengerberg | obra The Witcher | tier 6 | entrada compra | papel companion | estado no séquito | custo 50 | saldo 180
+Subtotal: 100
+
+## Conferência
+Budget inicial: 330
+Empréstimo: 0
+Ganhos: 0
+Gastos: 150
+Saldo final: 180
+Dívida: não
+
+## Avisos
+- nenhum

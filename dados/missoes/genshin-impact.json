@@ -1,0 +1,42 @@
+{
+  "_sobre": "Missões da Company em Genshin Impact (condição Mondstadt): só são oferecidas em Mondstadt e arredores.",
+  "missoes": [
+    {
+      "id": "estradas-de-mondstadt",
+      "titulo": "Estradas livres em Mondstadt",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Genshin Impact", "condicaoDoMundo": "Mondstadt" },
+      "descricao": ["Com o dragão no céu, os Cavaleiros de Favonius não dão conta das estradas, e hilichurls e caçadores de tesouros aproveitam. A Company paga por cada acampamento desfeito. Vença três lutas."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 8
+    },
+    {
+      "id": "ruinas-esquecidas",
+      "titulo": "Ruínas esquecidas",
+      "escopo": "quick",
+      "categoria": "Retrievals",
+      "quando": { "obra": "Genshin Impact", "condicaoDoMundo": "Mondstadt" },
+      "descricao": ["Um contractor colecionador quer saber o que há nas ruínas da velha Mondstadt antes que os Fatui cheguem lá. Passe em testes de exploração e de magia."],
+      "objetivos": [
+        { "tipo": "teste", "quantidade": 2, "filtro": { "tipo": "exploracao" }, "descricao": "Passar em testes de exploração" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "mistico" }, "descricao": "Passar num teste místico" }
+      ],
+      "recompensa": "10 + dr*5",
+      "prazoDias": 10
+    },
+    {
+      "id": "ceu-limpo",
+      "titulo": "Céu limpo sobre Mondstadt",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Genshin Impact", "condicaoDoMundo": "Mondstadt", "campanhaEmAberto": true, "flag": { "nome": "tempestade", "min": 2 } },
+      "descricao": ["A Company quer saber como termina a história do dragão da tempestade, e paga bem para alguém estar lá. Chegue até o covil da tempestade."],
+      "objetivos": [{ "tipo": "flag", "flag": "tempestade", "quantidade": 5, "descricao": "Chegar ao fim da tempestade" }],
+      "recompensa": "40 + dr*25",
+      "prazoDias": 25,
+      "unica": true
+    }
+  ]
+}

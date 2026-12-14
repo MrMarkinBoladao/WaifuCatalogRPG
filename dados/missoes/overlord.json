@@ -1,0 +1,44 @@
+{
+  "missoes": [
+    {
+      "id": "placa-de-prata",
+      "titulo": "Placa de prata",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Overlord (Maruyama)", "condicaoDoMundo": "Canon Start" },
+      "descricao": ["A guilda de E-Rantel paga por cabeça de monstro na fronteira, e um cliente da Company quer ver gente de fora subir de placa. Vença três lutas."],
+      "objetivos": [
+        { "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }
+      ],
+      "recompensa": "10 + dr*5",
+      "prazoDias": 7
+    },
+    {
+      "id": "ervas-de-tob",
+      "titulo": "Ervas da borda de Tob",
+      "escopo": "quick",
+      "categoria": "Retrievals",
+      "quando": { "obra": "Overlord (Maruyama)", "condicaoDoMundo": "Canon Start" },
+      "descricao": ["Um alquimista da Company quer amostras das ervas que só crescem na borda da Grande Floresta de Tob, e um relato honesto de como é andar por ali. Explore três vezes e passe por um teste de exploração."],
+      "objetivos": [
+        { "tipo": "explorar", "quantidade": 3, "descricao": "Explorar" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "exploracao" }, "descricao": "Passar num teste de exploração" }
+      ],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 8
+    },
+    {
+      "id": "sombras-sobre-e-rantel",
+      "titulo": "Sombras sobre E-Rantel",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Overlord (Maruyama)", "condicaoDoMundo": "Canon Start", "campanhaEmAberto": true },
+      "descricao": ["Alguém na Company apostou que gente de fora consegue deixar sua marca na fronteira do Reino antes que coisas maiores tomem conta dela. Faça a história deste mundo andar dois capítulos."],
+      "objetivos": [
+        { "tipo": "capitulo", "quantidade": 2, "descricao": "Concluir capítulos da história deste mundo" }
+      ],
+      "recompensa": "50 + dr*25",
+      "prazoDias": 14
+    }
+  ]
+}

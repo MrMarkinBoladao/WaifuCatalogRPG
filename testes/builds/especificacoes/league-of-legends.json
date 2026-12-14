@@ -1,0 +1,3 @@
+{ "arq": "league-of-legends", "contractor": "Lio", "mundo": "League of Legends", "condicao": "", "dr": 6, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/engineering-talent", "talents/communication-talent"],
+  "comps": [["Seraphine", "League of Legends", 5], ["Zeri", "League of Legends", 5]], "formato": "curta" }

@@ -1,0 +1,24 @@
+Contractor: Rin
+Starting World: Fullmetal Alchemist [DR 3]
+Starting budget 50
+
+Intensity [3]
+50%/50% -1
+Hardcore +3
+
+Origin
+Drop-In free [50]
+
+Bindings
+Seal of Approval free [50]
+
+Talents
+Communication Talent -10 [40]
+Algorithm Talent -20 [20]
+
+Companions
+Riza Hawkeye(T3)[buy] from Fullmetal Alchemist -5 [15]
+Izumi Curtis(T4)[buy] from Fullmetal Alchemist -10 [5]
+Rebecca Catalina(T2)[buy] from Fullmetal Alchemist -2 [3]
+
+Final balance 3

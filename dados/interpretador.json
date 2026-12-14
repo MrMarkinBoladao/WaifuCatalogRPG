@@ -1,0 +1,713 @@
+{
+  "_sobre": "Léxico do interpretador de ações em texto livre (fonte/interpretador.js, docs/interpretador.md). Tudo é comparado depois de normalizar: minúsculas, sem acento, sem pontuação, contrações expandidas (pra → para, pro → para o). Uma entrada com espaço é uma expressão (casa a sequência inteira); uma entrada terminada em * é um radical (casa qualquer palavra que começa assim); ^n no fim dá peso n (padrão 1; expressões valem um pouco mais). Palavras de 6 letras ou mais aceitam um erro de digitação.",
+  "contracoes": {
+    "pra": "para",
+    "pro": "para o",
+    "pros": "para os",
+    "pras": "para as",
+    "prum": "para um",
+    "pruma": "para uma",
+    "pa": "para",
+    "vc": "voce",
+    "vcs": "voces",
+    "ce": "voce",
+    "q": "que",
+    "pq": "porque",
+    "tb": "tambem",
+    "tbm": "tambem",
+    "n": "nao",
+    "naum": "nao",
+    "nn": "nao",
+    "eh": "e",
+    "ta": "esta",
+    "to": "estou",
+    "tamo": "estamos",
+    "dps": "depois",
+    "agr": "agora",
+    "hj": "hoje",
+    "amanha": "amanha",
+    "mt": "muito",
+    "mto": "muito",
+    "cmg": "comigo",
+    "ctg": "contigo",
+    "dum": "de um",
+    "duma": "de uma",
+    "vamo": "vamos",
+    "bora": "vamos",
+    "simbora": "vamos embora",
+    "msm": "mesmo",
+    "oq": "o que",
+    "qq": "qualquer"
+  },
+  "vazias": ["a", "o", "as", "os", "um", "uma", "uns", "umas", "de", "do", "da", "dos", "das", "em", "no", "na", "nos", "nas", "num", "numa", "ao", "aos", "para", "por", "pelo", "pela", "pelos", "pelas", "com", "sem", "e", "ou", "que", "se", "me", "te", "lhe", "eu", "voce", "ele", "ela", "eles", "elas", "nos", "gente", "vou", "vamos", "vai", "va", "quero", "queria", "quer", "quiser", "tentar", "tento", "tenta", "tente", "tentamos", "ir", "agora", "logo", "entao", "depois", "aqui", "ali", "la", "isso", "isto", "aquilo", "esse", "essa", "este", "esta", "estou", "meu", "minha", "meus", "minhas", "seu", "sua", "dela", "dele", "nao", "sim", "bem", "muito", "pouco", "mais", "menos", "ja", "so", "tambem", "porque", "como", "onde", "quando", "ate", "sobre", "pode", "posso", "podemos", "favor", "dar", "fazer", "faz", "faca", "ser", "ter", "tem", "ai", "algo", "alguma", "algum", "coisa"],
+  "intencoes": {
+    "explorar": {
+      "acao": "explorar",
+      "palavras": ["explorar", "explor*", "dar uma volta", "dar um role", "dar uma olhada por ai", "andar por ai", "sair por ai", "olhar em volta", "olhar ao redor", "ver o que tem", "ver o que acontece", "ver o movimento", "procurar aventura", "procurar confusao", "procurar algo para fazer", "passear", "passei*", "vasculhar", "vasculh*", "patrulhar", "patrulh*", "rondar", "perambular", "zanzar", "bater perna", "conhecer o lugar", "andar pela regiao", "caçar aventura", "ver o que rola"]
+    },
+    "ir": {
+      "acao": "ir",
+      "palavras": ["ir^0.6", "vou para", "vamos para", "vai para", "va para", "ir para", "indo para", "vou ao", "vamos ao", "vai ao", "ir ao", "vou a", "vamos a", "ir ate", "vou ate", "vamos ate", "seguir para", "viajar", "viaj*", "partir para", "voltar para", "volta para", "voltar ao", "andar ate", "caminhar ate", "chegar em", "rumo a", "levar o grupo para", "leva a gente para", "me leva para", "mudar para", "sair daqui para", "dar um pulo em", "dar um pulo no", "dar um pulo na", "passar no^0.8", "passar na^0.8"]
+    },
+    "descansar": {
+      "acao": "descansar",
+      "palavras": ["descansar", "descans*", "dormir", "durm*", "dorme", "cochilar", "cochil*", "repousar", "repous*", "tirar um cochilo", "passar a noite", "recuperar as forcas", "recuperar o folego", "acampar", "acamp*", "ir para a cama", "fazer uma pausa", "pausa^0.6", "relaxar", "relax*", "esperar^0.7", "aguardar^0.7", "dar um tempo^0.8", "recarregar as energias"]
+    },
+    "treinar": {
+      "acao": "treinar",
+      "palavras": ["treinar", "trein*", "praticar", "pratic*", "exercitar", "exercit*", "exercicio*", "malhar", "malh*", "sparring", "aprimorar as habilidades", "melhorar as habilidades", "ficar mais forte", "subir de nivel", "upar", "grindar"]
+    },
+    "seguirHistoria": {
+      "acao": "seguirHistoria",
+      "palavras": ["seguir a historia", "continuar a historia", "seguir historia", "continuar historia", "avancar a historia", "avancar na historia", "proximo capitulo", "capitulo^0.8", "historia principal", "missao principal", "campanha^0.7", "trama^0.7", "enredo^0.7", "historia^0.5", "seguir o roteiro", "o que vem agora na historia"]
+    },
+    "conversar": {
+      "acao": "conversar",
+      "palavras": ["conversar", "convers*^0.8", "falar com", "fala com", "falar^0.6", "bater papo", "bater um papo", "trocar ideia", "trocar uma ideia", "papear", "papo^0.7", "puxar assunto", "perguntar para", "perguntar a", "pergunt*^0.6", "contar para", "passar um tempo com", "dar atencao para", "dar atencao a", "chamar para conversar", "desabafar", "desabaf*", "ouvir o que tem a dizer"]
+    },
+    "ajuda": {
+      "acao": "ajuda",
+      "palavras": ["ajuda^0.8", "me ajuda", "socorro^0.6", "o que posso fazer", "o que eu faco", "o que da para fazer", "como joga", "como se joga", "como funciona", "comandos", "help", "nao sei o que fazer", "exemplos"]
+    },
+    "resumo": {
+      "acao": "resumo",
+      "palavras": ["resumo", "resum*", "status", "como estou", "como estamos", "como esta o grupo", "situacao atual", "panorama", "ficha", "quanto tenho", "meus creditos", "creditos^0.7", "quantos creditos", "como vai a partida"]
+    },
+    "abrir-diario": {
+      "acao": "abrir",
+      "tela": "diario",
+      "palavras": ["diario", "diarios", "registro^0.7", "historico", "o que aconteceu", "anotacoes", "log", "cronica"]
+    },
+    "abrir-mapa": {
+      "acao": "abrir",
+      "tela": "mapa",
+      "palavras": ["mapa", "mapas", "onde estou", "onde estamos", "para onde posso ir", "lugares^0.7", "rotas"]
+    },
+    "abrir-sequito": {
+      "acao": "abrir",
+      "tela": "sequito",
+      "palavras": ["sequito", "sequitos", "grupo^0.5", "equipe^0.6", "time^0.5", "party", "companions", "companion", "companheiras", "companheiros", "minhas waifus", "waifus", "quem esta comigo"]
+    },
+    "abrir-missoes": {
+      "acao": "abrir",
+      "tela": "missoes",
+      "palavras": ["missoes", "missao", "quests", "quest", "tarefas^0.7", "contratos da company", "trabalhos da company", "pedidos da company", "quadro de missoes"]
+    },
+    "abrir-inventario": {
+      "acao": "abrir",
+      "tela": "inventario",
+      "palavras": ["inventario", "mochila", "bolsa^0.7", "itens", "item^0.7", "equipamento", "equipamentos", "o que eu tenho", "minhas coisas", "loja da company"]
+    },
+    "abrir-enciclopedia": {
+      "acao": "abrir",
+      "tela": "enciclopedia",
+      "palavras": ["enciclopedia", "wiki", "bestiario", "glossario", "catalogo^0.7", "quem e quem", "verbete"]
+    },
+    "abrir-configuracoes": {
+      "acao": "abrir",
+      "tela": "configuracoes",
+      "palavras": ["configuracoes", "configuracao", "config", "ajustes", "preferencias", "opcoes do jogo", "tamanho da letra", "tema escuro", "salvar o jogo", "gravar a partida"]
+    }
+  },
+  "verbosDeAbrir": ["abrir", "abre", "abra", "mostrar", "mostra", "mostre", "me mostra", "ver^0.6", "veja", "vejo^0.6", "exibir", "exibe", "checar", "checa", "conferir", "confere", "consultar", "consulta", "olhar^0.6", "olha^0.6", "da uma olhada", "dar uma olhada", "quero ver", "deixa eu ver", "ir para a tela", "tela de", "tela do", "tela da"],
+  "pedidos": ["pede para", "pedir para", "peca para", "pedindo para", "pede a", "pede ao", "manda", "mandar", "mande", "deixa", "deixar", "deixe", "fala para", "diz para", "falar para", "dizer para", "quero que", "que a", "que o", "a vez de"],
+  "assunto": ["sobre", "a respeito de", "a respeito da", "a respeito do", "acerca de", "acerca da", "acerca do", "falando de", "falar de", "falar da", "falar do", "do assunto"],
+  "testes": {
+    "fisico": ["carregar", "carreg*", "levantar", "levant*", "empurrar", "empurr*", "puxar", "pux*", "escalar", "escal*", "subir^0.7", "pular", "pul*^0.8", "saltar", "salt*^0.8", "correr^0.7", "corrid*", "nadar", "nad*^0.8", "mergulhar", "mergulh*", "derrubar a porta", "arrombar no ombro", "forca bruta", "na forca", "trabalho pesado", "peso", "resistencia^0.7", "aguentar^0.6", "perseguir", "persegu*", "segurar^0.7", "atravessar o rio", "cavar", "cav*^0.6"],
+    "combate": ["lutar", "lut*^0.8", "brigar", "brig*", "bater em", "bater no", "bater na", "golpear", "golpe*", "socar", "soco", "chutar", "chute", "duelar", "duelo", "duel*", "enfrentar", "enfrent*", "cacar", "cac*^0.6", "abater", "espada^0.7", "arma^0.6", "atacar", "atac*", "desafiar para uma luta", "partir para cima", "cair em cima", "para cima deles", "queda de braco", "porrada", "pancadaria", "treino de luta"],
+    "mistico": ["magia", "magica", "magico", "magi*^0.8", "feitico", "feitic*", "encantamento", "encant*^0.7", "conjurar", "conjur*", "ritual", "ritu*", "rezar", "rez*^0.7", "orar", "oracao", "prece", "bencao", "abencoar", "sentir a energia", "energia^0.7", "espirito*", "espiritual", "invocar", "invoc*", "mana", "chakra", "ki^0.8", "aura", "selo^0.7", "runa*", "exorcizar", "exorc*", "adivinhar", "vidente", "poder magico", "poderes^0.6", "oferenda", "meditar", "medit*"],
+    "exploracao": ["rastrear", "rastre*", "rastro*", "pegadas", "seguir a trilha", "seguir o rastro", "trilha^0.7", "farejar", "farej*", "mapear", "mape*", "procurar um caminho", "procurar caminho", "achar um caminho", "atalho", "atalhos", "se orientar", "orientar", "bussola", "forragear", "colher ervas", "coletar", "colet*^0.7", "ervas", "frutas", "procurar agua", "achar agua", "reconhecer o terreno", "terreno", "batedor", "explorar a area^0.6", "abrir caminho"],
+    "social": ["convencer", "convenc*", "conversar^0.6", "negociar", "negoci*", "mentir", "ment*^0.6", "enganar", "engan*", "blefar", "blef*", "intimidar", "intimid*", "charme", "charm*", "persuadir", "persuad*", "lábia", "labia", "seduzir^0.5", "pedir ajuda", "pedir informacao", "pedir informacoes", "pechinchar", "pechinch*", "barganhar", "barganh*", "fazer amizade", "fazer amigos", "puxar conversa", "puxar papo", "elogiar", "elogi*", "acalmar", "acalm*", "animar", "consolar", "consol*", "apresentar", "apresent*^0.7", "discurso", "discursar", "contar uma historia", "fazer rir", "boatos", "fofoca", "fofoc*", "pagar uma rodada", "moradores", "locais^0.7", "subornar", "suborn*"],
+    "furtivo": ["esconder", "escond*", "esgueirar", "esgueir*", "sorrateiro", "sorrateira", "sorrateiramente", "espiar", "espia", "espio", "espione*", "espionar", "ouvir escondido", "escutar escondido", "ouvir a conversa", "escutar a conversa", "ouvir as conversas", "escutar", "escut*^0.8", "bisbilhotar", "bisbilhot*", "de fininho", "na surdina", "sem ser visto", "sem ser vista", "sem ninguem ver", "sem fazer barulho", "silencio^0.7", "silenciosamente", "furtar", "furt*", "roubar", "roub*^0.8", "bater carteira", "infiltrar", "infiltr*", "disfarcar", "disfarc*", "disfarce", "camuflar", "camufl*", "vigiar escondido", "tocaia", "emboscar", "seguir sem ser notado", "entrar escondido", "atras das caixas", "nas sombras", "sombra^0.6"],
+    "tecnico": ["consertar", "consert*", "reparar", "repar*", "arrombar", "arromb*", "destrancar", "destranc*", "fechadura", "tranca^0.7", "trancad*^0.7", "ferramenta*", "mecanismo", "mecanic*", "maquina*", "engenhoca", "hackear", "hack*", "computador", "eletrico", "eletricidade", "desarmar", "desarm*", "armadilha", "construir", "constru*", "montar um", "improvisar uma ferramenta", "gambiarra", "sabotar", "sabot*", "primeiros socorros", "curativo", "fazer um abrigo", "montar o acampamento", "cozinhar^0.7", "cozinh*^0.6", "fabricar", "fabric*", "porta^0.5"],
+    "mental": ["investigar", "investig*", "pesquisar", "pesquis*", "estudar", "estud*", "ler^0.7", "leitura", "livro*", "biblioteca", "deduzir", "deduz*", "decifrar", "decifr*", "analisar", "analis*", "pensar", "pens*^0.6", "lembrar", "lembr*^0.7", "memoria^0.7", "raciocinar", "enigma", "charada", "quebra cabeca", "pistas", "pista", "procurar pistas", "examinar", "examin*", "observar", "observ*^0.7", "planejar", "planej*", "estrategia", "calcular", "decorar", "inscricoes", "traduzir"],
+    "administrativo": ["organizar", "organiz*", "administrar", "administr*", "papelada", "burocracia", "documentos", "documento", "formulario", "registrar o grupo", "registro do grupo", "licenca", "alvara", "contas", "contabilidade", "orcamento", "gerenciar", "gerenc*", "logistica", "inventariar", "fazer negocio", "fazer negocios", "comerciar", "comerci*^0.7", "vender", "vend*^0.7", "comprar suprimentos", "contratar", "contrat*^0.6", "recrutar ajudantes", "agenda", "cronograma"]
+  },
+  "combate": {
+    "atacar": ["atacar", "ataca", "ataque", "atac*", "bater", "bate", "golpear", "golpe*", "socar", "soco", "chutar", "chute", "partir para cima", "cair em cima", "ferir", "acertar", "acert*^0.8", "cortar", "cort*^0.7", "esfaquear", "investir", "avancar^0.6", "matar^0.8", "derrubar^0.7", "lutar^0.6", "mandar ver", "descer a porrada", "porrada", "porradar", "metralhar", "atirar", "atir*^0.8", "flecha*^0.7"],
+    "defender": ["defender", "defend*", "defesa", "proteger^0.8", "protej*^0.8", "bloquear", "bloque*", "se cobrir", "guarda alta", "postura defensiva", "aguentar o golpe", "segurar a linha", "escudo^0.7", "esperar o ataque"],
+    "fugir": ["fugir", "fug*", "foge", "sair correndo", "correr^0.7", "recuar", "recu*", "retirada", "bater em retirada", "escapar", "escap*", "dar no pe", "ir embora", "vazar", "sair daqui", "cair fora", "dar o fora", "dar o fora daqui", "abandonar a luta", "desistir da luta"],
+    "capturar": ["capturar", "captur*", "captura", "pegar vivo", "pegar viva", "prender", "prend*", "amarrar", "amarr*", "render", "rend*^0.6", "domar", "dom*^0.5", "recrutar", "trazer para o sequito", "colocar no sequito", "laçar", "lacar"],
+    "conjunto": ["ataque conjunto", "atacar juntas", "atacar juntos", "em dupla", "juntas", "juntos", "combo", "ataque combinado", "ataque em dupla", "dupla^0.7"],
+    "automatico": ["automatico", "automatica", "luta automatica", "lutar sozinho", "lutar no automatico", "auto", "resolve sozinho", "resolver sozinho", "deixa rolar", "acelerar", "pular a luta", "terminar a luta", "resolver a luta", "acabar logo com isso"],
+    "habilidade": ["habilidade", "habilidades", "poder^0.8", "poderes^0.8", "magia^0.8", "feitico^0.8", "tecnica^0.8", "especial", "skill", "usar^0.4"]
+  },
+  "alvos": {
+    "maior": ["o maior", "a maior", "mais forte", "o grandao", "a grandona", "o chefe", "a chefe", "o lider", "a lider", "o mais perigoso", "a mais perigosa", "o mais saudavel", "o mais inteiro", "o boss"],
+    "menor": ["o menor", "a menor", "mais fraco", "mais fraca", "o mais ferido", "a mais ferida", "quase morto", "quase morta", "o mais machucado", "a mais machucada", "o que esta caindo", "quem esta mais fraco", "o pequeno", "a pequena"]
+  },
+  "ordinais": {
+    "primeir*": 1,
+    "segund*": 2,
+    "terceir*": 3,
+    "quart*": 4,
+    "quint*": 5,
+    "sext*": 6,
+    "ultim*": -1
+  },
+  "marcadoresDeOpcao": ["opcao", "escolha", "alternativa", "numero", "item", "letra"],
+  "abordagens": {
+    "charme": ["charme", "charm*", "elogiar", "elogi*", "sorrir", "sorriso", "simpatia", "simpatic*", "ser gentil", "gentil^0.8", "gentileza", "bom humor", "piada", "fazer rir", "agradar", "agrad*^0.7", "docura", "com jeitinho", "na boa", "amigavel", "cativar", "cativ*"],
+    "logica": ["logica", "logic*", "argumentar", "argument*", "explicar", "explic*", "razao", "racional", "fatos", "provas", "mostrar que", "raciocinio", "com calma^0.6", "plano bem explicado", "dados^0.6", "convencer com argumentos"],
+    "pressao": ["pressionar", "pression*", "pressao", "intimidar", "intimid*", "ameacar", "ameac*", "cobrar", "cobr*^0.7", "exigir", "exig*", "desafiar", "desafi*", "na marra", "encarar", "gritar", "grit*^0.7", "botar medo", "dar uma dura", "firmeza", "com firmeza"],
+    "troca": ["trocar", "troca", "oferecer", "oferec*", "pagar", "pag*^0.6", "pagamento", "subornar", "suborn*", "propina", "barganhar", "barganh*", "negociar^0.7", "em troca", "recompensa", "presente", "um favor", "toma la da ca", "proposta", "acordo^0.7"]
+  },
+  "tempo": {
+    "amanha": ["ate amanha", "amanha", "ate de manha", "ate o dia seguinte", "dia seguinte", "a noite toda", "a noite inteira", "noite inteira", "ate o sol nascer", "ate o amanhecer", "ate o outro dia"],
+    "noite": ["a noite", "de noite", "ate a noite", "anoitecer", "ate anoitecer", "noite^0.6"],
+    "tarde": ["a tarde", "de tarde", "pela tarde", "ate a tarde", "tarde^0.6"],
+    "manha": ["de manha", "pela manha", "ate de manhazinha", "manha^0.6"]
+  },
+  "lugaresPorTag": {
+    "mercado": ["mercado", "feira", "loja", "lojas", "comercio", "fazer compras", "bazar", "vendinha", "mercearia"],
+    "taverna": ["taverna", "bar", "boteco", "estalagem", "pousada", "hospedaria", "pub", "cantina", "beber alguma coisa", "tomar uma"],
+    "guilda": ["guilda", "guild", "associacao de aventureiros"],
+    "templo": ["templo", "igreja", "santuario", "capela", "altar"],
+    "floresta": ["floresta", "mata", "bosque", "selva", "bambuzal"],
+    "montanha": ["montanha", "montanhas", "monte", "morro", "serra", "pico"],
+    "agua": ["rio", "lago", "mar", "praia", "cachoeira", "porto", "lagoa", "margem"],
+    "ruinas": ["ruinas", "ruina", "escombros"],
+    "subterraneo": ["caverna", "cavernas", "masmorra", "dungeon", "tunel", "tuneis", "esgoto", "subterraneo"],
+    "academia": ["academia", "escola", "colegio", "universidade", "faculdade", "biblioteca^0.6"],
+    "treino": ["campo de treino", "area de treino", "dojo", "arena^0.7"],
+    "cidade": ["cidade", "centro da cidade", "centro^0.6", "metropole"],
+    "povoado": ["vila", "aldeia", "povoado", "vilarejo"],
+    "estrada": ["estrada", "caminho^0.5", "rodovia"],
+    "ermo": ["ermo", "ermos", "deserto", "descampado", "fim do mundo"],
+    "casa": ["casa", "para casa", "lar", "minha casa"],
+    "lei": ["delegacia", "policia", "quartel", "guarda^0.6", "prefeitura"],
+    "tecnologia": ["oficina", "laboratorio", "fabrica"],
+    "ceu-aberto": ["campo^0.5", "campos^0.5", "ceu aberto"],
+    "sobrenatural": ["mansao^0.5", "castelo^0.5"]
+  },
+  "improvisos": [
+    {
+      "id": "fisico-trabalho-pesado",
+      "tipo": "fisico",
+      "tags": [],
+      "nome": "Ajudar no trabalho pesado",
+      "palavras": ["carregar", "levantar", "empurrar", "peso", "ajudar"],
+      "dificuldade": "dr - 1",
+      "texto": "{companion} arregaça as mangas e ajuda a carregar o que precisa ser levado em {lugar}.",
+      "sucesso": "O trabalho pesado sai rápido. {companion} termina suada, mas mais firme do que começou.",
+      "falha": "A carga escorrega e quase cai em cima de alguém. {companion} desiste antes de piorar.",
+      "efeito": { "xp": 4 }
+    },
+    {
+      "id": "fisico-escalar-mirante",
+      "tipo": "fisico",
+      "tags": ["montanha", "ruinas", "ceu-aberto"],
+      "nome": "Escalar até um ponto alto",
+      "palavras": ["escalar", "subir", "alto", "mirante", "topo"],
+      "dificuldade": "dr",
+      "texto": "{companion} escala até o ponto mais alto de {lugar} para enxergar o terreno.",
+      "sucesso": "Lá de cima, {companion} grava o desenho do lugar e aponta algo que vale a pena ver de perto.",
+      "falha": "As pedras soltas não deixam passar da metade. {companion} desce com as mãos raladas.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "fisico-nadar",
+      "tipo": "fisico",
+      "tags": ["agua"],
+      "nome": "Atravessar a nado",
+      "palavras": ["nadar", "mergulhar", "agua", "margem", "rio", "lago"],
+      "dificuldade": "dr",
+      "texto": "{companion} entra na água de {lugar} para alcançar o outro lado.",
+      "sucesso": "Braçada a braçada, {companion} vence a corrente e volta mais confiante no próprio fôlego.",
+      "falha": "A água fria corta o fôlego. {companion} volta para a margem tremendo.",
+      "efeito": { "xp": 5 }
+    },
+    {
+      "id": "fisico-mutirao",
+      "tipo": "fisico",
+      "tags": ["cidade", "povoado", "mercado"],
+      "nome": "Dar uma mão aos moradores",
+      "palavras": ["ajudar", "moradores", "obra", "trabalho", "mutirao"],
+      "dificuldade": "dr - 1",
+      "texto": "{companion} se oferece para o trabalho braçal que os moradores de {lugar} estão fazendo.",
+      "sucesso": "No fim, alguém traz água e agradece pelo nome. O grupo ganha um pouco de boa vontade por aqui.",
+      "falha": "{companion} mais atrapalha do que ajuda, e os moradores agradecem com um sorriso amarelo.",
+      "efeito": { "afinidadeLocal": 2 }
+    },
+    {
+      "id": "fisico-corrida",
+      "tipo": "fisico",
+      "tags": ["treino", "academia"],
+      "nome": "Correr até cansar",
+      "palavras": ["correr", "corrida", "resistencia", "folego"],
+      "dificuldade": "dr - 1",
+      "texto": "{companion} faz voltas e mais voltas em {lugar}, puxando o próprio limite.",
+      "sucesso": "O corpo responde melhor a cada volta. {companion} termina cansada e satisfeita.",
+      "falha": "Uma câimbra encerra o treino cedo demais.",
+      "efeito": { "xp": 6 }
+    },
+    {
+      "id": "combate-golpes",
+      "tipo": "combate",
+      "tags": [],
+      "nome": "Treinar golpes num alvo improvisado",
+      "palavras": ["golpe", "golpes", "bater", "socar", "espada", "arma"],
+      "dificuldade": "dr - 1",
+      "texto": "{companion} improvisa um alvo em {lugar} e repete golpes até acertar o ritmo.",
+      "sucesso": "O alvo não aguenta, e {companion} descobre um ângulo novo para o próximo golpe.",
+      "falha": "O ritmo não vem. {companion} guarda a arma, irritada consigo mesma.",
+      "efeito": { "xp": 4 }
+    },
+    {
+      "id": "combate-duelo-amistoso",
+      "tipo": "combate",
+      "tags": ["taverna", "guilda", "treino", "academia"],
+      "nome": "Duelo amistoso",
+      "palavras": ["duelo", "duelar", "desafiar", "queda", "braco", "amistoso", "luta"],
+      "dificuldade": "dr",
+      "texto": "{companion} aceita um duelo amistoso com quem estiver disposto em {lugar}.",
+      "sucesso": "Uma vitória limpa e alguns aplausos. {companion} aprende tanto quanto ensina.",
+      "falha": "{companion} perde por um detalhe e aperta a mão do vencedor, já pensando na revanche.",
+      "efeito": { "xp": 6 }
+    },
+    {
+      "id": "combate-cacar-praga",
+      "tipo": "combate",
+      "tags": ["floresta", "ermo", "montanha", "estrada"],
+      "nome": "Caçar uma praga da região",
+      "palavras": ["cacar", "caca", "fera", "bicho", "praga", "monstro"],
+      "dificuldade": "dr - 1",
+      "texto": "{companion} sai atrás de uma das feras pequenas que rondam {lugar}.",
+      "sucesso": "A fera não volta a incomodar. Um caçador local paga pelo serviço, e o app converte o pagamento em créditos.",
+      "falha": "A fera foge mato adentro, e {companion} volta de mãos vazias.",
+      "efeito": { "creditos": "dr/2" }
+    },
+    {
+      "id": "combate-grimm",
+      "tipo": "combate",
+      "tags": ["grimm"],
+      "nome": "Afastar Grimm menores",
+      "palavras": ["grimm", "afastar", "limpar"],
+      "dificuldade": "dr",
+      "texto": "{companion} vai até a borda de {lugar} afastar os Grimm menores antes que virem um bando.",
+      "sucesso": "Os Grimm se desfazem em fumaça negra. {companion} volta com o fôlego curto e a técnica afiada.",
+      "falha": "Os Grimm se espalham antes de {companion} chegar. Pelo menos ninguém se feriu.",
+      "efeito": { "xp": 6 }
+    },
+    {
+      "id": "mistico-sentir-energia",
+      "tipo": "mistico",
+      "tags": [],
+      "nome": "Sentir a energia do lugar",
+      "palavras": ["sentir", "energia", "aura", "meditar", "concentrar"],
+      "dificuldade": "dr - 1",
+      "texto": "{companion} fecha os olhos e procura sentir a energia que corre por {lugar}.",
+      "sucesso": "Há um fio de energia diferente no ar, e {companion} sabe para onde ele aponta.",
+      "falha": "Só ruído. {companion} abre os olhos com uma leve dor de cabeça.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "mistico-abrir-passagem",
+      "tipo": "mistico",
+      "tags": [],
+      "nome": "Abrir uma passagem com magia",
+      "palavras": ["porta", "portao", "tranca", "trancada", "selo", "abrir", "passagem"],
+      "dificuldade": "dr",
+      "texto": "{companion} concentra o próprio poder para abrir uma passagem fechada em {lugar}.",
+      "sucesso": "A tranca cede com um estalo baixo. Do outro lado, há algo que ninguém via faz tempo.",
+      "falha": "A magia escorrega pela tranca sem efeito. Seja o que for, foi feito para resistir.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "mistico-prece",
+      "tipo": "mistico",
+      "tags": ["templo", "sobrenatural"],
+      "nome": "Fazer uma prece ou oferenda",
+      "palavras": ["rezar", "orar", "prece", "oferenda", "bencao", "altar"],
+      "dificuldade": "dr - 1",
+      "texto": "{companion} faz uma prece em {lugar}, como manda o costume daqui.",
+      "sucesso": "Uma calma estranha desce sobre o grupo. Os cansaços pesam menos.",
+      "falha": "Nada responde. O silêncio do lugar parece só silêncio.",
+      "efeito": { "curar": 15 }
+    },
+    {
+      "id": "mistico-inscricoes",
+      "tipo": "mistico",
+      "tags": ["ruinas", "subterraneo"],
+      "nome": "Despertar inscrições antigas",
+      "palavras": ["inscricoes", "runas", "simbolos", "parede", "antigo"],
+      "dificuldade": "dr",
+      "texto": "{companion} passa energia pelas inscrições gastas de {lugar}, tentando acordá-las.",
+      "sucesso": "As marcas brilham por um instante e mostram como foram feitas. {companion} entende mais do próprio poder.",
+      "falha": "As inscrições continuam mortas. O que as movia já se foi.",
+      "efeito": { "xp": 6 }
+    },
+    {
+      "id": "mistico-cura",
+      "tipo": "mistico",
+      "tags": [],
+      "nome": "Cuidar dos ferimentos com magia",
+      "palavras": ["curar", "cura", "ferimento", "ferimentos", "machucado", "cuidar"],
+      "dificuldade": "dr - 1",
+      "texto": "{companion} usa o que sabe de cura nos machucados do grupo.",
+      "sucesso": "Os cortes fecham e a dor diminui. Todo mundo respira melhor.",
+      "falha": "O poder não pega direito. Vai ter que ser do jeito lento.",
+      "efeito": { "curar": 15 }
+    },
+    {
+      "id": "exploracao-atalho",
+      "tipo": "exploracao",
+      "tags": [],
+      "nome": "Procurar um caminho pouco usado",
+      "palavras": ["atalho", "caminho", "trilha", "passagem"],
+      "dificuldade": "dr - 1",
+      "texto": "{companion} procura em {lugar} um caminho que os outros não usam.",
+      "sucesso": "Há uma passagem que ninguém mencionou, e ela leva a algum lugar interessante.",
+      "falha": "Todos os caminhos acabam no mesmo lugar de sempre.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "exploracao-rastros",
+      "tipo": "exploracao",
+      "tags": ["floresta", "ermo", "estrada", "montanha"],
+      "nome": "Seguir rastros",
+      "palavras": ["rastros", "rastro", "pegadas", "seguir", "trilha"],
+      "dificuldade": "dr",
+      "texto": "{companion} se abaixa e começa a ler os rastros frescos de {lugar}.",
+      "sucesso": "Os rastros contam quem passou por aqui e para onde foi.",
+      "falha": "O vento e a chuva apagaram o que importava.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "exploracao-forragear",
+      "tipo": "exploracao",
+      "tags": ["floresta", "agua", "ermo"],
+      "nome": "Procurar frutas, ervas e água",
+      "palavras": ["frutas", "ervas", "agua", "comida", "coletar", "colher"],
+      "dificuldade": "dr - 1",
+      "texto": "{companion} vasculha {lugar} atrás de frutas, ervas e água limpa.",
+      "sucesso": "Uma boa colheita: comida fresca e ervas que aliviam os machucados.",
+      "falha": "Quase tudo por aqui é amargo, venenoso ou já foi colhido.",
+      "efeito": { "curar": 10 }
+    },
+    {
+      "id": "exploracao-mapear",
+      "tipo": "exploracao",
+      "tags": ["subterraneo", "ruinas"],
+      "nome": "Mapear corredores",
+      "palavras": ["mapear", "mapa", "corredores", "tuneis", "salas"],
+      "dificuldade": "dr",
+      "texto": "{companion} marca as paredes e conta os passos pelos corredores de {lugar}.",
+      "sucesso": "O labirinto vira um desenho na cabeça de {companion}. Da próxima vez, ninguém se perde.",
+      "falha": "Os corredores dão voltas demais. {companion} volta pelo mesmo caminho, sem saber muito mais.",
+      "efeito": { "xp": 5 }
+    },
+    {
+      "id": "exploracao-ler-o-ceu",
+      "tipo": "exploracao",
+      "tags": ["ceu-aberto", "montanha"],
+      "nome": "Ler o céu e o tempo",
+      "palavras": ["ceu", "nuvens", "tempo", "estrelas", "clima", "orientar"],
+      "dificuldade": "dr - 1",
+      "texto": "{companion} estuda o céu sobre {lugar}: as nuvens, o vento, o sol.",
+      "sucesso": "O tempo vai virar, e {companion} sabe de que lado está o abrigo mais próximo.",
+      "falha": "O céu não diz nada que todo mundo já não esteja vendo.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "social-puxar-conversa",
+      "tipo": "social",
+      "tags": [],
+      "nome": "Puxar conversa com quem está por aqui",
+      "palavras": ["conversa", "conversar", "falar", "papo", "pessoas", "moradores"],
+      "dificuldade": 4,
+      "texto": "{contractor} puxa conversa com quem está por {lugar}.",
+      "sucesso": "A conversa engata. As pessoas daqui passam a cumprimentar o grupo.",
+      "falha": "Respostas curtas e olhares desconfiados. Fica para outra vez.",
+      "efeito": { "afinidadeLocal": 1 }
+    },
+    {
+      "id": "social-boatos",
+      "tipo": "social",
+      "tags": ["taverna", "mercado"],
+      "nome": "Ouvir os boatos da praça",
+      "palavras": ["boatos", "fofoca", "noticias", "rodada", "rumores"],
+      "dificuldade": 4,
+      "texto": "{contractor} paga uma rodada em {lugar} e deixa o povo falar.",
+      "sucesso": "Entre uma história exagerada e outra, aparece um boato que vale ouro.",
+      "falha": "Só bobagem e histórias de pescador.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "social-pechinchar",
+      "tipo": "social",
+      "tags": ["mercado"],
+      "nome": "Pechinchar com os vendedores",
+      "palavras": ["pechinchar", "desconto", "preco", "barganhar", "comprar"],
+      "dificuldade": 4,
+      "texto": "{contractor} percorre as bancas de {lugar} pechinchando o que o grupo precisa.",
+      "sucesso": "Com paciência e lábia, sobra troco. O app converte a economia em créditos.",
+      "falha": "Os vendedores daqui conhecem todos os truques. Sai pelo preço cheio.",
+      "efeito": { "creditos": "dr/2" }
+    },
+    {
+      "id": "social-guarda",
+      "tipo": "social",
+      "tags": ["lei", "cidade"],
+      "nome": "Fazer amizade com a guarda",
+      "palavras": ["guarda", "guardas", "policia", "autoridade", "soldados"],
+      "dificuldade": 4,
+      "texto": "{contractor} se apresenta à guarda de {lugar} com toda a educação.",
+      "sucesso": "Os guardas relaxam e prometem ficar de olho no grupo, no bom sentido.",
+      "falha": "Um guarda anota o nome do grupo, só por garantia.",
+      "efeito": { "afinidadeLocal": 2 }
+    },
+    {
+      "id": "social-guilda",
+      "tipo": "social",
+      "tags": ["guilda", "academia"],
+      "nome": "Se enturmar com os membros",
+      "palavras": ["aventureiros", "membros", "colegas", "enturmar", "apresentar"],
+      "dificuldade": 4,
+      "texto": "{contractor} se apresenta aos frequentadores de {lugar} e conta um pouco do grupo.",
+      "sucesso": "Algumas mesas abrem espaço para o grupo. Agora há gente aqui que lembra dos nomes.",
+      "falha": "Ninguém dá muita bola para os novatos.",
+      "efeito": { "afinidadeLocal": 2 }
+    },
+    {
+      "id": "social-vila",
+      "tipo": "social",
+      "tags": ["povoado"],
+      "nome": "Contar histórias para os moradores",
+      "palavras": ["historias", "moradores", "criancas", "vizinhos", "contar"],
+      "dificuldade": 3,
+      "texto": "{contractor} senta com os moradores de {lugar} e troca histórias de viagem.",
+      "sucesso": "Risadas, chá e convites para voltar. A vila já trata o grupo como conhecido.",
+      "falha": "As histórias não colam; a plateia vai embora aos poucos.",
+      "efeito": { "afinidadeLocal": 2 }
+    },
+    {
+      "id": "social-animar-companion",
+      "tipo": "social",
+      "tags": [],
+      "nome": "Animar quem está do lado",
+      "palavras": ["animar", "consolar", "acalmar", "apoiar", "elogiar"],
+      "dificuldade": 3,
+      "texto": "{contractor} tira um tempo para animar {companion}.",
+      "sucesso": "{companion} sorri de verdade pela primeira vez no dia.",
+      "falha": "As palavras saem tortas. {companion} agradece a intenção mesmo assim.",
+      "efeito": { "relacao": { "quem": "companion", "amizade": 2 } }
+    },
+    {
+      "id": "furtivo-ouvir-conversas",
+      "tipo": "furtivo",
+      "tags": ["taverna", "cidade", "mercado", "guilda"],
+      "nome": "Ouvir conversas escondido",
+      "palavras": ["ouvir", "escutar", "conversa", "conversas", "escondido", "caixas", "canto"],
+      "dificuldade": 4,
+      "texto": "{companion} se esconde num canto de {lugar} para ouvir as conversas ao redor.",
+      "sucesso": "Ninguém nota {companion}, e uma das conversas era exatamente a que importava.",
+      "falha": "Alguém repara em {companion} e muda de assunto na hora.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "furtivo-esgueirar",
+      "tipo": "furtivo",
+      "tags": [],
+      "nome": "Passar sem ser notada",
+      "palavras": ["esgueirar", "esconder", "fininho", "sombras", "silencio"],
+      "dificuldade": 4,
+      "texto": "{companion} atravessa {lugar} pelas sombras, sem fazer barulho.",
+      "sucesso": "Ninguém percebe nada. {companion} volta com um sorrisinho de quem se divertiu.",
+      "falha": "Um passo em falso, um barulho alto, e todo mundo olha. Melhor fingir naturalidade.",
+      "efeito": { "xp": 4 }
+    },
+    {
+      "id": "furtivo-vigiar",
+      "tipo": "furtivo",
+      "tags": ["estrada", "floresta", "ermo"],
+      "nome": "Vigiar quem passa",
+      "palavras": ["vigiar", "tocaia", "observar", "espiar", "passa"],
+      "dificuldade": 4,
+      "texto": "{companion} se esconde à beira de {lugar} e observa quem passa.",
+      "sucesso": "Depois de uma hora quieta, {companion} sabe quem anda por aqui e a que horas.",
+      "falha": "Ninguém passa, ou {companion} foi vista primeiro. Difícil dizer.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "furtivo-entrar",
+      "tipo": "furtivo",
+      "tags": ["lei", "academia", "templo"],
+      "nome": "Dar uma espiada onde não deveria",
+      "palavras": ["entrar", "espiar", "proibido", "restrito", "sala"],
+      "dificuldade": 5,
+      "texto": "{companion} aproveita a distração dos outros para espiar uma área restrita de {lugar}.",
+      "sucesso": "Uma olhada rápida em papéis e portas é o bastante para entender o que se esconde aqui.",
+      "falha": "Passos no corredor. {companion} sai antes de ver qualquer coisa.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "tecnico-consertar-equipamento",
+      "tipo": "tecnico",
+      "tags": [],
+      "nome": "Consertar o equipamento do grupo",
+      "palavras": ["consertar", "reparar", "equipamento", "arma", "ferramentas"],
+      "dificuldade": 4,
+      "texto": "{companion} espalha as ferramentas em {lugar} e conserta o que o grupo vem carregando quebrado.",
+      "sucesso": "Tudo volta a funcionar, e {companion} aprende um truque ou dois no processo.",
+      "falha": "Uma peça some no meio do conserto. Vai ficar para depois.",
+      "efeito": { "xp": 4 }
+    },
+    {
+      "id": "tecnico-fechadura",
+      "tipo": "tecnico",
+      "tags": [],
+      "nome": "Abrir uma fechadura",
+      "palavras": ["porta", "fechadura", "tranca", "trancada", "arrombar", "destrancar", "cadeado", "bau"],
+      "dificuldade": 4,
+      "texto": "{companion} se ajoelha diante de uma fechadura em {lugar} e trabalha em silêncio.",
+      "sucesso": "Clique. O que estava trancado não está mais, e lá dentro há algo que vale anotar.",
+      "falha": "A fechadura é melhor do que parecia. Melhor não insistir.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "tecnico-maquina",
+      "tipo": "tecnico",
+      "tags": ["tecnologia", "cidade"],
+      "nome": "Consertar uma máquina por um pagamento",
+      "palavras": ["maquina", "maquinas", "motor", "eletrico", "computador", "consertar"],
+      "dificuldade": 4,
+      "texto": "{companion} oferece conserto rápido para uma máquina enguiçada de {lugar}.",
+      "sucesso": "A máquina volta a funcionar e o dono paga feliz. O app converte o pagamento em créditos.",
+      "falha": "O defeito é mais fundo do que parecia. {companion} devolve a máquina do jeito que veio.",
+      "efeito": { "creditos": "dr/2" }
+    },
+    {
+      "id": "tecnico-acampamento",
+      "tipo": "tecnico",
+      "tags": ["ermo", "floresta", "estrada", "montanha"],
+      "nome": "Montar um bom abrigo",
+      "palavras": ["abrigo", "acampamento", "fogueira", "barraca", "montar"],
+      "dificuldade": 4,
+      "texto": "{companion} monta um abrigo caprichado em {lugar}: fogueira, cobertura e lugar seco.",
+      "sucesso": "O grupo descansa um pouco ao abrigo do vento. Os machucados agradecem.",
+      "falha": "A cobertura cai no primeiro vento. Pelo menos a fogueira pegou.",
+      "efeito": { "curar": 10 }
+    },
+    {
+      "id": "tecnico-casa",
+      "tipo": "tecnico",
+      "tags": ["casa", "seguro"],
+      "nome": "Fazer pequenos reparos",
+      "palavras": ["reparos", "arrumar", "consertar", "casa", "melhorar"],
+      "dificuldade": 3,
+      "texto": "{companion} passa um tempo fazendo pequenos reparos por {lugar}.",
+      "sucesso": "Uma dobradiça a menos rangendo, uma janela a mais fechando direito. Dá gosto de ver.",
+      "falha": "O reparo vira dois problemas novos. Hora de parar.",
+      "efeito": { "xp": 3 }
+    },
+    {
+      "id": "mental-investigar",
+      "tipo": "mental",
+      "tags": [],
+      "nome": "Juntar as pistas",
+      "palavras": ["investigar", "pistas", "examinar", "observar", "deduzir"],
+      "dificuldade": 4,
+      "texto": "{companion} observa {lugar} com atenção e tenta juntar o que não está dito.",
+      "sucesso": "As peças se encaixam. {companion} tem uma boa ideia do que está acontecendo por aqui.",
+      "falha": "Muitas peças e nenhum desenho. Por enquanto.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "mental-pesquisar",
+      "tipo": "mental",
+      "tags": ["academia", "templo", "guilda"],
+      "nome": "Pesquisar nos arquivos",
+      "palavras": ["pesquisar", "estudar", "biblioteca", "livros", "arquivos", "ler"],
+      "dificuldade": 4,
+      "texto": "{companion} pede acesso aos livros e arquivos de {lugar} e mergulha neles.",
+      "sucesso": "Horas de leitura e um punhado de coisas novas na cabeça de {companion}.",
+      "falha": "A letra é ruim, o assunto é árido e o sono vence.",
+      "efeito": { "xp": 6 }
+    },
+    {
+      "id": "mental-decifrar",
+      "tipo": "mental",
+      "tags": ["ruinas", "subterraneo", "sobrenatural"],
+      "nome": "Decifrar sinais antigos",
+      "palavras": ["decifrar", "inscricoes", "simbolos", "enigma", "traduzir"],
+      "dificuldade": 5,
+      "texto": "{companion} copia os sinais gravados em {lugar} e tenta decifrá-los.",
+      "sucesso": "Uma frase inteira faz sentido, e ela fala de algo ainda escondido por aqui.",
+      "falha": "Os sinais não seguem nenhuma lógica que {companion} conheça.",
+      "efeito": { "pista": true }
+    },
+    {
+      "id": "mental-planejar",
+      "tipo": "mental",
+      "tags": ["casa", "seguro"],
+      "nome": "Planejar os próximos passos",
+      "palavras": ["planejar", "plano", "estrategia", "pensar", "proximos"],
+      "dificuldade": 3,
+      "texto": "{companion} e {contractor} sentam em {lugar} e põem no papel os próximos passos do grupo.",
+      "sucesso": "Um plano claro, com prioridades. Todo mundo sabe o que fazer.",
+      "falha": "A discussão anda em círculos. Fica para amanhã.",
+      "efeito": { "xp": 4 }
+    },
+    {
+      "id": "administrativo-papelada",
+      "tipo": "administrativo",
+      "tags": [],
+      "nome": "Pôr a papelada em dia",
+      "palavras": ["organizar", "papelada", "contas", "registros", "documentos"],
+      "dificuldade": 4,
+      "texto": "{contractor} separa um tempo em {lugar} para organizar as contas e os registros do grupo.",
+      "sucesso": "Tudo em ordem. {contractor} acha até um reembolso esquecido da Company.",
+      "falha": "Os números não fecham, e a dor de cabeça sim.",
+      "efeito": { "creditos": "dr/2" }
+    },
+    {
+      "id": "administrativo-negocio",
+      "tipo": "administrativo",
+      "tags": ["mercado", "cidade", "taverna"],
+      "nome": "Fazer um pequeno negócio",
+      "palavras": ["negocio", "vender", "comerciar", "lucro", "revender"],
+      "dificuldade": 4,
+      "texto": "{contractor} fecha um pequeno negócio com os comerciantes de {lugar}.",
+      "sucesso": "Compra barato, revende melhor. O app converte o lucro em créditos.",
+      "falha": "O negócio empata. Pelo menos ninguém perdeu nada.",
+      "efeito": { "creditos": "dr" }
+    },
+    {
+      "id": "administrativo-registro",
+      "tipo": "administrativo",
+      "tags": ["lei", "guilda"],
+      "nome": "Registrar o grupo direito",
+      "palavras": ["registrar", "licenca", "alvara", "registro", "burocracia", "formulario"],
+      "dificuldade": 4,
+      "texto": "{contractor} enfrenta os balcões de {lugar} para deixar o grupo devidamente registrado.",
+      "sucesso": "Carimbos, assinaturas e um aceno de aprovação. Por aqui, o grupo agora é gente conhecida.",
+      "falha": "Falta um documento que ninguém avisou que faltava.",
+      "efeito": { "afinidadeLocal": 2 }
+    },
+    {
+      "id": "administrativo-mutirao",
+      "tipo": "administrativo",
+      "tags": ["povoado", "estrada"],
+      "nome": "Organizar um mutirão",
+      "palavras": ["mutirao", "organizar", "coordenar", "vizinhos"],
+      "dificuldade": 4,
+      "texto": "{contractor} ajuda os moradores de {lugar} a organizar um mutirão que estava parado.",
+      "sucesso": "Com tarefas divididas, o trabalho rende. O grupo sai daqui com amigos.",
+      "falha": "Cada um quer mandar mais que o outro, e o mutirão não sai do lugar.",
+      "efeito": { "afinidadeLocal": 2 }
+    },
+    {
+      "id": "administrativo-suprimentos",
+      "tipo": "administrativo",
+      "tags": ["seguro", "casa"],
+      "nome": "Revisar os suprimentos",
+      "palavras": ["suprimentos", "estoque", "inventariar", "provisoes"],
+      "dificuldade": 3,
+      "texto": "{contractor} confere com calma o que o grupo tem e o que vai faltar.",
+      "sucesso": "Nada falta, e {contractor} acha remédios que nem lembrava de ter.",
+      "falha": "A lista fica pela metade.",
+      "efeito": { "curar": 10 }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+Contractor: Rin
+Starting World: Sword Art Online (Aincrad) [DR 4]
+Starting budget 75
+
+Intensity [3]
+50%/50% -1
+Hardcore +3
+
+Origin
+Drop-In free [75]
+
+Bindings
+Seal of Approval free [75]
+
+Talents
+Martial Talent -10 [65]
+Communication Talent -10 [55]
+
+Companions
+Ayano Keiko/Silica(T4)[buy] from Sword Art Online -10 [45]
+Takemiya Kotone/Philia(T4)[buy] from Sword Art Online -10 [35]
+Tozawa Misumi/Mito(T5)[buy] from Sword Art Online -20 [15]
+
+Final balance 15

@@ -1,0 +1,41 @@
+{
+  "_sobre": "Missões da Company em Aincrad (Sword Art Online, condição Aincrad). Formato em docs/situacoes.md#missões.",
+  "missoes": [
+    {
+      "id": "limpar-a-trilha",
+      "titulo": "Limpar a trilha dos novatos",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Sword Art Online", "condicaoDoMundo": "Aincrad" },
+      "descricao": ["Os campos entre a Cidade dos Começos e Tolbana viraram armadilha para quem acabou de chegar. Um cliente da Company quer a trilha segura por uma semana: vença três lutas no caminho."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 6
+    },
+    {
+      "id": "mapa-da-torre",
+      "titulo": "O mapa da torre",
+      "escopo": "standard",
+      "categoria": "Retrievals",
+      "quando": { "obra": "Sword Art Online", "condicaoDoMundo": "Aincrad" },
+      "descricao": ["A informante mais cara de Aincrad paga, por intermédio da Company, um mapa completo da torre do labirinto. Explore os andares, passe nos testes de terreno e volte com o mapa inteiro."],
+      "objetivos": [
+        { "tipo": "explorar", "quantidade": 4, "descricao": "Explorar os andares" },
+        { "tipo": "teste", "quantidade": 2, "filtro": { "tipo": "exploracao" }, "descricao": "Passar em testes de exploração" }
+      ],
+      "recompensa": "30 + dr*20",
+      "prazoDias": 12
+    },
+    {
+      "id": "ate-o-proximo-andar",
+      "titulo": "Até o próximo andar",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Sword Art Online", "condicaoDoMundo": "Aincrad", "campanhaEmAberto": true },
+      "descricao": ["A Company apostou que gente de fora apressa a saída de Aincrad. Ajude a linha de frente a abrir caminho: feche um capítulo da história deste mundo."],
+      "objetivos": [{ "tipo": "capitulo", "quantidade": 1, "descricao": "Fechar um capítulo da história" }],
+      "recompensa": "25 + dr*15",
+      "prazoDias": 14
+    }
+  ]
+}

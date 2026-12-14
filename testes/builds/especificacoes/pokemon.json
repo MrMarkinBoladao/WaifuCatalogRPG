@@ -1,0 +1,4 @@
+{ "arq": "pokemon", "contractor": "Rin", "mundo": "Pokémon", "condicao": "Anime (canon storyline)", "dr": 4, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/exploration-talent", "talents/land-talent"],
+  "comps": [["Suzie", "Pokemon", 3], ["Duplica", "Pokemon", 3], ["Casey", "Pokemon", 4]],
+  "formato": "curta" }

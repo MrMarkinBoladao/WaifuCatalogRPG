@@ -1,0 +1,53 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.1.0
+
+## Resumo
+Contractor: Noor
+Mundo inicial: Evangelion [main series]
+DR: 7
+Intensity: 3
+Budget inicial: 330
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 330
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 330
+Subtotal: 0
+
+## Talents
+- Communication Talent | custo 10 | saldo 320
+- Algorithm Talent | custo 20 | saldo 300
+- Engineering Talent | custo 20 | saldo 280
+Subtotal: 50
+
+## Defenses
+- Mind Defense | custo 20 | saldo 260
+Subtotal: 20
+
+## Companions
+- Ayanami Rei | obra Evangelion | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 240
+- Souryuu Asuka Langley | obra Evangelion | tier 3 | entrada compra | papel companion | estado no séquito | custo 5 | saldo 235
+- Shinji Ikari | obra Evangelion | tier 3 | entrada compra | papel companion | estado no séquito | custo 5 | saldo 230
+Subtotal: 30
+
+## Conferência
+Budget inicial: 330
+Empréstimo: 0
+Ganhos: 0
+Gastos: 100
+Saldo final: 230
+Dívida: não
+
+## Avisos
+- nenhum

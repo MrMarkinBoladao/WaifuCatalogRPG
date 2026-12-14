@@ -1,0 +1,13 @@
+{
+  "_sobre": "Traços e interesses de quem Sword Art Online define com clareza (só traços e interesses de dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Kirigaya Kazuto/Kirito", "obra": "Sword Art Online", "tracos": ["leal", "seria"], "interesses": ["tecnologia", "comida"], "aniversario": "10-07" },
+    { "nome": "Yuuki Asuna", "obra": "Sword Art Online", "tracos": ["seria", "gentil", "competitiva"], "interesses": ["comida", "treino"], "aniversario": "09-30" },
+    { "nome": "Klein", "obra": "Sword Art Online", "tracos": ["alegre", "leal"], "interesses": ["festa", "comida"] },
+    { "nome": "Shinozaki Rika/Lisbeth", "obra": "Sword Art Online", "tracos": ["alegre", "orgulhosa"], "interesses": ["compras", "tecnologia"] },
+    { "nome": "Ayano Keiko/Silica", "obra": "Sword Art Online", "tracos": ["gentil", "timida"], "interesses": ["natureza", "comida"] },
+    { "nome": "Argo/Hosaka Carina Tomo", "obra": "Sword Art Online", "tracos": ["calculista", "alegre"], "interesses": ["compras", "leitura"] },
+    { "nome": "Kizmel", "obra": "Sword Art Online", "tracos": ["seria", "leal"], "interesses": ["treino", "natureza"] },
+    { "nome": "Sachi", "obra": "Sword Art Online", "tracos": ["timida", "gentil"], "interesses": ["descanso", "musica"] }
+  ]
+}

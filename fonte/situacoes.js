@@ -9,7 +9,7 @@ import { lacoAtual, mudarLaco, mudarRelacao, anotarNaFicha } from './relacoes.js
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, ferirGrupo, darExperiencia, bonusDeTeste } from './grupo.js';
 import { resultadoDaBuild, localAtual, acharNoBanco } from './leitura.js';
 import { paragrafos, variaveisDoTexto, calcularExpressao, trocarMarcadores } from './textos.js';
-import { sortearPorPeso, passouNaChance, sortearDaLista } from './sorte.js';
+import { sortearPorPeso, passouNaChance, sortearDaLista, sortearInteiro } from './sorte.js';
 import { TIPOS_DE_TESTE, chanceDoTeste, PESO_ESPECIFICA, tierComoNumero, MAX_DIARIO, NOME_DA_DIMENSAO } from './regras.js';
 import { candidatosDoAlvo, sortearAlvo, alvoDoRegistro } from './inimigos.js';
 import { lancarCreditos, registrarCaptura, estaNaBuild } from './escrita.js';
@@ -21,6 +21,8 @@ import { anotarCapturaNoSalario } from './servicos.js';
 import { bonusDeReputacao, mudarReputacao, depoisDeVencerPessoas } from './reputacao.js';
 import { comodosDoStronghold, bastioesProntos, temNoStronghold } from './stronghold.js';
 import { bonusDeExploracaoDaRide } from './rides.js';
+import { lembrarFato, agendarConsequencia, fazerPromessa, cumprirPromessa } from './memoria.js';
+import { reputacaoCom } from './reputacao.js';
 
 // Biblioteca e oficina da Citadel (stronghold.js).
 function bonusDoStronghold(jogo, tipo) {
@@ -285,7 +287,7 @@ export function escolher(ctx, indice) {
     cena.extras = niveis.concat(mensagensDeEventos(ctx, evs));
   } else cena.extras = [];
   cena.escolha = paragrafos(e.texto, variaveisDoTexto(c), c).join(' ');
-  if (teste) cena.teste = { nome: teste.nome, chance: teste.chance, sucesso: teste.sucesso, membro: teste.membro.nome };
+  if (teste) cena.teste = { nome: teste.nome, tipo: teste.tipo, chance: teste.chance, sucesso: teste.sucesso, membro: teste.membro.nome, chave: teste.membro.chave };
   aplicarRamo(c, ramo, { membro: teste ? teste.membro.nome : '' });
   anotarResultado(ctx.jogo, cena);
   return cena;
@@ -321,11 +323,13 @@ export function mensagensDeEventos(ctx, evs) {
     if (ev.tipo === 'falha') {
       msgs.push('Missão falhou: ' + ev.missao.titulo + '. ' + ev.motivo);
       anotar(ctx.jogo, 'Missão falhou: ' + ev.missao.titulo + '. ' + ev.motivo);
+      lembrarFato(ctx.jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'abandono', texto: 'A missão "' + ev.missao.titulo + '" falhou.', chave: 'missao-falhou:' + ev.missao.modelo, peso: 2 });
     }
     if (ev.tipo === 'missao') {
       const m = ev.missao;
       msgs.push('Missão concluída: ' + m.titulo + ' (+' + m.recompensa + ' créditos).');
       anotar(ctx.jogo, 'Missão concluída: ' + m.titulo + '.');
+      lembrarFato(ctx.jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'missao', texto: 'O grupo concluiu a missão "' + m.titulo + '".', chave: 'missao:' + m.modelo, peso: m.escopo === 'quick' ? 1 : 2 });
       if (m.item) msgs.push(m.item.tipo === 'companion' ? 'Recompensa: ' + m.item.nome + ' entra no séquito, entregue pela Company. Em Missões, dá para trocar por 80% do preço em créditos.' : 'Recompensa: ' + m.item.nome + ', de graça. Em Missões, dá para trocar por 80% do preço em créditos.');
       if (m.escopo !== 'quick') {
         const g = efeitosDoGrupo(ctx.jogo, ctx.dados);
@@ -367,6 +371,7 @@ export function capturar(ctx, pessoa, como, metodo) {
   ctx.jogo.estatisticas.capturas++;
   const msgs = [pessoa.nome + ' ' + como + ' e entra no séquito' + (r.ganho > 0 ? ' (+' + r.ganho + ' créditos de captura).' : '.')];
   anotar(ctx.jogo, pessoa.nome + ' entrou no séquito (' + como + ').');
+  lembrarFato(ctx.jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'captura', texto: pessoa.nome + ' entrou no séquito (' + como + ').', pessoas: [pessoa], chave: 'captura:' + (pessoa.chave || pessoa.nome) });
   const evs = registrarEvento(ctx.jogo, { tipo: 'captura', tier: pessoa.tier, obra: pessoa.obra, local: ctx.local.mundo });
   return msgs.concat(repMsgs, mensagensDeEventos(ctx, evs));
 }
@@ -385,7 +390,15 @@ export function cumprirCondicaoDeFlag(cond, fl) {
   else if (f && f.nome) fl[f.nome] = Math.max(fl[f.nome] || 0, f.min != null ? f.min : 1);
 }
 
-export const TIPOS_DE_EFEITO = ['creditos', 'curar', 'dano', 'xp', 'flag', 'tirarFlag', 'afinidade', 'capturar', 'combate', 'missao', 'tempo', 'portal', 'diario', 'reputacao', 'concluirCapitulo', 'relacao', 'laco', 'descobrir'];
+export const TIPOS_DE_EFEITO = ['creditos', 'curar', 'dano', 'xp', 'flag', 'tirarFlag', 'afinidade', 'capturar', 'combate', 'missao', 'tempo', 'portal', 'diario', 'reputacao', 'concluirCapitulo', 'relacao', 'laco', 'descobrir', 'lembrar', 'consequencia', 'promessa', 'cumprirPromessa'];
+// Quem o efeito `lembrar` e `promessa` ligam ao fato (`pessoa`).
+export const QUEM_DA_MEMORIA = ['alvo', 'companion', 'companion2'];
+
+function pessoaDaMemoriaNoEfeito(ctx, quem) {
+  if (!quem) return null;
+  if (typeof quem === 'object') return pessoaDoEfeito(ctx, quem);
+  return ctx[quem] || null;
+}
 // Quem o efeito `relacao` alcança.
 export const QUEM_DA_RELACAO = ['companion', 'companion2', 'sequito'];
 
@@ -443,12 +456,22 @@ export function aplicarEfeito(ctx, ef, cena) {
       if (delta > 0) delta += efeitosDoGrupo(jogo, ctx.dados).afinidade;
       rel.afinidade = Math.max(0, Math.min(100, rel.afinidade + delta));
       m.push('Afinidade com ' + pessoa.nome + ': ' + (delta >= 0 ? '+' : '') + delta + ' (' + rel.afinidade + '/100).');
+      if (delta > 0 && rel.afinidade >= 60 && rel.afinidade - delta < 60) lembrarFato(jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'alianca', texto: pessoa.nome + ' passou a confiar no grupo.', pessoas: [pessoa], chave: 'confia:' + pessoa.chave, unico: true });
+      if (delta < 0 && rel.afinidade <= 10 && rel.afinidade - delta > 10) lembrarFato(jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'inimizade', texto: pessoa.nome + ' passou a desconfiar do grupo.', pessoas: [pessoa], chave: 'desconfia:' + pessoa.chave });
       if (rel.afinidade >= 100 && pessoa.capturavel && !rel.capturada) m.push(...capturar(ctx, pessoa, 'faz uma confissão sincera'));
       break;
     }
-    case 'reputacao':
+    case 'reputacao': {
+      const antes = reputacaoCom(jogo, ctx.local, v.faccao);
       m.push(...mudarReputacao(jogo, ctx.local, ctx.mapa, v.faccao, Math.round(calcularExpressao(v.valor, vars))));
+      const depois = reputacaoCom(jogo, ctx.local, v.faccao);
+      const f = ((ctx.mapa && ctx.mapa.faccoes) || {})[v.faccao];
+      const nomeF = f ? f.nome : v.faccao;
+      // Marcos da reputação ficam na memória: aliança (50) e inimizade (-50).
+      if (antes < 50 && depois >= 50) lembrarFato(jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'alianca', texto: nomeF + ' passou a tratar o grupo como aliado.', chave: 'faccao-aliada:' + v.faccao });
+      if (antes > -50 && depois <= -50) lembrarFato(jogo, { local: ctx.local, lugar: ctx.lugar, tipo: 'inimizade', texto: nomeF + ' passou a ver o grupo como inimigo.', chave: 'faccao-inimiga:' + v.faccao });
       break;
+    }
     case 'capturar': {
       const pessoa = pessoaDoEfeito(ctx, v === 'alvo' ? null : v);
       if (pessoa && pessoa.capturavel !== false) m.push(...capturar(ctx, pessoa, 'aceita o vínculo'));
@@ -502,11 +525,39 @@ export function aplicarEfeito(ctx, ef, cena) {
       descobrirLugar(jogo, ctx.local, l.id);
       m.push('Lugar descoberto: ' + l.nome + '. Já dá para ir até lá.');
       anotar(jogo, 'O grupo descobriu ' + l.nome + '.');
+      lembrarFato(jogo, { local: ctx.local, lugar: l, tipo: 'descoberta', texto: 'O grupo descobriu ' + l.nome + '.', chave: 'descoberta:' + l.id, peso: 2 });
       break;
     }
     case 'diario':
       anotar(jogo, paragrafos(v, variaveisDoTexto(ctx), ctx).join(' '));
       break;
+    case 'lembrar': {
+      // Fato para a memória de longo prazo (memoria.js): { tipo, texto, chave, pessoa, peso, eco }.
+      const spec = typeof v === 'string' ? { texto: v } : v;
+      const t = paragrafos(spec.texto, variaveisDoTexto(ctx), ctx).join(' ');
+      const pessoa = pessoaDaMemoriaNoEfeito(ctx, spec.pessoa);
+      lembrarFato(jogo, { local: ctx.local, lugar: ctx.lugar, tipo: spec.tipo || 'encontro', texto: t, pessoas: pessoa ? [pessoa] : [], chave: spec.chave || null, peso: spec.peso, eco: spec.eco || null, unico: !!spec.unico });
+      break;
+    }
+    case 'consequencia': {
+      // Marca uma situação para voltar depois: { situacao, dias, validade, motivo, alvo, lugar }.
+      const motivo = v.motivo ? paragrafos(v.motivo, variaveisDoTexto(ctx), ctx).join(' ') : '';
+      const dias = typeof v.dias === 'object' && v.dias ? sortearInteiro(jogo.sorte, v.dias.min, v.dias.max != null ? v.dias.max : v.dias.min) : v.dias;
+      agendarConsequencia(jogo, { local: ctx.local, situacao: v.situacao, dias: dias != null ? Math.round(calcularExpressao(dias, vars)) : 2, validade: v.validade != null ? v.validade : 6, motivo, alvo: v.alvo === false ? null : ctx.alvo, lugar: v.lugar || null });
+      break;
+    }
+    case 'promessa': {
+      const t = paragrafos(v.texto, variaveisDoTexto(ctx), ctx).join(' ');
+      const pessoa = pessoaDaMemoriaNoEfeito(ctx, v.pessoa);
+      fazerPromessa(jogo, { local: ctx.local, chave: v.chave, texto: t, prazo: v.prazo != null ? v.prazo : 7, pessoa });
+      m.push('Promessa: ' + t + ' (até o dia ' + (jogo.dia + (v.prazo != null ? v.prazo : 7)) + ').');
+      break;
+    }
+    case 'cumprirPromessa': {
+      const p = cumprirPromessa(jogo, ctx.local, v);
+      if (p) m.push('Promessa cumprida: ' + p.texto + '.');
+      break;
+    }
     default:
       throw new Error('Efeito desconhecido: ' + tipo);
   }

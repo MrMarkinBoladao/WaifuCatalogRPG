@@ -1,0 +1,967 @@
+{
+  "_sobre": "The Witcher (condição Games continuity): a campanha 'No rastro da Caçada Selvagem' (flags cacada, pacto e compaixao; ver dados/mundos/the-witcher.json) e a vida no Norte em guerra. A flag compaixao soma o jeito do contractor (ajudar sem cobrar, proteger quem não tem como pagar); pacto marca o trato com as Damas do Bosque e escolhe a rota do terceiro capítulo. Ciri, a Caçada e Gaunter O'Dimm só aparecem por nome, nunca sorteados.",
+  "comum": { "quando": { "obra": "The Witcher", "condicaoDoMundo": "Games continuity" } },
+  "situacoes": [
+    {
+      "id": "o-grifo",
+      "titulo": "O grifo de Pomar Branco",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "pomar-branco",
+      "texto": [
+        "Na taverna de Pomar Branco, o assunto é um só: um grifo real desceu das colinas e já levou dois pastores e um soldado da guarnição. O comandante nilfgaardiano pregou um cartaz de recompensa na porta.",
+        "No balcão, a taverneira conta, baixinho, que uma feiticeira de preto e branco passou por ali dias antes, perguntando por uma moça de cabelo cinzento e olhos verdes. A feiticeira saiu atrás do grifo também: queria o ninho, não a recompensa."
+      ],
+      "escolhas": [
+        {
+          "texto": "Caçar o grifo de graça, pelos aldeões",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O grifo cai no campo de trigo antes do meio-dia. No ninho, entre ossos, há um pedaço de pano verde e pegadas pequenas que seguem para o sul, para os pântanos de Velen. A aldeia inteira quer pagar a bebida, e ninguém aceita que o grupo recuse."],
+            "efeitos": [
+              { "xp": 10 },
+              { "flag": { "nome": "compaixao", "somar": 1 } },
+              { "flag": { "nome": "cacada", "valor": 1 } },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo matou o grifo de Pomar Branco sem cobrar da aldeia.", "chave": "grifo-de-pomar-branco", "peso": 2, "eco": "Em Pomar Branco, ainda apontam o grupo que matou o grifo sem pedir uma coroa." } }
+            ]
+          },
+          "falha": {
+            "texto": ["O grifo vê o grupo antes e desce primeiro, aos gritos, rasgando o ar do campo."],
+            "efeitos": [
+              { "flag": { "nome": "compaixao", "somar": 1 } },
+              { "flag": { "nome": "cacada", "valor": 1 } },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo enfrentou o grifo de Pomar Branco sem cobrar da aldeia.", "chave": "grifo-de-pomar-branco", "peso": 2, "eco": "Em Pomar Branco, ainda apontam o grupo que brigou com o grifo sem pedir uma coroa." } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Grifo real", "tier": "dr", "tags": ["mt"], "acoes": ["furia-selvagem"] }],
+                  "letal": false,
+                  "vitoria": { "texto": ["O grifo cai no trigo. No ninho, um pedaço de pano verde e pegadas pequenas que seguem para os pântanos de Velen."], "efeitos": [{ "xp": 10 }] },
+                  "derrota": { "texto": ["O grifo leva a melhor e volta para as colinas, ferido. Os aldeões arrastam o grupo para a taverna. Dias depois, um caçador acha a carcaça do bicho, e no ninho, as pegadas que seguem para Velen."] },
+                  "fuga": { "texto": ["O grupo recua para o moinho. O grifo, ferido, não volta mais aos campos, e um menino da aldeia acha o ninho vazio, com pegadas que seguem para o sul."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Cobrar do comandante nilfgaardiano antes de caçar",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O comandante paga metade adiantado, sem discutir: o grifo já custou soldados demais. A caçada é rápida, e a outra metade vem com um mapa do Império marcando o caminho para Velen. Os aldeões olham a bolsa do grupo e não dizem nada."],
+            "efeitos": [{ "xp": 8 }, { "creditos": "dr" }, { "flag": { "nome": "compaixao", "somar": -1 } }, { "flag": { "nome": "cacada", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["O comandante ri do preço e paga um terço, com a frase de quem manda na terra. O grifo morre do mesmo jeito. No ninho, pegadas pequenas seguem para os pântanos de Velen."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr/2" }, { "flag": { "nome": "compaixao", "somar": -1 } }, { "flag": { "nome": "cacada", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Ler o ninho e o rastro de magia que a feiticeira deixou",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/land-talent", "talents/psychic-talent"] },
+          "dica": "Um Talent místico: o rastro de um feitiço de rastreamento ainda pulsa no ninho.",
+          "resultado": {
+            "texto": ["O grifo nem chega a ver o grupo: o ninho está vazio, e o feitiço da feiticeira ainda brilha nas pedras, apontando para o sul, para o Pântano Torto. Com o rastro certo, o bicho é encurralado e abatido sem um aldeão a mais ferido."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "compaixao", "somar": 1 } }, { "flag": { "nome": "cacada", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "as-damas-do-bosque",
+      "titulo": "As Damas do Bosque",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "pantano-torto",
+      "alvo": { "nome": "The Crones", "obra": "The Witcher" },
+      "texto": [
+        "No meio do Pântano Torto, um orfanato de madeira podre abriga crianças magras que cantam baixinho. Quem cuida delas, dizem os aldeões, são as Damas do Bosque: três irmãs velhíssimas que sabem tudo o que acontece em Velen.",
+        "{alvo} aparecem na névoa como se sempre tivessem estado ali. Sabem da moça de cabelo cinzento. Vão contar, por um preço que não dizem agora."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o trato das Damas: a informação agora, um favor depois",
+          "resultado": {
+            "texto": ["As três sorriem juntas. A moça passou pelo pântano, fugindo de cavaleiros de armadura de osso, e alguém a levou para a costa. O favor, dizem, elas mandam cobrar quando for a hora. Uma das crianças do orfanato não para de olhar para o grupo."],
+            "efeitos": [
+              { "xp": 6 },
+              { "flag": { "nome": "pacto", "valor": 1 } },
+              { "flag": { "nome": "compaixao", "somar": -1 } },
+              { "flag": { "nome": "cacada", "valor": 2 } },
+              { "promessa": { "chave": "favor-das-damas", "texto": "Pagar o favor que as Damas do Bosque vão cobrar", "prazo": 20, "pessoa": "alvo" } }
+            ]
+          }
+        },
+        {
+          "texto": "Desafiar as Damas e tirar as crianças do orfanato",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O encanto das irmãs racha como gelo fino. As crianças saem pela porta dos fundos, de mãos dadas, até a aldeia mais próxima. Uma delas viu a moça de cabelo cinzento: ela fugiu para Novigrad, num barco de contrabandista."],
+            "efeitos": [
+              { "xp": 12 },
+              { "flag": { "nome": "compaixao", "somar": 2 } },
+              { "flag": { "nome": "cacada", "valor": 2 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou as crianças do orfanato das Damas do Bosque.", "chave": "orfaos-do-pantano", "peso": 3, "eco": "Nas aldeias de Velen, contam baixinho das crianças que voltaram do Pântano Torto." } }
+            ]
+          },
+          "falha": {
+            "texto": ["O encanto aguenta, e as três se cansam da conversa. A névoa fica sólida em volta do grupo."],
+            "efeitos": [
+              { "flag": { "nome": "compaixao", "somar": 2 } },
+              { "flag": { "nome": "cacada", "valor": 2 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo brigou com as Damas do Bosque pelas crianças do orfanato.", "chave": "orfaos-do-pantano", "peso": 3, "eco": "Nas aldeias de Velen, contam baixinho das crianças que voltaram do Pântano Torto." } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "letal": false,
+                  "vitoria": { "texto": ["As irmãs somem na névoa, rindo como quem vai voltar. As crianças correm para a aldeia, e uma delas conta que a moça de cabelo cinzento fugiu para Novigrad."], "efeitos": [{ "xp": 12 }] },
+                  "derrota": { "texto": ["O grupo acorda na beira do pântano, sem saber quantas horas passaram. As crianças conseguiram fugir na confusão, e uma delas deixou um recado riscado na lama: Novigrad."] },
+                  "fuga": { "texto": ["O grupo corre puxando as crianças pela mão até a estrada. Uma delas conta, ofegante, que a moça de cabelo cinzento foi para Novigrad."] },
+                  "captura": { "texto": ["A tinta da Company prende o que nenhuma lâmina conseguia: as três irmãs viram uma só assinatura no catálogo, ainda resmungando. O orfanato fica vazio, e as crianças, livres, contam que a moça foi para Novigrad."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ouvir as crianças do orfanato sem acordar as Damas",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Enquanto as irmãs falam, alguém do grupo se esgueira até o quarto das crianças. Uma menina conta tudo em troca de pão: a moça de cabelo cinzento foi para Novigrad, num barco de contrabandista. O grupo sai antes de as Damas perceberem que não precisavam mais de trato nenhum."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "compaixao", "somar": 1 } }, { "flag": { "nome": "cacada", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["Uma tábua range. As três viram a cabeça ao mesmo tempo. Já que o grupo quer tanto saber, dizem, vai saber, e vai ficar devendo. Contam da costa, dos cavaleiros de osso, e marcam a dívida."],
+            "efeitos": [
+              { "xp": 4 },
+              { "flag": { "nome": "pacto", "valor": 1 } },
+              { "flag": { "nome": "cacada", "valor": 2 } },
+              { "promessa": { "chave": "favor-das-damas", "texto": "Pagar o favor que as Damas do Bosque vão cobrar", "prazo": 20, "pessoa": "alvo" } }
+            ]
+          }
+        },
+        {
+          "texto": "Encarar as Damas sem deixar que entrem na cabeça de ninguém",
+          "quando": { "tem": "defenses/mind-defense" },
+          "dica": "Mind Defense: o encanto das irmãs escorrega sem achar onde pegar.",
+          "resultado": {
+            "texto": ["As irmãs tentam o truque de sempre e encontram uma parede. Pela primeira vez em séculos, alguém as olha de igual para igual. Irritadas, entregam o que sabem de graça para o grupo ir embora logo: Novigrad. As crianças acompanham o grupo até a estrada."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "compaixao", "somar": 1 } }, { "flag": { "nome": "cacada", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fogueiras-em-novigrad",
+      "titulo": "Fogueiras em Novigrad",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "novigrad",
+      "texto": [
+        "Na Praça do Hierarca, uma pira ainda fumega. Os caçadores de bruxas revistam carroças no portão, e o Fogo Eterno tem fiéis em cada esquina.",
+        "Num porão perto do porto, a rede que esconde os magos recebe o grupo com uma faca no pescoço e depois com uma proposta: cinco magos precisam sair da cidade esta noite. Quem ajudar fica sabendo para onde foi a moça de cabelo cinzento.",
+        { "quando": { "lembra": "orfaos-do-pantano" }, "texto": "Um dos contrabandistas já ouviu falar do grupo: os que tiraram as crianças do pântano. A faca baixa mais rápido." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar a rede a tirar os magos da cidade pelo porto",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Cinco magos, cinco barris, um barco de pesca sem nome. Ninguém na guarda olha duas vezes. No cais, a chefe da rede conta: a moça embarcou para Skellige, e a Caçada foi atrás."],
+            "efeitos": [
+              { "xp": 12 },
+              { "flag": { "nome": "compaixao", "somar": 1 } },
+              { "flag": { "nome": "cacada", "valor": 3 } },
+              { "reputacao": { "faccao": "magos", "valor": 15 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou cinco magos de Novigrad debaixo do nariz dos caçadores de bruxas.", "chave": "magos-do-porto", "peso": 2, "eco": "No porto de Novigrad, um barqueiro pisca para o grupo quando ninguém está olhando." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Um dos barris tosse. Os caçadores de bruxas fecham o cais."],
+            "efeitos": [
+              { "flag": { "nome": "compaixao", "somar": 1 } },
+              { "flag": { "nome": "cacada", "valor": 3 } },
+              { "reputacao": { "faccao": "magos", "valor": 10 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo brigou no cais de Novigrad para os magos fugirem.", "chave": "magos-do-porto", "peso": 2, "eco": "No porto de Novigrad, um barqueiro pisca para o grupo quando ninguém está olhando." } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Caçador de bruxas", "tier": "dr-2", "quantidade": "2-3" }, { "inimigo": "guarda", "quantidade": 1 }],
+                  "letal": false,
+                  "vitoria": { "texto": ["O barco sai no meio da confusão. A chefe da rede grita do convés: a moça foi para Skellige."], "efeitos": [{ "xp": 10 }] },
+                  "derrota": { "texto": ["O grupo passa a noite numa cela fedorenta e sai de manhã com multa e hematomas. Os magos escaparam; num bilhete passado pela grade, a rede conta: Skellige."] },
+                  "fuga": { "texto": ["O grupo some pelos telhados enquanto o barco sai. Um bilhete na porta da estalagem diz só: Skellige."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Trocar o esconderijo dos magos por uma pista",
+          "resultado": {
+            "texto": ["Os caçadores de bruxas pagam bem e falam mais ainda: a moça fugiu para Skellige num navio do clã an Craite. Na manhã seguinte, a pira da Praça do Hierarca está acesa de novo. O grupo não vai ver."],
+            "efeitos": [
+              { "xp": 6 },
+              { "creditos": "dr" },
+              { "flag": { "nome": "compaixao", "somar": -2 } },
+              { "flag": { "nome": "cacada", "valor": 3 } },
+              { "reputacao": { "faccao": "cacadores-de-bruxas", "valor": 15 } },
+              { "reputacao": { "faccao": "magos", "valor": -15 } },
+              { "lembrar": { "tipo": "traicao", "texto": "O grupo entregou o esconderijo dos magos de Novigrad aos caçadores de bruxas.", "chave": "entregou-magos", "peso": 3, "eco": "Em Novigrad, quem tem cheiro de magia muda de calçada quando o grupo passa." } }
+            ]
+          }
+        },
+        {
+          "texto": "Convencer o sargento do portão a olhar para o outro lado",
+          "quando": { "temAlguma": ["talents/communication-talent", "talents/administrative-talent"] },
+          "dica": "Um Talent de conversa ou papelada: um sargento cansado aceita um bom motivo para não ver nada.",
+          "resultado": {
+            "texto": ["Um papel carimbado, uma história bem contada e uma bolsa pequena: o sargento decide que aquelas carroças já foram revistadas. Os magos passam pelo portão como sacos de nabo. A rede cumpre a palavra: a moça foi para Skellige."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "compaixao", "somar": 1 } }, { "flag": { "nome": "cacada", "valor": 3 } }, { "reputacao": { "faccao": "magos", "valor": 10 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-divida-das-damas",
+      "titulo": "A dívida das Damas",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "velen",
+      "texto": [
+        "Um corvo pousa no ombro de {contractor} e fala com a voz de três velhas: chegou a hora do favor. A aldeia de Mulas Mortas está devendo o dízimo ao pântano, e o grupo vai buscar.",
+        "Na aldeia, as famílias guardam o pouco que a guerra deixou. O dízimo das Damas é o inverno inteiro delas."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar o dízimo do próprio bolso",
+          "resultado": {
+            "texto": ["O grupo compra o que as Damas pedem na feira de outra aldeia e leva até a beira do pântano. O corvo conta tudo, aprova e conta mais: a moça de cabelo cinzento fugiu para Skellige, e a Caçada foi atrás. Mulas Mortas não fica sabendo de quem a salvou do inverno."],
+            "efeitos": [{ "xp": 8 }, { "creditos": "-dr" }, { "flag": { "nome": "compaixao", "somar": 1 } }, { "flag": { "nome": "cacada", "valor": 3 } }, { "cumprirPromessa": "favor-das-damas" }]
+          }
+        },
+        {
+          "texto": "Recolher o dízimo à força",
+          "resultado": {
+            "texto": ["Ninguém em Mulas Mortas resiste muito. O dízimo vai para o pântano numa carroça, e o corvo conta o que prometeu: Skellige. Na saída da aldeia, uma mulher cospe no chão por onde o grupo passa."],
+            "efeitos": [
+              { "xp": 6 },
+              { "flag": { "nome": "compaixao", "somar": -2 } },
+              { "flag": { "nome": "cacada", "valor": 3 } },
+              { "cumprirPromessa": "favor-das-damas" },
+              { "lembrar": { "tipo": "ofensa", "texto": "O grupo arrancou o dízimo das Damas da aldeia de Mulas Mortas.", "chave": "dizimo-de-mulas-mortas", "peso": 2, "eco": "Nas estradas de Velen, há aldeia que tranca a porta quando vê o grupo chegando." } }
+            ]
+          }
+        },
+        {
+          "texto": "Cumprir o trato à letra e enganar as Damas",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O trato dizia 'o dízimo de Mulas Mortas', e não 'a comida'. O grupo entrega o dízimo de uma colheita de pedras, contadas uma a uma. As três riem tanto que esquecem de ficar bravas, e dão a pista de brinde: Skellige."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "compaixao", "somar": 1 } }, { "flag": { "nome": "cacada", "valor": 3 } }, { "cumprirPromessa": "favor-das-damas" }]
+          },
+          "falha": {
+            "texto": ["As Damas não acham graça nenhuma. Aceitam o trato como pago, mas cobram juros em sangue: uma noite de febre para cada um do grupo. A pista vem, amarga: Skellige."],
+            "efeitos": [{ "xp": 6 }, { "dano": 25 }, { "flag": { "nome": "cacada", "valor": 3 } }, { "cumprirPromessa": "favor-das-damas" }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-salao-dos-clas",
+      "titulo": "O salão dos clãs",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "kaer-trolde",
+      "texto": [
+        "O salão de Kaer Trolde está cheio de jarls e de cerveja. O rei de Skellige morreu, os clãs brigam pela coroa, e no meio da festa chega a notícia: a Caçada Selvagem arrasou uma aldeia de pescadores numa ilha do norte.",
+        "Uma sobrevivente jura que viu a moça de cabelo cinzento lutando contra os cavaleiros de osso. Ninguém no salão concorda em como ir atrás, e a briga começa antes do segundo barril."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar a investigar o ataque com cabeça fria",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["As marcas de gelo, o rastro de um portal, o barco que sumiu: o grupo monta a história antes de os jarls terminarem de gritar. A moça escapou pelo portal, e os bruxos mandam avisar que vão esperar a Caçada em Kaer Morhen. Um velho druida desenha o caminho do vale numa pele de cabra."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "compaixao", "somar": 1 } }, { "flag": { "nome": "cacada", "valor": 4 } }, { "reputacao": { "faccao": "skellige", "valor": 15 } }, { "descobrir": "kaer-morhen" }]
+          },
+          "falha": {
+            "texto": ["O grupo erra metade das contas, mas a outra metade basta: a moça escapou, e os bruxos vão esperar a Caçada em Kaer Morhen. Um druida desenha o caminho do vale, resmungando."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "cacada", "valor": 4 } }, { "reputacao": { "faccao": "skellige", "valor": 10 } }, { "descobrir": "kaer-morhen" }]
+          }
+        },
+        {
+          "texto": "Provar o valor do grupo na briga do banquete",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Três mesas viradas, dois jarls no chão e muita risada depois, o salão decide que o grupo merece ouvir a verdade: a moça escapou da Caçada, e os bruxos vão esperar os cavaleiros em Kaer Morhen. Alguém desenha o caminho num escudo."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "cacada", "valor": 4 } }, { "reputacao": { "faccao": "skellige", "valor": 15 } }, { "descobrir": "kaer-morhen" }]
+          },
+          "falha": {
+            "texto": ["O grupo acorda embaixo de uma mesa, com dor em lugares novos. Os skelligenses gostaram do esforço: um deles conta da fuga da moça e de Kaer Morhen, e desenha o caminho com carvão no braço de {contractor}."],
+            "efeitos": [{ "xp": 6 }, { "dano": 15 }, { "flag": { "nome": "cacada", "valor": 4 } }, { "reputacao": { "faccao": "skellige", "valor": 5 } }, { "descobrir": "kaer-morhen" }]
+          }
+        },
+        {
+          "texto": "Ganhar a queda de braço e o respeito do salão",
+          "quando": { "temAlguma": ["talents/athletic-talent", "talents/martial-talent"] },
+          "dica": "Um Talent de corpo: em Skellige, força bem usada vale mais que discurso.",
+          "resultado": {
+            "texto": ["Um ferreiro do tamanho de um urso perde a queda de braço e abraça {contractor} como irmão. O salão inteiro escuta o grupo depois disso, e alguém conta da moça, dos bruxos e do vale de Kaer Morhen."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "cacada", "valor": 4 } }, { "reputacao": { "faccao": "skellige", "valor": 20 } }, { "descobrir": "kaer-morhen" }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-batalha-de-kaer-morhen",
+      "titulo": "A batalha de Kaer Morhen",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "kaer-morhen",
+      "texto": [
+        "Os bruxos da Escola do Lobo passaram dias enchendo o vale de armadilhas. As feiticeiras desenham círculos nas muralhas, e todo mundo que sabe segurar uma arma está no pátio.",
+        "Ao anoitecer, o frio desce de uma vez. A névoa branca cobre o vale, e dentro dela vêm os cavaleiros de armadura de osso, com cães de gelo na frente.",
+        { "quando": { "flag": { "nome": "compaixao", "min": 3 } }, "texto": "No pátio, um bruxo velho cumprimenta o grupo com a cabeça. A fama de quem ajuda sem cobrar chegou antes de vocês." },
+        { "quando": { "lembra": "entregou-magos" }, "texto": "Uma das feiticeiras sabe o que aconteceu em Novigrad. Ela não diz nada; só se posiciona longe do grupo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Segurar o portão ao lado dos bruxos",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O portão aguenta. Os cães de gelo se quebram nas lâminas, e os cavaleiros recuam para a névoa quando a primeira torre cai em cima deles. Ao amanhecer, a Caçada se foi."],
+            "efeitos": [{ "xp": 18 }, { "flag": { "nome": "cacada", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Os cavaleiros chegam ao portão antes do círculo das feiticeiras acender."],
+            "efeitos": [
+              { "flag": { "nome": "cacada", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Cavaleiro da Caçada Selvagem", "tier": "dr-1", "quantidade": "2-3" }, { "nome": "Cão de gelo", "tier": "dr-2", "tags": ["mt"], "quantidade": 2 }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["O último cavaleiro cai de joelhos e se desfaz em gelo. Ao amanhecer, a névoa sobe e a Caçada se foi."], "efeitos": [{ "xp": 18 }] },
+                  "derrota": { "texto": ["O grupo cai no pátio, e os bruxos fecham a brecha por cima. Quando {contractor} abre os olhos, é dia, e a Caçada recuou."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Tirar quem não luta pelas passagens de baixo",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Pelos túneis velhos da fortaleza, o grupo leva os feridos e os que vieram só para ajudar até uma gruta do outro lado do vale. Ninguém fica para trás. Ao amanhecer, a Caçada recua de uma fortaleza que não tem mais ninguém para levar."],
+            "efeitos": [{ "xp": 15 }, { "flag": { "nome": "compaixao", "somar": 1 } }, { "flag": { "nome": "cacada", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Um túnel desaba no meio do caminho, e o grupo cava com as mãos para os últimos passarem. Saem todos, arranhados. Lá fora, a névoa já está subindo."],
+            "efeitos": [{ "xp": 10 }, { "dano": 20 }, { "flag": { "nome": "compaixao", "somar": 1 } }, { "flag": { "nome": "cacada", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Reforçar o círculo das feiticeiras com o que a build tem",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/blessed-talent", "talents/psychic-talent"] },
+          "dica": "Um Talent místico: o círculo das feiticeiras aceita mais uma fonte.",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O círculo acende com força dobrada. A névoa recua da muralha como água de uma pedra quente, e os cavaleiros ficam presos do lado de fora até o amanhecer."],
+            "efeitos": [{ "xp": 18 }, { "flag": { "nome": "cacada", "valor": 5 } }, { "reputacao": { "faccao": "magos", "valor": 10 } }]
+          },
+          "falha": {
+            "texto": ["O círculo segura, mas cobra: o grupo cai de joelhos, sem fôlego, quando a névoa finalmente vai embora."],
+            "efeitos": [{ "xp": 12 }, { "dano": 25 }, { "flag": { "nome": "cacada", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Ir embora antes de a névoa chegar",
+          "resultado": {
+            "texto": ["O grupo pega a trilha de cima enquanto todo mundo olha para baixo. Ninguém tenta impedir. Da crista, dá para ouvir a batalha a noite inteira."],
+            "efeitos": [{ "xp": 3 }, { "flag": "fugiu" }, { "flag": { "nome": "compaixao", "somar": -2 } }, { "flag": { "nome": "cacada", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "quadro-de-contratos",
+      "titulo": "Contrato no quadro de avisos",
+      "categoria": "missao",
+      "lugar": ["pomar-branco", "novigrad"],
+      "periodo": ["manha", "tarde"],
+      "intervalo": 4,
+      "texto": [
+        "No quadro de avisos, entre editais do exército e anúncios de cabra perdida, um papel escrito por mão trêmula: uma aparição de vestido branco anda pelo campo de trigo ao meio-dia, e quem passa por ela não volta.",
+        "A recompensa é pouca. Quem assina é uma viúva que mora no campo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pesquisar a aparição antes de ir",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Um bestiário velho da taverna e duas conversas depois, o grupo sabe: é uma noiva morta no dia do casamento, presa a um anel. Desenterrado o anel e queimado o véu, a aparição some sem uma briga. A viúva chora e paga o que tem."],
+            "efeitos": [
+              { "xp": 8 },
+              { "creditos": "dr/2" },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo libertou a aparição do campo de trigo.", "chave": "aparicao-do-campo", "eco": "No campo de trigo, a viúva deixa um ramo de flores no lugar onde a aparição andava." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Os livros dizem uma coisa, os aldeões outra. O grupo vai ao campo ao meio-dia sem saber direito o que procura, e ela aparece."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "espectro" }],
+                  "vitoria": { "texto": ["A aparição se desfaz em poeira de luz. A viúva paga o que tem."], "efeitos": [{ "xp": 8 }, { "creditos": "dr/2" }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo venceu a aparição do campo de trigo.", "chave": "aparicao-do-campo", "eco": "No campo de trigo, a viúva deixa um ramo de flores no lugar onde a aparição andava." } }] },
+                  "fuga": { "texto": ["O grupo sai do campo correndo, com o calor do meio-dia queimando nas costas. A aparição continua lá."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ir ao campo ao meio-dia e resolver com aço",
+          "resultado": {
+            "texto": ["A aparição sobe do trigo como fumaça quente."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "espectro" }],
+                  "vitoria": { "texto": ["Ela se desfaz com um grito que não termina nunca, até terminar. A viúva paga o que tem."], "efeitos": [{ "xp": 8 }, { "creditos": "dr/2" }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo venceu a aparição do campo de trigo.", "chave": "aparicao-do-campo", "eco": "No campo de trigo, a viúva deixa um ramo de flores no lugar onde a aparição andava." } }] },
+                  "fuga": { "texto": ["O grupo se joga no rio para escapar do calor. A aparição continua no campo."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar o papel para outro caçador",
+          "resultado": { "texto": ["O papel fica no quadro. Na semana seguinte, alguém escreveu embaixo: 'ainda lá'."] }
+        }
+      ]
+    },
+    {
+      "id": "bruxo-na-estrada",
+      "titulo": "Um bruxo na fogueira",
+      "categoria": "encontro",
+      "lugar": ["velen", "ard-skellig", "pomar-branco"],
+      "periodo": ["tarde", "noite"],
+      "intervalo": 4,
+      "alvo": { "banco": { "tierMin": "dr-4", "tierMax": "dr+1", "grupo": "bruxos" } },
+      "texto": [
+        "Uma fogueira pequena na beira do caminho, duas espadas encostadas numa pedra e {alvo} meditando de olhos fechados, com olhos de gato que se abrem quando o grupo chega a vinte passos.",
+        { "quando": { "lembra": "grifo-de-pomar-branco" }, "texto": "Bruxo nenhum gosta de gente fazendo o trabalho deles de graça. Mas {alvo} ouviu do grifo de Pomar Branco, e o tom é mais de curiosidade que de bronca." },
+        { "quando": { "memoriaDoAlvo": { "ajudas": { "min": 1 } } }, "texto": "{alvo} reconhece o grupo e afasta a panela do fogo para dar lugar." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Dividir a fogueira e trocar notícias de monstros",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "troca" },
+          "sucesso": {
+            "texto": ["Uma noite de histórias de afogadores, nekkers e contratos mal pagos. {alvo} ensina como se acha o ninho de uma endriaga pelo cheiro e ri, uma vez, curto."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 15 }, { "lembrar": { "tipo": "conversa", "texto": "O grupo dividiu a fogueira com {alvo} na estrada.", "pessoa": "alvo", "chave": "fogueira-com-bruxo" } }]
+          },
+          "falha": {
+            "texto": ["{alvo} responde com monossílabos e volta a meditar. Pelo menos a fogueira estava quente."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 3 }]
+          }
+        },
+        {
+          "texto": "Pedir uma luta de treino",
+          "resultado": {
+            "texto": ["{alvo} levanta sem pressa e pega a espada de aço, não a de prata."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "amistoso": true,
+                  "vitoria": { "texto": ["{alvo} embainha a espada e acena com a cabeça. De bruxo, isso é quase um elogio."], "efeitos": [{ "xp": 8 }, { "afinidade": 10 }] },
+                  "derrota": { "texto": ["Três passos, um giro, e {contractor} está de costas na grama. {alvo} estende a mão para levantar."], "efeitos": [{ "xp": 5 }, { "afinidade": 5 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Cumprimentar e seguir viagem",
+          "resultado": { "texto": ["Um aceno de longe. Os olhos de gato acompanham o grupo até a curva."] }
+        }
+      ]
+    },
+    {
+      "id": "feiticeira-no-porao",
+      "titulo": "Uma feiticeira no porão",
+      "categoria": "faccao",
+      "lugar": "novigrad",
+      "intervalo": 5,
+      "alvo": { "banco": { "tierMin": "dr-3", "tierMax": "dr+1", "grupo": "feiticeiras" } },
+      "texto": [
+        "Um padeiro puxa o grupo para dentro da loja e tranca a porta. No porão, entre sacos de farinha, está {alvo}, de capuz e com uma pulseira de dimerítio arrancada à força do pulso. Os caçadores de bruxas estão revistando a rua.",
+        "Escondida, {alvo} só precisa de um lugar num barco para fora da cidade. Entregue, vale uma bolsa de coroas."
+      ],
+      "escolhas": [
+        {
+          "texto": "Esconder {alvo} e prometer um lugar num barco",
+          "resultado": {
+            "texto": ["O grupo distrai a patrulha na porta da padaria até ela virar a esquina. {alvo} agradece do jeito de quem não está acostumado a precisar de ninguém, e cobra a promessa com os olhos."],
+            "efeitos": [
+              { "xp": 5 },
+              { "afinidade": 15 },
+              { "reputacao": { "faccao": "magos", "valor": 8 } },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo escondeu {alvo} dos caçadores de bruxas num porão de Novigrad.", "pessoa": "alvo", "chave": "escondeu-feiticeira", "peso": 2, "eco": "Em Novigrad, o padeiro da rua do porto separa sempre um pão a mais para o grupo." } },
+              { "promessa": { "chave": "barco-para-a-feiticeira", "texto": "Conseguir um lugar num barco para {alvo} sair de Novigrad", "prazo": 6, "pessoa": "alvo" } }
+            ]
+          }
+        },
+        {
+          "texto": "Despistar a patrulha com uma ilusão ou um truque",
+          "teste": { "tipo": "mistico", "dificuldade": "dr-1" },
+          "sucesso": {
+            "texto": ["Os caçadores juram ter visto uma mulher de capuz correndo para o lado oposto, e vão atrás. {alvo} tira a pulseira do pulso com a ajuda do grupo e some pela porta dos fundos, devendo um favor."],
+            "efeitos": [{ "xp": 7 }, { "afinidade": 20 }, { "reputacao": { "faccao": "magos", "valor": 10 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo tirou {alvo} das mãos dos caçadores de bruxas em Novigrad.", "pessoa": "alvo", "chave": "escondeu-feiticeira", "peso": 2, "eco": "Em Novigrad, o padeiro da rua do porto separa sempre um pão a mais para o grupo." } }]
+          },
+          "falha": {
+            "texto": ["A ilusão tremula na hora errada. Um caçador vê e chama os outros."],
+            "efeitos": [
+              { "reputacao": { "faccao": "magos", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Caçador de bruxas", "tier": "dr-2", "quantidade": "2-3" }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os caçadores fogem para chamar reforço. {alvo} já foi, pela porta dos fundos, devendo um favor."], "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "reputacao": { "faccao": "cacadores-de-bruxas", "valor": -10 } }] },
+                  "derrota": { "texto": ["A patrulha leva o grupo para a delegacia e solta de manhã. {alvo} escapou na confusão."] },
+                  "fuga": { "texto": ["O grupo corre por um lado, {alvo} pelo outro. Cada um com os próprios caçadores atrás."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Chamar a patrulha e receber a recompensa",
+          "resultado": {
+            "texto": ["Os caçadores de bruxas descem ao porão. {alvo} não grita, só olha para {contractor} enquanto é levada. O padeiro fecha a loja no dia seguinte e some da cidade."],
+            "efeitos": [
+              { "creditos": "dr" },
+              { "afinidade": -30 },
+              { "reputacao": { "faccao": "cacadores-de-bruxas", "valor": 10 } },
+              { "reputacao": { "faccao": "magos", "valor": -15 } },
+              { "lembrar": { "tipo": "traicao", "texto": "O grupo entregou {alvo} aos caçadores de bruxas.", "pessoa": "alvo", "chave": "entregou-feiticeira", "peso": 3 } }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "um-barco-no-cais",
+      "titulo": "Um barco no cais",
+      "categoria": "conversa",
+      "lugar": "novigrad",
+      "quando": { "promessa": "barco-para-a-feiticeira" },
+      "intervalo": 1,
+      "texto": [
+        "No cais, um drakkar de Skellige carrega barris de hidromel. O capitão, um homem de barba trançada, aceita passageiros que não fazem perguntas, desde que alguém pague ou trabalhe.",
+        "A feiticeira que o grupo escondeu espera num beco, de capuz, contando os dias."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar a passagem",
+          "resultado": {
+            "texto": ["Uma bolsa troca de mão, e a feiticeira sobe a bordo como mais uma lavadeira. Na proa, ela levanta a mão para o grupo uma vez, antes de o drakkar sumir no nevoeiro."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "-dr/2" }, { "reputacao": { "faccao": "magos", "valor": 8 } }, { "cumprirPromessa": "barco-para-a-feiticeira" }]
+          }
+        },
+        {
+          "texto": "Carregar os barris em troca da passagem",
+          "teste": { "tipo": "fisico", "dificuldade": "dr-1" },
+          "sucesso": {
+            "texto": ["Duas horas de barril no ombro e o capitão ri, satisfeito. A feiticeira sobe a bordo sem pagar uma coroa."],
+            "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "magos", "valor": 8 } }, { "reputacao": { "faccao": "skellige", "valor": 5 } }, { "cumprirPromessa": "barco-para-a-feiticeira" }]
+          },
+          "falha": {
+            "texto": ["Um barril cai no mar. O capitão cobra o hidromel perdido, mas leva a passageira mesmo assim."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "-dr/2" }, { "dano": 10 }, { "cumprirPromessa": "barco-para-a-feiticeira" }]
+          }
+        },
+        {
+          "texto": "Procurar outro barco outro dia",
+          "resultado": { "texto": ["O drakkar sai sem ela. A feiticeira volta para o beco e não diz nada."] }
+        }
+      ]
+    },
+    {
+      "id": "cacadores-na-porta",
+      "titulo": "Caçadores de bruxas na estalagem",
+      "categoria": "faccao",
+      "lugar": "novigrad",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 5,
+      "texto": [
+        "Quatro caçadores de bruxas entram na estalagem e começam a revistar mesas. Procuram 'cúmplices de bruxaria'.",
+        { "quando": { "lembra": "escondeu-feiticeira" }, "texto": "O sargento vem direto na mesa do grupo. Alguém viu quem distraiu a patrulha na rua da padaria." },
+        { "quando": { "lembra": "magos-do-porto" }, "texto": "Um deles tem um corte recente no rosto e olha para o grupo como quem conhece de algum cais." },
+        { "quando": { "lembra": "entregou-magos" }, "texto": "O sargento reconhece o grupo e passa reto, com um aceno de cumplicidade. Na mesa do lado, um alquimista é arrastado para fora." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Encarar os caçadores",
+          "resultado": {
+            "texto": ["Cadeiras arrastam. O taverneiro esconde as canecas boas."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Caçador de bruxas", "tier": "dr-2", "quantidade": 3 }, { "inimigo": "guarda" }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os caçadores saem arrastando o sargento. A estalagem inteira paga uma rodada para o grupo, baixinho."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "cacadores-de-bruxas", "valor": -10 } }, { "reputacao": { "faccao": "magos", "valor": 5 } }] },
+                  "derrota": { "texto": ["Uma noite na cela da Ordem e uma multa pesada para sair."], "efeitos": [{ "creditos": "-dr/2" }] },
+                  "fuga": { "texto": ["O grupo sai pela janela da cozinha, com a cidade inteira gritando atrás."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pagar a 'taxa de inspeção' do sargento",
+          "resultado": {
+            "texto": ["Uma bolsa some no bolso do sargento, e o grupo deixa de existir para os caçadores. O alquimista da mesa do lado não teve a mesma sorte."],
+            "efeitos": [{ "creditos": "-dr/2" }, { "reputacao": { "faccao": "cacadores-de-bruxas", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Falar a língua deles: citar o Fogo Eterno",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Dois versículos bem colocados e uma cara de fiel ofendido, e o sargento pede desculpas pelo incômodo. Leva o alquimista mesmo assim, mas deixa o grupo em paz."],
+            "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "cacadores-de-bruxas", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["O versículo sai errado. O sargento sorri e manda revistar as bolsas do grupo, uma por uma, devagar."],
+            "efeitos": [{ "xp": 2 }, { "creditos": "-dr/2" }, { "reputacao": { "faccao": "cacadores-de-bruxas", "valor": -5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aposta-de-gwent",
+      "titulo": "Dívida de gwent",
+      "categoria": "encontro",
+      "lugar": "novigrad",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 6,
+      "alvo": { "banco": { "tierMin": "dr-6", "tierMax": "dr", "grupo": "novigrad" } },
+      "texto": [
+        "Numa taverna do porto, {alvo} perdeu no gwent para a pessoa errada. Dois capangas do Rei dos Mendigos seguram a mesa e dizem o valor da dívida em voz alta, para a taverna inteira ouvir.",
+        "{alvo} olha para o grupo com a cara de quem não tem a quantia nem tem para onde correr."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar a dívida de {alvo}",
+          "resultado": {
+            "texto": ["As coroas vão para a mesa. Os capangas contam, guardam e olham para o grupo com outro interesse: quem paga dívida dos outros tem dinheiro sobrando. {alvo} promete devolver. Um dia."],
+            "efeitos": [
+              { "xp": 3 },
+              { "creditos": "-dr/2" },
+              { "afinidade": 20 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo pagou a dívida de gwent de {alvo} com os homens do Rei dos Mendigos.", "pessoa": "alvo", "chave": "divida-de-gwent", "eco": "Nas tavernas do porto de Novigrad, sabem que o grupo paga dívida de amigo." } },
+              { "consequencia": { "situacao": "cobradores-voltam", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "Os homens do Rei dos Mendigos viram o grupo pagar por {alvo}, e vão querer mais." } }
+            ]
+          }
+        },
+        {
+          "texto": "Desafiar o ganhador para uma revanche valendo a dívida",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Três rodadas, uma carta de clima no momento certo, e a dívida some. {alvo} abraça {contractor} na frente de todo mundo. Os capangas saem resmungando."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 20 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo ganhou a revanche de gwent e livrou {alvo} da dívida.", "pessoa": "alvo", "chave": "divida-de-gwent" } }]
+          },
+          "falha": {
+            "texto": ["O grupo perde também, e agora a dívida é dobrada e dividida. {alvo} ri de nervoso. O Rei dos Mendigos vai lembrar dos dois nomes."],
+            "efeitos": [
+              { "xp": 2 },
+              { "creditos": "-dr/2" },
+              { "afinidade": 10 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo dividiu com {alvo} uma dívida de gwent com o Rei dos Mendigos.", "pessoa": "alvo", "chave": "divida-de-gwent" } },
+              { "consequencia": { "situacao": "cobradores-voltam", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "O Rei dos Mendigos ainda quer receber de {alvo} e do grupo." } }
+            ]
+          }
+        },
+        {
+          "texto": "Botar os capangas para fora na marra",
+          "teste": { "tipo": "fisico", "dificuldade": "dr-2" },
+          "sucesso": {
+            "texto": ["Os dois capangas aterrissam na lama da rua. A taverna aplaude. {alvo} sabe que isso não acabou, e o grupo também."],
+            "efeitos": [
+              { "xp": 5 },
+              { "afinidade": 15 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo botou os capangas do Rei dos Mendigos para fora por {alvo}.", "pessoa": "alvo", "chave": "divida-de-gwent" } },
+              { "consequencia": { "situacao": "cobradores-voltam", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "Os capangas jogados na lama prometeram voltar com os amigos." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Os capangas são mais duros que pareciam. A briga termina com o taverneiro jogando todo mundo para a rua, e a dívida ainda de pé."],
+            "efeitos": [{ "dano": 15 }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Não se meter",
+          "resultado": { "texto": ["O grupo termina a cerveja. Quando sai, {alvo} está lavando pratos na cozinha da taverna para pagar a primeira parcela."] }
+        }
+      ]
+    },
+    {
+      "id": "cobradores-voltam",
+      "titulo": "Os cobradores voltam",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["novigrad", "pomar-branco", "velen"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "{alvo} chega correndo, sem fôlego: os homens do Rei dos Mendigos voltaram, agora seis, e querem a dívida, os juros e uma lição para quem se meteu. Atrás de {alvo}, na esquina, eles já aparecem.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": { "min": 1 } } }, "texto": "{alvo} não pede nada. Só fica do lado do grupo, porque da última vez foi o grupo que ficou do lado de {alvo}." },
+        { "quando": { "lembra": "divida-de-gwent" }, "texto": "O chefe dos capangas lembra da taverna do porto, da dívida e de quem pagou ou brigou por ela." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Resolver de uma vez, na rua",
+          "resultado": {
+            "texto": ["Seis contra o grupo, numa rua estreita."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 4 }, { "inimigo": "veterano" }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os capangas recolhem os dentes e somem. Dias depois, um recado chega pelo taverneiro: o Rei dos Mendigos considera a conta fechada. {alvo} conta a história para quem quiser ouvir."], "efeitos": [{ "xp": 10 }, { "afinidade": 15 }] },
+                  "derrota": { "texto": ["Os capangas levam as bolsas e deixam o recado: agora está pago. {alvo} ajuda o grupo a levantar."], "efeitos": [{ "creditos": "-dr/2" }, { "afinidade": 10 }] },
+                  "fuga": { "texto": ["O grupo e {alvo} somem pelos becos do porto. A dívida continua no ar, mas os capangas perdem o rastro."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Negociar uma última parcela com o chefe",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Uma parcela razoável e a promessa de que ninguém vai contar ao Rei dos Mendigos como os capangas apanharam da última vez. O chefe aceita. {alvo} respira pela primeira vez em dias."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "-dr/2" }, { "afinidade": 15 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo fechou a dívida de {alvo} com o Rei dos Mendigos.", "pessoa": "alvo", "chave": "divida-fechada" } }]
+          },
+          "falha": {
+            "texto": ["O chefe não quer parcela, quer exemplo. A conversa acaba em empurrão, e o grupo e {alvo} saem com hematomas e a dívida paga a preço cheio."],
+            "efeitos": [{ "dano": 15 }, { "creditos": "-dr" }, { "afinidade": 10 }]
+          }
+        },
+        {
+          "texto": "Deixar {alvo} cuidar da própria dívida",
+          "resultado": {
+            "texto": ["O grupo dá as costas. {alvo} não grita, não pede. Só fica parado na rua, olhando, enquanto os capangas chegam."],
+            "efeitos": [{ "afinidade": -25 }, { "lembrar": { "tipo": "abandono", "texto": "O grupo deixou {alvo} sozinho com os cobradores do Rei dos Mendigos.", "pessoa": "alvo", "chave": "abandonou-na-divida" } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "noite-de-saovine",
+      "titulo": "Noite de Saovine",
+      "categoria": "evento",
+      "lugar": "kaer-trolde",
+      "quando": { "evento": "saovine" },
+      "periodo": "noite",
+      "unica": false,
+      "intervalo": 20,
+      "texto": [
+        "Fogueiras em todas as encostas de Kaer Trolde, máscaras de palha e chifre, e um prato a mais em cada mesa para quem morreu no ano. Dizem que em Saovine os mortos sentam junto.",
+        "Uma velha do clã pede a alguém de fora para ficar de guarda no cemitério da colina até o amanhecer. Na festa, um bardo desafia qualquer um a contar uma história melhor que a dele."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar de guarda no cemitério até o amanhecer",
+          "teste": { "tipo": "mistico", "dificuldade": "dr-1" },
+          "sucesso": {
+            "texto": ["Uma luz azulada anda entre as pedras de madrugada, para diante de {contractor}, e vai embora em paz. De manhã, a velha conta que era o marido dela, e que agora ele pode descansar."],
+            "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "skellige", "valor": 8 } }]
+          },
+          "falha": {
+            "texto": ["Alguma coisa fria passa a noite tentando sair da terra. O grupo segura até o sol nascer e volta para o salão tremendo."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }, { "reputacao": { "faccao": "skellige", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Aceitar o desafio do bardo",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A história do grupo, contada do jeito certo, faz o salão inteiro bater nas mesas. O bardo paga a bebida e jura que vai roubar o final."],
+            "efeitos": [{ "xp": 5 }, { "curar": 15 }, { "reputacao": { "faccao": "skellige", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["A história tem um bom começo e nenhum fim. O salão ri, mas ri com carinho, e alguém enche a caneca do grupo mesmo assim."],
+            "efeitos": [{ "xp": 2 }, { "curar": 10 }]
+          }
+        },
+        {
+          "texto": "Só comer, beber e olhar as fogueiras",
+          "resultado": { "texto": ["Uma noite inteira sem nada para resolver. Em Skellige, isso também é sagrado."], "efeitos": [{ "curar": 25 }] }
+        }
+      ]
+    },
+    {
+      "id": "fogueira-na-estrada",
+      "titulo": "Acampamento na Terra de Ninguém",
+      "categoria": "calmaria",
+      "lugar": ["velen", "ard-skellig", "pantano-torto"],
+      "periodo": "noite",
+      "intervalo": 3,
+      "companion": {},
+      "texto": [
+        "Não há estalagem a meio dia de caminhada. O grupo acende uma fogueira num moinho abandonado, e lá fora os uivos começam cedo.",
+        "{companion} olha o terreno, as janelas quebradas e o caminho do rio, e propõe um jeito de passar a noite sem acordar com afogador no pé."
+      ],
+      "escolhas": [
+        {
+          "texto": "Fazer como {companion} sugeriu",
+          "resultado": {
+            "texto": ["{companion} cuida do jeito que só {companion} sabe: armadilhas, vigia, um truque da própria terra. A noite passa sem nenhum susto, e de manhã a conversa em volta da fogueira apagada é mais leve que de costume."],
+            "efeitos": [{ "curar": 30 }, { "xp": 3 }, { "relacao": { "quem": "companion", "confianca": 3, "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Revezar a vigia, como manda o costume",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr-2" },
+          "sucesso": {
+            "texto": ["Quem estava de vigia vê os olhos na beira do rio a tempo de jogar mais lenha. Os bichos desistem. Todo mundo dorme um pouco."],
+            "efeitos": [{ "curar": 20 }, { "xp": 3 }]
+          },
+          "falha": {
+            "texto": ["A vigia cochila. Acordam com dois afogadores no moinho."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera", "quantidade": 2 }],
+                  "vitoria": { "texto": ["Os afogadores voltam para a água, menos dois. O resto da noite é curto."], "efeitos": [{ "xp": 4 }, { "curar": 10 }] }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "curandeira-do-cla",
+      "titulo": "A curandeira do clã",
+      "categoria": "companion",
+      "lugar": ["kaer-trolde", "pomar-branco"],
+      "intervalo": 3,
+      "companion": { "ferida": true },
+      "texto": [
+        "{companion} está pior do que admite: o ferimento da última luta abriu de novo, e a cor do rosto não engana ninguém.",
+        "Uma curandeira do lugar, de mãos cheias de cicatriz, olha a ferida e diz que tem dois remédios: um caro e lento, outro barato e que arde como fogo de forja."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar o remédio lento e deixar {companion} descansar",
+          "resultado": {
+            "texto": ["Um dia inteiro de cama, ervas e caldo. {companion} reclama do tédio até dormir. Acorda sem febre, e com uma bronca da curandeira por não ter vindo antes."],
+            "efeitos": [{ "creditos": "-dr/2" }, { "curar": 50 }, { "tempo": 1 }, { "relacao": { "quem": "companion", "confianca": 2, "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Usar o remédio que arde",
+          "teste": { "tipo": "fisico", "dificuldade": "dr-2" },
+          "sucesso": {
+            "texto": ["{companion} morde um pedaço de couro, o remédio queima, e em uma hora a ferida está fechada. A curandeira aprova com um grunhido."],
+            "efeitos": [{ "curar": 35 }, { "relacao": { "quem": "companion", "respeito": 2 } }]
+          },
+          "falha": {
+            "texto": ["O remédio arde demais. {companion} passa a noite com febre, mas de manhã a ferida fechou. Ninguém do grupo esquece quem segurou a mão de quem."],
+            "efeitos": [{ "curar": 20 }, { "relacao": { "quem": "companion", "amizade": 3 } }]
+          }
+        },
+        {
+          "texto": "Cuidar da ferida com o que a build traz",
+          "quando": { "temAlguma": ["talents/blessed-talent", "outros-perks/body-tune-up"] },
+          "dica": "Cura própria: o grupo não depende de ninguém para fechar uma ferida.",
+          "resultado": {
+            "texto": ["A curandeira assiste, de braços cruzados, {contractor} fechar a ferida sem uma erva. Depois pede para aprender. O grupo sai devendo nada e com uma amiga a mais."],
+            "efeitos": [{ "curar": 40 }, { "xp": 4 }, { "relacao": { "quem": "companion", "confianca": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-homem-dos-espelhos",
+      "titulo": "O homem dos espelhos",
+      "categoria": "encontro",
+      "raro": true,
+      "unica": true,
+      "lugar": "velen",
+      "periodo": "noite",
+      "alvo": { "nome": "Gaunter O'Dimm", "obra": "The Witcher" },
+      "texto": [
+        "Na encruzilhada, sentado numa pedra, um homem careca de sorriso fácil descasca uma maçã. Diz que se chama O'Dimm, vendedor de espelhos, e que estava esperando o grupo. Não explica como.",
+        "Oferece um desejo, qualquer um, em troca de um favor pequeno, no futuro. O vento para enquanto ele fala. Os corvos da forca olham todos para o mesmo lado."
+      ],
+      "escolhas": [
+        {
+          "texto": "Recusar com educação e seguir",
+          "resultado": {
+            "texto": ["O homem sorri como se a recusa já estivesse prevista também. 'Outra hora, então.' Quando o grupo olha para trás, a pedra está vazia, e a maçã descascada está em cima dela, inteira de novo."],
+            "efeitos": [{ "xp": 4 }, { "lembrar": { "tipo": "encontro", "texto": "O grupo recusou um trato de Gaunter O'Dimm na encruzilhada de Velen.", "pessoa": "alvo", "chave": "recusou-odimm", "peso": 3 } }]
+          }
+        },
+        {
+          "texto": "Pedir uma bolsa cheia, e nada mais",
+          "resultado": {
+            "texto": ["O homem ri, joga uma bolsa pesada no colo de {contractor} e anota alguma coisa num caderninho. 'Pequeno, como prometido.' Quando o grupo conta as moedas, são exatamente as de que precisaria, e nenhuma a mais."],
+            "efeitos": [{ "creditos": "dr*2" }, { "flag": "divida-com-odimm" }, { "lembrar": { "tipo": "promessa", "texto": "O grupo deve um favor a Gaunter O'Dimm.", "pessoa": "alvo", "chave": "divida-com-odimm", "peso": 3 } }]
+          }
+        },
+        {
+          "texto": "Propor uma charada no lugar do trato",
+          "teste": { "tipo": "mental", "dificuldade": 6 },
+          "sucesso": {
+            "texto": ["O homem pensa, sorri, pensa mais. E erra. Pela primeira vez o sorriso dele fica pequeno. 'Bem jogado.' Deixa um espelhinho de bolso como prêmio e some. No espelho, o rosto de {contractor} demora meio segundo a mais para piscar."],
+            "efeitos": [{ "xp": 15 }, { "lembrar": { "tipo": "segredo", "texto": "O grupo venceu Gaunter O'Dimm numa charada.", "pessoa": "alvo", "chave": "venceu-odimm", "peso": 3 } }]
+          },
+          "falha": {
+            "texto": ["O homem responde antes de a charada terminar e devolve outra, que ninguém resolve. 'Não se preocupem, essa fica de graça.' Some. O grupo anda até de manhã sem conseguir dormir."],
+            "efeitos": [{ "xp": 5 }, { "dano": 10 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rastro-no-pantano",
+      "titulo": "A criança que sumiu no brejo",
+      "categoria": "build",
+      "lugar": "pantano-torto",
+      "quando": { "temAlguma": ["talents/exploration-talent", "talents/land-talent", "outros-perks/mapper"] },
+      "intervalo": 6,
+      "texto": [
+        "Uma mãe chama um nome no meio da névoa, rouca de tanto chamar. O filho dela foi buscar lenha no Pântano Torto ontem e não voltou. Ninguém da aldeia entra ali depois de escurecer.",
+        { "quando": { "lembra": "orfaos-do-pantano" }, "texto": "Ela conhece o grupo: foram vocês que trouxeram as crianças do orfanato. É por isso que ela pede." },
+        "O chão é de lama mole, as trilhas se repetem e as árvores parecem mudar de lugar quando ninguém olha."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ler o pântano como quem sabe andar nele",
+          "dica": "Exploration Talent, Land Talent ou Mapper: trilha falsa não engana quem sabe ler o chão.",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr-1" },
+          "sucesso": {
+            "texto": ["Pegadas pequenas, um galho quebrado na altura de uma criança, um sapato preso na lama. O menino está numa ilhota, com frio e vivo, cercado de água que ele não sabia atravessar. Volta no colo de {contractor}."],
+            "efeitos": [
+              { "xp": 8 },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo achou no Pântano Torto um menino perdido.", "chave": "menino-do-brejo", "eco": "Na beira do pântano, uma mãe acena para o grupo toda vez que ele passa." } }
+            ]
+          },
+          "falha": {
+            "texto": ["O pântano engana o grupo por horas. Acham o menino de madrugada, quase sem voz, e voltam todos com lama até o peito e um afogador a menos no mundo."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }, { "lembrar": { "tipo": "resgate", "texto": "O grupo achou no Pântano Torto um menino perdido.", "chave": "menino-do-brejo", "eco": "Na beira do pântano, uma mãe acena para o grupo toda vez que ele passa." } }]
+          }
+        },
+        {
+          "texto": "Prometer voltar com ajuda de manhã",
+          "resultado": {
+            "texto": ["A mãe agradece e não sai da beira do pântano. De manhã, homens da aldeia acham o menino, vivo por sorte. Ela não olha mais para o grupo."],
+            "efeitos": [{ "xp": 1 }]
+          }
+        }
+      ]
+    }
+  ]
+}

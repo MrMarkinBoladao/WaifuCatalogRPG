@@ -1,0 +1,13 @@
+{
+  "_sobre": "Personalidades de Evangelion: traços e interesses de quem a obra define com clareza (lista em dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Shinji Ikari", "obra": "Evangelion", "tracos": ["timida", "gentil"], "interesses": ["musica", "comida"] },
+    { "nome": "Souryuu Asuka Langley", "obra": "Evangelion", "tracos": ["orgulhosa", "competitiva"], "interesses": ["compras", "treino"] },
+    { "nome": "Ayanami Rei", "obra": "Evangelion", "tracos": ["seria", "timida"], "interesses": ["leitura"] },
+    { "nome": "Katsuragi Misato", "obra": "Evangelion", "tracos": ["alegre", "leal"], "interesses": ["festa", "comida"] },
+    { "nome": "Akagi Ritsuko", "obra": "Evangelion", "tracos": ["calculista", "seria"], "interesses": ["tecnologia"] },
+    { "nome": "Ryoji Kaji", "obra": "Evangelion", "tracos": ["calculista", "alegre"], "interesses": ["natureza"] },
+    { "nome": "Ibuki Maya", "obra": "Evangelion", "tracos": ["gentil", "leal"], "interesses": ["tecnologia"] },
+    { "nome": "Horaki Hikari", "obra": "Evangelion", "tracos": ["seria", "gentil"], "interesses": ["comida"] }
+  ]
+}

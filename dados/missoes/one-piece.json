@@ -1,0 +1,41 @@
+{
+  "_sobre": "Missões da Company no East Blue (One Piece, condição Four Seas). Formato em docs/situacoes.md#missões.",
+  "missoes": [
+    {
+      "id": "cartazes-do-east-blue",
+      "titulo": "Cartazes do East Blue",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "One Piece", "condicaoDoMundo": "Four Seas" },
+      "descricao": ["Um cliente da Company coleciona cartazes de procurado riscados. Vença três lutas contra quem estiver cobrando pedágio nos portos do East Blue."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 7
+    },
+    {
+      "id": "rota-para-a-grand-line",
+      "titulo": "Rota para a Grand Line",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "One Piece", "condicaoDoMundo": "Four Seas", "campanhaEmAberto": true },
+      "descricao": ["A Company quer um relatório de quem atravessa o East Blue de verdade, ilha por ilha, até Loguetown. Feche dois capítulos da história e mapeie o caminho."],
+      "objetivos": [
+        { "tipo": "capitulo", "quantidade": 2, "descricao": "Fechar capítulos da história" },
+        { "tipo": "explorar", "quantidade": 3, "descricao": "Explorar" }
+      ],
+      "recompensa": "30 + dr*20",
+      "prazoDias": 18
+    },
+    {
+      "id": "vivo-de-preferencia",
+      "titulo": "Vivo, de preferência",
+      "escopo": "quick",
+      "categoria": "Incursions",
+      "quando": { "obra": "One Piece", "condicaoDoMundo": "Four Seas" },
+      "descricao": ["O cartaz diz 'vivo ou morto'. A Company diz 'vivo'. Capture alguém de tier 4 ou mais do East Blue."],
+      "objetivos": [{ "tipo": "capturar", "quantidade": 1, "filtro": { "tierMin": 4, "obra": "One Piece" }, "descricao": "Capturar alguém de One Piece, de tier 4 ou mais" }],
+      "recompensa": "15 + dr*8",
+      "prazoDias": 10
+    }
+  ]
+}

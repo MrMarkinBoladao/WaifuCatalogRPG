@@ -1,0 +1,201 @@
+{
+  "_sobre": "Honkai: Star Rail, condição Belobog: Jarilo-VI no tempo da Neve Eterna, quando a Guardiã Suprema Cocolia governa a cidade de cima e o Subsolo vive esquecido. O mapa cobre só a condição Belobog; as outras condições do mundo (Herta Space Station, Luofu, Penacony, Amphoreus, Planarcadia) são lugares e eras diferentes e usam o mapa genérico. A campanha segue o arco de Belobog (a chegada nas Planícies Nevadas, a Guarda Juba de Prata, o Subsolo, a verdade sobre a Guardiã Suprema) com gente de fora no meio; a tripulação do Expresso Astral anda pela cidade, mas a história é de quem o contractor encontra. Gente da obra que não aparece no banco (Welt, Oleg, Natalia) fica sem nome.",
+  "id": "honkai-star-rail",
+  "obra": "Honkai: Star Rail",
+  "condicao": "Belobog",
+  "moeda": { "formato": "{v} créditos", "porDolar": 100 },
+  "tema": { "destaque": "#8fd3ff", "segunda": "#d9a857", "clima": "Neve eterna sobre a última cidade de Jarilo-VI, e o calor das forjas no Subsolo." },
+  "lugares": [
+    {
+      "id": "planicie-nevada",
+      "nome": "Planícies Nevadas Exteriores",
+      "descricao": "Um campo branco sem fim fora das muralhas de Belobog, com postos da Guarda abandonados e cristais escuros de Fragmentum brotando do gelo.",
+      "tags": ["ermo", "ceu-aberto", "montanha"],
+      "inicio": true,
+      "calmo": "O vento varre a neve {periodo} e apaga as pegadas do grupo. Nada mais se mexe na planície."
+    },
+    {
+      "id": "distrito-administrativo",
+      "nome": "Distrito Administrativo",
+      "descricao": "O coração de Belobog: praças de pedra, a estátua da Guardiã, aquecedores a geotermia em cada esquina e a Guarda Juba de Prata em cada portão.",
+      "tags": ["cidade", "mercado", "lei", "seguro", "tecnologia"],
+      "calmo": "A praça segue a rotina {periodo}: filas de racionamento, guardas de capa prateada e gente apressada fugindo do frio."
+    },
+    {
+      "id": "passagem-de-backwater",
+      "nome": "Passagem de Backwater",
+      "descricao": "O bairro velho da cidade de cima, de oficinas, becos e bancas que vendem de tudo, perto o bastante do elevador do Subsolo para o contrabando passar.",
+      "tags": ["cidade", "mercado", "taverna"],
+      "calmo": "Em Backwater, {periodo}, os vendedores batem os pés para espantar o frio e ninguém pergunta o nome de ninguém."
+    },
+    {
+      "id": "cidade-de-boulder",
+      "nome": "Cidade de Boulder",
+      "descricao": "A maior cidade do Subsolo, escavada na rocha em volta das minas: casas de chapa, lanternas, a clínica de Natasha e um orgulho teimoso de quem foi esquecido lá em cima.",
+      "tags": ["povoado", "subterraneo", "taverna", "mercado"],
+      "calmo": "Boulder segue no seu ritmo {periodo}: picaretas ao longe, crianças correndo entre as passarelas, o cheiro de carvão em tudo."
+    },
+    {
+      "id": "grande-mina",
+      "nome": "Grande Mina",
+      "descricao": "Galerias fundas que sustentam o Subsolo, onde o Fragmentum começou a crescer nas paredes e os mineiros já não descem sozinhos.",
+      "tags": ["subterraneo", "ruinas", "ermo"],
+      "calmo": "Na mina, {periodo}, só pinga água e range madeira. O Fragmentum brilha fraco nas paredes, quieto por enquanto."
+    },
+    {
+      "id": "cidade-de-rivet",
+      "nome": "Cidade de Rivet",
+      "descricao": "Uma cidade mineira abandonada, com fornos frios, trilhos parados e autômatos antigos que ainda patrulham ruas sem ninguém.",
+      "tags": ["ruinas", "subterraneo", "tecnologia"],
+      "calmo": "Rivet está em silêncio {periodo}. Um autômato passa ao longe, repetindo uma ronda que ninguém mais manda fazer."
+    },
+    {
+      "id": "fortaleza-qlipoth",
+      "nome": "Fortaleza Qlipoth",
+      "descricao": "A sede da Guardiã Suprema, uma fortaleza de muralhas grossas no alto da cidade, onde se guarda o que Belobog prefere não saber.",
+      "tags": ["lei", "tecnologia", "cidade", "seguro"],
+      "quando": { "flag": { "nome": "belobog", "min": 4 } },
+      "calmo": "Os portões da Fortaleza Qlipoth ficam fechados {periodo}. Os guardas nas ameias olham para baixo sem piscar."
+    },
+    {
+      "id": "assentamento-dos-robos",
+      "nome": "Assentamento dos Robôs",
+      "descricao": "Um refúgio escondido nas galerias além de Rivet, onde robôs que pensam por conta própria vivem sob a proteção de Svarog, e uma menina chamada Clara é tratada como família.",
+      "tags": ["subterraneo", "tecnologia"],
+      "escondido": true,
+      "calmo": "No assentamento, {periodo}, os robôs consertam uns aos outros em silêncio e as luzes piscam num ritmo quase calmo."
+    }
+  ],
+  "personagens": {
+    "foraDosEncontros": ["Cocolia Rand", "Kafka"],
+    "subsForaDosEncontros": ["Aeons"],
+    "elencoDaEpoca": [
+      {
+        "condicao": "Belobog",
+        "nomes": [
+          "Bronya Rand", "Seele", "Natasha", "Serval Landau", "Gepard Landau", "Pelageya \"Pela\" Sergeyevna",
+          "Clara", "Lynx Landau", "Hook", "Sampo Koski", "Svarog", "March 7th", "Dan Heng", "Silver Wolf"
+        ]
+      }
+    ],
+    "grupos": {
+      "guarda": ["Bronya Rand", "Gepard Landau", "Pelageya \"Pela\" Sergeyevna"],
+      "subsolo": ["Seele", "Natasha", "Hook", "Sampo Koski"],
+      "landau": ["Serval Landau", "Gepard Landau", "Lynx Landau"],
+      "expresso": ["March 7th", "Dan Heng"],
+      "robos": ["Svarog", "Clara"]
+    },
+    "rotinas": {
+      "Bronya Rand": { "manha": "distrito-administrativo", "tarde": "distrito-administrativo" },
+      "Gepard Landau": { "manha": "distrito-administrativo", "tarde": "planicie-nevada" },
+      "Pelageya \"Pela\" Sergeyevna": { "manha": "distrito-administrativo", "tarde": "distrito-administrativo" },
+      "Serval Landau": { "manha": "distrito-administrativo", "tarde": "distrito-administrativo", "noite": "passagem-de-backwater" },
+      "Lynx Landau": { "manha": "planicie-nevada", "tarde": "planicie-nevada" },
+      "Seele": { "manha": "cidade-de-boulder", "noite": "passagem-de-backwater" },
+      "Natasha": { "manha": "cidade-de-boulder", "tarde": "cidade-de-boulder", "noite": "cidade-de-boulder" },
+      "Hook": { "manha": "cidade-de-boulder", "tarde": "grande-mina" },
+      "Sampo Koski": { "tarde": "passagem-de-backwater" },
+      "Clara": { "manha": "assentamento-dos-robos", "tarde": "cidade-de-rivet", "noite": "assentamento-dos-robos" },
+      "Svarog": { "manha": "assentamento-dos-robos", "tarde": "assentamento-dos-robos", "noite": "assentamento-dos-robos" }
+    }
+  },
+  "inimigos": {
+    "fera": { "nome": "Cria do Fragmentum", "figurante": false },
+    "fera-grande": { "nome": "Besta do Fragmentum", "figurante": false },
+    "monstro": { "nome": "Voidranger da Legião Antimatéria", "figurante": false },
+    "elemental": { "nome": "Frostspawn", "figurante": false },
+    "automato": { "nome": "Autômato de guarda" },
+    "guarda": { "nome": "Guarda Juba de Prata" },
+    "soldado": { "nome": "Soldado Juba de Prata" },
+    "bandido": { "nome": "Contrabandista do Subsolo" },
+    "capanga": { "nome": "Capanga do mercado negro" }
+  },
+  "faccoes": {
+    "guarda": { "nome": "Guarda Juba de Prata", "grupo": "guarda", "rivais": ["fogo-selvagem"] },
+    "fogo-selvagem": { "nome": "Fogo Selvagem do Subsolo", "grupo": "subsolo", "rivais": ["guarda"] },
+    "cacadores-de-stellaron": { "nome": "Caçadores de Stellaron", "nomes": ["Kafka", "Silver Wolf"], "rivais": ["guarda"] }
+  },
+  "eventos": [
+    {
+      "id": "tempestade-de-neve",
+      "nome": "Tempestade da Neve Eterna",
+      "descricao": "De tempos em tempos o vento das planícies engrossa e vira parede branca. A Guarda fecha os portões e quem está fora espera passar.",
+      "dias": { "cada": 8, "deslocamento": 3, "duracao": 1 },
+      "lugar": "planicie-nevada"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "belobog",
+      "titulo": "A Cidade sob a Neve Eterna",
+      "capitulos": [
+        {
+          "titulo": "Gelo e Fragmentum",
+          "objetivo": "O grupo chegou às Planícies Nevadas Exteriores, longe de qualquer abrigo. Ande pela neve e descubra quem vive neste mundo.",
+          "lugar": "planicie-nevada",
+          "situacoes": ["obras/honkai-star-rail/gelo-e-fragmentum"],
+          "concluido": { "flag": { "nome": "belobog", "min": 1 } }
+        },
+        {
+          "titulo": "A cidade da Guardiã",
+          "objetivo": "Belobog, a última cidade, fica atrás das muralhas. Vá ao Distrito Administrativo, onde a Guarda decide quem entra e quem fica.",
+          "lugar": "distrito-administrativo",
+          "periodo": ["manha", "tarde"],
+          "situacoes": ["obras/honkai-star-rail/a-cidade-da-guardia"],
+          "concluido": { "flag": { "nome": "belobog", "min": 2 } }
+        },
+        {
+          "titulo": "O Subsolo",
+          "objetivo": "Embaixo da cidade existe outra cidade, que a de cima finge não ver. Desça até a Cidade de Boulder.",
+          "lugar": "cidade-de-boulder",
+          "situacoes": ["obras/honkai-star-rail/o-subsolo"],
+          "concluido": { "flag": { "nome": "belobog", "min": 3 } }
+        },
+        {
+          "titulo": "A Grande Mina",
+          "objetivo": "O Fragmentum transbordou na Grande Mina, e o Subsolo pede ajuda a quem desceu para ajudar. Vá até a mina.",
+          "lugar": "grande-mina",
+          "quando": { "flag": { "nome": "lado", "min": 1 } },
+          "situacoes": ["obras/honkai-star-rail/a-grande-mina"],
+          "concluido": { "flag": { "nome": "belobog", "min": 4 } }
+        },
+        {
+          "titulo": "Os arquivos da Guarda",
+          "objetivo": "Algo nas ordens da Guardiã Suprema não fecha. Volte ao Distrito Administrativo e procure a oficial de inteligência da Guarda.",
+          "lugar": "distrito-administrativo",
+          "quando": { "flag": { "nome": "lado", "max": 0 } },
+          "situacoes": ["obras/honkai-star-rail/os-arquivos-da-guarda"],
+          "concluido": { "flag": { "nome": "belobog", "min": 4 } }
+        },
+        {
+          "titulo": "A Guardiã Suprema",
+          "objetivo": "A voz que guia Cocolia não é de ninguém de Belobog. Vá à Fortaleza Qlipoth antes que a cidade inteira pague por isso.",
+          "lugar": "fortaleza-qlipoth",
+          "situacoes": ["obras/honkai-star-rail/a-guardia-suprema"],
+          "concluido": { "flag": { "nome": "belobog", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "uma-cidade-so",
+          "titulo": "Uma cidade só",
+          "quando": { "todas": [{ "reputacao": { "faccao": "guarda", "min": 10 } }, { "reputacao": { "faccao": "fogo-selvagem", "min": 10 } }] },
+          "texto": "Na semana seguinte, o elevador do Subsolo para de ter guarda armada. Bronya desce até Boulder sem escolta, e Seele sobe até a praça sem capuz. Ninguém finge que é fácil. Mas as duas cidades passam a contar as mesmas pessoas, e {contractor} esteve dos dois lados quando isso importou."
+        },
+        {
+          "id": "o-ceu-do-subsolo",
+          "titulo": "O céu do Subsolo",
+          "quando": { "flag": { "nome": "lado", "min": 2 } },
+          "texto": "O Subsolo não espera mais licença. O Fogo Selvagem abre as galerias velhas para a superfície, e a primeira leva de mineiros sai para ver uma neve que nunca viu. Lá em cima ainda desconfiam de {contractor}. Lá embaixo, ninguém paga a bebida de {contractor} em Boulder."
+        },
+        {
+          "id": "a-juba-de-prata",
+          "titulo": "A Juba de Prata",
+          "quando": { "flag": { "nome": "lado", "max": -1 } },
+          "texto": "A Guarda Juba de Prata sobrevive à queda da Guardiã com a disciplina intacta, e Bronya assume o lugar da mãe com {contractor} por perto. A ordem volta às ruas depressa. O Subsolo recebe mais ração, mais patrulhas e as mesmas portas fechadas, e alguém em Boulder ainda cospe no chão quando ouve o nome de {contractor}."
+        }
+      ],
+      "fim": "O Stellaron se cala, e a neve sobre Belobog fica, pela primeira vez em muito tempo, só neve. A cidade tem um futuro para decidir, e {contractor} viu de perto o começo dele."
+    }
+  ]
+}

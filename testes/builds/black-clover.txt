@@ -1,0 +1,23 @@
+Contractor: Ari
+Starting World: Black Clover (Start of canon) [DR 5]
+Starting budget 125
+
+Intensity [3]
+50%/50% -1
+Hardcore +3
+
+Origin
+Drop-In free [125]
+
+Bindings
+Seal of Approval free [125]
+
+Talents
+Engineering Talent -20 [105]
+Soul Talent -15 [90]
+
+Companions
+Sol Marron(T5)[buy] from Black Clover -20 [70]
+Lilly Aquaria(T4)[buy] from Black Clover -10 [60]
+
+Final balance 60

@@ -1,0 +1,13 @@
+{
+  "_sobre": "Traços e interesses de gente de Frieren: Beyond Journey's End (vocabulário em dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Frieren", "obra": "Frieren: Beyond Journey's End", "tracos": ["seria", "gentil"], "interesses": ["magia", "leitura", "descanso"] },
+    { "nome": "Fern", "obra": "Frieren: Beyond Journey's End", "tracos": ["seria", "leal"], "interesses": ["magia", "comida"] },
+    { "nome": "Stark", "obra": "Frieren: Beyond Journey's End", "tracos": ["timida", "leal", "gentil"], "interesses": ["treino", "comida"] },
+    { "nome": "Serie", "obra": "Frieren: Beyond Journey's End", "tracos": ["orgulhosa", "calculista"], "interesses": ["magia"] },
+    { "nome": "Ubel", "obra": "Frieren: Beyond Journey's End", "tracos": ["competitiva", "alegre"], "interesses": ["magia", "treino"] },
+    { "nome": "Denken", "obra": "Frieren: Beyond Journey's End", "tracos": ["seria", "leal"], "interesses": ["magia", "comida"] },
+    { "nome": "Sein", "obra": "Frieren: Beyond Journey's End", "tracos": ["gentil", "alegre"], "interesses": ["festa", "descanso"] },
+    { "nome": "Methode", "obra": "Frieren: Beyond Journey's End", "tracos": ["gentil", "seria"], "interesses": ["magia", "natureza"] }
+  ]
+}

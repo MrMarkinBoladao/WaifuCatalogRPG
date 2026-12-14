@@ -1,0 +1,4 @@
+{ "arq": "sword-art-online", "contractor": "Rin", "mundo": "Sword Art Online", "condicao": "Aincrad", "dr": 4, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/martial-talent", "talents/communication-talent"],
+  "comps": [["Ayano Keiko/Silica", "Sword Art Online", 4], ["Takemiya Kotone/Philia", "Sword Art Online", 4], ["Tozawa Misumi/Mito", "Sword Art Online", 5]],
+  "formato": "curta" }

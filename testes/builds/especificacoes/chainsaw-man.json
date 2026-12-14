@@ -1,0 +1,3 @@
+{ "arq": "chainsaw-man", "contractor": "Rin", "mundo": "Chainsaw Man", "condicao": "Earth", "dr": 6, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/covert-talent", "talents/soul-talent", "defenses/mind-defense"],
+  "comps": [["Higashiyama Kobeni", "Chainsaw Man", 4], ["Hirofumi Yoshida", "Chainsaw Man", 5], ["Michiko Tendo", "Chainsaw Man", 4]], "formato": "curta" }

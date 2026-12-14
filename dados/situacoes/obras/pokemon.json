@@ -1,0 +1,825 @@
+{
+  "_sobre": "Pokémon (condições 'canon storyline', Kanto): a campanha 'A sombra da Equipe Rocket' (flags kanto e vinculo; ver dados/mundos/pokemon.json) e a vida na estrada de Pallet a Cerulean. A flag vinculo soma o jeito do contractor com os Pokémon: cuidar, soltar e devolver sobem; cobrar, vender e deixar para trás descem. Ela escolhe a rota do quarto capítulo (o ginásio de Cerulean ou a Ponte Pepita) e, com a reputação na Liga, o final. Lutas com treinadores são amistosas ou não letais; o grupo luta com o que tem, sem Pokébola.",
+  "comum": { "quando": { "obra": "Pokémon", "condicaoDoMundo": "canon storyline" } },
+  "situacoes": [
+    {
+      "id": "laboratorio",
+      "titulo": "O laboratório",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "pallet",
+      "alvo": { "nome": "Professor Samuel Oak", "obra": "Pokemon" },
+      "texto": [
+        "O laboratório de {alvo} fica no alto da colina de Pallet, com um quintal enorme cheio de Pokémon de treinadores que já partiram. O professor recebe o grupo com café e um problema: na Floresta de Viridian, Pokémon selvagens estão sumindo aos bandos, e quem anda por lá usa um R vermelho no peito.",
+        "Antes que ele termine, um menino da vila entra correndo com um Pokémon ferido no colo, achado na beira da Rota 1, preso numa rede cortada."
+      ],
+      "escolhas": [
+        {
+          "texto": "Cuidar do Pokémon ferido antes de qualquer conversa",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Uma tala, água, a rede cortada com cuidado. O Pokémon dorme na bancada do laboratório e {alvo} observa o grupo trabalhar sem dizer nada. Depois, enche as xícaras de novo."],
+            "efeitos": [
+              { "xp": 5 },
+              { "afinidade": 15 },
+              { "flag": { "nome": "vinculo", "somar": 1 } },
+              { "lembrar": { "tipo": "ajuda", "texto": "No primeiro dia em Kanto, o grupo tratou um Pokémon preso numa rede da Equipe Rocket.", "chave": "pokemon-do-laboratorio", "peso": 2, "eco": "Em Pallet, o professor ainda mostra a quem visita o Pokémon que o grupo tratou no primeiro dia." } },
+              { "flag": { "nome": "kanto", "valor": 1 } }
+            ]
+          },
+          "falha": {
+            "texto": ["O grupo se atrapalha, e o professor assume a tala. Mas viu quem largou o café para ajudar, e isso conta."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 8 }, { "flag": { "nome": "vinculo", "somar": 1 } }, { "flag": { "nome": "kanto", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Aceitar a investigação, combinando antes o pagamento",
+          "resultado": {
+            "texto": ["{alvo} paga do próprio bolso, adiantado, e o Smart Device converte os pokédólares. O Pokémon ferido fica com o assistente do laboratório."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr" }, { "afinidade": 3 }, { "flag": { "nome": "vinculo", "somar": -1 } }, { "flag": { "nome": "kanto", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Acalmar o Pokémon sem encostar nele",
+          "quando": { "tem": "talents/land-talent" },
+          "dica": "Land Talent: os bichos sentem quem está em sintonia com a terra.",
+          "resultado": {
+            "texto": ["{contractor} se agacha e espera. O Pokémon para de tremer, deixa a rede ser cortada e lambe a mão de quem não teve pressa. {alvo} anota alguma coisa no caderno e sublinha duas vezes."],
+            "efeitos": [
+              { "xp": 6 },
+              { "afinidade": 15 },
+              { "flag": { "nome": "vinculo", "somar": 2 } },
+              { "lembrar": { "tipo": "ajuda", "texto": "No primeiro dia em Kanto, o grupo acalmou um Pokémon preso numa rede da Equipe Rocket.", "chave": "pokemon-do-laboratorio", "peso": 2, "eco": "Em Pallet, o professor ainda conta do Pokémon que se acalmou sem ninguém tocar nele." } },
+              { "flag": { "nome": "kanto", "valor": 1 } }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "redes-na-floresta",
+      "titulo": "Redes na floresta",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "floresta-de-viridian",
+      "texto": [
+        "Entre as árvores de Viridian, redes de nylon presas de galho em galho. Dentro delas, Pokémon pequenos se debatem. Três recrutas da Equipe Rocket, de uniforme preto e R vermelho, enchem caixas num carrinho.",
+        { "quando": { "lembra": "pokemon-do-laboratorio" }, "texto": "Uma das redes tem o mesmo nó da que prendia o Pokémon do laboratório." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar os recrutas",
+          "resultado": {
+            "texto": ["Os três largam as caixas e soltam o que têm nas Pokébolas."],
+            "efeitos": [
+              { "flag": { "nome": "kanto", "valor": 2 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 3 }],
+                  "letal": false,
+                  "vitoria": {
+                    "texto": ["Os recrutas correm sem o carrinho. O grupo corta as redes uma por uma, e a floresta se enche de barulho de asas."],
+                    "efeitos": [
+                      { "xp": 8 },
+                      { "flag": { "nome": "vinculo", "somar": 1 } },
+                      { "reputacao": { "faccao": "rocket", "valor": -10 } },
+                      { "lembrar": { "tipo": "vitoria", "texto": "O grupo desmanchou as redes da Equipe Rocket na Floresta de Viridian.", "chave": "redes-cortadas", "peso": 2, "eco": "Na Floresta de Viridian, os Pokémon do bosque já não fogem quando o grupo passa." } }
+                    ]
+                  },
+                  "derrota": { "texto": ["Os recrutas fogem com metade das caixas. A outra metade fica, e o grupo solta quem conseguiu."], "efeitos": [{ "flag": { "nome": "vinculo", "somar": 1 } }] },
+                  "fuga": { "texto": ["O grupo recua para dentro da mata. Quando volta, o carrinho e as redes sumiram, e um rastro de rodas leva para o norte, para o Monte Lua."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Soltar os Pokémon em silêncio enquanto eles carregam o carrinho",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Uma rede de cada vez, sem barulho. Quando os recrutas voltam, o carrinho está cheio de caixas vazias. A gritaria entre eles vale a tarde."],
+            "efeitos": [
+              { "xp": 7 },
+              { "flag": { "nome": "vinculo", "somar": 1 } },
+              { "reputacao": { "faccao": "rocket", "valor": -5 } },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo soltou em silêncio os Pokémon das redes da Equipe Rocket.", "chave": "redes-cortadas", "peso": 2, "eco": "Na Floresta de Viridian, contam de redes que amanheceram vazias, sem ninguém ter visto quem cortou." } },
+              { "flag": { "nome": "kanto", "valor": 2 } }
+            ]
+          },
+          "falha": {
+            "texto": ["Um galho estala, e três Pokébolas se abrem ao mesmo tempo."],
+            "efeitos": [
+              { "flag": { "nome": "kanto", "valor": 2 } },
+              { "combate": { "inimigos": [{ "inimigo": "capanga", "quantidade": 2 }], "letal": false, "vitoria": { "texto": ["Os recrutas fogem, e as redes ficam para trás, abertas."], "efeitos": [{ "xp": 6 }, { "flag": { "nome": "vinculo", "somar": 1 } }] } } }
+            ]
+          }
+        },
+        {
+          "texto": "Comprar as caixas e soltar todo mundo depois",
+          "resultado": {
+            "texto": ["Os recrutas se olham, fazem a conta e aceitam. Ninguém na Rocket vai saber de onde veio aquele dinheiro. Assim que eles somem, o grupo abre as caixas na beira da trilha."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "-dr" }, { "flag": { "nome": "vinculo", "somar": 1 } }, { "reputacao": { "faccao": "rocket", "valor": 3 } }, { "flag": { "nome": "kanto", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Deixar os recrutas trabalharem e seguir o carrinho",
+          "resultado": {
+            "texto": ["O grupo segue o carrinho de longe até a beira da floresta. As redes ficam onde estavam. O carrinho vai para o norte, na direção do Monte Lua."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "vinculo", "somar": -1 } }, { "flag": { "nome": "kanto", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fosseis-do-monte-lua",
+      "titulo": "Monte Lua",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "monte-lua",
+      "texto": [
+        "No fundo do Monte Lua, a Equipe Rocket montou um acampamento de escavação: holofotes, picaretas e dois fósseis antigos em caixas de vidro. Um cientista de jaleco, contratado à força, pede baixinho para alguém tirá-lo dali.",
+        "Na parede da galeria, uma pedra lunar do tamanho de uma cabeça brilha fraco. Os Pokémon da montanha a guardam há gerações. Os recrutas querem levá-la também."
+      ],
+      "escolhas": [
+        {
+          "texto": "Derrubar o acampamento",
+          "resultado": {
+            "texto": ["Os holofotes giram na direção do grupo."],
+            "efeitos": [
+              { "flag": { "nome": "kanto", "valor": 3 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 2 }, { "inimigo": "veterano", "quantidade": 1 }],
+                  "letal": false,
+                  "vitoria": { "texto": ["O acampamento vira um monte de lona e cabos. O cientista sai correndo com os dois fósseis debaixo do braço, agradecendo a cada passo."], "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "rocket", "valor": -15 } }, { "reputacao": { "faccao": "liga", "valor": 5 } }] },
+                  "derrota": { "texto": ["O veterano da Rocket despacha o grupo galeria abaixo. Quando o grupo volta, o acampamento sumiu, e só a pedra lunar continua na parede."] },
+                  "fuga": { "texto": ["O grupo some numa galeria lateral. Ouve as picaretas por mais uma hora, e depois nada."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Tirar o cientista e os fósseis pela galeria lateral",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Uma galeria estreita, uma subida de joelhos e o ar fresco da encosta. O cientista chora de alívio e promete mandar os fósseis para o museu de Pewter, onde é o lugar deles."],
+            "efeitos": [
+              { "xp": 8 },
+              { "flag": { "nome": "vinculo", "somar": 1 } },
+              { "reputacao": { "faccao": "pesquisadores", "valor": 10 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou o cientista sequestrado do Monte Lua, com os fósseis.", "chave": "cientista-do-monte-lua", "peso": 2, "eco": "No museu de Pewter, uma plaquinha nova agradece 'a quem trouxe os fósseis de volta'." } },
+              { "flag": { "nome": "kanto", "valor": 3 } }
+            ]
+          },
+          "falha": {
+            "texto": ["A galeria lateral acaba numa queda. O grupo sai com o cientista, arranhado, e sem os fósseis."],
+            "efeitos": [{ "xp": 4 }, { "dano": 15 }, { "flag": { "nome": "kanto", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Devolver a pedra lunar aos Pokémon da montanha",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/blessed-talent"] },
+          "dica": "Soul ou Blessed Talent: você sente o que a pedra é para quem mora aqui.",
+          "resultado": {
+            "texto": ["{contractor} põe a mão na pedra e sente a montanha inteira prestar atenção. Os Pokémon das galerias saem de todos os buracos ao mesmo tempo, e os recrutas, de repente sozinhos contra uma montanha, desistem de tudo."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "vinculo", "somar": 2 } }, { "reputacao": { "faccao": "rocket", "valor": -10 } }, { "flag": { "nome": "kanto", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Ficar com um fóssil para vender",
+          "resultado": {
+            "texto": ["Na confusão, uma caixa de vidro some na mochila do grupo. Um colecionador de Pewter paga bem e não pergunta nada."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr" }, { "flag": { "nome": "vinculo", "somar": -1 } }, { "flag": { "nome": "kanto", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ginasio-de-cerulean",
+      "titulo": "O ginásio de Cerulean",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "cerulean",
+      "alvo": { "nome": "Leader Misty/Kasumi", "obra": "Pokemon" },
+      "texto": [
+        "O Ginásio de Cerulean é uma piscina coberta com arquibancada. {alvo}, a líder, recebe o desafio de braços cruzados: alguém arrombou uma casa da cidade ontem à noite, a polícia diz que foi a Equipe Rocket, e ela não está com paciência para turista.",
+        { "quando": { "lembra": "redes-cortadas" }, "texto": "Mas ela ouviu falar de quem desmanchou as redes em Viridian, e os braços se descruzam um pouco." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o desafio do ginásio",
+          "resultado": {
+            "texto": ["{alvo} pula na plataforma do outro lado da piscina e manda o primeiro Pokémon de água."],
+            "efeitos": [
+              { "flag": { "nome": "kanto", "valor": 4 } },
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["Molhada até o cabelo, {alvo} entrega a Insígnia da Cascata e conta o que viu da janela: o ladrão fugiu para o sul, para Viridian, onde o ginásio nunca abre."], "efeitos": [{ "xp": 10 }, { "afinidade": 20 }, { "reputacao": { "faccao": "liga", "valor": 15 } }] },
+                  "derrota": { "texto": ["{alvo} ganha e comemora alto. Depois, mais calma, conta mesmo assim o que viu: o ladrão foi para Viridian."], "efeitos": [{ "xp": 5 }, { "afinidade": 10 }, { "reputacao": { "faccao": "liga", "valor": 5 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar a investigar o arrombamento antes de lutar",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Na casa roubada, uma pegada de bota com terra vermelha, igual à da trilha de Viridian, e um bilhete com o desenho de um ginásio. {alvo} entende antes de todo mundo e esquece o desafio: o caminho é Viridian."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 15 }, { "flag": { "nome": "vinculo", "somar": 1 } }, { "reputacao": { "faccao": "liga", "valor": 10 } }, { "flag": { "nome": "kanto", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["As pistas não levam a lugar nenhum, e {alvo} perde a paciência de vez. Mesmo assim, a polícia avisa à noite: viram o ladrão na estrada de Viridian."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 5 }, { "flag": { "nome": "kanto", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Deixar {companion} mostrar o que sabe fazer na água",
+          "quando": { "companion": { "min": 1 } },
+          "dica": "Alguém do séquito pode impressionar uma líder de ginásio.",
+          "resultado": {
+            "texto": ["Alguém do grupo atravessa a piscina de um jeito que nenhum Pokémon de água faria. {alvo} fica de boca aberta, depois ri e esquece que estava brava. Aceita contar tudo do arrombamento em troca de uma revanche um dia."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 18 }, { "reputacao": { "faccao": "liga", "valor": 10 } }, { "flag": { "nome": "kanto", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ponte-pepita",
+      "titulo": "A Ponte Pepita",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "ponte-pepita",
+      "texto": [
+        "A Ponte Pepita tem cinco treinadores enfileirados, e quem vence os cinco ganha uma pepita de ouro. No fim da ponte, um homem bem vestido entrega o prêmio e, junto, uma proposta: a organização dele paga bem a gente forte que não faz pergunta.",
+        "É a Equipe Rocket, sem o uniforme."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar a pepita e a proposta",
+          "resultado": {
+            "texto": ["O homem aperta a mão de {contractor}, entrega um cartão com um R discreto e um endereço em Viridian. 'O chefe recebe pessoalmente quem vale a pena.'"],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr*2" }, { "flag": "recrutado" }, { "flag": { "nome": "vinculo", "somar": -1 } }, { "reputacao": { "faccao": "rocket", "valor": 20 } }, { "reputacao": { "faccao": "liga", "valor": -10 } }, { "flag": { "nome": "kanto", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Recusar e enfrentar o recrutador",
+          "resultado": {
+            "texto": ["O sorriso some, e duas Pokébolas aparecem na mão dele."],
+            "efeitos": [
+              { "flag": { "nome": "kanto", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "veterano", "quantidade": 1 }, { "inimigo": "capanga", "quantidade": 2 }],
+                  "letal": false,
+                  "vitoria": { "texto": ["O recrutador pula da ponte para dentro do rio e nada para longe. No bolso do paletó largado, um cartão com um endereço: o Ginásio de Viridian."], "efeitos": [{ "xp": 10 }, { "flag": { "nome": "vinculo", "somar": 1 } }, { "reputacao": { "faccao": "rocket", "valor": -10 } }, { "reputacao": { "faccao": "liga", "valor": 10 } }] },
+                  "derrota": { "texto": ["O recrutador vai embora rindo. Deixa cair, de propósito ou não, um cartão com um endereço em Viridian."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Fingir interesse e descobrir quem é o chefe",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Duas pepitas e uma conversa comprida depois, o recrutador deixa escapar: o chefe recebe os relatórios no ginásio de Viridian, o que nunca abre."],
+            "efeitos": [{ "xp": 7 }, { "lembrar": { "tipo": "segredo", "texto": "O recrutador da Ponte Pepita contou que o chefe da Rocket recebe relatórios no Ginásio de Viridian.", "chave": "chefe-em-viridian", "peso": 2, "eco": "Na Ponte Pepita, os treinadores comentam que o homem de terno nunca mais apareceu." } }, { "flag": { "nome": "kanto", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O recrutador sente a mentira e some no meio da multidão da ponte. Só sobra o cartão que ele deixou na mão de {contractor}: um endereço em Viridian."],
+            "efeitos": [{ "xp": 3 }, { "dano": 10 }, { "flag": { "nome": "kanto", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Vencer os cinco treinadores e ir embora com a pepita",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Cinco batalhas seguidas e a pepita na mão. O homem de terno guarda a proposta e anota o nome do grupo num caderninho. No caderno, na capa, um endereço de Viridian."],
+            "efeitos": [{ "xp": 8 }, { "creditos": "dr" }, { "flag": { "nome": "kanto", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O quarto treinador é bom demais. O grupo sai da ponte sem pepita, mas ouve no Centro Pokémon que o homem de terno trabalha para alguém em Viridian."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "kanto", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ginasio-de-viridian",
+      "titulo": "O ginásio de Viridian",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "viridian",
+      "alvo": { "nome": "Giovanni", "obra": "Pokemon" },
+      "texto": [
+        "O ginásio de Viridian vive fechado, e hoje a porta está aberta. Lá dentro, num salão de piso de pedra, um homem de terno espera sentado, com um Persian deitado aos pés. {alvo} é o líder deste ginásio. É também quem dá as ordens à Equipe Rocket.",
+        { "quando": { "flag": "recrutado" }, "texto": "Ele cumprimenta {contractor} pelo nome. O recrutador da ponte fez um bom relatório." },
+        { "quando": { "lembra": "chefe-em-viridian" }, "texto": "Era exatamente o que o recrutador da ponte tinha deixado escapar." },
+        { "quando": { "reputacao": { "faccao": "rocket", "max": -20 } }, "texto": "Ele sabe das redes, do Monte Lua, de cada recruta que voltou de mãos vazias. Não parece bravo. Parece interessado." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Desafiar {alvo} para a batalha do ginásio",
+          "resultado": {
+            "texto": ["{alvo} se levanta devagar, tira o paletó e solta o Persian."],
+            "efeitos": [
+              { "flag": { "nome": "kanto", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "letal": false,
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["{alvo} recolhe o Persian e entrega a Insígnia da Terra como quem assina um contrato. Anuncia, para ninguém em especial, que a Equipe Rocket está dissolvida, e sai pela porta dos fundos sem olhar para trás."], "efeitos": [{ "xp": 20 }, { "flag": { "nome": "vinculo", "somar": 1 } }, { "reputacao": { "faccao": "liga", "valor": 20 } }, { "reputacao": { "faccao": "rocket", "valor": -30 } }] },
+                  "captura": { "texto": ["Derrotado no próprio ginásio, {alvo} faz o que um homem de negócios faz quando perde: muda de lado. Aceita o contrato com um aperto de mão firme e uma condição, a de que ninguém em Kanto saiba onde ele foi parar. A Equipe Rocket acorda sem chefe."] },
+                  "derrota": { "texto": ["{alvo} vence sem se esforçar e não se dá ao trabalho de humilhar ninguém. Mas a polícia, avisada pelo barulho, cerca o prédio, e ele precisa sumir de Viridian antes do anoitecer. A Rocket perde o ginásio do mesmo jeito."], "efeitos": [{ "reputacao": { "faccao": "liga", "valor": 10 } }, { "reputacao": { "faccao": "rocket", "valor": -15 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Levar as provas à polícia de Viridian e cercar o ginásio",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Os relatórios da Rocket, o cartão da ponte, o depoimento do cientista do Monte Lua. A policial da cidade lê tudo, liga para três delegacias e cerca o prédio. {alvo} sai algemado e calmo, como quem já planeja a volta."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "vinculo", "somar": 1 } }, { "reputacao": { "faccao": "liga", "valor": 15 } }, { "reputacao": { "faccao": "rocket", "valor": -20 } }, { "flag": { "nome": "kanto", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["A papelada demora um dia a mais do que devia. Quando a polícia chega, o salão está vazio, e o Persian deixou arranhões na porta dos fundos. A Rocket perde o ginásio, mas não o chefe."],
+            "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "rocket", "valor": -10 } }, { "flag": { "nome": "kanto", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Aceitar o lugar que {alvo} oferece na organização",
+          "resultado": {
+            "texto": ["{alvo} não oferece dinheiro. Oferece Kanto. {contractor} aceita, e recebe um R vermelho para usar por dentro do casaco."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr*2" }, { "flag": "insignia-vermelha" }, { "flag": { "nome": "vinculo", "somar": -2 } }, { "reputacao": { "faccao": "rocket", "valor": 30 } }, { "reputacao": { "faccao": "liga", "valor": -20 } }, { "flag": { "nome": "kanto", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "olho-no-olho",
+      "titulo": "Olho no olho",
+      "categoria": "encontro",
+      "lugar": ["floresta-de-viridian", "ponte-pepita", "pewter", "cerulean"],
+      "periodo": ["manha", "tarde"],
+      "intervalo": 2,
+      "alvo": { "banco": { "tierMin": "dr-2", "tierMax": "dr+1", "grupo": "treinadores" } },
+      "texto": [
+        "{alvo} cruza o olhar com {contractor} na trilha, e em Kanto isso só quer dizer uma coisa: batalha. A Pokébola já está na mão.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": 1 } }, "texto": "Depois reconhece o grupo e abre um sorriso. 'Vocês de novo! Hoje eu ganho.'" }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar a batalha",
+          "resultado": {
+            "texto": ["Sem Pokébola, o grupo luta com o que tem. {alvo} acha isso a coisa mais estranha e mais divertida do mundo."],
+            "efeitos": [
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["{alvo} recolhe o Pokémon, paga o prêmio de batalha como manda a regra e pede o telefone do grupo para uma revanche."], "efeitos": [{ "xp": 5 }, { "creditos": "dr/2" }, { "afinidade": 15 }] },
+                  "derrota": { "texto": ["{alvo} ganha e, em vez de cobrar o prêmio, ensina um truque de posicionamento que o grupo nunca tinha visto."], "efeitos": [{ "xp": 3 }, { "afinidade": 10 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Trocar dicas de estrada em vez de lutar",
+          "teste": { "tipo": "social", "dificuldade": 3, "abordagem": "charme" },
+          "sucesso": { "texto": ["Meia hora de conversa sentados na grama: onde tem Centro Pokémon, qual ginásio é mais difícil, qual trilha alaga. {alvo} vai embora com a sensação de ter feito um amigo."], "efeitos": [{ "xp": 3 }, { "afinidade": 18 }] },
+          "falha": { "texto": ["{alvo} achou que a conversa era desculpa para fugir da batalha e vai embora meio ofendido."], "efeitos": [{ "afinidade": -5 }] }
+        },
+        { "texto": "Desviar o olhar e seguir", "resultado": { "texto": ["Quebrar contato visual é falta de educação em Kanto, mas funciona."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "pokemon-ferido",
+      "titulo": "Um Pokémon ferido",
+      "categoria": "encontro",
+      "lugar": ["floresta-de-viridian", "monte-lua", "ponte-pepita"],
+      "intervalo": 4,
+      "alvo": { "banco": { "tierMin": "dr-2", "tierMax": "dr", "tipo": "criatura" } },
+      "texto": [
+        "Na beira da trilha, um {alvo} selvagem respira rápido, com uma pata presa entre duas pedras e um corte feio no flanco. Quando o grupo se aproxima, ele tenta morder o ar.",
+        { "quando": { "lembra": "redes-cortadas" }, "texto": "Pelo menos não é uma rede da Rocket. Dessa vez é só a montanha sendo montanha." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Soltar a pata e levar {alvo} ao Centro Pokémon",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Uma pedra rolada, uma manta em volta e uma caminhada longa até o Centro Pokémon mais perto. A enfermeira diz que {alvo} vai ficar bem e que vai lembrar de quem o trouxe."],
+            "efeitos": [
+              { "xp": 5 },
+              { "afinidade": 20 },
+              { "flag": { "nome": "vinculo", "somar": 1 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo levou um {alvo} ferido ao Centro Pokémon.", "pessoa": "alvo", "chave": "pokemon-tratado", "eco": "No Centro Pokémon, a enfermeira ainda pergunta pelo grupo que chegou carregando um Pokémon selvagem nos braços." } },
+              { "consequencia": { "situacao": "obras/pokemon/pokemon-volta", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "O Pokémon que o grupo salvou voltou para a natureza, e parecia querer dizer alguma coisa.", "alvo": true } }
+            ]
+          },
+          "falha": {
+            "texto": ["A pedra escorrega e machuca mais a pata antes de soltar. {alvo} foge mancando para o mato, olhando para trás."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Aproveitar a fraqueza e tentar capturar",
+          "resultado": {
+            "texto": ["{alvo} junta o que tem de força para se defender."],
+            "efeitos": [
+              { "flag": { "nome": "vinculo", "somar": -1 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "letal": false,
+                  "vitoria": { "texto": ["{alvo} desiste de lutar e manca para dentro do mato. O grupo não insiste."], "efeitos": [{ "xp": 4 }] },
+                  "captura": { "texto": ["Ferido e sem saída, {alvo} para de rosnar quando o contrato brilha em volta dele. Deixa o grupo enfaixar a pata depois, desconfiado, mas deixa."] },
+                  "derrota": { "texto": ["Mesmo ferido, {alvo} expulsa o grupo da trilha. Tem orgulho de sobra."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar a natureza seguir",
+          "resultado": { "texto": ["O grupo segue. Atrás, por um tempo, ainda dá para ouvir {alvo} tentando soltar a pata."], "efeitos": [{ "flag": { "nome": "vinculo", "somar": -1 } }] }
+        }
+      ]
+    },
+    {
+      "id": "pokemon-volta",
+      "titulo": "Quem voltou",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["floresta-de-viridian", "monte-lua", "ponte-pepita", "pallet", "viridian", "pewter", "cerulean"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "Um {alvo} sai do mato e para na frente do grupo, com uma cicatriz nova no flanco. É o mesmo que o grupo levou ao Centro Pokémon dias atrás.",
+        { "quando": { "lembra": "pokemon-tratado" }, "texto": "Ele cheira a mão de {contractor}, dá meia-volta e olha para trás, esperando. Quer ser seguido." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir {alvo} para onde ele quer levar",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Uma trilha que nenhum mapa mostra termina numa clareira onde outros Pokémon da mesma espécie estão presos num cercado de arame, montado às pressas por caçadores. O grupo abre o cercado, e {alvo} fica por perto até o último sair."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 30 }, { "flag": { "nome": "vinculo", "somar": 1 } }, { "reputacao": { "faccao": "rocket", "valor": -5 } }, { "lembrar": { "tipo": "resgate", "texto": "Guiado pelo Pokémon que salvou, o grupo libertou um bando inteiro de um cercado de caçadores.", "pessoa": "alvo", "chave": "bando-libertado", "peso": 2, "eco": "Em {lugar}, contam de um bando de Pokémon selvagens que segue o grupo de longe, como quem acompanha amigos." } }]
+          },
+          "falha": {
+            "texto": ["O grupo perde {alvo} de vista no meio da trilha. Quando acha a clareira, o cercado está aberto e vazio: os caçadores levaram tudo. {alvo} olha para o grupo uma última vez e some."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Oferecer um lugar no grupo",
+          "resultado": {
+            "texto": ["{alvo} fica sentado olhando para {contractor} por um longo minuto. Depois encosta a cabeça na perna de quem fez a oferta, e é resposta suficiente por enquanto."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 25 }]
+          }
+        },
+        { "texto": "Fazer um carinho e seguir viagem", "resultado": { "texto": ["{alvo} aceita o carinho e volta para o mato. Agora o grupo sabe que tem um amigo naquela trilha."], "efeitos": [{ "afinidade": 10 }] } }
+      ]
+    },
+    {
+      "id": "centro-pokemon",
+      "titulo": "O Centro Pokémon",
+      "categoria": "calmaria",
+      "lugar": ["viridian", "pewter", "cerulean"],
+      "intervalo": 2,
+      "companion": { "ferida": true },
+      "alvo": { "nome": "Nurse Joy (Any)", "obra": "Pokemon" },
+      "texto": [
+        "O Centro Pokémon cheira a desinfetante e chá. {alvo} olha para {companion}, que entra mancando com a barra de vida quase no fim, e aponta a maca sem perguntar nada.",
+        { "fala": "alvo", "texto": "Aqui eu atendo Pokémon. Mas para tudo tem uma primeira vez. Deita aí." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} na maca a noite inteira",
+          "resultado": {
+            "texto": ["O resto do grupo dorme no sofá da recepção. De manhã, {companion} acorda inteiro, com um curativo caprichado e um adesivo de Pokébola que ninguém pediu."],
+            "efeitos": [{ "curar": 60 }, { "afinidade": 10 }, { "relacao": { "quem": "companion", "confianca": 3, "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Pedir só um curativo rápido e seguir",
+          "resultado": { "texto": ["{alvo} faz o curativo em dois minutos e um sermão em cinco. {companion} sai com a barra melhor, não boa."], "efeitos": [{ "curar": 25 }, { "relacao": { "quem": "companion", "confianca": -1 } }] }
+        },
+        {
+          "texto": "Ajudar a enfermeira com os Pokémon da fila enquanto {companion} descansa",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["O grupo dá banho, mede febre e segura pata de Pokémon assustado a tarde inteira. {alvo} agradece com almoço e um curativo de graça."], "efeitos": [{ "curar": 50 }, { "xp": 3 }, { "afinidade": 15 }, { "flag": { "nome": "vinculo", "somar": 1 } }] },
+          "falha": { "texto": ["Um Pokémon de fogo espirra na hora errada. {alvo} ri, tira o grupo da sala e cuida de {companion} mesmo assim."], "efeitos": [{ "curar": 40 }, { "dano": 5 }] }
+        }
+      ]
+    },
+    {
+      "id": "a-casa-de-bill",
+      "titulo": "A casa de Bill",
+      "categoria": "conversa",
+      "lugar": "ponte-pepita",
+      "intervalo": 5,
+      "alvo": { "nome": "Bill", "obra": "Pokemon" },
+      "texto": [
+        "No fim da Rota 25, um chalé cheio de máquinas. Dentro, uma voz abafada pede ajuda de dentro de uma cápsula de vidro: {alvo}, o inventor do sistema de armazenamento de Pokémon, se misturou com um Pokémon num teste do teletransportador.",
+        "A outra cápsula espera alguém apertar o botão certo no painel."
+      ],
+      "escolhas": [
+        {
+          "texto": "Operar o painel enquanto Bill entra na cápsula",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Um zumbido, um clarão e duas cápsulas se abrindo. {alvo} sai inteiro, rindo de nervoso, e o Pokémon sai da outra, ofendido. Como agradecimento, ele pede um favor que é quase um presente: levar ao professor Oak, em Pallet, os dados novos do sistema."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 25 }, { "reputacao": { "faccao": "pesquisadores", "valor": 10 } }, { "promessa": { "chave": "dados-do-bill", "texto": "Levar ao professor Oak, em Pallet, os dados do sistema de Bill", "prazo": 7, "pessoa": "alvo" } }]
+          },
+          "falha": {
+            "texto": ["O botão errado. A máquina solta faíscas e as duas cápsulas abrem ao mesmo tempo, com tudo no lugar, mas com {alvo} cheirando a fumaça e meio surdo. Ele agradece assim mesmo."],
+            "efeitos": [{ "xp": 3 }, { "dano": 10 }, { "afinidade": 12 }]
+          }
+        },
+        {
+          "texto": "Calibrar o teletransportador antes de apertar qualquer coisa",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent"] },
+          "dica": "Um Talent técnico: você entende a máquina melhor que o dono dela hoje.",
+          "resultado": {
+            "texto": ["Três ajustes na matriz de conversão e um cabo trocado de lugar. A separação sai limpa, e {alvo} pede para anotar o que {contractor} fez. Depois, pede o favor: levar os dados novos ao professor Oak, em Pallet."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 30 }, { "reputacao": { "faccao": "pesquisadores", "valor": 15 } }, { "promessa": { "chave": "dados-do-bill", "texto": "Levar ao professor Oak, em Pallet, os dados do sistema de Bill", "prazo": 7, "pessoa": "alvo" } }]
+          }
+        },
+        {
+          "texto": "Chamar alguém de Cerulean para ajudar",
+          "resultado": { "texto": ["Duas horas depois, um técnico da cidade resolve o problema. {alvo} agradece o grupo por ter chamado, meio sem graça."], "efeitos": [{ "xp": 1 }, { "afinidade": 5 }] }
+        }
+      ]
+    },
+    {
+      "id": "os-dados-de-bill",
+      "titulo": "Os dados de Bill",
+      "categoria": "conversa",
+      "lugar": "pallet",
+      "periodo": ["manha", "tarde"],
+      "quando": { "promessa": "dados-do-bill" },
+      "intervalo": 1,
+      "alvo": { "nome": "Professor Samuel Oak", "obra": "Pokemon" },
+      "texto": [
+        "{alvo} recebe os dados de Bill como quem recebe uma carta de um velho amigo. Liga o computador do laboratório, lê em silêncio e, no fim, ri sozinho.",
+        { "quando": { "lembra": "pokemon-do-laboratorio" }, "texto": "No quintal, o Pokémon que o grupo tratou no primeiro dia corre até a janela para ver quem chegou." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entregar os dados e ficar para o almoço",
+          "resultado": {
+            "texto": ["Almoço no laboratório, com o professor explicando, entre uma garfada e outra, o que Bill descobriu. O grupo sai de lá sabendo mais sobre Pokébolas do que muito treinador."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 15 }, { "cumprirPromessa": "dados-do-bill" }, { "reputacao": { "faccao": "pesquisadores", "valor": 10 } }, { "afinidade": { "valor": 10, "nome": "Bill", "obra": "Pokemon" } }]
+          }
+        },
+        {
+          "texto": "Entregar os dados e pedir uma recomendação para a Liga",
+          "teste": { "tipo": "social", "dificuldade": 4, "abordagem": "logica" },
+          "sucesso": { "texto": ["{alvo} escreve uma carta de próprio punho para os ginásios de Kanto. Com ela, as portas abrem mais rápido."], "efeitos": [{ "xp": 4 }, { "cumprirPromessa": "dados-do-bill" }, { "reputacao": { "faccao": "liga", "valor": 10 } }, { "afinidade": 10 }] },
+          "falha": { "texto": ["O professor recebe os dados, agradece e diz que carta de recomendação se conquista em batalha."], "efeitos": [{ "cumprirPromessa": "dados-do-bill" }, { "afinidade": 5 }] }
+        }
+      ]
+    },
+    {
+      "id": "ladroes-no-centro",
+      "titulo": "Ladrões no Centro Pokémon",
+      "categoria": "faccao",
+      "lugar": ["viridian", "pewter", "cerulean"],
+      "periodo": "noite",
+      "intervalo": 4,
+      "alvo": { "banco": { "tierMin": "dr-2", "tierMax": "dr", "grupo": "rocket" } },
+      "texto": [
+        "De madrugada, um alarme toca no Centro Pokémon. {alvo}, de uniforme da Equipe Rocket, está saindo pela janela com um saco cheio de Pokébolas dos pacientes.",
+        { "quando": { "lembra": "redes-cortadas" }, "texto": "Quando vê o grupo, {alvo} para no parapeito. 'Vocês! Os das redes de Viridian!' Desta vez a Rocket veio preparada: mais dois recrutas surgem da rua." },
+        { "quando": { "reputacao": { "faccao": "rocket", "min": 20 } }, "texto": "{alvo} reconhece o grupo e acena, tranquilo, como quem vê colegas de trabalho." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Recuperar as Pokébolas à força",
+          "resultado": {
+            "texto": ["O saco vai para o chão e as Pokébolas para o lado."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "capanga", "quantidade": "1-2" }],
+                  "letal": false,
+                  "vitoria": { "texto": ["As Pokébolas voltam para a enfermaria, uma por uma. A polícia leva os recrutas de manhã."], "efeitos": [{ "xp": 7 }, { "reputacao": { "faccao": "rocket", "valor": -10 } }, { "reputacao": { "faccao": "liga", "valor": 5 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo impediu um roubo da Equipe Rocket no Centro Pokémon.", "chave": "roubo-no-centro", "eco": "No Centro Pokémon de {lugar}, a enfermeira mostra a janela consertada e conta quem impediu o roubo." } }] },
+                  "captura": { "texto": ["{alvo} larga o saco, larga o uniforme e, depois de pensar um pouco, larga a Equipe Rocket. 'Eles nem pagam o seguro saúde', diz, e aceita o contrato."] },
+                  "derrota": { "texto": ["{alvo} foge com o saco. Metade das Pokébolas cai pelo caminho, e o grupo recolhe o que dá."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Correr atrás pelos telhados",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Três telhados e um salto ruim depois, o saco escorrega da mão de {alvo}. O grupo devolve tudo antes de amanhecer."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "rocket", "valor": -5 } }, { "reputacao": { "faccao": "liga", "valor": 5 } }] },
+          "falha": { "texto": ["Um telhado a mais do que o grupo aguenta. {alvo} some na noite com o saco."], "efeitos": [{ "dano": 10 }] }
+        },
+        {
+          "texto": "Convencer {alvo} de que o chefe não vai agradecer",
+          "teste": { "tipo": "social", "dificuldade": 4, "abordagem": "pressao" },
+          "sucesso": { "texto": ["{alvo} hesita, olha o saco, olha a rua. Deixa as Pokébolas na janela e foge sem elas."], "efeitos": [{ "xp": 4 }, { "afinidade": 10 }, { "reputacao": { "faccao": "liga", "valor": 5 } }] },
+          "falha": { "texto": ["{alvo} ri da tentativa e pula a janela. O alarme continua tocando muito depois."], "efeitos": [{ "afinidade": -5 }] }
+        },
+        { "texto": "Fingir que não viu", "resultado": { "texto": ["Amanhã o Centro vai estar cheio de treinadores chorando. Hoje, o grupo dorme."], "efeitos": [{ "flag": { "nome": "vinculo", "somar": -1 } }, { "reputacao": { "faccao": "rocket", "valor": 3 } }] } }
+      ]
+    },
+    {
+      "id": "a-casa-arrombada",
+      "titulo": "A casa arrombada",
+      "categoria": "investigacao",
+      "lugar": "cerulean",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 5,
+      "alvo": { "nome": "Officer Jenny", "obra": "Pokemon" },
+      "texto": [
+        "Uma casa de Cerulean amanheceu com a porta dos fundos arrombada e um buraco no muro do quintal. {alvo} anota tudo, de moto parada na calçada, e não esconde que está cansada da Equipe Rocket.",
+        "O dono da casa jura que só levaram um disco de técnica velho. Mas o buraco no muro dá para o norte, para a Rota 24, onde não mora ninguém."
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir as pegadas do muro para o norte",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["As pegadas passam pela ponte e desaparecem na entrada de uma caverna alagada, fechada com placas da Liga: a Gruta Celeste. O ladrão entrou e, pelo jeito das marcas, saiu correndo."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "descobrir": "gruta-celeste" }]
+          },
+          "falha": { "texto": ["As pegadas somem na grama alta. {alvo} agradece o esforço e diz que vai mandar alguém olhar com calma."], "efeitos": [{ "xp": 2 }, { "afinidade": 5 }] }
+        },
+        {
+          "texto": "Interrogar os vizinhos",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Uma vizinha insone viu dois homens de preto e um R vermelho, e ouviu um deles reclamar de 'mais um serviço para o ginásio de Viridian'. {alvo} sublinha a palavra Viridian três vezes."], "efeitos": [{ "xp": 5 }, { "afinidade": 10 }, { "reputacao": { "faccao": "liga", "valor": 5 } }, { "lembrar": { "tipo": "descoberta", "texto": "Em Cerulean, uma vizinha ligou o arrombamento ao ginásio de Viridian.", "chave": "pista-de-viridian", "eco": "Em Cerulean, a vizinha da casa arrombada pergunta ao grupo se a polícia já pegou os homens de preto." } }] },
+          "falha": { "texto": ["Ninguém viu nada, ou ninguém quer dizer. Cerulean tem medo da Rocket."], "efeitos": [{ "xp": 1 }] }
+        },
+        { "texto": "Deixar a polícia trabalhar", "resultado": { "texto": ["{alvo} acena com a cabeça e volta para a prancheta."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "o-dorminhoco",
+      "titulo": "O dorminhoco da trilha",
+      "categoria": "companion",
+      "lugar": ["ponte-pepita", "monte-lua", "floresta-de-viridian"],
+      "intervalo": 4,
+      "companion": {},
+      "texto": [
+        "Um Pokémon do tamanho de uma casa dorme atravessado na trilha, roncando. Não acorda com grito, com empurrão nem com o apito dos treinadores que esperam há horas dos dois lados.",
+        { "fala": "companion", "texto": "Eu tenho um jeito de resolver isso. Vocês não vão gostar, mas vai funcionar." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} resolver do próprio jeito",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["{companion} faz o que sabe fazer, e o gigante abre um olho, boceja, se espreguiça e sai rolando para o mato. Os treinadores dos dois lados aplaudem."],
+            "efeitos": [{ "xp": 5 }, { "relacao": { "quem": "companion", "respeito": 3, "confianca": 2 } }, { "reputacao": { "faccao": "liga", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["O gigante acorda de mau humor e rola para o lado errado, em cima do grupo. Ninguém se machuca muito, e {companion} ri mais que todo mundo."],
+            "efeitos": [{ "dano": 10 }, { "relacao": { "quem": "companion", "amizade": 3 } }]
+          }
+        },
+        {
+          "texto": "Tocar uma música para ele acordar",
+          "quando": { "tem": "talents/performance-talent" },
+          "dica": "Performance Talent: dizem que esse tipo de Pokémon só acorda com música.",
+          "resultado": { "texto": ["Duas canções e ele levanta, satisfeito, como quem ouviu o despertador que queria. A trilha está livre."], "efeitos": [{ "xp": 5 }, { "flag": { "nome": "vinculo", "somar": 1 } }] }
+        },
+        {
+          "texto": "Empurrar o gigante com força bruta",
+          "teste": { "tipo": "fisico", "dificuldade": "dr + 1" },
+          "sucesso": { "texto": ["Centímetro a centímetro, a montanha de pelo rola para o barranco. Ele nem acorda."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["O gigante não se mexe. O grupo pega o caminho longo, que leva a tarde inteira."], "efeitos": [{ "dano": 5 }, { "tempo": 1 }] }
+        },
+        { "texto": "Dar a volta pelo caminho longo", "resultado": { "texto": ["Duas horas a mais de trilha. O ronco acompanha o grupo por boa parte delas."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "pc-de-bill",
+      "titulo": "O sistema caiu",
+      "categoria": "build",
+      "lugar": ["pallet", "cerulean", "viridian"],
+      "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent"] },
+      "intervalo": 6,
+      "texto": [
+        "O computador público onde os treinadores guardam os Pokémon está fora do ar. Uma fila de treinadores sem acesso às próprias caixas se forma na frente da tela azul, e alguém já está chorando."
+      ],
+      "escolhas": [
+        {
+          "texto": "Achar o erro no código do sistema",
+          "quando": { "tem": "talents/algorithm-talent" },
+          "dica": "Algorithm Talent: um laço infinito no armazenamento é só um laço infinito.",
+          "resultado": {
+            "texto": ["Um registro corrompido numa caixa travava todas as outras. {contractor} isola a caixa, reinicia o sistema e devolve o acesso a todo mundo. Um treinador mais velho insiste em pagar um lanche."],
+            "efeitos": [{ "xp": 7 }, { "reputacao": { "faccao": "pesquisadores", "valor": 10 } }, { "curar": 10 }]
+          }
+        },
+        {
+          "texto": "Trocar a placa queimada do terminal",
+          "quando": { "tem": "talents/engineering-talent" },
+          "dica": "Engineering Talent: a máquina não é tão diferente das que você conhece.",
+          "resultado": {
+            "texto": ["Uma placa queimada pela umidade e uma peça improvisada com o rádio do Centro. A tela acende, e a fila vira festa."],
+            "efeitos": [{ "xp": 7 }, { "reputacao": { "faccao": "pesquisadores", "valor": 10 } }, { "flag": { "nome": "vinculo", "somar": 1 } }]
+          }
+        },
+        { "texto": "Deixar para o técnico", "resultado": { "texto": ["O técnico chega à tarde. A fila, até lá, só cresce."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "danca-da-lua",
+      "titulo": "A dança da lua cheia",
+      "categoria": "evento",
+      "lugar": "monte-lua",
+      "periodo": "noite",
+      "quando": { "evento": "lua-cheia" },
+      "intervalo": 20,
+      "texto": [
+        "Na clareira do alto do Monte Lua, sob a lua cheia, dezenas de Clefairy saem das galerias e dançam em roda em volta de uma grande pedra lunar. Ninguém fala. Até os treinadores que vieram ver guardam as Pokébolas.",
+        "No mato, uma lanterna acende e apaga: alguém mais veio ver, e não para assistir."
+      ],
+      "escolhas": [
+        {
+          "texto": "Assistir em silêncio, de longe",
+          "resultado": { "texto": ["A dança dura até a lua baixar. Quando o grupo desce a montanha, todo cansaço da semana ficou lá em cima."], "efeitos": [{ "curar": 40 }, { "xp": 3 }] }
+        },
+        {
+          "texto": "Pegar quem está escondido no mato antes que estrague a noite",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": { "texto": ["Dois recrutas da Rocket com uma rede gigante, amarrados com a própria rede antes de conseguirem armá-la. A dança continua sem que ninguém da roda perceba."], "efeitos": [{ "xp": 6 }, { "flag": { "nome": "vinculo", "somar": 1 } }, { "reputacao": { "faccao": "rocket", "valor": -10 } }] },
+          "falha": {
+            "texto": ["Os recrutas percebem o grupo e jogam a rede mesmo assim."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "capanga", "quantidade": 2 }], "letal": false, "vitoria": { "texto": ["A rede rasga antes de cair na roda. Os Clefairy fogem para as galerias, mas fogem livres."], "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "rocket", "valor": -10 } }] }, "derrota": { "texto": ["Os recrutas fogem com dois Clefairy na rede. A roda nunca mais se forma naquela noite."] } } }]
+          }
+        },
+        {
+          "texto": "Entrar na roda com respeito",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/blessed-talent"] },
+          "dica": "Soul ou Blessed Talent: a pedra lunar reconhece quem sente o que ela é.",
+          "resultado": { "texto": ["A roda abre espaço. Por um instante, {contractor} sente a pedra pulsar no mesmo ritmo da dança, e a montanha inteira parece respirar junto."], "efeitos": [{ "xp": 8 }, { "curar": 50 }, { "flag": { "nome": "vinculo", "somar": 1 } }] }
+        }
+      ]
+    },
+    {
+      "id": "noite-em-pallet",
+      "titulo": "Jantar em Pallet",
+      "categoria": "calmaria",
+      "lugar": "pallet",
+      "periodo": "noite",
+      "intervalo": 3,
+      "texto": [
+        "Uma vizinha do laboratório convida o grupo para jantar: ensopado, pão quente e a história de cada treinador que saiu daquela rua com dez anos e um Pokémon.",
+        { "quando": { "lembra": "pokemon-do-laboratorio" }, "texto": "Ela já sabe do Pokémon que o grupo tratou no primeiro dia. A vila inteira sabe." },
+        { "quando": { "fato": { "tipo": "resgate" } }, "texto": "Na hora da sobremesa, ela pede para ouvir de novo a história do resgate. Em Pallet, notícia boa vira conversa de mesa." },
+        { "quando": { "flag": "insignia-vermelha" }, "texto": "Ela não pergunta nada sobre o R que aparece por dentro do casaco de {contractor}. Mas serve a sobremesa mais rápido." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o jantar e contar histórias de outros mundos",
+          "resultado": { "texto": ["A vizinha ri, duvida, ri de novo. Quando o grupo vai dormir, Pallet parece um lugar onde dá para voltar."], "efeitos": [{ "curar": 35 }, { "xp": 2 }] }
+        },
+        {
+          "texto": "Lavar a louça e consertar a cerca dela",
+          "resultado": { "texto": ["A cerca fica de pé, a louça brilha, e a vizinha manda o grupo embora com marmita para a estrada."], "efeitos": [{ "curar": 25 }, { "xp": 3 }, { "flag": { "nome": "vinculo", "somar": 1 } }] }
+        }
+      ]
+    },
+    {
+      "id": "a-presenca-na-gruta",
+      "titulo": "O que mora na Gruta Celeste",
+      "categoria": "exploracao",
+      "raro": true,
+      "unica": true,
+      "lugar": "gruta-celeste",
+      "texto": [
+        "No fundo da Gruta Celeste, a água fica parada como vidro e o ar pesa. Alguma coisa observa o grupo de um lugar que os olhos não acham. Uma voz que não é voz atravessa a cabeça de cada um: perguntam o que vocês vieram buscar.",
+        "Os Pokémon selvagens da gruta, todos fortes demais para Kanto, não chegam perto."
+      ],
+      "escolhas": [
+        {
+          "texto": "Responder com a verdade: só passando",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": { "texto": ["O peso no ar diminui. A presença recua para o fundo da gruta, e o caminho de saída fica estranhamente fácil. Ninguém do grupo fala disso até chegar a Cerulean."], "efeitos": [{ "xp": 10 }, { "lembrar": { "tipo": "segredo", "texto": "Na Gruta Celeste, o grupo encontrou uma presença que preferiu não lutar.", "chave": "presenca-da-gruta", "peso": 2, "eco": "Em Cerulean, ninguém acredita quando o grupo diz que voltou da Gruta Celeste." } }] },
+          "falha": { "texto": ["A pressão aumenta até doer atrás dos olhos. O grupo sai da gruta correndo, com o nariz sangrando e a certeza de que foi poupado."], "efeitos": [{ "dano": 20 }, { "xp": 5 }] }
+        },
+        {
+          "texto": "Abrir a mente para a voz",
+          "quando": { "temAlguma": ["talents/psychic-talent", "defenses/mind-defense"] },
+          "dica": "Psychic Talent ou Mind Defense: você aguenta uma conversa assim.",
+          "resultado": { "texto": ["Por um segundo, {contractor} vê o que a presença vê: um laboratório destruído, uma ilha, raiva e uma pergunta sem resposta sobre para que existir. Depois, silêncio. A gruta deixa o grupo sair."], "efeitos": [{ "xp": 12 }, { "lembrar": { "tipo": "segredo", "texto": "Na Gruta Celeste, o grupo dividiu uma lembrança com a presença que mora lá.", "chave": "presenca-da-gruta", "peso": 3, "eco": "Em Cerulean, a água dos canais às vezes treme sem vento, e o grupo sabe por quê." } }] }
+        },
+        { "texto": "Sair devagar, sem virar as costas", "resultado": { "texto": ["Passo a passo, de frente para a escuridão, até a luz do dia. Ninguém segue o grupo."], "efeitos": [{ "xp": 2 }] } }
+      ]
+    }
+  ]
+}

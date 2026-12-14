@@ -1,0 +1,201 @@
+{
+  "_sobre": "Genshin Impact, condição Mondstadt (Canon era): a cidade da liberdade e os arredores no tempo em que o dragão Stormterror ataca a região e os Fatui rondam a Catedral. As outras condições (Liyue, Inazuma, Sumeru, Fontaine, Natlan, o Reino do Vazio e a Calamidade de 500 anos atrás) usam o mapa genérico. Só o elenco de Mondstadt, a Viajante e os Fatui que estão na cidade cruzam o caminho do grupo; a gente das outras nações fica para os mapas delas. O grupo é gente de fora, como a Viajante.",
+  "id": "genshin-impact",
+  "obra": "Genshin Impact",
+  "condicao": "Mondstadt",
+  "moeda": { "formato": "{v} Mora", "porDolar": 150 },
+  "tema": { "destaque": "#5fd3b4", "segunda": "#d9b75a", "clima": "Vento nos dentes-de-leão, sinos da catedral e um dragão ferido no céu." },
+  "lugares": [
+    {
+      "id": "lago-starfell",
+      "nome": "Lago Starfell",
+      "descricao": "Um lago de água clara a noroeste da cidade, com uma estátua dos Sete no alto do morro e slimes boiando na beira.",
+      "tags": ["agua", "ceu-aberto", "floresta"],
+      "inicio": true,
+      "calmo": "Libélulas sobre a água e vento na grama {periodo}. A estátua dos Sete olha para o lago, quieta."
+    },
+    {
+      "id": "cidade-de-mondstadt",
+      "nome": "Cidade de Mondstadt",
+      "descricao": "A cidade dos ventos e da liberdade: moinhos, a taverna Angel's Share, o quartel dos Cavaleiros de Favonius e uma ponte longa sobre o lago.",
+      "tags": ["cidade", "mercado", "taverna", "lei", "seguro"],
+      "calmo": "Um bardo toca na praça, cavaleiros fazem a ronda e o vento gira os moinhos {periodo}. Mondstadt, hoje, está em paz."
+    },
+    {
+      "id": "catedral",
+      "nome": "Catedral de Favonius",
+      "descricao": "A catedral no alto da cidade, de onde o sino toca as horas. É lá que a Igreja guarda a Lira Sagrada do deus do vento.",
+      "tags": ["templo", "seguro"],
+      "calmo": "O coro da igreja ensaia {periodo}. Lá fora, a estátua do Arconte Anemo abre as mãos para o céu."
+    },
+    {
+      "id": "bosque-dos-sussurros",
+      "nome": "Bosque dos Sussurros",
+      "descricao": "A mata ao norte da cidade, onde a árvore enorme de Windrise faz sombra sobre a estrada e o vento parece conversar entre as folhas.",
+      "tags": ["floresta", "estrada"],
+      "calmo": "Folhas sussurrando {periodo}, e mais nada. Debaixo da árvore de Windrise, um cavaleiro cochila."
+    },
+    {
+      "id": "templos-antigos",
+      "nome": "Templos antigos",
+      "descricao": "As ruínas dos templos dos Quatro Ventos, do tempo em que Mondstadt tinha outros guardiões. Hoje, a Ordem do Abismo faz ninho entre as colunas.",
+      "tags": ["ruinas", "sobrenatural", "ermo"],
+      "calmo": "Colunas caídas e um vento frio que vem de dentro do templo {periodo}. Ninguém à vista."
+    },
+    {
+      "id": "espinhaco-do-dragao",
+      "nome": "Espinhaço do Dragão",
+      "descricao": "A montanha de neve ao sul, com ruínas congeladas de uma cidade antiga, um frio que entra no osso e um acampamento de alquimista escondido numa caverna.",
+      "tags": ["montanha", "ermo", "ruinas", "ceu-aberto"],
+      "calmo": "Neve fina caindo {periodo}. A fogueira do acampamento da caverna ainda está quente."
+    },
+    {
+      "id": "covil-da-tempestade",
+      "nome": "Covil da Tempestade",
+      "descricao": "As ruínas da velha Mondstadt, no alto de uma torre cercada por um furacão que não para. É onde o dragão Stormterror se esconde.",
+      "tags": ["ruinas", "ceu-aberto", "sobrenatural", "ermo"],
+      "quando": { "flag": { "nome": "tempestade", "min": 4 } },
+      "calmo": "O furacão gira em volta da torre {periodo}, um pouco mais fraco que ontem."
+    },
+    {
+      "id": "wolvendom",
+      "nome": "Wolvendom",
+      "descricao": "O domínio dos lobos, no fundo da floresta ao leste: uma arena de pedra, uivos ao longe e o espírito de um velho lobo que guarda a matilha.",
+      "tags": ["floresta", "sobrenatural", "ermo"],
+      "escondido": true,
+      "calmo": "Uivos ao longe {periodo}. Os lobos sabem que o grupo está aqui."
+    }
+  ],
+  "personagens": {
+    "criaturas": ["Andrius/Lupus Boreas", "Dvalin/Stormterror"],
+    "foraDosEncontros": ["Vennessa", "Paimon (World)", "Aether"],
+    "elencoDaEpoca": [
+      {
+        "condicao": "Mondstadt",
+        "nomes": ["Amber", "Barbara Pegg", "Diona", "Noelle", "Sucrose", "Eula Lawrence", "Fischl von Luftschloss Narfidort", "Jean Gunnhildr", "Lisa Minci", "Mona Megistus", "Rosaria", "Klee", "Barbatos/Venti", "Diluc", "Razor", "Kaeya", "Bennett", "Albedo", "Mika", "Lumine", "Paimon", "La Signora", "Cicin Mage (Cryo)", "Cicin Mage (Electro)", "Andrius/Lupus Boreas", "Dvalin/Stormterror"]
+      }
+    ],
+    "grupos": {
+      "cavaleiros": ["Jean Gunnhildr", "Amber", "Lisa Minci", "Kaeya", "Noelle", "Eula Lawrence", "Klee", "Albedo", "Sucrose", "Mika"],
+      "igreja": ["Barbara Pegg", "Rosaria"],
+      "aventureiros": ["Bennett", "Fischl von Luftschloss Narfidort"],
+      "cidadaos": ["Diona", "Diluc", "Razor", "Mona Megistus", "Barbatos/Venti", "Lumine", "Paimon"],
+      "fatui": ["La Signora", "Cicin Mage (Cryo)", "Cicin Mage (Electro)"]
+    },
+    "rotinas": {
+      "Jean Gunnhildr": { "manha": "cidade-de-mondstadt", "tarde": "cidade-de-mondstadt", "noite": "cidade-de-mondstadt" },
+      "Amber": { "manha": "lago-starfell", "tarde": "bosque-dos-sussurros", "noite": "cidade-de-mondstadt" },
+      "Lisa Minci": { "manha": "cidade-de-mondstadt", "tarde": "cidade-de-mondstadt" },
+      "Kaeya": { "tarde": "cidade-de-mondstadt", "noite": "cidade-de-mondstadt" },
+      "Diluc": { "noite": "cidade-de-mondstadt" },
+      "Diona": { "noite": "cidade-de-mondstadt" },
+      "Barbara Pegg": { "manha": "catedral", "tarde": "cidade-de-mondstadt" },
+      "Rosaria": { "manha": "catedral", "noite": "cidade-de-mondstadt" },
+      "Barbatos/Venti": { "tarde": "cidade-de-mondstadt", "noite": "bosque-dos-sussurros" },
+      "Albedo": { "manha": "espinhaco-do-dragao", "tarde": "espinhaco-do-dragao" },
+      "Razor": { "manha": "wolvendom", "tarde": "wolvendom" },
+      "Mona Megistus": { "noite": "lago-starfell" }
+    }
+  },
+  "inimigos": {
+    "fera": { "nome": "Slime", "figurante": false },
+    "fera-grande": { "nome": "Lobo de Wolvendom", "figurante": false },
+    "monstro": { "nome": "Hilichurl com escudo", "figurante": false },
+    "bandido": { "nome": "Caçador de tesouros" },
+    "capanga": { "nome": "Hilichurl" },
+    "feiticeiro": { "nome": "Mago do Abismo", "figurante": false },
+    "soldado": { "nome": "Agente dos Fatui" },
+    "veterano": { "nome": "Escaramuçador dos Fatui" },
+    "guarda": { "nome": "Cavaleiro de Favonius" },
+    "elemental": { "nome": "Cristal de vento corrompido", "figurante": false }
+  },
+  "faccoes": {
+    "cavaleiros-de-favonius": { "nome": "Cavaleiros de Favonius", "grupo": "cavaleiros", "rivais": ["fatui", "ordem-do-abismo"] },
+    "fatui": { "nome": "Fatui", "grupo": "fatui", "rivais": ["cavaleiros-de-favonius"] },
+    "ordem-do-abismo": { "nome": "Ordem do Abismo", "rivais": ["cavaleiros-de-favonius"] }
+  },
+  "eventos": [
+    {
+      "id": "festival-do-vento",
+      "nome": "Festival do Vento",
+      "descricao": "A festa em honra do deus do vento: a cidade enfeitada de flores, poemas recitados na praça e planadores no céu.",
+      "dias": { "cada": 30, "deslocamento": 12, "duracao": 2 },
+      "lugar": "cidade-de-mondstadt"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "tempestade",
+      "titulo": "O dragão da tempestade",
+      "quando": { "condicaoDoMundo": "Mondstadt" },
+      "capitulos": [
+        {
+          "titulo": "Vento sobre o lago",
+          "objetivo": "Um dragão passou rasgando o céu sobre o Lago Starfell, e uma batedora dos Cavaleiros vem ver o estrago. Ande pelo lago.",
+          "lugar": "lago-starfell",
+          "situacoes": ["obras/genshin-impact/vento-em-starfell"],
+          "concluido": { "flag": { "nome": "tempestade", "min": 1 } }
+        },
+        {
+          "titulo": "Os templos dos ventos",
+          "objetivo": "Os Cavaleiros de Favonius pedem ajuda: o poder de Stormterror vem de cristais escondidos nos templos antigos, onde a Ordem do Abismo se instalou. Vá até os templos.",
+          "lugar": "templos-antigos",
+          "situacoes": ["obras/genshin-impact/templos-dos-ventos"],
+          "concluido": { "flag": { "nome": "tempestade", "min": 2 } }
+        },
+        {
+          "titulo": "A lira da catedral",
+          "objetivo": "Um bardo quer a Lira Sagrada que a Igreja guarda na catedral, e quer à noite. Vá até a catedral depois que escurecer.",
+          "lugar": "catedral",
+          "periodo": "noite",
+          "situacoes": ["obras/genshin-impact/lira-da-catedral"],
+          "concluido": { "flag": { "nome": "tempestade", "min": 3 } }
+        },
+        {
+          "titulo": "Canção em Windrise",
+          "objetivo": "O bardo vai tocar a lira debaixo da árvore de Windrise e chamar o dragão. Vá até o Bosque dos Sussurros.",
+          "lugar": "bosque-dos-sussurros",
+          "quando": { "flag": { "nome": "fatui", "max": 0 } },
+          "situacoes": ["obras/genshin-impact/cancao-em-windrise"],
+          "concluido": { "flag": { "nome": "tempestade", "min": 4 } }
+        },
+        {
+          "titulo": "A proposta da Signora",
+          "objetivo": "Os Fatui têm uma proposta para quem já fez negócio com eles: a dama que comanda a delegação quer ver o grupo na cidade.",
+          "lugar": "cidade-de-mondstadt",
+          "quando": { "flag": { "nome": "fatui", "min": 1 } },
+          "situacoes": ["obras/genshin-impact/proposta-da-signora"],
+          "concluido": { "flag": { "nome": "tempestade", "min": 4 } }
+        },
+        {
+          "titulo": "O covil da tempestade",
+          "objetivo": "O furacão em volta das ruínas da velha Mondstadt enfraqueceu. Stormterror está lá dentro. Vá até o Covil da Tempestade.",
+          "lugar": "covil-da-tempestade",
+          "situacoes": ["obras/genshin-impact/covil-da-tempestade"],
+          "concluido": { "flag": { "nome": "tempestade", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "contrato-de-snezhnaya",
+          "titulo": "Contrato com Snezhnaya",
+          "quando": { "flag": { "nome": "fatui", "min": 2 } },
+          "texto": "O céu de Mondstadt fica limpo, e os Fatui saem da cidade com o que vieram buscar, e com o grupo na lista de pagamento. Os Cavaleiros não prendem ninguém, porque não há prova de nada. Na taverna, o bardo canta uma música nova sobre forasteiros que venderam o vento, e a taverna inteira sabe de quem é."
+        },
+        {
+          "id": "cavaleiro-honorario",
+          "titulo": "Cavaleiro Honorário",
+          "quando": { "todas": [{ "flag": { "nome": "liberdade", "min": 2 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "min": 20 } }] },
+          "texto": "Na escadaria do quartel, os Cavaleiros de Favonius entregam a {contractor} o título de Cavaleiro Honorário de Favonius, um título que obriga a nada e abre todas as portas da cidade. Lá em cima, um dragão azul dá uma volta sobre Mondstadt, só para ser visto."
+        },
+        {
+          "id": "cancao-livre",
+          "titulo": "A canção livre",
+          "quando": { "flag": { "nome": "liberdade", "min": 1 } },
+          "texto": "O vento volta a ser só vento. Ninguém dá título nenhum ao grupo, e ninguém precisa: no Festival do Vento, um bardo de chapéu verde toca uma canção sobre gente que veio de longe e ajudou um amigo antigo a voltar para casa, e só o grupo sabe que a canção é verdade."
+        }
+      ],
+      "fim": "Stormterror deixa de ser tempestade. Mondstadt volta à vida de sempre: vinho, música e vento. O grupo tem agora uma cidade que o reconhece na rua, e isso já é muito."
+    }
+  ]
+}

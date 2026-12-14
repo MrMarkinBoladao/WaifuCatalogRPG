@@ -1,0 +1,13 @@
+{
+  "_sobre": "Traços e interesses de gente de Genshin Impact, foco em Mondstadt (vocabulário em dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Jean Gunnhildr", "obra": "Genshin Impact", "tracos": ["seria", "leal", "gentil"], "interesses": ["treino", "leitura"] },
+    { "nome": "Amber", "obra": "Genshin Impact", "tracos": ["alegre", "competitiva"], "interesses": ["treino", "natureza"] },
+    { "nome": "Lisa Minci", "obra": "Genshin Impact", "tracos": ["calculista", "gentil"], "interesses": ["leitura", "magia", "descanso"] },
+    { "nome": "Kaeya", "obra": "Genshin Impact", "tracos": ["calculista", "alegre"], "interesses": ["festa", "comida"] },
+    { "nome": "Barbatos/Venti", "obra": "Genshin Impact", "tracos": ["alegre", "gentil"], "interesses": ["musica", "festa", "natureza"] },
+    { "nome": "Noelle", "obra": "Genshin Impact", "tracos": ["leal", "gentil", "timida"], "interesses": ["treino"] },
+    { "nome": "Bennett", "obra": "Genshin Impact", "tracos": ["alegre", "leal"], "interesses": ["treino", "natureza"] },
+    { "nome": "Mona Megistus", "obra": "Genshin Impact", "tracos": ["orgulhosa", "seria"], "interesses": ["magia", "leitura"] }
+  ]
+}
