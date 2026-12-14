@@ -39,13 +39,14 @@ const SERVICOS = [
   ['contrato', 'Contrato e Intensity'],
 ];
 
-// As oito seções. No celular, as quatro primeiras ficam na barra de baixo e o resto numa folha ("Mais");
+// As nove seções. No celular, as quatro primeiras ficam na barra de baixo e o resto numa folha ("Mais");
 // do tablet deitado para cima, todas ficam no trilho da esquerda.
 const ABAS = [
   { id: 'aventura', nome: 'Aventura', ico: '✦' },
   { id: 'mapa', nome: 'Mapa', ico: '⌖' },
   { id: 'sequito', nome: 'Séquito', ico: '♥' },
   { id: 'missoes', nome: 'Missões', ico: '✉' },
+  { id: 'historico', nome: 'Histórico', ico: '⟲', extra: true },
   { id: 'diario', nome: 'Diário', ico: '☰', extra: true },
   { id: 'loja', nome: 'Inventário', ico: '◈', extra: true },
   { id: 'enciclopedia', nome: 'Enciclopédia', ico: '❖', extra: true },
@@ -126,7 +127,9 @@ export function iniciarInterface(doc, dados) {
     codigo: '',
     perfil: null, // chave da companion cujo perfil está aberto no Séquito
     diarioAba: 'cronica', // 'cronica' | 'diario' | 'conquistas'
-    feedTodos: false, // mostrar a conversa inteira (até 160 entradas) em vez das últimas 30
+    feedTodos: false, // Histórico: mostrar a conversa inteira (até 160 entradas) em vez das últimas 30
+    antesDaAcao: 0, // n da última entrada da conversa quando o jogador tocou no último botão
+    inicioDaVez: 0, // a Aventura mostra só as entradas depois deste n: o que a última ação trouxe
     digitadoAte: 0, // n da última entrada da conversa que já apareceu (o efeito de digitar só vale para as novas)
     lugarVisto: null, // lugar destacado no mapa
     prefs: lerPreferencias(),
@@ -324,14 +327,67 @@ export function iniciarInterface(doc, dados) {
   // Jogo: base, cena e combate
 
   // -------------------------------------------------------------------------
-  // Aventura: o herói do mundo, a conversa (cenas, falas, escolhas, avisos), o palco com o que dá
-  // para fazer agora.
+  // Aventura: o herói do mundo, só o que a última ação trouxe (a cena, o resultado, as falas) e o palco
+  // com o que dá para fazer agora. O que veio antes fica no Histórico, para nada empurrar a tela.
 
   function telaAventura(p) {
     let h = heroiDoMundo(p);
-    h += feedDaConversa();
+    h += feedDaVez();
     h += '<div class="palco">' + palcoDaAventura() + '</div>';
     return h;
+  }
+
+  function ultimoDaConversa() {
+    return estadoDaConversa(ui.jogo).reduce((m, e) => Math.max(m, e.n || 0), 0);
+  }
+
+  // Ao abrir uma partida, a "vez" é a cena em andamento (desde a entrada que a abriu) ou só a última entrada.
+  function inicioDaVezAoAbrir() {
+    const todas = estadoDaConversa(ui.jogo);
+    if (!todas.length) return 0;
+    let i = todas.length - 1;
+    if (ui.jogo.cena) {
+      const c = todas.map((e) => e.tipo).lastIndexOf('cena');
+      if (c >= 0) i = c;
+    }
+    return (todas[i].n || 1) - 1;
+  }
+
+  function feedDaVez() {
+    // Uma ação que trouxe entradas novas começa uma vez nova; a que não trouxe nada mantém a tela.
+    if (ultimoDaConversa() > ui.antesDaAcao) ui.inicioDaVez = Math.max(ui.inicioDaVez, ui.antesDaAcao);
+    const lista = estadoDaConversa(ui.jogo).filter((e) => (e.n || 0) > ui.inicioDaVez);
+    let h = '<div class="feed" aria-live="polite">';
+    let primeiroNovo = true;
+    if (lista.length) h += '<div class="marco">Dia ' + lista[lista.length - 1].dia + ' · ' + esc(NOME_DO_PERIODO[lista[lista.length - 1].periodo] || lista[lista.length - 1].periodo) + '</div>';
+    for (const e of lista) {
+      const novo = (e.n || 0) > ui.digitadoAte;
+      h += htmlDaEntrada(e, novo, novo && primeiroNovo);
+      if (novo) primeiroNovo = false;
+    }
+    if (estadoDaConversa(ui.jogo).length > lista.length) h += '<button class="pequeno fantasma feed-historico" data-aba="historico">⟲ Ver o que aconteceu antes</button>';
+    return h + '</div>';
+  }
+
+  // Histórico: a conversa inteira, do período mais recente para o mais antigo; dentro de cada período,
+  // na ordem em que aconteceu. Sem efeito de digitar.
+  function telaHistorico() {
+    const todas = estadoDaConversa(ui.jogo);
+    let h = '<h1>Histórico</h1><p class="sub">Tudo o que aconteceu na aventura, do mais recente para o mais antigo. A Aventura mostra só a cena atual.</p>';
+    if (!todas.length) return h + '<div class="cartao fino"><p class="apagado">Nada ainda. Explore para a história começar.</p></div>';
+    const grupos = [];
+    for (const e of ui.feedTodos ? todas : todas.slice(-30)) {
+      const marco = e.dia + '|' + e.periodo;
+      if (!grupos.length || grupos[grupos.length - 1].marco !== marco) grupos.push({ marco, dia: e.dia, periodo: e.periodo, entradas: [] });
+      grupos[grupos.length - 1].entradas.push(e);
+    }
+    h += '<div class="feed historico">';
+    for (const g of grupos.reverse()) {
+      h += '<div class="marco">Dia ' + g.dia + ' · ' + esc(NOME_DO_PERIODO[g.periodo] || g.periodo) + '</div>';
+      for (const e of g.entradas) h += htmlDaEntrada(e, false, false);
+    }
+    if (!ui.feedTodos && todas.length > 30) h += '<button class="pequeno feed-mais" data-acao="feed-mais">Ver desde o começo (' + todas.length + ')</button>';
+    return h + '</div>';
   }
 
   function heroiDoMundo(p) {
@@ -398,26 +454,6 @@ export function iniciarInterface(doc, dados) {
     if (e.mudancas && e.mudancas.length) h += '<ul class="mudancas">' + e.mudancas.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
     if (e.avisos && e.avisos.length) h += '<ul class="mudancas avisos-base">' + e.avisos.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>';
     return h + '</div>' + vozesDaEntrada(e.vozes, novo);
-  }
-
-  function feedDaConversa() {
-    const todas = estadoDaConversa(ui.jogo);
-    const lista = ui.feedTodos ? todas : todas.slice(-30);
-    let h = '<div class="feed" aria-live="polite">';
-    if (todas.length > lista.length) h += '<button class="pequeno feed-mais" data-acao="feed-mais">Ver a conversa desde o começo (' + todas.length + ')</button>';
-    let ultimoDia = null;
-    let primeiroNovo = true;
-    for (const e of lista) {
-      const marco = e.dia + '|' + e.periodo;
-      if (marco !== ultimoDia) {
-        h += '<div class="marco">Dia ' + e.dia + ' · ' + esc(NOME_DO_PERIODO[e.periodo] || e.periodo) + '</div>';
-        ultimoDia = marco;
-      }
-      const novo = (e.n || 0) > ui.digitadoAte;
-      h += htmlDaEntrada(e, novo, novo && primeiroNovo);
-      if (novo) primeiroNovo = false;
-    }
-    return h + '</div>';
   }
 
   // O que dá para fazer agora: as escolhas da cena, a luta, o Continuar ou as ações da base.
@@ -1252,6 +1288,7 @@ export function iniciarInterface(doc, dados) {
     else if (ui.tela === 'loja') h = telaLoja();
     else if (ui.tela === 'missoes') h = telaMissoes();
     else if (ui.tela === 'diario') h = telaDiario();
+    else if (ui.tela === 'historico') h = telaHistorico();
     else if (ui.tela === 'enciclopedia') h = '<h1>Enciclopédia</h1><p class="sub">Os mundos por onde o grupo passou: lugares vistos, histórias, facções e gente conhecida.</p>' + telaEnciclopedia();
     else if (ui.tela === 'config') h = telaMais();
     else if (ui.tela === 'mapa') h = telaMapa(p);
@@ -1337,6 +1374,9 @@ export function iniciarInterface(doc, dados) {
     ui.jogo = novaPartida(estado, dados, { semente: (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0 });
     ui.leitura = null;
     ui.tela = 'aventura';
+    ui.antesDaAcao = 0;
+    ui.inicioDaVez = 0;
+    ui.feedTodos = false;
     ui.msgsBase = ['A jornada começa. Explore para encontrar situações, pessoas e missões.'];
     depoisDaAcao();
   }
@@ -1347,7 +1387,9 @@ export function iniciarInterface(doc, dados) {
     if (!ui.jogo) return;
     if (!estadoDaConversa(ui.jogo).length) registrarSistema(ui.jogo, cronicaDaPartida(ui.jogo, dados).resumo, 'Retomando a aventura');
     acompanharCena(ui.jogo);
-    ui.digitadoAte = estadoDaConversa(ui.jogo).reduce((m, e) => Math.max(m, e.n || 0), 0);
+    ui.digitadoAte = ultimoDaConversa();
+    ui.antesDaAcao = ui.digitadoAte;
+    ui.inicioDaVez = inicioDaVezAoAbrir();
     ui.feedTodos = false;
   }
 
@@ -1948,6 +1990,7 @@ export function iniciarInterface(doc, dados) {
     if (b && !b.disabled) {
       const f = ACOES[b.dataset.acao];
       if (!f) return;
+      if (ui.jogo) ui.antesDaAcao = ultimoDaConversa();
       try {
         await f({ ...b.dataset });
       } catch (e) {

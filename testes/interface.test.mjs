@@ -108,7 +108,7 @@ test('a página inicial mostra os mundos com campanha e as builds de exemplo', (
 
 test('todas as abas desenham sem erro e sem cartão vazio', async () => {
   const { pagina } = await comecarPartida();
-  for (const aba of ['aventura', 'mapa', 'sequito', 'missoes', 'diario', 'loja', 'enciclopedia', 'config']) {
+  for (const aba of ['aventura', 'mapa', 'sequito', 'missoes', 'historico', 'diario', 'loja', 'enciclopedia', 'config']) {
     await tocar(pagina.el, { aba });
     const h = pagina.el.tela.innerHTML;
     assert.ok(h.length > 200, aba + ' desenhou');
@@ -249,4 +249,32 @@ test('loja: comprar uma defense leva dois toques, com o preço já na tela ao ab
   assert.ok(comprou, 'alguma defense coube no saldo');
   assert.equal(ui.jogo.build.compras.length, compras + 1);
   assert.match(pagina.el.aviso.textContent || pagina.el.aviso.innerHTML, /Comprado por \d+ créditos/);
+});
+
+test('a Aventura mostra só a vez atual; o que veio antes vai para o Histórico', async () => {
+  const { pagina, ui } = await comecarPartida();
+  await tocar(pagina.el, { aba: 'aventura' });
+  // Joga até a conversa ter várias vezes.
+  for (let i = 0; i < 40 && ui.jogo.conversa.length < 8; i++) {
+    const bs = botoes(pagina.el.tela.innerHTML);
+    const b = ['escolher', 'continuar', 'automatico', 'explorar'].map((a) => bs.find((x) => x.acao === a)).find(Boolean);
+    if (!b) break;
+    await tocar(pagina.el, b);
+  }
+  const todas = ui.jogo.conversa;
+  assert.ok(todas.length >= 4, 'a conversa cresceu: ' + todas.length);
+  const h = pagina.el.tela.innerHTML;
+  assert.ok(ui.inicioDaVez > 0, 'a vez atual começa depois das primeiras entradas');
+  assert.ok(todas.filter((e) => e.n > ui.inicioDaVez).length < todas.length, 'a Aventura não mostra a conversa inteira');
+  assert.doesNotMatch(h, /A jornada começa/, 'o aviso do começo já saiu da Aventura');
+  assert.match(h, /data-aba="historico"/, 'há um atalho para o Histórico');
+  // O Histórico tem tudo, do mais recente para o mais antigo.
+  await tocar(pagina.el, { aba: 'historico' });
+  const hist = pagina.el.tela.innerHTML;
+  assert.match(hist, /<h1>Histórico<\/h1>/);
+  const dias = [...hist.matchAll(/class="marco">Dia (\d+) · ([^<]+)</g)].map((m) => Number(m[1]));
+  assert.ok(dias.length >= 1);
+  for (let i = 1; i < dias.length; i++) assert.ok(dias[i] <= dias[i - 1], 'períodos do mais recente para o mais antigo');
+  assert.doesNotMatch(hist, /data-digitar/, 'sem efeito de digitar no Histórico');
+  assert.match(hist, /A jornada começa/, 'o Histórico guarda o começo');
 });

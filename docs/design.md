@@ -428,7 +428,7 @@ As companions abrem as cenas, sugerem a escolha que combina com a habilidade del
 
 ## A tela
 
-A Aventura é uma conversa com a cena atual embaixo; painel lateral com mundo, lugar, história, fios soltos, grupo e missões; oito abas, com barra inferior no celular e trilho no desktop; tema escuro com a cor de cada mundo. Detalhes em [`interface.md`](interface.md).
+A Aventura mostra só a cena atual e o que o último toque trouxe, e o que veio antes fica na aba Histórico; painel lateral com mundo, lugar, história, fios soltos, grupo e missões; nove abas, com barra inferior no celular e trilho no desktop; tema escuro com a cor de cada mundo. Detalhes em [`interface.md`](interface.md).
 
 ## Gravação e exportação
 
@@ -576,6 +576,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Correção 0.50.2:** comprar na loja ficou mais curto. Tocar na linha de um item abre o item com o preço já calculado pelo motor (sem o botão "Ver preço"), e o botão mostra "Comprar por N". Uma defense sai em dois toques: o item e o Comprar. Opções que pedem escolha mostram o preço assim que se escolhe na lista; com campo de texto, o Comprar lê o campo, confere o preço e compra de uma vez, ou mostra o motivo se não couber.
 
 **Etapa 44 (feita, v0.51.0) — sem texto livre:** a caixa de texto da Aventura ("O que você faz?") saiu, a pedido: lia mal as frases e não acrescentava nada aos botões. Saíram junto o interpretador (`interpretador.js`, `dados/interpretador.json`), as ações improvisadas que só ele abria e os testes deles. Partidas antigas continuam abrindo; as frases que estavam na conversa ainda aparecem.
+
+**Etapa 45 (feita, v0.52.0) — Aventura só com a vez atual:** a Aventura deixou de acumular a conversa, que empurrava as escolhas para baixo. Agora mostra só o que o último toque trouxe (a cena, o resultado, as falas) e o palco. A conversa inteira foi para a aba nova **Histórico**, do período mais recente para o mais antigo, com um atalho na Aventura.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
