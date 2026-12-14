@@ -578,6 +578,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 
 **Correção 0.50.1:** o botão Continuar das cenas voltou a ter fundo claro (o texto escuro sumia no fundo escuro), e o painel e o trilho passaram a grudar na altura real do topo, medida pela página, em vez de um número fixo que deixava o começo do painel escondido.
 
+**Correção 0.50.2:** comprar na loja ficou mais curto. Tocar na linha de um item abre o item com o preço já calculado pelo motor (sem o botão "Ver preço"), e o botão mostra "Comprar por N". Uma defense sai em dois toques: o item e o Comprar. Opções que pedem escolha mostram o preço assim que se escolhe na lista; com campo de texto, o Comprar lê o campo, confere o preço e compra de uma vez, ou mostra o motivo se não couber.
+
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
 ### Fase 1 — Completar o Waifu Catalog oficial

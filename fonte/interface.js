@@ -991,6 +991,12 @@ export function iniciarInterface(doc, dados) {
   // -------------------------------------------------------------------------
   // Loja
 
+  // A opção pede uma escolha (Talent, mundo, nome) antes de ter preço?
+  function opcaoPrecisaDeEscolha(id) {
+    const o = opcoesDaLoja(ui.jogo, dados, ui.loja.cat).find((x) => x.id === id);
+    return !!(o && o.escolha);
+  }
+
   function telaLoja() {
     const L = ui.loja;
     const b = resumoDaBase(ui.jogo, dados);
@@ -1008,29 +1014,32 @@ export function iniciarInterface(doc, dados) {
     if (!ops.length) h += '<p class="apagado">Nada encontrado.</p>';
     for (const o of ops) {
       const aberto = L.sel === o.id;
-      h += '<div class="item"><div class="linha entre"><b>' + esc(o.nome) + '</b><span class="preco">' + (o.precoDeLista == null ? '—' : o.precoDeLista) + '</span></div>' +
+      const cabeca = '<div class="linha entre"><b>' + esc(o.nome) + '</b><span class="preco">' + (o.precoDeLista == null ? '—' : o.precoDeLista) + '</span></div>' +
         '<div class="apagado">' + (o.possui ? 'Tem ' + o.possui + (o.max > 1 ? ' de ' + o.max : '') + ' · ' : '') + esc(o.efeitoNoJogo || 'Sem efeito de jogo ainda') + '</div>';
-      if (aberto) {
-        h += '<p class="sub" style="margin-top:6px">' + esc(o.resumo) + '</p>';
-        if (o.escolha) {
-          const lista = o.escolha.opcoes || [];
-          h += '<label class="rotulo">' + esc(o.escolha.rotulo || 'Escolha') + '</label>';
-          if (o.escolha.vazia != null && !lista.length) h += '<p class="apagado">' + esc(o.escolha.vazia) + '</p>';
-          else if (o.escolha.vazia != null) {
-            // Lista para tocar: cada item mostra o que faz, e tocar já mostra o preço.
-            h += '<div class="lista-escolha">' + lista.map((a) => '<button class="escolha-item' + (L.escolha === a.valor ? ' marcada' : '') + '" data-acao="escolher-opcao" data-id="' + esc(o.id) + '" data-valor="' + esc(a.valor) + '"><b>' + esc(a.valor) + '</b>' + (a.resumo ? '<span>' + esc(a.resumo) + '</span>' : '') + '</button>').join('') + '</div>';
-          } else h += (lista.length ? '<select id="loja-escolha"><option value="">—</option>' + lista.map((a) => '<option' + (L.escolha === a.valor ? ' selected' : '') + '>' + esc(a.valor) + '</option>').join('') + '</select>' : '<input type="text" id="loja-escolha" value="' + esc(L.escolha) + '">');
-        }
-        const s = L.simulacao;
-        if (s) {
-          h += '<p style="margin-top:8px">' + (s.pode ? 'Custa <span class="preco">' + s.custo + '</span>; sobram ' + s.saldoDepois + '.' : '<span class="erro">' + esc(s.erros.length ? s.erros.join(' ') : 'Créditos insuficientes (faltam ' + -s.saldoDepois + ').') + '</span>') + '</p>';
-          if (s.troca) h += '<p class="apagado">Uma binding por vez: ' + esc(s.troca.antiga.join(', ')) + ' volta para a Company (' + s.troca.reembolso + ' créditos de volta, já na conta acima).</p>';
-        }
-        h += '<div class="linha" style="margin-top:6px">' + (o.escolha && o.escolha.vazia != null ? '' : '<button class="pequeno" data-acao="ver-preco" data-id="' + esc(o.id) + '">Ver preço</button>') + '<button class="pequeno principal" data-acao="comprar" data-id="' + esc(o.id) + '"' + (s && s.pode ? '' : ' disabled') + '>Comprar</button><button class="pequeno" data-acao="fechar-opcao">Fechar</button></div>';
-      } else if (!o.esgotada) {
-        h += '<button class="pequeno" style="margin-top:6px" data-acao="abrir-opcao" data-id="' + esc(o.id) + '">Detalhes</button>';
+      if (!aberto) {
+        // A linha inteira abre o item com o preço já calculado: um toque para ver, outro para comprar.
+        h += o.esgotada ? '<div class="item">' + cabeca + '</div>' : '<button class="item opcao-loja" data-acao="abrir-opcao" data-id="' + esc(o.id) + '">' + cabeca + '</button>';
+        continue;
       }
-      h += '</div>';
+      h += '<div class="item aberto">' + cabeca + '<p class="sub" style="margin-top:6px">' + esc(o.resumo) + '</p>';
+      if (o.escolha) {
+        const lista = o.escolha.opcoes || [];
+        h += '<label class="rotulo">' + esc(o.escolha.rotulo || 'Escolha') + '</label>';
+        if (o.escolha.vazia != null && !lista.length) h += '<p class="apagado">' + esc(o.escolha.vazia) + '</p>';
+        else if (o.escolha.vazia != null) {
+          // Lista para tocar: cada item mostra o que faz, e tocar já mostra o preço.
+          h += '<div class="lista-escolha">' + lista.map((a) => '<button class="escolha-item' + (L.escolha === a.valor ? ' marcada' : '') + '" data-acao="escolher-opcao" data-id="' + esc(o.id) + '" data-valor="' + esc(a.valor) + '"><b>' + esc(a.valor) + '</b>' + (a.resumo ? '<span>' + esc(a.resumo) + '</span>' : '') + '</button>').join('') + '</div>';
+        } else h += (lista.length ? '<select id="loja-escolha" data-id="' + esc(o.id) + '"><option value="">—</option>' + lista.map((a) => '<option' + (L.escolha === a.valor ? ' selected' : '') + '>' + esc(a.valor) + '</option>').join('') + '</select>' : '<input type="text" id="loja-escolha" data-id="' + esc(o.id) + '" value="' + esc(L.escolha) + '">');
+      }
+      const s = L.simulacao;
+      if (s) {
+        h += '<p style="margin-top:8px">' + (s.pode ? 'Custa <span class="preco">' + s.custo + '</span>; sobram ' + s.saldoDepois + '.' : '<span class="erro">' + esc(s.erros.length ? s.erros.join(' ') : 'Créditos insuficientes (faltam ' + -s.saldoDepois + ').') + '</span>') + '</p>';
+        if (s.troca) h += '<p class="apagado">Uma binding por vez: ' + esc(s.troca.antiga.join(', ')) + ' volta para a Company (' + s.troca.reembolso + ' créditos de volta, já na conta acima).</p>';
+      } else if (o.escolha && o.escolha.vazia == null) h += '<p class="apagado" style="margin-top:8px">Escolha acima e o preço aparece aqui.</p>';
+      // Comprar fica livre quando o preço já está na tela e cabe no saldo; com campo de texto,
+      // o toque em Comprar lê o campo, calcula e compra de uma vez.
+      const livre = s ? s.pode : !!(o.escolha && o.escolha.vazia == null && !(o.escolha.opcoes || []).length);
+      h += '<div class="linha" style="margin-top:6px"><button class="pequeno principal" data-acao="comprar" data-id="' + esc(o.id) + '"' + (livre ? '' : ' disabled') + '>' + (s && s.pode ? 'Comprar por ' + s.custo : 'Comprar') + '</button><button class="pequeno" data-acao="fechar-opcao">Fechar</button></div></div>';
     }
     h += '</div>';
     return h;
@@ -1697,8 +1706,9 @@ export function iniciarInterface(doc, dados) {
     },
     'abrir-opcao'(d) {
       ui.loja.sel = d.id;
-      ui.loja.simulacao = null;
       ui.loja.escolha = '';
+      // Sem escolha a fazer, o preço já sai calculado ao abrir.
+      ui.loja.simulacao = opcaoPrecisaDeEscolha(d.id) ? null : precoNaLoja(ui.jogo, dados, d.id);
       desenhar();
     },
     'fechar-opcao'() {
@@ -1711,17 +1721,26 @@ export function iniciarInterface(doc, dados) {
       ui.loja.simulacao = precoNaLoja(ui.jogo, dados, d.id, d.valor);
       desenhar();
     },
-    'ver-preco'(d) {
-      const e = doc.getElementById('loja-escolha');
-      if (e) ui.loja.escolha = e.value;
-      ui.loja.simulacao = precoNaLoja(ui.jogo, dados, d.id, ui.loja.escolha || undefined);
-      desenhar();
-    },
     comprar(d) {
-      const r = comprarNaLoja(ui.jogo, dados, d.id, ui.loja.escolha || undefined);
+      const campo = doc.getElementById('loja-escolha');
+      if (campo) ui.loja.escolha = campo.value;
+      const escolha = ui.loja.escolha || undefined;
+      if (opcaoPrecisaDeEscolha(d.id) && !escolha) {
+        avisar('Falta escolher antes de comprar.');
+        return;
+      }
+      // Confere o preço de novo na hora: se não cabe, mostra o motivo em vez de comprar.
+      const s = precoNaLoja(ui.jogo, dados, d.id, escolha);
+      if (!s.pode) {
+        ui.loja.simulacao = s;
+        desenhar();
+        return;
+      }
+      const r = comprarNaLoja(ui.jogo, dados, d.id, escolha);
       avisar(r.ok ? 'Comprado por ' + r.custo + ' créditos.' : 'Não deu para comprar.');
       ui.loja.sel = null;
       ui.loja.simulacao = null;
+      ui.loja.escolha = '';
       depoisDaAcao({ topo: false });
     },
     'ver-pessoa'(d) {
@@ -2120,6 +2139,12 @@ export function iniciarInterface(doc, dados) {
       ui.prefs[pref] = ev.target.type === 'checkbox' ? ev.target.checked : ev.target.value;
       gravarPreferencias();
       avisar('Ajuste guardado.');
+      return;
+    }
+    if (ev.target.id === 'loja-escolha' && ev.target.tagName === 'SELECT') {
+      ui.loja.escolha = ev.target.value;
+      ui.loja.simulacao = ev.target.value ? precoNaLoja(ui.jogo, dados, ev.target.dataset.id, ev.target.value) : null;
+      desenhar();
       return;
     }
     if (ev.target.id === 'loja-cat') {
