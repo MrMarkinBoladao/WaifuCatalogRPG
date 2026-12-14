@@ -137,11 +137,6 @@ export function registrarNaConversa(jogo, entrada) {
   return c[c.length - 1];
 }
 
-// O que o jogador escreveu na caixa de texto, e o que o jogo entendeu.
-export function registrarJogador(jogo, texto, entendido = '') {
-  return registrarNaConversa(jogo, { tipo: 'jogador', texto: String(texto).slice(0, 300), entendido });
-}
-
 // Avisos da base (passar o dia, viajar, descansar...).
 export function registrarSistema(jogo, linhas, titulo = '') {
   const l = [].concat(linhas || []).filter(Boolean).map(String);

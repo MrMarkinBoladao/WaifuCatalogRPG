@@ -1,5 +1,5 @@
-// A interface com um DOM de mentira: desenha cada aba, toca os botões que aparecem e usa a caixa de
-// texto livre, conferindo que nada quebra e que a conversa da aventura anda. Não substitui olhar a
+// A interface com um DOM de mentira: desenha cada aba e toca os botões que aparecem, conferindo que
+// nada quebra e que a conversa da aventura anda. Não substitui olhar a
 // página num navegador de verdade (layout, celular), só pega erros de lógica da tela.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -87,11 +87,6 @@ async function tocar(el, dataset) {
   for (const f of el.app.ouvintes.click) await f(ev);
 }
 
-function escrever(pagina, texto) {
-  pagina.doc.getElementById('livre-texto').value = texto;
-  for (const f of pagina.el.tela.ouvintes.submit) f({ target: { id: 'livre' }, preventDefault() {} });
-}
-
 async function comecarPartida() {
   const pagina = montarPaginaFalsa();
   const ui = iniciarInterface(pagina.doc, dados);
@@ -146,48 +141,12 @@ test('jogar pela tela: a conversa registra cenas, escolhas e falas, e grava', as
   assert.ok(gravada && gravada[1].includes('"conversa"'));
 });
 
-test('texto livre: ação clara roda direto, ambígua mostra as leituras, e nada é feito sem confirmar', async () => {
+test('a Aventura não tem mais a caixa de texto livre', async () => {
   const { pagina, ui } = await comecarPartida();
-  if (ui.jogo.cena) await tocar(pagina.el, { aba: 'aventura' });
-  // Sai de qualquer cena até a base.
-  for (let i = 0; i < 30 && ui.jogo.cena; i++) {
-    const bs = botoes(pagina.el.tela.innerHTML);
-    const b = bs.find((x) => x.acao === 'continuar') || bs.find((x) => x.acao === 'automatico') || bs.find((x) => x.acao === 'escolher');
-    await tocar(pagina.el, b);
-  }
-  assert.equal(ui.jogo.cena, null);
-  const outro = ui.jogo && botoes(pagina.el.tela.innerHTML).length;
-  assert.ok(outro);
-
-  escrever(pagina, 'abrir o mapa');
-  assert.equal(ui.tela, 'mapa');
-
   await tocar(pagina.el, { aba: 'aventura' });
-  const antes = ui.jogo.conversa.length;
-  const dia = [ui.jogo.dia, ui.jogo.periodo].join();
-  escrever(pagina, 'blablabla xyzzy');
-  assert.ok(ui.livre && !ui.livre.entendido, 'frase sem sentido mostra a ajuda');
-  assert.match(pagina.el.tela.innerHTML, /Não consegui ler isso/);
-  assert.equal([ui.jogo.dia, ui.jogo.periodo].join(), dia, 'nada aconteceu');
-  await tocar(pagina.el, { acao: 'livre-cancelar' });
-  assert.equal(ui.livre, null);
-
-  // Uma tentativa improvisada sempre pede confirmação e mostra o teste antes.
-  const membro = ui.jogo.build.companions.find((c) => (c.estado || 'no séquito') === 'no séquito');
-  escrever(pagina, (membro ? membro.nome.split(' ')[0] + ' tenta ' : '') + 'procurar pistas escondidas');
-  if (ui.livre && ui.livre.opcoes && ui.livre.opcoes.length) {
-    assert.equal([ui.jogo.dia, ui.jogo.periodo].join(), dia, 'ainda não fez nada');
-    assert.match(pagina.el.tela.innerHTML, /data-acao="livre-fazer"/);
-    const i = ui.livre.opcoes.findIndex((o) => o.acao === 'improvisar' && !o.indisponivel);
-    if (i >= 0) {
-      assert.match(pagina.el.tela.innerHTML, /Gasta um período/);
-      await tocar(pagina.el, { acao: 'livre-fazer', i: String(i) });
-      const ult = ui.jogo.conversa.slice(-3);
-      assert.ok(ult.some((e) => e.tipo === 'jogador'));
-      assert.ok(ult.some((e) => e.tipo === 'resultado' && e.teste));
-    }
-  }
-  assert.ok(ui.jogo.conversa.length > antes);
+  assert.ok(ui.jogo);
+  assert.doesNotMatch(pagina.el.tela.innerHTML, /id="livre"|livre-texto|O que você faz\?/);
+  assert.equal(pagina.el.tela.ouvintes.submit, undefined, 'nenhum formulário de texto escutando');
 });
 
 test('painel, folha e preferências de leitura', async () => {

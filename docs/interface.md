@@ -31,15 +31,11 @@ Abas: Aventura, Mapa, Séquito, Missões, Diário (crônica, diário de bordo, c
 
 A Aventura é uma conversa (`jogo.conversa`, em `fonte/narrativa.js`, até 160 entradas, gravada na
 partida): cada cena, escolha, resultado, luta e fala do séquito vira uma entrada, com marcos de dia e
-período. Embaixo fica o **palco** (a cena atual com as escolhas, ou a luta, ou a base) e a caixa de
-**texto livre**.
+período. Embaixo fica o **palco** (a cena atual com as escolhas, ou a luta, ou a base). Tudo se faz pelos
+botões; a caixa de texto livre saiu na 0.51.0.
 
 - **Efeito de digitar:** só nas entradas novas, opcional (Saves e ajustes) e pulável (botão "Pular" ou
   um toque na conversa). Desligado quando o sistema pede menos movimento.
-- **Texto livre:** passa pelo [interpretador](interpretador.md). Roda direto só o que é claro, comum e
-  reversível (explorar, ir, conversar, abrir uma tela…); o resto mostra as leituras com a confiança, o
-  que vai acontecer (teste, chance, quem tenta, período gasto) e um aviso quando é irreversível, e
-  espera o toque em "Fazer isso".
 - A **sugestão** do séquito destaca a escolha que a companion indicou.
 
 ## Tema por mundo
@@ -50,6 +46,6 @@ vem do nome do mundo. O fundo é sempre escuro.
 ## Testar
 
 `testes/interface.test.mjs` roda a interface com um DOM de mentira: desenha cada aba, joga pela tela,
-usa o texto livre, luta, viaja pelo mapa e compra uma defense na loja em dois toques, conferindo que nada quebra (sem `undefined`, `NaN` ou cartão
+luta, viaja pelo mapa e compra uma defense na loja em dois toques, conferindo que nada quebra (sem `undefined`, `NaN` ou cartão
 vazio). Ele não vê layout: antes de publicar, abra `dist/index.html` num navegador e olhe em largura de
 celular, de tablet e de desktop.
