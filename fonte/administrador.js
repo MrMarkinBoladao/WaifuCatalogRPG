@@ -1,29 +1,35 @@
-// Modo administrador (homebrew): ferramentas do jogador para personalizar uma partida, fora das
-// regras do catálogo. Puro: sem DOM. Como funciona: docs/design.md#modo-administrador.
+// Modo administrador: ferramentas do jogador para ajustar a própria partida do jeito que quiser.
+// Puro: sem DOM. Como funciona: docs/design.md#modo-administrador.
 //
-// Tudo fica dentro da partida (jogo.homebrew), então vale só para ela: as outras partidas
-// gravadas no navegador não veem nada. A build continua a fonte da verdade: editar a build passa
-// pelo importador do Builder, e créditos e IMG viram linhas de ajuste marcadas "Homebrew".
-// Uma partida que usou o modo fica marcada como homebrew para sempre (o diário registra cada uso).
+// Tudo fica dentro da partida (jogo.homebrew, nome antigo do campo, mantido para os saves),
+// então vale só para ela: as outras partidas gravadas no navegador não veem nada. A build
+// continua a fonte da verdade: editar a build passa pelo importador do Builder, e créditos e IMG
+// viram linhas de ajuste comuns. Ligar e desligar não marca a partida: desligar só esconde as
+// ferramentas, e tudo o que foi mudado fica. Anotar as mudanças no diário é opcional (notas).
 import { importarEConferir } from '../vendor/builder/fonte/texto.js';
 import { resultadoDaBuild } from './leitura.js';
 import { PREFIXO_AJUSTE } from './escrita.js';
 import { fichaDeIdade, estadoDaIdade, idadesDaObra } from './idades.js';
 
-export const PREFIXO_HOMEBREW = 'Homebrew: ';
-
 export function estadoDoAdministrador(jogo) {
-  if (!jogo.homebrew) jogo.homebrew = { ativo: false, desde: null, usos: 0, idades: {} };
+  if (!jogo.homebrew) jogo.homebrew = { ativo: false, usos: 0, idades: {}, notas: true };
   if (!jogo.homebrew.idades) jogo.homebrew.idades = {};
+  if (jogo.homebrew.notas == null) jogo.homebrew.notas = true;
   return jogo.homebrew;
 }
 
-// Ligar abre as ferramentas; a primeira vez marca a partida como homebrew (para sempre).
+// Ligar mostra as ferramentas; desligar esconde. Nada do que foi mudado se perde.
 export function ligarAdministrador(jogo, ligado) {
   const h = estadoDoAdministrador(jogo);
   h.ativo = !!ligado;
-  if (h.ativo && h.desde == null) h.desde = jogo.dia || 1;
   return h.ativo;
+}
+
+// Anotar ou não no diário o que o administrador muda.
+export function anotarMudancasDoAdministrador(jogo, ligado) {
+  const h = estadoDoAdministrador(jogo);
+  h.notas = !!ligado;
+  return h.notas;
 }
 
 function exigirAtivo(jogo) {
@@ -36,7 +42,7 @@ function contarUso(jogo) {
   estadoDoAdministrador(jogo).usos++;
 }
 
-// Créditos e IMG por conta do jogador: uma linha de ajuste do Builder, marcada Homebrew.
+// Créditos e IMG por conta do jogador: uma linha de ajuste do Builder com o motivo dado.
 export function ajusteDeAdministrador(jogo, dados, { creditos = 0, img = 0, motivo = '' } = {}) {
   const erro = exigirAtivo(jogo);
   if (erro) return { ok: false, motivo: erro };
@@ -44,7 +50,7 @@ export function ajusteDeAdministrador(jogo, dados, { creditos = 0, img = 0, moti
   const i = Math.trunc(Number(img) || 0);
   if (!c && !i) return { ok: false, motivo: 'Diga quantos créditos ou IMG mudar.' };
   const m = String(motivo || '').replace(/[|\r\n]+/g, ' ').trim() || 'ajuste do jogador';
-  const linha = { descricao: PREFIXO_AJUSTE + PREFIXO_HOMEBREW + m, valor: c };
+  const linha = { descricao: PREFIXO_AJUSTE + m, valor: c };
   if (i) linha.img = i;
   (jogo.build.ajustes = jogo.build.ajustes || []).push(linha);
   contarUso(jogo);
@@ -133,5 +139,26 @@ export function apagarIdadeManual(jogo, membro) {
 
 export function resumoDoAdministrador(jogo) {
   const h = estadoDoAdministrador(jogo);
-  return { ativo: h.ativo, homebrew: h.desde != null, desde: h.desde, usos: h.usos, idades: Object.keys(h.idades).length };
+  return { ativo: h.ativo, notas: h.notas, usos: h.usos, idades: Object.keys(h.idades).length };
+}
+
+// Partidas gravadas antes da 0.53.0 marcavam o uso do modo ("homebrew" no topo, no diário e nas
+// linhas de ajuste). Ao abrir, a marca sai e o resto fica: créditos, IMG, build e idades seguem
+// iguais, só o texto muda. Roda a cada abertura e não faz nada numa partida já limpa.
+const MARCA_ANTIGA_DO_AJUSTE = 'Homebrew: ';
+const NOTA_ANTIGA_AO_LIGAR = 'Modo administrador ligado: esta partida passa a ser homebrew.';
+
+export function limparMarcasAntigasDoAdministrador(jogo) {
+  if (jogo.homebrew) delete jogo.homebrew.desde;
+  for (const a of (jogo.build && jogo.build.ajustes) || []) {
+    if (typeof a.descricao === 'string' && a.descricao.startsWith(PREFIXO_AJUSTE + MARCA_ANTIGA_DO_AJUSTE)) a.descricao = PREFIXO_AJUSTE + a.descricao.slice((PREFIXO_AJUSTE + MARCA_ANTIGA_DO_AJUSTE).length);
+  }
+  if (!Array.isArray(jogo.diario)) return jogo;
+  jogo.diario = jogo.diario.filter((d) => (d && d.texto) !== NOTA_ANTIGA_AO_LIGAR);
+  for (const d of jogo.diario) {
+    if (!d || typeof d.texto !== 'string' || !d.texto.startsWith(MARCA_ANTIGA_DO_AJUSTE)) continue;
+    const resto = d.texto.slice(MARCA_ANTIGA_DO_AJUSTE.length);
+    d.texto = /^[+-]/.test(resto) ? 'Ajuste: ' + resto : resto.charAt(0).toUpperCase() + resto.slice(1);
+  }
+  return jogo;
 }

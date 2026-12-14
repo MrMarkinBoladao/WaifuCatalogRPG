@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dados, partidaDe } from './ajuda.mjs';
-import { definirAdministrador, ajustarComoAdministrador, trocarBuildComoAdministrador, idadeComoAdministrador, painelDoAdministrador, exportarBuild, lerPartida } from '../fonte/jogo.js';
+import { definirAdministrador, definirNotasDoAdministrador, ajustarComoAdministrador, trocarBuildComoAdministrador, idadeComoAdministrador, painelDoAdministrador, exportarBuild, lerPartida } from '../fonte/jogo.js';
 import { resultadoDaBuild } from '../fonte/leitura.js';
 import { registrarCaptura } from '../fonte/escrita.js';
 import { membrosDaPartida } from '../fonte/grupo.js';
@@ -11,18 +11,57 @@ import { podeTerRomance, ligarRomance, relacaoDoMembro } from '../fonte/relacoes
 const membro = (jogo, nome) => membrosDaPartida(jogo, dados).find((m) => m.nome === nome);
 const saldo = (jogo) => resultadoDaBuild(jogo, dados).conferencia;
 
-test('desligado, nada muda; ligar marca a partida como homebrew para sempre', async () => {
+test('desligado, nada muda; ligar e desligar não deixa marca nenhuma', async () => {
   const jogo = await partidaDe('alvin');
   assert.equal(ajustarComoAdministrador(jogo, dados, { creditos: 100 }).ok, false);
-  assert.equal(painelDoAdministrador(jogo, dados).homebrew, false);
+  const diarioAntes = jogo.diario.length;
   definirAdministrador(jogo, true);
   definirAdministrador(jogo, false);
   const p = painelDoAdministrador(jogo, dados);
-  assert.deepEqual([p.ativo, p.homebrew, p.desde], [false, true, 1]);
-  assert.ok(jogo.diario.some((d) => /homebrew/.test(d.texto || d)));
+  assert.equal(p.ativo, false);
+  assert.equal(jogo.diario.length, diarioAntes);
+  assert.equal('desde' in jogo.homebrew, false);
+  assert.ok(!jogo.diario.some((d) => /homebrew/i.test(d.texto || d)));
 });
 
-test('créditos e IMG viram linha de ajuste do Builder, marcada Homebrew', async () => {
+test('desligar o modo mantém créditos e IMG; e o diário só anota se quiser', async () => {
+  const jogo = await partidaDe('alvin');
+  definirAdministrador(jogo, true);
+  ajustarComoAdministrador(jogo, dados, { creditos: 200, img: 1, motivo: 'reforço' });
+  const comAjuste = saldo(jogo);
+  assert.ok(jogo.diario.some((d) => /^Ajuste: \+200 créditos e \+1 IMG \(reforço\)\.$/.test(d.texto)));
+  definirAdministrador(jogo, false);
+  assert.equal(saldo(jogo).saldoFinal, comAjuste.saldoFinal);
+  assert.equal(saldo(jogo).img.saldo, comAjuste.img.saldo);
+  definirAdministrador(jogo, true);
+  assert.equal(definirNotasDoAdministrador(jogo, false), false);
+  const n = jogo.diario.length;
+  ajustarComoAdministrador(jogo, dados, { creditos: 10, motivo: 'sem nota' });
+  assert.equal(jogo.diario.length, n);
+  assert.equal(painelDoAdministrador(jogo, dados).notas, false);
+  assert.equal(painelDoAdministrador(lerPartida(JSON.stringify(jogo)), dados).notas, false);
+});
+
+test('partida antiga: a marca de homebrew sai ao abrir, e os ajustes ficam', async () => {
+  const jogo = await partidaDe('alvin');
+  definirAdministrador(jogo, true);
+  ajustarComoAdministrador(jogo, dados, { creditos: 150, motivo: 'presente' });
+  const antes = saldo(jogo).saldoFinal;
+  // Como a 0.52 gravava:
+  jogo.homebrew.desde = 1;
+  jogo.build.ajustes[jogo.build.ajustes.length - 1].descricao = 'RPG: Homebrew: presente';
+  jogo.diario.push({ dia: 1, texto: 'Modo administrador ligado: esta partida passa a ser homebrew.' }, { dia: 1, texto: 'Homebrew: +150 créditos (presente).' }, { dia: 1, texto: 'Homebrew: a build da partida foi editada à mão.' });
+  const relida = lerPartida(JSON.stringify(jogo));
+  assert.equal('desde' in relida.homebrew, false);
+  assert.equal(saldo(relida).saldoFinal, antes);
+  assert.doesNotMatch(exportarBuild(relida, dados), /Homebrew/);
+  assert.match(exportarBuild(relida, dados), /RPG: presente/);
+  assert.ok(!relida.diario.some((d) => /homebrew/i.test(d.texto)));
+  assert.ok(relida.diario.some((d) => d.texto === 'Ajuste: +150 créditos (presente).'));
+  assert.ok(relida.diario.some((d) => d.texto === 'A build da partida foi editada à mão.'));
+});
+
+test('créditos e IMG viram linha de ajuste do Builder, com o motivo dado', async () => {
   const jogo = await partidaDe('alvin');
   definirAdministrador(jogo, true);
   const antes = saldo(jogo);
@@ -31,7 +70,8 @@ test('créditos e IMG viram linha de ajuste do Builder, marcada Homebrew', async
   const depois = saldo(jogo);
   assert.equal(depois.saldoFinal, antes.saldoFinal + 150);
   assert.equal(depois.img.saldo, antes.img.saldo + 2);
-  assert.match(exportarBuild(jogo, dados), /Homebrew: presente do mestre/);
+  assert.match(exportarBuild(jogo, dados), /RPG: presente do mestre/);
+  assert.doesNotMatch(exportarBuild(jogo, dados), /Homebrew/);
   assert.equal(ajustarComoAdministrador(jogo, dados, {}).ok, false);
 });
 
@@ -102,9 +142,9 @@ test('fica na partida: outra partida e a partida regravada não misturam', async
   const b = await partidaDe('alvin');
   definirAdministrador(a, true);
   ajustarComoAdministrador(a, dados, { creditos: 500, motivo: 'só nesta' });
-  assert.equal(painelDoAdministrador(b, dados).homebrew, false);
+  assert.equal(painelDoAdministrador(b, dados).usos, 0);
   assert.ok(saldo(a).saldoFinal > saldo(b).saldoFinal);
   const relida = lerPartida(JSON.stringify(a));
-  assert.equal(painelDoAdministrador(relida, dados).homebrew, true);
+  assert.equal(painelDoAdministrador(relida, dados).usos, 1);
   assert.equal(saldo(relida).saldoFinal, saldo(a).saldoFinal);
 });

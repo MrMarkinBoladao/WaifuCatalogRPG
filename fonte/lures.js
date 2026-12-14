@@ -4,6 +4,7 @@
 //   Me) — ações com um conhecido do mundo atual, uma de cada por dia.
 //   primeiro encontro: Love Spot.  derrota: Zenryoku Zenkai e Tsundere Service (grupo.js).
 //   testes sociais: Alluring Whisper e Potpourri (efeito `teste`).
+import { nomeDoContractor } from './nome.js';
 import { mundoEhDaObra, localAtual, acharNoBanco } from './leitura.js';
 import { efeitosDoGrupo, darExperiencia } from './grupo.js';
 import { estaNaBuild } from './escrita.js';
@@ -37,8 +38,8 @@ export function conviver(jogo, dados, chave, acao) {
   const ctx = { ...contextoDoJogo(jogo, dados, pessoa), alvo: pessoa };
   const cena = { titulo: def.nome, mudancas: [] };
   aplicarEfeito(ctx, { afinidade: { valor, nome: x.nome, obra: x.obra } }, cena);
-  const msgs = [def.texto.replace('{contractor}', jogo.build.contractor || 'O contractor').replace('{alvo}', x.nome)].concat(cena.mudancas);
+  const msgs = [def.texto.replace('{contractor}', nomeDoContractor(jogo, 'O contractor')).replace('{alvo}', x.nome)].concat(cena.mudancas);
   // Quem ensina também aprende.
-  if (acao === 'ensinar') msgs.push('+5 de experiência para ' + (jogo.build.contractor || 'o contractor') + '.', ...darExperiencia(jogo, ['contractor'], 5, { contractor: jogo.build.contractor || 'Contractor' }));
+  if (acao === 'ensinar') msgs.push('+5 de experiência para ' + nomeDoContractor(jogo, 'o contractor') + '.', ...darExperiencia(jogo, ['contractor'], 5, { contractor: nomeDoContractor(jogo, 'Contractor') }));
   return { ok: true, mensagens: msgs, nome: x.nome };
 }

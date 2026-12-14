@@ -278,3 +278,31 @@ test('a Aventura mostra só a vez atual; o que veio antes vai para o Histórico'
   assert.doesNotMatch(hist, /data-digitar/, 'sem efeito de digitar no Histórico');
   assert.match(hist, /A jornada começa/, 'o Histórico guarda o começo');
 });
+
+test('Ajustes: nome do contractor à mão e modo administrador sem marca de homebrew', async () => {
+  const { pagina, ui } = await comecarPartida();
+  await tocar(pagina.el, { aba: 'config' });
+  let h = pagina.el.tela.innerHTML;
+  assert.match(h, /<h3>Nome do contractor<\/h3>/);
+  assert.match(h, /<h3>Modo administrador<\/h3>/);
+  assert.doesNotMatch(h + pagina.el.topo.innerHTML, /homebrew/i);
+  pagina.doc.getElementById('nome-proprio').value = 'Marcos';
+  pagina.doc.getElementById('nome-modo').value = 'nome';
+  await tocar(pagina.el, { acao: 'nome-salvar' });
+  assert.match(pagina.el.topo.innerHTML, /<span class="marca">Marcos<\/span>/);
+  assert.equal(ui.jogo.nomeDeTela.nome, 'Marcos');
+  // Ligar não pede confirmação nem marca a partida; desligar mantém o que mudou.
+  let perguntou = false;
+  window.confirm = () => ((perguntou = true), true);
+  await tocar(pagina.el, { acao: 'adm-ligar' });
+  assert.equal(perguntou, false);
+  h = pagina.el.tela.innerHTML;
+  assert.match(h, /data-acao="adm-notas"/);
+  assert.doesNotMatch(h + pagina.el.topo.innerHTML, /homebrew/i);
+  pagina.doc.getElementById('adm-creditos').value = '100';
+  await tocar(pagina.el, { acao: 'adm-ajustar' });
+  const comAjuste = ui.jogo.build.ajustes.length;
+  await tocar(pagina.el, { acao: 'adm-desligar' });
+  assert.equal(ui.jogo.build.ajustes.length, comAjuste);
+  assert.doesNotMatch(pagina.el.tela.innerHTML + pagina.el.topo.innerHTML, /homebrew/i);
+});

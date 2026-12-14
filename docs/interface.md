@@ -43,6 +43,11 @@ atalho para lá.
 - **Efeito de digitar:** só nas entradas novas, opcional (Saves e ajustes) e pulável (botão "Pular" ou
   um toque na conversa). Desligado quando o sistema pede menos movimento.
 - A **sugestão** do séquito destaca a escolha que a companion indicou.
+- **Nome do contractor** (Saves e ajustes): um nome escrito à mão, o nome do corpo e como mostrar (só o
+  nome, só o corpo, ou o nome com o corpo entre parênteses). Vale no topo, na lista de partidas, no grupo,
+  nas falas e no diário; a build não muda. Um nome sem letra nem número ("●●●●●") nunca aparece.
+- **Modo administrador** (Saves e ajustes): liga e desliga sem confirmação e sem marca na partida;
+  desligar mantém tudo o que mudou. O diário das mudanças é opcional.
 
 ## Tema por mundo
 
