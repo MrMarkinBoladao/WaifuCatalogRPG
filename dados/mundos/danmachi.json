@@ -1,0 +1,638 @@
+{
+  "_sobre": "Danmachi, condição Canon Era: Orario na época de Bell Cranel, com a Guilda, as familias dos deuses, a Torre Babel e a Masmorra embaixo da cidade. As outras eras (Era of Zeus and Hera, Great Feud, Argonaut Era, Telskyura e as demais) usam o mapa genérico. O grupo vem de fora, sem Falna: entra na Masmorra pelo registro da Guilda e vive a cidade ao lado da história. A campanha vai do registro até a crise dos Xenos (os monstros que falam), na ordem do cânone, com rota pela escolha de proteger ou vender a menina de asas. A Astraea Familia (morta antes do cânone), Alfia, Zeus, Hera e o Evilus da Grande Guerra ficam fora dos encontros; Syr Flova também, para não entregar o segredo dela.",
+  "id": "danmachi",
+  "obra": "Danmachi",
+  "condicao": "Canon Era",
+  "moeda": {
+    "formato": "{v} valis",
+    "porDolar": 150
+  },
+  "tema": {
+    "destaque": "#6fb3ee",
+    "segunda": "#d6a84a",
+    "clima": "Sinos de Babel, cheiro de batata frita na avenida e a Masmorra respirando embaixo da cidade."
+  },
+  "lugares": [
+    {
+      "id": "guilda",
+      "nome": "Sede da Guilda",
+      "descricao": "O Panteão branco da Guilda na Avenida Noroeste: balcões de registro, conselheiras de uniforme e o quadro de missões. Aqui ninguém briga.",
+      "tags": [
+        "cidade",
+        "guilda",
+        "lei",
+        "seguro"
+      ],
+      "inicio": true,
+      "calmo": "Fila no balcão, papelada carimbada, um aventureiro reclamando do preço da pedra mágica. A Guilda {periodo} é só rotina."
+    },
+    {
+      "id": "fertilidade",
+      "nome": "A Dama da Fertilidade",
+      "descricao": "A taverna da Avenida Oeste onde as garçonetes são mais perigosas que os fregueses e a dona expulsa quem quebra uma cadeira.",
+      "tags": [
+        "cidade",
+        "taverna"
+      ],
+      "calmo": "A Dama da Fertilidade {periodo}: pratos voando da cozinha, uma garçonete de orelhas de gato cochilando no balcão e nenhuma briga, por enquanto."
+    },
+    {
+      "id": "babel",
+      "nome": "Torre Babel",
+      "descricao": "A torre branca no centro de Orario, em cima da entrada da Masmorra: lojas de armas das familias ferreiras nos andares de baixo, deuses nos de cima.",
+      "tags": [
+        "cidade",
+        "mercado"
+      ],
+      "calmo": "Na praça de Babel, {periodo}, aventureiros descem e sobem a escadaria da Masmorra, e uma deusa vende bolinho de batata numa barraca."
+    },
+    {
+      "id": "rua-dedalo",
+      "nome": "Rua Dédalo",
+      "descricao": "O segundo labirinto de Orario: um bairro pobre de becos que se repetem, escadas que não levam a lugar nenhum e portas que ninguém abre.",
+      "tags": [
+        "cidade",
+        "ruinas"
+      ],
+      "calmo": "Os becos da Rua Dédalo {periodo}: roupa no varal, crianças correndo, e o grupo passando pelo mesmo chafariz pela terceira vez."
+    },
+    {
+      "id": "masmorra-alta",
+      "nome": "Andares superiores da Masmorra",
+      "descricao": "Do primeiro ao décimo segundo andar: corredores de pedra que brilham sozinhos, kobolds, formigas assassinas e paredes que dão à luz monstros.",
+      "tags": [
+        "subterraneo",
+        "ermo"
+      ],
+      "calmo": "Os corredores dos andares superiores estão quietos {periodo}. Uma parede racha ao longe, mas o que sai dela vai para o outro lado."
+    },
+    {
+      "id": "rivira",
+      "nome": "Rivira",
+      "descricao": "A cidade dos aventureiros no 18º andar, o Under Resort: barracas de madeira sobre cristal, preços absurdos e lei nenhuma além da do mais forte.",
+      "tags": [
+        "subterraneo",
+        "povoado",
+        "mercado",
+        "taverna"
+      ],
+      "calmo": "O teto de cristal do 18º andar brilha como céu {periodo}. Em Rivira, uma poção custa dez vezes o preço da superfície, e todo mundo paga."
+    },
+    {
+      "id": "masmorra-media",
+      "nome": "Andares médios da Masmorra",
+      "descricao": "Do 13º ao 24º andar: a Grande Floresta de árvores colossais, a cachoeira da Capital da Água e monstros que matam aventureiros de nível 1 sem perceber.",
+      "tags": [
+        "subterraneo",
+        "ermo",
+        "floresta",
+        "agua"
+      ],
+      "calmo": "Raízes do tamanho de prédios, água correndo em algum lugar e o silêncio pesado dos andares médios {periodo}."
+    },
+    {
+      "id": "xenos",
+      "nome": "Refúgio dos Xenos",
+      "descricao": "Uma câmara escondida em área não mapeada dos andares médios, onde monstros que pensam e falam vivem escondidos de aventureiros e caçadores.",
+      "tags": [
+        "subterraneo",
+        "sobrenatural"
+      ],
+      "escondido": true,
+      "calmo": "No refúgio, {periodo}, alguém canta numa língua que é quase humana, e um lagarto de armadura afia a lança devagar."
+    }
+  ],
+  "personagens": {
+    "foraDosEncontros": [
+      "Alfia",
+      "Meteria",
+      "Lyra",
+      "Alice Lovelle",
+      "Alise Lovell",
+      "Gojouno Kaguya",
+      "Neze Rankett",
+      "Ryana Lietz",
+      "Maryuu Reage",
+      "Iska Bra",
+      "Celty Srowa",
+      "Astraea",
+      "Erebus",
+      "Helun",
+      "Helun/Horn (Syr Flova)",
+      "Ouranos",
+      "Leon Vardenburg",
+      "Hestia/Vesta"
+    ],
+    "elencoDaEpoca": [
+      {
+        "condicao": "Canon Era",
+        "nomes": [
+          "Bell Cranel",
+          "Hestia",
+          "Liliruca Arde",
+          "Welf Crozzo",
+          "Yamato Mikoto",
+          "Sanjouno Haruhime",
+          "Eina Tulle",
+          "Misha Flott",
+          "Rose Fannett",
+          "Ais Wallenstein",
+          "Riveria Ljos Alf",
+          "Finn Deimne",
+          "Gareth Landrock",
+          "Bete Loga",
+          "Tiona Hiryute",
+          "Tione Hiryute",
+          "Lefiya Viridis",
+          "Raul Nord",
+          "Anakitty Autumn",
+          "Alicia Forestlight",
+          "Loki",
+          "Ryu Lion",
+          "Ryuu Lion",
+          "Anya Fromel",
+          "Chloe Rollo",
+          "Lunoire Faust",
+          "Mia Grand",
+          "Freya",
+          "Ottar",
+          "Allen Fromel",
+          "Hedin Selland",
+          "Hogni Ragnar",
+          "Hephaistos",
+          "Hephaestus/Hephaistos",
+          "Tsubaki Collbrande",
+          "Goibniu",
+          "Marco Powell",
+          "Miach",
+          "Naaza Erisuis",
+          "Dian Cecht",
+          "Airmid Teasanare",
+          "Takemikazuchi",
+          "Kashima Ouka",
+          "Hitachi Chigusa",
+          "Hermes",
+          "Asfi Al Andromeda",
+          "Lulune Louie",
+          "Falgar Batros",
+          "Ganesha",
+          "Shakti Varma",
+          "Ilta Farna",
+          "Soma",
+          "Zanis Lustra",
+          "Apollo",
+          "Hyakinthos Clio",
+          "Daphne Lauros",
+          "Cassandra Ilion",
+          "Ishtar",
+          "Aisha Belka",
+          "Phryne Jamil",
+          "Lena Tally",
+          "Samira",
+          "Dionysus",
+          "Filvis Challia",
+          "Demeter",
+          "Njord",
+          "Mord Latro",
+          "Wienne",
+          "Ray",
+          "Fear",
+          "Laura",
+          "Marie",
+          "Ranye",
+          "Fels",
+          "Revis",
+          "Valletta Grede"
+        ]
+      }
+    ],
+    "grupos": {
+      "hestia": [
+        "Bell Cranel",
+        "Hestia",
+        "Liliruca Arde",
+        "Welf Crozzo",
+        "Yamato Mikoto",
+        "Sanjouno Haruhime"
+      ],
+      "loki": [
+        "Ais Wallenstein",
+        "Riveria Ljos Alf",
+        "Finn Deimne",
+        "Gareth Landrock",
+        "Bete Loga",
+        "Tiona Hiryute",
+        "Tione Hiryute",
+        "Lefiya Viridis",
+        "Raul Nord",
+        "Anakitty Autumn",
+        "Alicia Forestlight",
+        "Loki"
+      ],
+      "freya": [
+        "Freya",
+        "Ottar",
+        "Allen Fromel",
+        "Hedin Selland",
+        "Hogni Ragnar"
+      ],
+      "guilda": [
+        "Eina Tulle",
+        "Misha Flott",
+        "Rose Fannett"
+      ],
+      "fertilidade": [
+        "Ryu Lion",
+        "Ryuu Lion",
+        "Anya Fromel",
+        "Chloe Rollo",
+        "Lunoire Faust",
+        "Mia Grand"
+      ],
+      "ferreiros": [
+        "Welf Crozzo",
+        "Tsubaki Collbrande",
+        "Hephaistos",
+        "Hephaestus/Hephaistos",
+        "Goibniu",
+        "Marco Powell"
+      ],
+      "aventureiros": [
+        "Liliruca Arde",
+        "Welf Crozzo",
+        "Yamato Mikoto",
+        "Kashima Ouka",
+        "Hitachi Chigusa",
+        "Asfi Al Andromeda",
+        "Lulune Louie",
+        "Falgar Batros",
+        "Daphne Lauros",
+        "Cassandra Ilion",
+        "Aisha Belka",
+        "Lena Tally",
+        "Mord Latro",
+        "Raul Nord",
+        "Anakitty Autumn",
+        "Naaza Erisuis",
+        "Ilta Farna"
+      ],
+      "deuses": [
+        "Hestia",
+        "Loki",
+        "Freya",
+        "Hephaistos",
+        "Hephaestus/Hephaistos",
+        "Miach",
+        "Takemikazuchi",
+        "Hermes",
+        "Ganesha",
+        "Soma",
+        "Apollo",
+        "Ishtar",
+        "Dionysus",
+        "Dian Cecht",
+        "Goibniu",
+        "Demeter",
+        "Njord"
+      ],
+      "xenos": [
+        "Wienne",
+        "Ray",
+        "Fear",
+        "Laura",
+        "Marie",
+        "Ranye",
+        "Fels"
+      ],
+      "evilus": [
+        "Revis",
+        "Valletta Grede"
+      ]
+    },
+    "rotinas": {
+      "Eina Tulle": {
+        "manha": "guilda",
+        "tarde": "guilda"
+      },
+      "Misha Flott": {
+        "manha": "guilda",
+        "tarde": "guilda"
+      },
+      "Mia Grand": {
+        "manha": "fertilidade",
+        "tarde": "fertilidade",
+        "noite": "fertilidade"
+      },
+      "Ryu Lion": {
+        "tarde": "fertilidade",
+        "noite": "fertilidade"
+      },
+      "Anya Fromel": {
+        "tarde": "fertilidade",
+        "noite": "fertilidade"
+      },
+      "Chloe Rollo": {
+        "noite": "fertilidade"
+      },
+      "Hestia": {
+        "manha": "babel",
+        "tarde": "babel"
+      },
+      "Hephaistos": {
+        "manha": "babel",
+        "tarde": "babel"
+      },
+      "Tsubaki Collbrande": {
+        "tarde": "babel"
+      },
+      "Freya": {
+        "noite": "babel"
+      },
+      "Naaza Erisuis": {
+        "manha": "babel",
+        "tarde": "babel"
+      },
+      "Wienne": {
+        "manha": "xenos",
+        "tarde": "xenos",
+        "noite": "xenos"
+      },
+      "Ray": {
+        "manha": "xenos",
+        "tarde": "xenos",
+        "noite": "xenos"
+      },
+      "Fear": {
+        "manha": "xenos",
+        "tarde": "xenos",
+        "noite": "xenos"
+      },
+      "Laura": {
+        "manha": "xenos",
+        "tarde": "xenos",
+        "noite": "xenos"
+      },
+      "Marie": {
+        "manha": "xenos",
+        "tarde": "xenos",
+        "noite": "xenos"
+      },
+      "Ranye": {
+        "manha": "xenos",
+        "tarde": "xenos",
+        "noite": "xenos"
+      },
+      "Fels": {
+        "noite": "xenos"
+      },
+      "Revis": {
+        "manha": "masmorra-media",
+        "tarde": "masmorra-media",
+        "noite": "masmorra-media"
+      }
+    }
+  },
+  "inimigos": {
+    "bandido": {
+      "nome": "Aventureiro trapaceiro"
+    },
+    "capanga": {
+      "nome": "Capanga de familia"
+    },
+    "soldado": {
+      "nome": "Aventureiro de nível 2"
+    },
+    "veterano": {
+      "nome": "Aventureiro veterano"
+    },
+    "guarda": {
+      "nome": "Membro da Ganesha Familia"
+    },
+    "fera": {
+      "nome": "Kobold",
+      "figurante": false
+    },
+    "fera-grande": {
+      "nome": "Minotauro",
+      "figurante": false
+    },
+    "monstro": {
+      "nome": "Silverback",
+      "figurante": false
+    },
+    "monstro-venenoso": {
+      "nome": "Formiga assassina",
+      "figurante": false
+    },
+    "espectro": {
+      "nome": "Wraith da Masmorra",
+      "figurante": false
+    },
+    "cultista": {
+      "nome": "Remanescente do Evilus"
+    },
+    "assassino": {
+      "nome": "Assassino do Evilus"
+    },
+    "gigante": {
+      "nome": "Golias",
+      "figurante": false
+    },
+    "dragao-jovem": {
+      "nome": "Dragão infernal",
+      "figurante": false
+    }
+  },
+  "faccoes": {
+    "guilda": {
+      "nome": "Guilda de Orario",
+      "grupo": "guilda",
+      "rivais": [
+        "evilus"
+      ]
+    },
+    "loki-familia": {
+      "nome": "Loki Familia",
+      "grupo": "loki",
+      "rivais": [
+        "freya-familia"
+      ]
+    },
+    "freya-familia": {
+      "nome": "Freya Familia",
+      "grupo": "freya",
+      "rivais": [
+        "loki-familia"
+      ]
+    },
+    "evilus": {
+      "nome": "Remanescentes do Evilus",
+      "grupo": "evilus",
+      "rivais": [
+        "guilda"
+      ]
+    }
+  },
+  "eventos": [
+    {
+      "id": "monsterphilia",
+      "nome": "Monsterphilia",
+      "descricao": "O festival da Ganesha Familia: monstros capturados na Masmorra são domados diante da cidade inteira no anfiteatro da Avenida Leste.",
+      "dias": {
+        "cada": 30,
+        "deslocamento": 8,
+        "duracao": 1
+      },
+      "lugar": "babel"
+    },
+    {
+      "id": "noite-cheia",
+      "nome": "Noite cheia na Fertilidade",
+      "descricao": "Toda sexta, as familias voltam da Masmorra com o bolso cheio, e a Dama da Fertilidade não tem uma cadeira vazia.",
+      "dias": {
+        "semana": 5
+      },
+      "lugar": "fertilidade"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "masmorra",
+      "titulo": "A Masmorra chama",
+      "capitulos": [
+        {
+          "titulo": "Um nome na Guilda",
+          "objetivo": "Ninguém desce à Masmorra sem registro. Vá à sede da Guilda e consiga um nome no livro.",
+          "lugar": "guilda",
+          "situacoes": [
+            "obras/danmachi/um-nome-na-guilda"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "masmorra",
+              "min": 1
+            }
+          }
+        },
+        {
+          "titulo": "O touro no quinto andar",
+          "objetivo": "Corre na Guilda que um minotauro fugiu da expedição da Loki Familia e subiu para os andares de novato. Desça aos andares superiores.",
+          "lugar": "masmorra-alta",
+          "situacoes": [
+            "obras/danmachi/o-touro-no-quinto-andar"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "masmorra",
+              "min": 2
+            }
+          }
+        },
+        {
+          "titulo": "A menina de asas",
+          "objetivo": "Aventureiros que voltam dos andares médios falam de um monstro ferido que chora como gente, e de caçadores atrás dele. Desça aos andares médios.",
+          "lugar": "masmorra-media",
+          "situacoes": [
+            "obras/danmachi/a-menina-de-asas"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "masmorra",
+              "min": 3
+            }
+          }
+        },
+        {
+          "titulo": "O refúgio",
+          "objetivo": "Os Xenos querem conversar com quem protegeu um deles. Vá ao refúgio escondido nos andares médios.",
+          "lugar": "xenos",
+          "quando": {
+            "flag": {
+              "nome": "xenos",
+              "min": 1
+            }
+          },
+          "situacoes": [
+            "obras/danmachi/o-refugio"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "masmorra",
+              "min": 4
+            }
+          }
+        },
+        {
+          "titulo": "Gaiolas na Rua Dédalo",
+          "objetivo": "Os caçadores que compraram a menina de asas têm mais mercadoria, e uma proposta. Vá à Rua Dédalo.",
+          "lugar": "rua-dedalo",
+          "quando": {
+            "flag": {
+              "nome": "xenos",
+              "max": 0
+            }
+          },
+          "situacoes": [
+            "obras/danmachi/gaiolas-na-rua-dedalo"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "masmorra",
+              "min": 4
+            }
+          }
+        },
+        {
+          "titulo": "A cidade contra os monstros",
+          "objetivo": "Um Xenos foi visto nos becos da Rua Dédalo, e Orario inteira saiu à caça. Vá até lá antes da multidão.",
+          "lugar": "rua-dedalo",
+          "situacoes": [
+            "obras/danmachi/a-cidade-contra-os-monstros"
+          ],
+          "concluido": {
+            "flag": {
+              "nome": "masmorra",
+              "min": 5
+            }
+          }
+        }
+      ],
+      "fins": [
+        {
+          "id": "ponte-entre-mundos",
+          "titulo": "Uma ponte entre a cidade e a Masmorra",
+          "quando": {
+            "flag": {
+              "nome": "xenos",
+              "min": 4
+            }
+          },
+          "texto": "Os Xenos voltam para o refúgio sem nenhum morto, e Orario fica sem entender direito o que viu. A Guilda finge que nada aconteceu; um deus de cabelo prateado manda um recado agradecendo. Nos andares médios, há agora um lugar onde {contractor} é recebido com canto, e uma menina de asas que aprendeu a dizer o nome do grupo."
+        },
+        {
+          "id": "cacador-de-xenos",
+          "titulo": "Caçador de monstros que falam",
+          "quando": {
+            "flag": {
+              "nome": "xenos",
+              "max": -2
+            }
+          },
+          "texto": "Os Xenos somem dos andares médios, e os caçadores de raridades ficam ricos. {contractor} também. Na Guilda, ninguém pergunta de onde veio tanta pedra mágica de cor estranha. De noite, às vezes, alguém do grupo lembra de uma voz pedindo para não ir embora."
+        },
+        {
+          "id": "heroi-de-orario",
+          "titulo": "Herói de Orario",
+          "quando": {
+            "reputacao": {
+              "faccao": "guilda",
+              "min": 20
+            }
+          },
+          "texto": "A Guilda põe o nome do grupo no quadro de honra do Panteão, ao lado de familias de verdade. As conselheiras disputam quem atende vocês, e os novatos pedem conselho no balcão. O que aconteceu nos becos da Rua Dédalo fica na versão oficial, que é boa para todo mundo."
+        }
+      ],
+      "fim": "A Rua Dédalo volta ao normal, ou quase. A Masmorra continua respirando embaixo de Orario, e o grupo, sem Falna e sem deus, já é conhecido nos andares que importam."
+    }
+  ]
+}

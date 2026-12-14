@@ -1,0 +1,219 @@
+{
+  "_sobre": "Bleach, condição Standard: Karakura e a Soul Society no começo do cânone, do primeiro Hollow até a execução marcada na colina Sōkyoku (o Arco do Shinigami Substituto e o da Soul Society). O grupo é gente de fora, com reiatsu demais para passar despercebida, que entra na história pela mesma porta que os ryoka. A condição Hueco Mundo usa o mapa genérico. Quem chega depois no cânone (Arrancar, Fullbringers, Quincy do Wandenreich, a Guarda Real) fica fora do elenco desta época.",
+  "id": "bleach",
+  "obra": "Bleach",
+  "condicao": "Standard",
+  "moeda": { "formato": "¥ {v}", "porDolar": 150 },
+  "tema": { "destaque": "#f08a3c", "segunda": "#3a4f7a", "clima": "Reiatsu no ar, um hakama preto no telhado e a lua grande demais sobre Karakura." },
+  "lugares": [
+    {
+      "id": "karakura",
+      "nome": "Cidade de Karakura",
+      "descricao": "Uma cidade comum de Tóquio, com escola, clínica de família e um número estranho de fantasmas por quarteirão.",
+      "tags": ["cidade", "mercado", "lei", "tecnologia"],
+      "inicio": true,
+      "calmo": "Karakura segue {periodo} como qualquer cidade: trânsito, estudantes, um fantasma no ponto de ônibus que ninguém mais vê."
+    },
+    {
+      "id": "margem-do-rio",
+      "nome": "Margem do rio",
+      "descricao": "O barranco do rio que corta Karakura, com campo de futebol, ponte de ferro e o tipo de silêncio que os Hollows gostam.",
+      "tags": ["agua", "ceu-aberto", "sobrenatural"],
+      "calmo": "Na margem do rio, {periodo}, só a água e um corredor de fone de ouvido. Por enquanto."
+    },
+    {
+      "id": "loja-urahara",
+      "nome": "Loja Urahara",
+      "descricao": "Uma lojinha de doces numa rua sem saída, que vende muito mais que doce para quem sabe pedir.",
+      "tags": ["seguro", "mercado", "sobrenatural"],
+      "calmo": "A Loja Urahara está aberta {periodo}, com o balcão vazio e um leque batendo em algum lugar lá dentro."
+    },
+    {
+      "id": "dangai",
+      "nome": "Dangai",
+      "descricao": "O Mundo do Precipício entre o mundo dos vivos e a Soul Society: um corredor de paredes que se mexem, onde o tempo corre diferente.",
+      "tags": ["ermo", "sobrenatural", "subterraneo"],
+      "calmo": "O Dangai está quieto. As paredes respiram devagar, e o caminho para a frente continua para a frente."
+    },
+    {
+      "id": "rukongai",
+      "nome": "Rukongai",
+      "descricao": "Os distritos em volta do Seireitei, onde as almas vivem depois da morte: os de perto são vilas tranquilas, os de longe são terra de ninguém.",
+      "tags": ["povoado", "estrada"],
+      "calmo": "O Rukongai passa {periodo} devagar, entre casas de madeira, poeira e almas que não lembram bem de onde vieram."
+    },
+    {
+      "id": "seireitei",
+      "nome": "Seireitei",
+      "descricao": "A cidade murada dos Shinigami: treze divisões, corredores brancos sem fim e uma burocracia que funciona há mil anos sem perguntar por quê.",
+      "tags": ["cidade", "lei", "sobrenatural", "treino"],
+      "calmo": "Os corredores do Seireitei estão em ordem {periodo}. Ordem demais, para quem presta atenção."
+    },
+    {
+      "id": "colina-sokyoku",
+      "nome": "Colina Sōkyoku",
+      "descricao": "A colina das execuções, acima do Seireitei, com a alabarda gigante e o cadafalso que só se usa para crimes de capitão.",
+      "tags": ["montanha", "ceu-aberto", "sobrenatural"],
+      "calmo": "O vento sopra na colina Sōkyoku {periodo}. A alabarda espera, imóvel, sobre o cadafalso vazio."
+    },
+    {
+      "id": "esconderijo-da-colina",
+      "nome": "Esconderijo sob a colina",
+      "descricao": "Uma caverna enorme escavada embaixo da colina Sōkyoku, com fontes termais e marcas de treino de cem anos atrás. Quase ninguém sabe que existe.",
+      "tags": ["subterraneo", "treino", "sobrenatural"],
+      "escondido": true,
+      "calmo": "No esconderijo, a água da fonte quente borbulha {periodo}. As marcas nas rochas são de uma luta muito antiga."
+    }
+  ],
+  "personagens": {
+    "elencoDaEpoca": [
+      {
+        "condicao": "Standard",
+        "nomes": [
+          "Kurosaki Ichigo", "Inoue Orihime", "Yasutora Sado/Chad", "Ishida Uryuu", "Arisawa Tatsuki", "Honshou Chizuru", "Kurosaki Yuzu", "Karin Kurosaki", "Unagiya Ikumi", "Isshin Kurosaki", "Ryuken Ishida",
+          "Kisuke Urahara", "Shihouin Yoruichi", "Tessai Tsukabishi", "Shiba Kuukaku",
+          "Kuchiki Rukia", "Abarai Renji", "Byakuya Kuchiki", "Toshiro Hitsugaya", "Matsumoto Rangiku", "Hinamori Momo", "Kira Izuru", "Ichimaru Gin", "Tousen Kaname", "Sosuke Aizen",
+          "Unohana Retsu", "Kotetsu Isane", "Hanataro Yamada", "Zaraki Kenpachi", "Kusajishi Yachiru", "Ayasegawa Yumichika", "Sui-Feng/Soifon", "Mayuri Kurotsuchi", "Kurotsuchi Nemu",
+          "Shunsui Kyoraku", "Nanao Ise", "Ukitake Juushirou", "Kotetsu Kiyone", "Sajin Komamura", "Shuhei Hisagi", "Chōjirō Tadaoki Sasakibe", "Genryūsai Shigekuni Yamamoto"
+        ]
+      }
+    ],
+    "foraDosEncontros": ["Kurosaki Masaki", "Shiba Kaien", "Genryūsai Shigekuni Yamamoto", "Sosuke Aizen"],
+    "grupos": {
+      "gotei": [
+        "Kuchiki Rukia", "Abarai Renji", "Byakuya Kuchiki", "Toshiro Hitsugaya", "Matsumoto Rangiku", "Hinamori Momo", "Kira Izuru", "Ichimaru Gin", "Tousen Kaname", "Sosuke Aizen",
+        "Unohana Retsu", "Kotetsu Isane", "Hanataro Yamada", "Zaraki Kenpachi", "Kusajishi Yachiru", "Ayasegawa Yumichika", "Sui-Feng/Soifon", "Mayuri Kurotsuchi", "Kurotsuchi Nemu",
+        "Shunsui Kyoraku", "Nanao Ise", "Ukitake Juushirou", "Kotetsu Kiyone", "Sajin Komamura", "Shuhei Hisagi", "Chōjirō Tadaoki Sasakibe", "Genryūsai Shigekuni Yamamoto"
+      ],
+      "tenentes": ["Abarai Renji", "Matsumoto Rangiku", "Hinamori Momo", "Kira Izuru", "Kotetsu Isane", "Kusajishi Yachiru", "Nanao Ise", "Shuhei Hisagi", "Kurotsuchi Nemu", "Chōjirō Tadaoki Sasakibe"],
+      "humanos": ["Kurosaki Ichigo", "Inoue Orihime", "Yasutora Sado/Chad", "Ishida Uryuu", "Arisawa Tatsuki", "Honshou Chizuru", "Kurosaki Yuzu", "Karin Kurosaki", "Unagiya Ikumi", "Isshin Kurosaki", "Ryuken Ishida"],
+      "loja": ["Kisuke Urahara", "Shihouin Yoruichi", "Tessai Tsukabishi"],
+      "ryoka": ["Kurosaki Ichigo", "Inoue Orihime", "Yasutora Sado/Chad", "Ishida Uryuu", "Shihouin Yoruichi"]
+    },
+    "rotinas": {
+      "Kisuke Urahara": { "manha": "loja-urahara", "tarde": "loja-urahara", "noite": "loja-urahara" },
+      "Tessai Tsukabishi": { "manha": "loja-urahara", "tarde": "loja-urahara", "noite": "loja-urahara" },
+      "Inoue Orihime": { "manha": "karakura", "tarde": "karakura" },
+      "Arisawa Tatsuki": { "manha": "karakura", "tarde": "karakura" },
+      "Honshou Chizuru": { "manha": "karakura", "tarde": "karakura" },
+      "Kurosaki Yuzu": { "manha": "karakura", "tarde": "karakura", "noite": "karakura" },
+      "Karin Kurosaki": { "manha": "karakura", "tarde": "margem-do-rio", "noite": "karakura" },
+      "Isshin Kurosaki": { "manha": "karakura", "tarde": "karakura", "noite": "karakura" },
+      "Shiba Kuukaku": { "manha": "rukongai", "tarde": "rukongai", "noite": "rukongai" },
+      "Unohana Retsu": { "manha": "seireitei", "tarde": "seireitei", "noite": "seireitei" },
+      "Kotetsu Isane": { "manha": "seireitei", "tarde": "seireitei" },
+      "Ukitake Juushirou": { "manha": "seireitei", "tarde": "seireitei", "noite": "seireitei" },
+      "Byakuya Kuchiki": { "manha": "seireitei", "tarde": "seireitei", "noite": "seireitei" },
+      "Toshiro Hitsugaya": { "manha": "seireitei", "tarde": "seireitei" },
+      "Matsumoto Rangiku": { "tarde": "seireitei", "noite": "seireitei" },
+      "Zaraki Kenpachi": { "manha": "seireitei", "tarde": "seireitei", "noite": "seireitei" },
+      "Mayuri Kurotsuchi": { "manha": "seireitei", "tarde": "seireitei", "noite": "seireitei" },
+      "Shunsui Kyoraku": { "manha": "seireitei", "tarde": "seireitei", "noite": "seireitei" },
+      "Sajin Komamura": { "manha": "seireitei", "tarde": "seireitei", "noite": "seireitei" },
+      "Sui-Feng/Soifon": { "manha": "seireitei", "tarde": "seireitei", "noite": "seireitei" },
+      "Hanataro Yamada": { "manha": "seireitei", "tarde": "seireitei" }
+    }
+  },
+  "inimigos": {
+    "fera": { "nome": "Hollow menor", "figurante": false, "tags": ["dr"] },
+    "fera-grande": { "nome": "Hollow", "figurante": false, "tags": ["dr"] },
+    "monstro": { "nome": "Menos Grande", "figurante": false },
+    "espectro": { "nome": "Hollow faminto", "figurante": false },
+    "bandido": { "nome": "Arruaceiro do Rukongai" },
+    "capanga": { "nome": "Valentão do distrito" },
+    "soldado": { "nome": "Shinigami de patrulha" },
+    "guarda": { "nome": "Guarda do Seireitei" },
+    "veterano": { "nome": "Oficial de divisão" },
+    "assassino": { "nome": "Agente da Onmitsukidō" },
+    "mestre-de-dojo": { "nome": "Instrutor da Academia Shinō" },
+    "gigante": { "nome": "Guardião de portão" }
+  },
+  "faccoes": {
+    "gotei": { "nome": "Gotei 13", "grupo": "gotei", "rivais": ["ryoka"] },
+    "ryoka": { "nome": "Ryoka e aliados de Karakura", "grupo": "ryoka", "rivais": ["gotei"] },
+    "karakura": { "nome": "Gente de Karakura", "grupo": "humanos" }
+  },
+  "eventos": [
+    {
+      "id": "festival-de-fogos",
+      "nome": "Festival de fogos de Karakura",
+      "descricao": "Uma noite de barracas, yukatas e fogos sobre o rio, quando a cidade inteira desce para a margem.",
+      "dias": { "cada": 21, "deslocamento": 8, "duracao": 1 },
+      "lugar": "margem-do-rio"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "soul-society",
+      "titulo": "A sentença da colina",
+      "capitulos": [
+        {
+          "titulo": "Um Hollow em Karakura",
+          "objetivo": "Algo com máscara branca está caçando almas em Karakura à noite. Fique na cidade depois que escurecer.",
+          "lugar": "karakura",
+          "periodo": "noite",
+          "situacoes": ["obras/bleach/hollow-em-karakura"],
+          "concluido": { "flag": { "nome": "soul-society", "min": 1 } }
+        },
+        {
+          "titulo": "A loja de doces",
+          "objetivo": "A Soul Society quer alguém no cadafalso por causa da noite do Hollow. Dizem que um lojista da rua sem saída sabe como chegar lá. Vá à Loja Urahara.",
+          "lugar": "loja-urahara",
+          "situacoes": ["obras/bleach/loja-de-doces"],
+          "concluido": { "flag": { "nome": "soul-society", "min": 2 } }
+        },
+        {
+          "titulo": "O Dangai",
+          "objetivo": "O portão de Urahara abre para o Dangai. Atravesse antes que o corredor feche.",
+          "lugar": "dangai",
+          "situacoes": ["obras/bleach/travessia-do-dangai"],
+          "concluido": { "flag": { "nome": "soul-society", "min": 3 } }
+        },
+        {
+          "titulo": "Invasores no Seireitei",
+          "objetivo": "O grupo entrou pela força. Atravesse o Seireitei antes que as divisões fechem os corredores.",
+          "lugar": "seireitei",
+          "quando": { "flag": { "nome": "rebeldia", "min": 1 } },
+          "situacoes": ["obras/bleach/invasores-no-seireitei"],
+          "concluido": { "flag": { "nome": "soul-society", "min": 4 } }
+        },
+        {
+          "titulo": "Audiência no Seireitei",
+          "objetivo": "O grupo se entregou e pediu para ser ouvido. Vá ao Seireitei para a audiência.",
+          "lugar": "seireitei",
+          "quando": { "flag": { "nome": "rebeldia", "max": 0 } },
+          "situacoes": ["obras/bleach/audiencia-no-seireitei"],
+          "concluido": { "flag": { "nome": "soul-society", "min": 4 } }
+        },
+        {
+          "titulo": "A colina Sōkyoku",
+          "objetivo": "A execução foi antecipada. Suba a colina Sōkyoku.",
+          "lugar": "colina-sokyoku",
+          "situacoes": ["obras/bleach/colina-sokyoku"],
+          "concluido": { "flag": { "nome": "soul-society", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "a-verdade",
+          "titulo": "A verdade na colina",
+          "quando": { "flag": "aizen-exposto" },
+          "texto": "Quando o céu se abre e o capitão traidor sobe, o grupo de {contractor} é o único que não fica surpreso. Na semana seguinte, o Gotei 13 inteiro sabe quem avisou primeiro, e quem não quis ouvir. A Soul Society muda devagar, mas muda, e o nome do grupo aparece nos relatórios que importam."
+        },
+        {
+          "id": "invasores-lendarios",
+          "titulo": "Invasores lendários",
+          "quando": { "flag": { "nome": "rebeldia", "min": 2 } },
+          "texto": "Os ryoka viram história de taverna no Rukongai. O grupo de {contractor} volta para Karakura pelo portão da frente, escoltado por quem tentou impedir a entrada, e com convite para voltar. O Seireitei não perdoa a invasão. Só não sabe mais como a contaria sem o grupo."
+        },
+        {
+          "id": "aliados-do-gotei",
+          "titulo": "Aliados do Gotei",
+          "quando": { "reputacao": { "faccao": "gotei", "min": 20 } },
+          "texto": "O Comandante-Geral não agradece ninguém, mas manda um documento: o grupo de {contractor} pode cruzar o Senkaimon quando quiser. Em Karakura, a Loja Urahara vende os doces de sempre, e o grupo agora sabe o que tem atrás do balcão."
+        }
+      ],
+      "fim": "A alabarda da colina Sōkyoku nunca termina o golpe. A condenada desce viva, e o grupo de {contractor} volta a Karakura com mais perguntas do que trouxe. Em algum lugar, alguém que planejou tudo isso continua sorrindo."
+    }
+  ]
+}

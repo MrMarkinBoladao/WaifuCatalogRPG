@@ -1,0 +1,228 @@
+{
+  "_sobre": "Kimetsu no Yaiba / Demon Slayer, condição Taishou-era Japan: o Japão da era Taishō no começo do cânone, da Seleção Final no monte Fujikasane até o trem que sai de Asakusa (o arco da Seleção, Asakusa, o monte Natagumo, a Mansão das Borboletas e o Trem Mugen). O grupo entra no Corpo de Caçadores de Demônios como gente de fora. Os demônios só andam de noite: cenas com eles pedem o período da noite. A moeda é contada em sen, o centavo do iene da época (porDolar 10), para que os valores pequenos não sumam no arredondamento. Quem chega depois no cânone ou já morreu antes dele (as Luas Superiores, o passado dos Kamado e dos Tsugikuni) fica fora dos encontros.",
+  "id": "kimetsu-no-yaiba",
+  "obra": "Kimetsu no Yaiba/Demon Slayer",
+  "condicao": "Taishou-era Japan",
+  "moeda": { "formato": "{v} sen", "porDolar": 10 },
+  "tema": { "destaque": "#c9a0dc", "segunda": "#d0604a", "clima": "Lanternas de papel, cheiro de glicínia e uma lâmina que muda de cor na mão de quem a empunha." },
+  "lugares": [
+    {
+      "id": "casa-das-glicinias",
+      "nome": "Casa da glicínia",
+      "descricao": "Uma casa de família com o brasão da glicínia no portão, que abre as portas para qualquer caçador de demônios, sem perguntas e sem cobrança.",
+      "tags": ["seguro", "taverna", "povoado"],
+      "inicio": true,
+      "calmo": "Na casa da glicínia, {periodo}, alguém varre o pátio e o cheiro das flores roxas mantém tudo o que é ruim do lado de fora."
+    },
+    {
+      "id": "monte-fujikasane",
+      "nome": "Monte Fujikasane",
+      "descricao": "Uma montanha cercada de glicínias que florescem o ano inteiro. Lá dentro, longe das flores, ficam presos os demônios que o Corpo usa para a Seleção Final.",
+      "tags": ["montanha", "floresta", "ermo", "sobrenatural"],
+      "calmo": "No monte Fujikasane, {periodo}, as glicínias da encosta balançam, e a floresta de cima não faz barulho nenhum."
+    },
+    {
+      "id": "vila-da-estrada",
+      "nome": "Vila da estrada",
+      "descricao": "Uma vila de beira de estrada, com casas de madeira, um templo velho e uma ponte sobre o arrozal. De um tempo para cá, moças somem à noite.",
+      "tags": ["povoado", "estrada"],
+      "calmo": "A vila da estrada passa {periodo} devagar: carroças, um vendedor de chá, portas que fecham cedo demais."
+    },
+    {
+      "id": "asakusa",
+      "nome": "Asakusa",
+      "descricao": "O bairro mais iluminado de Tóquio: lâmpadas elétricas, bondes, teatros e a estação de onde saem os trens a vapor. Gente demais para alguém reparar em quem não envelhece.",
+      "tags": ["cidade", "mercado", "taverna", "lei", "tecnologia"],
+      "calmo": "Asakusa ferve {periodo}: o bonde passa, um vendedor grita o preço do udon e as luzes elétricas fazem a noite parecer dia."
+    },
+    {
+      "id": "monte-natagumo",
+      "nome": "Monte Natagumo",
+      "descricao": "Uma montanha coberta de teias, onde caçadores entram e não voltam. Uma família inteira de demônios aranha mora lá, ou finge que é família.",
+      "tags": ["montanha", "floresta", "ermo", "sobrenatural"],
+      "calmo": "No monte Natagumo, {periodo}, os fios de teia brilham entre as árvores. Nenhum passarinho canta."
+    },
+    {
+      "id": "sede-ubuyashiki",
+      "nome": "Residência Ubuyashiki",
+      "descricao": "A casa do líder do Corpo de Caçadores, com um jardim de pedras e cascalho onde os Hashira se reúnem. Só se chega lá guiado.",
+      "tags": ["seguro"],
+      "calmo": "Na residência Ubuyashiki, {periodo}, o cascalho do jardim está rastelado em ondas, e alguém tosse baixinho atrás de uma porta de papel."
+    },
+    {
+      "id": "mansao-das-borboletas",
+      "nome": "Mansão das Borboletas",
+      "descricao": "A casa de cura do Corpo, cheia de borboletas, leitos brancos, remédio amargo e treino de recuperação que dói mais que a ferida.",
+      "tags": ["seguro", "treino"],
+      "calmo": "Na Mansão das Borboletas, {periodo}, três meninas correm com bandejas de chá e alguém, num leito, reclama do remédio."
+    },
+    {
+      "id": "aldeia-dos-ferreiros",
+      "nome": "Aldeia dos ferreiros",
+      "descricao": "A aldeia escondida onde se forjam as lâminas Nichirin, entre fontes termais e fornos. Quem vai é levado de olhos vendados, de mão em mão.",
+      "tags": ["povoado", "montanha", "treino"],
+      "escondido": true,
+      "calmo": "Na aldeia dos ferreiros, {periodo}, o martelo bate longe e o vapor das fontes termais sobe entre as casas de máscara na porta."
+    }
+  ],
+  "personagens": {
+    "elencoDaEpoca": [
+      {
+        "condicao": "Taishou-era Japan",
+        "nomes": [
+          "Tanjiro Kamado", "Nezuko Kamado", "Zenitsu Agatsuma", "Inosuke Hashibira", "Kanao Tsuyuri", "Genya Shinazugawa", "Murata", "Ozaki", "Aoi Kanzaki", "Sumi Nakahara", "Naho Takada", "Kiyo Terauchi",
+          "Giyu Tomioka", "Shinobu Kocho", "Kyojuro Rengoku", "Tengen Uzui", "Mitsuri Kanroji", "Obanai Iguro", "Sanemi Shinazugawa", "Gyomei Himejima", "Muichiro Tokito", "Makio",
+          "Kagaya Ubuyashiki", "Amane Ubuyashiki", "Sakonji Urokodaki", "Jigoro Kuwajima", "Hotaru Haganezuka", "Senjuro Rengoku", "Shinjuro Rengoku",
+          "Yushiro", "Rui", "Spider Demon (Mother)", "Spider Demon (Daughter)", "Spider Demon (Father)", "Swamp Demon", "Tongue Demon", "Temple Demon", "Kyogai", "Yahaba", "Enmu"
+        ]
+      }
+    ],
+    "criaturas": ["Chachamaru"],
+    "foraDosEncontros": [
+      "Muzan Kibutsuji", "Yoriichi Tsugikuni", "Kokushibo/Michikatsu Tsugikuni", "Doma", "Akaza/Hakuji Soyama", "Hantengu", "Hantengu / Zohakuten", "Gyutaro", "Kaigaku",
+      "Tanjirou Kamado (Demon King)", "Kanae Kocho", "Sabito", "Kie Kamado", "Sumihiko Kamado", "Kanata Kamado", "Tanjuro Kamado", "Aoba Hashibira", "Kotoha Hashibira",
+      "Yoshiteru Agatsuma", "Toko Agatsuma", "Ruka Rengoku", "Uta", "Koyuki"
+    ],
+    "grupos": {
+      "cacadores": ["Tanjiro Kamado", "Zenitsu Agatsuma", "Inosuke Hashibira", "Kanao Tsuyuri", "Genya Shinazugawa", "Murata", "Ozaki"],
+      "hashira": ["Giyu Tomioka", "Shinobu Kocho", "Kyojuro Rengoku", "Tengen Uzui", "Mitsuri Kanroji", "Obanai Iguro", "Sanemi Shinazugawa", "Gyomei Himejima", "Muichiro Tokito"],
+      "corpo": [
+        "Tanjiro Kamado", "Zenitsu Agatsuma", "Inosuke Hashibira", "Kanao Tsuyuri", "Genya Shinazugawa", "Murata", "Ozaki", "Aoi Kanzaki", "Sumi Nakahara", "Naho Takada", "Kiyo Terauchi",
+        "Giyu Tomioka", "Shinobu Kocho", "Kyojuro Rengoku", "Tengen Uzui", "Mitsuri Kanroji", "Obanai Iguro", "Sanemi Shinazugawa", "Gyomei Himejima", "Muichiro Tokito", "Makio",
+        "Kagaya Ubuyashiki", "Amane Ubuyashiki", "Sakonji Urokodaki", "Jigoro Kuwajima", "Hotaru Haganezuka"
+      ],
+      "demonios": ["Yushiro", "Rui", "Spider Demon (Mother)", "Spider Demon (Daughter)", "Spider Demon (Father)", "Swamp Demon", "Tongue Demon", "Temple Demon", "Kyogai", "Yahaba", "Enmu", "Nezuko Kamado"],
+      "civis": ["Senjuro Rengoku", "Sumi Nakahara", "Naho Takada", "Kiyo Terauchi"]
+    },
+    "rotinas": {
+      "Kagaya Ubuyashiki": { "manha": "sede-ubuyashiki", "tarde": "sede-ubuyashiki", "noite": "sede-ubuyashiki" },
+      "Amane Ubuyashiki": { "manha": "sede-ubuyashiki", "tarde": "sede-ubuyashiki", "noite": "sede-ubuyashiki" },
+      "Shinobu Kocho": { "manha": "mansao-das-borboletas", "tarde": "mansao-das-borboletas" },
+      "Kanao Tsuyuri": { "manha": "mansao-das-borboletas", "tarde": "mansao-das-borboletas" },
+      "Aoi Kanzaki": { "manha": "mansao-das-borboletas", "tarde": "mansao-das-borboletas", "noite": "mansao-das-borboletas" },
+      "Sumi Nakahara": { "manha": "mansao-das-borboletas", "tarde": "mansao-das-borboletas", "noite": "mansao-das-borboletas" },
+      "Naho Takada": { "manha": "mansao-das-borboletas", "tarde": "mansao-das-borboletas", "noite": "mansao-das-borboletas" },
+      "Kiyo Terauchi": { "manha": "mansao-das-borboletas", "tarde": "mansao-das-borboletas", "noite": "mansao-das-borboletas" },
+      "Hotaru Haganezuka": { "manha": "aldeia-dos-ferreiros", "tarde": "aldeia-dos-ferreiros", "noite": "aldeia-dos-ferreiros" },
+      "Kyojuro Rengoku": { "tarde": "asakusa" },
+      "Yushiro": { "manha": "asakusa", "tarde": "asakusa", "noite": "asakusa" },
+      "Rui": { "manha": "monte-natagumo", "tarde": "monte-natagumo", "noite": "monte-natagumo" },
+      "Spider Demon (Mother)": { "manha": "monte-natagumo", "tarde": "monte-natagumo", "noite": "monte-natagumo" },
+      "Spider Demon (Daughter)": { "manha": "monte-natagumo", "tarde": "monte-natagumo", "noite": "monte-natagumo" },
+      "Spider Demon (Father)": { "manha": "monte-natagumo", "tarde": "monte-natagumo", "noite": "monte-natagumo" },
+      "Swamp Demon": { "manha": "vila-da-estrada", "tarde": "vila-da-estrada", "noite": "vila-da-estrada" },
+      "Temple Demon": { "manha": "vila-da-estrada", "tarde": "vila-da-estrada", "noite": "vila-da-estrada" },
+      "Tongue Demon": { "manha": "monte-fujikasane", "tarde": "monte-fujikasane", "noite": "monte-fujikasane" },
+      "Kyogai": { "manha": "monte-natagumo", "tarde": "monte-natagumo", "noite": "monte-natagumo" },
+      "Yahaba": { "manha": "asakusa", "tarde": "asakusa", "noite": "asakusa" },
+      "Enmu": { "manha": "asakusa", "tarde": "asakusa", "noite": "asakusa" }
+    }
+  },
+  "inimigos": {
+    "fera": { "nome": "Demônio faminto", "figurante": false, "tags": ["dr"] },
+    "fera-grande": { "nome": "Demônio de muitos braços", "figurante": false, "tags": ["dr"] },
+    "monstro": { "nome": "Demônio antigo", "figurante": false },
+    "monstro-venenoso": { "nome": "Demônio de teia venenosa", "figurante": false },
+    "espectro": { "nome": "Demônio da névoa", "figurante": false },
+    "demonio-menor": { "nome": "Demônio recém-transformado", "figurante": false },
+    "assassino": { "nome": "Demônio de emboscada" },
+    "bandido": { "nome": "Salteador de estrada" },
+    "capanga": { "nome": "Capanga de casa de apostas" },
+    "soldado": { "nome": "Policial de quepe" },
+    "guarda": { "nome": "Guarda da estação" },
+    "veterano": { "nome": "Caçador veterano" },
+    "mestre-de-dojo": { "nome": "Mestre de respiração" },
+    "cultista": { "nome": "Fiel de seita" }
+  },
+  "faccoes": {
+    "corpo": { "nome": "Corpo de Caçadores de Demônios", "grupo": "corpo", "rivais": ["demonios"] },
+    "demonios": { "nome": "Demônios", "grupo": "demonios", "rivais": ["corpo"] },
+    "povo": { "nome": "Gente comum da era Taishō", "grupo": "civis" }
+  },
+  "eventos": [
+    {
+      "id": "matsuri-de-asakusa",
+      "nome": "Festival de lanternas de Asakusa",
+      "descricao": "Uma noite de barracas, lanternas de papel e fogos sobre o rio Sumida, quando Asakusa inteira sai à rua.",
+      "dias": { "cada": 21, "deslocamento": 10, "duracao": 1 },
+      "lugar": "asakusa"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "corpo-de-cacadores",
+      "titulo": "Lâmina e glicínia",
+      "capitulos": [
+        {
+          "titulo": "A Seleção Final",
+          "objetivo": "Para entrar no Corpo de Caçadores, é preciso sobreviver sete noites no monte Fujikasane. Suba a montanha e passe a primeira noite.",
+          "lugar": "monte-fujikasane",
+          "periodo": "noite",
+          "situacoes": ["obras/kimetsu-no-yaiba/selecao-final"],
+          "concluido": { "flag": { "nome": "kimetsu", "min": 1 } }
+        },
+        {
+          "titulo": "Noite em Asakusa",
+          "objetivo": "O corvo do Corpo grita uma ordem nova: alguém está virando demônio no meio das luzes de Asakusa. Vá ao bairro depois que escurecer.",
+          "lugar": "asakusa",
+          "periodo": "noite",
+          "situacoes": ["obras/kimetsu-no-yaiba/noite-em-asakusa"],
+          "concluido": { "flag": { "nome": "kimetsu", "min": 2 } }
+        },
+        {
+          "titulo": "O monte Natagumo",
+          "objetivo": "Um esquadrão inteiro sumiu no monte Natagumo. Suba a montanha das teias à noite.",
+          "lugar": "monte-natagumo",
+          "periodo": "noite",
+          "situacoes": ["obras/kimetsu-no-yaiba/monte-natagumo"],
+          "concluido": { "flag": { "nome": "kimetsu", "min": 3 } }
+        },
+        {
+          "titulo": "O julgamento dos Hashira",
+          "objetivo": "O grupo poupou demônio demais para o gosto do Corpo. Os Hashira querem ouvir o grupo na residência Ubuyashiki.",
+          "lugar": "sede-ubuyashiki",
+          "quando": { "flag": { "nome": "misericordia", "min": 1 } },
+          "situacoes": ["obras/kimetsu-no-yaiba/julgamento-dos-hashira"],
+          "concluido": { "flag": { "nome": "kimetsu", "min": 4 } }
+        },
+        {
+          "titulo": "A Mansão das Borboletas",
+          "objetivo": "O grupo desceu do Natagumo com o corpo em pedaços. Vá à Mansão das Borboletas se recuperar, e aprender a respirar direito.",
+          "lugar": "mansao-das-borboletas",
+          "quando": { "flag": { "nome": "misericordia", "max": 0 } },
+          "situacoes": ["obras/kimetsu-no-yaiba/mansao-das-borboletas"],
+          "concluido": { "flag": { "nome": "kimetsu", "min": 4 } }
+        },
+        {
+          "titulo": "O trem da noite",
+          "objetivo": "Um trem a vapor que sai de Asakusa perde passageiros toda noite, e quarenta já sumiram. Embarque na estação depois que escurecer.",
+          "lugar": "asakusa",
+          "periodo": "noite",
+          "situacoes": ["obras/kimetsu-no-yaiba/trem-da-noite"],
+          "concluido": { "flag": { "nome": "kimetsu", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "ponte",
+          "titulo": "Entre a lâmina e a glicínia",
+          "quando": { "flag": { "nome": "misericordia", "min": 2 } },
+          "texto": "O grupo de {contractor} fica conhecido no Corpo como o que pergunta antes de cortar. Nem todo Hashira gosta. Mas, numa casa escondida de Asakusa, uma médica que não envelhece anota o nome do grupo numa lista curta: gente em quem dá para confiar quando a guerra chegar."
+        },
+        {
+          "id": "lamina-fria",
+          "titulo": "Lâmina sem pena",
+          "quando": { "flag": { "nome": "misericordia", "max": -2 } },
+          "texto": "O grupo de {contractor} não pergunta, não poupa, não erra. O Corpo passa a mandar o grupo para onde ninguém mais volta, e o grupo volta. Nas casas da glicínia, as senhoras servem o chá em silêncio: gente assim salva muitas vidas, e assusta um pouco."
+        },
+        {
+          "id": "pilar-do-corpo",
+          "titulo": "Um pilar a mais",
+          "quando": { "reputacao": { "faccao": "corpo", "min": 20 } },
+          "texto": "O líder do Corpo chama o grupo de {contractor} pelo nome numa reunião dos Hashira. Não é um título ainda, mas todo mundo no jardim de cascalho entende o que quer dizer."
+        }
+      ],
+      "fim": "O trem chega ao fim da linha com os passageiros vivos. O grupo de {contractor} desce na plataforma de madrugada, com a lâmina suja e o corpo moído, e o corvo já grita a próxima ordem. A noite no Japão de Taishō é longa, e os demônios são muitos."
+    }
+  ]
+}

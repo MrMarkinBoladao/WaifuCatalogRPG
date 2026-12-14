@@ -1,0 +1,40 @@
+{
+  "missoes": [
+    {
+      "id": "beco-sem-saida",
+      "titulo": "Beco sem saída",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Danganronpa", "condicaoDoMundo": "Fall of Hope's Peak" },
+      "descricao": ["O bairro em volta da Pico da Esperança anda cheio de gente que cobra 'imposto' de aluno. Um cliente da Company tem um filho matriculado lá e quer as ruas mais calmas. Vença duas lutas no bairro e arredores."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 2, "descricao": "Vencer lutas" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 6
+    },
+    {
+      "id": "copia-de-seguranca",
+      "titulo": "Cópia de segurança",
+      "escopo": "quick",
+      "categoria": "Retrievals",
+      "quando": { "obra": "Danganronpa", "condicaoDoMundo": "Fall of Hope's Peak" },
+      "descricao": ["A Company quer dados de uma escola que fabrica gênios, antes que alguém apague tudo. Explore a academia e passe em dois testes técnicos com os sistemas dela."],
+      "objetivos": [
+        { "tipo": "explorar", "quantidade": 3, "descricao": "Explorar" },
+        { "tipo": "teste", "quantidade": 2, "filtro": { "tipo": "tecnico" }, "descricao": "Passar em testes técnicos" }
+      ],
+      "recompensa": "10 + dr*6",
+      "prazoDias": 9
+    },
+    {
+      "id": "testemunha-da-queda",
+      "titulo": "Testemunha da queda",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Danganronpa", "condicaoDoMundo": "Fall of Hope's Peak", "campanhaEmAberto": true },
+      "descricao": ["Alguém na Company quer um relatório de dentro do que está para acontecer na Pico da Esperança. Esteja lá: feche dois capítulos da história."],
+      "objetivos": [{ "tipo": "capitulo", "quantidade": 2, "descricao": "Fechar capítulos da história" }],
+      "recompensa": "30 + dr*20",
+      "prazoDias": 16
+    }
+  ]
+}

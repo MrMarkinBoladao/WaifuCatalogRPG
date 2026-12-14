@@ -1,0 +1,24 @@
+Contractor: Rin
+Starting World: Pokémon (Anime (canon storyline)) [DR 4]
+Starting budget 75
+
+Intensity [3]
+50%/50% -1
+Hardcore +3
+
+Origin
+Drop-In free [75]
+
+Bindings
+Seal of Approval free [75]
+
+Talents
+Exploration Talent -5 [70]
+Land Talent -20 [50]
+
+Companions
+Suzie(T3)[buy] from Pokemon -5 [45]
+Duplica(T3)[buy] from Pokemon -5 [40]
+Casey(T4)[buy] from Pokemon -10 [30]
+
+Final balance 30

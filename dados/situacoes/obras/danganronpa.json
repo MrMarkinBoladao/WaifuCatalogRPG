@@ -1,0 +1,830 @@
+{
+  "_sobre": "Danganronpa (Fall of Hope's Peak): a campanha 'A Queda do Pico da Esperança' (flags queda e esperanca; ver dados/mundos/danganronpa.json) e o dia a dia em volta da academia antes da Tragédia. A flag esperanca soma o jeito do contractor: proteger aluno, desmentir boato e cumprir a palavra sobem; vender gente, alimentar a revolta e lucrar com o caos descem. Ela escolhe a rota do quarto capítulo e, com a reputação com a academia, o final. Quem da obra pode estar na build (a professora da turma 77, o presidente do conselho) só aparece em parágrafos condicionais. Sem romance: os alunos são estudantes.",
+  "comum": { "quando": { "obra": "Danganronpa", "condicaoDoMundo": "Fall of Hope's Peak" } },
+  "situacoes": [
+    {
+      "id": "o-portao",
+      "titulo": "O portão principal",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "predio-principal",
+      "periodo": ["manha", "tarde"],
+      "texto": [
+        "Na entrada do prédio principal, dois seguranças conferem crachás com leitor eletrônico. Os papéis que a Company arrumou dizem que o grupo é de uma empresa de manutenção terceirizada. Parecem bons. Parecem.",
+        "Na frente da fila, um aluno do Curso de Reserva, de uniforme quase igual, tenta entregar uma pasta para um professor do Curso Principal. O segurança empurra a pasta de volta no peito dele: aluno da reserva não entra aqui."
+      ],
+      "escolhas": [
+        {
+          "texto": "Mostrar os papéis e pedir que o aluno entre junto, como ajudante",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O segurança olha os papéis, olha o aluno, e decide que não vale a discussão. Os dois entram. Lá dentro, o aluno entrega a pasta, agradece baixinho e diz que é a primeira vez que pisa nesse corredor."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "reserva", "valor": 8 } }, { "flag": { "nome": "queda", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["O grupo entra; o aluno, não. Mas o grupo leva a pasta até o professor, que nem pergunta de onde veio. Na saída, o aluno ainda está no portão esperando, e sorri quando vê que deu certo."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "reserva", "valor": 3 } }, { "flag": { "nome": "queda", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Deixar a fila e entrar pela garagem de serviço",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A garagem tem uma porta de carga destrancada e uma câmera virada para o lado errado. Em dois minutos o grupo está nos corredores do Curso Principal, sem crachá registrado em lugar nenhum."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "queda", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["Um segurança pega o grupo na rampa. Os papéis salvam a pele, mas agora o nome da 'empresa de manutenção' está numa lista de gente para vigiar."],
+            "efeitos": [{ "xp": 2 }, { "reputacao": { "faccao": "academia", "valor": -5 } }, { "flag": { "nome": "queda", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Apresentar os papéis como quem faz isso todo dia",
+          "quando": { "temAlguma": ["talents/administrative-talent", "talents/communication-talent"] },
+          "dica": "Um Talent de papelada ou de conversa: crachá provisório em cinco minutos, e um para o aluno da reserva também.",
+          "resultado": {
+            "texto": ["O chefe da segurança carimba dois crachás provisórios sem levantar os olhos: um para o grupo, outro para o 'estagiário' da reserva que {contractor} apresenta com toda a naturalidade. O aluno não sabe se ri ou se chora."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 5 } }, { "reputacao": { "faccao": "reserva", "valor": 8 } }, { "flag": { "nome": "queda", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Denunciar o aluno da reserva para ganhar a confiança dos seguranças",
+          "resultado": {
+            "texto": ["{contractor} comenta, alto, que o rapaz tentou entrar ontem também. Os seguranças levam o aluno para a sala da coordenação e deixam o grupo passar com um aceno de cumplicidade."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "esperanca", "somar": -1 } }, { "reputacao": { "faccao": "academia", "valor": 5 } }, { "reputacao": { "faccao": "reserva", "valor": -10 } }, { "flag": { "nome": "queda", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-turma-77",
+      "titulo": "A turma que matava aula",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "predio-principal",
+      "periodo": ["manha", "tarde"],
+      "texto": [
+        "A sala da turma 77 tem catorze carteiras e, nesta manhã, dois alunos sentados. Os outros estão espalhados pela academia: no laboratório, na cozinha, na quadra, em qualquer lugar menos ali.",
+        { "quando": { "nao": { "naBuild": "Yukizome Chisa" } }, "texto": "Yukizome Chisa, a professora nova da turma, de avental por cima do terninho, já descobriu que o grupo é de fora e não está nem aí: precisa de mãos. Diz que vai trazer essa turma de volta nem que seja na base da vassoura." },
+        { "quando": { "naBuild": "Yukizome Chisa" }, "texto": "A turma está sem professora há semanas, e um bilhete no quadro pede ajuda a quem passar. Ninguém da coordenação parece se importar." },
+        "No corredor, três alunos riem de uma colega da enfermaria da turma, que derrubou uma bandeja de curativos e está catando tudo do chão, pedindo desculpa a ninguém."
+      ],
+      "escolhas": [
+        {
+          "texto": "Organizar uma faxina-desafio para trazer a turma de volta",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Desafio é a única coisa que essa turma não recusa. Ao meio-dia, os catorze estão na sala, cada um limpando do jeito do próprio talento, todos fingindo que não estão se divertindo."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 10 } }, { "flag": { "nome": "queda", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["Metade da turma aparece, metade some de novo. Mas a sala fica limpa, e alguns alunos voltam no dia seguinte por conta própria."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 3 } }, { "flag": { "nome": "queda", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Ajudar a aluna da enfermaria e encarar os três do corredor",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Os três perdem a graça e vão embora. A aluna aceita ajuda para catar os curativos e, de tão surpresa, esquece de pedir desculpa. No fim do dia, ela está sentada na sala, na carteira da frente."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 5 } }, { "flag": { "nome": "queda", "valor": 2 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo defendeu uma aluna da turma 77 no corredor do prédio principal.", "chave": "aluna-defendida", "eco": "No {lugar}, uma aluna da turma 77 cumprimenta o grupo com uma reverência funda demais." } }]
+          },
+          "falha": {
+            "texto": ["Os três riem também do grupo, e um deles é bom de palavra. Mas a aluna viu quem parou para ajudar, e isso fica."],
+            "efeitos": [{ "xp": 2 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "flag": { "nome": "queda", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Fazer um número no pátio que arrasta a turma inteira para ver",
+          "quando": { "temAlguma": ["talents/performance-talent", "talents/aesthetic-talent"] },
+          "dica": "Um Talent de palco: Ultimate nenhum resiste a ver alguém bom de verdade.",
+          "resultado": {
+            "texto": ["Em dez minutos, a turma 77 inteira está no pátio, criticando, aplaudindo e querendo mostrar que faz melhor. Na volta, entram na sala discutindo, e ficam."],
+            "efeitos": [{ "xp": 7 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 10 } }, { "flag": { "nome": "queda", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Vender à coordenação a lista de quem mata aula e onde se esconde",
+          "resultado": {
+            "texto": ["A coordenação paga bem e age rápido: advertência para todos. A turma volta para a sala, sim, de cara fechada, e sabendo que alguém entregou."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr*2" }, { "flag": { "nome": "esperanca", "somar": -1 } }, { "flag": { "nome": "queda", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "boatos-na-reserva",
+      "titulo": "Boatos na reserva",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "curso-reserva",
+      "texto": [
+        "No Curso de Reserva, os celulares vibram juntos no intervalo. Mensagens anônimas: quanto custa a mensalidade, quanto disso vai para os laboratórios dos Ultimates, e uma pergunta repetida até cansar: por que vocês aceitam isso?",
+        "Os números estão certos. É isso que assusta. Alguém que sabe muito está empurrando a reserva para algum lugar, e nos corredores ninguém lembra de uma aluna que andou distribuindo panfletos ontem, nem de como ela era."
+      ],
+      "escolhas": [
+        {
+          "texto": "Rastrear as mensagens até o aparelho que as envia",
+          "teste": { "tipo": "tecnico", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O aparelho está num armário vazio do terceiro andar, ligado a uma bateria e programado para mandar uma mensagem a cada hora. Na tampa, um adesivo de ursinho metade branco, metade preto. O grupo desliga, mas alguém montou aquilo com muito cuidado."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "desespero", "valor": -10 } }, { "flag": { "nome": "queda", "valor": 3 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo achou o aparelho que espalhava as mensagens anônimas no Curso de Reserva.", "chave": "agitadora-vista", "peso": 2 } }]
+          },
+          "falha": {
+            "texto": ["O sinal pula de aparelho em aparelho. Quando o grupo acha o armário, ele está vazio, e ainda morno."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "flag": { "nome": "queda", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Conversar com os alunos da reserva: os números são reais, a raiva é de outro",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Na hora do almoço, uma roda de alunos ouve o grupo. Ninguém deixa de ter raiva, mas metade passa a perguntar quem está mandando as mensagens, em vez de para onde marchar."],
+            "efeitos": [{ "xp": 7 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "reserva", "valor": 10 } }, { "flag": { "nome": "queda", "valor": 3 } }, { "lembrar": { "tipo": "conversa", "texto": "O grupo segurou a raiva dos alunos do Curso de Reserva numa conversa no refeitório.", "chave": "roda-da-reserva", "eco": "No {lugar}, ainda falam da roda de conversa no refeitório, quando os de fora explicaram os números." } }]
+          },
+          "falha": {
+            "texto": ["A roda vira discussão, e a discussão vira grito. Pelo menos agora a reserva sabe que nem todo mundo de fora está do lado dos Ultimates."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "flag": { "nome": "queda", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Ler o padrão das mensagens e prever a próxima",
+          "quando": { "tem": "talents/algorithm-talent" },
+          "dica": "Algorithm Talent: mensagem automática tem relógio, e relógio tem dono.",
+          "resultado": {
+            "texto": ["As mensagens seguem um roteiro de três semanas, e a última manda todo mundo para o pátio da fonte num dia marcado. O grupo agora sabe a data, e a data é o que importa."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "flag": { "nome": "queda", "valor": 3 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo previu a data que as mensagens anônimas marcavam para a reserva.", "chave": "agitadora-vista", "peso": 2 } }]
+          }
+        },
+        {
+          "texto": "Vender ao conselho estudantil a lista dos alunos mais revoltados",
+          "resultado": {
+            "texto": ["O conselho paga, agradece e manda chamar os da lista, um por um. Nenhum deles volta para a sala mais calmo do que saiu."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr*2" }, { "flag": { "nome": "esperanca", "somar": -1 } }, { "reputacao": { "faccao": "academia", "valor": 5 } }, { "reputacao": { "faccao": "reserva", "valor": -10 } }, { "flag": { "nome": "queda", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Ajudar a espalhar as mensagens: revolta dá dinheiro a quem filma",
+          "resultado": {
+            "texto": ["{contractor} reenvia, comenta, inventa um número ou outro. Os celulares vibram mais. Alguém, em algum lugar, deve estar satisfeito."],
+            "efeitos": [{ "xp": 2 }, { "flag": { "nome": "esperanca", "somar": -2 } }, { "reputacao": { "faccao": "desespero", "valor": 10 } }, { "flag": { "nome": "queda", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reuniao-trancada",
+      "titulo": "A reunião trancada",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "predio-principal",
+      "texto": [
+        "O conselho estudantil se reuniu numa sala de reunião do subsolo, e a porta de aço se trancou por dentro há uma hora. Do corredor, dá para ouvir alguma coisa batendo, e depois parar.",
+        { "quando": { "nao": { "naBuild": "Kyosuke Munakata" } }, "texto": "Kyosuke Munakata, o presidente do conselho, não está lá dentro: foi chamado para fora do prédio por um recado falso, e ainda não sabe." },
+        { "quando": { "lembra": "agitadora-vista" }, "texto": "No painel ao lado da porta, o mesmo adesivo de ursinho do aparelho da reserva." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Arrombar a porta de aço",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["A porta cede na terceira investida. Lá dentro, caos, e gente viva: o grupo tira metade do conselho pela porta antes que alguém consiga entender o que estava acontecendo ali."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 15 } }, { "flag": { "nome": "queda", "valor": 4 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo arrombou a sala trancada do conselho estudantil e tirou gente viva lá de dentro.", "chave": "conselho-salvo", "peso": 3, "eco": "No {lugar}, a porta de aço amassada do subsolo ainda não foi trocada." } }]
+          },
+          "falha": {
+            "texto": ["A porta cede tarde, e cede em cima de {membro}. Quem estava lá dentro sai pelos próprios pés, pouca gente, e ninguém quer falar do que viu."],
+            "efeitos": [{ "xp": 8 }, { "dano": 20 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 15 } }, { "flag": { "nome": "queda", "valor": 4 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo arrombou a sala trancada do conselho estudantil.", "chave": "conselho-salvo", "peso": 3 } }]
+          }
+        },
+        {
+          "texto": "Abrir a trava pelo painel eletrônico",
+          "teste": { "tipo": "tecnico", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O painel foi programado para não abrir nunca, e foi programado com pressa. A trava solta com um estalo. O grupo tira quem ainda está de pé."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 12 } }, { "flag": { "nome": "queda", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O painel queima na mão de {membro}. A porta abre sozinha, minutos depois, quando já não faz diferença para quase ninguém."],
+            "efeitos": [{ "xp": 6 }, { "dano": 10 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "flag": { "nome": "queda", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Entrar pelo duto de ventilação",
+          "quando": { "tem": "talents/covert-talent" },
+          "dica": "Covert Talent: duto de ventilação é só um corredor apertado.",
+          "resultado": {
+            "texto": ["Pelo duto, {contractor} chega por cima da sala e destrava a porta por dentro. Quem estava lá não sabe de onde veio a ajuda, só que veio."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 15 } }, { "flag": { "nome": "queda", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Ir embora antes de alguém culpar o grupo",
+          "resultado": {
+            "texto": ["O grupo sobe as escadas sem correr. Atrás, a batida na porta não volta."],
+            "efeitos": [{ "xp": 2 }, { "flag": { "nome": "esperanca", "somar": -1 } }, { "flag": { "nome": "queda", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-marcha",
+      "titulo": "A marcha",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "praca-da-fonte",
+      "texto": [
+        "Centenas de alunos do Curso de Reserva enchem o pátio da fonte, alguns com máscaras de ursinho, todos gritando a mesma coisa. Os seguranças da academia formam uma linha na frente do prédio principal, com cassetete na mão.",
+        { "quando": { "reputacao": { "faccao": "desespero", "min": 10 } }, "texto": "Na multidão, alguém acena para {contractor} como quem cumprimenta um colaborador." },
+        "Do alto de algum lugar, uma câmera filma tudo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar entre a marcha e a linha dos seguranças",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Por um minuto inteiro, a marcha e os cassetetes param, porque tem gente de fora no meio. Um minuto é o que os mais assustados precisam para sair."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "reserva", "valor": 10 } }, { "flag": { "nome": "queda", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["A linha avança e a marcha também, e o grupo apanha dos dois lados. Mas alguns alunos saem por trás deles."],
+            "efeitos": [{ "xp": 6 }, { "dano": 25 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "flag": { "nome": "queda", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Puxar os mais novos para fora da multidão",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Um por um, pelo canto do pátio, até a rua. Uns vinte alunos que não sabiam bem por que estavam ali vão para casa naquela tarde."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "reserva", "valor": 8 } }, { "flag": { "nome": "queda", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["A multidão fecha o caminho. O grupo consegue tirar só alguns, mas consegue."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "flag": { "nome": "queda", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Achar quem está filmando do alto e desligar a câmera",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent"] },
+          "dica": "Quem entende de máquina acha o cabo certo.",
+          "resultado": {
+            "texto": ["A câmera fica num poste de luz, transmitindo para fora da academia. Desligada, a marcha perde o palco, e muita gente baixa a máscara sem saber por quê."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "desespero", "valor": -10 } }, { "flag": { "nome": "queda", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Filmar tudo de um ângulo melhor e vender as imagens",
+          "resultado": {
+            "texto": ["As imagens são boas, e a emissora paga na hora. Na tela da loja de conveniência do bairro, à noite, a marcha aparece com o logotipo do canal em cima."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr*2" }, { "flag": { "nome": "esperanca", "somar": -1 } }, { "reputacao": { "faccao": "desespero", "valor": 8 } }, { "flag": { "nome": "queda", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-tragedia",
+      "titulo": "A Tragédia",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "predio-principal",
+      "texto": [
+        "A academia está em guerra consigo mesma. No pátio, alunos de máscara; nos corredores, robôs de segurança que não obedecem mais ninguém; nas telas do bairro, as mesmas imagens repetidas até perderem o sentido.",
+        { "quando": { "lembra": "conselho-salvo" }, "texto": "Uma das pessoas que o grupo tirou da sala trancada aparece no corredor e chama {contractor} pelo nome: o diretor tem um plano, e precisa de gente de confiança." },
+        { "quando": { "flag": { "nome": "esperanca", "max": -2 } }, "texto": "Ninguém ali confia no grupo. Algumas pessoas sabem de onde vieram certas imagens." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar a lacrar o prédio principal com os alunos lá dentro, protegidos",
+          "teste": { "tipo": "administrativo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Placas de aço nas janelas, filtros de ar, despensa contada. Quando a última porta se fecha, há alunos vivos do lado de dentro, e uma lista de nomes que o grupo ajudou a fazer."],
+            "efeitos": [{ "xp": 18 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 15 } }, { "flag": { "nome": "queda", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["O prédio fecha com menos gente do que podia. O grupo fica do lado de fora, segurando a porta até a última trava descer."],
+            "efeitos": [{ "xp": 12 }, { "dano": 20 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 5 } }, { "flag": { "nome": "queda", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Abrir caminho para os alunos da reserva até a estação",
+          "resultado": {
+            "texto": ["Entre o prédio e a estação, quinhentos metros de rua tomada."],
+            "efeitos": [
+              { "flag": { "nome": "esperanca", "somar": 1 } },
+              { "flag": { "nome": "queda", "valor": 5 } },
+              { "reputacao": { "faccao": "reserva", "valor": 15 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "automato", "quantidade": 2 }, { "inimigo": "cultista", "quantidade": 2 }],
+                  "podeFugir": false,
+                  "letal": false,
+                  "vitoria": { "texto": ["O último trem do dia sai lotado de uniformes do Curso de Reserva. Pela janela, alguém faz sinal de positivo para o grupo."], "efeitos": [{ "xp": 18 }] },
+                  "derrota": { "texto": ["O grupo cai na rua, mas a rua fica aberta o tempo que precisava. A estação está cheia de gente que chegou."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Religar as portas blindadas que alguém desligou",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent"] },
+          "dica": "Quem entende de máquina devolve à academia as portas que ela tinha.",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["As portas blindadas descem uma a uma, separando os corredores seguros dos outros. Os robôs ficam presos do lado errado."],
+            "efeitos": [{ "xp": 18 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 15 } }, { "flag": { "nome": "queda", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Metade das portas responde. Metade é melhor do que nenhuma."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "reputacao": { "faccao": "academia", "valor": 8 } }, { "flag": { "nome": "queda", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Levar as gravações das câmeras da academia e vender",
+          "resultado": {
+            "texto": ["Os discos rígidos da sala de segurança cabem numa mochila. Lá fora, há muita gente disposta a pagar pela verdade, ou pelo espetáculo."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr*3" }, { "flag": { "nome": "esperanca", "somar": -2 } }, { "reputacao": { "faccao": "desespero", "valor": 10 } }, { "flag": { "nome": "queda", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "talento-em-apuros",
+      "titulo": "Talento em apuros",
+      "categoria": "encontro",
+      "lugar": "bairro-da-academia",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 6,
+      "alvo": { "banco": { "grupo": "alunos" } },
+      "texto": [
+        "Num beco atrás da loja de conveniência, três delinquentes do bairro encurralaram {alvo}, de uniforme da Pico da Esperança, e querem a mochila. Dizem que Ultimate tem dinheiro, e que isso é imposto.",
+        { "fala": "alvo", "texto": "Eu não tenho nada que valha alguma coisa para vocês. Sério." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Mandar os três sumirem",
+          "resultado": {
+            "texto": ["Os três olham o tamanho do grupo e decidem testar mesmo assim."],
+            "efeitos": [
+              { "afinidade": 10 },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou {alvo} de um beco cercado por delinquentes do bairro.", "pessoa": "alvo", "chave": "aluno-defendido", "peso": 2, "eco": "No {lugar}, o dono da loja de conveniência conta do beco que os de fora limparam." } },
+              { "consequencia": { "situacao": "obras/danganronpa/o-aluno-volta", "dias": { "min": 2, "max": 4 }, "validade": 8, "motivo": "{alvo} disse que ia achar um jeito de retribuir." } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "bandido", "quantidade": 3 }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os três correm. {alvo} recolhe a mochila e conta o que tinha dentro: cadernos, um projeto de meses. Nada que valesse para eles. Tudo para {alvo}."], "efeitos": [{ "xp": 5 }, { "afinidade": 10 }] },
+                  "derrota": { "texto": ["Os três levam a carteira de {contractor} em vez da mochila. {alvo} fica, ajuda o grupo a levantar e não esquece."] },
+                  "fuga": { "texto": ["O grupo corre levando {alvo} junto. A mochila vem também."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Convencer os três de que ali tem câmera e polícia perto",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O bairro tem câmera em todo canto, é verdade. Os três fazem as contas e saem andando. {alvo} solta o ar que estava segurando."],
+            "efeitos": [
+              { "xp": 4 },
+              { "afinidade": 15 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo espantou os delinquentes que cercavam {alvo} no bairro.", "pessoa": "alvo", "chave": "aluno-defendido", "peso": 2, "eco": "No {lugar}, contam que os de fora espantaram três delinquentes só com conversa." } },
+              { "consequencia": { "situacao": "obras/danganronpa/o-aluno-volta", "dias": { "min": 2, "max": 4 }, "validade": 8, "motivo": "{alvo} disse que ia achar um jeito de retribuir." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Os três não acreditam, mas o barulho chama o dono da loja, que chama a polícia de verdade. Todo mundo some, inclusive {alvo}, que acena de longe."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Dizer aos três que o grupo divide o que tiver na mochila",
+          "resultado": {
+            "texto": ["Os delinquentes gostam da ideia. A mochila é aberta no chão do beco, e o projeto de meses de {alvo} vai parar numa poça. O grupo leva o que tinha de valor. {alvo} junta as folhas molhadas sem olhar para ninguém."],
+            "efeitos": [
+              { "xp": 2 },
+              { "creditos": "dr" },
+              { "afinidade": -10 },
+              { "lembrar": { "tipo": "ofensa", "texto": "O grupo ajudou delinquentes a revirar a mochila de {alvo}.", "pessoa": "alvo", "chave": "aluno-roubado", "peso": 2 } },
+              { "consequencia": { "situacao": "obras/danganronpa/o-aluno-volta", "dias": { "min": 2, "max": 4 }, "validade": 8, "motivo": "{alvo} viu o rosto de quem ajudou a revirar a mochila." } }
+            ]
+          }
+        },
+        { "texto": "Passar reto", "resultado": { "texto": ["O beco fica para trás. Às vezes é assim no bairro."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "o-aluno-volta",
+      "titulo": "Quem estava no beco",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["bairro-da-academia", "cafe-da-estacao", "praca-da-fonte"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "{alvo} aparece {periodo}, de uniforme, procurando o grupo.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": 1 } }, "texto": "Lembra do beco atrás da loja de conveniência, dos três delinquentes e de quem parou. Traz uma coisa feita com o próprio talento, para retribuir, e um pouco de vergonha de oferecer." },
+        { "quando": { "memoriaDoAlvo": { "ofensas": 1 } }, "texto": "Lembra do beco, da poça e de quem riu junto. Não veio sozinho: dois seguranças da academia estão logo atrás." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o presente e perguntar sobre o talento de {alvo}",
+          "quando": { "memoriaDoAlvo": { "ajudas": 1 } },
+          "resultado": {
+            "texto": ["{alvo} explica o próprio talento com um entusiasmo que não mostrava no beco. O presente é útil de verdade, e a conversa vai até a estação fechar."],
+            "efeitos": [{ "xp": 6 }, { "curar": 20 }, { "afinidade": 20 }, { "flag": { "nome": "esperanca", "somar": 1 } }]
+          }
+        },
+        {
+          "texto": "Pedir a {alvo} que conte o que se fala lá dentro da academia",
+          "quando": { "memoriaDoAlvo": { "ajudas": 1 } },
+          "resultado": {
+            "texto": ["{alvo} baixa a voz: há andares do prédio principal que não aparecem em planta nenhuma, e alunos do Curso de Reserva que entraram lá e não voltaram para a sala."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 10 }, { "lembrar": { "tipo": "segredo", "texto": "{alvo} contou ao grupo dos andares secretos do prédio principal.", "pessoa": "alvo", "chave": "andares-secretos" } }]
+          }
+        },
+        {
+          "texto": "Pedir desculpas pelo beco, sem desculpa nenhuma",
+          "quando": { "memoriaDoAlvo": { "ofensas": 1 } },
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/2" },
+          "sucesso": {
+            "texto": ["{alvo} ouve até o fim. Manda os seguranças embora. Não diz que perdoa, mas também não diz que não."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 10 }, { "flag": { "nome": "esperanca", "somar": 1 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} não quer ouvir. Os seguranças anotam o nome da 'empresa de manutenção', e a academia fica um pouco mais fechada para o grupo."],
+            "efeitos": [{ "xp": 2 }, { "reputacao": { "faccao": "academia", "valor": -10 } }]
+          }
+        },
+        { "texto": "Agradecer e seguir o dia", "resultado": { "texto": ["{alvo} acena e vai embora pelo caminho da estação."], "efeitos": [{ "afinidade": 5 }] } }
+      ]
+    },
+    {
+      "id": "ultimate-no-patio",
+      "titulo": "Um Ultimate na fonte",
+      "categoria": "conversa",
+      "lugar": "praca-da-fonte",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 3,
+      "alvo": { "banco": { "grupo": "alunos" } },
+      "texto": [
+        "Sentado na borda da fonte, {alvo} está claramente sem ideia para o projeto da semana. O talento, diz, não some; o que some é a vontade.",
+        "Falta uma peça para recomeçar: algo velho e específico, do tipo que só aparece na loja de usados do bairro, se aparecer."
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer procurar a peça na loja de usados",
+          "resultado": {
+            "texto": ["{alvo} anota num papel o que precisa e entrega como quem entrega um segredo. Diz que vai esperar ali na fonte."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 10 }, { "promessa": { "chave": "peca-da-fonte", "texto": "Achar a peça que {alvo} precisa na loja de usados do bairro", "prazo": 6, "pessoa": "alvo" } }]
+          }
+        },
+        {
+          "texto": "Conversar sobre o que é ter um talento que o mundo espera de você",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/2", "abordagem": "logica" },
+          "sucesso": { "texto": ["A conversa vai longe, e em algum momento {alvo} começa a rabiscar de novo, sem perceber."], "efeitos": [{ "xp": 4 }, { "afinidade": 20 }] },
+          "falha": { "texto": ["{alvo} já ouviu isso de muita gente. Agradece, educado, e volta a olhar a água."], "efeitos": [{ "xp": 1 }, { "afinidade": 3 }] }
+        },
+        {
+          "texto": "Animar {alvo} do jeito mais bobo possível",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/2", "abordagem": "charme" },
+          "sucesso": { "texto": ["{alvo} ri, primeiro de vergonha, depois de verdade. A tarde muda de cor."], "efeitos": [{ "xp": 3 }, { "afinidade": 15 }] },
+          "falha": { "texto": ["Não funciona. Mas {alvo} percebe a intenção, e a intenção conta alguma coisa."], "efeitos": [{ "afinidade": 3 }] }
+        },
+        { "texto": "Deixar {alvo} pensar em paz", "resultado": { "texto": ["Às vezes, silêncio é o que um Ultimate precisa."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "loja-de-usados",
+      "titulo": "A loja de usados",
+      "categoria": "exploracao",
+      "lugar": "bairro-da-academia",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 2,
+      "texto": [
+        "Uma loja de usados apertada, com prateleiras até o teto: rádios, consoles velhos, livros sem capa, peças de máquina, uniformes de escolas que não existem mais. O dono cochila atrás do balcão."
+      ],
+      "escolhas": [
+        {
+          "texto": "Achar a peça que o Ultimate da fonte pediu",
+          "quando": { "promessa": "peca-da-fonte" },
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Na terceira prateleira, atrás de uma pilha de revistas, exatamente a peça do papel. O dono vende barato, porque nunca soube o que era aquilo."],
+            "efeitos": [{ "xp": 5 }, { "cumprirPromessa": "peca-da-fonte" }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo achou na loja de usados a peça que um Ultimate precisava.", "chave": "peca-achada", "eco": "No {lugar}, o dono da loja de usados conta que um Ultimate veio agradecer pela peça mais inútil que ele já vendeu." } }]
+          },
+          "falha": {
+            "texto": ["A peça não está à vista. O dono acorda e diz que chega mercadoria nova toda semana, se quiserem voltar."],
+            "efeitos": [{ "xp": 1 }]
+          }
+        },
+        {
+          "texto": "Garimpar alguma coisa que valha mais do que custa",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["Um console de edição limitada, embrulhado num pano. O dono cobra o preço de um console comum."], "efeitos": [{ "xp": 3 }, { "creditos": "dr" }] },
+          "falha": { "texto": ["O rádio que parecia raro era só velho. O dono sorri como quem já viu isso mil vezes."], "efeitos": [{ "creditos": "-1" }] }
+        },
+        {
+          "texto": "Consertar um aparelho quebrado em troca de desconto",
+          "quando": { "tem": "talents/engineering-talent" },
+          "dica": "Engineering Talent: o dono tem uma pilha de aparelhos que ninguém conserta.",
+          "resultado": { "texto": ["Três rádios e um console voltam a funcionar. O dono, encantado, oferece crédito na loja para sempre."], "efeitos": [{ "xp": 4 }, { "creditos": "dr" }] }
+        },
+        { "texto": "Só olhar", "resultado": { "texto": ["Uma tarde de prateleiras e poeira. Nada se compra, nada se perde."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "festival-escolar",
+      "titulo": "Festival escolar",
+      "categoria": "evento",
+      "lugar": "predio-principal",
+      "quando": { "evento": "festival-escolar" },
+      "intervalo": 5,
+      "texto": [
+        "A Pico da Esperança abriu os portões para o festival, e o prédio principal virou feira: barraca de comida de um Ultimate cozinheiro, show de um Ultimate músico, fila de autógrafo para quem já é famoso aos dezesseis anos.",
+        { "quando": { "lembra": "aluna-defendida" }, "texto": "Na barraca de primeiros socorros, a aluna da enfermaria da turma 77 acena para o grupo e oferece um curativo de brinde, mesmo para quem não se machucou." },
+        { "quando": { "lembra": "aluno-defendido" }, "texto": "Alguém conta, para um visitante, a história do beco atrás da loja de conveniência. O grupo é a parte boa da história." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar numa barraca que está com fila demais",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": { "texto": ["A fila anda, a barraca lucra, e os alunos da turma pedem para o grupo voltar no segundo dia."], "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "academia", "valor": 6 } }] },
+          "falha": { "texto": ["A fila anda mais devagar com ajuda do que sem. Todo mundo ri, pelo menos."], "efeitos": [{ "xp": 1 }] }
+        },
+        {
+          "texto": "Comer em todas as barracas",
+          "resultado": { "texto": ["Doce de um Ultimate confeiteiro, curry de um Ultimate cozinheiro. O grupo sai do festival andando devagar."], "efeitos": [{ "curar": 30 }, { "creditos": "-1" }] }
+        },
+        {
+          "texto": "Reparar em quem está observando o festival sem se divertir",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": { "texto": ["Uma aluna de cabelo preso que tira fotos de quem mais ri, e não de nada mais. Quando o grupo se aproxima, ela já não está lá."], "efeitos": [{ "xp": 5 }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo viu, no festival, uma aluna que fotografava quem estava feliz.", "chave": "agitadora-vista" } }] },
+          "falha": { "texto": ["Nada além de alegria, ou o grupo não sabe procurar."], "efeitos": [] }
+        }
+      ]
+    },
+    {
+      "id": "seguranca-da-academia",
+      "titulo": "Crachá, por favor",
+      "categoria": "build",
+      "lugar": "predio-principal",
+      "intervalo": 3,
+      "quando": { "flag": { "nome": "queda", "min": 1 } },
+      "texto": [
+        "Revista surpresa no corredor do Curso Principal: dois seguranças com leitor de crachá param todo mundo que não está de uniforme. Os papéis da Company aguentam olhada, não aguentam consulta ao sistema."
+      ],
+      "escolhas": [
+        {
+          "texto": "Mostrar uma ordem de serviço em nome da direção",
+          "quando": { "temAlguma": ["talents/administrative-talent", "talents/communication-talent"] },
+          "dica": "Um Talent de papelada ou de conversa: o sistema não consulta ordem de serviço.",
+          "resultado": { "texto": ["Ordem de serviço, assinatura ilegível, carimbo de verdade. O segurança pede desculpas pelo incômodo e ainda indica o elevador de carga."], "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "academia", "valor": 3 } }] }
+        },
+        {
+          "texto": "Sair pela escada antes da vez do grupo",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": { "texto": ["A escada de incêndio dá no pátio. Ninguém percebe que a fila ficou mais curta."], "efeitos": [{ "xp": 3 }] },
+          "falha": { "texto": ["O alarme da porta de incêndio toca. O grupo passa a tarde explicando na sala da segurança."], "efeitos": [{ "xp": 1 }, { "reputacao": { "faccao": "academia", "valor": -5 } }] }
+        },
+        {
+          "texto": "Enfrentar os seguranças e sair pela porta da frente",
+          "resultado": {
+            "texto": ["Os seguranças sacam o cassetete."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "guarda", "quantidade": 2 }],
+                  "letal": false,
+                  "vitoria": { "texto": ["O grupo sai do prédio antes de a segurança chegar em peso. Amanhã, os papéis da Company não vão servir de nada."], "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "academia", "valor": -10 } }] },
+                  "derrota": { "texto": ["O grupo passa a noite na sala da segurança e sai de manhã com uma advertência em nome da 'empresa de manutenção'."], "efeitos": [{ "reputacao": { "faccao": "academia", "valor": -5 } }] }
+                }
+              }
+            ]
+          }
+        },
+        { "texto": "Esperar a vez e torcer", "teste": { "tipo": "social", "dificuldade": 4 }, "sucesso": { "texto": ["O leitor de crachá trava no grupo, e o segurança, com preguiça, manda passar."], "efeitos": [{ "xp": 2 }] }, "falha": { "texto": ["O sistema não acha os nomes. O grupo é acompanhado até o portão com toda a educação do mundo."], "efeitos": [{ "reputacao": { "faccao": "academia", "valor": -3 } }] } }
+      ]
+    },
+    {
+      "id": "transmissao-estranha",
+      "titulo": "O vídeo da sala de vídeo",
+      "categoria": "investigacao",
+      "lugar": "curso-reserva",
+      "intervalo": 4,
+      "quando": { "flag": { "nome": "queda", "min": 2 } },
+      "texto": [
+        "Na sala de vídeo do Curso de Reserva, um grupo de alunos assiste a um vídeo que ninguém sabe quem pôs para rodar. Cores, um ritmo estranho, uma voz que não diz nada. Ninguém pisca.",
+        { "quando": { "lembra": "agitadora-vista" }, "texto": "No canto da tela, por um quadro só, o ursinho metade branco, metade preto. O mesmo de antes." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Desligar a sala da tomada e acordar os alunos",
+          "resultado": { "texto": ["A tela apaga. Os alunos piscam como quem acorda de um sono ruim, e ninguém lembra direito por que estava ali."], "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "reserva", "valor": 5 } }, { "reputacao": { "faccao": "desespero", "valor": -5 } }] }
+        },
+        {
+          "texto": "Rastrear de onde vem o sinal do vídeo",
+          "quando": { "temAlguma": ["talents/algorithm-talent", "talents/engineering-talent"] },
+          "dica": "Quem lê máquina acha o cabo: o sinal vem de baixo, não de fora.",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["O cabo desce pelo poço do elevador do prédio principal até andares que não existem na planta. O grupo anota o caminho."], "efeitos": [{ "xp": 7 }, { "descobrir": "laboratorio-kamukura" }] },
+          "falha": { "texto": ["O cabo some numa parede de concreto. Mas some para baixo."], "efeitos": [{ "xp": 3 }] }
+        },
+        {
+          "texto": "Assistir o vídeo de olhos abertos para entender o truque",
+          "quando": { "tem": "defenses/mind-defense" },
+          "dica": "Mind Defense: o vídeo escorrega na sua cabeça como água em vidro.",
+          "resultado": { "texto": ["Sem o efeito, o vídeo é só uma sequência barata, feita por alguém muito bom. No crédito final, uma assinatura de animador apagada às pressas. E uma planta do prédio principal, por um quadro, com andares a mais."], "efeitos": [{ "xp": 8 }, { "descobrir": "laboratorio-kamukura" }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo assistiu ao vídeo que hipnotizava a reserva e viu o truque por trás.", "chave": "video-desmontado" } }] }
+        },
+        {
+          "texto": "Perguntar aos alunos que estavam ali o que lembram",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": { "texto": ["Juntando os pedaços: um técnico de jaleco pôs o vídeo, e o elevador de carga do prédio principal 'desce mais do que devia'."], "efeitos": [{ "xp": 5 }, { "descobrir": "laboratorio-kamukura" }] },
+          "falha": { "texto": ["Cada um lembra uma coisa diferente. Nenhuma ajuda."], "efeitos": [{ "xp": 1 }] }
+        }
+      ]
+    },
+    {
+      "id": "predio-antigo-explorar",
+      "titulo": "A sala trancada do prédio antigo",
+      "categoria": "companion",
+      "lugar": "predio-antigo",
+      "intervalo": 3,
+      "companion": {},
+      "texto": [
+        "No terceiro andar do prédio antigo, uma porta de sala de aula trancada com corrente nova, num prédio onde nada mais é novo. Atrás do vidro fosco, a luz de uma tela ligada.",
+        "{companion} examina a corrente, o corredor, as marcas no chão, e propõe um jeito de entrar que só {companion} pensaria."
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} tentar do próprio jeito",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Funciona, do jeito que {companion} disse que ia funcionar. Lá dentro, uma sala montada como estúdio: monitores, câmeras, e um quadro com fotos de alunos dos dois cursos, alguns riscados."],
+            "efeitos": [{ "xp": 7 }, { "relacao": { "quem": "companion", "confianca": 3, "respeito": 2 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo achou um estúdio escondido no prédio antigo, com fotos de alunos riscadas.", "chave": "estudio-do-predio-antigo", "eco": "No {lugar}, a corrente nova continua cortada no chão do terceiro andar." } }]
+          },
+          "falha": {
+            "texto": ["A corrente aguenta. {companion} fica de cara fechada, mas na saída repara numa pegada que leva ao porão, e guarda a informação."],
+            "efeitos": [{ "xp": 3 }, { "relacao": { "quem": "companion", "confianca": 1 } }]
+          }
+        },
+        {
+          "texto": "Cortar a corrente na força",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["A corrente cede com um barulho que ecoa no prédio inteiro. Lá dentro, só monitores desligados e cheiro de café recente."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["A corrente vence e o barulho ecoa. Alguém, no andar de baixo, sai correndo."], "efeitos": [{ "xp": 2 }, { "dano": 5 }] }
+        },
+        {
+          "texto": "Esperar escondido para ver quem vem usar a sala",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": { "texto": ["Ao anoitecer, um técnico de jaleco abre a corrente, troca uma fita e vai embora. Não é aluno, e não é da manutenção."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["Ninguém vem. Ou alguém veio e viu o grupo primeiro."], "efeitos": [{ "xp": 1 }] }
+        }
+      ]
+    },
+    {
+      "id": "noite-no-cafe",
+      "titulo": "Fim de expediente",
+      "categoria": "calmaria",
+      "lugar": "cafe-da-estacao",
+      "periodo": "noite",
+      "intervalo": 3,
+      "companion": { "ferida": true },
+      "texto": [
+        "O café está fechando, mas a dona deixa o grupo na mesa do canto. {companion} se senta devagar, de lado, para não apertar o machucado, e pede só água.",
+        "A dona olha, some na cozinha e volta com uma caixa de primeiros socorros e uma sopa que não estava no cardápio."
+      ],
+      "escolhas": [
+        {
+          "texto": "Cuidar do machucado de {companion} ali mesmo",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["Curativo limpo, sopa quente. {companion} cochila na mesa e ninguém tem coragem de acordar."], "efeitos": [{ "curar": 30 }, { "relacao": { "quem": "companion", "amizade": 2, "confianca": 2 } }] },
+          "falha": { "texto": ["O curativo fica torto, mas segura. {companion} ri do resultado, o que já é melhor do que antes."], "efeitos": [{ "curar": 15 }, { "relacao": { "quem": "companion", "amizade": 1 } }] }
+        },
+        {
+          "texto": "Usar a cura da build",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Um Talent de cura faz o que a caixa da dona não faz.",
+          "resultado": { "texto": ["O machucado fecha. A dona do café vê, decide que não viu, e traz mais sopa."], "efeitos": [{ "curar": 45 }, { "relacao": { "quem": "companion", "confianca": 3, "lealdade": 2 } }] }
+        },
+        {
+          "texto": "Deixar {companion} contar como se machucou, sem pressa",
+          "resultado": { "texto": ["A história é mais engraçada do que o machucado. A dona ri também, de trás do balcão, e não cobra a sopa."], "efeitos": [{ "curar": 15 }, { "relacao": { "quem": "companion", "amizade": 3 } }] }
+        }
+      ]
+    },
+    {
+      "id": "docas-do-cla",
+      "titulo": "Dívida no cais",
+      "categoria": "conflito",
+      "lugar": "docas",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 4,
+      "texto": [
+        "Entre dois contêineres, três homens de terno seguram um aluno do Curso de Reserva pela gola. A mensalidade da reserva é cara, e o pai dele pegou dinheiro com quem não devia. O clã veio cobrar do filho.",
+        { "quando": { "lembra": "roda-da-reserva" }, "texto": "O aluno reconhece o grupo da roda de conversa no refeitório e olha como quem pede, sem pedir." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar parte da dívida e negociar o resto",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O homem mais velho aceita metade agora e um prazo para o resto, por respeito a quem veio negociar de cara limpa. O aluno vai para casa inteiro."],
+            "efeitos": [{ "xp": 5 }, { "creditos": "-dr" }, { "reputacao": { "faccao": "reserva", "valor": 8 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo negociou a dívida de um aluno da reserva com os homens do clã no cais.", "chave": "divida-do-cais", "eco": "Nos {lugar}, os homens de terno cumprimentam o grupo com a cabeça, que no cais quer dizer muito." } }]
+          },
+          "falha": {
+            "texto": ["O clã aceita o dinheiro e não aceita o prazo. Mas solta o aluno, por hoje."],
+            "efeitos": [{ "xp": 2 }, { "creditos": "-dr" }]
+          }
+        },
+        {
+          "texto": "Tirar o aluno à força",
+          "resultado": {
+            "texto": ["Os três soltam a gola e tiram as mãos dos bolsos."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 2 }, { "inimigo": "veterano", "quantidade": 1 }],
+                  "vitoria": { "texto": ["Os homens do clã recuam para o carro. O aluno some na direção da estação. O clã vai lembrar do grupo, e o aluno também."], "efeitos": [{ "xp": 7 }, { "reputacao": { "faccao": "reserva", "valor": 10 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou um aluno da reserva das mãos do clã no cais.", "chave": "divida-do-cais", "eco": "Nos {lugar}, os homens de terno mudam de calçada quando o grupo passa." } }] },
+                  "derrota": { "texto": ["O clã deixa o grupo no chão do cais e leva o aluno para uma conversa. Ele volta no dia seguinte, assustado e inteiro."] },
+                  "fuga": { "texto": ["O grupo corre puxando o aluno pelo braço. O carro do clã não persegue; não precisa."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Distrair os três enquanto o aluno escapa",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": { "texto": ["Um contêiner aberto, um barulho do outro lado, três cabeças viradas. O aluno some entre as pilhas antes de alguém perceber."], "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "reserva", "valor": 5 } }] },
+          "falha": { "texto": ["Os três percebem o truque. O aluno ainda escapa, mas o grupo leva o recado no lugar dele."], "efeitos": [{ "xp": 2 }, { "dano": 15 }] }
+        },
+        { "texto": "Não se meter com o clã", "resultado": { "texto": ["No cais, quem não olha volta para casa. O grupo volta para casa."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "panfletos",
+      "titulo": "Panfletos na fonte",
+      "categoria": "faccao",
+      "lugar": "praca-da-fonte",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 4,
+      "quando": { "flag": { "nome": "queda", "min": 1 } },
+      "texto": [
+        "Alunos do Curso de Reserva distribuem panfletos no pátio, com a conta da mensalidade e a pergunta 'para onde vai o nosso dinheiro?'. Do outro lado da fonte, um aluno do Curso Principal joga um panfleto amassado de volta.",
+        "Os dois lados olham para o grupo de fora. Cada um acha que sabe de que lado o grupo está."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar a distribuir os panfletos da reserva",
+          "resultado": { "texto": ["Os panfletos acabam antes do intervalo. A reserva passa a cumprimentar o grupo nos corredores; o Curso Principal, não."], "efeitos": [{ "xp": 3 }, { "reputacao": { "faccao": "reserva", "valor": 10 } }, { "reputacao": { "faccao": "academia", "valor": -5 } }] }
+        },
+        {
+          "texto": "Chamar os dois lados para uma conversa na borda da fonte",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["Por meia hora, aluno da reserva e Ultimate conversam sem gritar. Não resolve nada, mas ninguém lembrava que isso era possível."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "reserva", "valor": 5 } }, { "reputacao": { "faccao": "academia", "valor": 5 } }, { "flag": { "nome": "esperanca", "somar": 1 } }] },
+          "falha": { "texto": ["A conversa vira bate-boca e o bate-boca chama os seguranças. Todo mundo se dispersa culpando o grupo."], "efeitos": [{ "xp": 2 }] }
+        },
+        {
+          "texto": "Recolher os panfletos e entregar à coordenação",
+          "resultado": { "texto": ["A coordenação agradece. Na reserva, o grupo vira 'os de fora que trabalham para eles'."], "efeitos": [{ "xp": 2 }, { "reputacao": { "faccao": "academia", "valor": 8 } }, { "reputacao": { "faccao": "reserva", "valor": -10 } }] }
+        },
+        { "texto": "Não tomar lado", "resultado": { "texto": ["O grupo atravessa o pátio sem pegar panfleto nenhum. Os dois lados notam."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "o-subsolo",
+      "titulo": "O Projeto Kamukura",
+      "categoria": "investigacao",
+      "lugar": "laboratorio-kamukura",
+      "raro": true,
+      "unica": true,
+      "texto": [
+        "Uma sala de arquivos no subsolo, com a porta entreaberta e ninguém de guarda. Nas pastas, um projeto inteiro: fabricar um talento, todos os talentos, num aluno sem nenhum. Cirurgias, testes, um nome escrito e depois riscado.",
+        { "quando": { "nao": { "naBuild": "Hajime Hinata" } }, "texto": "O nome riscado é de um aluno do Curso de Reserva. Hajime Hinata. Ao lado, a anotação: 'voluntário'." },
+        "No fim do corredor, uma porta de aço com uma janelinha. Do outro lado, alguém de cabelo muito comprido está sentado, imóvel, olhando para a parede."
+      ],
+      "escolhas": [
+        {
+          "texto": "Copiar os arquivos para mostrar a quem possa fazer algo",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Os arquivos cabem num cartão de memória. Ninguém de fora vai acreditar, mas agora existe prova."],
+            "efeitos": [{ "xp": 15 }, { "flag": { "nome": "esperanca", "somar": 1 } }, { "lembrar": { "tipo": "segredo", "texto": "O grupo copiou os arquivos do Projeto Kamukura no subsolo da academia.", "chave": "arquivos-kamukura", "peso": 3, "unico": true } }]
+          },
+          "falha": {
+            "texto": ["Um alarme silencioso acende uma luz no teto. O grupo sai com uma pasta só, debaixo do braço, e passos atrás no corredor."],
+            "efeitos": [{ "xp": 8 }, { "dano": 10 }]
+          }
+        },
+        {
+          "texto": "Vender a existência do projeto a um jornalista",
+          "resultado": { "texto": ["O jornalista paga adiantado e nunca publica nada. Uma semana depois, o telefone dele não atende mais."], "efeitos": [{ "xp": 5 }, { "creditos": "dr*2" }, { "flag": { "nome": "esperanca", "somar": -1 } }] }
+        },
+        {
+          "texto": "Ir embora sem tocar em nada e sem olhar pela janelinha de novo",
+          "resultado": { "texto": ["Na saída, o grupo tem a impressão de que, atrás da porta de aço, a pessoa de cabelo comprido virou a cabeça. Ninguém volta para conferir."], "efeitos": [{ "xp": 6 }] }
+        }
+      ]
+    }
+  ]
+}

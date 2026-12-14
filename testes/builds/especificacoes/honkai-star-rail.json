@@ -1,0 +1,12 @@
+{
+  "arq": "honkai-star-rail",
+  "contractor": "Ivo",
+  "mundo": "Honkai: Star Rail",
+  "condicao": "Belobog",
+  "dr": 8,
+  "intensity": ["intensity/hardcore", "intensity/50-50"],
+  "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/engineering-talent", "defenses/environmental-defense", "outros-perks/body-tune-up"],
+  "comps": [["March 7th", "Honkai: Star Rail", 5], ["Dan Heng", "Honkai: Star Rail", 7], ["Lynx Landau", "Honkai: Star Rail", 4]],
+  "formato": "wcb"
+}

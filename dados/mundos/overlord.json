@@ -1,0 +1,238 @@
+{
+  "_sobre": "Overlord, condição New World (Canon Start): o Novo Mundo no ano em que a Grande Tumba de Nazarick aparece, do ataque a Carne até a vampira na floresta (volumes 1 a 3 das light novels), com a capital do Reino ao fundo. O mapa cobre só essa condição; as outras (Old World, New World sem Nazarick, Vampire Princess of the Lost Country e Mass for the Dead, do Overlord de Murayama) são lugares, eras ou histórias diferentes e usam o mapa genérico. A campanha é de gente de fora no meio dos acontecimentos: o conjurador mascarado de Carne e o aventureiro de armadura negra andam pelo mundo, mas não são alvos de encontro nem de luta. Gente da obra que não está no banco (Nigun, Lizzie Bareare, os goblins de Enri) fica sem nome.",
+  "id": "overlord",
+  "obra": "Overlord (Maruyama)",
+  "condicao": "Canon Start",
+  "moeda": { "formato": "{v} moedas de cobre", "porDolar": 20 },
+  "tema": { "destaque": "#d4b25a", "segunda": "#9cc7b0", "clima": "Um mundo de espadas e magias de tier, e algo muito mais antigo acaba de despertar entre as colinas." },
+  "lugares": [
+    {
+      "id": "vila-de-carne",
+      "nome": "Vila de Carne",
+      "descricao": "Uma vila de fronteira na borda da Grande Floresta de Tob: campos de trigo, casas de madeira, um poço e uma cerca que nunca precisou segurar nada de verdade.",
+      "tags": ["povoado", "ceu-aberto"],
+      "inicio": true,
+      "calmo": "Carne trabalha {periodo}: enxadas no campo, roupa no varal, um cachorro dormindo no meio da estrada."
+    },
+    {
+      "id": "e-rantel",
+      "nome": "Cidade-fortaleza de E-Rantel",
+      "descricao": "A cidade de três muralhas na fronteira entre o Reino, o Império e a Teocracia: mercado farto, guilda de aventureiros barulhenta e guardas por toda parte.",
+      "tags": ["cidade", "mercado", "lei", "taverna", "guilda", "seguro"],
+      "calmo": "E-Rantel ferve {periodo}: carroças na muralha, pregões no mercado, aventureiros discutindo placas de cobre e prata na porta da guilda."
+    },
+    {
+      "id": "estrada-do-reino",
+      "nome": "Estrada de E-Rantel",
+      "descricao": "A estrada de terra que liga E-Rantel às vilas da fronteira e, mais longe, à capital. Campo aberto, poucas estalagens e bandidos que sabem onde a patrulha não passa.",
+      "tags": ["estrada", "ceu-aberto", "ermo"],
+      "calmo": "A estrada está vazia {periodo}, a não ser por um carroceiro sonolento e o vento no capim."
+    },
+    {
+      "id": "floresta-de-tob",
+      "nome": "Grande Floresta de Tob",
+      "descricao": "Uma floresta antiga e funda, dividida entre senhores monstruosos que ninguém em Carne gosta de nomear. Ervas raras crescem na borda; mais para dentro, só ogros e coisa pior.",
+      "tags": ["floresta", "ermo", "sobrenatural"],
+      "calmo": "A borda de Tob está quieta {periodo}. Pássaros cantam, e param de cantar quando o grupo passa."
+    },
+    {
+      "id": "cemiterio-de-e-rantel",
+      "nome": "Cemitério de E-Rantel",
+      "descricao": "O cemitério enorme dentro das muralhas de E-Rantel, cercado por um muro próprio, porque às vezes os mortos daqui não ficam deitados.",
+      "tags": ["ruinas", "sobrenatural"],
+      "calmo": "O cemitério está em paz {periodo}. Um coveiro varre folhas entre as lápides e cumprimenta o grupo com a cabeça."
+    },
+    {
+      "id": "planicies-de-katze",
+      "nome": "Planícies de Katze",
+      "descricao": "Uma planície coberta por uma névoa que nunca se desfaz de todo, onde os mortos-vivos brotam do chão. O Reino e o Império fazem guerra aqui todo outono.",
+      "tags": ["ermo", "ruinas", "sobrenatural"],
+      "calmo": "A névoa de Katze está rala {periodo}. Ao longe, um esqueleto anda em círculos sem rumo, e não liga para o grupo."
+    },
+    {
+      "id": "capital-real",
+      "nome": "Capital Real de Re-Estize",
+      "descricao": "A capital velha e apertada do Reino: palácio de nobres que brigam entre si, ruas de pedra, tavernas de aventureiros e becos onde os Oito Dedos mandam mais que o rei.",
+      "tags": ["cidade", "mercado", "lei", "taverna", "guilda"],
+      "calmo": "A capital segue {periodo} no seu ritmo cansado: sinos, carroças, um arauto lendo uma proclamação que ninguém para para ouvir."
+    },
+    {
+      "id": "tumba-de-nazarick",
+      "nome": "Colinas da Grande Tumba",
+      "descricao": "Uma colina que não estava no mapa do ano passado, coberta de grama nova demais. Por baixo dela, pedra branca, um mausoléu e uma escada descendo para onde ninguém deveria ir.",
+      "tags": ["subterraneo", "ruinas", "sobrenatural"],
+      "escondido": true,
+      "calmo": "Nas colinas, {periodo}, o silêncio é perfeito demais. Nenhum inseto, nenhum pássaro. Só a sensação de estar sendo observado."
+    }
+  ],
+  "personagens": {
+    "criaturas": ["Vampire Brides"],
+    "foraDosEncontros": ["Momonga", "Shalltear Bloodfallen", "Vampire Brides", "Clementine", "Khajiit Dale Badantel", "Nemu Emmot", "Tuareninya Veyron"],
+    "elencoDaEpoca": [
+      {
+        "condicao": "Canon Start",
+        "nomes": [
+          "Enri Emmot",
+          "Nfirea Bareare",
+          "Gazef Stronoff",
+          "Brain Unglaus",
+          "Ninya",
+          "Peter Mauk",
+          "Dyne Woodwonder",
+          "Lukrut Volve",
+          "Narberal Gamma",
+          "Lupusregina Beta",
+          "Yuri Alpha",
+          "Sebas Tian",
+          "Solution Epsilon",
+          "Lakyus Alvein Dale Aindra",
+          "Evileye/Keno Fasris Invern",
+          "Gagaran",
+          "Tia and Tina",
+          "Climb",
+          "Renner Theiere Chardelon Ryle Vaiself"
+        ]
+      }
+    ],
+    "grupos": {
+      "carne": ["Enri Emmot", "Nemu Emmot", "Nfirea Bareare"],
+      "espadas-das-trevas": ["Ninya", "Peter Mauk", "Dyne Woodwonder", "Lukrut Volve"],
+      "rosas-azuis": ["Lakyus Alvein Dale Aindra", "Evileye/Keno Fasris Invern", "Gagaran", "Tia and Tina"],
+      "aventureiros": ["Ninya", "Peter Mauk", "Dyne Woodwonder", "Lukrut Volve", "Lakyus Alvein Dale Aindra", "Evileye/Keno Fasris Invern", "Gagaran", "Tia and Tina"],
+      "reino": ["Gazef Stronoff", "Climb", "Renner Theiere Chardelon Ryle Vaiself"],
+      "nazarick": ["Narberal Gamma", "Lupusregina Beta", "Yuri Alpha", "Sebas Tian", "Solution Epsilon", "Shalltear Bloodfallen"],
+      "zurrernorn": ["Clementine", "Khajiit Dale Badantel"]
+    },
+    "rotinas": {
+      "Enri Emmot": { "manha": "vila-de-carne", "tarde": "vila-de-carne", "noite": "vila-de-carne" },
+      "Nemu Emmot": { "manha": "vila-de-carne", "tarde": "vila-de-carne", "noite": "vila-de-carne" },
+      "Nfirea Bareare": { "manha": "e-rantel", "tarde": "e-rantel" },
+      "Narberal Gamma": { "tarde": "e-rantel" },
+      "Lupusregina Beta": { "manha": "vila-de-carne" },
+      "Gazef Stronoff": { "manha": "capital-real", "tarde": "capital-real" },
+      "Climb": { "manha": "capital-real", "tarde": "capital-real", "noite": "capital-real" },
+      "Renner Theiere Chardelon Ryle Vaiself": { "manha": "capital-real", "tarde": "capital-real", "noite": "capital-real" },
+      "Tuareninya Veyron": { "manha": "capital-real", "tarde": "capital-real", "noite": "capital-real" },
+      "Sebas Tian": { "manha": "capital-real", "tarde": "capital-real" },
+      "Solution Epsilon": { "tarde": "capital-real", "noite": "capital-real" },
+      "Yuri Alpha": { "noite": "tumba-de-nazarick" }
+    }
+  },
+  "inimigos": {
+    "fera": { "nome": "Lobo da floresta", "figurante": false },
+    "fera-grande": { "nome": "Ogro de Tob", "figurante": false },
+    "monstro": { "nome": "Troll da floresta", "figurante": false },
+    "gigante": { "nome": "Gigante das colinas", "figurante": false },
+    "espectro": { "nome": "Esqueleto de Katze", "figurante": false },
+    "cultista": { "nome": "Discípulo do Zurrernorn" },
+    "feiticeiro": { "nome": "Necromante do Zurrernorn" },
+    "bandido": { "nome": "Mercenário da estrada" },
+    "capanga": { "nome": "Capanga dos Oito Dedos" },
+    "assassino": { "nome": "Assassino dos Oito Dedos" },
+    "veterano": { "nome": "Cavaleiro disfarçado" },
+    "soldado": { "nome": "Soldado do Reino" },
+    "guarda": { "nome": "Guarda de E-Rantel" }
+  },
+  "faccoes": {
+    "guilda": { "nome": "Guilda de Aventureiros", "grupo": "aventureiros", "rivais": ["zurrernorn"] },
+    "reino": { "nome": "Reino de Re-Estize", "grupo": "reino", "rivais": ["zurrernorn"] },
+    "zurrernorn": { "nome": "Zurrernorn", "grupo": "zurrernorn", "rivais": ["guilda", "reino"] }
+  },
+  "eventos": [
+    {
+      "id": "dia-de-contratos",
+      "nome": "Dia de contratos na guilda",
+      "descricao": "Toda segunda, a guilda de E-Rantel prega no quadro os pedidos da semana, e os aventureiros chegam cedo para pegar os melhores.",
+      "dias": { "semana": 1 },
+      "lugar": "e-rantel"
+    },
+    {
+      "id": "nevoa-de-katze",
+      "nome": "A névoa grossa de Katze",
+      "descricao": "De tempos em tempos a névoa das Planícies de Katze engrossa por dois dias, e os mortos-vivos sobem do chão aos montes.",
+      "dias": { "cada": 10, "deslocamento": 4, "duracao": 2 },
+      "lugar": "planicies-de-katze"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "novo-mundo",
+      "titulo": "Sombras sobre E-Rantel",
+      "capitulos": [
+        {
+          "titulo": "Fogo em Carne",
+          "objetivo": "O grupo chegou a uma vila de fronteira na borda de uma floresta enorme. Há fumaça subindo dos telhados de Carne.",
+          "lugar": "vila-de-carne",
+          "situacoes": ["obras/overlord/fogo-em-carne"],
+          "concluido": { "flag": { "nome": "novo-mundo", "min": 1 } }
+        },
+        {
+          "titulo": "Os anjos da Escritura",
+          "objetivo": "O capitão-guerreiro do Reino chegou a Carne atrás dos cavaleiros, e alguém está cercando a vila ao anoitecer. Fique em Carne até a noite.",
+          "lugar": "vila-de-carne",
+          "periodo": ["tarde", "noite"],
+          "situacoes": ["obras/overlord/os-anjos-da-escritura"],
+          "concluido": { "flag": { "nome": "novo-mundo", "min": 2 } }
+        },
+        {
+          "titulo": "Aventureiros de E-Rantel",
+          "objetivo": "Um jovem herborista de E-Rantel procura escolta para ir a Carne. Procure-o na cidade, de dia.",
+          "lugar": "e-rantel",
+          "periodo": ["manha", "tarde"],
+          "situacoes": ["obras/overlord/aventureiros-de-e-rantel"],
+          "concluido": { "flag": { "nome": "novo-mundo", "min": 3 } }
+        },
+        {
+          "titulo": "A noite do cemitério",
+          "objetivo": "Nfirea sumiu, e os mortos do cemitério de E-Rantel estão se levantando. Vá ao cemitério à noite.",
+          "lugar": "cemiterio-de-e-rantel",
+          "periodo": "noite",
+          "quando": { "flag": { "nome": "heroismo", "min": 1 } },
+          "situacoes": ["obras/overlord/a-noite-do-cemiterio"],
+          "concluido": { "flag": { "nome": "novo-mundo", "min": 4 } }
+        },
+        {
+          "titulo": "O preço de Nfirea",
+          "objetivo": "A mulher de capa que pagou pela informação sobre Nfirea quer encontrar o grupo na estrada. Vá à estrada de E-Rantel.",
+          "lugar": "estrada-do-reino",
+          "quando": { "flag": { "nome": "heroismo", "max": 0 } },
+          "situacoes": ["obras/overlord/o-preco-de-nfirea"],
+          "concluido": { "flag": { "nome": "novo-mundo", "min": 4 } }
+        },
+        {
+          "titulo": "A verdadeira vampira",
+          "objetivo": "Um bando de mercenários foi massacrado na borda de Tob, e quem viu fala de uma menina pálida de vestido. A guilda quer saber o que é. Vá à floresta.",
+          "lugar": "floresta-de-tob",
+          "situacoes": ["obras/overlord/a-verdadeira-vampira"],
+          "concluido": { "flag": { "nome": "novo-mundo", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "herois-de-e-rantel",
+          "titulo": "Heróis de E-Rantel",
+          "quando": {
+            "todas": [
+              { "flag": { "nome": "heroismo", "min": 3 } },
+              { "reputacao": { "faccao": "guilda", "min": 10 } }
+            ]
+          },
+          "texto": "A guilda de E-Rantel prega duas placas novas na parede dos que mais fizeram pela cidade: a do aventureiro de armadura negra e a de {contractor}. Carne reconstrói a cerca com o nome do grupo gravado num dos mourões, e em toda taverna da fronteira há alguém disposto a pagar a bebida. Ninguém sabe ainda o que dorme nas colinas perto da vila. Por enquanto, a fronteira tem heróis."
+        },
+        {
+          "id": "mercenarios",
+          "titulo": "Mercenários da fronteira",
+          "quando": { "flag": { "nome": "heroismo", "max": -2 } },
+          "texto": "O grupo sai da história com o bolso cheio e o nome sujo. A guilda de E-Rantel aceita os contratos de {contractor}, mas ninguém senta à mesma mesa. Na fronteira, dizem que gente assim acaba trabalhando para quem paga mais, e que, neste mundo, quem paga mais costuma morar debaixo da terra."
+        },
+        {
+          "id": "amigos-de-carne",
+          "titulo": "Amigos de Carne",
+          "quando": { "flag": "carne-salva" },
+          "texto": "E-Rantel esquece depressa o nome do grupo; Carne, não. Enri guarda um lugar à mesa para {contractor}, as crianças correm até a estrada quando o grupo aparece, e a vila que quase queimou cresce, cerca nova, campos novos. É pouco para virar lenda. É muito para quem estava lá naquela manhã."
+        }
+      ],
+      "fim": "A vampira some da floresta, a guilda volta à rotina e E-Rantel dorme de novo atrás das três muralhas. O Novo Mundo segue seu caminho, e algo nas colinas perto de Carne continua acordado, olhando."
+    }
+  ]
+}

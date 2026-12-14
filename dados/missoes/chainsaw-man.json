@@ -1,0 +1,41 @@
+{
+  "_sobre": "Missões da Company em Chainsaw Man (condição Earth): só são oferecidas em Tóquio.",
+  "missoes": [
+    {
+      "id": "cartazes-de-recompensa",
+      "titulo": "Cartazes de recompensa",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Chainsaw Man", "condicaoDoMundo": "Earth" },
+      "descricao": ["Os postes de Tóquio estão cheios de cartazes de demônio procurado, e a Company quer ver os números caírem esta semana. Vença três lutas. A recompensa do cartaz é de vocês; a da Company vem por fora."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 6
+    },
+    {
+      "id": "fita-amarela",
+      "titulo": "Além da fita amarela",
+      "escopo": "quick",
+      "categoria": "Retrievals",
+      "quando": { "obra": "Chainsaw Man", "condicaoDoMundo": "Earth", "flag": { "nome": "divisao-4", "min": 1 } },
+      "descricao": ["Um cliente da Company quer um relatório do que sobrou na zona interditada de Tóquio: rastros, ninhos, o que os caçadores do governo deixaram para trás. Explore e passe num teste de exploração lá dentro."],
+      "objetivos": [
+        { "tipo": "explorar", "quantidade": 3, "descricao": "Explorar" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "exploracao" }, "descricao": "Passar num teste de exploração" }
+      ],
+      "recompensa": "10 + dr*5",
+      "prazoDias": 7
+    },
+    {
+      "id": "o-coracao-de-motosserra",
+      "titulo": "O coração de motosserra",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Chainsaw Man", "condicaoDoMundo": "Earth", "campanhaEmAberto": true },
+      "descricao": ["Metade do submundo de Tóquio quer o coração de motosserra, e a Company quer saber quem fica com ele no fim. Acompanhe a Divisão 4 de perto: feche dois capítulos da história."],
+      "objetivos": [{ "tipo": "capitulo", "quantidade": 2, "descricao": "Fechar capítulos da história" }],
+      "recompensa": "30 + dr*20",
+      "prazoDias": 20
+    }
+  ]
+}

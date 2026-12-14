@@ -1,0 +1,3 @@
+{ "arq": "the-witcher", "contractor": "Vesna", "mundo": "The Witcher", "condicao": "Games continuity", "dr": 7, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/soul-talent", "talents/exploration-talent", "talents/communication-talent", "defenses/mind-defense"],
+  "comps": [["Triss Merigold", "The Witcher", 5], ["Keira Metz", "The Witcher", 5], ["Lambert", "The Witcher", 4], ["Yennefer of Vengerberg", "The Witcher", 6]], "formato": "wcb" }

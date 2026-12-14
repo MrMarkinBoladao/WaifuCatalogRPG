@@ -1,0 +1,725 @@
+{
+  "_sobre": "Genshin Impact (condição Mondstadt): a campanha 'O dragão da tempestade' (flags tempestade, liberdade e fatui; ver dados/mundos/genshin-impact.json) e a vida em Mondstadt e arredores. A flag liberdade soma as escolhas que tratam o dragão e o bardo como gente a ajudar; fatui soma os negócios com os Fatui. Fatui escolhe a rota do quarto capítulo; as duas, com a reputação nos Cavaleiros de Favonius, escolhem o final. Quem pode estar na build (Amber, Jean, Venti) só aparece pelo nome nos capítulos em parágrafos condicionais ou como alvo do capítulo.",
+  "comum": { "quando": { "obra": "Genshin Impact", "condicaoDoMundo": "Mondstadt" } },
+  "situacoes": [
+    {
+      "id": "vento-em-starfell",
+      "titulo": "Vento sobre o lago",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "lago-starfell",
+      "texto": [
+        "O céu sobre o Lago Starfell escurece de repente, e um dragão azul enorme passa baixo, rasgando as nuvens e arrancando árvores com o vento das asas. Depois some na direção das montanhas, deixando um rastro de cristais caídos na grama.",
+        { "quando": { "nao": { "naBuild": "Amber" } }, "texto": "Pouco depois, uma batedora dos Cavaleiros de Favonius chega correndo, de arco na mão e fita vermelha no cabelo. Ela se apresenta como Amber e pergunta, desconfiada, o que forasteiros fazem tão perto do lago." },
+        { "quando": { "naBuild": "Amber" }, "texto": "Pouco depois, uma patrulha dos Cavaleiros de Favonius chega a cavalo e pergunta, desconfiada, o que forasteiros fazem tão perto do lago." },
+        "Na beira da mata, um acampamento de hilichurls aproveita a confusão para avançar sobre a estrada."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar os Cavaleiros a limpar o acampamento de hilichurls",
+          "teste": { "tipo": "combate", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["O acampamento cai antes do meio-dia. Os Cavaleiros anotam o nome do grupo e levam todo mundo para a cidade, onde a primeira bebida é por conta do quartel."],
+            "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 10 } }, { "flag": { "nome": "tempestade", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["Os hilichurls são mais do que pareciam. O grupo segura a estrada com custo, até chegarem reforços da cidade. Os Cavaleiros agradecem e mandam todo mundo para a enfermaria."],
+            "efeitos": [{ "xp": 4 }, { "dano": 20 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }, { "flag": { "nome": "tempestade", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Seguir o rastro dos cristais que o dragão deixou",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Os cristais levam até uma pedra no alto do morro, onde está o maior deles: uma lágrima azul, quente ao toque, cheia de tristeza. O dragão não estava atacando. Estava chorando. O grupo leva a lágrima aos Cavaleiros, que não sabem o que fazer com ela."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo achou a lágrima do dragão no alto do morro do Lago Starfell.", "chave": "lagrima-do-dragao", "peso": 2, "eco": "Em {lugar}, os pescadores dizem que, desde a lágrima, o lago brilha azul nas noites de vento." } }, { "flag": { "nome": "tempestade", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["O rastro some num barranco cheio de slimes. Quando o grupo sai de lá, pegajoso, só sobraram cristais pequenos, que se desfazem na mão. Mas eles são quentes, e tristes, e isso ninguém esquece."],
+            "efeitos": [{ "xp": 4 }, { "dano": 10 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }, { "flag": { "nome": "tempestade", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Vender aos Fatui o que o grupo viu do dragão",
+          "resultado": {
+            "texto": ["Um homem de máscara e casaco de pele espera na estrada, como se soubesse que alguém ia passar. Paga em Mora pela descrição do dragão e do rastro, e deixa um cartão com o emblema dos Fatui, para o caso de o grupo ver mais alguma coisa."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "fatui", "somar": 1 } }, { "reputacao": { "faccao": "fatui", "valor": 10 } }, { "flag": { "nome": "tempestade", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Planar com o vento até onde o dragão pousou",
+          "quando": { "tem": "talents/exploration-talent" },
+          "dica": "Exploration Talent: o vento de Mondstadt leva quem sabe usar.",
+          "resultado": {
+            "texto": ["Do alto do morro, uma corrente de ar sobe e leva {contractor} até a clareira onde o dragão tocou o chão por um instante. Lá, a lágrima azul, e marcas de garra que parecem de dor, não de raiva."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo planou até a clareira onde o dragão pousou e achou a lágrima dele.", "chave": "lagrima-do-dragao", "peso": 2, "eco": "Em {lugar}, as marcas de garra do dragão viraram ponto de visita dos aventureiros." } }, { "flag": { "nome": "tempestade", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "templos-dos-ventos",
+      "titulo": "Os templos dos ventos",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "templos-antigos",
+      "texto": [
+        "No templo antigo, colunas quebradas cercam um cristal de vento escuro, que pulsa como um coração doente. É dele que o dragão tira a força da tempestade. Em volta, magos do Abismo com escudos de elemento e risada de gente que sabe demais.",
+        { "quando": { "nao": { "naBuild": "Jean Gunnhildr" } }, "texto": "Quem pediu ajuda foi Jean, a Grande Mestra em exercício dos Cavaleiros. Ela mesma não pode sair da cidade: Mondstadt precisa de alguém no quartel enquanto o dragão voa." },
+        { "quando": { "lembra": "lagrima-do-dragao" }, "texto": "O cristal tem a mesma cor da lágrima do lago, mas apodrecida." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Quebrar os escudos dos magos e purificar o cristal",
+          "resultado": {
+            "texto": ["Os magos do Abismo levantam os escudos e riem."],
+            "efeitos": [
+              { "flag": { "nome": "tempestade", "valor": 2 } },
+              { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "feiticeiro", "quantidade": 2 }, { "inimigo": "elemental", "quantidade": 1 }],
+                  "vitoria": { "texto": ["Os escudos se partem, os magos somem por portais escuros, e o cristal clareia até ficar transparente. Lá longe, nas montanhas, a tempestade perde um pouco da força."], "efeitos": [{ "xp": 12 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 10 } }, { "reputacao": { "faccao": "ordem-do-abismo", "valor": -15 } }] },
+                  "derrota": { "texto": ["O grupo recua para fora do templo, ferido. Mas o cristal rachou na luta e, mesmo escuro, já não pulsa como antes. Os Cavaleiros terminam o serviço no dia seguinte."], "efeitos": [{ "reputacao": { "faccao": "ordem-do-abismo", "valor": -5 } }] },
+                  "fuga": { "texto": ["O grupo sai do templo correndo. Os magos não seguem: o cristal é a prioridade deles. Os Cavaleiros cercam o templo à noite e terminam o serviço."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Estudar o cristal antes de destruir",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O cristal não é do dragão: é veneno do Abismo, posto ali para alimentar a fúria dele. {membro} desfaz a ligação, e o cristal estoura em vento limpo. Os magos do Abismo fogem sem lutar, com o plano estragado."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }, { "reputacao": { "faccao": "ordem-do-abismo", "valor": -15 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo descobriu nos templos que a fúria do dragão é veneno do Abismo.", "chave": "veneno-do-abismo", "peso": 2, "eco": "Em {lugar}, os Cavaleiros contam que o dragão não é vilão, e que foram forasteiros que descobriram isso." } }, { "flag": { "nome": "tempestade", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["O cristal reage à tentativa com uma explosão de vento que joga todo mundo contra as colunas. Ele racha. Dá para destruir agora, e o grupo destrói, mas sai com a certeza de que tinha algo errado nele, sem saber o quê."],
+            "efeitos": [{ "xp": 8 }, { "dano": 20 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }, { "flag": { "nome": "tempestade", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Entregar um pedaço do cristal aos Fatui, que pagam bem",
+          "resultado": {
+            "texto": ["O grupo deixa os magos destruírem o resto e sai com um pedaço do cristal na mochila. Na estrada, o homem de máscara já está esperando, e paga o dobro do que pagou da outra vez. Diz que a dama dele vai gostar de conhecer o grupo."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "fatui", "somar": 1 } }, { "reputacao": { "faccao": "fatui", "valor": 10 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": -5 } }, { "flag": { "nome": "tempestade", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lira-da-catedral",
+      "titulo": "A lira da catedral",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "catedral",
+      "periodo": "noite",
+      "alvo": { "nome": "Barbatos/Venti", "obra": "Genshin Impact" },
+      "texto": [
+        "{alvo} é um bardo de chapéu verde que toca na praça, bebe mais do que devia e fala do dragão como quem fala de um amigo doente. Ele precisa da Lira Sagrada que a Igreja guarda na catedral: diz que, com ela, consegue acalmar o dragão.",
+        "A Igreja não empresta a lira para ninguém, muito menos para um bardo bêbado. {alvo} propõe entrar à noite, pela janela do coro.",
+        { "quando": { "lembra": "veneno-do-abismo" }, "texto": "Quando o grupo conta do veneno do Abismo nos templos, {alvo} fica sério pela primeira vez, e agradece." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar {alvo} a entrar pela janela do coro",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Corredor, sacristia, um baú de madeira. A lira está lá, e o grupo sai com ela antes da troca de guarda. Na praça, {alvo} dedilha uma nota só, e o vento da cidade inteira muda de direção."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 20 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo ajudou {alvo} a tirar a Lira Sagrada da catedral.", "pessoa": "alvo", "chave": "lira-da-catedral", "peso": 2, "eco": "Em {lugar}, a irmandade da catedral ainda procura quem entrou pela janela do coro." } }, { "flag": { "nome": "tempestade", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["Uma irmã da Igreja pega o grupo na sacristia. {alvo} sai pela janela com a lira, e o grupo fica para explicar o que não tem explicação. Os Cavaleiros soltam todo mundo de manhã, com uma advertência."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": -5 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo foi pego na catedral para {alvo} fugir com a lira.", "pessoa": "alvo", "chave": "lira-da-catedral", "peso": 2, "eco": "Em {lugar}, uma irmã da catedral ainda olha torto para o grupo, e um bardo ainda paga bebida para ele." } }, { "flag": { "nome": "tempestade", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Pedir a lira à Igreja, contando a verdade",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O grupo pede uma audiência e conta tudo: o dragão, a lágrima, o bardo. A Igreja não acredita no bardo, mas acredita no grupo, e empresta a lira por três dias, com uma irmã armada de escolta."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 10 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 10 } }, { "flag": { "nome": "tempestade", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["A Igreja diz não, e a lira, no dia seguinte, some do baú. Não foi o grupo, e não foi o bardo. Alguém de máscara chegou antes, e {alvo} precisa da ajuda do grupo para tomá-la de volta de um acampamento dos Fatui, no meio da noite."],
+            "efeitos": [{ "xp": 8 }, { "dano": 15 }, { "afinidade": 10 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "fatui", "valor": -10 } }, { "flag": { "nome": "tempestade", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Avisar os Fatui de onde a lira vai estar esta noite",
+          "resultado": {
+            "texto": ["Um bilhete no cartão do homem de máscara. Naquela noite, quando {alvo} abre o baú, a lira já não está lá. Ele olha para o grupo por um longo tempo, sem acusar, e vai embora tocando uma música triste numa flauta de madeira."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": -30 }, { "flag": { "nome": "fatui", "somar": 1 } }, { "reputacao": { "faccao": "fatui", "valor": 15 } }, { "lembrar": { "tipo": "traicao", "texto": "O grupo entregou aos Fatui a lira que {alvo} precisava.", "pessoa": "alvo", "chave": "lira-vendida", "peso": 3 } }, { "flag": { "nome": "tempestade", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Entregar o bardo aos Cavaleiros antes que ele entre na catedral",
+          "resultado": {
+            "texto": ["Os Cavaleiros prendem {alvo} na porta da catedral. Ele vai sem resistir, sorrindo. De manhã, a cela está vazia e a janela, aberta, com uma pena verde no parapeito. A lira continua no baú, por enquanto."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": -15 }, { "flag": { "nome": "liberdade", "somar": -1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 10 } }, { "flag": { "nome": "tempestade", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancao-em-windrise",
+      "titulo": "Canção em Windrise",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "bosque-dos-sussurros",
+      "texto": [
+        "Debaixo da árvore enorme de Windrise, o bardo afina a lira e toca uma música que ninguém conhece e todo mundo parece lembrar. O vento para de soprar para ouvir. Depois, lá do alto, o dragão desce.",
+        "Ele pousa na estrada, enorme e magro, de olho turvo. A música alcança o dragão: dá para ver a fúria indo embora devagar. E então, entre as árvores, a risada dos magos do Abismo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Proteger o bardo enquanto ele toca",
+          "resultado": {
+            "texto": ["Os magos do Abismo saem das árvores, de escudo erguido. A música não pode parar."],
+            "efeitos": [
+              { "flag": { "nome": "liberdade", "somar": 1 } },
+              { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 10 } },
+              { "flag": { "nome": "tempestade", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "feiticeiro", "quantidade": 2 }],
+                  "vitoria": { "texto": ["O último mago some por um portal. A música termina inteira. O dragão olha para o bardo como quem acorda de um pesadelo e voa para as ruínas da velha Mondstadt, ainda ferido, mas sem a fúria."], "efeitos": [{ "xp": 14 }, { "reputacao": { "faccao": "ordem-do-abismo", "valor": -15 } }] },
+                  "derrota": { "texto": ["Um mago acerta a lira, e a música quebra na última nota. O dragão ruge e foge para as ruínas, meio calmo, meio não. O grupo se arrasta para a cidade, mas o furacão das ruínas, agora, está mais fraco."] },
+                  "fuga": { "texto": ["O grupo puxa o bardo para trás da árvore. A música para na metade, e o dragão vai embora para as ruínas, confuso. Foi o bastante para o furacão enfraquecer."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Falar com o dragão enquanto a música toca",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["{contractor} chega perto o bastante para sentir o hálito quente e fala com o dragão, baixo, junto com a música. O dragão abaixa a cabeça até o chão e fica assim até a última nota. Os magos do Abismo, vendo aquilo, desistem antes de tentar."],
+            "efeitos": [{ "xp": 14 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 10 } }, { "lembrar": { "tipo": "conversa", "texto": "Em Windrise, {contractor} falou com o dragão da tempestade enquanto o bardo tocava.", "chave": "windrise", "peso": 3, "eco": "Em {lugar}, quem passa debaixo da árvore de Windrise jura ouvir uma música que não toca mais." } }, { "flag": { "nome": "tempestade", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O dragão não está pronto para ouvir ninguém. Uma batida de asa joga o grupo longe, e ele foge para as ruínas. Mas a música chegou até o fim, e o furacão em volta das ruínas está mais fraco."],
+            "efeitos": [{ "xp": 8 }, { "dano": 20 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }, { "flag": { "nome": "tempestade", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Ficar de pé no meio da ventania e segurar a estrada",
+          "quando": { "tem": "defenses/environmental-defense" },
+          "dica": "Environmental Defense: o vento do dragão é só vento para {contractor}.",
+          "resultado": {
+            "texto": ["O dragão bate as asas e a estrada inteira voa, menos {contractor}. Os magos do Abismo, que contavam com a ventania para chegar perto, ficam sem cobertura e fogem. A música termina inteira."],
+            "efeitos": [{ "xp": 14 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 10 } }, { "reputacao": { "faccao": "ordem-do-abismo", "valor": -10 } }, { "flag": { "nome": "tempestade", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "proposta-da-signora",
+      "titulo": "A proposta da Signora",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "cidade-de-mondstadt",
+      "alvo": { "nome": "La Signora", "obra": "Genshin Impact" },
+      "texto": [
+        "Uma sala reservada no hotel mais caro da cidade, com chá de Snezhnaya e janelas fechadas. {alvo}, uma das Onze Mensageiras dos Fatui, recebe o grupo com um sorriso de quem já sabe o preço de cada um.",
+        "A proposta é simples: os Fatui vão tirar o coração do deus do vento quando o dragão cair, e precisam de gente que conheça o caminho até as ruínas. Mondstadt não precisa saber."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar a proposta",
+          "resultado": {
+            "texto": ["{alvo} serve mais chá e entrega um mapa das ruínas com os pontos marcados. O grupo sai do hotel com uma bolsa pesada e um nome novo na lista de quem trabalha para Snezhnaya."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 10 }, { "flag": { "nome": "fatui", "somar": 1 } }, { "reputacao": { "faccao": "fatui", "valor": 15 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": -10 } }, { "flag": { "nome": "tempestade", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Recusar e contar tudo aos Cavaleiros",
+          "resultado": {
+            "texto": ["{alvo} não se ofende; anota. Na mesma noite, os Cavaleiros dobram a guarda nas ruínas e o grupo passa a andar com escolta. Na rua, os homens de máscara já não cumprimentam ninguém."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": -10 }, { "flag": { "nome": "fatui", "somar": -1 } }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 15 } }, { "reputacao": { "faccao": "fatui", "valor": -15 } }, { "flag": { "nome": "tempestade", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Fingir aceitar e espionar os planos dos Fatui",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O grupo aceita a bolsa e o mapa, e entrega os dois aos Cavaleiros na mesma noite. Quando os Fatui chegarem às ruínas, vão encontrar a guarda esperando."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 15 } }, { "reputacao": { "faccao": "fatui", "valor": -10 } }, { "flag": { "nome": "tempestade", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} percebe o jogo antes de o grupo chegar à porta. Não grita, não ameaça: só pede de volta a bolsa, com um sorriso frio. Na saída, dois agentes de máscara acompanham o grupo até a ponte, e um deles deixa um corte de gelo de lembrança."],
+            "efeitos": [{ "xp": 6 }, { "dano": 20 }, { "flag": { "nome": "fatui", "somar": -1 } }, { "reputacao": { "faccao": "fatui", "valor": -15 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }, { "flag": { "nome": "tempestade", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "covil-da-tempestade",
+      "titulo": "O covil da tempestade",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "covil-da-tempestade",
+      "alvo": { "nome": "Dvalin/Stormterror", "obra": "Genshin Impact" },
+      "texto": [
+        "No alto da torre da velha Mondstadt, o furacão para. No meio das ruínas, {alvo} está deitado, enorme, com cristais do Abismo cravados nas escamas como espinhos.",
+        { "quando": { "flag": { "nome": "fatui", "min": 1 } }, "texto": "Na escada atrás do grupo, os passos dos agentes dos Fatui. Eles esperam a hora de o dragão cair." },
+        { "quando": { "lembra": "windrise" }, "texto": "O dragão reconhece {contractor}, de Windrise. Não ataca de primeira." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar {alvo} para arrancar os cristais do Abismo",
+          "resultado": {
+            "texto": ["{alvo} ergue o corpo, e a ventania volta de uma vez."],
+            "efeitos": [
+              { "flag": { "nome": "liberdade", "somar": 1 } },
+              { "flag": { "nome": "tempestade", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": [{ "alvo": true, "acoes": ["sopro-de-dragao"] }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["O último cristal sai da escama com um estalo, e {alvo} cai de lado, respirando fundo pela primeira vez em anos. Quando se levanta, é só um dragão cansado, de olho claro. Ele baixa a cabeça para o grupo e voa para longe, sobre Mondstadt, devagar."], "efeitos": [{ "xp": 20 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 15 } }, { "reputacao": { "faccao": "ordem-do-abismo", "valor": -15 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo arrancou os cristais do Abismo das escamas do dragão da tempestade.", "chave": "dragao-livre", "peso": 3, "eco": "Em {lugar}, contam que os forasteiros tiraram o veneno do dragão com as próprias mãos." } }] },
+                  "captura": { "texto": ["O vínculo fecha sobre {alvo} no meio da ventania, e os cristais do Abismo, sem ter mais de quem se alimentar, caem das escamas como folhas secas. O dragão olha para {contractor}, abaixa o pescoço e deixa a cabeça no chão, perto o bastante para ser tocada."], "efeitos": [{ "xp": 20 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 10 } }] },
+                  "derrota": { "texto": ["A ventania joga o grupo contra as ruínas. Mas os golpes arrancaram metade dos cristais, e o dragão, com a fúria pela metade, voa para longe sem terminar o serviço. Os Cavaleiros recolhem o grupo de manhã, e o céu de Mondstadt está, pela primeira vez, mais claro."], "efeitos": [{ "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 10 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Chamar {alvo} pelo que ele já foi, e tirar os cristais um por um",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O grupo chega devagar, falando, e o dragão deixa. Cristal por cristal, as escamas voltam ao azul. No fim, {alvo} se ergue sobre a torre, abre as asas sobre Mondstadt e sopra uma ventania limpa que leva o cheiro de tempestade embora."],
+            "efeitos": [{ "xp": 20 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 15 } }, { "reputacao": { "faccao": "ordem-do-abismo", "valor": -15 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou os cristais do Abismo do dragão da tempestade sem lutar.", "chave": "dragao-livre", "peso": 3, "eco": "Em {lugar}, contam que os forasteiros acalmaram o dragão com a voz." } }, { "flag": { "nome": "tempestade", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["No terceiro cristal, a dor faz o dragão se debater. O grupo sai voando contra as ruínas, mas três cristais é o bastante: {alvo} se ergue, ainda ferido, e vai embora sobre as montanhas, sem a fúria que trouxe."],
+            "efeitos": [{ "xp": 14 }, { "dano": 25 }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 15 } }, { "flag": { "nome": "tempestade", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Deixar os Fatui chegarem até o dragão caído",
+          "resultado": {
+            "texto": ["O grupo sai do caminho. Os agentes de máscara passam pela escada, e o que eles fazem no alto da torre o grupo só ouve: um rugido, e depois silêncio. Na cidade, no dia seguinte, um bardo não aparece na praça para tocar."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "fatui", "somar": 2 } }, { "flag": { "nome": "liberdade", "somar": -2 } }, { "reputacao": { "faccao": "fatui", "valor": 20 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": -20 } }, { "lembrar": { "tipo": "traicao", "texto": "O grupo deixou os Fatui chegarem ao dragão caído no covil da tempestade.", "chave": "covil-vendido", "peso": 3 } }, { "flag": { "nome": "tempestade", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pedido-de-cavaleiro",
+      "titulo": "Um pedido de cavaleiro",
+      "categoria": "encontro",
+      "lugar": ["lago-starfell", "bosque-dos-sussurros", "cidade-de-mondstadt"],
+      "periodo": ["manha", "tarde"],
+      "intervalo": 4,
+      "alvo": { "banco": { "grupo": "cavaleiros", "tierMax": "dr" } },
+      "texto": [
+        "{alvo} está com um mapa aberto em cima de uma pedra, contando nos dedos. Um mercador sumiu na estrada entre o lago e a cidade, com carroça e tudo, e os Cavaleiros estão sem gente para procurar: todo mundo está vigiando o céu por causa do dragão.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": 1 } }, "texto": "Quando vê o grupo, {alvo} dobra o mapa com um sorriso: já sabe que pode contar com essa gente." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Procurar o mercador junto com {alvo}",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Rodas de carroça saindo da estrada, um rastro de maçãs, uma ravina. O mercador está lá embaixo, de perna torcida e cercado de slimes. O grupo tira o homem de lá, e {alvo} promete contar ao quartel quem achou."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo e {alvo} acharam o mercador sumido numa ravina perto do lago.", "pessoa": "alvo", "chave": "mercador-da-ravina", "peso": 2, "eco": "Em {lugar}, o mercador da ravina vende maçã mais barato para o grupo, e conta a história a quem quiser ouvir." } }, { "consequencia": { "situacao": "cavaleiro-volta", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "{alvo} ficou de contar ao quartel quem achou o mercador." } }]
+          },
+          "falha": {
+            "texto": ["O grupo acha a carroça, mas não o mercador. Ele aparece sozinho na cidade dois dias depois, mancando, com uma história sobre slimes. {alvo} agradece a ajuda mesmo assim, e anota o nome do grupo."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 10 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo procurou com {alvo} um mercador sumido perto do lago.", "pessoa": "alvo", "chave": "mercador-da-ravina", "peso": 1 } }, { "consequencia": { "situacao": "cavaleiro-volta", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "{alvo} anotou o nome do grupo para o quartel." } }]
+          }
+        },
+        {
+          "texto": "Indicar a guilda de aventureiros e seguir caminho",
+          "resultado": { "texto": ["{alvo} agradece a dica, sem muito entusiasmo, e corre para a cidade."], "efeitos": [{ "afinidade": -5 }] }
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro-volta",
+      "titulo": "Recado do quartel",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["cidade-de-mondstadt", "lago-starfell", "bosque-dos-sussurros", "catedral"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "{alvo} chega com um envelope com o selo dos Cavaleiros de Favonius.",
+        { "quando": { "lembra": "mercador-da-ravina" }, "texto": "É do caso do mercador da ravina. {alvo} contou ao quartel quem achou o homem, e o quartel quer agradecer do jeito de Mondstadt: com um pedido de ajuda maior." },
+        { "quando": { "nao": { "lembra": "mercador-da-ravina" } }, "texto": "{alvo} diz que o quartel ouviu falar do grupo e tem um pedido a fazer." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o pedido do quartel",
+          "teste": { "tipo": "combate", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Um acampamento de caçadores de tesouros na estrada do sul, que roubava carroças como a do mercador. O grupo e {alvo} desmontam tudo antes do anoitecer. No quartel, o envelope vira um pagamento de verdade, e um aperto de mão."],
+            "efeitos": [{ "xp": 8 }, { "creditos": "dr*2" }, { "afinidade": 20 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 10 } }, { "lembrar": { "tipo": "alianca", "texto": "O grupo e {alvo} desmontaram o acampamento dos caçadores de tesouros que roubavam carroças.", "pessoa": "alvo", "chave": "acampamento-desmontado", "peso": 2 } }]
+          },
+          "falha": {
+            "texto": ["Os caçadores de tesouros fogem com metade do que roubaram. O quartel paga pela metade, e {alvo} jura que da próxima vez sai melhor."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }, { "creditos": "dr" }, { "afinidade": 10 }]
+          }
+        },
+        {
+          "texto": "Agradecer e recusar com educação",
+          "resultado": { "texto": ["{alvo} guarda o envelope e diz que a porta do quartel está aberta para quando o grupo quiser."], "efeitos": [{ "afinidade": 5 }] }
+        }
+      ]
+    },
+    {
+      "id": "livros-atrasados",
+      "titulo": "Livros atrasados",
+      "categoria": "conversa",
+      "lugar": "cidade-de-mondstadt",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 6,
+      "alvo": { "nome": "Lisa Minci", "obra": "Genshin Impact" },
+      "texto": [
+        "Na biblioteca dos Cavaleiros, {alvo} risca nomes de uma lista longa: livros emprestados há meses, que ninguém devolve. Um deles, um tratado raro de alquimia, foi parar no acampamento de uns caçadores de tesouros no Bosque dos Sussurros.",
+        "{alvo} sorri de um jeito que faz o ar estalar de leve, e pergunta se o grupo está procurando o que fazer."
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer trazer o tratado de volta",
+          "resultado": {
+            "texto": ["{alvo} anota o nome do grupo numa ficha de empréstimo, como se o grupo agora fosse o livro atrasado. Diz que espera, com paciência, por enquanto."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 10 }, { "promessa": { "chave": "tratado-de-alquimia", "texto": "Trazer de volta a {alvo} o tratado de alquimia que está com os caçadores de tesouros", "prazo": 7, "pessoa": "alvo" } }]
+          }
+        },
+        {
+          "texto": "Ajudar a organizar a lista e achar os outros atrasados",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": { "texto": ["Uma tarde de fichas, cartas e endereços. Metade dos atrasados devolve o livro no mesmo dia, depois de uma visita educada. {alvo} está impressionada, e diz isso."], "efeitos": [{ "xp": 4 }, { "afinidade": 15 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 3 } }] },
+          "falha": { "texto": ["As fichas estão em três sistemas diferentes, nenhum deles com ordem. {alvo} agradece o esforço com um chá e uma risada."], "efeitos": [{ "xp": 2 }, { "afinidade": 5 }] }
+        },
+        {
+          "texto": "Dizer que livro atrasado não é problema do grupo",
+          "resultado": { "texto": ["{alvo} inclina a cabeça e anota alguma coisa na lista. O grupo prefere não saber o quê."], "efeitos": [{ "afinidade": -5 }] }
+        }
+      ]
+    },
+    {
+      "id": "acampamento-no-bosque",
+      "titulo": "Acampamento no bosque",
+      "categoria": "conflito",
+      "lugar": ["bosque-dos-sussurros", "lago-starfell"],
+      "intervalo": 3,
+      "texto": [
+        "Fogueira apagada, barracas de lona e caixas de madeira com o selo de três comerciantes diferentes: é um acampamento de caçadores de tesouros, os ladrões de estrada de Mondstadt. Quatro deles jogam dados em volta de um baú.",
+        { "quando": { "promessa": "tratado-de-alquimia" }, "texto": "Em cima do baú, servindo de mesa, um livro grosso de capa vermelha com o carimbo da biblioteca dos Cavaleiros." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Recuperar o tratado da biblioteca sem acordar o acampamento",
+          "quando": { "promessa": "tratado-de-alquimia" },
+          "dica": "Você prometeu devolver o tratado de alquimia.",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Um dos caçadores se levanta para buscar vinho, e o livro troca de lugar com uma tábua do mesmo tamanho. Ninguém percebe. Na biblioteca, o tratado volta para a estante com uma marcação nova na ficha: devolvido pelo grupo."],
+            "efeitos": [{ "xp": 6 }, { "cumprirPromessa": "tratado-de-alquimia" }, { "afinidade": { "valor": 15, "nome": "Lisa Minci", "obra": "Genshin Impact" } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo tirou da mesa dos caçadores de tesouros o tratado da biblioteca dos Cavaleiros.", "chave": "tratado-devolvido", "peso": 2, "eco": "Em {lugar}, a bibliotecária dos Cavaleiros conta para todo atrasado que até os caçadores de tesouros devolvem livro quando o grupo pede." } }]
+          },
+          "falha": {
+            "texto": ["O livro está preso debaixo da garrafa de vinho. A garrafa cai. O acampamento acorda, e o grupo sai correndo com o tratado debaixo do braço e três caçadores atrás. No fim, o livro chega à biblioteca, com a capa molhada de vinho."],
+            "efeitos": [{ "xp": 4 }, { "dano": 15 }, { "cumprirPromessa": "tratado-de-alquimia" }, { "afinidade": { "valor": 10, "nome": "Lisa Minci", "obra": "Genshin Impact" } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo fugiu dos caçadores de tesouros com o tratado da biblioteca debaixo do braço.", "chave": "tratado-devolvido", "peso": 2, "eco": "Em {lugar}, a bibliotecária mostra a capa manchada de vinho do tratado e ri." } }]
+          }
+        },
+        {
+          "texto": "Invadir o acampamento e recuperar as cargas roubadas",
+          "resultado": {
+            "texto": ["Os dados voam. Os caçadores de tesouros sacam as adagas."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "bandido", "quantidade": "2-3" }, { "inimigo": "capanga", "quantidade": 1 }], "vitoria": { "texto": ["O acampamento é desmontado. As caixas voltam aos comerciantes, que pagam um agradecimento em Mora."], "efeitos": [{ "xp": 8 }, { "creditos": "dr" }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }] }, "derrota": { "texto": ["Os caçadores fogem com o baú, e o grupo fica com as barracas vazias e os hematomas."] }, "fuga": { "texto": ["O grupo recua para o mato. O acampamento muda de lugar na mesma noite."] } } }]
+          }
+        },
+        {
+          "texto": "Avisar os Cavaleiros e deixar com eles",
+          "resultado": { "texto": ["Uma patrulha cerca o acampamento à noite. Os Cavaleiros agradecem a informação."], "efeitos": [{ "xp": 2 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }] }
+        }
+      ]
+    },
+    {
+      "id": "agente-fatui",
+      "titulo": "Cobrança dos Fatui",
+      "categoria": "faccao",
+      "lugar": "cidade-de-mondstadt",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 6,
+      "texto": [
+        "Dois agentes de máscara dos Fatui cercam uma dona de barraca de flores na praça. Ela deve dinheiro ao Banco do Norte, que é dos Fatui, e eles querem a barraca de garantia, hoje. Os Cavaleiros não podem fazer nada: o contrato é legal.",
+        "Os agentes reparam no grupo e oferecem uma comissão para quem ajudar a desmontar a barraca."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar a dívida da florista com o dinheiro do grupo",
+          "resultado": {
+            "texto": ["Os agentes contam o dinheiro duas vezes, rasgam o contrato e vão embora sem dizer nada. A florista chora em cima das flores. No dia seguinte, a barraca tem um vaso a mais, com um bilhete para o grupo."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "-dr" }, { "flag": { "nome": "liberdade", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo pagou a dívida da florista da praça com os Fatui.", "chave": "florista-da-praca", "peso": 2, "eco": "Em {lugar}, a florista da praça põe sempre uma flor a mais no que o grupo compra." } }]
+          }
+        },
+        {
+          "texto": "Achar o erro no contrato do Banco do Norte",
+          "teste": { "tipo": "administrativo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["A taxa de juros está acima do que a lei de Mondstadt permite. Os Cavaleiros, agora, podem fazer alguma coisa, e fazem. Os agentes vão embora humilhados, olhando para o grupo por trás das máscaras."],
+            "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 10 } }, { "reputacao": { "faccao": "fatui", "valor": -15 } }, { "lembrar": { "tipo": "inimizade", "texto": "O grupo humilhou dois agentes dos Fatui na praça com o próprio contrato deles.", "chave": "fatui-humilhados", "peso": 2, "eco": "Em {lugar}, a florista da praça conta a todo mundo como os Fatui perderam para um pedaço de papel." } }]
+          },
+          "falha": {
+            "texto": ["O contrato é feio, mas é legal. A barraca é desmontada. Os agentes agradecem ao grupo pela atenção, com uma ironia que dói."],
+            "efeitos": [{ "xp": 2 }, { "reputacao": { "faccao": "fatui", "valor": -5 } }]
+          }
+        },
+        {
+          "texto": "Aceitar a comissão e desmontar a barraca",
+          "resultado": {
+            "texto": ["As flores vão para uma carroça com o emblema dos Fatui. Os agentes pagam em Mora e anotam o nome do grupo numa lista de gente útil. A praça inteira assiste."],
+            "efeitos": [{ "xp": 2 }, { "creditos": "dr" }, { "flag": { "nome": "fatui", "somar": 1 } }, { "reputacao": { "faccao": "fatui", "valor": 10 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": -10 } }]
+          }
+        },
+        { "texto": "Não se meter", "resultado": { "texto": ["A barraca é desmontada flor por flor. O grupo passa pelo outro lado da praça."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "fatui-voltam",
+      "titulo": "Os Fatui não esquecem",
+      "categoria": "conflito",
+      "lugar": ["bosque-dos-sussurros", "lago-starfell", "espinhaco-do-dragao"],
+      "quando": { "lembra": "fatui-humilhados" },
+      "unica": true,
+      "texto": [
+        "Na estrada, três agentes de máscara saem do mato e fecham a passagem. Um deles é um dos dois da praça; dá para reconhecer pela voz, que ainda está irritada.",
+        "Os Fatui não esqueceram o contrato rasgado em público."
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar",
+          "resultado": {
+            "texto": ["Gelo e eletricidade nas mãos dos agentes."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "soldado", "quantidade": 2 }, { "inimigo": "veterano", "quantidade": 1 }], "letal": false, "vitoria": { "texto": ["Os agentes recuam carregando o líder. Antes de ir, um deles diz que a dama de Snezhnaya vai ouvir falar do grupo."], "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "fatui", "valor": -10 } }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }] }, "derrota": { "texto": ["O grupo acorda na beira da estrada sem a bolsa de Mora e com um bilhete preso na roupa: dívida paga."] }, "fuga": { "texto": ["O grupo corta pelo mato. Os agentes não seguem, mas a estrada, por uns dias, parece vigiada."] } } }]
+          }
+        },
+        {
+          "texto": "Lembrar que os Cavaleiros sabem onde o grupo está",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["Uma briga com forasteiros conhecidos dos Cavaleiros, em plena estrada, vira incidente diplomático. Os agentes calculam o custo e vão embora."], "efeitos": [{ "xp": 6 }] },
+          "falha": { "texto": ["Os agentes riem. Um deles empurra {contractor} na lama e o grupo inteiro leva uma surra de gelo antes de eles irem embora, satisfeitos."], "efeitos": [{ "dano": 20 }] }
+        }
+      ]
+    },
+    {
+      "id": "frio-do-espinhaco",
+      "titulo": "O frio do Espinhaço",
+      "categoria": "build",
+      "lugar": "espinhaco-do-dragao",
+      "intervalo": 4,
+      "texto": [
+        "No Espinhaço do Dragão, o frio não é tempo ruim: é um perigo que mata quem fica parado longe do fogo. Um alpinista ficou preso numa fenda, meio caminho acima, e a fogueira mais próxima é a do acampamento da caverna, longe demais.",
+        "O vento sopra neve de lado e apaga qualquer chama que alguém tente acender."
+      ],
+      "escolhas": [
+        {
+          "texto": "Subir até a fenda sem parar para se aquecer",
+          "quando": { "tem": "defenses/environmental-defense" },
+          "dica": "Environmental Defense: o frio do Espinhaço não morde {contractor}.",
+          "resultado": {
+            "texto": ["Onde os outros tremem, {contractor} só sente uma brisa fresca. A subida leva uma hora, a descida com o alpinista nas costas leva outra, e no acampamento da caverna um alquimista de jaleco branco anota, curioso, que {contractor} nem ficou com o nariz vermelho."],
+            "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }, { "lembrar": { "tipo": "resgate", "texto": "{contractor} tirou um alpinista de uma fenda do Espinhaço do Dragão sem sentir o frio.", "chave": "alpinista-do-espinhaco", "peso": 2, "eco": "Em {lugar}, o alpinista resgatado deixou uma bandeirinha com o nome do grupo na fenda." } }]
+          }
+        },
+        {
+          "texto": "Subir em revezamento, voltando ao fogo entre um trecho e outro",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Três trechos, três fogueiras improvisadas. O alpinista desce vivo, com os dedos roxos e muita vontade de nunca mais subir montanha."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }] },
+          "falha": { "texto": ["O frio vence o revezamento no segundo trecho. O grupo tira o alpinista, mas desce com queimadura de gelo nas mãos e uma tosse que dura dias."], "efeitos": [{ "xp": 5 }, { "dano": 25 }] }
+        },
+        {
+          "texto": "Correr até o acampamento da caverna e buscar ajuda",
+          "resultado": { "texto": ["O alquimista do acampamento sobe com o grupo, com um frasco de poção de calor. O alpinista desce, e o grupo fica devendo um favor."], "efeitos": [{ "xp": 4 }, { "tempo": 1 }] }
+        }
+      ]
+    },
+    {
+      "id": "ruina-selada",
+      "titulo": "A porta das tochas",
+      "categoria": "companion",
+      "lugar": ["templos-antigos", "espinhaco-do-dragao", "lago-starfell"],
+      "intervalo": 4,
+      "companion": {},
+      "texto": [
+        "Uma porta de pedra nas ruínas, com quatro tochas apagadas em volta e um desenho de vento no meio. Quem construiu queria que só entrasse quem entendesse o desenho. Lá dentro, dá para ver o brilho de um baú de tesouro.",
+        { "fala": "companion", "texto": "Já vi porta assim. Não é para empurrar. Deixa comigo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} resolver a porta do próprio jeito",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["{companion} acende as tochas numa ordem que parece aleatória e não é, seguindo o desenho do vento. A porta desliza para o lado. No baú, Mora antiga e um cristal de vento limpo, que o grupo divide."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr" }, { "relacao": { "quem": "companion", "confianca": 3, "respeito": 2 } }, { "lembrar": { "tipo": "descoberta", "texto": "{companion} abriu a porta das tochas nas ruínas.", "pessoa": "companion", "chave": "porta-das-tochas", "peso": 1 } }]
+          },
+          "falha": {
+            "texto": ["A ordem das tochas estava quase certa. A porta solta uma rajada de vento que joga o grupo para fora da ruína, e se fecha de novo. Amanhã, quem sabe."],
+            "efeitos": [{ "xp": 3 }, { "dano": 10 }, { "relacao": { "quem": "companion", "amizade": 1 } }]
+          }
+        },
+        {
+          "texto": "Forçar a porta",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["A pedra cede com um estalo que ecoa longe. O baú está lá, e um grupo de hilichurls também, atraído pelo barulho, mas atrasado."], "efeitos": [{ "xp": 5 }, { "creditos": "dr" }] },
+          "falha": { "texto": ["A porta não se mexe, e o ombro de quem empurrou reclama por dois dias."], "efeitos": [{ "dano": 10 }] }
+        },
+        { "texto": "Deixar a porta para outro dia", "resultado": { "texto": ["As tochas apagadas ficam esperando."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "companion-ferida",
+      "titulo": "O canto da diaconisa",
+      "categoria": "companion",
+      "lugar": ["catedral", "cidade-de-mondstadt"],
+      "intervalo": 3,
+      "companion": { "ferida": true },
+      "texto": [
+        "{companion} tenta esconder, mas a dor aparece no rosto: um corte de gelo que não fecha, coisa de magia dos Fatui ou do Abismo. Na escadaria da catedral, a diaconisa da Igreja canta para os feridos da cidade, e dizem que a voz dela fecha ferida.",
+        "A fila é longa. A Igreja também tem uma poção que funciona mais rápido, e custa caro."
+      ],
+      "escolhas": [
+        {
+          "texto": "Esperar a vez na fila da diaconisa",
+          "resultado": {
+            "texto": ["Duas horas de fila, cinco minutos de canção. O corte fecha sem marca, e {companion} sai da catedral cantarolando a música sem perceber."],
+            "efeitos": [{ "curar": 45 }, { "relacao": { "quem": "companion", "confianca": 2, "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Pagar a poção da Igreja",
+          "resultado": {
+            "texto": ["A poção tem gosto de dente-de-leão e funciona em um minuto. A bolsa do grupo fica mais leve."],
+            "efeitos": [{ "curar": 50 }, { "creditos": "-dr" }, { "relacao": { "quem": "companion", "lealdade": 1 } }]
+          }
+        },
+        {
+          "texto": "Cuidar do corte com o que o grupo sabe",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Um Talent de cura: magia de corte se desfaz com quem sabe desfazer.",
+          "resultado": {
+            "texto": ["{contractor} acha o fio da magia dentro do corte e puxa devagar. A ferida fecha na hora. A diaconisa, que olhava da escada, faz um sinal de aprovação com a cabeça."],
+            "efeitos": [{ "curar": 50 }, { "relacao": { "quem": "companion", "amizade": 3, "confianca": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "uivos-no-bosque",
+      "titulo": "Uivos a leste",
+      "categoria": "investigacao",
+      "lugar": ["bosque-dos-sussurros", "cidade-de-mondstadt"],
+      "quando": { "lugarEscondido": true },
+      "intervalo": 3,
+      "texto": [
+        "Os caçadores da cidade não entram na floresta do leste. Dizem que um garoto criado por lobos anda por lá, e que no fundo da mata existe uma arena de pedra onde o espírito de um lobo velho guarda a matilha."
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir as pegadas de lobo para o leste",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": { "texto": ["As pegadas levam a um caminho que os lobos usam e as pessoas não. No fim dele, uma arena de pedra cercada de árvores, e uivos que param quando o grupo chega."], "efeitos": [{ "xp": 6 }, { "descobrir": "wolvendom" }] },
+          "falha": { "texto": ["As pegadas dão voltas. O grupo também. Quando escurece, os uivos parecem estar rindo."], "efeitos": [{ "xp": 1 }, { "tempo": 1 }] }
+        },
+        {
+          "texto": "Perguntar aos caçadores da taverna",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Um caçador velho, depois da terceira caneca, desenha o caminho num guardanapo e pede para o grupo não incomodar os lobos."], "efeitos": [{ "xp": 3 }, { "descobrir": "wolvendom" }] },
+          "falha": { "texto": ["Os caçadores mudam de assunto. Lobo, ali, é coisa que não se conta para forasteiro."], "efeitos": [] }
+        },
+        { "texto": "Deixar os lobos em paz", "resultado": { "texto": ["Os uivos seguem a leste, como sempre."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "lobo-antigo",
+      "titulo": "O lobo do norte",
+      "categoria": "exploracao",
+      "raro": true,
+      "unica": true,
+      "lugar": "wolvendom",
+      "alvo": { "nome": "Andrius/Lupus Boreas", "obra": "Genshin Impact" },
+      "texto": [
+        "No centro da arena de pedra, o vento junta neve onde não há neve, e a neve vira um lobo do tamanho de uma casa. {alvo}, o espírito que guarda os lobos de Mondstadt, olha o grupo de cima, e não há raiva no olhar, só um teste.",
+        "Diz a lenda que ele só respeita quem fica de pé diante dele."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o desafio de {alvo}",
+          "resultado": {
+            "texto": ["{alvo} uiva, e o frio enche a arena."],
+            "efeitos": [{ "combate": { "inimigos": [{ "alvo": true, "acoes": ["matilha"] }], "amistoso": true, "vitoria": { "texto": ["{alvo} se senta, satisfeito, e o frio vai embora da arena. Os lobos de Wolvendom, desse dia em diante, não atacam ninguém que ande com o grupo."], "efeitos": [{ "xp": 16 }, { "afinidade": 25 }, { "lembrar": { "tipo": "alianca", "texto": "O grupo ficou de pé diante de {alvo} em Wolvendom.", "pessoa": "alvo", "chave": "lobo-do-norte", "peso": 3, "eco": "Em {lugar}, os lobos deixam o grupo passar sem uivar." } }] }, "derrota": { "texto": ["{alvo} derruba o grupo com uma pata e vai embora em neve. Não foi uma derrota humilhante: foi uma aula."] } } }]
+          }
+        },
+        {
+          "texto": "Ficar de pé, sem lutar, até {alvo} decidir",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": { "texto": ["O frio sobe pelas pernas, e o grupo não se mexe. Depois de um tempo enorme, {alvo} baixa a cabeça, dá meia-volta e some em neve. No chão, fica um tufo de pelo branco que não derrete."], "efeitos": [{ "xp": 12 }, { "afinidade": 20 }] },
+          "falha": { "texto": ["Alguém do grupo recua um passo. {alvo} desaparece sem uma palavra, e a arena volta a ser só pedra."], "efeitos": [{ "xp": 4 }, { "dano": 10 }] }
+        },
+        { "texto": "Baixar a cabeça e sair da arena", "resultado": { "texto": ["{alvo} deixa o grupo ir. Os uivos acompanham até a saída da floresta."], "efeitos": [{ "xp": 2 }] } }
+      ]
+    },
+    {
+      "id": "noite-no-angels-share",
+      "titulo": "Noite no Angel's Share",
+      "categoria": "calmaria",
+      "lugar": "cidade-de-mondstadt",
+      "periodo": "noite",
+      "intervalo": 3,
+      "texto": [
+        "A taverna Angel's Share está cheia: vinho de dente-de-leão, cavaleiros de folga, aventureiros mentindo sobre o tamanho do último slime. Alguém dedilha uma lira no canto.",
+        { "quando": { "lembra": "lira-da-catedral" }, "texto": "O bardo do canto levanta a caneca para o grupo e toca, só para ele, a música que acalmou o dragão." },
+        { "quando": { "lembra": "dragao-livre" }, "texto": "Quando o grupo entra, a taverna inteira levanta a caneca. Ninguém em Mondstadt esquece quem limpou o céu." },
+        { "quando": { "lembra": "covil-vendido" }, "texto": "Quando o grupo entra, a música para no meio, e recomeça mais baixo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar uma rodada e ouvir as histórias",
+          "resultado": {
+            "texto": ["Histórias de slimes gigantes, de um cavaleiro que lutou de cueca contra um hilichurl e de uma garota que explode peixe no lago. Metade é mentira, toda ela é boa."],
+            "efeitos": [{ "xp": 2 }, { "curar": 20 }, { "relacao": { "quem": "sequito", "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Cantar junto com o bardo",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["A taverna inteira entra no refrão. Por uma noite, o dragão é só uma história."], "efeitos": [{ "xp": 3 }, { "curar": 25 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 3 } }] },
+          "falha": { "texto": ["O grupo esquece a letra no segundo verso. O bardo improvisa uma letra nova, sobre forasteiros que esquecem a letra."], "efeitos": [{ "xp": 1 }, { "curar": 15 }] }
+        }
+      ]
+    },
+    {
+      "id": "festival-do-vento",
+      "titulo": "Festival do Vento",
+      "categoria": "evento",
+      "lugar": "cidade-de-mondstadt",
+      "quando": { "evento": "festival-do-vento" },
+      "intervalo": 20,
+      "texto": [
+        "Mondstadt amanhece enfeitada: flores em todas as janelas, bandeirinhas verdes nos moinhos, crianças correndo com planadores de papel. É o Festival do Vento, em honra do deus que deu liberdade à cidade.",
+        "Na praça, uma competição de poemas; no alto da catedral, uma competição de planadores; na taverna, uma competição que ninguém lembra de ter combinado."
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar na competição de planadores",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Do alto da catedral até a ponte, sem tocar o chão. A cidade aplaude, e o prêmio é uma coroa de flores e uma garrafa de vinho de dente-de-leão."], "efeitos": [{ "xp": 5 }, { "curar": 20 }, { "reputacao": { "faccao": "cavaleiros-de-favonius", "valor": 5 } }] },
+          "falha": { "texto": ["O planador desce no lago, com aplauso do mesmo jeito. Mondstadt aplaude quem tenta."], "efeitos": [{ "xp": 2 }, { "curar": 10 }] }
+        },
+        {
+          "texto": "Recitar um poema na praça",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Um poema curto, sobre viajar entre mundos. Um bardo de chapéu verde, na plateia, aplaude de pé."], "efeitos": [{ "xp": 4 }, { "curar": 15 }] },
+          "falha": { "texto": ["A rima não vem, e o poema vira piada. A praça ri junto, não do grupo."], "efeitos": [{ "xp": 1 }, { "curar": 10 }] }
+        },
+        { "texto": "Só aproveitar a festa", "resultado": { "texto": ["Comida de rua, música e vento bom. Às vezes, é tudo de que o grupo precisa."], "efeitos": [{ "curar": 30 }] } }
+      ]
+    }
+  ]
+}

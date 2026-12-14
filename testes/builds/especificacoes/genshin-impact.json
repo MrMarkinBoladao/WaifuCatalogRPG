@@ -1,0 +1,3 @@
+{ "arq": "genshin-impact", "contractor": "Ari", "mundo": "Genshin Impact", "condicao": "Mondstadt (Canon era)", "dr": 6, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/exploration-talent", "defenses/environmental-defense", "talents/soul-talent"],
+  "comps": [["Noelle", "Genshin Impact", 4], ["Bennett", "Genshin Impact", 4], ["Mona Megistus", "Genshin Impact", 5]], "formato": "curta" }

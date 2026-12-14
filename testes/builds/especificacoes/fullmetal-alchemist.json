@@ -1,0 +1,4 @@
+{ "arq": "fullmetal-alchemist", "contractor": "Rin", "mundo": "Fullmetal Alchemist", "condicao": "", "dr": 3, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/communication-talent", "talents/algorithm-talent"],
+  "comps": [["Riza Hawkeye", "Fullmetal Alchemist", 3], ["Izumi Curtis", "Fullmetal Alchemist", 4], ["Rebecca Catalina", "Fullmetal Alchemist", 2]],
+  "formato": "curta" }

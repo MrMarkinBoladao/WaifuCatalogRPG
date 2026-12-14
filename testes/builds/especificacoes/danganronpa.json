@@ -1,0 +1,3 @@
+{ "arq": "danganronpa", "contractor": "Rei", "mundo": "Danganronpa", "condicao": "Fall of Hope's Peak", "dr": 3, "intensity": ["intensity/hardcore", "intensity/50-50"], "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/communication-talent", "talents/algorithm-talent"],
+  "comps": [["Sonia Nevermind", "Danganronpa", 2], ["Mioda Ibuki", "Danganronpa", 2], ["Owari Akane", "Danganronpa", 4]], "formato": "wcb" }

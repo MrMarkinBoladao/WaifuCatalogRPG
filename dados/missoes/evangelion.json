@@ -1,0 +1,41 @@
+{
+  "_sobre": "Missões da Company em Evangelion (condição main series nas duas últimas). Formato em docs/situacoes.md#missões.",
+  "missoes": [
+    {
+      "id": "cidade-em-alerta",
+      "titulo": "Cidade em alerta",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Evangelion" },
+      "descricao": ["Entre um Anjo e outro, {mundo} vive cheio de saqueadores, agentes sem crachá e patrulhas nervosas. A Company paga para o grupo manter a rua segura: vença três lutas."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "10 + dr*5",
+      "prazoDias": 8
+    },
+    {
+      "id": "o-robo-do-governo",
+      "titulo": "O robô do governo",
+      "escopo": "quick",
+      "categoria": "Contractor Requests",
+      "quando": { "obra": "Evangelion", "condicaoDoMundo": "main series" },
+      "descricao": ["Um contractor quer saber se o Jet Alone foi sabotado e por quem. Vá à demonstração nas ruínas do litoral e passe num teste de raciocínio."],
+      "objetivos": [
+        { "tipo": "situacao", "quantidade": 1, "filtro": { "id": "obras/evangelion/jet-alone" }, "descricao": "Estar na demonstração do Jet Alone" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "mental" }, "descricao": "Passar num teste mental" }
+      ],
+      "recompensa": "12 + dr*6",
+      "prazoDias": 12
+    },
+    {
+      "id": "os-proximos-anjos",
+      "titulo": "Os próximos Anjos",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Evangelion", "condicaoDoMundo": "main series", "campanhaEmAberto": true },
+      "descricao": ["A Company quer relatórios de primeira mão sobre os Anjos e sobre a NERV. Avance dois capítulos da história."],
+      "objetivos": [{ "tipo": "capitulo", "quantidade": 2, "descricao": "Fechar capítulos da história" }],
+      "recompensa": "40 + dr*20",
+      "prazoDias": 20
+    }
+  ]
+}

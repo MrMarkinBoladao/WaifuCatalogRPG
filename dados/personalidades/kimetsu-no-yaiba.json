@@ -1,0 +1,13 @@
+{
+  "_sobre": "Personalidades de Kimetsu no Yaiba / Demon Slayer (traços e interesses de dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Tanjiro Kamado", "obra": "Kimetsu no Yaiba/Demon Slayer", "tracos": ["gentil", "leal"], "interesses": ["treino", "comida"] },
+    { "nome": "Nezuko Kamado", "obra": "Kimetsu no Yaiba/Demon Slayer", "tracos": ["gentil", "timida"], "interesses": ["descanso", "natureza"] },
+    { "nome": "Zenitsu Agatsuma", "obra": "Kimetsu no Yaiba/Demon Slayer", "tracos": ["timida", "alegre"], "interesses": ["musica", "comida"] },
+    { "nome": "Inosuke Hashibira", "obra": "Kimetsu no Yaiba/Demon Slayer", "tracos": ["competitiva", "orgulhosa"], "interesses": ["treino", "natureza"] },
+    { "nome": "Shinobu Kocho", "obra": "Kimetsu no Yaiba/Demon Slayer", "tracos": ["calculista", "alegre"], "interesses": ["leitura", "natureza"] },
+    { "nome": "Kanao Tsuyuri", "obra": "Kimetsu no Yaiba/Demon Slayer", "tracos": ["timida", "seria"], "interesses": ["natureza", "descanso"] },
+    { "nome": "Mitsuri Kanroji", "obra": "Kimetsu no Yaiba/Demon Slayer", "tracos": ["alegre", "gentil"], "interesses": ["comida", "compras"] },
+    { "nome": "Giyu Tomioka", "obra": "Kimetsu no Yaiba/Demon Slayer", "tracos": ["seria", "leal"], "interesses": ["treino", "descanso"] }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "_sobre": "Frieren: Beyond Journey's End, nos dias de hoje (as duas condições present day: Southern Kingdoms e Northern Kingdoms): a estrada para o norte, uns oitenta anos depois de o grupo do herói Himmel derrotar o Rei Demônio. Vai de uma vila com estátua do herói, passa pelo Condado de Granat sitiado por Aura e chega a Äußerst, onde acontece o exame de mago de primeira classe. A condição Demon King Wars (a era da guerra) usa o mapa genérico. Os demônios são criaturas que imitam a fala humana; o grupo do herói (Himmel, Heiter) e Flamme ficam fora dos encontros, porque já morreram.",
+  "id": "frieren",
+  "obra": "Frieren: Beyond Journey's End",
+  "condicao": "present day",
+  "moeda": { "formato": "{v} moedas", "porDolar": 1 },
+  "tema": { "destaque": "#8fc7a8", "segunda": "#c9a96b", "clima": "Estradas longas, flores no túmulo de velhos amigos e magia que leva séculos para aprender." },
+  "lugares": [
+    {
+      "id": "vila-da-estatua",
+      "nome": "Vila da estátua do herói",
+      "descricao": "Uma vila de telhado de palha com uma praça, um poço e uma estátua de bronze do herói Himmel, que os moradores limpam todo mês.",
+      "tags": ["povoado", "mercado", "seguro"],
+      "inicio": true,
+      "calmo": "Crianças brincam em volta da estátua {periodo}. Ninguém na vila tem pressa de nada."
+    },
+    {
+      "id": "estrada-do-norte",
+      "nome": "Estrada do norte",
+      "descricao": "Uma estrada de terra que sobe para o norte entre campos e colinas, com marcos de pedra de oitenta anos atrás, do tempo em que o herói passou por ela.",
+      "tags": ["estrada", "ermo", "ceu-aberto"],
+      "calmo": "Vento no capim e nuvens baixas {periodo}. A estrada segue para o norte, como sempre."
+    },
+    {
+      "id": "floresta-dos-monstros",
+      "nome": "Floresta do norte",
+      "descricao": "Pinheiros altos, musgo e trilhas de caça, onde monstros que sobraram da guerra ainda fazem ninho.",
+      "tags": ["floresta", "ermo"],
+      "calmo": "Só o barulho dos pinheiros {periodo}. Os monstros, hoje, estão em outro lugar."
+    },
+    {
+      "id": "granat",
+      "nome": "Cidade de Granat",
+      "descricao": "A cidade fortificada do Condado de Granat, com muralha dupla, um senhor desconfiado e soldados que olham para o norte o tempo todo.",
+      "tags": ["cidade", "mercado", "lei"],
+      "calmo": "Soldados trocam de turno na muralha {periodo}. Granat respira, mas não relaxa."
+    },
+    {
+      "id": "vila-do-sacerdote",
+      "nome": "Vila do sacerdote",
+      "descricao": "Uma vila no pé das montanhas, com uma igreja pequena e um sacerdote que todo mundo procura quando alguém adoece.",
+      "tags": ["povoado", "templo"],
+      "calmo": "O sino da igreja toca as horas {periodo}. A fila de doentes na porta é curta hoje."
+    },
+    {
+      "id": "ausserst",
+      "nome": "Äußerst",
+      "descricao": "A cidade do norte onde a Associação Mágica Continental aplica o exame de mago de primeira classe. Tabernas cheias de magos, livrarias de grimório e gente de olho na concorrência.",
+      "tags": ["cidade", "taverna", "mercado", "academia"],
+      "calmo": "Magos discutindo teoria em voz alta na taverna {periodo}. Ninguém olha para o grupo duas vezes."
+    },
+    {
+      "id": "labirinto",
+      "nome": "Ruínas do labirinto",
+      "descricao": "Uma masmorra antiga de muitos andares, escavada por um mago esquecido. Tem baú em todo canto, e nem todo baú é baú.",
+      "tags": ["ruinas", "subterraneo", "sobrenatural"],
+      "calmo": "Tochas apagadas e um eco longo nos corredores {periodo}. Algum baú range ao longe."
+    },
+    {
+      "id": "cabana-de-flamme",
+      "nome": "Cabana de Flamme",
+      "descricao": "Uma cabana de pedra coberta de hera no fundo da floresta, protegida por uma barreira tão antiga que quase ninguém percebe que ela existe. Foi da Grande Maga Flamme, mestra de Frieren.",
+      "tags": ["floresta", "ruinas", "sobrenatural"],
+      "escondido": true,
+      "calmo": "Um campo de flores em volta da cabana, fora de estação {periodo}. A barreira zumbe baixinho."
+    }
+  ],
+  "personagens": {
+    "criaturas": ["Aura the Guillotine", "Linie", "Solitar", "Macht of El Dorado"],
+    "foraDosEncontros": ["Himmel", "Heiter", "Flamme", "Macht of El Dorado", "Aura the Guillotine"],
+    "grupos": {
+      "magos": ["Frieren", "Fern", "Serie", "Sense", "Methode", "Ubel", "Land", "Denken", "Laufen", "Wirbel", "Ehre", "Edel", "Lawine & Kanne", "Lwine & Kanne"],
+      "examinandos": ["Ubel", "Land", "Denken", "Laufen", "Wirbel", "Ehre", "Edel", "Methode", "Lawine & Kanne", "Lwine & Kanne"],
+      "associacao": ["Serie", "Sense"],
+      "viajantes": ["Frieren", "Fern", "Stark", "Sein", "Eisen"]
+    },
+    "rotinas": {
+      "Serie": { "manha": "ausserst", "tarde": "ausserst", "noite": "ausserst" },
+      "Sense": { "manha": "ausserst", "tarde": "ausserst" },
+      "Denken": { "tarde": "ausserst", "noite": "ausserst" },
+      "Ubel": { "noite": "ausserst" },
+      "Sein": { "manha": "vila-do-sacerdote", "tarde": "vila-do-sacerdote", "noite": "vila-do-sacerdote" },
+      "Eisen": { "manha": "vila-da-estatua", "tarde": "vila-da-estatua", "noite": "vila-da-estatua" },
+      "Frieren": { "manha": "estrada-do-norte", "tarde": "vila-da-estatua", "noite": "vila-da-estatua" },
+      "Fern": { "manha": "estrada-do-norte", "tarde": "vila-da-estatua", "noite": "vila-da-estatua" },
+      "Stark": { "manha": "estrada-do-norte", "tarde": "floresta-dos-monstros", "noite": "vila-da-estatua" }
+    }
+  },
+  "inimigos": {
+    "fera": { "nome": "Lobo do norte", "figurante": false },
+    "fera-grande": { "nome": "Monstro da floresta", "figurante": false },
+    "monstro": { "nome": "Monstro que sobrou da guerra", "figurante": false },
+    "demonio-menor": { "nome": "Demônio", "figurante": false },
+    "espectro": { "nome": "Soldado sem cabeça", "figurante": false },
+    "bandido": { "nome": "Salteador da estrada" },
+    "guarda": { "nome": "Soldado de Granat" },
+    "feiticeiro": { "nome": "Mago renegado" },
+    "veterano": { "nome": "Guerreiro veterano" }
+  },
+  "faccoes": {
+    "associacao-magica": { "nome": "Associação Mágica Continental", "grupo": "associacao", "rivais": ["demonios"] },
+    "povo-do-norte": { "nome": "Vilas do norte", "rivais": ["demonios"] },
+    "demonios": { "nome": "Demônios", "nomes": ["Aura the Guillotine", "Linie", "Solitar"], "rivais": ["associacao-magica", "povo-do-norte"] }
+  },
+  "eventos": [
+    {
+      "id": "festa-do-heroi",
+      "nome": "Dia do herói",
+      "descricao": "Uma vez por mês, a vila limpa a estátua de Himmel, enfeita a praça e conta de novo a história do grupo que derrotou o Rei Demônio, cada vez com um detalhe diferente.",
+      "dias": { "cada": 30, "deslocamento": 6, "duracao": 1 },
+      "lugar": "vila-da-estatua"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "jornada",
+      "titulo": "A estrada para o norte",
+      "capitulos": [
+        {
+          "titulo": "A estátua do herói",
+          "objetivo": "Na vila da estátua, uma elfa maga procura uma flor que não cresce por ali. Vá até a praça.",
+          "lugar": "vila-da-estatua",
+          "situacoes": ["obras/frieren/estatua-do-heroi"],
+          "concluido": { "flag": { "nome": "jornada", "min": 1 } }
+        },
+        {
+          "titulo": "A trégua de Granat",
+          "objetivo": "Demônios vieram a Granat oferecer paz, e o exército sem cabeça de Aura espera nos campos. Vá até a cidade.",
+          "lugar": "granat",
+          "situacoes": ["obras/frieren/tregua-de-granat"],
+          "concluido": { "flag": { "nome": "jornada", "min": 2 } }
+        },
+        {
+          "titulo": "O sacerdote que ficou",
+          "objetivo": "Uma vila no pé das montanhas precisa de ajuda, e o sacerdote de lá tem uma decisão para tomar. Vá até a vila do sacerdote.",
+          "lugar": "vila-do-sacerdote",
+          "quando": { "flag": { "nome": "lacos", "min": 1 } },
+          "situacoes": ["obras/frieren/sacerdote-que-ficou"],
+          "concluido": { "flag": { "nome": "jornada", "min": 3 } }
+        },
+        {
+          "titulo": "O grimório do labirinto",
+          "objetivo": "Dizem que o fundo das ruínas do labirinto guarda um grimório que nenhum mago vivo leu. Vá até as ruínas.",
+          "lugar": "labirinto",
+          "quando": { "flag": { "nome": "lacos", "max": 0 } },
+          "situacoes": ["obras/frieren/grimorio-do-labirinto"],
+          "concluido": { "flag": { "nome": "jornada", "min": 3 } }
+        },
+        {
+          "titulo": "O exame de primeira classe",
+          "objetivo": "Para seguir para o norte, é preciso um mago de primeira classe. O exame começa em Äußerst. Vá até lá.",
+          "lugar": "ausserst",
+          "situacoes": ["obras/frieren/exame-de-primeira-classe"],
+          "concluido": { "flag": { "nome": "jornada", "min": 4 } }
+        },
+        {
+          "titulo": "As cópias",
+          "objetivo": "A segunda prova do exame é descer até o fundo das ruínas do labirinto. Volte às ruínas.",
+          "lugar": "labirinto",
+          "situacoes": ["obras/frieren/as-copias"],
+          "concluido": { "flag": { "nome": "jornada", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "companheiros",
+          "titulo": "Companheiros de viagem",
+          "quando": { "flag": { "nome": "lacos", "min": 3 } },
+          "texto": "O exame termina, a estrada continua, e o grupo segue para o norte com mais gente do que tinha quando chegou. Décadas depois, numa vila que ainda nem existe, alguém vai erguer uma estátua pequena e torta de {contractor}, e uma elfa vai passar por ela, parar, e ficar um tempo olhando."
+        },
+        {
+          "id": "solitario",
+          "titulo": "Sozinho no topo",
+          "quando": { "flag": { "nome": "lacos", "max": -2 } },
+          "texto": "{contractor} chega ao fundo do labirinto antes de todo mundo, e chega sem ninguém. A Associação anota o nome, os outros examinandos anotam também, por outro motivo. Magia é para a vida inteira, e a vida de {contractor} vai ser longa e silenciosa."
+        },
+        {
+          "id": "primeira-classe",
+          "titulo": "Mago de primeira classe",
+          "quando": { "todas": [{ "flag": { "nome": "magia", "min": 2 } }, { "reputacao": { "faccao": "associacao-magica", "min": 15 } }] },
+          "texto": "Na sala da última prova, a Grande Maga da Associação olha para {contractor} por menos de um minuto e diz que já viu o bastante. O selo de mago de primeira classe vem com um privilégio: uma magia, qualquer uma, do acervo dela. {contractor} demora três dias para escolher."
+        }
+      ],
+      "fim": "O labirinto fica para trás, e o exame também. A estrada para o norte segue aberta, e o grupo segue por ela, devagar, porque o norte não vai a lugar nenhum."
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "_sobre": "Sword Art Online, condição Aincrad: os dois anos do jogo da morte, do primeiro andar ao 75º. O mapa junta os andares que a obra mais mostra (o 1º com a Cidade dos Começos, Tolbana e a torre do labirinto; o 3º com a guerra dos elfos; o 35º com a Floresta Errante; o 50º com Algade). As outras condições (Alfheim, Gun Gale Online, Alicization e Real World) são outros jogos e outro mundo, e usam o mapa genérico. Ninguém morre de verdade num combate amistoso; fora dele, a regra do jogo é a da obra: HP zero é morte.",
+  "id": "sword-art-online",
+  "obra": "Sword Art Online",
+  "condicao": "Aincrad",
+  "moeda": { "formato": "{v} col", "porDolar": 120 },
+  "tema": { "destaque": "#5ab4ec", "segunda": "#34507a", "clima": "Um castelo flutuante de cem andares, e ninguém sai antes do último." },
+  "lugares": [
+    {
+      "id": "cidade-dos-comecos",
+      "nome": "Cidade dos Começos",
+      "descricao": "A cidade do 1º andar: praça do teleporte, sinos, ruas de pedra e milhares de jogadores que ainda esperam alguém de fora apertar o botão de sair.",
+      "tags": ["cidade", "mercado", "seguro"],
+      "inicio": true,
+      "calmo": "Na praça central, {periodo}, tem gente sentada nos degraus olhando para o teto de pedra do andar de cima, como quem olha o céu."
+    },
+    {
+      "id": "tolbana",
+      "nome": "Tolbana",
+      "descricao": "A última vila antes da torre do 1º andar: moinhos, uma fonte e um anfiteatro de pedra onde os grupos de ataque se reúnem.",
+      "tags": ["povoado", "taverna", "seguro"],
+      "calmo": "Os moinhos de Tolbana giram sem vento {periodo}. Na estalagem, alguém afia uma espada que não precisa ser afiada."
+    },
+    {
+      "id": "campos",
+      "nome": "Campos do 1º andar",
+      "descricao": "Pradarias e bosques entre as cidades, onde javalis e lobos dão a primeira experiência e o primeiro susto.",
+      "tags": ["floresta", "ermo", "ceu-aberto"],
+      "calmo": "Os campos estão quietos {periodo}. Um javali pasta longe da trilha e nem levanta a cabeça."
+    },
+    {
+      "id": "labirinto",
+      "nome": "Torre do labirinto",
+      "descricao": "A torre que liga um andar ao próximo: corredores de pedra, salas de armadilha e, no topo, a porta dupla da sala do chefe.",
+      "tags": ["ruinas", "ermo"],
+      "calmo": "Os corredores da torre ecoam passos que não são do grupo {periodo}, mas nada aparece. Ainda."
+    },
+    {
+      "id": "floresta-dos-elfos",
+      "nome": "Floresta da Névoa (3º andar)",
+      "descricao": "Árvores enormes, névoa até a cintura e dois povos de elfos, os negros e os da floresta, em guerra por relíquias antigas.",
+      "tags": ["floresta", "sobrenatural", "ermo"],
+      "calmo": "A névoa da floresta {periodo} esconde o acampamento élfico até o grupo quase tropeçar nas tendas."
+    },
+    {
+      "id": "floresta-errante",
+      "nome": "Floresta Errante (35º andar)",
+      "descricao": "Um bosque cujos quadrados de mapa trocam de lugar a cada minuto; quem entra sem cristal de teleporte pode não achar a saída.",
+      "tags": ["floresta", "ermo", "sobrenatural"],
+      "calmo": "A floresta muda de forma {periodo} enquanto o grupo anda. O mesmo pinheiro torto aparece pela terceira vez."
+    },
+    {
+      "id": "algade",
+      "nome": "Algade (50º andar)",
+      "descricao": "Uma cidade de vielas que não acabam, com lojas de jogador, tavernas escuras e gente que vende qualquer informação por um preço.",
+      "tags": ["cidade", "mercado", "taverna", "seguro"],
+      "calmo": "Algade {periodo} cheira a carne de churrasco virtual e a pão que ninguém precisa comer. Os becos continuam se dobrando."
+    },
+    {
+      "id": "masmorra-oculta",
+      "nome": "Masmorra sob a Cidade dos Começos",
+      "descricao": "Um calabouço de nível alto escondido debaixo da cidade do 1º andar, com uma sala no fundo que não parece feita para jogadores.",
+      "tags": ["subterraneo", "ruinas", "sobrenatural"],
+      "escondido": true,
+      "calmo": "Gotas caem do teto da masmorra {periodo}. Os monstros daqui são fortes demais para estar embaixo da primeira cidade."
+    }
+  ],
+  "personagens": {
+    "foraDosEncontros": ["Yui"],
+    "elencoDaEpoca": [
+      {
+        "condicao": "Aincrad",
+        "nomes": [
+          "Kirigaya Kazuto/Kirito",
+          "Yuuki Asuna",
+          "Klein",
+          "Shinozaki Rika/Lisbeth",
+          "Ayano Keiko/Silica",
+          "Sachi",
+          "Argo/Hosaka Carina Tomo",
+          "Yolko",
+          "Rosalia",
+          "Kayaba Akihiko/Heathcliff",
+          "Kizmel",
+          "Strea",
+          "Takemiya Kotone/Philia",
+          "Tozawa Misumi/Mito"
+        ]
+      }
+    ],
+    "grupos": {
+      "jogadores": [
+        "Kirigaya Kazuto/Kirito",
+        "Yuuki Asuna",
+        "Klein",
+        "Shinozaki Rika/Lisbeth",
+        "Ayano Keiko/Silica",
+        "Sachi",
+        "Argo/Hosaka Carina Tomo",
+        "Yolko",
+        "Rosalia",
+        "Kayaba Akihiko/Heathcliff",
+        "Strea",
+        "Takemiya Kotone/Philia",
+        "Tozawa Misumi/Mito"
+      ],
+      "linha-de-frente": ["Kirigaya Kazuto/Kirito", "Yuuki Asuna", "Klein", "Kayaba Akihiko/Heathcliff", "Tozawa Misumi/Mito", "Strea"],
+      "artesaos": ["Shinozaki Rika/Lisbeth", "Argo/Hosaka Carina Tomo"],
+      "laranjas": ["Rosalia"],
+      "elfos": ["Kizmel"]
+    },
+    "rotinas": {
+      "Kirigaya Kazuto/Kirito": { "manha": "labirinto", "tarde": "labirinto", "noite": "algade" },
+      "Yuuki Asuna": { "manha": "tolbana", "tarde": "labirinto" },
+      "Klein": { "tarde": "campos", "noite": "algade" },
+      "Shinozaki Rika/Lisbeth": { "manha": "algade", "tarde": "algade" },
+      "Argo/Hosaka Carina Tomo": { "tarde": "tolbana", "noite": "algade" },
+      "Kizmel": { "manha": "floresta-dos-elfos", "tarde": "floresta-dos-elfos", "noite": "floresta-dos-elfos" },
+      "Ayano Keiko/Silica": { "tarde": "floresta-errante", "noite": "algade" },
+      "Kayaba Akihiko/Heathcliff": { "tarde": "labirinto", "noite": "algade" }
+    }
+  },
+  "inimigos": {
+    "fera": { "nome": "Javali frenético", "figurante": false },
+    "fera-grande": { "nome": "Lobo líder da matilha", "figurante": false },
+    "monstro": { "nome": "Sentinela kobold", "figurante": false },
+    "monstro-venenoso": { "nome": "Nepente", "figurante": false },
+    "espectro": { "nome": "Espectro do labirinto", "figurante": false },
+    "gigante": { "nome": "Golem de pedra", "figurante": false },
+    "bandido": { "nome": "Jogador laranja" },
+    "capanga": { "nome": "Capanga de guilda laranja" },
+    "veterano": { "nome": "Jogador vermelho" },
+    "assassino": { "nome": "Assassino de jogadores" },
+    "guarda": { "nome": "Patrulha do Exército" },
+    "soldado": { "nome": "Soldado do Exército de Libertação" }
+  },
+  "faccoes": {
+    "linha-de-frente": { "nome": "Linha de frente (os clareadores)", "grupo": "linha-de-frente", "rivais": ["laranjas"] },
+    "laranjas": { "nome": "Guildas laranja", "grupo": "laranjas", "rivais": ["linha-de-frente"] },
+    "elfos-negros": { "nome": "Elfos negros de Lyusula", "grupo": "elfos" }
+  },
+  "eventos": [
+    {
+      "id": "feira-de-algade",
+      "nome": "Feira de sábado em Algade",
+      "descricao": "Todo sábado, os artesãos abrem banca nas vielas de Algade e trocam o que os grupos de ataque trouxeram dos andares de cima.",
+      "dias": { "semana": 6 },
+      "lugar": "algade"
+    },
+    {
+      "id": "vespera-de-natal",
+      "nome": "Véspera de Natal em Aincrad",
+      "descricao": "Diz o rumor que, na véspera de Natal, um chefe de evento aparece sob um pinheiro da Floresta Errante carregando um item que traz de volta quem acabou de morrer.",
+      "dias": { "cada": 60, "deslocamento": 20, "duracao": 1 },
+      "lugar": "floresta-errante"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "jogo-da-morte",
+      "titulo": "O jogo da morte",
+      "capitulos": [
+        {
+          "titulo": "A praça",
+          "objetivo": "O sino da Cidade dos Começos tocou sozinho e puxou todo mundo para a praça central. Vá até lá.",
+          "lugar": "cidade-dos-comecos",
+          "situacoes": ["obras/sword-art-online/a-praca"],
+          "concluido": { "flag": { "nome": "aincrad", "min": 1 } }
+        },
+        {
+          "titulo": "A reunião de Tolbana",
+          "objetivo": "Um mês depois, alguém achou a sala do chefe do 1º andar e marcou uma reunião no anfiteatro de Tolbana. Vá até a vila.",
+          "lugar": "tolbana",
+          "periodo": "tarde",
+          "situacoes": ["obras/sword-art-online/reuniao-de-tolbana"],
+          "concluido": { "flag": { "nome": "aincrad", "min": 2 } }
+        },
+        {
+          "titulo": "O senhor dos kobolds",
+          "objetivo": "O grupo de ataque sobe a torre do labirinto amanhã cedo. Esteja na porta da sala do chefe.",
+          "lugar": "labirinto",
+          "situacoes": ["obras/sword-art-online/senhor-dos-kobolds"],
+          "concluido": { "flag": { "nome": "aincrad", "min": 3 } }
+        },
+        {
+          "titulo": "A guerra dos elfos",
+          "objetivo": "No 3º andar, uma missão de campanha chama quem quiser ajudar os elfos negros. Entre na Floresta da Névoa.",
+          "lugar": "floresta-dos-elfos",
+          "quando": { "flag": { "nome": "espirito", "min": 1 } },
+          "situacoes": ["obras/sword-art-online/guerra-dos-elfos"],
+          "concluido": { "flag": { "nome": "aincrad", "min": 4 } }
+        },
+        {
+          "titulo": "A mão de Titã",
+          "objetivo": "Uma jogadora simpática ofereceu um serviço bem pago na Floresta Errante, no 35º andar. Vá até lá.",
+          "lugar": "floresta-errante",
+          "quando": { "flag": { "nome": "espirito", "max": 0 } },
+          "situacoes": ["obras/sword-art-online/mao-de-tita"],
+          "concluido": { "flag": { "nome": "aincrad", "min": 4 } }
+        },
+        {
+          "titulo": "O 75º andar",
+          "objetivo": "A linha de frente vai enfrentar o chefe do 75º andar, e quem quiser sair deste jogo precisa estar lá. Suba a torre do labirinto.",
+          "lugar": "labirinto",
+          "situacoes": ["obras/sword-art-online/setenta-e-cinco"],
+          "concluido": { "flag": { "nome": "aincrad", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "guardiao",
+          "titulo": "O guardião do topo",
+          "quando": { "flag": "lado-do-criador" },
+          "texto": "Aincrad não acaba no 75º andar. {contractor} sobe com o criador até o centésimo, onde a última sala espera quem chegar. Lá embaixo, milhares de jogadores continuam lutando para alcançar um chefe que, agora, tem o rosto de {contractor}."
+        },
+        {
+          "id": "libertacao",
+          "titulo": "Todo mundo para casa",
+          "quando": { "todas": [{ "flag": { "nome": "espirito", "min": 3 } }, { "reputacao": { "faccao": "linha-de-frente", "min": 20 } }] },
+          "texto": "O aviso de jogo concluído aparece no céu de pedra, e o castelo começa a se desfazer em vidro. Antes da luz branca, jogadores que {contractor} nunca viu vêm agradecer, um por um, pelos guias, pelos avisos, pelas vezes em que ninguém ficou para trás."
+        },
+        {
+          "id": "beater",
+          "titulo": "O beater",
+          "quando": { "flag": { "nome": "espirito", "max": -2 } },
+          "texto": "O jogo acaba e todo mundo sai, e o nome de {contractor} vai junto como uma palavra feia. Quem estava na linha de frente lembra de alguém forte, rápido e sozinho, que nunca dividiu um item nem um aviso. Funcionou. Ninguém agradece."
+        },
+        {
+          "id": "os-que-voltaram",
+          "titulo": "Os que voltaram",
+          "quando": { "flag": { "nome": "espirito", "min": 1 } },
+          "texto": "O castelo desaba em pedaços de luz. Nem todo mundo que entrou sai, mas quem saiu lembra de {contractor} em algum andar, dividindo uma poção, segurando uma porta, contando o que sabia."
+        }
+      ],
+      "fim": "O aviso de jogo concluído soa no 75º andar. Aincrad se desfaz em luz, e {contractor} sai de um jogo que ninguém escolheu jogar até o fim."
+    }
+  ]
+}

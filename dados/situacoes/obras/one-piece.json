@@ -1,0 +1,927 @@
+{
+  "_sobre": "One Piece (condição Four Seas): a campanha 'Ventos do East Blue' (flags east-blue e bandeira; ver dados/mundos/one-piece.json) e a vida entre as ilhas do East Blue. A flag bandeira soma o jeito do contractor: ficar do lado de quem não tem ninguém, mesmo contra a lei, sobe; resolver pela Marinha, pela recompensa e pela ordem desce. Ela escolhe a rota de Cocoyasi (libertar a vila ou cobrar a recompensa) e, com a reputação, o final. Gente do cânone que não está no banco aparece sem nome (o capitão da base, o prefeito).",
+  "comum": { "quando": { "obra": "One Piece", "condicaoDoMundo": "Four Seas" } },
+  "situacoes": [
+    {
+      "id": "base-de-shells-town",
+      "titulo": "A base de Shells Town",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "shells-town",
+      "texto": [
+        "Em Shells Town, a praça se esvazia quando um marinheiro passa. Uma dona de restaurante explica baixinho: o capitão da base, um homem com um machado no lugar da mão, manda prender quem olha torto, e o filho dele manda no resto.",
+        "Atrás do muro do quartel, um espadachim está amarrado a um poste no sol há dias, por ter defendido uma menina do cachorro do filho do capitão. Ninguém tem coragem de levar água para ele."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pular o muro à noite e soltar o espadachim",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["As cordas caem sem barulho. O espadachim pega as espadas de volta no depósito e diz que agora deve uma. Quando o sol nasce, o poste está vazio e a cidade inteira finge que não sabe de nada, sorrindo."],
+            "efeitos": [{ "xp": 7 }, { "flag": { "nome": "bandeira", "somar": 1 } }, { "reputacao": { "faccao": "vilas", "valor": 8 } }, { "reputacao": { "faccao": "marinha", "valor": -8 } }, { "flag": { "nome": "east-blue", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["Um sentinela vê a corda balançando. O pátio enche de marinheiros, e o espadachim, já solto, escolhe lutar ao lado do grupo."],
+            "efeitos": [
+              { "flag": { "nome": "bandeira", "somar": 1 } },
+              { "reputacao": { "faccao": "marinha", "valor": -12 } },
+              { "flag": { "nome": "east-blue", "valor": 1 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "soldado", "quantidade": "3-4" }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os marinheiros recuam para dentro do quartel. Na praça, alguém começa a aplaudir, e depois a cidade inteira."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "vilas", "valor": 10 } }] },
+                  "derrota": { "texto": ["O grupo acorda numa cela. De madrugada, a grade abre sozinha: alguém da cidade roubou a chave. O espadachim já tinha sumido."] },
+                  "fuga": { "texto": ["O grupo pula o muro de volta com o espadachim. Ninguém na cidade viu nada, e todo mundo viu tudo."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Levar provas dos abusos ao quartel-general da Marinha",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Depoimentos, contas da taxa que o capitão inventou, um recibo assinado pelo filho dele. A carta segue no navio-correio, e em três dias um comodoro desembarca. O capitão sai algemado, e os marinheiros da base respiram aliviados."],
+            "efeitos": [{ "xp": 7 }, { "flag": { "nome": "bandeira", "somar": -1 } }, { "reputacao": { "faccao": "marinha", "valor": 15 } }, { "reputacao": { "faccao": "vilas", "valor": 5 } }, { "flag": { "nome": "east-blue", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["A carta some no caminho, e o capitão fica sabendo quem escreveu. O grupo passa a ser seguido. Mesmo assim, o comodoro acaba vindo, uma semana depois, por outra denúncia."],
+            "efeitos": [{ "xp": 4 }, { "dano": 10 }, { "flag": { "nome": "bandeira", "somar": -1 } }, { "reputacao": { "faccao": "marinha", "valor": 5 } }, { "flag": { "nome": "east-blue", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Juntar a cidade para depor em público, todos de uma vez",
+          "quando": { "temAlguma": ["talents/communication-talent", "talents/performance-talent"] },
+          "dica": "Um Talent de palavra: medo se desfaz quando ninguém está sozinho.",
+          "resultado": {
+            "texto": ["Primeiro a dona do restaurante, depois o pescador, depois a menina. Em uma hora, a praça inteira está falando, e os próprios marinheiros baixam as armas. O capitão fica sozinho no portão do quartel, e sabe disso."],
+            "efeitos": [{ "xp": 9 }, { "reputacao": { "faccao": "vilas", "valor": 15 } }, { "reputacao": { "faccao": "marinha", "valor": 5 } }, { "flag": { "nome": "east-blue", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mordomo-de-syrup",
+      "titulo": "O mordomo de Syrup",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "vila-syrup",
+      "alvo": { "nome": "Kuro", "obra": "One Piece" },
+      "texto": [
+        "Na praia ao norte de Syrup, de madrugada, o grupo vê o mordomo da mansão do morro, impecável de óculos, conversando com um hipnotizador de chapéu. O plano é simples: piratas atacam a vila amanhã, a herdeira morre 'no ataque', e o mordomo herda tudo.",
+        "{alvo} ajeita os óculos com a palma da mão. Três anos de serviço esperando este dia. Na vila, ninguém vai acreditar num aviso: o garoto da vila já gritou 'piratas' vezes demais."
+      ],
+      "escolhas": [
+        {
+          "texto": "Segurar a ladeira da praia quando os piratas desembarcarem",
+          "resultado": {
+            "texto": ["Antes do sol, o navio do Gato Preto encosta. A ladeira é estreita, e quem segura em cima tem vantagem. Quando a tripulação recua, quem desce a ladeira, sem óculos, é {alvo}."],
+            "efeitos": [
+              { "flag": { "nome": "bandeira", "somar": 1 } },
+              { "flag": { "nome": "east-blue", "valor": 2 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "capanga", "quantidade": 2 }],
+                  "vitoria": {
+                    "texto": ["{alvo} cai na areia, e os piratas carregam o capitão de volta para o navio. A vila acorda sem saber de nada, e a herdeira, na mansão, nunca soube como chegou perto."],
+                    "efeitos": [{ "xp": 12 }, { "reputacao": { "faccao": "vilas", "valor": 15 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo segurou a ladeira de Syrup contra o Gato Preto.", "pessoa": { "nome": "Kaya", "obra": "One Piece" }, "chave": "syrup-salva", "peso": 2, "eco": "Em {lugar}, contam que forasteiros seguraram a ladeira da praia numa madrugada que ninguém da vila viu." } }]
+                  },
+                  "derrota": {
+                    "texto": ["O grupo cai na ladeira, mas o barulho acordou a vila inteira. Com gente demais olhando, o plano do mordomo não serve mais, e o navio do Gato Preto vai embora antes do meio-dia."],
+                    "efeitos": [{ "reputacao": { "faccao": "vilas", "valor": 5 } }]
+                  },
+                  "fuga": { "texto": ["O grupo recua morro acima e toca o sino da igreja. A vila acorda armada de vassoura e frigideira, e os piratas, sem surpresa, desistem."], "efeitos": [{ "reputacao": { "faccao": "vilas", "valor": 8 } }] },
+                  "captura": {
+                    "texto": ["{alvo} fica de joelhos na areia, a garra quebrada, sem acreditar que três anos de plano acabaram numa praia. O contrato da Company fecha antes que ele invente o próximo nome."],
+                    "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "vilas", "valor": 15 } }]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Contar tudo à herdeira, com prova, antes do ataque",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O caderno do mordomo, com as datas, convence. A herdeira manda chamar a vila inteira, e quando o navio do Gato Preto aparece, a praia está cheia de gente com tocha. {alvo} some na confusão, e o navio dá meia-volta."],
+            "efeitos": [{ "xp": 9 }, { "flag": { "nome": "bandeira", "somar": 1 } }, { "reputacao": { "faccao": "vilas", "valor": 12 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo abriu os olhos da herdeira de Syrup sobre o mordomo.", "pessoa": { "nome": "Kaya", "obra": "One Piece" }, "chave": "syrup-salva", "peso": 2, "eco": "Em {lugar}, a criada da mansão ainda agradece aos forasteiros que desmascararam o mordomo." } }, { "flag": { "nome": "east-blue", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["Ela não acredita: o mordomo cuidou dela a vida inteira. Mas a dúvida fica, e ela não sai da mansão no dia seguinte. Os piratas desembarcam, saqueiam duas casas da praia e não acham ninguém para culpar."],
+            "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "vilas", "valor": -3 } }, { "flag": { "nome": "east-blue", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Mandar um aviso para a base da Marinha e deixar a lei cuidar",
+          "resultado": {
+            "texto": ["O navio da Marinha chega à tarde, tarde demais para a praia, a tempo para a mansão. Os piratas fogem, a herdeira vive, e o relatório da Marinha não cita o grupo em lugar nenhum."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "bandeira", "somar": -1 } }, { "reputacao": { "faccao": "marinha", "valor": 10 } }, { "dano": 10 }, { "flag": { "nome": "east-blue", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Afundar o navio do Gato Preto antes de ele chegar à praia",
+          "quando": { "temAlguma": ["talents/covert-talent", "talents/engineering-talent"] },
+          "dica": "Covert ou Engineering Talent: um navio sem leme não ataca ninguém.",
+          "resultado": {
+            "texto": ["De madrugada, um bote silencioso até o navio ancorado, e o leme fica preso de um jeito que só um estaleiro resolve. Ao amanhecer, os piratas encalham a meia milha da praia, e {alvo} assiste ao plano de três anos ficar na areia."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "bandeira", "somar": 1 } }, { "reputacao": { "faccao": "vilas", "valor": 10 } }, { "reputacao": { "faccao": "piratas", "valor": -10 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo encalhou o navio do Gato Preto antes do ataque a Syrup.", "pessoa": { "nome": "Kaya", "obra": "One Piece" }, "chave": "syrup-salva", "peso": 2, "eco": "Em {lugar}, os pescadores ainda apontam o casco encalhado do Gato Preto e falam de quem o deixou ali." } }, { "flag": { "nome": "east-blue", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "restaurante-no-mar",
+      "titulo": "O restaurante no mar",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "baratie",
+      "alvo": { "nome": "Don Krieg", "obra": "One Piece" },
+      "texto": [
+        "Um galeão aos pedaços encosta no Baratie. Dele desce {alvo}, de armadura dourada, carregado por dois homens porque não come há dias. O velho cozinheiro de perna de pau manda servir: no Baratie, quem tem fome come.",
+        "Com a barriga cheia, {alvo} se levanta e anuncia que vai ficar com o restaurante. A frota dele, cem homens famintos, espera lá fora."
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar ao lado dos cozinheiros nas barbatanas do restaurante",
+          "resultado": {
+            "texto": ["As barbatanas do Baratie se abrem em plataforma de luta, e os cozinheiros pegam as facas. {alvo} vem com tudo o que a armadura esconde."],
+            "efeitos": [
+              { "flag": { "nome": "east-blue", "valor": 3 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "capanga", "quantidade": "2-3" }],
+                  "vitoria": {
+                    "texto": ["A armadura dourada afunda primeiro. Os homens dele recolhem o capitão e somem no mar. O velho cozinheiro serve o grupo de graça, resmungando que é só desta vez."],
+                    "efeitos": [{ "xp": 12 }, { "flag": { "nome": "bandeira", "somar": 1 } }, { "reputacao": { "faccao": "piratas", "valor": -10 } }, { "reputacao": { "faccao": "vilas", "valor": 8 } }]
+                  },
+                  "derrota": { "texto": ["O grupo cai na plataforma. Quem segura o Baratie são os cozinheiros, e um deles passa a noite costurando o grupo na cozinha."], "efeitos": [{ "reputacao": { "faccao": "vilas", "valor": 3 } }] },
+                  "fuga": { "texto": ["O grupo pula para o bote. O Baratie se vira sozinho, como sempre se virou, e ninguém lá esquece quem pulou."], "efeitos": [{ "reputacao": { "faccao": "vilas", "valor": -5 } }] },
+                  "captura": {
+                    "texto": ["{alvo} desaba na plataforma, a armadura rachada de ponta a ponta, sem uma arma escondida que sobre. O contrato da Company aceita o homem que quis comprar a Grand Line com fome alheia."],
+                    "efeitos": [{ "xp": 10 }, { "flag": { "nome": "bandeira", "somar": 1 } }]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Acender o sinal para o navio da Marinha que patrulha perto",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O sinal sobe, e em meia hora um navio da Marinha aparece no horizonte. A frota faminta não quer guerra com canhão: {alvo} recua xingando, e o tenente da patrulha leva o crédito, e o grupo, uma menção no relatório."],
+            "efeitos": [{ "xp": 7 }, { "flag": { "nome": "bandeira", "somar": -1 } }, { "reputacao": { "faccao": "marinha", "valor": 12 } }, { "flag": { "nome": "east-blue", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["O sinal molha e não sobe. A Marinha chega só no fim da tarde, depois de o Baratie perder metade das mesas. O tenente anota o nome do grupo mesmo assim."],
+            "efeitos": [{ "xp": 4 }, { "dano": 15 }, { "flag": { "nome": "bandeira", "somar": -1 } }, { "reputacao": { "faccao": "marinha", "valor": 5 } }, { "flag": { "nome": "east-blue", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Convencer os homens da frota de que estão do lado errado da panela",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Um deles, o que primeiro pediu comida, larga a arma. Depois outro. {alvo} fica com a armadura, a fúria e ninguém para mandar, e acaba levado pelo bote que sobrou. Os homens comem mais uma vez antes de ir embora, sem capitão."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "bandeira", "somar": 2 } }, { "reputacao": { "faccao": "vilas", "valor": 10 } }, { "flag": { "nome": "east-blue", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["A fome fala mais alto que o grupo. A frota avança, e o Baratie aguenta porque os cozinheiros sabem brigar. O grupo sai com hematomas e um prato de sopa por conta da casa."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }, { "flag": { "nome": "bandeira", "somar": 1 } }, { "flag": { "nome": "east-blue", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "arlong-park",
+      "titulo": "Arlong Park",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "cocoyasi",
+      "alvo": { "nome": "Arlong", "obra": "One Piece" },
+      "texto": [
+        "Cocoyasi paga para existir: cem mil berries por adulto, cinquenta mil por criança, todo mês, a {alvo} e aos homens-peixe de Arlong Park. Quem não paga não aparece mais. O capitão da 16ª Divisão da Marinha, que deveria cuidar disso, janta com o pirata.",
+        "Hoje é dia de cobrança, e uma família não tem o dinheiro. A vila inteira está de enxadas na mão, decidida a morrer de pé.",
+        { "quando": { "companion": { "nome": "Nami" } }, "texto": "Nami está muito quieta desde que o grupo desembarcou. Conhece cada telhado desta vila, e cada homem-peixe pelo nome." },
+        { "quando": { "lembra": "syrup-salva" }, "texto": "Um pescador de Syrup, de passagem, reconhece o grupo e espalha a história da ladeira. Algumas enxadas baixam um pouco: talvez hoje não seja dia de morrer." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir até Arlong Park e derrubar o dono dela",
+          "resultado": {
+            "texto": ["O portão de Arlong Park cede no segundo golpe. Lá dentro, {alvo} se levanta da cadeira, mostra os dentes de serra e diz que humano nenhum põe o pé ali."],
+            "efeitos": [
+              { "flag": { "nome": "east-blue", "valor": 4 } },
+              { "flag": { "nome": "bandeira", "somar": 1 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "gigante", "quantidade": 1, "tier": "dr - 1" }],
+                  "podeFugir": false,
+                  "vitoria": {
+                    "texto": ["A fortaleza desaba sobre o próprio dono. Quando a poeira baixa, a vila está no portão, chorando e rindo ao mesmo tempo. Os mapas das paredes viram fogueira na praça."],
+                    "efeitos": [{ "xp": 18 }, { "reputacao": { "faccao": "vilas", "valor": 25 } }, { "reputacao": { "faccao": "piratas", "valor": -15 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo derrubou Arlong Park e devolveu Cocoyasi à vila.", "pessoa": { "nome": "Nojiko", "obra": "One Piece" }, "chave": "cocoyasi-livre", "peso": 3, "eco": "Em {lugar}, as crianças brincam nas ruínas de Arlong Park e contam, cada vez maior, a história de quem a derrubou." } }]
+                  },
+                  "derrota": {
+                    "texto": ["O grupo cai no pátio, mas não sozinho: a vila entrou atrás com as enxadas. Arlong Park não desaba hoje, mas a cobrança também não acontece. Os homens-peixe passam a dormir com o portão trancado."],
+                    "efeitos": [{ "reputacao": { "faccao": "vilas", "valor": 10 } }]
+                  },
+                  "captura": {
+                    "texto": ["{alvo} fica preso nos escombros da própria torre, os dentes quebrados, olhando para os humanos que jurou que nunca o derrubariam. A Company fecha o contrato, e a vila assiste em silêncio, sem pena."],
+                    "efeitos": [{ "xp": 15 }, { "reputacao": { "faccao": "vilas", "valor": 25 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo levou Arlong embora de Cocoyasi.", "pessoa": { "nome": "Nojiko", "obra": "One Piece" }, "chave": "cocoyasi-livre", "peso": 3, "eco": "Em {lugar}, as crianças brincam nas ruínas de Arlong Park e contam de quem levou o dono dela embora." } }]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pagar a cobrança da família hoje e ganhar tempo para a vila se organizar",
+          "teste": { "tipo": "administrativo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O grupo paga, e enquanto os homens-peixe contam o dinheiro, organiza a vila: turnos, esconderijos, um caminho pelo mangue. Quando a próxima cobrança vem, Arlong Park encontra a vila vazia e o porto incendiado atrás de si. A fortaleza não cai, mas o domínio acaba."],
+            "efeitos": [{ "xp": 12 }, { "creditos": "0 - dr" }, { "flag": { "nome": "bandeira", "somar": 1 } }, { "reputacao": { "faccao": "vilas", "valor": 15 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo pagou a cobrança de uma família de Cocoyasi e organizou a fuga da vila.", "pessoa": { "nome": "Nojiko", "obra": "One Piece" }, "chave": "cocoyasi-livre", "peso": 2, "eco": "Em {lugar}, a família que não tinha o dinheiro deixa uma tangerina na porta de quem pagou por ela." } }, { "flag": { "nome": "east-blue", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O dinheiro serve hoje. O plano vaza para Arlong Park, e os homens-peixe cobram o dobro de quem ajudou. A vila se divide entre quem culpa o grupo e quem agradece."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "0 - dr" }, { "dano": 15 }, { "reputacao": { "faccao": "vilas", "valor": 3 } }, { "flag": { "nome": "east-blue", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "recompensa-de-arlong",
+      "titulo": "A recompensa de Arlong",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "cocoyasi",
+      "alvo": { "nome": "Arlong", "obra": "One Piece" },
+      "texto": [
+        "O cartaz diz vinte milhões de berries. O capitão da 16ª Divisão, um homem de bigode fino, diz outra coisa: que Arlong Park é assunto encerrado, e que forasteiros caçando recompensa na área dele vão ter problemas com a papelada.",
+        "Em Cocoyasi, a vila olha o grupo como olha qualquer um que chega armado: esperando a cobrança.",
+        { "quando": { "companion": { "nome": "Nami" } }, "texto": "Nami lê o cartaz e não diz nada. Depois pergunta, baixo, quanto a Marinha paga por informação sobre um capitão que aceita suborno." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pegar {alvo} vivo e entregar à Marinha por cima do capitão local",
+          "resultado": {
+            "texto": ["O grupo entra em Arlong Park com um mandado da Marinha que o capitão local não pode ignorar. {alvo} ri do papel até o primeiro golpe."],
+            "efeitos": [
+              { "flag": { "nome": "east-blue", "valor": 4 } },
+              { "flag": { "nome": "bandeira", "somar": -1 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "gigante", "quantidade": 1, "tier": "dr - 1" }],
+                  "podeFugir": false,
+                  "vitoria": {
+                    "texto": ["{alvo} sai de Arlong Park acorrentado num navio da Marinha. A recompensa vem com carimbo e um elogio por escrito. A vila assiste do cais, sem aplaudir, mas sem medo pela primeira vez em anos."],
+                    "efeitos": [{ "xp": 15 }, { "creditos": "dr*2" }, { "reputacao": { "faccao": "marinha", "valor": 20 } }, { "reputacao": { "faccao": "vilas", "valor": 10 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo entregou Arlong à Marinha e livrou Cocoyasi.", "pessoa": { "nome": "Nojiko", "obra": "One Piece" }, "chave": "cocoyasi-livre", "peso": 3, "eco": "Em {lugar}, contam que Arlong saiu acorrentado num navio da Marinha, e que foram forasteiros que puseram a corrente." } }]
+                  },
+                  "derrota": { "texto": ["O grupo é jogado no mar diante de Arlong Park. O capitão local arquiva o mandado com prazer. A recompensa continua no cartaz."], "efeitos": [{ "reputacao": { "faccao": "marinha", "valor": 3 } }] },
+                  "captura": {
+                    "texto": ["{alvo} não sai num navio da Marinha: sai com a Company. O capitão de bigode fica com o mandado inútil na mão e cara de quem perdeu um sócio. A vila não pergunta para onde o pirata foi, só se ele volta."],
+                    "efeitos": [{ "xp": 13 }, { "reputacao": { "faccao": "vilas", "valor": 15 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo levou Arlong embora de Cocoyasi.", "pessoa": { "nome": "Nojiko", "obra": "One Piece" }, "chave": "cocoyasi-livre", "peso": 3, "eco": "Em {lugar}, ninguém sabe para onde Arlong foi, só que não voltou." } }]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Provar que o capitão da 16ª Divisão está na folha de pagamento de Arlong",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O livro-caixa de Arlong Park, copiado de madrugada por uma janela, tem o nome do capitão em cada mês. Uma cópia vai para o quartel-general, outra para o jornal. Em uma semana, a 16ª Divisão tem capitão novo, e Arlong Park, um cerco."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "bandeira", "somar": -1 } }, { "reputacao": { "faccao": "marinha", "valor": 15 } }, { "reputacao": { "faccao": "vilas", "valor": 12 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo derrubou o capitão corrupto que protegia Arlong Park.", "pessoa": { "nome": "Nojiko", "obra": "One Piece" }, "chave": "cocoyasi-livre", "peso": 2, "eco": "Em {lugar}, a vila conta que um livro-caixa fez mais que muita espada." } }, { "flag": { "nome": "east-blue", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O livro está lá, mas o grupo é visto. O capitão chega primeiro ao quartel-general com outra história. A investigação abre, lenta, e Cocoyasi continua pagando enquanto isso."],
+            "efeitos": [{ "xp": 5 }, { "dano": 10 }, { "flag": { "nome": "bandeira", "somar": -1 } }, { "reputacao": { "faccao": "marinha", "valor": 3 } }, { "flag": { "nome": "east-blue", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Aceitar a parte que {alvo} oferece para o grupo ir embora",
+          "resultado": {
+            "texto": ["Um baú de berries e um aperto de mão com pele de tubarão. O grupo vai embora de Cocoyasi rico, e a vila vê o barco partir sem surpresa nenhuma."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr*2" }, { "flag": { "nome": "bandeira", "somar": -2 } }, { "reputacao": { "faccao": "piratas", "valor": 10 } }, { "reputacao": { "faccao": "vilas", "valor": -20 } }, { "lembrar": { "tipo": "traicao", "texto": "O grupo aceitou o dinheiro de Arlong e deixou Cocoyasi como estava.", "pessoa": { "nome": "Nojiko", "obra": "One Piece" }, "chave": "cocoyasi-vendida", "peso": 2, "eco": "Em {lugar}, quando um barco de forasteiros aparece, as mães chamam as crianças para dentro." } }, { "flag": { "nome": "east-blue", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cidade-do-fim",
+      "titulo": "A cidade do começo e do fim",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "loguetown",
+      "alvo": { "nome": "Smoker", "obra": "One Piece" },
+      "texto": [
+        "Na praça de Loguetown, o cadafalso onde o Rei dos Piratas morreu ainda está de pé. Hoje tem gente em cima dele: um palhaço de nariz vermelho, com a tripulação em volta, prestes a fazer um espetáculo de execução com um forasteiro amarrado.",
+        "O céu escurece de um jeito errado. E no cais, {alvo} já fechou o porto inteiro: nenhum navio sai de Loguetown sem passar por ele.",
+        { "quando": { "lembra": "cocoyasi-livre" }, "texto": "O jornal da manhã falava de Cocoyasi. {alvo} deve ter lido: olha o grupo como quem já leu o nome antes." },
+        { "quando": { "lembra": "cocoyasi-vendida" }, "texto": "Um vendedor de peixe cospe no chão quando o grupo passa. A notícia de Cocoyasi viajou mais rápido que o barco." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Tirar o forasteiro do cadafalso e furar o bloqueio no meio da tempestade",
+          "resultado": {
+            "texto": ["Um raio cai no cadafalso, e a praça vira correria. No cais, a fumaça se fecha num muro. {alvo} não grita: só aponta para o grupo e avança."],
+            "efeitos": [
+              { "flag": { "nome": "east-blue", "valor": 5 } },
+              { "flag": { "nome": "bandeira", "somar": 1 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "letal": false,
+                  "vitoria": {
+                    "texto": ["A fumaça se desfaz no vento da tempestade. {alvo} fica no cais, de charuto apagado, vendo o barco do grupo sumir rumo ao farol. Ninguém ali sabe se ele perdeu ou deixou passar."],
+                    "efeitos": [{ "xp": 15 }, { "reputacao": { "faccao": "marinha", "valor": -10 } }, { "reputacao": { "faccao": "vilas", "valor": 5 } }]
+                  },
+                  "derrota": {
+                    "texto": ["O grupo cai na fumaça, mas a tempestade não espera ninguém. Uma onda solta o barco do cais, e quem acorda já está em mar aberto, com o farol de Loguetown ficando para trás."],
+                    "efeitos": [{ "reputacao": { "faccao": "marinha", "valor": -5 } }]
+                  },
+                  "fuga": { "texto": ["O grupo dá a volta pelo cais dos pescadores, molhado até os ossos. Quando a fumaça chega, só encontra a corda cortada."], "efeitos": [{ "reputacao": { "faccao": "marinha", "valor": -5 } }] },
+                  "captura": {
+                    "texto": ["{alvo} cai de joelhos na chuva, e o jitte bate no chão do cais. O contrato fecha ali, diante da Marinha inteira de Loguetown, e o caçador de piratas mais teimoso do East Blue entra para um grupo que ele jurou prender."],
+                    "efeitos": [{ "xp": 12 }, { "reputacao": { "faccao": "marinha", "valor": -15 } }]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar {alvo} a limpar a praça dos piratas antes da tempestade",
+          "teste": { "tipo": "social", "dificuldade": "3 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["{alvo} ouve o plano, solta fumaça pelo nariz e concorda. O grupo segura a praça, a Marinha prende o palhaço e a tripulação dele antes do primeiro raio, e o forasteiro do cadafalso sai inteiro. Um navio da Marinha leva o grupo até o farol."],
+            "efeitos": [{ "xp": 13 }, { "afinidade": 15 }, { "flag": { "nome": "bandeira", "somar": -1 } }, { "reputacao": { "faccao": "marinha", "valor": 15 } }, { "reputacao": { "faccao": "piratas", "valor": -10 } }, { "flag": { "nome": "east-blue", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} não confia em quem chega de fora oferecendo ajuda. Mas também não impede: o grupo tira o forasteiro do cadafalso sozinho, e a Marinha prende quem sobrou. O porto reabre no dia seguinte."],
+            "efeitos": [{ "xp": 8 }, { "dano": 10 }, { "flag": { "nome": "east-blue", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Deixar a praça para os outros e sair de fininho pelo cais dos pescadores",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Enquanto a praça grita e a Marinha corre, o barco do grupo sai entre os pesqueiros, com as velas abaixadas. Lá de trás, ninguém sabe dizer como o palhaço terminou."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "bandeira", "somar": -1 } }, { "flag": { "nome": "east-blue", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Um marinheiro vê o barco. Tiro de aviso, corda cortada às pressas, um mastro rachado. O grupo sai de Loguetown, mas sai devendo explicação."],
+            "efeitos": [{ "xp": 4 }, { "dano": 15 }, { "reputacao": { "faccao": "marinha", "valor": -5 } }, { "flag": { "nome": "east-blue", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "palhaco-e-o-mapa",
+      "titulo": "O palhaço e o mapa",
+      "categoria": "conflito",
+      "lugar": "orange-town",
+      "periodo": ["tarde", "noite"],
+      "alvo": { "nome": "Buggy the Clown", "obra": "One Piece" },
+      "intervalo": 5,
+      "texto": [
+        "No bar de Orange Town, a bandeira de nariz vermelho e uma festa que ninguém da cidade foi convidado. {alvo} quer um mapa da Grand Line que alguém escondeu na cidade, e promete um tiro de canhão por hora até aparecer.",
+        "Um velho de armadura improvisada, prefeito do que sobrou, está decidido a ir sozinho até o bar."
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar no bar antes do prefeito",
+          "resultado": {
+            "texto": ["A festa para quando o grupo entra. {alvo} tira o chapéu de capitão e manda o resto da tripulação abrir espaço."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "capanga", "quantidade": 2 }],
+                  "vitoria": {
+                    "texto": ["{alvo} se desmonta em pedaços para fugir e foge mesmo, xingando, por cima dos telhados. A tripulação vai atrás. O prefeito chora em cima da armadura."],
+                    "efeitos": [{ "xp": 9 }, { "reputacao": { "faccao": "vilas", "valor": 10 } }, { "reputacao": { "faccao": "piratas", "valor": -8 } }]
+                  },
+                  "derrota": { "texto": ["O grupo acorda numa jaula na praça. O cachorro da loja de ração rói a corda até ela ceder. A tripulação do palhaço já zarpou, com o mapa errado."] },
+                  "fuga": { "texto": ["O grupo sai pela janela dos fundos. Um tiro de canhão leva a parede do bar junto."] },
+                  "captura": {
+                    "texto": ["Os pedaços de {alvo} voltam a se juntar na frente do grupo, mas um pé fica preso debaixo de um barril. O resto do capitão palhaço reclama sem parar enquanto o contrato fecha, e a tripulação foge sem ele."],
+                    "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "vilas", "valor": 10 } }]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Vender a {alvo} um mapa falso muito convincente",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "troca" },
+          "sucesso": {
+            "texto": ["{alvo} examina o papel, ri alto e manda içar as velas na mesma hora. A tripulação zarpa rumo a um banco de areia que nem a maré lembra. Orange Town abre as janelas."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": -5 }, { "reputacao": { "faccao": "vilas", "valor": 8 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} olha o papel contra a luz e vê a tinta fresca. O canhão dispara duas vezes por hora, por desaforo, até o fim da tarde."],
+            "efeitos": [{ "xp": 2 }, { "dano": 15 }, { "afinidade": -10 }]
+          }
+        },
+        {
+          "texto": "Tirar o prefeito e o cachorro da linha de tiro e esperar o palhaço cansar",
+          "resultado": {
+            "texto": ["Duas casas viram entulho, a loja de ração não. De noite, a tripulação acha que a cidade não tem mais nada e vai embora. O prefeito agradece de má vontade, porque queria a briga."],
+            "efeitos": [{ "xp": 3 }, { "reputacao": { "faccao": "vilas", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bandeira-no-cais",
+      "titulo": "Bandeira no cais",
+      "categoria": "conflito",
+      "lugar": ["shells-town", "orange-town", "cocoyasi", "loguetown"],
+      "periodo": ["tarde", "noite"],
+      "intervalo": 4,
+      "alvo": { "banco": { "tierMin": "dr - 2", "tierMax": "dr", "grupo": "piratas" } },
+      "texto": [
+        "Um bote com bandeira de caveira amarrado no cais, e {alvo} cobrando 'pedágio' dos pescadores que voltam do mar: metade do peixe, ou o barco.",
+        "Uma pescadora mais velha se recusa. {alvo} manda a tripulação pegar o barco dela."
+      ],
+      "escolhas": [
+        {
+          "texto": "Se meter entre a pescadora e a tripulação",
+          "resultado": {
+            "texto": ["{alvo} olha o grupo de cima a baixo e manda a tripulação largar o barco e pegar as armas."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "bandido", "quantidade": 2 }],
+                  "vitoria": {
+                    "texto": ["{alvo} sai do cais nadando, sem o bote e sem o chapéu, jurando pelo mar inteiro que volta para acertar as contas. A pescadora divide o peixe com o grupo."],
+                    "efeitos": [
+                      { "xp": 7 },
+                      { "curar": 10 },
+                      { "reputacao": { "faccao": "vilas", "valor": 6 } },
+                      { "lembrar": { "tipo": "ofensa", "texto": "O grupo humilhou {alvo} no cais de {lugar}.", "pessoa": "alvo", "chave": "surra-no-cais", "peso": 2, "eco": "No cais de {lugar}, a pescadora ainda conta a história do pirata que saiu nadando." } },
+                      { "consequencia": { "situacao": "obras/one-piece/acerto-de-contas", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "{alvo} jurou voltar ao cais para acertar as contas." } }
+                    ]
+                  },
+                  "derrota": { "texto": ["O grupo fica no cais, e o barco da pescadora vai embora com o bote pirata. Ela ajuda a carregar o grupo para casa, sem uma palavra de reclamação."] },
+                  "fuga": { "texto": ["O grupo recua. A pescadora entrega metade do peixe, e não olha para ninguém."] },
+                  "captura": {
+                    "texto": ["{alvo} larga o arpão quando a tripulação foge e fica sem ninguém no cais, de roupa encharcada, cercado por pescadores. O contrato da Company fecha antes que eles decidam o que fazer com o cobrador."],
+                    "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "vilas", "valor": 6 } }]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Oferecer a {alvo} um negócio melhor que peixe",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "troca" },
+          "sucesso": {
+            "texto": ["Uma rota de navio mercante sem escolta, verdadeira e inútil (a Marinha patrulha ali amanhã). {alvo} solta o barco da pescadora e zarpa com pressa."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 5 }, { "reputacao": { "faccao": "vilas", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} acha graça e leva o barco e a informação. A pescadora fica no cais com a rede vazia."],
+            "efeitos": [{ "xp": 2 }, { "reputacao": { "faccao": "vilas", "valor": -3 } }]
+          }
+        },
+        {
+          "texto": "Soltar as amarras do bote pirata enquanto eles discutem",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A maré faz o resto. Quando {alvo} percebe, o bote já está no meio da baía, e a tripulação pula na água atrás dele. A pescadora ri pela primeira vez no dia."],
+            "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "vilas", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["O nó era de marinheiro de verdade. Um pirata vê a mão do grupo na corda, e o pedágio dobra para todo mundo no cais."],
+            "efeitos": [{ "xp": 2 }, { "dano": 10 }]
+          }
+        },
+        { "texto": "Não é briga do grupo", "resultado": { "texto": ["O grupo segue pelo cais. A pescadora entrega metade do peixe sem olhar para ninguém."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "acerto-de-contas",
+      "titulo": "Acerto de contas",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["shells-town", "orange-town", "cocoyasi", "loguetown"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "Um navio de verdade, desta vez, com canhão e o dobro de gente. Na proa, de chapéu novo, {alvo} aponta direto para o grupo.",
+        { "quando": { "memoriaDoAlvo": { "ofensas": { "min": 1 } } }, "texto": "{alvo} não esqueceu o cais, nem o mergulho, nem o riso da pescadora. Contou a história para a tripulação nova do jeito dele, e nela o grupo trapaceou." },
+        { "quando": { "lembra": "surra-no-cais" }, "texto": "Os pescadores reconhecem o navio e recolhem as redes depressa. Alguns ficam, de remo na mão, do lado do grupo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Esperar no cais, de frente, como da outra vez",
+          "resultado": {
+            "texto": ["A tripulação nova desce primeiro, e {alvo} vem atrás, com mais cuidado que da outra vez."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "capanga", "quantidade": "2-3" }],
+                  "vitoria": {
+                    "texto": ["Desta vez, o navio fica no cais, e a tripulação nova some nos becos. Os pescadores vendem o canhão na feira e dividem o dinheiro. Ninguém espera ver {alvo} por estas águas de novo."],
+                    "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "vilas", "valor": 10 } }, { "reputacao": { "faccao": "piratas", "valor": -5 } }, { "lembrar": { "tipo": "vitoria", "texto": "O grupo venceu {alvo} pela segunda vez, no mesmo cais.", "pessoa": "alvo", "chave": "acerto-de-contas", "eco": "No cais de {lugar}, o canhão de um navio pirata virou enfeite na porta da peixaria." } }]
+                  },
+                  "derrota": { "texto": ["{alvo} acerta as contas. O grupo acorda amarrado a um poste do cais, sem um berry, e os pescadores soltam as cordas quando o navio vai embora."], "efeitos": [{ "creditos": "0 - dr" }] },
+                  "fuga": { "texto": ["O grupo sai pelos telhados. {alvo} fica no cais gritando que um dia ainda acha todo mundo."] },
+                  "captura": {
+                    "texto": ["Pela segunda vez no mesmo cais, {alvo} fica sem tripulação. Desta vez, sem mergulho: o contrato fecha, e os pescadores aplaudem de remo erguido."],
+                    "efeitos": [{ "xp": 9 }, { "reputacao": { "faccao": "vilas", "valor": 8 } }]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Convencer {alvo} de que a revanche não vale um navio novo",
+          "teste": { "tipo": "social", "dificuldade": "3 + alvo.tier/3", "abordagem": "pressao" },
+          "sucesso": {
+            "texto": ["O grupo lembra quanto custou o último mergulho, e quanto a Marinha paga por um navio com canhão. {alvo} pensa, cospe na água e manda içar as velas. A tripulação nova nunca entende por quê."],
+            "efeitos": [{ "xp": 7 }, { "afinidade": 5 }, { "reputacao": { "faccao": "vilas", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} ri e manda disparar o canhão contra o cais. O grupo sai do caminho, a peixaria não. A tripulação vai embora rindo, e os pescadores olham o grupo de outro jeito."],
+            "efeitos": [{ "xp": 3 }, { "dano": 15 }, { "reputacao": { "faccao": "vilas", "valor": -5 } }]
+          }
+        },
+        {
+          "texto": "Sair da cidade antes que o canhão comece",
+          "resultado": {
+            "texto": ["O grupo vai embora pela estrada da praia. Atrás, o canhão dispara contra o cais vazio, e depois contra a peixaria, por raiva."],
+            "efeitos": [{ "xp": 1 }, { "reputacao": { "faccao": "vilas", "valor": -6 } }, { "lembrar": { "tipo": "abandono", "texto": "O grupo fugiu da revanche de {alvo} e deixou o cais pagar.", "pessoa": "alvo", "chave": "cais-abandonado" } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "garoto-dos-piratas",
+      "titulo": "O garoto dos piratas",
+      "categoria": "conversa",
+      "lugar": "vila-syrup",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 4,
+      "alvo": { "nome": "Usopp", "obra": "One Piece" },
+      "texto": [
+        "No muro da praça, {alvo} conta para três crianças a história do dia em que enfrentou um peixe-dourado do tamanho de uma ilha. As crianças acreditam metade. Depois, sozinho, mostra ao grupo um estilingue rachado e uma lista de peças que Syrup não vende.",
+        { "quando": { "lembra": "syrup-salva" }, "texto": "{alvo} sabe o que o grupo fez pela vila, e é a única pessoa em Syrup que acredita na história inteira." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer trazer pólvora e chumbo da feira de Loguetown",
+          "resultado": {
+            "texto": ["{alvo} anota a lista duas vezes, com letra caprichada, e jura que vai contar para a vila inteira que o grupo é capitão de alguma coisa."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 12 }, { "promessa": { "chave": "estilingue-de-usopp", "texto": "Levar pólvora e chumbo da feira de Loguetown para Usopp", "prazo": 12, "pessoa": "alvo" } }]
+          }
+        },
+        {
+          "texto": "Consertar o estilingue ali mesmo, com o que tiver à mão",
+          "quando": { "tem": "talents/engineering-talent" },
+          "dica": "Engineering Talent: arma pequena também é arma, e se conserta.",
+          "resultado": {
+            "texto": ["Uma tira de borracha de câmara velha, um garfo de pau de goiabeira. {alvo} acerta uma maçã a trinta passos no primeiro tiro e passa o resto da tarde sem conseguir falar de outra coisa."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 18 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo consertou o estilingue de {alvo}.", "pessoa": "alvo", "chave": "estilingue-consertado" } }]
+          }
+        },
+        {
+          "texto": "Ouvir a história do peixe-dourado até o fim",
+          "teste": { "tipo": "social", "dificuldade": 3, "abordagem": "charme" },
+          "sucesso": { "texto": ["O peixe cresce, a ilha vira continente, e o grupo faz as perguntas certas. {alvo} termina a história rindo da própria mentira."], "efeitos": [{ "xp": 3 }, { "afinidade": 15 }] },
+          "falha": { "texto": ["Alguém do grupo ri na hora errada. {alvo} fecha a cara e diz que a história era verdade, palavra de capitão."], "efeitos": [{ "xp": 1 }, { "afinidade": -5 }] }
+        },
+        { "texto": "Seguir caminho", "resultado": { "texto": ["{alvo} acena do muro e volta para as crianças. O peixe da próxima versão vai ser ainda maior."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "feira-do-porto",
+      "titulo": "Feira do porto",
+      "categoria": "evento",
+      "lugar": "loguetown",
+      "periodo": ["manha", "tarde"],
+      "quando": { "evento": "feira-de-loguetown" },
+      "intervalo": 6,
+      "texto": [
+        "O porto de Loguetown amanhece de barraca em barraca: espadas de segunda mão, mapas desenhados à mão, chapéus de capitão de todos os tamanhos e um velho que jura vender a Log Pose original do Rei dos Piratas.",
+        { "quando": { "promessa": "estilingue-de-usopp" }, "texto": "Numa barraca de armas, pólvora boa e chumbo miúdo, exatamente da lista caprichada de Syrup." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Comprar a pólvora e o chumbo e mandar para Syrup no navio-correio",
+          "quando": { "promessa": "estilingue-de-usopp" },
+          "dica": "Promessa: a lista do garoto de Syrup.",
+          "resultado": {
+            "texto": ["O pacote segue embrulhado em jornal, com um bilhete: 'para o capitão de Syrup'. Na semana seguinte, chega de volta uma carta cheia de desenhos de explosões."],
+            "efeitos": [{ "xp": 4 }, { "creditos": -2 }, { "cumprirPromessa": "estilingue-de-usopp" }, { "afinidade": { "valor": 15, "nome": "Usopp", "obra": "One Piece" } }, { "reputacao": { "faccao": "vilas", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Pechinchar mapas das ilhas vizinhas",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Por um terço do preço, um mapa velho com uma ilhota marcada a lápis, de bichos esquisitos, que nenhuma carta oficial tem."], "efeitos": [{ "xp": 3 }, { "descobrir": "ilha-dos-bichos-raros" }] },
+          "falha": { "texto": ["O mapeiro não baixa um berry. O grupo sai com um mapa caro e certo de que foi roubado."], "efeitos": [{ "xp": 1 }, { "creditos": -2 }] }
+        },
+        {
+          "texto": "Reparar quem, entre os comerciantes, é pirata disfarçado",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["Três. Um deles tem cartaz na parede do quartel. O recado chega à Marinha sem o nome do grupo, e à tarde a barraca dele está vazia."], "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "marinha", "valor": 5 } }, { "reputacao": { "faccao": "piratas", "valor": -3 } }] },
+          "falha": { "texto": ["O grupo acusa um vendedor de chapéus que só tinha cara de pirata. A feira inteira ri."], "efeitos": [{ "xp": 1 }] }
+        },
+        { "texto": "Só passear", "resultado": { "texto": ["Um espeto de lula, uma caneca de suco de laranja, e o barulho bom de cidade que não tem medo de ninguém."], "efeitos": [{ "curar": 15 }] } }
+      ]
+    },
+    {
+      "id": "pirata-no-beco",
+      "titulo": "Fumaça no beco",
+      "categoria": "investigacao",
+      "lugar": "loguetown",
+      "intervalo": 4,
+      "alvo": { "banco": { "tierMin": "dr - 2", "tierMax": "dr + 1", "grupo": "marinha" } },
+      "texto": [
+        "{alvo} para o grupo na porta de uma taverna. A Marinha sabe que um pirata procurado desembarcou ontem de cara raspada e roupa de mercador, e quer olhos de fora, que ele não conheça.",
+        "No balcão, três homens bebem sozinhos. Um deles paga em moedas de ouro de outra ilha."
+      ],
+      "escolhas": [
+        {
+          "texto": "Apontar o homem das moedas de ouro",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["As moedas, a cicatriz escondida pelo colarinho, o jeito de sentar de costas para a parede. {alvo} faz o sinal, e a taverna enche de marinheiros. O pirata sai algemado sem derrubar a caneca."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 12 }, { "reputacao": { "faccao": "marinha", "valor": 8 } }, { "reputacao": { "faccao": "piratas", "valor": -5 } }]
+          },
+          "falha": {
+            "texto": ["O grupo aponta errado: o homem das moedas era só um mercador de outra ilha. O pirata de verdade aproveita a confusão e some pela porta dos fundos."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": -5 }]
+          }
+        },
+        {
+          "texto": "Avisar o pirata, por baixo da mesa, que a Marinha está lá fora",
+          "resultado": {
+            "texto": ["Ele escorrega uma moeda de ouro para o grupo e sai pela cozinha. {alvo} chega um minuto tarde e entende tudo pela cara do taverneiro."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr" }, { "afinidade": -10 }, { "reputacao": { "faccao": "piratas", "valor": 8 } }, { "reputacao": { "faccao": "marinha", "valor": -8 } }]
+          }
+        },
+        {
+          "texto": "Conferir os rostos contra os cartazes de procurado que o grupo carrega",
+          "quando": { "temAlguma": ["outros-perks/bounty-tracker", "talents/algorithm-talent"] },
+          "dica": "Bounty Tracker ou Algorithm Talent: rosto raspado não engana quem compara traço por traço.",
+          "resultado": {
+            "texto": ["O nariz, a orelha cortada, a distância entre os olhos. É o terceiro homem, o que nem bebia. {alvo} prende o pirata sem barulho e anota o nome do grupo num caderninho, com respeito."],
+            "efeitos": [{ "xp": 7 }, { "afinidade": 15 }, { "creditos": "dr" }, { "reputacao": { "faccao": "marinha", "valor": 10 } }]
+          }
+        },
+        { "texto": "Dizer que não é trabalho do grupo", "resultado": { "texto": ["{alvo} dá de ombros e entra na taverna sem o grupo."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "cozinha-do-baratie",
+      "titulo": "Cozinha lotada",
+      "categoria": "companion",
+      "lugar": "baratie",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 4,
+      "companion": {},
+      "texto": [
+        "Hora do jantar, e metade dos cozinheiros do Baratie está de cama com uma intoxicação de mariscos. O salão está cheio, a cozinha vazia, e o velho de perna de pau olha para o grupo como quem conta braços.",
+        "{companion} arregaça as mangas antes de qualquer um responder, já com um plano do próprio jeito."
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} resolver do jeito que sabe",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["{companion} assume uma bancada e usa o que sabe fazer melhor para dar conta de três pratos ao mesmo tempo. O salão come, ninguém reclama, e o velho cozinheiro dá a {companion} um avental com o nome do restaurante bordado."],
+            "efeitos": [{ "xp": 5 }, { "creditos": "dr" }, { "relacao": { "quem": "companion", "amizade": 4, "respeito": 3 } }, { "reputacao": { "faccao": "vilas", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O plano de {companion} funciona até a terceira panela queimar. O salão come atrasado, o velho cozinheiro xinga em três línguas, e mesmo assim manda servir o grupo no fim da noite."],
+            "efeitos": [{ "xp": 2 }, { "relacao": { "quem": "companion", "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Servir as mesas e deixar a cozinha para quem sabe",
+          "resultado": {
+            "texto": ["O grupo carrega bandeja a noite inteira, e o velho cozinheiro faz o resto sozinho na perna de pau, como se fizesse isso desde sempre. No fim, sobra um ensopado para todo mundo."],
+            "efeitos": [{ "xp": 3 }, { "curar": 20 }]
+          }
+        },
+        { "texto": "Comer em outro lugar", "resultado": { "texto": ["{companion} olha para a cozinha uma última vez antes de sair."], "efeitos": [{ "relacao": { "quem": "companion", "amizade": -1 } }] } }
+      ]
+    },
+    {
+      "id": "curativo-no-conves",
+      "titulo": "Curativo no convés",
+      "categoria": "calmaria",
+      "lugar": "mar-aberto",
+      "intervalo": 3,
+      "companion": { "ferida": true },
+      "texto": [
+        "O barco balança devagar, e {companion} se acomoda no convés de um jeito que esconde mal o ferimento da última briga. Não reclamou nenhuma vez. Também não consegue mais segurar a corda da vela.",
+        "Há uma ilhota de coqueiros a uma hora dali."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ancorar na ilhota e cuidar de {companion} com calma",
+          "resultado": {
+            "texto": ["Um dia de praia, água de coco e curativo trocado duas vezes. {companion} reclama que está atrasando todo mundo, e dorme a tarde inteira na sombra assim mesmo."],
+            "efeitos": [{ "curar": 40 }, { "tempo": 1 }, { "relacao": { "quem": "companion", "confianca": 4, "amizade": 3 } }]
+          }
+        },
+        {
+          "texto": "Tratar o ferimento ali mesmo, com o que o barco tem",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["Agulha fervida, linha de pesca, rum para limpar. {companion} aguenta sem um som e agradece com um aceno curto."], "efeitos": [{ "curar": 25 }, { "relacao": { "quem": "companion", "confianca": 3 } }] },
+          "falha": { "texto": ["O balanço do barco atrapalha, e o curativo sai torto. Segura, mas vai doer até o próximo porto."], "efeitos": [{ "curar": 10 }] }
+        },
+        { "texto": "Seguir viagem e cuidar disso no próximo porto", "resultado": { "texto": ["{companion} diz que está tudo bem. Não está, e todo mundo no barco sabe."], "efeitos": [{ "relacao": { "quem": "companion", "confianca": -2 } }] } }
+      ]
+    },
+    {
+      "id": "rei-dos-mares",
+      "titulo": "Rei dos Mares",
+      "categoria": "conflito",
+      "lugar": "mar-aberto",
+      "intervalo": 3,
+      "texto": [
+        "O mar fica liso demais. Depois, a vinte metros do barco, sobe uma cabeça do tamanho de uma casa, com olhos que olham o casco como quem olha um biscoito."
+      ],
+      "escolhas": [
+        {
+          "texto": "Encarar o bicho antes que ele mergulhe para atacar",
+          "resultado": {
+            "texto": ["O Rei dos Mares abre a boca."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera-grande", "quantidade": 1 }],
+                  "vitoria": { "texto": ["O bicho afunda com um galo do tamanho de um bote. O barco jantou peixe por três dias."], "efeitos": [{ "xp": 8 }, { "curar": 15 }] },
+                  "derrota": { "texto": ["O barco perde o leme e o grupo, a consciência. Uma corrente boa leva todo mundo de volta até o porto mais próximo."] },
+                  "fuga": { "texto": ["Todo mundo no remo, e o barco escapa por pouco. O mastro, nem tanto."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ficar imóvel e deixar o barco parecer madeira à deriva",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": { "texto": ["Ninguém respira. O Rei dos Mares cheira o casco, perde o interesse e afunda atrás de um cardume. O silêncio dura mais uns minutos, por garantia."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["Alguém espirra. O bicho dá uma cabeçada no casco, e o barco quase vira antes de a corrente levar todos para longe."], "efeitos": [{ "xp": 2 }, { "dano": 20 }] }
+        },
+        {
+          "texto": "Pegar uma corrente que o bicho não vai seguir",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": { "texto": ["A água muda de cor a estibordo: uma corrente fria. O barco entra nela, e o Rei dos Mares, que não gosta de frio, fica para trás."], "efeitos": [{ "xp": 6 }] },
+          "falha": { "texto": ["A corrente era quente. O bicho vem atrás até cansar, e o barco perde um dia de rota fugindo."], "efeitos": [{ "xp": 2 }, { "tempo": 1 }] }
+        }
+      ]
+    },
+    {
+      "id": "barril-a-deriva",
+      "titulo": "Barril à deriva",
+      "categoria": "exploracao",
+      "lugar": "mar-aberto",
+      "quando": { "lugarEscondido": true },
+      "intervalo": 3,
+      "texto": [
+        "Um barril bate no casco, selado com piche, com uma bandeira velha amarrada na tampa. Lá dentro, seco, um diário de bordo de vinte anos atrás e um mapa de uma ilhota que nenhuma carta da Marinha mostra."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ler o diário e seguir o mapa",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["O diário fala de um baú no alto de um penhasco, de bichos que não existem em outro lugar e de um homem que ficou para trás. A ilhota fica a meio dia a leste."], "efeitos": [{ "xp": 4 }, { "descobrir": "ilha-dos-bichos-raros" }] },
+          "falha": { "texto": ["A tinta borrou quase tudo. Sobra a direção, mais ou menos. O grupo perde um dia procurando, e acha."], "efeitos": [{ "xp": 2 }, { "tempo": 1 }, { "descobrir": "ilha-dos-bichos-raros" }] }
+        },
+        {
+          "texto": "Abrir o barril com cuidado: piche demais é sinal de armadilha",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["Nada de armadilha, mas um fundo falso: dentro dele, umas moedas velhas e o mapa, inteiro."], "efeitos": [{ "xp": 4 }, { "creditos": "dr" }, { "descobrir": "ilha-dos-bichos-raros" }] },
+          "falha": { "texto": ["O fundo falso cede, e as moedas vão para o mar. O mapa, pelo menos, sobrevive."], "efeitos": [{ "xp": 2 }, { "descobrir": "ilha-dos-bichos-raros" }] }
+        },
+        { "texto": "Deixar o barril ir", "resultado": { "texto": ["O barril segue a corrente para onde quer que estivesse indo."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "guardiao-do-bau",
+      "titulo": "O guardião do baú",
+      "categoria": "exploracao",
+      "raro": true,
+      "unica": true,
+      "lugar": "ilha-dos-bichos-raros",
+      "texto": [
+        "Um homem com o corpo inteiro enfiado num baú de tesouro, só a cabeça e a barba de fora, sai de trás de uma pedra e manda o grupo ir embora. Guarda a ilha há vinte anos. No alto do penhasco, diz, há cinco baús de ouro que ele nunca conseguiu alcançar.",
+        "Do jeito que o diário do barril descrevia, os baús estão lá. E estão vazios: alguém chegou antes, muito antes."
+      ],
+      "escolhas": [
+        {
+          "texto": "Contar a verdade a ele, com cuidado",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Ele chora um tempo. Depois olha os bichos esquisitos que se juntaram em volta e diz que, no fim, vinte anos cuidando deles foi o tesouro. Pede ao grupo que ninguém venha caçá-los."],
+            "efeitos": [{ "xp": 8 }, { "lembrar": { "tipo": "segredo", "texto": "O grupo encontrou o guardião da ilha dos bichos raros e contou a ele que os baús estavam vazios.", "chave": "guardiao-da-ilha", "peso": 2, "eco": "Em {lugar}, os bichos esquisitos já não fogem de quem chega pelo mar." } }]
+          },
+          "falha": {
+            "texto": ["Ele não acredita, e manda o grupo embora aos gritos. Os bichos vão atrás dele, protegendo."],
+            "efeitos": [{ "xp": 3 }]
+          }
+        },
+        {
+          "texto": "Mentir: os baús estão cheios, e é melhor nem tocar",
+          "resultado": {
+            "texto": ["Ele sorri como quem esperava ouvir aquilo há vinte anos. O grupo vai embora com a mentira pesando um pouco mais que o barco."],
+            "efeitos": [{ "xp": 4 }, { "lembrar": { "tipo": "segredo", "texto": "O grupo deixou o guardião da ilha acreditar que os baús estavam cheios.", "chave": "guardiao-da-ilha", "peso": 1, "eco": "Em {lugar}, um homem num baú ainda guarda um penhasco que não guarda nada." } }]
+          }
+        },
+        {
+          "texto": "Subir o penhasco e trazer um baú para ele ver",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O baú desce vazio, mas desce. Ele passa a mão na madeira por um longo minuto e depois ri, de verdade, pela primeira vez em vinte anos. Dá ao grupo o único tesouro que tem: um ovo de um bicho que nenhum zoológico conhece."],
+            "efeitos": [{ "xp": 9 }, { "creditos": "dr" }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo trouxe do penhasco o baú que o guardião da ilha esperou vinte anos para ver.", "chave": "guardiao-da-ilha", "peso": 2, "eco": "Em {lugar}, um baú vazio virou casa de passarinho no pé do penhasco." } }]
+          },
+          "falha": { "texto": ["A pedra solta. O grupo desce o penhasco mais rápido do que subiu, e sem baú."], "efeitos": [{ "xp": 3 }, { "dano": 20 }] }
+        }
+      ]
+    },
+    {
+      "id": "pomar-de-nojiko",
+      "titulo": "O pomar de tangerinas",
+      "categoria": "encontro",
+      "lugar": "cocoyasi",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 4,
+      "alvo": { "nome": "Nojiko", "obra": "One Piece" },
+      "texto": [
+        "No pomar atrás da casa, {alvo} colhe tangerinas em cima de uma escada, com uma tatuagem no braço e o cesto pendurado no ombro.",
+        { "quando": { "lembra": "cocoyasi-livre" }, "texto": "{alvo} desce da escada quando vê o grupo, enche um cesto e não aceita recusa. Na vila, ninguém mais fecha a porta quando o grupo passa." },
+        { "quando": { "lembra": "cocoyasi-vendida" }, "texto": "{alvo} não para de colher. Diz, sem virar o rosto, que o pomar não está à venda, nem para quem aceita dinheiro de tubarão." },
+        { "quando": { "nao": { "alguma": [{ "lembra": "cocoyasi-livre" }, { "lembra": "cocoyasi-vendida" }] } }, "texto": "O cesto está pela metade: metade de cada colheita vai para pagar Arlong Park. {alvo} conta isso como quem fala do tempo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar na colheita e ouvir sobre a vila",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["A tarde passa entre galhos e histórias: a mãe que plantou o pomar, a irmã que sempre volta, a vila que aprendeu a esperar. {alvo} manda o grupo embora com tangerinas para uma semana."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 15 }, { "curar": 15 }, { "lembrar": { "tipo": "conversa", "texto": "O grupo colheu tangerinas com {alvo} em Cocoyasi.", "pessoa": "alvo", "chave": "pomar-de-nojiko" } }]
+          },
+          "falha": {
+            "texto": ["{alvo} responde curto e trabalha rápido. Não é antipatia: é que pomar não espera visita."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 3 }]
+          }
+        },
+        {
+          "texto": "Perguntar o que Cocoyasi ainda precisa",
+          "quando": { "lembra": "cocoyasi-livre" },
+          "dica": "Cocoyasi lembra quem a libertou.",
+          "resultado": {
+            "texto": ["Telhas para três casas e um barco de pesca novo. O grupo arruma as duas coisas em uma tarde, e {alvo} diz que a vila agora deve mais do que pode pagar. O grupo diz que a conta já foi paga."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 20 }, { "reputacao": { "faccao": "vilas", "valor": 8 } }]
+          }
+        },
+        {
+          "texto": "Pedir desculpas pelo que o grupo fez a Cocoyasi",
+          "quando": { "lembra": "cocoyasi-vendida" },
+          "dica": "Cocoyasi lembra quem a vendeu.",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["{alvo} para a escada no meio do caminho. Ouve tudo. Diz que desculpa não paga tributo, mas que o grupo pode começar pelas telhas da escola."], "efeitos": [{ "xp": 5 }, { "afinidade": 10 }, { "reputacao": { "faccao": "vilas", "valor": 10 } }] },
+          "falha": { "texto": ["{alvo} desce, pega o cesto e entra em casa. A porta não bate, só fecha."], "efeitos": [{ "xp": 1 }, { "afinidade": -5 }] }
+        },
+        { "texto": "Comprar um saco de tangerinas e seguir", "resultado": { "texto": ["As melhores tangerinas do East Blue, e {alvo} sabe disso pelo preço que cobra."], "efeitos": [{ "curar": 10 }, { "afinidade": 3 }] } }
+      ]
+    },
+    {
+      "id": "corrente-escondida",
+      "titulo": "A corrente que ninguém usa",
+      "categoria": "build",
+      "lugar": "mar-aberto",
+      "quando": { "temAlguma": ["talents/exploration-talent", "outros-perks/mapper"] },
+      "intervalo": 5,
+      "texto": [
+        "Uma tempestade fecha o horizonte a oeste. Os pescadores da última ilha disseram para esperar dois dias. Mas há algo no jeito como a água corre entre dois recifes ao norte que nenhuma carta mostra, e que a build de {contractor} sabe ler."
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir a corrente entre os recifes",
+          "resultado": {
+            "texto": ["O Exploration Talent, ou o Mapper, faz o trabalho em silêncio: um canal estreito, água funda, vento a favor. O barco contorna a tempestade inteira e chega ao próximo porto um dia antes de qualquer um. Na taverna, os pescadores pedem para ver a rota, e o grupo desenha para eles."],
+            "efeitos": [{ "xp": 7 }, { "curar": 15 }, { "reputacao": { "faccao": "vilas", "valor": 6 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo achou um canal entre os recifes que contorna as tempestades do oeste.", "chave": "canal-dos-recifes", "eco": "Nas tavernas do porto, os pescadores já chamam o canal dos recifes pelo nome de quem o achou." } }]
+          }
+        },
+        {
+          "texto": "Mapear o canal com calma antes de passar",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Um dia de sondagem, e a carta fica pronta: profundidade, rochas, horário da maré. A Company compra uma cópia; a Marinha também queria uma."], "efeitos": [{ "xp": 6 }, { "creditos": "dr" }, { "tempo": 1 }] },
+          "falha": { "texto": ["A maré muda no meio da sondagem e o barco raspa numa rocha. Nada que um dia de reparo não resolva."], "efeitos": [{ "xp": 3 }, { "tempo": 1 }, { "dano": 10 }] }
+        },
+        { "texto": "Esperar a tempestade passar como todo mundo", "resultado": { "texto": ["Dois dias de chuva no convés. O canal continua lá, esperando alguém mais apressado."], "efeitos": [{ "curar": 20 }] } }
+      ]
+    }
+  ]
+}

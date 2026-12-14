@@ -1,0 +1,953 @@
+{
+  "_sobre": "Evangelion (condição main series): a campanha 'Os Anjos de Tóquio-3' (flags anjos, confia-nerv, civis e verdade; ver dados/mundos/evangelion.json) e a vida na cidade entre um alarme e outro. confia-nerv escolhe a rota do quarto capítulo (Matsushiro ou Kaji); civis soma quem o grupo tirou do caminho; verdade soma o que o grupo viu do fundo da NERV. O grupo nunca pilota EVA: ajuda em volta, longe do centro da luta.",
+  "comum": { "quando": { "obra": "Evangelion", "condicaoDoMundo": "main series" } },
+  "situacoes": [
+    {
+      "id": "o-terceiro-anjo",
+      "titulo": "O Terceiro Anjo",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "tokyo-3",
+      "texto": [
+        "As sirenes começam no meio de uma frase. Os alto-falantes mandam todo mundo para os abrigos, os prédios do centro descem para dentro do chão, e do lado do mar sobe uma figura escura, alta como um prédio, com uma máscara branca no lugar do rosto.",
+        "Os caças da JSSDF passam baixo, disparam e explodem contra um brilho hexagonal que aparece do nada no ar. Numa rua lateral, uma família ficou para trás com uma senhora que não consegue correr."
+      ],
+      "escolhas": [
+        {
+          "texto": "Levar a família e quem mais ficou para o abrigo",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr-2" },
+          "sucesso": {
+            "texto": ["O grupo acha a entrada do abrigo antes de o chão tremer de novo, e no caminho junta mais gente: um entregador, duas crianças, um velho com um gato. A porta de aço fecha atrás deles com um baque. Horas depois, quando abre, homens de terno preto esperam o grupo do lado de fora, educados demais."],
+            "efeitos": [
+              { "xp": 8 },
+              { "flag": { "nome": "civis", "somar": 1 } },
+              { "flag": { "nome": "anjos", "valor": 1 } },
+              { "reputacao": { "faccao": "moradores", "valor": 10 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo levou gente para o abrigo no ataque do Terceiro Anjo.", "chave": "abrigo-do-terceiro-anjo", "peso": 2, "eco": "No bairro do abrigo, ainda contam do grupo de fora que voltou na rua para buscar quem ficou." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Um pedaço de prédio cai no meio da rua, e o grupo leva a senhora no braço pelo caminho mais longo, com poeira até a boca. Chega ao abrigo ferido, mas chega. Do lado de fora, quando tudo acaba, homens de terno preto esperam o grupo, educados demais."],
+            "efeitos": [
+              { "xp": 5 },
+              { "dano": 20 },
+              { "flag": { "nome": "civis", "somar": 1 } },
+              { "flag": { "nome": "anjos", "valor": 1 } },
+              { "reputacao": { "faccao": "moradores", "valor": 10 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo levou gente para o abrigo no ataque do Terceiro Anjo.", "chave": "abrigo-do-terceiro-anjo", "peso": 2, "eco": "No bairro do abrigo, ainda contam do grupo de fora que voltou na rua para buscar quem ficou." } }
+            ]
+          }
+        },
+        {
+          "texto": "Subir num prédio para ver o que está atacando",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr-2" },
+          "sucesso": {
+            "texto": ["Do alto de um prédio que ainda não afundou, o grupo vê o resto: um gigante roxo subindo de dentro da cidade, desajeitado como quem aprende a andar, e os dois se atracando até uma explosão em cruz iluminar o céu. Quando o grupo desce, homens de terno preto já esperam na escada."],
+            "efeitos": [
+              { "xp": 8 },
+              { "flag": { "nome": "anjos", "valor": 1 } },
+              { "lembrar": { "tipo": "descoberta", "texto": "O grupo viu do alto a luta entre o Terceiro Anjo e o EVA roxo.", "chave": "viu-o-eva", "peso": 2 } }
+            ]
+          },
+          "falha": {
+            "texto": ["Uma patrulha da JSSDF pega o grupo na escada de incêndio e o empurra para um blindado. No fim do dia, o blindado entrega todo mundo a homens de terno preto, que agradecem e não explicam nada."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "anjos", "valor": 1 } }, { "reputacao": { "faccao": "governo", "valor": -5 } }]
+          }
+        },
+        {
+          "texto": "Ler os destroços dos caças como quem entende de máquina",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent"] },
+          "dica": "Engineering ou Algorithm Talent: os destroços contam o que os mísseis encontraram.",
+          "resultado": {
+            "texto": ["Os mísseis não erraram: bateram numa parede que não existe e explodiram a dois metros do alvo, todos à mesma distância. Um campo de força, perfeito como uma conta. O grupo anota tudo, e quando os homens de terno preto chegam, o caderno vai junto para o Geofront e abre a primeira conversa."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "anjos", "valor": 1 } }, { "reputacao": { "faccao": "nerv", "valor": 10 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "interrogatorio-no-geofront",
+      "titulo": "Perguntas no Geofront",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "nerv",
+      "alvo": { "nome": "Katsuragi Misato", "obra": "Evangelion" },
+      "texto": [
+        "Uma sala branca, uma mesa, uma câmera no canto. {alvo} entra com uma lata de café, senta de lado na cadeira e abre uma pasta quase vazia: o grupo não consta em registro nenhum do planeta.",
+        { "quando": { "lembra": "abrigo-do-terceiro-anjo" }, "texto": "Na pasta, a única folha cheia é o relatório do abrigo: gente de fora que voltou para buscar quem ficou na rua. {alvo} bate o dedo nessa folha e sorri." },
+        { "fala": "alvo", "texto": "Eu não sou a pessoa mais paciente do prédio. Mas sou a mais legal. Aproveitem." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Contar a verdade e oferecer ajuda à NERV",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["{alvo} escuta a história inteira sem rir, o que já é uma vitória. No fim, fecha a pasta e diz que vai precisar de gente que sabe correr na direção errada. O grupo sai da sala com crachás de visitante e um número de telefone."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 15 }, { "flag": { "nome": "confia-nerv", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 2 } }, { "reputacao": { "faccao": "nerv", "valor": 10 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} não acredita em metade, mas gosta da outra metade. O grupo sai com crachás de visitante, uma escolta discreta e a sensação de estar sendo testado."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 5 }, { "flag": { "nome": "confia-nerv", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Contar só o necessário e ouvir mais do que falar",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O grupo responde pouco e pergunta muito, e {alvo} acaba falando mais do que devia: dos Anjos, das evacuações, de um piloto de catorze anos que chegou ontem. Sai da sala com um sorriso torto, sabendo que levou uma volta."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 5 }, { "flag": { "nome": "anjos", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["As respostas curtas soam como segredo. {alvo} anota alguma coisa e libera o grupo com uma frase gentil e um olhar que não é."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "anjos", "valor": 2 } }, { "reputacao": { "faccao": "nerv", "valor": -5 } }]
+          }
+        },
+        {
+          "texto": "Esperar a troca de guarda e sair andando pelos corredores",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Os corredores da NERV se repetem, e as plantas nas paredes mentem. Um elevador de carga, um cartão esquecido numa mesa, e o grupo desce mais do que devia: até uma porta enorme, marcada com níveis de acesso que nem constam nos andares de cima, e um cheiro de sangue no ar. Volta para a sala antes de alguém notar. Quase."],
+            "efeitos": [
+              { "xp": 10 },
+              { "flag": { "nome": "verdade", "somar": 1 } },
+              { "flag": { "nome": "confia-nerv", "somar": -1 } },
+              { "flag": { "nome": "anjos", "valor": 2 } },
+              { "descobrir": "terminal-dogma" },
+              { "lembrar": { "tipo": "segredo", "texto": "O grupo fugiu do interrogatório e achou o caminho para o fundo da NERV.", "chave": "fundo-da-nerv", "peso": 2, "eco": "Na NERV, os seguranças da Seção 2 olham para o grupo como quem conta portas." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Três seguranças da Seção 2 esperam no fim do corredor, como se soubessem. Antes de eles chegarem, o grupo vê, por uma porta entreaberta, um elevador que desce além de qualquer andar das plantas."],
+            "efeitos": [
+              { "flag": { "nome": "verdade", "somar": 1 } },
+              { "flag": { "nome": "confia-nerv", "somar": -1 } },
+              { "flag": { "nome": "anjos", "valor": 2 } },
+              { "descobrir": "terminal-dogma" },
+              { "lembrar": { "tipo": "segredo", "texto": "O grupo fugiu do interrogatório e viu o elevador para o fundo da NERV.", "chave": "fundo-da-nerv", "peso": 2, "eco": "Na NERV, os seguranças da Seção 2 olham para o grupo como quem conta portas." } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "guarda", "quantidade": 3 }],
+                  "letal": false,
+                  "vitoria": { "texto": ["Os seguranças ficam no chão do corredor, e o grupo volta sozinho para a sala de interrogatório, porque não há para onde ir. {alvo} está lá, com a lata de café, e só pergunta se o passeio foi bom."], "efeitos": [{ "xp": 8 }] },
+                  "derrota": { "texto": ["O grupo acorda na sala branca, algemado à mesa. {alvo} solta as algemas sem dizer nada e manda todo mundo embora."] },
+                  "fuga": { "texto": ["O grupo se rende no meio do corredor. A Seção 2 devolve todo mundo à sala branca, onde {alvo} espera com a lata de café."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Propor um contrato de consultoria, com cláusulas",
+          "quando": { "temAlguma": ["talents/communication-talent", "talents/administrative-talent"] },
+          "dica": "Communication ou Administrative Talent: gente sem registro vira gente com contrato.",
+          "resultado": {
+            "texto": ["O grupo sai da defensiva e põe uma proposta na mesa: serviços, prazos, sigilo, pagamento por evacuação concluída. {alvo} ri alto, leva a folha para cima e volta meia hora depois com uma assinatura que o grupo não consegue ler e um adiantamento."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 10 }, { "creditos": "dr" }, { "flag": { "nome": "confia-nerv", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 2 } }, { "reputacao": { "faccao": "nerv", "valor": 15 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "operacao-yashima",
+      "titulo": "Operação Yashima",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "lago-ashi",
+      "texto": [
+        "Um Anjo em forma de octaedro azul paira sobre a cidade e perfura o chão com uma broca de luz, rumo ao Geofront. A NERV vai juntar a energia elétrica do Japão inteiro num único rifle, montado na encosta perto do lago, para um tiro só, à meia-noite.",
+        "Cabos atravessam a mata, transformadores do tamanho de casas esquentam na beira da água, e duas vilas de pescadores ainda não saíram do caminho."
+      ],
+      "escolhas": [
+        {
+          "texto": "Esvaziar as vilas da beira do lago antes do tiro",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Casa por casa, barco por barco. Um pescador velho só sai quando o grupo promete levar a rede junto. À meia-noite, as vilas estão vazias quando o céu fica branco e o lago ferve."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "civis", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 3 } }, { "reputacao": { "faccao": "moradores", "valor": 10 } }]
+          },
+          "falha": {
+            "texto": ["Os pescadores não querem sair, e o grupo acaba carregando gente nas costas com a contagem regressiva nos alto-falantes. Todos saem. O grupo, por pouco."],
+            "efeitos": [{ "xp": 6 }, { "dano": 20 }, { "flag": { "nome": "civis", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 3 } }, { "reputacao": { "faccao": "moradores", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Manter os transformadores funcionando sob o calor",
+          "teste": { "tipo": "tecnico", "dificuldade": "dr-1" },
+          "sucesso": {
+            "texto": ["Óleo fervendo, um disjuntor que insiste em cair e uma equipe de técnicos que aceita ordens de gente sem crachá porque não há tempo. Quando o rifle dispara, nenhum dos transformadores do grupo falha."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "anjos", "valor": 3 } }, { "reputacao": { "faccao": "nerv", "valor": 10 } }]
+          },
+          "falha": {
+            "texto": ["Um transformador explode ao lado do grupo, mas a linha aguenta pelos outros. O tiro sai, e o grupo passa a noite catando estilhaço da roupa."],
+            "efeitos": [{ "xp": 6 }, { "dano": 25 }, { "flag": { "nome": "anjos", "valor": 3 } }, { "reputacao": { "faccao": "nerv", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Ajudar a corrigir a mira com os dados da atmosfera",
+          "quando": { "temAlguma": ["talents/algorithm-talent", "talents/engineering-talent", "outros-perks/target-tracker"] },
+          "dica": "Algorithm, Engineering ou Target Tracker: um tiro a quilômetros depende da curva da Terra e do campo magnético.",
+          "resultado": {
+            "texto": ["O grupo passa a tarde com a equipe de tiro refazendo contas de desvio. Quando o primeiro disparo erra por pouco, a correção já está pronta para o segundo. Na sala de controle, alguém anota o nome do grupo."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "anjos", "valor": 3 } }, { "reputacao": { "faccao": "nerv", "valor": 15 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-teste-de-matsushiro",
+      "titulo": "O teste de Matsushiro",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "matsushiro",
+      "alvo": { "nome": "Akagi Ritsuko", "obra": "Evangelion" },
+      "texto": [
+        "No hangar de Matsushiro, a Unidade 03 está deitada sob cabos e andaimes, preta como asfalto. {alvo} comanda o teste de ativação de uma cabine com vidro grosso, e o grupo, de consultor, ganhou uma cadeira no canto e um aviso para não tocar em nada.",
+        "O piloto escolhido entra no plugue. Os números sobem. Aí os números sobem demais, e alguma coisa no EVA se mexe antes da hora."
+      ],
+      "escolhas": [
+        {
+          "texto": "Tirar a equipe do hangar antes que piore",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr-1" },
+          "sucesso": {
+            "texto": ["O grupo grita, empurra e abre as portas de emergência enquanto o hangar começa a ruir. Técnicos, operários e um motorista de guindaste saem para o campo segundos antes de a cabine de controle explodir."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "civis", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 4 } }, { "reputacao": { "faccao": "nerv", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Metade da equipe sai pela porta, a outra metade pelo buraco que o EVA abre na parede. O grupo é o último a sair, com {alvo} desacordada nas costas."],
+            "efeitos": [{ "xp": 8 }, { "dano": 30 }, { "afinidade": 15 }, { "flag": { "nome": "civis", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Cortar o cabo umbilical na mão",
+          "teste": { "tipo": "tecnico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O cabo solta faíscas e cai. O EVA fica com a bateria interna, minutos em vez de horas, e esses minutos fazem a diferença para quem vem atrás dele."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "anjos", "valor": 4 } }, { "reputacao": { "faccao": "nerv", "valor": 10 } }]
+          },
+          "falha": {
+            "texto": ["O cabo não solta, e o choque joga o grupo longe. Lá fora, o EVA levanta e vai embora para as montanhas, rasgando a cerca."],
+            "efeitos": [{ "xp": 6 }, { "dano": 30 }, { "flag": { "nome": "anjos", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Ficar na cabine de controle ao lado de {alvo}",
+          "resultado": {
+            "texto": ["{alvo} não sai da cadeira, e o grupo também não. Quando a parede de vidro trinca, o grupo puxa todo mundo para baixo das mesas. Na saída, {alvo} acende um cigarro com a mão tremendo e diz, sem olhar, que não ia esquecer."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 20 }, { "flag": { "nome": "anjos", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-que-kaji-sabe",
+      "titulo": "O que Kaji sabe",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "nerv",
+      "alvo": { "nome": "Ryoji Kaji", "obra": "Evangelion" },
+      "texto": [
+        "{alvo} encontra o grupo na cantina da NERV, com o rabo de cavalo mal feito e um cartão de acesso que não devia ter. Diz que gente que a NERV vigia costuma ser gente interessante, e que ele gosta de gente interessante.",
+        { "quando": { "lembra": "fundo-da-nerv" }, "texto": "Ele já sabe que o grupo achou o elevador de carga sozinho. Acha isso ótimo." },
+        { "fala": "alvo", "texto": "Eu vou descer. Vocês podem vir junto ou podem fingir que nunca me viram. As duas coisas têm preço." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Descer com {alvo} até o fim",
+          "resultado": {
+            "texto": ["Três elevadores e uma porta que abre com o cartão de outra pessoa. Lá embaixo, num mar laranja, uma cruz enorme e uma figura branca pregada nela, sem pernas, com uma máscara de sete olhos. {alvo} acende um cigarro e não diz o nome do que é. Só diz que agora o grupo sabe demais, igual a ele."],
+            "efeitos": [
+              { "xp": 12 },
+              { "afinidade": 15 },
+              { "flag": { "nome": "verdade", "somar": 1 } },
+              { "flag": { "nome": "anjos", "valor": 4 } },
+              { "descobrir": "terminal-dogma" },
+              { "lembrar": { "tipo": "segredo", "texto": "{alvo} levou o grupo até a figura branca crucificada em Terminal Dogma.", "pessoa": "alvo", "chave": "a-figura-na-cruz", "peso": 3 } }
+            ]
+          }
+        },
+        {
+          "texto": "Ir junto e copiar os arquivos que ele abre",
+          "teste": { "tipo": "tecnico", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Enquanto {alvo} vigia o corredor, o grupo copia o que dá de um terminal velho: nomes de projetos, datas do Segundo Impacto, uma lista de crianças com um número do lado. Tudo cabe num disco. {alvo} vê e não diz nada."],
+            "efeitos": [
+              { "xp": 12 },
+              { "flag": { "nome": "verdade", "somar": 1 } },
+              { "flag": { "nome": "anjos", "valor": 4 } },
+              { "descobrir": "terminal-dogma" },
+              { "lembrar": { "tipo": "segredo", "texto": "O grupo copiou arquivos da NERV em Terminal Dogma, junto com {alvo}.", "pessoa": "alvo", "chave": "arquivos-do-dogma", "peso": 2 } }
+            ]
+          },
+          "falha": {
+            "texto": ["O terminal pede uma senha, depois outra, e depois começa a apagar o que mostrou. O grupo sai de lá só com o que viu na tela, e o que viu já é demais."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "verdade", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 4 } }, { "descobrir": "terminal-dogma" }]
+          }
+        },
+        {
+          "texto": "Recusar e contar à Misato o que Kaji anda fazendo",
+          "resultado": {
+            "texto": ["{alvo} dá de ombros, como quem já esperava, e vai embora sozinho. Misato escuta o grupo, fica muito quieta e agradece. Na semana seguinte, a escolta da Seção 2 some da porta do grupo."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": -15 }, { "flag": { "nome": "confia-nerv", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 4 } }, { "reputacao": { "faccao": "nerv", "valor": 10 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-anjo-mais-forte",
+      "titulo": "O Anjo mais forte",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "nerv",
+      "texto": [
+        "Um Anjo de braços como fitas de papel atravessou todas as placas de blindagem da cidade num golpe só e desceu para o Geofront. Os EVAs caem um atrás do outro. Agora ele anda em direção à pirâmide, e cada passo derruba um andar.",
+        { "quando": { "flag": { "nome": "civis", "min": 2 } }, "texto": "Pelo rádio, alguém do abrigo da cidade pergunta se o grupo está lá embaixo. Pergunta como quem pergunta por gente da família." },
+        { "quando": { "flag": { "nome": "verdade", "min": 1 } }, "texto": "O grupo sabe o que há no fundo do prédio, e sabe o que acontece se o Anjo chegar lá." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Segurar os corredores enquanto os técnicos saem",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Teto caindo, portas corta-fogo travadas, um incêndio por andar. O grupo abre caminho e conta as pessoas que passam: sessenta, setenta, cem. Quando o último técnico sai, o Anjo para de repente, segurado por alguma coisa roxa que voltou a se mexer lá fora."],
+            "efeitos": [{ "xp": 18 }, { "flag": { "nome": "civis", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 5 } }, { "reputacao": { "faccao": "nerv", "valor": 10 } }]
+          },
+          "falha": {
+            "texto": ["Os corredores desabam mais rápido do que o grupo consegue abrir. Ainda assim, a maioria sai pelas escadas de serviço, com o grupo carregando os últimos. O Anjo para lá fora, segurado por alguma coisa roxa que voltou a se mexer."],
+            "efeitos": [{ "xp": 12 }, { "dano": 35 }, { "flag": { "nome": "civis", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Levar um piloto ferido de volta até a gaiola do EVA",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Pelos dutos de manutenção, com o piloto apoiado no ombro e o mapa decorado de tanto se perder ali antes. A gaiola está meio destruída, mas o EVA ainda está lá. O resto é com quem pilota."],
+            "efeitos": [{ "xp": 16 }, { "flag": { "nome": "anjos", "valor": 5 } }, { "reputacao": { "faccao": "nerv", "valor": 15 } }]
+          },
+          "falha": {
+            "texto": ["O caminho cai duas vezes atrás do grupo. Chegam à gaiola atrasados e sangrando, mas chegam, e o resto é com quem pilota."],
+            "efeitos": [{ "xp": 10 }, { "dano": 30 }, { "flag": { "nome": "anjos", "valor": 5 } }, { "reputacao": { "faccao": "nerv", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Aproveitar o caos para entrar nos arquivos do comando",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Com todo mundo olhando para os telões, ninguém olha para os arquivos. O grupo sai do prédio em chamas com uma pasta de papel que fala de um tal Projeto de Complementação Humana."],
+            "efeitos": [{ "xp": 14 }, { "flag": { "nome": "verdade", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Um segurança da Seção 2 aparece na porta, olha o grupo, olha o fogo e decide que hoje não é dia. O grupo sai com meia pasta e um aviso para nunca mais."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "verdade", "somar": 1 } }, { "flag": { "nome": "anjos", "valor": 5 } }, { "reputacao": { "faccao": "nerv", "valor": -10 } }]
+          }
+        },
+        {
+          "texto": "Sair do Geofront antes que tudo desabe",
+          "resultado": {
+            "texto": ["O grupo sobe pelas escadas de emergência enquanto o chão treme, e só olha para trás da estrada da serra."],
+            "efeitos": [{ "flag": "fugiu" }, { "flag": { "nome": "anjos", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kensuke-e-a-camera",
+      "titulo": "A câmera de Kensuke",
+      "categoria": "encontro",
+      "lugar": ["escola", "lago-ashi"],
+      "periodo": ["manha", "tarde"],
+      "unica": true,
+      "alvo": { "nome": "Kensuke Aida", "obra": "Evangelion" },
+      "texto": [
+        "{alvo} corre até o grupo com uma câmera de vídeo na mão e os óculos tortos. Filmou a última luta de cima de um morro, fugindo do abrigo, e no canto da imagem aparece o grupo, ajudando gente na rua. Quer saber quem são, de que unidade são, se podem arrumar uma visita ao hangar.",
+        "No fim do corredor, um homem de terno preto finge ler o jornal."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar {alvo} a esconder a fita da Seção 2",
+          "resultado": {
+            "texto": ["O grupo troca a fita por uma em branco na frente do homem de terno e enfia a verdadeira no estojo de um videogame. {alvo} acha isso a coisa mais incrível que já viu, e jura segredo com a mão no peito."],
+            "efeitos": [
+              { "xp": 4 },
+              { "afinidade": 20 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo ajudou {alvo} a esconder da Seção 2 a fita da luta.", "pessoa": "alvo", "chave": "fita-do-kensuke", "eco": "Na escola, um garoto de óculos conta para todo mundo que o grupo é das forças especiais. Ninguém acredita, e ele não liga." } },
+              { "consequencia": { "situacao": "a-fita-volta", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "A Seção 2 não esquece fita que some." } }
+            ]
+          }
+        },
+        {
+          "texto": "Convencer {alvo} a apagar a fita",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["O grupo explica, com calma, o que acontece com gente que filma segredo militar. {alvo} fica pálido, apaga tudo na frente do grupo e pede, pelo menos, um autógrafo."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 10 }]
+          },
+          "falha": {
+            "texto": ["{alvo} jura que apagou. O grupo tem certeza de que não apagou."],
+            "efeitos": [{ "xp": 2 }]
+          }
+        },
+        {
+          "texto": "Entregar a fita ao homem de terno",
+          "resultado": {
+            "texto": ["O homem de terno agradece com um aceno e some. {alvo} olha para o grupo como quem olha para um traidor de filme de guerra."],
+            "efeitos": [{ "afinidade": -20 }, { "reputacao": { "faccao": "nerv", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-fita-volta",
+      "titulo": "A fita volta",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["escola", "tokyo-3", "lago-ashi"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "{alvo} aparece correndo, sem fôlego: dois homens de terno preto foram à casa dele de manhã, reviraram o quarto e levaram todas as fitas, menos uma. Perguntaram pelo grupo pelo nome.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": { "min": 1 } } }, "texto": "{alvo} não veio pedir ajuda. Veio avisar, porque da outra vez o grupo ficou do lado dele, e a fita que sobrou está no bolso, para o grupo decidir." },
+        { "quando": { "lembra": "fundo-da-nerv" }, "texto": "Se a Seção 2 está juntando tudo o que sabe sobre o grupo, a fuga do interrogatório certamente está na pasta." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir até a Seção 2 e assumir a responsabilidade",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Uma sala sem janela, um agente sem nome e uma conversa longa. No fim, a Seção 2 decide que um garoto com câmera não é ameaça, desde que o grupo responda por ele. As fitas voltam, menos uma."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 20 }, { "reputacao": { "faccao": "nerv", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["A Seção 2 ouve, anota e não devolve nada. Pelo menos para de ir à casa de {alvo}."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 10 }, { "reputacao": { "faccao": "nerv", "valor": -5 } }]
+          }
+        },
+        {
+          "texto": "Pegar a fita que sobrou e sumir com ela",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A fita some num armário da estação de trem, com a chave escondida onde só o grupo sabe. {alvo} fica aliviado e um pouco decepcionado de não saber onde."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 10 }]
+          },
+          "falha": {
+            "texto": ["Um terno preto segue o grupo até a estação. A fita vai para a Seção 2, e o grupo vai para uma conversa que dura a tarde inteira."],
+            "efeitos": [{ "tempo": 1 }, { "reputacao": { "faccao": "nerv", "valor": -5 } }]
+          }
+        },
+        {
+          "texto": "Dizer a {alvo} que agora o problema é dele",
+          "resultado": {
+            "texto": ["{alvo} fica parado na calçada, com a fita na mão, e depois vai embora sem dizer nada."],
+            "efeitos": [{ "afinidade": -25 }, { "lembrar": { "tipo": "abandono", "texto": "O grupo deixou {alvo} sem ajuda diante da Seção 2.", "pessoa": "alvo", "chave": "largou-o-kensuke" } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "horta-do-kaji",
+      "titulo": "Melancias no Geofront",
+      "categoria": "conversa",
+      "lugar": "nerv",
+      "periodo": ["manha", "tarde"],
+      "unica": true,
+      "alvo": { "nome": "Ryoji Kaji", "obra": "Evangelion" },
+      "texto": [
+        "Num canto do Geofront, entre um duto de ventilação e a floresta artificial, {alvo} rega uma horta de melancias com um regador de criança. Chama o grupo para ajudar, porque as melancias, diz ele, não guardam segredo de ninguém.",
+        "Entre uma fileira e outra, tira do bolso um envelope fechado, sem nome."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar entregar o envelope à Misato",
+          "resultado": {
+            "texto": ["{alvo} agradece com aquele sorriso de quem nunca diz tudo. Pede só uma coisa: que seja na mão dela, e sem abrir."],
+            "efeitos": [
+              { "xp": 3 },
+              { "afinidade": 10 },
+              { "promessa": { "chave": "envelope-do-kaji", "texto": "Entregar o envelope de {alvo} nas mãos da Misato, sem abrir", "prazo": 7, "pessoa": "alvo" } },
+              { "lembrar": { "tipo": "conversa", "texto": "O grupo ajudou {alvo} na horta de melancias do Geofront.", "pessoa": "alvo", "chave": "horta-de-melancias", "eco": "No Geofront, a horta de melancias ganhou uma placa escrita à mão com o nome do grupo." } }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar na horta e perguntar o que ele faz de verdade",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["{alvo} ri e responde com outra pergunta, e depois com outra. No fim da tarde, o grupo não sabe o que ele faz, mas sabe para quem ele não trabalha, o que já é muito."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "lembrar": { "tipo": "conversa", "texto": "O grupo passou uma tarde na horta de {alvo}, entre melancias e perguntas.", "pessoa": "alvo", "chave": "horta-de-melancias", "eco": "No Geofront, a horta de melancias ganhou uma placa escrita à mão com o nome do grupo." } }]
+          },
+          "falha": {
+            "texto": ["{alvo} fala de melancias o tempo todo. Só de melancias. É uma resposta."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Agradecer e deixar a horta para ele",
+          "resultado": { "texto": ["{alvo} acena com o regador e volta para as melancias."] }
+        }
+      ]
+    },
+    {
+      "id": "entrega-do-envelope",
+      "titulo": "O envelope de Kaji",
+      "categoria": "conversa",
+      "lugar": ["nerv", "tokyo-3"],
+      "quando": { "promessa": "envelope-do-kaji" },
+      "intervalo": 1,
+      "alvo": { "nome": "Katsuragi Misato", "obra": "Evangelion" },
+      "texto": [
+        "{alvo} está saindo do turno, cansada, com a chave do carro numa mão e uma lata de cerveja ainda fechada na outra. O envelope de Kaji pesa no bolso do grupo.",
+        { "quando": { "memoriaDoAlvo": { "conhecido": true } }, "texto": "{alvo} reconhece o grupo de longe e já pergunta o que foi agora." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entregar o envelope fechado, como prometido",
+          "resultado": {
+            "texto": ["{alvo} reconhece a letra no envelope antes de abrir. Lê ali mesmo, de costas para o grupo. Quando se vira, os olhos estão vermelhos e a voz está firme. Agradece e entra no carro sem dizer mais nada."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "cumprirPromessa": "envelope-do-kaji" }]
+          }
+        },
+        {
+          "texto": "Abrir o envelope antes de entregar",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Vapor de chaleira, cola nova. Dentro, uma chave pequena e uma frase que só faz sentido para quem viveu alguma coisa com ele. O grupo fecha tudo e entrega, e {alvo} não percebe. O grupo percebe."],
+            "efeitos": [{ "xp": 6 }, { "cumprirPromessa": "envelope-do-kaji" }, { "lembrar": { "tipo": "segredo", "texto": "O grupo abriu o envelope de Kaji antes de entregar à Misato.", "chave": "abriu-o-envelope" } }]
+          },
+          "falha": {
+            "texto": ["O papel rasga. O grupo entrega o envelope aberto, e {alvo} olha do envelope para o grupo e de volta, sem dizer nada. Não precisa."],
+            "efeitos": [{ "afinidade": -20 }, { "cumprirPromessa": "envelope-do-kaji" }]
+          }
+        },
+        {
+          "texto": "Deixar para outro dia",
+          "resultado": { "texto": ["O envelope fica mais um dia no bolso. O prazo de Kaji continua correndo."] }
+        }
+      ]
+    },
+    {
+      "id": "magi-em-manutencao",
+      "titulo": "Os MAGI em manutenção",
+      "categoria": "build",
+      "lugar": "nerv",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 8,
+      "quando": { "temAlguma": ["talents/algorithm-talent", "talents/engineering-talent", "defenses/information-defense"] },
+      "alvo": { "nome": "Ibuki Maya", "obra": "Evangelion" },
+      "texto": [
+        "{alvo} está sozinha na sala dos MAGI, os três supercomputadores do comando, com uma pilha de copos de café e um erro que volta toda vez que ela fecha. Alguma coisa no código se mexe sozinha, como mofo que cresce.",
+        "Ela olha para o grupo como quem não pode pedir ajuda a gente sem crachá, e pede mesmo assim."
+      ],
+      "escolhas": [
+        {
+          "texto": "Caçar o erro junto com {alvo}",
+          "dica": "Algorithm, Engineering ou Information Defense: o grupo sabe ler código e sabe o que é invasão.",
+          "teste": { "tipo": "tecnico", "dificuldade": "dr-1" },
+          "sucesso": {
+            "texto": ["Madrugada adentro, linha por linha. O erro não é um erro: é alguma coisa aprendendo a usar o sistema. O grupo e {alvo} isolam o pedaço contaminado e escrevem um relatório que ela leva direto para a doutora Akagi, com o nome do grupo no rodapé."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 20 }, { "reputacao": { "faccao": "nerv", "valor": 10 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo ajudou {alvo} a achar uma coisa viva no código dos MAGI.", "pessoa": "alvo", "chave": "codigo-vivo" } }]
+          },
+          "falha": {
+            "texto": ["O grupo apaga uma coisa que não devia, e o erro some e volta mais forte. {alvo} ri de nervoso, desfaz tudo e agradece mesmo assim, porque pelo menos não ficou sozinha."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 10 }]
+          }
+        },
+        {
+          "texto": "Trazer café e fazer companhia",
+          "resultado": {
+            "texto": ["Não resolve o erro, mas {alvo} para de chorar de cansaço e conta da doutora Akagi, dos MAGI e de como é trabalhar num lugar onde ninguém explica nada."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 15 }, { "curar": 10 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jet-alone",
+      "titulo": "O robô do governo",
+      "categoria": "faccao",
+      "lugar": "litoral",
+      "unica": true,
+      "texto": [
+        "Nas ruínas do velho Tóquio, uma empresa ligada ao governo apresenta o Jet Alone, um robô gigante movido a reator nuclear, para provar que o mundo não precisa da NERV. Na plateia, gente da NERV com cara de enterro.",
+        "No meio da demonstração, o robô para de obedecer e sai andando em linha reta, rumo a uma cidade, com o reator esquentando."
+      ],
+      "escolhas": [
+        {
+          "texto": "Subir no robô e ajudar a desligar o reator",
+          "teste": { "tipo": "tecnico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Uma escotilha emperrada, um painel com o código mudado de propósito e uma barra de controle que desce no último minuto. O Jet Alone para com um pé no ar. O grupo desce sabendo que alguém de dentro mexeu no código."],
+            "efeitos": [
+              { "xp": 14 },
+              { "reputacao": { "faccao": "governo", "valor": 10 } },
+              { "reputacao": { "faccao": "moradores", "valor": 10 } },
+              { "lembrar": { "tipo": "descoberta", "texto": "O grupo desligou o Jet Alone e viu que o código tinha sido sabotado.", "chave": "jet-alone-sabotado", "peso": 2, "eco": "Nos corredores da NERV e do governo, os dois lados lembram que o grupo viu a sabotagem do Jet Alone." } }
+            ]
+          },
+          "falha": {
+            "texto": ["O calor do reator expulsa o grupo da cabine. O robô só para porque um EVA chega e segura o reator com as mãos. Ninguém da NERV comenta a sorte do horário."],
+            "efeitos": [{ "xp": 6 }, { "dano": 30 }, { "reputacao": { "faccao": "nerv", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Tirar os curiosos e os engenheiros do caminho",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A plateia corre na direção certa graças ao grupo, e quando o robô para, ninguém ficou embaixo dele."],
+            "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "moradores", "valor": 10 } }]
+          },
+          "falha": {
+            "texto": ["Metade da plateia corre para o lado errado, e o grupo tem que buscar um por um. Todos saem, com hematomas."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }]
+          }
+        },
+        {
+          "texto": "Investigar quem mexeu no código",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Um técnico da empresa conta o que viu: gente com crachá de visitante no laboratório na noite anterior. O grupo leva a história ao governo, que agradece muito e não faz nada. A NERV fica sabendo que o grupo sabe."],
+            "efeitos": [
+              { "xp": 10 },
+              { "reputacao": { "faccao": "governo", "valor": 15 } },
+              { "reputacao": { "faccao": "nerv", "valor": -10 } },
+              { "lembrar": { "tipo": "descoberta", "texto": "O grupo descobriu que o Jet Alone foi sabotado por gente de fora da empresa.", "chave": "jet-alone-sabotado", "peso": 2, "eco": "Nos corredores da NERV e do governo, os dois lados lembram que o grupo viu a sabotagem do Jet Alone." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Ninguém quer falar com gente de fora. O grupo só consegue o nome de um laboratório e uma porta fechada."],
+            "efeitos": [{ "xp": 3 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ruinas-alagadas",
+      "titulo": "Um prédio debaixo d'água",
+      "categoria": "exploracao",
+      "lugar": "litoral",
+      "intervalo": 5,
+      "texto": [
+        "Na maré baixa, o terceiro andar de um prédio de escritórios sai da água. Lá dentro, salas intactas de antes do Segundo Impacto: arquivos, calendários de 2000, um cofre na parede.",
+        "Do outro lado da rua alagada, saqueadores das ruínas já estão de olho no mesmo prédio."
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar e vasculhar antes de a maré subir",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr-1" },
+          "sucesso": {
+            "texto": ["O cofre tem dinheiro de antes da crise, que ainda vale alguma coisa para colecionador, e uma pasta de fotos de uma família na praia. O grupo leva o dinheiro e deixa as fotos num lugar seco, no alto."],
+            "efeitos": [{ "xp": 8 }, { "creditos": "dr/2" }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo achou fotos de antes do Segundo Impacto num prédio alagado.", "chave": "fotos-de-antes", "eco": "Na orla, alguém deixou flores na janela do prédio das fotos." } }]
+          },
+          "falha": {
+            "texto": ["A maré sobe mais rápido do que o grupo esperava. Sai de lá nadando, de mãos vazias e com uma história."],
+            "efeitos": [{ "xp": 4 }, { "dano": 10 }]
+          }
+        },
+        {
+          "texto": "Afastar os saqueadores primeiro",
+          "resultado": {
+            "texto": ["Os saqueadores atravessam a rua alagada com barras de ferro."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "bandido", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["Os saqueadores somem nas ruínas. O prédio é do grupo até a próxima maré, e o cofre paga a briga."], "efeitos": [{ "xp": 8 }, { "creditos": "dr/2" }] },
+                  "fuga": { "texto": ["O grupo deixa o prédio para eles. A orla tem outros."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Olhar de longe e ir embora",
+          "resultado": { "texto": ["O prédio fica para a maré e para os saqueadores."] }
+        }
+      ]
+    },
+    {
+      "id": "sombra-da-secao-2",
+      "titulo": "A sombra da Seção 2",
+      "categoria": "investigacao",
+      "lugar": "tokyo-3",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 6,
+      "texto": [
+        "Faz três dias que o mesmo carro cinza para na esquina do lugar onde o grupo dorme. Hoje, o motorista saiu para comprar cigarro e deixou uma pasta no banco do passageiro.",
+        { "quando": { "lembra": "fundo-da-nerv" }, "texto": "Depois do passeio pelos corredores da NERV, ninguém no grupo acredita em coincidência." },
+        { "quando": { "reputacao": { "faccao": "nerv", "min": 20 } }, "texto": "A NERV gosta do grupo. Mesmo assim, ou por isso mesmo, alguém quer saber tudo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Abrir a pasta enquanto o motorista está na loja",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Fotos do grupo, horários, nomes de quem o grupo encontra, e uma anotação a lápis: 'manter, não intervir'. O grupo devolve a pasta do jeito que estava e passa a andar sabendo."],
+            "efeitos": [{ "xp": 8 }, { "lembrar": { "tipo": "segredo", "texto": "O grupo leu a pasta da Seção 2 sobre si mesmo.", "chave": "pasta-da-secao-2" } }]
+          },
+          "falha": {
+            "texto": ["O motorista volta antes da hora e encontra o grupo com a mão na porta do carro. Os dois lados fingem que nada aconteceu, mas o carro troca de cor no dia seguinte."],
+            "efeitos": [{ "xp": 3 }, { "reputacao": { "faccao": "nerv", "valor": -5 } }]
+          }
+        },
+        {
+          "texto": "Bater no vidro e oferecer um café ao motorista",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O agente aceita, constrangido. Não conta nada, mas deixa escapar que o relatório dele vai para cima, bem para cima, e que lá em cima ninguém lê relatório à toa."],
+            "efeitos": [{ "xp": 6 }]
+          },
+          "falha": {
+            "texto": ["O agente liga o carro e vai embora. Outro carro aparece na outra esquina meia hora depois."],
+            "efeitos": [{ "xp": 2 }]
+          }
+        },
+        {
+          "texto": "Despistar o carro pelos trens da cidade",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr-2" },
+          "sucesso": {
+            "texto": ["Três linhas de trem, um shopping com duas saídas e uma escada rolante na contramão. O carro cinza perde o grupo, e o grupo ganha uma tarde sem ninguém olhando."],
+            "efeitos": [{ "xp": 6 }, { "curar": 10 }]
+          },
+          "falha": {
+            "texto": ["O grupo se perde. O carro cinza não."],
+            "efeitos": [{ "xp": 2 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exercicio-de-evacuacao",
+      "titulo": "Exercício de evacuação",
+      "categoria": "evento",
+      "lugar": "tokyo-3",
+      "quando": { "evento": "exercicio-de-evacuacao" },
+      "intervalo": 6,
+      "texto": [
+        "Quarta-feira: as sirenes tocam de mentira, e a cidade inteira desce para os abrigos com a calma de quem já fez isso cem vezes. Os prédios afundam no chão. A NERV cronometra.",
+        { "quando": { "lembra": "abrigo-do-terceiro-anjo" }, "texto": "No abrigo do bairro, a senhora do dia do Terceiro Anjo reconhece o grupo e guarda um lugar no banco." },
+        "Num canto do abrigo, uma criança perdeu a mãe na fila, e um senhor começou a passar mal no calor."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar a organizar o abrigo",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["A criança acha a mãe, o senhor ganha água e um lugar perto da ventilação, e o abrigo sai do exercício mais rápido que da última vez. Um funcionário da prefeitura anota o nome do grupo."],
+            "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "moradores", "valor": 8 } }]
+          },
+          "falha": {
+            "texto": ["O grupo ajuda, mas o abrigo é grande e as filas não obedecem. O exercício termina com todo mundo cansado e ninguém machucado."],
+            "efeitos": [{ "xp": 2 }, { "reputacao": { "faccao": "moradores", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Aproveitar a cidade vazia para andar sem ser visto",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Tóquio-3 vazia é outra cidade: ruas onde só passam drones e portas que se abrem para dentro do chão. O grupo aprende por onde os prédios descem e onde ficam as saídas dos abrigos."],
+            "efeitos": [{ "xp": 6 }]
+          },
+          "falha": {
+            "texto": ["Um drone de reconhecimento acha o grupo na rua vazia. Multa da prefeitura e uma palestra de quarenta minutos sobre segurança civil."],
+            "efeitos": [{ "xp": 2 }, { "creditos": "-dr/4" }]
+          }
+        },
+        {
+          "texto": "Descer com todo mundo e descansar",
+          "resultado": { "texto": ["Uma hora sentado no escuro fresco do abrigo. Não é ruim."], "efeitos": [{ "curar": 15 }] }
+        }
+      ]
+    },
+    {
+      "id": "noite-sem-alarme",
+      "titulo": "Uma noite sem alarme",
+      "categoria": "calmaria",
+      "lugar": ["tokyo-3", "lago-ashi"],
+      "periodo": "noite",
+      "intervalo": 3,
+      "companion": {},
+      "texto": [
+        "Uma noite inteira sem sirene. O grupo está numa varanda que dá para a cidade, com as luzes dos prédios subindo de volta do chão, uma loja de conveniência aberta na esquina e as cigarras que nunca param.",
+        "{companion} olha para aquilo tudo e tem uma ideia de como aproveitar a noite."
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} escolher o programa",
+          "resultado": {
+            "texto": ["{companion} resolve do jeito que só {companion} sabe: a noite vira descanso, conversa ou uma pequena aventura de loja de conveniência, e o grupo dorme melhor do que dormia desde que chegou."],
+            "efeitos": [{ "curar": 30 }, { "xp": 3 }, { "relacao": { "quem": "companion", "confianca": 2, "amizade": 3 } }]
+          }
+        },
+        {
+          "texto": "Cozinhar alguma coisa de verdade",
+          "teste": { "tipo": "tecnico", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["Arroz, ovo e o que a loja de conveniência tinha. Ninguém em Tóquio-3 come comida de verdade, e o grupo comeu."],
+            "efeitos": [{ "curar": 25 }, { "xp": 2 }]
+          },
+          "falha": {
+            "texto": ["Curry de caixinha queimado. Pelo menos a conversa foi boa."],
+            "efeitos": [{ "curar": 15 }]
+          }
+        },
+        {
+          "texto": "Dormir cedo",
+          "resultado": { "texto": ["O sono vem fácil, até a primeira cigarra da manhã."], "efeitos": [{ "curar": 20 }] }
+        }
+      ]
+    },
+    {
+      "id": "ala-medica",
+      "titulo": "A ala médica da NERV",
+      "categoria": "companion",
+      "lugar": "nerv",
+      "intervalo": 3,
+      "companion": { "ferida": true },
+      "alvo": { "nome": "Akagi Ritsuko", "obra": "Evangelion" },
+      "texto": [
+        "{companion} chegou à NERV com um ferimento que não para de sangrar, e a ala médica, feita para pilotos, olha torto para gente sem registro.",
+        "{alvo} passa pelo corredor, de jaleco e cigarro apagado na boca, olha o ferimento, olha o grupo e para."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pedir a {alvo} que atenda {companion}",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "troca" },
+          "sucesso": {
+            "texto": ["{alvo} atende ali mesmo, com as mãos rápidas de quem cuida de crianças que voltam de luta. Em troca, quer uma amostra de sangue de cada membro do grupo, para pesquisa. Ela não diz que pesquisa."],
+            "efeitos": [{ "curar": 50 }, { "afinidade": 10 }, { "relacao": { "quem": "companion", "confianca": 2 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} manda o grupo para a fila comum. Horas de espera depois, um médico residente fecha a ferida com pressa e pouca anestesia."],
+            "efeitos": [{ "curar": 35 }, { "tempo": 1 }]
+          }
+        },
+        {
+          "texto": "Pagar um hospital da cidade",
+          "resultado": {
+            "texto": ["Hospital particular, quarto limpo, conta alta. {companion} sai de lá sem dor e reclamando do preço."],
+            "efeitos": [{ "creditos": "-dr/2" }, { "curar": 50 }]
+          }
+        },
+        {
+          "texto": "Cuidar de {companion} com o que o grupo tem",
+          "resultado": {
+            "texto": ["Kit de primeiros socorros, uma noite em claro e uma conversa longa ao pé da cama. A ferida fecha devagar, e {companion} não esquece quem ficou acordado."],
+            "efeitos": [{ "curar": 20 }, { "tempo": 1 }, { "relacao": { "quem": "companion", "amizade": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "depois-do-teste-de-sincronia",
+      "titulo": "Depois do teste de sincronia",
+      "categoria": "encontro",
+      "lugar": "nerv",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 5,
+      "alvo": { "banco": { "tierMin": "1", "tierMax": "dr", "grupo": "pilotos" } },
+      "texto": [
+        "Na saída dos vestiários, {alvo} ainda tem o cheiro de LCL no cabelo e o resultado do teste de sincronia numa folha amassada na mão. Senta num banco do corredor como quem não quer ir para casa ainda.",
+        { "quando": { "memoriaDoAlvo": { "conhecido": true } }, "texto": "{alvo} vê o grupo e não levanta, mas também não manda embora. Com piloto de EVA, isso é quase um convite." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Sentar do lado e não perguntar nada",
+          "resultado": {
+            "texto": ["Cinco minutos de silêncio, dez. Depois, {alvo} fala, um pouco: do número na folha, de quem ganhou, de quem perdeu, de quem nunca diz se está bem. O grupo escuta até o fim."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 15 }, { "lembrar": { "tipo": "conversa", "texto": "O grupo fez companhia a {alvo} depois de um teste de sincronia.", "pessoa": "alvo", "chave": "banco-do-corredor" } }]
+          }
+        },
+        {
+          "texto": "Puxar {alvo} para comer alguma coisa na cidade",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["Um lugar de lámen perto da estação, uma conversa sobre qualquer coisa que não seja EVA. {alvo} ri uma vez, sem querer, e finge que não."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 20 }, { "creditos": "-dr/6" }]
+          },
+          "falha": {
+            "texto": ["{alvo} recusa, educadamente ou não, e vai embora. Mas guarda a folha no bolso em vez de jogar fora."],
+            "efeitos": [{ "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Passar direto",
+          "resultado": { "texto": ["O grupo segue pelo corredor. Atrás, {alvo} fica olhando o número na folha."] }
+        }
+      ]
+    },
+    {
+      "id": "a-representante-de-turma",
+      "titulo": "A representante de turma",
+      "categoria": "conversa",
+      "lugar": ["escola", "tokyo-3"],
+      "periodo": ["manha", "tarde"],
+      "intervalo": 5,
+      "alvo": { "nome": "Horaki Hikari", "obra": "Evangelion" },
+      "texto": [
+        "{alvo}, a representante da turma dos pilotos, pega o grupo no portão da escola com uma lista na mão: metade da sala mudou de cidade depois do último ataque, e ela quer juntar mantimentos para as famílias que ficaram. Precisa de gente adulta para carregar caixas e falar com os comerciantes.",
+        { "quando": { "lembra": "abrigo-do-terceiro-anjo" }, "texto": "Ela ouviu falar do grupo do abrigo. Na lista, o nome do grupo já está escrito, a lápis." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Carregar caixas e negociar com os comerciantes",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": {
+            "texto": ["Uma tarde de caixas, descontos e uma dona de mercearia que acaba doando o estoque inteiro de arroz. {alvo} risca a lista inteira e agradece com uma reverência exagerada."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 15 }, { "reputacao": { "faccao": "moradores", "valor": 10 } }]
+          },
+          "falha": {
+            "texto": ["Os comerciantes não dão muita coisa, e o grupo completa do próprio bolso. {alvo} anota tudo, prometendo devolver."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 10 }, { "creditos": "-dr/4" }, { "reputacao": { "faccao": "moradores", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Doar dinheiro e deixar a lista com ela",
+          "resultado": {
+            "texto": ["{alvo} aceita com as duas mãos e uma bronca: dinheiro ajuda, mas ela queria mesmo era alguém para carregar caixa."],
+            "efeitos": [{ "creditos": "-dr/3" }, { "afinidade": 5 }, { "reputacao": { "faccao": "moradores", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Dizer que hoje não dá",
+          "resultado": { "texto": ["{alvo} risca o nome do grupo da lista e escreve outro. Sem drama."] }
+        }
+      ]
+    },
+    {
+      "id": "o-menino-no-lago",
+      "titulo": "O menino na beira do lago",
+      "categoria": "encontro",
+      "raro": true,
+      "unica": true,
+      "lugar": "lago-ashi",
+      "periodo": ["tarde", "noite"],
+      "alvo": { "nome": "Nagisa Kaworu", "obra": "Evangelion" },
+      "texto": [
+        "Na beira do lago, sentado nas ruínas de uma estátua, um rapaz de cabelo cinza-claro e olhos vermelhos cantarola uma melodia clássica. Para quando vê o grupo e sorri, como se estivesse esperando.",
+        "{alvo} fala do canto das pessoas, da cultura humana como a melhor coisa que a espécie inventou, e pergunta ao grupo, com uma curiosidade estranha, como é vir de outro mundo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Responder com sinceridade",
+          "resultado": {
+            "texto": ["{alvo} escuta tudo com uma atenção que dá frio na espinha. No fim, diz que o grupo é como ele: alguém que não devia estar aqui, e que gosta daqui mesmo assim. Levanta, acena e some na curva do lago. Nenhum registro da NERV fala de um piloto com esse nome. Ainda."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 15 }, { "lembrar": { "tipo": "segredo", "texto": "O grupo conversou com {alvo} na beira do lago, antes de qualquer registro falar dele.", "pessoa": "alvo", "chave": "menino-do-lago", "peso": 3 } }]
+          }
+        },
+        {
+          "texto": "Perguntar quem ele é de verdade",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Por um segundo, o grupo sente: um muro sem cor em volta dele, igual ao que parou os mísseis no primeiro dia. {alvo} percebe que foi percebido e ri baixinho, sem medo nenhum. Diz que o grupo vai entender na hora certa e vai embora caminhando sobre as pedras."],
+            "efeitos": [{ "xp": 12 }, { "lembrar": { "tipo": "segredo", "texto": "O grupo sentiu em {alvo} o mesmo campo de força dos Anjos.", "pessoa": "alvo", "chave": "menino-do-lago", "peso": 3 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} responde com uma pergunta sobre música, e o grupo esquece o que tinha perguntado. Quando lembra, ele já foi."],
+            "efeitos": [{ "xp": 5 }]
+          }
+        },
+        {
+          "texto": "Ir embora antes que ele termine a música",
+          "resultado": { "texto": ["A melodia segue o grupo pela margem por muito tempo, mais do que devia."] }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "pessoas": [
+    { "nome": "Asta", "obra": "Black Clover", "tracos": ["competitiva", "leal", "alegre"], "interesses": ["treino", "comida"] },
+    { "nome": "Noelle Silva", "obra": "Black Clover", "tracos": ["orgulhosa", "competitiva"], "interesses": ["magia", "treino"] },
+    { "nome": "Yuno Grinberryall", "obra": "Black Clover", "tracos": ["seria", "competitiva"], "interesses": ["magia", "treino"] },
+    { "nome": "Mimosa Vermillion", "obra": "Black Clover", "tracos": ["gentil", "alegre"], "interesses": ["natureza", "magia"] },
+    { "nome": "Vanessa Enoteca", "obra": "Black Clover", "tracos": ["alegre", "leal"], "interesses": ["festa", "magia"] },
+    { "nome": "Yami Sukehiro", "obra": "Black Clover", "tracos": ["leal", "orgulhosa"], "interesses": ["treino", "descanso"] },
+    { "nome": "Charmy Pappitson", "obra": "Black Clover", "tracos": ["alegre"], "interesses": ["comida", "descanso"] },
+    { "nome": "Fuegoleon Vermillion", "obra": "Black Clover", "tracos": ["seria", "leal"], "interesses": ["treino"] }
+  ]
+}

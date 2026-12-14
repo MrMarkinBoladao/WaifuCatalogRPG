@@ -1,0 +1,2945 @@
+{
+  "_sobre": "Honkai: Star Rail, condição Belobog: a campanha 'A Cidade sob a Neve Eterna' (flags belobog, lado e duvida; ver dados/mundos/honkai-star-rail.json) e a vida entre a cidade de cima e o Subsolo. A flag lado soma o jeito do contractor: ficar com o Subsolo sobe, servir à Guarda desce; ela escolhe a rota do quarto capítulo e, com a reputação nas duas facções, o final. Cadeia de consequência: Hook e o tesouro das Toupeiras (toupeiras-de-hook → hook-volta). Promessa: os remédios de Natasha (clinica-de-natasha → mercado-de-backwater).",
+  "comum": {
+    "quando": {
+      "obra": "Honkai: Star Rail",
+      "condicaoDoMundo": "Belobog"
+    }
+  },
+  "situacoes": [
+    {
+      "id": "gelo-e-fragmentum",
+      "titulo": "Gelo e Fragmentum",
+      "capitulo": true,
+      "lugar": "planicie-nevada",
+      "alvo": {
+        "nome": "Gepard Landau",
+        "obra": "Honkai: Star Rail"
+      },
+      "texto": [
+        "O portal larga o grupo num campo branco que não termina. O frio morde através de qualquer roupa, e a primeira coisa viva que aparece não é gente: são criaturas de cristal escuro, brotando do gelo onde o Fragmentum rachou o chão.",
+        "Atrás delas vem uma patrulha de capas prateadas. À frente, um capitão alto de escudo erguido: Gepard Landau, da Guarda Juba de Prata. Ele luta bem, mas olha para o grupo com a mesma desconfiança que olha para os monstros.",
+        {
+          "fala": "alvo",
+          "texto": "Gente de fora não entra em Belobog sem explicação. Ordens da Guardiã Suprema. Mas primeiro, estas coisas."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar ao lado da patrulha contra as criaturas",
+          "teste": {
+            "tipo": "combate",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "As criaturas caem uma atrás da outra, e Gepard vê de perto como o grupo luta. Na volta para a cidade, a escolta vira mais companhia do que vigilância. Ele mesmo assina a entrada de vocês."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "afinidade": 10
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": -1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 10
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo lutou ao lado de Gepard Landau contra o Fragmentum nas Planícies Nevadas.",
+                  "pessoa": "alvo",
+                  "chave": "gepard-na-neve",
+                  "peso": 2,
+                  "eco": "Nos portões, um guarda de capa prateada cutuca o outro: são os que lutaram com o capitão Gepard na neve."
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 1
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um cristal estoura perto demais. A patrulha precisa cobrir o grupo, e a luta vira briga de verdade no meio da neve."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": -1
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo lutou ao lado de Gepard Landau contra o Fragmentum nas Planícies Nevadas.",
+                  "pessoa": "alvo",
+                  "chave": "gepard-na-neve",
+                  "peso": 2,
+                  "eco": "Nos portões, um guarda de capa prateada cutuca o outro: são os que lutaram com o capitão Gepard na neve."
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 1
+                }
+              },
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "fera",
+                      "quantidade": "2-3"
+                    },
+                    {
+                      "inimigo": "fera-grande",
+                      "quantidade": 1
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "A última criatura se desfaz em pó escuro. Gepard baixa o escudo e acena com a cabeça: vocês vêm com a patrulha, e ninguém vai algemar ninguém."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 8
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "guarda",
+                          "valor": 8
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "Os guardas arrastam o grupo para longe dos cristais, ferido e sem fôlego. A entrada em Belobog vem de maca, com Gepard resmungando sobre gente de fora sem juízo."
+                    ]
+                  },
+                  "fuga": {
+                    "texto": [
+                      "O grupo recua atrás dos escudos da patrulha. Gepard fecha a formação e leva todo mundo para a cidade, calado."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Explicar com calma quem vocês são e de onde vieram",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": "2 + alvo.tier/3",
+            "abordagem": "logica"
+          },
+          "sucesso": {
+            "texto": [
+              "Gepard escuta tudo sem interromper. Não acredita em metade, mas acredita na honestidade do resto. O grupo entra em Belobog com escolta e sem algemas."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "afinidade": 8
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 5
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 1
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A história de portais e contratos soa exatamente como uma mentira de espião. O grupo passa a primeira noite numa cela da Guarda, até um oficial decidir que ninguém sabe o que fazer com vocês e abrir a porta."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "tempo": 1
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": -5
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Sumir na nevasca antes que a patrulha termine a luta",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Enquanto a patrulha luta, o grupo segue as trilhas de carga até as muralhas e entra pela Passagem de Backwater misturado a contrabandistas. Ninguém registrou vocês. Ninguém em cima sabe que vocês existem."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": "procurados"
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 1
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Gepard vê o grupo correr e grita para parar. Vocês chegam à cidade pelos fundos, com a neve até os joelhos e a descrição de vocês já circulando entre os guardas."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "dano": 10
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": "procurados"
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": -10
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Guiar a patrulha pela nevasca com o corpo que não sente o frio",
+          "quando": {
+            "tem": "defenses/environmental-defense"
+          },
+          "dica": "Environmental Defense: o frio de Jarilo-VI não pega em você.",
+          "resultado": {
+            "texto": [
+              "A Environmental Defense faz o trabalho em silêncio: enquanto os guardas tremem, {contractor} anda à frente na nevasca, abrindo caminho e achando o rastro das criaturas antes delas. Gepard chega a Belobog devendo a vida de dois guardas a gente que ele tinha ordem de prender."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": -1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 12
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "resgate",
+                  "texto": "{contractor} guiou a patrulha de Gepard Landau pela nevasca nas Planícies Nevadas.",
+                  "pessoa": "alvo",
+                  "chave": "gepard-na-neve",
+                  "peso": 2,
+                  "eco": "Nos portões, um guarda conta de novo como alguém de fora atravessou a nevasca sem tremer."
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-cidade-da-guardia",
+      "titulo": "A cidade da Guardiã",
+      "capitulo": true,
+      "lugar": "distrito-administrativo",
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "alvo": {
+        "nome": "Bronya Rand",
+        "obra": "Honkai: Star Rail"
+      },
+      "texto": [
+        "Belobog é bonita de um jeito cansado: praças de pedra, aquecedores em cada esquina e filas de racionamento que dão a volta no quarteirão. No meio da praça, a estátua da Guardiã Suprema olha para todo mundo.",
+        "A herdeira da Guardiã, Bronya Rand, recebe o grupo numa sala da Guarda. Fala pouco, anota tudo e pergunta duas vezes a mesma coisa para ver se a resposta muda.",
+        {
+          "quando": {
+            "flag": "procurados"
+          },
+          "texto": "Bronya tem nas mãos uma descrição do grupo feita por uma patrulha. Ela não é gentil."
+        },
+        {
+          "quando": {
+            "lembra": "gepard-na-neve"
+          },
+          "texto": "Sobre a mesa, um relatório assinado por Gepard. Bronya o leu, e isso abriu uma fresta na desconfiança dela."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Responder às perguntas de Bronya e oferecer ajuda à Guarda",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": "2 + alvo.tier/3",
+            "abordagem": "logica"
+          },
+          "sucesso": {
+            "texto": [
+              "Bronya fecha o caderno. Dá ao grupo um passe de visitante e uma tarefa: andar pela cidade e contar o que viu. É uma prova, e as duas partes sabem disso."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "afinidade": 10
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": -1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 10
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 2
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Bronya não se convence, mas também não prende ninguém. Do lado de fora, uma oficial baixinha de óculos começa a seguir o grupo pela praça sem nem disfarçar."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": -1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Procurar Serval Landau, que dizem conhecer o caminho para o Subsolo",
+          "resultado": {
+            "texto": [
+              "Na oficina Neverwinter, Serval escuta o grupo, ri de metade da história e acredita na outra metade. Depois mostra, no fundo da loja, um mapa do elevador de carga que a Guarda finge que não existe."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "afinidade": {
+                  "valor": 10,
+                  "nome": "Serval Landau",
+                  "obra": "Honkai: Star Rail"
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": 1
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "encontro",
+                  "texto": "Serval Landau mostrou ao grupo o caminho para o Subsolo.",
+                  "pessoa": {
+                    "nome": "Serval Landau",
+                    "obra": "Honkai: Star Rail"
+                  },
+                  "chave": "mapa-de-serval"
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ler os registros de racionamento e mostrar a Bronya o que não fecha",
+          "quando": {
+            "tem": "talents/administrative-talent"
+          },
+          "dica": "Administrative Talent: planilhas de governo contam histórias.",
+          "resultado": {
+            "texto": [
+              "O Administrative Talent acha o buraco em meia hora: a ração do Subsolo caiu pela metade em um ano, por ordem direta da Guardiã, sem motivo escrito. Bronya fica muito tempo olhando a mesma página."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "flag": {
+                  "nome": "duvida",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 2
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-subsolo",
+      "titulo": "O Subsolo",
+      "capitulo": true,
+      "lugar": "cidade-de-boulder",
+      "alvo": {
+        "nome": "Seele",
+        "obra": "Honkai: Star Rail"
+      },
+      "texto": [
+        "O elevador desce por muito tempo. Lá embaixo, a Cidade de Boulder é quente, barulhenta e pobre: casas de chapa, lanternas, mineiros tossindo pó escuro. Na clínica de Natasha, a fila sai pela porta.",
+        "Uma moça de cabelo escuro e foice nas costas bloqueia o caminho do grupo. Seele, do Fogo Selvagem. Para ela, quem desce de cima é da Guarda até provar o contrário.",
+        {
+          "quando": {
+            "lembra": "mapa-de-serval"
+          },
+          "texto": "Quando o grupo diz que foi Serval quem mostrou o caminho, Seele hesita. Esse nome ainda vale alguma coisa aqui embaixo."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar Natasha na clínica a noite toda",
+          "resultado": {
+            "texto": [
+              "Carregar macas, ferver água, segurar a mão de um mineiro enquanto Natasha tira um caco de Fragmentum do braço dele. De manhã, Seele está encostada na porta, olhando. Não diz nada, mas sai do caminho."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "afinidade": 12
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 10
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo passou a noite ajudando na clínica de Natasha, em Boulder.",
+                  "pessoa": {
+                    "nome": "Natasha",
+                    "obra": "Honkai: Star Rail"
+                  },
+                  "chave": "noite-na-clinica",
+                  "peso": 2,
+                  "eco": "Em Boulder, uma mineira de braço enfaixado acena para o grupo: foram vocês que seguraram a lanterna para a doutora."
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Aceitar o desafio de Seele, na frente de todo mundo",
+          "resultado": {
+            "texto": [
+              "Seele sorri pela primeira vez e tira a foice das costas. Um círculo de mineiros se forma em volta."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 3
+                }
+              },
+              {
+                "combate": {
+                  "inimigos": [
+                    "alvo"
+                  ],
+                  "amistoso": true,
+                  "vitoria": {
+                    "texto": [
+                      "Seele cai sentada, ri e aceita a mão estendida. Diz alto, para Boulder inteira ouvir, que gente da Guarda não luta assim."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 8
+                      },
+                      {
+                        "afinidade": 15
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "fogo-selvagem",
+                          "valor": 8
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "Seele vence, mas devagar, e de um jeito que deixa claro que gostou da luta. Ela mesma leva o grupo até Natasha para cuidar dos cortes."
+                    ],
+                    "efeitos": [
+                      {
+                        "afinidade": 8
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "fogo-selvagem",
+                          "valor": 5
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Avisar a Guarda onde fica o esconderijo do Fogo Selvagem",
+          "resultado": {
+            "texto": [
+              "Um bilhete sobe no elevador de carga. Dois dias depois, a Guarda desce em Boulder e vira a cidade do avesso. Ninguém sabe quem falou. Seele desconfia, e uma desconfiança dela vale por prova."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              },
+              {
+                "afinidade": -10
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": -2
+                }
+              },
+              {
+                "flag": "delatou"
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 10
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": -15
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "traicao",
+                  "texto": "O grupo entregou à Guarda o esconderijo do Fogo Selvagem.",
+                  "pessoa": "alvo",
+                  "chave": "delatou-o-fogo-selvagem",
+                  "peso": 3,
+                  "eco": "Em Boulder, as conversas param quando o grupo passa."
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Tratar a doença do Fragmentum nos mineiros da fila",
+          "quando": {
+            "temAlguma": [
+              "talents/blessed-talent",
+              "talents/soul-talent"
+            ]
+          },
+          "dica": "Um Talent de cura: no Subsolo, quem cura é ouvido.",
+          "resultado": {
+            "texto": [
+              "Natasha observa {contractor} trabalhar e para de contar remédio. Os cacos escuros saem dos pulmões dos mineiros um a um. Quando a fila acaba, Seele guarda a foice e oferece um lugar à mesa do Fogo Selvagem."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": 2
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 15
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "{contractor} curou os mineiros doentes de Fragmentum na clínica de Natasha.",
+                  "pessoa": {
+                    "nome": "Natasha",
+                    "obra": "Honkai: Star Rail"
+                  },
+                  "chave": "noite-na-clinica",
+                  "peso": 2,
+                  "eco": "Em Boulder, um velho mineiro respira fundo, sem tossir, e aponta {contractor} para o neto."
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 3
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-grande-mina",
+      "titulo": "A Grande Mina",
+      "capitulo": true,
+      "lugar": "grande-mina",
+      "texto": [
+        "Um estrondo atravessa as galerias. O Fragmentum que crescia quieto nas paredes da Grande Mina estourou de uma vez: cristais por todo lado e criaturas saindo deles como formigas de um formigueiro chutado.",
+        "Seele chega correndo com o Fogo Selvagem. Há mineiros presos no terceiro nível, e o túnel principal vai ceder."
+      ],
+      "escolhas": [
+        {
+          "texto": "Segurar o túnel ao lado do Fogo Selvagem",
+          "resultado": {
+            "texto": [
+              "Seele toma a ponta esquerda, o grupo a direita. Ninguém recua."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 4
+                }
+              },
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "fera",
+                      "quantidade": "2-3"
+                    },
+                    {
+                      "inimigo": "fera-grande",
+                      "quantidade": 1
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "O túnel aguenta. Os mineiros do terceiro nível saem cobertos de pó, vivos, e o Fogo Selvagem conta o grupo entre os seus."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 12
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "fogo-selvagem",
+                          "valor": 15
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O túnel cede antes de o último mineiro sair. Seele arrasta o grupo de volta, e o Subsolo conta os que faltam em silêncio."
+                    ],
+                    "efeitos": [
+                      {
+                        "reputacao": {
+                          "faccao": "fogo-selvagem",
+                          "valor": 5
+                        }
+                      }
+                    ]
+                  },
+                  "fuga": {
+                    "texto": [
+                      "O grupo recua com os mineiros que conseguiu tirar. Não foram todos, mas foram muitos."
+                    ],
+                    "efeitos": [
+                      {
+                        "reputacao": {
+                          "faccao": "fogo-selvagem",
+                          "valor": 5
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Escorar a galeria e desviar a pressão do Fragmentum",
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Vigas, macacos hidráulicos de mina e um cálculo feito na pressa: a galeria para de gemer. Os mineiros saem andando, e os cristais ficam presos do lado de lá."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 15
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A primeira viga quebra, a segunda segura. Metade da galeria cai, e a outra metade aguenta tempo bastante para todo mundo correr. O grupo sai machucado."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "dano": 20
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 8
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Achar outra saída pelos túneis velhos para os mineiros presos",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Um túnel de ventilação antigo, estreito e cheio de teia, sai atrás do terceiro nível. Os mineiros passam um por um. Lá fora, Seele conta as cabeças duas vezes e não acredita."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 12
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O túnel velho dá numa parede. O grupo volta pelo caminho principal no pior momento e tira os mineiros debaixo dos cristais, à força e com custo."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "dano": 25
+              },
+              {
+                "flag": {
+                  "nome": "lado",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 8
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 4
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "os-arquivos-da-guarda",
+      "titulo": "Os arquivos da Guarda",
+      "capitulo": true,
+      "lugar": "distrito-administrativo",
+      "alvo": {
+        "nome": "Pelageya \"Pela\" Sergeyevna",
+        "obra": "Honkai: Star Rail"
+      },
+      "texto": [
+        "Pela, a oficial de inteligência da Guarda, chama o grupo para uma sala sem janela. Óculos, pilhas de pasta e uma pergunta que ela não pode fazer em voz alta: por que a Guardiã Suprema dá ordens que nenhum relatório justifica?",
+        {
+          "quando": {
+            "flag": {
+              "nome": "duvida",
+              "min": 1
+            }
+          },
+          "texto": "Bronya contou a Pela dos registros de racionamento. As duas estão procurando a mesma coisa por caminhos diferentes."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Convencer Pela a abrir os arquivos lacrados",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": "2 + alvo.tier/3",
+            "abordagem": "logica"
+          },
+          "sucesso": {
+            "texto": [
+              "Pela tira uma chave do bolso. Nos arquivos lacrados, transcrições de conversas da Guardiã com alguém que não aparece em lugar nenhum. A voz promete salvar Belobog. As ordens que vêm depois só a afundam."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "flag": {
+                  "nome": "duvida",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 10
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Pela não arrisca a carreira por gente de fora. Mas, antes de sair, esquece uma pasta aberta sobre a mesa. A última página fala de uma voz e de uma promessa de salvação."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "flag": {
+                  "nome": "duvida",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Entrar de noite na sala de registros",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Dois guardas, uma porta, um cadeado velho. O grupo sai com as transcrições escondidas e um nó no estômago: a Guardiã conversa com algo que não é deste mundo."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "flag": {
+                  "nome": "duvida",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O alarme toca. O grupo foge pelos telhados com as transcrições e sem a confiança da Guarda, que agora procura ladrões de documentos."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "dano": 10
+              },
+              {
+                "flag": {
+                  "nome": "duvida",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": -10
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Abrir o terminal dos arquivos sem tocar no papel",
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "O sistema da Guarda é antigo e confia demais em si mesmo. Em uma hora, as transcrições estão na tela, e Pela, ao lado, fica muito quieta."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "afinidade": 8
+              },
+              {
+                "flag": {
+                  "nome": "duvida",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O terminal trava e apaga meio arquivo. O que sobra basta: uma voz, uma promessa, e ordens que a seguem cegamente."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "flag": {
+                  "nome": "duvida",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 4
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-guardia-suprema",
+      "titulo": "A Guardiã Suprema",
+      "capitulo": true,
+      "lugar": "fortaleza-qlipoth",
+      "alvo": {
+        "nome": "Cocolia Rand",
+        "obra": "Honkai: Star Rail"
+      },
+      "texto": [
+        "No salão mais alto da Fortaleza Qlipoth, Cocolia Rand espera o grupo de costas, olhando a neve pela janela. A voz que ela ouve vem de baixo, do Stellaron, e prometeu salvar Belobog. O preço, ela decidiu sozinha, seria o resto do mundo.",
+        "Bronya entra logo depois, sem a escolta, e para entre a mãe e o grupo.",
+        {
+          "quando": {
+            "flag": {
+              "nome": "duvida",
+              "min": 2
+            }
+          },
+          "texto": "Bronya leu as transcrições. Desta vez, ela não está ali para defender a mãe."
+        },
+        {
+          "quando": {
+            "lembra": "delatou-o-fogo-selvagem"
+          },
+          "texto": "Cocolia sorri para {contractor}: alguém que entregou o Subsolo à Guarda devia estar do lado dela."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar Cocolia antes que o Stellaron acorde por inteiro",
+          "resultado": {
+            "texto": [
+              "O gelo sobe pelas paredes do salão. Cocolia levanta a mão, e a voz debaixo do chão fala junto com ela."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 5
+                }
+              },
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "alvo": true
+                    },
+                    {
+                      "inimigo": "elemental",
+                      "quantidade": 2
+                    }
+                  ],
+                  "podeFugir": false,
+                  "vitoria": {
+                    "texto": [
+                      "Cocolia cai de joelhos e a voz se cala no meio de uma palavra. Bronya segura a mãe antes que ela bata no chão. A neve lá fora continua caindo, mas parece mais leve."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 20
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "guarda",
+                          "valor": 10
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "fogo-selvagem",
+                          "valor": 10
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O grupo cai. Quem termina é Bronya, sozinha contra a mãe, com a coragem que o grupo comprou para ela. O Stellaron se cala, e o salão fica cheio de gelo quebrado."
+                    ],
+                    "efeitos": [
+                      {
+                        "reputacao": {
+                          "faccao": "guarda",
+                          "valor": 5
+                        }
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O contrato fecha sobre Cocolia no instante em que a voz perde o domínio. Ela olha para Bronya com olhos que são dela de novo, e vai com o grupo sem resistir. Belobog acorda sem Guardiã, mas com uma herdeira."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 15
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Dar a Bronya a chance de falar com a mãe",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "O grupo segura as criaturas de gelo enquanto Bronya fala. Não é um discurso: são lembranças de criança, uma depois da outra. Cocolia hesita, e na hesitação a voz perde o domínio. O que sobra é uma mulher cansada que errou muito."
+            ],
+            "efeitos": [
+              {
+                "xp": 18
+              },
+              {
+                "dano": 15
+              },
+              {
+                "flag": "reconciliacao"
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 15
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 10
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 5
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "As palavras de Bronya batem no gelo e voltam. A luta vem do mesmo jeito, e o grupo entra nela já ferido."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 5
+                }
+              },
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "alvo": true
+                    }
+                  ],
+                  "podeFugir": false,
+                  "vitoria": {
+                    "texto": [
+                      "Cocolia cai, e Bronya chega a tempo de ouvir a mãe pedir desculpas com a própria voz."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 18
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "guarda",
+                          "valor": 10
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O grupo cai, e Bronya termina sozinha o que começou. Quando a voz se cala, a herdeira está de pé no meio do gelo."
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "No meio da luta, o contrato alcança Cocolia, e a voz do Stellaron é cortada como um fio. Ela para de lutar no mesmo instante e só pergunta pela filha."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Cortar o fio que liga Cocolia ao Stellaron",
+          "teste": {
+            "tipo": "mistico",
+            "dificuldade": "dr + 1"
+          },
+          "sucesso": {
+            "texto": [
+              "Há um fio de energia saindo do chão até a Guardiã, quase invisível. {membro} o encontra e o corta. A voz grita uma vez e some. Cocolia cai de joelhos, sem forças, e Bronya chega primeiro."
+            ],
+            "efeitos": [
+              {
+                "xp": 18
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 10
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 10
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 5
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O fio queima a mão de quem o toca e reage. O salão vira tempestade de gelo, e o grupo só sai de pé porque Bronya entra na frente."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "dano": 30
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 5
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Andar até Cocolia através dos sussurros, com a mente fechada",
+          "quando": {
+            "tem": "defenses/mind-defense"
+          },
+          "dica": "Mind Defense: a voz do Stellaron não acha por onde entrar.",
+          "resultado": {
+            "texto": [
+              "A voz tenta {contractor} também, e não encontra porta. A Mind Defense segura enquanto {contractor} atravessa o salão, segura o pulso de Cocolia e a obriga a ouvir a filha. O resto é Bronya quem faz."
+            ],
+            "efeitos": [
+              {
+                "xp": 18
+              },
+              {
+                "flag": "reconciliacao"
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 15
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 10
+                }
+              },
+              {
+                "flag": {
+                  "nome": "belobog",
+                  "valor": 5
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fila-da-racao",
+      "titulo": "A fila da ração",
+      "categoria": "faccao",
+      "lugar": "distrito-administrativo",
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "intervalo": 4,
+      "texto": [
+        "Na fila de racionamento, um guarda de capa prateada segura pelo braço uma mulher com o rosto sujo de carvão. Ela subiu do Subsolo sem autorização, com uma criança doente, e quer a ração de remédio que lá embaixo não chega.",
+        "A fila inteira olha para o chão.",
+        {
+          "quando": {
+            "flag": {
+              "nome": "belobog",
+              "min": 6
+            }
+          },
+          "texto": "Desde a noite na Fortaleza Qlipoth, a fila anda mais depressa e tem gente do Subsolo nela sem esconder o rosto. Não é justiça ainda. Mas é a primeira vez que a Guarda precisa explicar a quem prende."
+        },
+        {
+          "quando": {
+            "lembra": "gepard-na-neve"
+          },
+          "texto": "O guarda reconhece o grupo e afrouxa a mão. Quem lutou com o capitão Gepard na neve tem crédito com a Juba de Prata."
+        },
+        {
+          "quando": {
+            "lembra": "delatou-o-fogo-selvagem"
+          },
+          "texto": "A mulher também reconhece o grupo. Ela recua um passo, como quem vê a Guarda chegar."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pedir ao guarda, com base no que o grupo fez pela Guarda, que deixe a mulher passar",
+          "quando": {
+            "lembra": "gepard-na-neve"
+          },
+          "dica": "O guarda lembra da luta nas Planícies Nevadas.",
+          "resultado": {
+            "texto": [
+              "O guarda solta a mulher e finge que não viu nada. Ela sai com a ração do remédio apertada no peito e um aceno para o grupo."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 6
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo fez a Guarda deixar uma mãe do Subsolo levar remédio da fila da ração.",
+                  "chave": "mae-da-fila",
+                  "eco": "Na praça, perto da fila da ração, alguém lembra baixinho da mãe do Subsolo que saiu com o remédio."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Convencer o guarda de que regra que mata criança não é ordem que se cumpra",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "O guarda olha a criança, olha a fila e solta o braço da mulher. A ração vai embora com ela. Ele vai ter problemas, e sabe disso."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 6
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": -2
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo fez a Guarda deixar uma mãe do Subsolo levar remédio da fila da ração.",
+                  "chave": "mae-da-fila",
+                  "eco": "Na praça, perto da fila da ração, alguém lembra baixinho da mãe do Subsolo que saiu com o remédio."
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O guarda chama reforço. A mulher é levada de volta ao elevador, e o grupo ganha uma anotação na Guarda por atrapalhar o racionamento."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": -6
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Dar à mulher os remédios e a comida que o grupo carrega",
+          "resultado": {
+            "texto": [
+              "O grupo vai mais leve para casa. A mulher desce o elevador sem a ração da cidade, mas com o que precisava. O guarda, aliviado, não anota nada."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "dano": 5
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Não se meter",
+          "resultado": {
+            "texto": [
+              "A fila anda. A mulher some no meio dos guardas, e ninguém fala dela de novo."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "oficina-de-serval",
+      "titulo": "A oficina Neverwinter",
+      "categoria": "conversa",
+      "lugar": "distrito-administrativo",
+      "periodo": "tarde",
+      "intervalo": 5,
+      "alvo": {
+        "nome": "Serval Landau",
+        "obra": "Honkai: Star Rail"
+      },
+      "texto": [
+        "Serval Landau está de mau humor e graxa até o cotovelo. Um regulador de calor de um orfanato da cidade queimou, a peça não existe mais em Belobog e a noite promete trinta graus abaixo de zero.",
+        {
+          "fala": "alvo",
+          "texto": "Se alguém aqui entende de máquina velha, a hora é agora. Se não entende, segura a lanterna."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Refazer a peça do regulador do zero, com o que tem na oficina",
+          "quando": {
+            "tem": "talents/engineering-talent"
+          },
+          "dica": "Engineering Talent: uma peça que não existe é só uma peça que ninguém fez ainda.",
+          "resultado": {
+            "texto": [
+              "O Engineering Talent transforma sucata de três aparelhos diferentes num regulador que funciona melhor que o original. Serval assobia, impressionada, e pendura o desenho na parede da oficina."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "afinidade": 20
+              },
+              {
+                "creditos": "dr"
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "{contractor} refez o regulador de calor do orfanato na oficina de Serval Landau.",
+                  "pessoa": "alvo",
+                  "chave": "regulador-do-orfanato",
+                  "eco": "No Distrito Administrativo, as crianças do orfanato passam correndo, de casaco aberto, sem frio."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar Serval a adaptar uma peça velha",
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Duas horas de lixa, solda e palavrão, e o regulador volta a funcionar. Serval paga o jantar e manda o grupo levar a peça ao orfanato antes de escurecer."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "afinidade": 12
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo ajudou Serval Landau a consertar o regulador de calor do orfanato.",
+                  "pessoa": "alvo",
+                  "chave": "regulador-do-orfanato",
+                  "eco": "No Distrito Administrativo, as crianças do orfanato passam correndo, de casaco aberto, sem frio."
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A peça adaptada aguenta uma noite e queima de manhã. Serval suspira, agradece mesmo assim e volta para a bancada."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "afinidade": 4
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Segurar a lanterna e conversar",
+          "resultado": {
+            "texto": [
+              "Serval fala enquanto trabalha: da irmã que comanda a Guarda, do irmão que sumiu explorando as planícies, de uma banda de rock que já teve. O regulador fica pronto tarde, e a conversa vale mais que a ajuda."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "afinidade": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "clinica-de-natasha",
+      "titulo": "Faltam remédios",
+      "categoria": "encontro",
+      "lugar": "cidade-de-boulder",
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "intervalo": 6,
+      "alvo": {
+        "nome": "Natasha",
+        "obra": "Honkai: Star Rail"
+      },
+      "texto": [
+        "A clínica de Natasha cheira a álcool e a carvão. A doutora conta as últimas caixas de remédio contra a doença do Fragmentum e faz a conta em voz alta: dá para três dias. Lá em cima, no mercado de Backwater, alguém sempre vende o que a Guarda não manda.",
+        {
+          "quando": {
+            "lembra": "noite-na-clinica"
+          },
+          "texto": "Natasha sorri cansada para o grupo. Ela lembra quem segurou a lanterna naquela noite."
+        },
+        {
+          "quando": {
+            "promessa": {
+              "chave": "remedios-de-natasha",
+              "estado": "quebrada"
+            }
+          },
+          "texto": "Natasha não comenta a promessa de antes. Não precisa."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer trazer os remédios do mercado de Backwater",
+          "quando": {
+            "nao": {
+              "promessa": "remedios-de-natasha"
+            }
+          },
+          "resultado": {
+            "texto": [
+              "Natasha anota o nome do remédio num papel e põe na mão de {contractor}. Não agradece ainda. Aqui embaixo, promessa de gente de cima costuma ficar lá em cima."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "afinidade": 5
+              },
+              {
+                "promessa": {
+                  "chave": "remedios-de-natasha",
+                  "texto": "Levar os remédios de Backwater para a clínica de Natasha",
+                  "prazo": 6,
+                  "pessoa": "alvo"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar com o que tem: curativos, mãos e tempo",
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "O grupo organiza a fila, ferve os instrumentos e improvisa uma máscara de filtro com sucata. Os remédios vão durar dois dias a mais."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              },
+              {
+                "afinidade": 10
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A máscara improvisada não filtra nada. Mas o grupo carregou macas a tarde toda, e isso Natasha conta."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "afinidade": 5
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir que Natasha olhe os ferimentos do grupo",
+          "resultado": {
+            "texto": [
+              "Natasha cuida de todo mundo sem pressa e sem cobrar. Diz que gente ferida não tem lado."
+            ],
+            "efeitos": [
+              {
+                "curar": 30
+              },
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mercado-de-backwater",
+      "titulo": "O vendedor simpático",
+      "categoria": "investigacao",
+      "lugar": "passagem-de-backwater",
+      "intervalo": 3,
+      "alvo": {
+        "nome": "Sampo Koski",
+        "obra": "Honkai: Star Rail"
+      },
+      "texto": [
+        "Numa banca de Backwater, um homem de sorriso fácil e cabelo azul vende de tudo: luvas, baterias, mapas da Grande Mina e, embaixo do balcão, caixas de remédio com o selo da Guarda. Sampo Koski jura que todas foram compradas honestamente.",
+        {
+          "quando": {
+            "promessa": "remedios-de-natasha"
+          },
+          "texto": "É o remédio que Natasha anotou no papel."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Comprar os remédios para a clínica de Natasha",
+          "quando": {
+            "promessa": "remedios-de-natasha"
+          },
+          "dica": "Você prometeu a Natasha.",
+          "resultado": {
+            "texto": [
+              "Sampo cobra caro, mas entrega. No mesmo dia, as caixas descem pelo elevador de carga até Boulder, e na clínica a fila anda mais rápido."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "creditos": "-dr"
+              },
+              {
+                "cumprirPromessa": "remedios-de-natasha"
+              },
+              {
+                "afinidade": {
+                  "valor": 15,
+                  "nome": "Natasha",
+                  "obra": "Honkai: Star Rail"
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 8
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo cumpriu a promessa e levou os remédios para a clínica de Natasha.",
+                  "pessoa": {
+                    "nome": "Natasha",
+                    "obra": "Honkai: Star Rail"
+                  },
+                  "chave": "remedios-entregues",
+                  "peso": 2,
+                  "eco": "Em Boulder, as crianças da clínica respiram sem tossir, e Natasha aponta o grupo com o queixo."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Descobrir de onde saem as caixas com selo da Guarda",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": "2 + alvo.tier/3",
+            "abordagem": "pressao"
+          },
+          "sucesso": {
+            "texto": [
+              "Sampo ri, pisca e conta mais do que devia: um sargento do depósito da Guarda vende o remédio que devia descer para o Subsolo. A Guarda não vai gostar de saber. O Fogo Selvagem vai adorar."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "afinidade": 5
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 6
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "segredo",
+                  "texto": "Sampo Koski contou que um sargento da Guarda vende o remédio do Subsolo.",
+                  "pessoa": "alvo",
+                  "chave": "remedio-desviado"
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Sampo muda de assunto com tanta elegância que o grupo só percebe meia hora depois. E sai com um mapa da mina que não pediu e pagou."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "creditos": "-2"
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Sair de mãos nos bolsos",
+          "resultado": {
+            "texto": [
+              "Sampo acena como se fossem velhos amigos. Em Backwater, isso não quer dizer nada."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "toupeiras-de-hook",
+      "titulo": "O tesouro das Toupeiras",
+      "categoria": "encontro",
+      "lugar": "cidade-de-boulder",
+      "periodo": "manha",
+      "intervalo": 8,
+      "alvo": {
+        "nome": "Hook",
+        "obra": "Honkai: Star Rail"
+      },
+      "texto": [
+        "Hook, chefe autoproclamada da gangue das Toupeiras, sobe num caixote para ficar da altura do grupo. A gangue perdeu o tesouro: uma caixa de música do tempo dos avós, escondida num forno velho da Cidade de Rivet. Os autômatos de lá não deixam ninguém chegar perto.",
+        {
+          "fala": "alvo",
+          "texto": "A grande Hook contrata vocês. Pagamento em respeito. E em pedras bonitas, se sobrar."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir com as Toupeiras até Rivet buscar a caixa",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Por galerias que só criança conhece, o grupo chega ao forno sem acordar um autômato. A caixa ainda toca. Hook finge que é poeira no olho."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo recuperou a caixa de música das Toupeiras em Rivet, a pedido de Hook.",
+                  "pessoa": "alvo",
+                  "chave": "caixa-de-musica",
+                  "peso": 2,
+                  "eco": "Em Boulder, uma criança cantarola a música da caixa das Toupeiras quando o grupo passa."
+                }
+              },
+              {
+                "consequencia": {
+                  "situacao": "hook-volta",
+                  "dias": {
+                    "min": 2,
+                    "max": 4
+                  },
+                  "validade": 6,
+                  "motivo": "Hook jurou pagar a dívida das Toupeiras com o grupo."
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um autômato acorda no pior momento. A caixa sai inteira, o grupo nem tanto, e uma das Toupeiras torce o tornozelo na fuga. Hook carrega a amiga nas costas o caminho todo."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              },
+              {
+                "dano": 15
+              },
+              {
+                "afinidade": 10
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo recuperou, com custo, a caixa de música das Toupeiras em Rivet.",
+                  "pessoa": "alvo",
+                  "chave": "caixa-de-musica",
+                  "peso": 2,
+                  "eco": "Em Boulder, uma criança cantarola a música da caixa das Toupeiras quando o grupo passa."
+                }
+              },
+              {
+                "consequencia": {
+                  "situacao": "hook-volta",
+                  "dias": {
+                    "min": 2,
+                    "max": 4
+                  },
+                  "validade": 6,
+                  "motivo": "Hook jurou pagar a dívida das Toupeiras com o grupo."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Buscar a caixa sozinhos e ficar com ela, que vale dinheiro lá em cima",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "A caixa é de prata trabalhada e vale bem em Backwater. Hook espera o grupo voltar por dois dias. Depois para de esperar."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "creditos": "dr"
+              },
+              {
+                "afinidade": -15
+              },
+              {
+                "lembrar": {
+                  "tipo": "ofensa",
+                  "texto": "O grupo vendeu a caixa de música das Toupeiras em vez de devolvê-la a Hook.",
+                  "pessoa": "alvo",
+                  "chave": "caixa-de-musica",
+                  "peso": 2
+                }
+              },
+              {
+                "consequencia": {
+                  "situacao": "hook-volta",
+                  "dias": {
+                    "min": 2,
+                    "max": 4
+                  },
+                  "validade": 6,
+                  "motivo": "As Toupeiras descobriram para quem a caixa foi vendida."
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Os autômatos guardam bem o forno. O grupo volta sem a caixa e sem a confiança de Hook, que viu tudo de longe."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "dano": 10
+              },
+              {
+                "afinidade": -10
+              },
+              {
+                "lembrar": {
+                  "tipo": "ofensa",
+                  "texto": "O grupo tentou ficar com a caixa de música das Toupeiras.",
+                  "pessoa": "alvo",
+                  "chave": "caixa-de-musica"
+                }
+              },
+              {
+                "consequencia": {
+                  "situacao": "hook-volta",
+                  "dias": {
+                    "min": 2,
+                    "max": 4
+                  },
+                  "validade": 6,
+                  "motivo": "Hook não esqueceu quem tentou roubar as Toupeiras."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Dizer que é perigoso demais e recusar",
+          "resultado": {
+            "texto": [
+              "Hook cruza os braços e diz que vai sozinha, então. Uma das Toupeiras puxa a manga dela e as duas vão embora discutindo."
+            ],
+            "efeitos": [
+              {
+                "afinidade": -3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "hook-volta",
+      "titulo": "As Toupeiras cobram",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": "cidade-de-boulder",
+      "periodo": "manha",
+      "alvo": {
+        "relacao": true
+      },
+      "texto": [
+        "{alvo} aparece na frente do grupo com a gangue inteira atrás, em formação de batalha de criança.",
+        {
+          "quando": {
+            "memoriaDoAlvo": {
+              "ajudas": 1
+            }
+          },
+          "texto": "Vieram pagar a dívida. Trazem um embrulho de pano com pedras de Fragmentum apagado, polidas à mão, e um mapa desenhado a giz das galerias que só as Toupeiras conhecem."
+        },
+        {
+          "quando": {
+            "memoriaDoAlvo": {
+              "ofensas": 1
+            }
+          },
+          "texto": "Vieram cobrar. Descobriram para quem a caixa de música foi, e agora o grupo tem uma dúzia de crianças muito sérias bloqueando a passarela."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o presente das Toupeiras",
+          "quando": {
+            "memoriaDoAlvo": {
+              "ajudas": 1
+            }
+          },
+          "dica": "As Toupeiras lembram da caixa de música.",
+          "resultado": {
+            "texto": [
+              "As pedras vendem bem em cima, e o mapa mostra uma passagem velha que nenhum guarda vigia. Hook declara o grupo membro honorário das Toupeiras, com cerimônia e tudo."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "creditos": "dr"
+              },
+              {
+                "afinidade": 10
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 5
+                }
+              },
+              {
+                "descobrir": "qualquer"
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir desculpas e pagar o que a caixa valia",
+          "quando": {
+            "memoriaDoAlvo": {
+              "ofensas": 1
+            }
+          },
+          "dica": "As Toupeiras lembram da caixa de música.",
+          "resultado": {
+            "texto": [
+              "O dinheiro não traz a caixa de volta, mas compra outra coisa: Hook aceita as desculpas com a dignidade de uma rainha e manda a gangue abrir caminho."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "creditos": "-dr"
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo pagou às Toupeiras pela caixa de música e pediu desculpas a Hook.",
+                  "pessoa": "alvo",
+                  "chave": "desculpas-as-toupeiras"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Conversar até todo mundo rir",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4,
+            "abordagem": "charme"
+          },
+          "sucesso": {
+            "texto": [
+              "Uma história boa, contada do jeito certo, desarma qualquer gangue de criança. No fim, Hook está sentada no caixote ouvindo, e a formação de batalha virou plateia."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              },
+              {
+                "afinidade": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "As Toupeiras não riem. Mas também não atacam: só vão embora, deixando claro que Boulder inteira vai saber."
+            ],
+            "efeitos": [
+              {
+                "xp": 1
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": -4
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "abrigo-na-neve",
+      "titulo": "Um posto abandonado",
+      "categoria": "calmaria",
+      "lugar": "planicie-nevada",
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "intervalo": 4,
+      "companion": {
+        "ferida": true
+      },
+      "texto": [
+        "{companion} está sangrando mais do que admite, e o frio piora tudo. A meio caminho da cidade, um posto da Guarda abandonado: quatro paredes, um fogareiro velho e um armário de primeiros socorros que alguém esqueceu de esvaziar.",
+        "Lá fora, a neve não para."
+      ],
+      "escolhas": [
+        {
+          "texto": "Acender o fogareiro e cuidar de {companion} com calma",
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "O fogareiro pega na terceira tentativa. Curativo limpo, chá de lata, um cobertor de lã da Guarda. {companion} dorme pela primeira vez em dois dias."
+            ],
+            "efeitos": [
+              {
+                "curar": 40
+              },
+              {
+                "xp": 2
+              },
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "confianca": 3,
+                  "amizade": 2
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O fogareiro não pega. O grupo divide os cobertores e o calor do corpo até de manhã, encolhido num canto. Não é confortável, mas ninguém piora."
+            ],
+            "efeitos": [
+              {
+                "curar": 20
+              },
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir até a cidade agora, com {companion} apoiando o peso no ombro de {contractor}",
+          "resultado": {
+            "texto": [
+              "Duas horas de neve até os portões. Os guardas veem o estado do grupo e não pedem documento. {companion} chega sem piorar, e com um sorriso de quem não vai esquecer o ombro."
+            ],
+            "efeitos": [
+              {
+                "curar": 15
+              },
+              {
+                "dano": 5
+              },
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "lealdade": 3
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tempestade-da-neve-eterna",
+      "titulo": "A parede branca",
+      "categoria": "evento",
+      "lugar": "planicie-nevada",
+      "quando": {
+        "evento": "tempestade-de-neve"
+      },
+      "intervalo": 6,
+      "companion": {},
+      "texto": [
+        "O vento muda de som. Em minutos a planície vira uma parede branca, e não dá para ver a própria mão. A Guarda fechou os portões da cidade; quem está fora espera ou se perde.",
+        "{companion} encosta no ouvido de {contractor} e grita por cima do vento uma ideia, do jeito que só {companion} pensaria."
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir a ideia de {companion}",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "Do jeito de {companion}, com o que {companion} sabe fazer, o grupo acha um abrigo de rocha antes da pior parte. Passa a tempestade comendo frio e rindo de nervoso. De manhã, a neve nova cobriu até as pegadas das criaturas."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "respeito": 3
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A ideia era boa; a tempestade foi melhor. O grupo se perde por horas e chega ao abrigo com os dedos sem cor. Ninguém culpa {companion}, e {companion} se culpa mesmo assim."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "dano": 15
+              },
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "confianca": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Andar na frente com a Environmental Defense e levar todo mundo pela corda",
+          "quando": {
+            "tem": "defenses/environmental-defense"
+          },
+          "dica": "Environmental Defense: para você, é só vento.",
+          "resultado": {
+            "texto": [
+              "Uma corda amarrada na cintura de cada um e {contractor} na frente, de olhos abertos no meio do branco, sem tremer. No caminho, o grupo ainda acha um guarda perdido e o leva junto até os portões."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Cavar um buraco na neve e esperar passar",
+          "resultado": {
+            "texto": [
+              "Uma noite inteira encolhidos num buraco de neve. Frio, fome, e ninguém se perde."
+            ],
+            "efeitos": [
+              {
+                "dano": 10
+              },
+              {
+                "xp": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "veio-de-fragmentum",
+      "titulo": "O cristal que pulsa",
+      "categoria": "exploracao",
+      "lugar": [
+        "grande-mina",
+        "cidade-de-rivet"
+      ],
+      "intervalo": 3,
+      "texto": [
+        "No fundo de uma galeria, um cristal de Fragmentum do tamanho de uma porta pulsa devagar, como se respirasse. A cada pulso, a rocha em volta racha um pouco mais. Os mineiros desviaram desse túnel faz uma semana.",
+        {
+          "quando": {
+            "lembra": "caixa-de-musica"
+          },
+          "texto": "Uma das Toupeiras contou ao grupo desse túnel, e pediu para ninguém mexer sozinho."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Partir o cristal antes que ele estoure sozinho",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Três golpes no ponto certo e o cristal desmorona em pó escuro e inofensivo. A galeria para de rachar. Os mineiros vão poder voltar."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 5
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O cristal estoura antes da hora. Do pó saem criaturas."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "fera",
+                      "quantidade": "2-3"
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "As criaturas caem, e o que sobrou do cristal é só pó. A galeria vai precisar de escora, mas está livre."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 6
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "fogo-selvagem",
+                          "valor": 3
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Acalmar o cristal, sentindo para onde a energia quer ir",
+          "teste": {
+            "tipo": "mistico",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "O pulso diminui, diminui, e para. A energia escoa pela rocha devagar, sem estrago. O cristal vira uma pedra escura e fria, boa para segurar porta."
+            ],
+            "efeitos": [
+              {
+                "xp": 7
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A energia responde mal e dá um choque em quem estava perto. O cristal continua pulsando, um pouco mais rápido."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "dano": 15
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Medir o ritmo do pulso e avisar os mineiros por onde não passar",
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Com uma corda, um relógio e paciência, o grupo desenha o raio de perigo do cristal e marca a galeria com tinta. Os mineiros passam a desviar só o necessário."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 3
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Os números não fazem sentido. O grupo marca a galeria inteira como perigosa, por via das dúvidas."
+            ],
+            "efeitos": [
+              {
+                "xp": 1
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar o cristal para quem entende",
+          "resultado": {
+            "texto": [
+              "O pulso continua atrás do grupo por um bom tempo, como um coração."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "automatos-de-rivet",
+      "titulo": "A ronda que ninguém manda",
+      "categoria": "conflito",
+      "lugar": "cidade-de-rivet",
+      "intervalo": 3,
+      "texto": [
+        "Três autômatos de guarda viram a esquina de uma rua morta de Rivet, olhos vermelhos acesos, e param de frente para o grupo. Na lataria de um deles, alguém riscou à mão um desenho de criança: um robô grande segurando a mão de um pequeno.",
+        "Atrás deles, um caminho de trilhos some para dentro das galerias."
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar com os autômatos",
+          "resultado": {
+            "texto": [
+              "Os olhos vermelhos piscam mais rápido. Eles avançam."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "automato",
+                      "quantidade": 3
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Os autômatos param, fumegando. No chão, o desenho riscado na lataria fica olhando para o teto."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 6
+                      }
+                    ]
+                  },
+                  "fuga": {
+                    "texto": [
+                      "O grupo corre de volta pela rua morta. Os autômatos não seguem: voltam para a ronda."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Desligar os autômatos pela porta de manutenção",
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Um painel atrás da cabeça, três fios, e os autômatos sentam no chão como cachorros obedientes. O desenho de criança aponta o caminho dos trilhos, e o grupo segue: lá dentro, luzes e vozes metálicas."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "descobrir": "assentamento-dos-robos"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O painel solta faísca e os três acordam de vez."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "automato",
+                      "quantidade": 3
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Os autômatos caem. O caminho dos trilhos continua lá, escuro."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 5
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir os trilhos sem ser vistos",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Os autômatos passam a meio metro e não percebem. Os trilhos descem por uma galeria e terminam num lugar cheio de luz, onde robôs consertam robôs."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "descobrir": "assentamento-dos-robos"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um trilho solto range. Os olhos vermelhos se viram, e o grupo sai de Rivet correndo, sem achar nada."
+            ],
+            "efeitos": [
+              {
+                "xp": 1
+              },
+              {
+                "dano": 10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "assentamento-dos-robos",
+      "titulo": "A menina dos robôs",
+      "categoria": "encontro",
+      "lugar": "assentamento-dos-robos",
+      "periodo": [
+        "manha",
+        "noite"
+      ],
+      "intervalo": 4,
+      "alvo": {
+        "nome": "Clara",
+        "obra": "Honkai: Star Rail"
+      },
+      "texto": [
+        "Uma menina de cabelo branco sai de trás de um robô enorme e estende a mão para o grupo. Clara mora ali, com robôs que pensam, e o robô enorme é Svarog, que a protege como um pai muito quieto. Ele avalia o grupo sem pressa.",
+        "Clara conta que os robôs estão com medo: a Guarda lá de cima fala em desmontar todo autômato do Subsolo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Conversar com Svarog de igual para igual",
+          "quando": {
+            "tem": "talents/communication-talent"
+          },
+          "dica": "Communication Talent: entender quem fala de outro jeito.",
+          "resultado": {
+            "texto": [
+              "O Communication Talent acha o ritmo de Svarog: frases curtas, lógica limpa, nenhuma palavra sobrando. Ao fim, ele aceita que o grupo leve aos humanos uma proposta de paz do assentamento. Clara bate palmas."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "reputacao": {
+                  "faccao": "fogo-selvagem",
+                  "valor": 6
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "alianca",
+                  "texto": "O grupo levou a proposta de paz do assentamento dos robôs de Svarog.",
+                  "pessoa": "alvo",
+                  "chave": "paz-dos-robos",
+                  "peso": 2,
+                  "eco": "Nas galerias perto de Rivet, um autômato pinta à mão o desenho do grupo numa parede."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Consertar os robôs mais estragados",
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Juntas de pernas, sensores de olho, uma placa de voz. Clara fica do lado do grupo a tarde inteira, passando as ferramentas. Svarog não agradece em palavras, mas deixa o grupo voltar quando quiser."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "afinidade": 12
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um robô sai do conserto pior do que entrou. Clara diz que tudo bem, que ele já era assim de manhã. Não era."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Prometer a Clara que ninguém vai contar à Guarda onde eles estão",
+          "resultado": {
+            "texto": [
+              "Clara acredita na hora. Svarog demora mais, mas acredita também."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "afinidade": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lobo-de-prata",
+      "titulo": "Fim de jogo",
+      "categoria": "encontro",
+      "raro": true,
+      "unica": true,
+      "lugar": [
+        "passagem-de-backwater",
+        "distrito-administrativo"
+      ],
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "alvo": {
+        "nome": "Silver Wolf",
+        "obra": "Honkai: Star Rail"
+      },
+      "texto": [
+        "Todas as telas da rua piscam de uma vez e mostram a mesma coisa: um contador, e o nome de {contractor} escrito em letras de videogame. Do alto de uma escada, uma garota de cabelo prateado mascando chiclete olha o grupo por cima do celular.",
+        {
+          "fala": "alvo",
+          "texto": "Gente de fora num planeta congelado. Fiquei curiosa. Um jogo rápido: se vocês acharem o servidor antes do contador zerar, eu digo uma coisa que vocês precisam saber."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Achar o servidor escondido no bairro",
+          "teste": {
+            "tipo": "tecnico",
+            "dificuldade": 6
+          },
+          "sucesso": {
+            "texto": [
+              "Um relé atrás de uma placa de propaganda, faltando três segundos. Silver Wolf estoura uma bola de chiclete, satisfeita, e cumpre o trato: a Guardiã Suprema não manda sozinha em Belobog, e os Caçadores de Stellaron sabem disso faz tempo."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "flag": {
+                  "nome": "duvida",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "cacadores-de-stellaron",
+                  "valor": 10
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O contador zera, as telas mostram 'GAME OVER' e voltam ao normal. Silver Wolf dá de ombros, diz que foi divertido e some numa esquina antes de alguém piscar."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "afinidade": 5
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ignorar a brincadeira e chamar a Guarda",
+          "resultado": {
+            "texto": [
+              "Quando os guardas chegam, as telas já estão normais e a escada está vazia. Alguém deixou um adesivo de lobo no corrimão."
+            ],
+            "efeitos": [
+              {
+                "xp": 1
+              },
+              {
+                "reputacao": {
+                  "faccao": "guarda",
+                  "valor": 3
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "cacadores-de-stellaron",
+                  "valor": -5
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

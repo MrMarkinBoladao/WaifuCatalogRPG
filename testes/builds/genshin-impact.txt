@@ -1,0 +1,27 @@
+Contractor: Ari
+Starting World: Genshin Impact (Mondstadt (Canon era)) [DR 6]
+Starting budget 205
+
+Intensity [3]
+50%/50% -1
+Hardcore +3
+
+Origin
+Drop-In free [205]
+
+Bindings
+Seal of Approval free [205]
+
+Talents
+Exploration Talent -5 [200]
+Soul Talent -15 [185]
+
+Defenses
+Environmental Defense -20 [165]
+
+Companions
+Noelle(T4)[buy] from Genshin Impact -10 [155]
+Bennett(T4)[buy] from Genshin Impact -10 [145]
+Mona Megistus(T5)[buy] from Genshin Impact -20 [125]
+
+Final balance 125

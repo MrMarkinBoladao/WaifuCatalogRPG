@@ -1,0 +1,49 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.1.0
+
+## Resumo
+Contractor: Bia
+Mundo inicial: Kimetsu no Yaiba/Demon Slayer [Taishou-era Japan]
+DR: 5
+Intensity: 3
+Budget inicial: 125
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 125
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 125
+Subtotal: 0
+
+## Talents
+- Martial Talent | custo 10 | saldo 115
+- Communication Talent | custo 10 | saldo 105
+- Blessed Talent | custo 30 | saldo 75
+Subtotal: 50
+
+## Companions
+- Mitsuri Kanroji | obra Kimetsu no Yaiba/Demon Slayer | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 55
+- Makio | obra Kimetsu no Yaiba/Demon Slayer | tier 3 | entrada compra | papel companion | estado no séquito | custo 5 | saldo 50
+- Aoi Kanzaki | obra Kimetsu no Yaiba/Demon Slayer | tier 3 | entrada compra | papel companion | estado no séquito | custo 5 | saldo 45
+Subtotal: 30
+
+## Conferência
+Budget inicial: 125
+Empréstimo: 0
+Ganhos: 0
+Gastos: 80
+Saldo final: 45
+Dívida: não
+
+## Avisos
+- nenhum

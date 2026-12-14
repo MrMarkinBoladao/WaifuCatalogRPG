@@ -1,0 +1,994 @@
+{
+  "_sobre": "Black Clover (Start of canon): a campanha 'O Olho do Sol da Meia-Noite' (flags olho e honra; ver dados/mundos/black-clover.json) e a vida no Reino do Trevo. A flag honra soma o jeito do contractor: proteger plebeus, cumprir a palavra e lutar ao lado dos Cavaleiros sobem; vender informação, saquear e trair descem. Ela escolhe a rota do quarto capítulo e, com a reputação com os Cavaleiros Mágicos, o final. Quem é da obra e pode estar na build (Asta, Yuno, a Rainha das Bruxas) só aparece em parágrafos condicionais.",
+  "comum": { "quando": { "obra": "Black Clover" } },
+  "situacoes": [
+    {
+      "id": "o-exame",
+      "titulo": "O exame dos Cavaleiros Mágicos",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "capital",
+      "periodo": ["manha", "tarde"],
+      "texto": [
+        "O campo do exame fica nos arredores da Cidade-Castelo, cercado de arquibancadas. Nove capitães olham de cima; centenas de candidatos voam em vassouras lá embaixo, nobres de um lado, plebeus do outro, sem ninguém precisar mandar.",
+        { "quando": { "nao": { "naBuild": "Asta" } }, "texto": "Um garoto baixinho de Hage, sem um pingo de mana, corta um feitiço ao meio com uma espada enferrujada. Metade da arquibancada ri; a outra metade fica quieta." },
+        { "quando": { "nao": { "naBuild": "Yuno Grinberryall" } }, "texto": "Outro garoto da mesma vila faz o vento obedecer como se fosse dele. Todos os capitães erguem a mão de uma vez." },
+        "Perto do grupo, dois candidatos nobres soltam, de propósito, um feitiço na vassoura de uma menina plebeia, que despenca na terra. O examinador finge que não viu."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ir até o examinador e exigir que veja o que aconteceu",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O examinador não gosta de ser cobrado por um estrangeiro, mas gosta menos ainda de capitão olhando. A menina refaz a prova, e passa. Um dos capitães anota alguma coisa sobre o grupo."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "honra", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros", "valor": 8 } }, { "flag": { "nome": "olho", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["O examinador manda o grupo para fora do campo. A menina não refaz a prova, mas vê quem a defendeu, e na saída agradece com a voz embargada."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "honra", "somar": 1 } }, { "flag": { "nome": "olho", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Consertar a vassoura dela escondido, antes da próxima prova",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Atrás da arquibancada, o feitiço sai da madeira como farpa. A menina volta ao ar na última bateria e passa sem saber direito quem ajudou."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "honra", "somar": 1 } }, { "flag": { "nome": "olho", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["A vassoura não aguenta. A menina não passa este ano, mas sai do campo de cabeça erguida, prometendo voltar no próximo."],
+            "efeitos": [{ "xp": 2 }, { "flag": { "nome": "honra", "somar": 1 } }, { "flag": { "nome": "olho", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Mostrar aos nobres como se usa ferramenta de verdade",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/martial-talent"] },
+          "dica": "Um Talent de mão firme: a vassoura volta a voar, ou o feitiço dos nobres volta para eles.",
+          "resultado": {
+            "texto": ["Os dois nobres tentam de novo, e desta vez o feitiço ricocheteia no lugar certo. O tombo é deles, na frente dos capitães. A menina passa, e o grupo ganha dois inimigos de sobrenome comprido."],
+            "efeitos": [{ "xp": 7 }, { "flag": { "nome": "honra", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros", "valor": 10 } }, { "flag": { "nome": "olho", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Apostar com os nobres da arquibancada que nenhum plebeu passa",
+          "resultado": {
+            "texto": ["A aposta paga bem: quase nenhum plebeu passa. Os nobres riem junto com {contractor} e o convidam para o camarote. A menina sai do campo sem olhar para trás."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr" }, { "flag": { "nome": "honra", "somar": -1 } }, { "flag": { "nome": "olho", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-vila-de-saussy",
+      "titulo": "A vila de Saussy",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "saussy",
+      "texto": [
+        "Saussy mandou três pedidos de ajuda aos Cavaleiros Mágicos. Quem atende é um mago de capa escura, com um olho de três pupilas bordado no peito, que chegou há dois dias e transformou a praça num campo de gelo.",
+        "Ele está juntando os aldeões que têm mana forte numa carroça. Diz que vai levá-los 'para um lugar melhor'. Ninguém na vila acredita, e ninguém na vila consegue impedir."
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar o mago na praça",
+          "resultado": {
+            "texto": ["O gelo sobe pelas pernas de quem chega perto. O mago sorri: gente de fora, que novidade."],
+            "efeitos": [
+              { "flag": { "nome": "honra", "somar": 1 } },
+              { "flag": { "nome": "olho", "valor": 2 } },
+              { "reputacao": { "faccao": "olho", "valor": -10 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "veterano", "quantidade": 1 }, { "inimigo": "cultista", "quantidade": 2 }],
+                  "vitoria": {
+                    "texto": ["O gelo racha e vira água. A carroça se abre, e os aldeões descem tremendo, vivos. O mago foge pela estrada, deixando para trás uma capa com o olho bordado."],
+                    "efeitos": [{ "xp": 10 }, { "creditos": "dr" }, { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou os aldeões de Saussy da carroça do Olho do Sol da Meia-Noite.", "chave": "saussy-salva", "peso": 2, "eco": "Em {lugar}, ainda contam dos forasteiros que quebraram o gelo da praça." } }]
+                  },
+                  "derrota": { "texto": ["O grupo cai no gelo, mas o barulho da luta dá tempo aos aldeões de fugir da carroça pelos fundos. O mago parte com a carroça vazia, furioso."] },
+                  "fuga": { "texto": ["O grupo recua para as plantações. Dali, vê a carroça partir pela estrada, cheia. Mas agora sabe a direção."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Soltar os presos da carroça enquanto o mago discursa",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["As travas cedem uma a uma. Quando o mago se vira, a carroça está vazia e os aldeões já estão no milharal. Ele grita para o céu e vai embora."],
+            "efeitos": [{ "xp": 7 }, { "flag": { "nome": "honra", "somar": 1 } }, { "flag": { "nome": "olho", "valor": 2 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo esvaziou em silêncio a carroça do Olho do Sol da Meia-Noite em Saussy.", "chave": "saussy-salva", "peso": 2, "eco": "Em {lugar}, contam de uma carroça que ficou vazia sem ninguém ver como." } }]
+          },
+          "falha": {
+            "texto": ["Uma trava range. O mago congela a mão de {membro} na madeira antes de alguém conseguir puxar. Metade dos aldeões escapa; a outra metade vai embora na carroça."],
+            "efeitos": [{ "xp": 4 }, { "dano": 15 }, { "flag": { "nome": "olho", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Derreter o gelo da praça com a mana da própria build",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/blessed-talent", "defenses/environmental-defense"] },
+          "dica": "Quem sente ou resiste à mana do ambiente desfaz o gelo por baixo.",
+          "teste": { "tipo": "mistico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["O gelo amolece por baixo dos pés do mago, que escorrega na frente da vila inteira. Ele perde a pose, a carroça, e a coragem de ficar."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "honra", "somar": 1 } }, { "flag": { "nome": "olho", "valor": 2 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo derreteu o gelo do Olho do Sol da Meia-Noite na praça de Saussy.", "chave": "saussy-salva", "peso": 2, "eco": "Em {lugar}, as crianças brincam de derreter gelo como os forasteiros fizeram." } }]
+          },
+          "falha": {
+            "texto": ["O gelo cede devagar demais. O mago percebe e leva a carroça embora antes do fim, mas deixa o resto da vila em paz."],
+            "efeitos": [{ "xp": 4 }, { "dano": 10 }, { "flag": { "nome": "olho", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Não se meter: Saussy não é problema do grupo",
+          "resultado": {
+            "texto": ["O grupo pega a estrada. Atrás, a carroça também. Numa curva, uma velha da vila cospe no chão onde {contractor} passou."],
+            "efeitos": [{ "xp": 2 }, { "flag": { "nome": "honra", "somar": -1 } }, { "flag": { "nome": "olho", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-masmorra",
+      "titulo": "A masmorra da fronteira",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "masmorra",
+      "texto": [
+        "No fundo da masmorra, uma câmara redonda guarda o que todo mundo veio buscar: um altar com tesouros mágicos de antes do reino. Dos dois lados, gente chegou junto com o grupo.",
+        "À esquerda, magos de capa dourada, da Aurora Dourada, cansados e feridos. À direita, uma patrulha do Reino Diamante, inteira e com pressa. O capitão do Diamante olha para o grupo como quem calcula preço."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar ao lado dos Cavaleiros Mágicos contra a patrulha do Diamante",
+          "resultado": {
+            "texto": ["O capitão do Diamante desiste de negociar."],
+            "efeitos": [
+              { "flag": { "nome": "honra", "somar": 1 } },
+              { "flag": { "nome": "olho", "valor": 3 } },
+              { "reputacao": { "faccao": "cavaleiros", "valor": 10 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "soldado", "quantidade": "2-3" }, { "inimigo": "veterano", "nome": "Capitão do Reino Diamante", "quantidade": 1 }],
+                  "vitoria": { "texto": ["A patrulha recua pelo túnel que veio. Os magos da Aurora Dourada levam o tesouro para o rei e, antes de partir, perguntam o nome do grupo para o relatório."], "efeitos": [{ "xp": 12 }, { "creditos": "dr*2" }] },
+                  "derrota": { "texto": ["A patrulha vence a briga, mas a masmorra desaba antes de ela chegar ao altar. Todo mundo sai pelos túneis de mãos vazias, os Cavaleiros carregando o grupo."] },
+                  "fuga": { "texto": ["O grupo cobre a retirada da Aurora Dourada pelos túneis. O tesouro fica para trás, mas ninguém da capa dourada fica."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Lacrar o altar para que nenhum dos dois lados leve nada",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["A mana do altar se fecha como uma flor ao contrário. Nenhum lado leva o tesouro, e os dois lados vão embora vivos. O capitão do Diamante faz uma reverência curta, de quem perdeu sem apanhar."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "honra", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros", "valor": 5 } }, { "flag": { "nome": "olho", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["O altar reage mal e a câmara começa a desabar. Todos fogem juntos pelos túneis, inimigos lado a lado, e ninguém leva nada."],
+            "efeitos": [{ "xp": 6 }, { "dano": 15 }, { "flag": { "nome": "honra", "somar": 1 } }, { "flag": { "nome": "olho", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Pegar o tesouro enquanto os dois lados se encaram",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Quando os dois lados percebem, o grupo já está no túnel com o que dava para carregar. A Company paga bem por artefato de outro mundo."],
+            "efeitos": [{ "xp": 8 }, { "creditos": "dr*3" }, { "flag": { "nome": "honra", "somar": -1 } }, { "reputacao": { "faccao": "cavaleiros", "valor": -5 } }, { "flag": { "nome": "olho", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["Um dos magos da Aurora Dourada vê a mão de {membro} no altar. O grupo sai com uma peça pequena e com dois esquadrões que agora sabem o seu rosto."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr" }, { "flag": { "nome": "honra", "somar": -1 } }, { "reputacao": { "faccao": "cavaleiros", "valor": -10 } }, { "flag": { "nome": "olho", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Vender ao capitão do Diamante a rota mais curta até o altar",
+          "resultado": {
+            "texto": ["O capitão paga em pedra preciosa, sem regatear. A patrulha passa pelo atalho e chega ao altar primeiro. Os magos da Aurora Dourada entendem tarde quem abriu o caminho."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr*3" }, { "flag": { "nome": "honra", "somar": -2 } }, { "reputacao": { "faccao": "diamante", "valor": 15 } }, { "flag": { "nome": "olho", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cidade-em-chamas",
+      "titulo": "A Cidade-Castelo em chamas",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "capital",
+      "texto": [
+        "A fumaça sobe de três bairros ao mesmo tempo. Magos do Olho do Sol da Meia-Noite atravessam portais no meio das ruas, e atrás deles vêm mortos levantados por magia, andando duros sobre as pedras.",
+        { "quando": { "nao": { "naBuild": "Fuegoleon Vermillion" } }, "texto": "No alto da avenida, as chamas dos Leões Carmesins seguram a praça principal. Os bairros dos plebeus, mais baixo, estão por conta própria." },
+        { "quando": { "lembra": "saussy-salva" }, "texto": "Um dos magos inimigos reconhece o grupo de Saussy e aponta, gritando para os outros." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Segurar a rua dos plebeus",
+          "resultado": {
+            "texto": ["O grupo fecha a rua estreita com o que tem. Os mortos vêm."],
+            "efeitos": [
+              { "flag": { "nome": "honra", "somar": 1 } },
+              { "flag": { "nome": "olho", "valor": 4 } },
+              { "reputacao": { "faccao": "cavaleiros", "valor": 15 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo segurou a rua dos plebeus da Cidade-Castelo contra o Olho do Sol da Meia-Noite.", "chave": "capital-defendida", "peso": 3, "eco": "Na Cidade-Castelo, uma padeira de rua apontou o grupo para o filho: foram eles que fecharam a nossa rua." } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "monstro", "nome": "Morto erguido por magia", "quantidade": 2 }, { "inimigo": "veterano", "quantidade": 1 }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["O último morto cai e não levanta mais. Das janelas, alguém começa a bater palmas, depois a rua inteira."], "efeitos": [{ "xp": 14 }, { "creditos": "dr*2" }] },
+                  "derrota": { "texto": ["O grupo cai na rua, mas a rua não cai: quando os Cavaleiros chegam, encontram as portas trancadas e as famílias vivas atrás delas."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Organizar a fuga dos bairros baixos para os porões da igreja",
+          "teste": { "tipo": "administrativo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Fila, porta, porão, próxima família. Quando os mortos chegam, as ruas estão vazias. Um Cavaleiro Mágico que passava para e pergunta quem deu a ordem."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "honra", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros", "valor": 10 } }, { "flag": { "nome": "olho", "valor": 4 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo levou os plebeus da Cidade-Castelo para os porões durante o ataque do Olho.", "chave": "capital-defendida", "peso": 3, "eco": "Na Cidade-Castelo, um sineiro conta que nunca viu a igreja tão cheia quanto na noite do ataque." } }]
+          },
+          "falha": {
+            "texto": ["Os porões enchem antes do fim da fila. O grupo segura a porta com o corpo até amanhecer, e não sai inteiro."],
+            "efeitos": [{ "xp": 8 }, { "dano": 25 }, { "flag": { "nome": "honra", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros", "valor": 5 } }, { "flag": { "nome": "olho", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Fechar os portais do Olho por dentro da mana deles",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/psychic-talent"] },
+          "dica": "Quem lê a mana do ar acha a costura dos portais.",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Um a um, os portais se fecham no meio do caminho. Os magos que ficaram do lado de cá percebem que estão sozinhos na capital, e se rendem."],
+            "efeitos": [{ "xp": 14 }, { "flag": { "nome": "honra", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros", "valor": 15 } }, { "reputacao": { "faccao": "olho", "valor": -10 } }, { "flag": { "nome": "olho", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["Um portal fecha, outro abre mais longe. O esforço derruba {membro}, mas os Leões Carmesins aproveitam a brecha."],
+            "efeitos": [{ "xp": 8 }, { "dano": 20 }, { "reputacao": { "faccao": "cavaleiros", "valor": 5 } }, { "flag": { "nome": "olho", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Saquear as lojas abandonadas da avenida nobre",
+          "resultado": {
+            "texto": ["Joias, grimórios de vitrine, uma caixa de pedras mágicas. Ninguém vê, porque todo mundo está ocupado sobrevivendo."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr*2" }, { "flag": { "nome": "honra", "somar": -2 } }, { "flag": { "nome": "olho", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "preco-da-informacao",
+      "titulo": "O preço da informação",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "fronteira",
+      "texto": [
+        "Nas planícies de Kiten, numa casa de pedra abandonada, um mago de capuz espera com uma bolsa de couro no colo. No peito, bordado, o olho de três pupilas.",
+        "Ele quer tudo o que o grupo viu na masmorra: as salas, as armadilhas, o que tinha no altar. Paga bem. E deixa escapar que o Olho anda atrás de 'uma pedra que a Rainha das Bruxas guarda'."
+      ],
+      "escolhas": [
+        {
+          "texto": "Vender o mapa e não perguntar mais nada",
+          "resultado": {
+            "texto": ["A bolsa é pesada. O mago guarda o mapa no peito e some na escuridão com um aceno de quem vai voltar a comprar."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr*3" }, { "flag": { "nome": "honra", "somar": -1 } }, { "reputacao": { "faccao": "olho", "valor": 15 } }, { "flag": { "nome": "olho", "valor": 4 } }, { "lembrar": { "tipo": "alianca", "texto": "O grupo vendeu ao Olho do Sol da Meia-Noite o mapa da masmorra.", "chave": "vendeu-ao-olho", "peso": 2 } }]
+          }
+        },
+        {
+          "texto": "Vender um mapa falso e seguir o mago até o acampamento",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O mapa falso leva o mago a uma parede. O grupo, atrás dele, chega a um acampamento do Olho e conta as tendas: estão indo para a Floresta das Bruxas. Um mensageiro dos Cavaleiros recebe o recado antes do amanhecer."],
+            "efeitos": [{ "xp": 10 }, { "creditos": "dr" }, { "flag": { "nome": "honra", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros", "valor": 10 } }, { "reputacao": { "faccao": "olho", "valor": -10 } }, { "flag": { "nome": "olho", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O mago percebe que está sendo seguido e queima o mapa falso na frente do grupo. Some num portal, mas não sem antes marcar o rosto de {contractor} com os olhos."],
+            "efeitos": [{ "xp": 5 }, { "creditos": "dr" }, { "reputacao": { "faccao": "olho", "valor": -15 } }, { "flag": { "nome": "olho", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Prender o mago ali mesmo e entregá-lo aos Cavaleiros",
+          "resultado": {
+            "texto": ["O mago larga a bolsa e ergue o grimório."],
+            "efeitos": [
+              { "flag": { "nome": "honra", "somar": 1 } },
+              { "flag": { "nome": "olho", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "veterano", "quantidade": 1 }, { "inimigo": "cultista", "quantidade": 1 }],
+                  "vitoria": { "texto": ["Amarrado e sem grimório, o mago fala mais do que devia: a Floresta das Bruxas, a pedra, a data. Os Cavaleiros de Kiten recebem o preso e a informação."], "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "cavaleiros", "valor": 15 } }] },
+                  "derrota": { "texto": ["O mago escapa por um portal, mas deixa cair um caderno de ordens. Ali está escrito, para quem souber ler: Floresta das Bruxas."] },
+                  "fuga": { "texto": ["O grupo recua. O mago não persegue; tem pressa de chegar a outro lugar."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ler o que o mago esconde enquanto ele conta as moedas",
+          "quando": { "temAlguma": ["talents/psychic-talent", "talents/covert-talent"] },
+          "dica": "Quem lê gente, ou bolso, não precisa vender nada.",
+          "resultado": {
+            "texto": ["Na hora em que o mago se distrai, a ordem de marcha passa para as mãos de {contractor}: a Floresta das Bruxas, em três dias. O grupo recusa a venda com educação e vai embora mais rico do que chegou."],
+            "efeitos": [{ "xp": 9 }, { "flag": { "nome": "honra", "somar": 1 } }, { "reputacao": { "faccao": "olho", "valor": -5 } }, { "flag": { "nome": "olho", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "floresta-das-bruxas",
+      "titulo": "A Floresta das Bruxas",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "floresta-das-bruxas",
+      "texto": [
+        "A névoa da floresta está rasgada. O Olho do Sol da Meia-Noite entrou com tudo: magos, seguidores, e uma ordem de não sair sem a pedra.",
+        { "quando": { "nao": { "naBuild": "Witch Queen" } }, "texto": "Do alto de uma árvore enorme, a Rainha das Bruxas observa a batalha como quem assiste a uma peça. As bruxas dela lutam; ela, não, ainda." },
+        { "quando": { "naBuild": "Witch Queen" }, "texto": "Sem a Rainha, as bruxas lutam sem comando, cada uma por si, e perdem terreno." },
+        { "quando": { "reputacao": { "faccao": "olho", "min": 10 } }, "texto": "Um dos magos do Olho acena para o grupo como quem cumprimenta um sócio." },
+        { "quando": { "reputacao": { "faccao": "cavaleiros", "min": 20 } }, "texto": "Uma patrulha de Cavaleiros Mágicos chega pela trilha do sul e espera o sinal de {contractor}." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar com as bruxas contra o Olho",
+          "resultado": {
+            "texto": ["O grupo entra na clareira onde a briga está pior."],
+            "efeitos": [
+              { "flag": { "nome": "honra", "somar": 1 } },
+              { "flag": { "nome": "olho", "valor": 5 } },
+              { "reputacao": { "faccao": "cavaleiros", "valor": 10 } },
+              { "reputacao": { "faccao": "olho", "valor": -15 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "veterano", "quantidade": 2 }, { "inimigo": "cultista", "quantidade": "1-2" }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["Os magos do Olho abrem um último portal e somem por ele, sem a pedra. A névoa volta a se fechar devagar, como pele curando."], "efeitos": [{ "xp": 18 }, { "creditos": "dr*2" }] },
+                  "derrota": { "texto": ["O grupo cai na clareira. Quando acorda, as bruxas o arrastaram para dentro da névoa, e o Olho já foi embora. Com a pedra ou sem ela, ninguém diz."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Propor à Rainha das Bruxas esconder a pedra onde o Olho não alcança",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["A proposta diverte a floresta. As bruxas tiram a pedra do lugar e deixam o Olho lutando por um altar vazio. Quando os magos percebem, já perderam a noite inteira."],
+            "efeitos": [{ "xp": 14 }, { "flag": { "nome": "honra", "somar": 1 } }, { "reputacao": { "faccao": "cavaleiros", "valor": 5 } }, { "reputacao": { "faccao": "olho", "valor": -10 } }, { "flag": { "nome": "olho", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["As bruxas não confiam em gente de fora. Escondem a pedra mesmo assim, do jeito delas, e o grupo fica no meio da luta sem aliado nenhum até amanhecer."],
+            "efeitos": [{ "xp": 8 }, { "dano": 25 }, { "flag": { "nome": "olho", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Cortar os fios de mana com que o Olho controla os próprios feridos",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/blessed-talent"] },
+          "dica": "Quem sente alma e mana vê os fios que ninguém mais vê.",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Os seguidores do Olho param no meio do ataque, como quem acorda. Metade larga o grimório e se senta na grama. Os magos que sobram não são suficientes."],
+            "efeitos": [{ "xp": 16 }, { "flag": { "nome": "honra", "somar": 2 } }, { "reputacao": { "faccao": "cavaleiros", "valor": 10 } }, { "flag": { "nome": "olho", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Os fios resistem e queimam as mãos de {membro}. A batalha segue, mas alguns seguidores param, confusos, e não voltam a atacar."],
+            "efeitos": [{ "xp": 10 }, { "dano": 20 }, { "flag": { "nome": "honra", "somar": 1 } }, { "flag": { "nome": "olho", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Mostrar ao Olho onde a pedra está e sair antes do fim",
+          "resultado": {
+            "texto": ["O mago do Olho segue o dedo de {contractor} e sorri. O grupo sai da floresta pela trilha leste enquanto, atrás, a névoa fica vermelha."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr*2" }, { "flag": { "nome": "honra", "somar": -2 } }, { "reputacao": { "faccao": "olho", "valor": 15 } }, { "flag": { "nome": "olho", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "javalis-de-saussy",
+      "titulo": "Javalis na plantação",
+      "categoria": "exploracao",
+      "lugar": "saussy",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 4,
+      "texto": [
+        "Uma vara de javalis de mana, grandes como carroças pequenas, desceu do morro e está comendo o milho de Saussy. O chefe da vila diz que o pedido aos Cavaleiros foi feito há um mês.",
+        { "quando": { "lembra": "saussy-salva" }, "texto": "Ele reconhece o grupo da praça congelada e nem termina de pedir: já está apontando o caminho." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Caçar os javalis de frente",
+          "resultado": {
+            "texto": ["Os javalis não gostam de visita."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera", "quantidade": "2-3" }],
+                  "vitoria": {
+                    "texto": ["A vila assa javali à noite, e o chefe insiste em pagar com o pouco que tem. A plantação vai dar colheita este ano."],
+                    "efeitos": [{ "xp": 6 }, { "creditos": "dr" }, { "curar": 20 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo livrou a plantação de Saussy dos javalis de mana.", "chave": "javalis-de-saussy", "unico": true, "eco": "Em {lugar}, o chefe da vila ainda serve javali a quem fala bem dos forasteiros." } }]
+                  },
+                  "derrota": { "texto": ["Os javalis atropelam o grupo e voltam para o morro de barriga cheia. A vila ajuda a enfaixar os feridos, sem reclamar."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir o rastro até o morro e achar por que desceram",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["No morro, uma fonte de mana secou e os bichos desceram atrás de comida. O grupo desvia um riacho para o bebedouro deles, e os javalis não voltam à plantação."],
+            "efeitos": [{ "xp": 7 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo devolveu os javalis de Saussy ao morro sem matar nenhum.", "chave": "javalis-de-saussy", "unico": true, "eco": "Em {lugar}, dizem que os forasteiros conversaram com o morro e o morro ouviu." } }]
+          },
+          "falha": {
+            "texto": ["O rastro some num pedregal. Quando o grupo volta, os javalis já comeram mais uma fileira de milho."],
+            "efeitos": [{ "xp": 2 }]
+          }
+        },
+        {
+          "texto": "Ensinar os aldeões a cercar o milharal",
+          "quando": { "temAlguma": ["talents/land-talent", "talents/engineering-talent"] },
+          "dica": "Quem entende de terra ou de construção sabe onde a cerca segura.",
+          "resultado": {
+            "texto": ["Estacas fundas, valeta na frente, um sino na ponta. Na primeira noite, os javalis batem na cerca, desistem e vão embora. A vila aprendeu a se defender sozinha."],
+            "efeitos": [{ "xp": 6 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo ensinou Saussy a cercar o milharal contra os javalis.", "chave": "javalis-de-saussy", "unico": true, "eco": "Em {lugar}, a cerca nova do milharal tem o nome do grupo riscado numa estaca." } }]
+          }
+        },
+        { "texto": "Dizer que isso é trabalho dos Cavaleiros", "resultado": { "texto": ["O chefe concorda com a cabeça. Ele já ouviu essa frase antes."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "mago-ferido",
+      "titulo": "O cavaleiro caído",
+      "categoria": "encontro",
+      "lugar": "fronteira",
+      "intervalo": 6,
+      "alvo": { "banco": { "grupo": "cavaleiros", "tierMin": "dr - 1", "tierMax": "dr + 1" } },
+      "texto": [
+        "No meio do capim alto, {alvo}, com o manto dos Cavaleiros Mágicos rasgado, tenta se levantar e não consegue. Do outro lado da colina, cavalos: uma patrulha do Reino Diamante procurando quem fugiu.",
+        { "fala": "alvo", "texto": "Se vocês não forem do Diamante, me ajudem. Se forem, acabem logo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Esconder {alvo} no capim e despistar a patrulha",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A patrulha passa a vinte passos e não vê nada. Quando os cavalos somem, {alvo} agradece de olhos fechados e promete não esquecer."],
+            "efeitos": [
+              { "xp": 6 },
+              { "afinidade": 15 },
+              { "reputacao": { "faccao": "cavaleiros", "valor": 5 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo escondeu {alvo} de uma patrulha do Reino Diamante nas planícies de Kiten.", "pessoa": "alvo", "chave": "cavaleiro-escondido", "peso": 2, "eco": "Nas planícies de {lugar}, o capim alto ainda guarda o lugar onde o grupo escondeu um Cavaleiro Mágico." } },
+              { "consequencia": { "situacao": "obras/black-clover/cavaleiro-retribui", "dias": { "min": 2, "max": 4 }, "validade": 8, "motivo": "{alvo} prometeu pagar a dívida da fronteira." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Um cavalo relincha perto demais. O grupo tem de correr com {alvo} nas costas, e a patrulha atira pelas costas até o rio. Mas ninguém fica para trás."],
+            "efeitos": [
+              { "xp": 5 },
+              { "dano": 15 },
+              { "afinidade": 15 },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo carregou {alvo} até o rio sob os feitiços de uma patrulha do Diamante.", "pessoa": "alvo", "chave": "cavaleiro-escondido", "peso": 2, "eco": "Nas planícies de {lugar}, falam de forasteiros que atravessaram o rio carregando um Cavaleiro." } },
+              { "consequencia": { "situacao": "obras/black-clover/cavaleiro-retribui", "dias": { "min": 2, "max": 4 }, "validade": 8, "motivo": "{alvo} prometeu pagar a dívida da fronteira." } }
+            ]
+          }
+        },
+        {
+          "texto": "Ficar e enfrentar a patrulha",
+          "resultado": {
+            "texto": ["Os cavalos chegam ao topo da colina e param."],
+            "efeitos": [
+              { "afinidade": 10 },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo enfrentou uma patrulha do Reino Diamante para proteger {alvo}.", "pessoa": "alvo", "chave": "cavaleiro-escondido", "peso": 2 } },
+              { "consequencia": { "situacao": "obras/black-clover/cavaleiro-retribui", "dias": { "min": 2, "max": 4 }, "validade": 8, "motivo": "{alvo} prometeu pagar a dívida da fronteira." } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "soldado", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["A patrulha recua para o lado de lá da divisa. {alvo} assiste a tudo sentado no capim, rindo de dor e de alívio."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "cavaleiros", "valor": 8 } }, { "reputacao": { "faccao": "diamante", "valor": -10 } }] },
+                  "derrota": { "texto": ["A patrulha vence, mas leva só as armas: tem pressa de sair do território do Trevo. {alvo} e o grupo se arrastam juntos até a estrada."] },
+                  "fuga": { "texto": ["O grupo pega {alvo} pelos braços e corre para o rio. A patrulha desiste na margem."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Entregar {alvo} à patrulha do Diamante em troca de passagem livre",
+          "resultado": {
+            "texto": ["O capitão da patrulha joga uma bolsa de pedras para {contractor} e amarra {alvo}, que não diz uma palavra, só olha. Esse olhar o grupo vai lembrar."],
+            "efeitos": [
+              { "xp": 3 },
+              { "creditos": "dr*2" },
+              { "afinidade": -10 },
+              { "reputacao": { "faccao": "diamante", "valor": 15 } },
+              { "lembrar": { "tipo": "traicao", "texto": "O grupo entregou {alvo} a uma patrulha do Reino Diamante.", "pessoa": "alvo", "chave": "cavaleiro-entregue", "peso": 2 } },
+              { "consequencia": { "situacao": "obras/black-clover/cavaleiro-cobra", "dias": { "min": 3, "max": 5 }, "validade": 8, "motivo": "{alvo} foi trocado na fronteira e vai querer saber por quê." } }
+            ]
+          }
+        },
+        { "texto": "Não se meter em guerra dos outros", "resultado": { "texto": ["O grupo segue pela estrada. Atrás, os cavalos chegam ao capim alto."], "efeitos": [{ "xp": 1 }] } }
+      ]
+    },
+    {
+      "id": "cavaleiro-retribui",
+      "titulo": "A dívida da fronteira",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["capital", "base-touros-negros", "hage", "saussy"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "{alvo} aparece {periodo} com o manto novo e um braço ainda enfaixado, procurando o grupo pelo nome.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": 1 } }, "texto": "Não esqueceu o capim alto de Kiten, nem a patrulha que passou a vinte passos. Diz que um Cavaleiro Mágico paga as dívidas, e que essa é das grandes." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar a ajuda que {alvo} oferece",
+          "resultado": {
+            "texto": ["{alvo} assina uma carta de recomendação com o selo do esquadrão: na Cidade-Castelo, o grupo deixa de ser estrangeiro qualquer. E, antes de ir, ensina um truque de mana que salvou a sua vida mais de uma vez."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 15 }, { "reputacao": { "faccao": "cavaleiros", "valor": 10 } }, { "flag": { "nome": "honra", "somar": 1 } }]
+          }
+        },
+        {
+          "texto": "Dizer que não há dívida nenhuma",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["{alvo} ri, desarmado, e insiste em pagar pelo menos o almoço. A conversa vai até o fim da tarde. Sai dali uma amizade, não uma dívida."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 25 }]
+          },
+          "falha": {
+            "texto": ["{alvo} acha que é orgulho e fica sem graça. Deixa um saquinho de yul na mesa e vai embora antes de alguém devolver."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr" }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Pedir que {alvo} conte o que os Cavaleiros sabem do Olho",
+          "quando": { "campanhaEmAberto": true },
+          "resultado": {
+            "texto": ["{alvo} baixa a voz: o Olho do Sol da Meia-Noite tem gente dentro do reino, e anda perguntando por masmorras e bruxas. É pouco, mas é de dentro."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 10 }, { "lembrar": { "tipo": "segredo", "texto": "{alvo} contou ao grupo que o Olho tem gente dentro do reino.", "pessoa": "alvo", "chave": "olho-infiltrado" } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cavaleiro-cobra",
+      "titulo": "Quem foi vendido volta",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["capital", "base-touros-negros", "fronteira", "saussy"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "{alvo} bloqueia o caminho {periodo}, magro, com marcas de corda nos pulsos. Fugiu do Reino Diamante sozinho.",
+        { "quando": { "memoriaDoAlvo": { "ofensas": 1 } }, "texto": "Não precisa dizer de onde conhece o grupo. O olhar é o mesmo da fronteira, só que agora sem corda nenhuma segurando." },
+        { "fala": "alvo", "texto": "Quanto vocês ganharam por mim? Eu quero ouvir o número." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pedir desculpas e devolver as pedras em dobro",
+          "teste": { "tipo": "social", "dificuldade": "3 + alvo.tier/3" },
+          "sucesso": {
+            "texto": ["{alvo} pega a bolsa, conta, e joga metade no chão. Diz que não perdoa, mas que não vai mais caçar o grupo. Do Cavaleiro Mágico, isso é muito."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "-dr*2" }, { "afinidade": 5 }, { "flag": { "nome": "honra", "somar": 1 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} não quer ouro. Vai embora, e na semana seguinte os guardas da Cidade-Castelo sabem o rosto do grupo de cor."],
+            "efeitos": [{ "xp": 3 }, { "reputacao": { "faccao": "cavaleiros", "valor": -15 } }]
+          }
+        },
+        {
+          "texto": "Resolver isso na luta",
+          "resultado": {
+            "texto": ["{alvo} abre o grimório sem esperar resposta."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["{alvo} cai de joelhos, e o resto dos Cavaleiros fica sabendo da história pela versão de quem perdeu."], "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "cavaleiros", "valor": -10 } }] },
+                  "captura": { "texto": ["O vínculo prende {alvo} no meio de um feitiço que nunca termina. Dessa vez, quem segura a corda é a Company, e {alvo} sabe disso."], "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "cavaleiros", "valor": -15 } }] },
+                  "derrota": { "texto": ["{alvo} deixa o grupo no chão e vai embora sem olhar para trás. Considera a conta paga. O grupo, não tanto."] },
+                  "fuga": { "texto": ["O grupo foge. {alvo} não persegue: tem todo o tempo do mundo."] }
+                }
+              }
+            ]
+          }
+        },
+        { "texto": "Ir embora sem responder", "resultado": { "texto": ["{alvo} deixa o grupo passar. Não é perdão, é paciência."], "efeitos": [{ "reputacao": { "faccao": "cavaleiros", "valor": -5 } }] } }
+      ]
+    },
+    {
+      "id": "nobre-na-cidade",
+      "titulo": "Plebeu não passa",
+      "categoria": "faccao",
+      "lugar": "capital",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 3,
+      "texto": [
+        "Na frente de uma loja de grimórios, um nobre jovem e dois guarda-costas derrubaram a banca de um mercador plebeu. Motivo: ele estava vendendo pão na calçada 'errada'. O mercador, de Hage, junta os pães do chão sem levantar os olhos.",
+        { "quando": { "lembra": "capital-defendida" }, "texto": "Alguém na multidão reconhece o grupo da noite do ataque e cochicha. O nobre ouve e fica menos seguro." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Mandar os guarda-costas recolherem o que derrubaram",
+          "resultado": {
+            "texto": ["Os guarda-costas olham para o patrão. O patrão manda bater."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 2 }],
+                  "letal": false,
+                  "vitoria": {
+                    "texto": ["Os guarda-costas recolhem os pães, um por um, com a rua inteira olhando. O nobre sai pisando duro. O mercador dá ao grupo o melhor pão da cesta."],
+                    "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "cavaleiros", "valor": -3 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo defendeu um mercador de Hage de um nobre na Cidade-Castelo.", "chave": "mercador-defendido", "eco": "Na Cidade-Castelo, os vendedores de calçada deixam o grupo passar na frente da fila." } }]
+                  },
+                  "derrota": { "texto": ["Os guarda-costas são melhores do que pareciam. O nobre vai embora rindo, e o mercador ajuda o grupo a levantar."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Lembrar ao nobre, bem alto, que os capitães andam pela cidade hoje",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O nobre olha em volta, faz as contas e decide que tem compromisso em outro lugar. O mercador arruma a banca de novo, agora no meio da calçada."],
+            "efeitos": [{ "xp": 5 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo espantou um nobre que maltratava um mercador de Hage.", "chave": "mercador-defendido", "eco": "Na Cidade-Castelo, os vendedores de calçada contam do nobre que saiu correndo de um forasteiro." } }]
+          },
+          "falha": {
+            "texto": ["O nobre ri: capitão nenhum se importa com pão. Mas vai embora, entediado, e o mercador fica com a banca e o prejuízo."],
+            "efeitos": [{ "xp": 2 }]
+          }
+        },
+        {
+          "texto": "Ajudar o mercador a recolher tudo, sem olhar para o nobre",
+          "resultado": {
+            "texto": ["O nobre perde a graça sem plateia e vai embora. Enquanto arruma a banca, o mercador conta que a mãe dele mora em Hage e não recebe notícia há meses. Pede, sem jeito, que o grupo leve uma carta e umas moedas se passar por lá."],
+            "efeitos": [{ "xp": 3 }, { "promessa": { "chave": "carta-para-hage", "texto": "Levar a carta do mercador para a mãe dele, em Hage", "prazo": 9 } }]
+          }
+        },
+        { "texto": "Seguir caminho", "resultado": { "texto": ["Na Cidade-Castelo, isso acontece todo dia. O grupo aprende rápido."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "festival-das-estrelas",
+      "titulo": "Festival das Estrelas",
+      "categoria": "evento",
+      "lugar": "capital",
+      "quando": { "evento": "festival-das-estrelas" },
+      "intervalo": 5,
+      "alvo": { "banco": { "grupo": "cavaleiros", "tierMax": "dr + 2" } },
+      "texto": [
+        "A Cidade-Castelo está coberta de bandeirolas, e na praça principal um placar enorme mostra as estrelas de cada esquadrão. As apostas correm soltas, sobretudo contra os Touros Negros.",
+        "Encostado numa barraca de espetinho, {alvo} assiste à contagem com cara de quem preferia estar em outro lugar."
+      ],
+      "escolhas": [
+        {
+          "texto": "Puxar conversa sobre o placar",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["{alvo} acaba explicando o placar inteiro, quem roubou estrela de quem, e de qual capitão ninguém deve rir em voz alta. A tarde passa rápido."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 15 }, { "reputacao": { "faccao": "cavaleiros", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} responde com educação e com pressa. O espetinho, pelo menos, era bom."],
+            "efeitos": [{ "xp": 1 }, { "afinidade": 3 }]
+          }
+        },
+        {
+          "texto": "Desafiar {alvo} para um duelo amistoso no tablado do festival",
+          "resultado": {
+            "texto": ["A multidão abre roda antes de {alvo} dizer sim."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "amistoso": true,
+                  "vitoria": { "texto": ["O tablado aplaude. {alvo} aperta a mão de {contractor} e pede revanche no próximo festival."], "efeitos": [{ "xp": 8 }, { "afinidade": 15 }] },
+                  "derrota": { "texto": ["{alvo} ajuda {contractor} a levantar e paga a bebida. Quem perde no festival bebe de graça, é a regra."], "efeitos": [{ "xp": 4 }, { "afinidade": 10 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Apostar nos Touros Negros contra todo mundo",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": { "texto": ["Os Touros Negros sobem no placar no último minuto e a banca paga dez para um. {alvo} olha para {contractor} com respeito novo."], "efeitos": [{ "xp": 3 }, { "creditos": "dr*2" }, { "afinidade": 5 }] },
+          "falha": { "texto": ["Os Touros Negros terminam em último, como sempre. A banca agradece."], "efeitos": [{ "creditos": "-dr" }] }
+        },
+        { "texto": "Só aproveitar a festa", "resultado": { "texto": ["Fogos sobre o castelo, e uma noite sem ninguém pedindo nada ao grupo."], "efeitos": [{ "curar": 20 }] } }
+      ]
+    },
+    {
+      "id": "missa-de-hage",
+      "titulo": "Domingo na igreja",
+      "categoria": "calmaria",
+      "lugar": "hage",
+      "quando": { "evento": "missa-de-hage" },
+      "intervalo": 6,
+      "texto": [
+        "A igreja de Hage abre as portas aos domingos. O padre e a irmã que cuidam do orfanato servem sopa no pátio, e as crianças disputam quem senta perto dos visitantes.",
+        { "quando": { "lembra": "saussy-salva" }, "texto": "A notícia de Saussy chegou até aqui. As crianças brincam de 'forasteiros contra o mago de gelo', e ninguém quer ser o mago." },
+        { "quando": { "lembra": "javalis-de-saussy" }, "texto": "Um tio de Saussy que veio para a missa conta, de novo, a história dos javalis. Cada vez eles ficam maiores." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entregar a carta do mercador à mãe dele",
+          "quando": { "promessa": "carta-para-hage" },
+          "resultado": {
+            "texto": ["A senhora lê a carta três vezes, com os óculos na ponta do nariz. Depois aperta as moedas na mão e diz que vai comprar lã para tricotar um cachecol para o filho, que sempre passa frio na capital."],
+            "efeitos": [{ "xp": 6 }, { "curar": 20 }, { "cumprirPromessa": "carta-para-hage" }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo levou a carta do mercador da capital para a mãe dele, em Hage.", "chave": "carta-entregue", "eco": "Em {lugar}, uma senhora tricota um cachecol e conta a quem passa quem trouxe a carta do filho." } }]
+          }
+        },
+        {
+          "texto": "Ajudar a servir a sopa",
+          "resultado": { "texto": ["A fila anda mais rápido. Um menino pede para {contractor} contar de onde veio, e não acredita em nenhuma palavra."], "efeitos": [{ "xp": 3 }, { "curar": 25 }] }
+        },
+        {
+          "texto": "Doar parte do que o grupo ganhou ao orfanato",
+          "resultado": { "texto": ["O padre conta as moedas duas vezes e chora na segunda. O telhado da igreja vai ser consertado antes do inverno."], "efeitos": [{ "xp": 4 }, { "creditos": "-dr" }, { "flag": { "nome": "honra", "somar": 1 } }] }
+        }
+      ]
+    },
+    {
+      "id": "telhado-da-igreja",
+      "titulo": "Goteiras no orfanato",
+      "categoria": "calmaria",
+      "lugar": "hage",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 3,
+      "texto": [
+        "Choveu a noite inteira em Hage, e o dormitório das crianças amanheceu com baldes no chão. A irmã do orfanato sobe e desce a escada com telhas na mão, sem pedir ajuda a ninguém."
+      ],
+      "escolhas": [
+        {
+          "texto": "Subir no telhado e trocar as telhas",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 2" },
+          "sucesso": { "texto": ["À tarde, o dormitório está seco. As crianças sobem no telhado para ver de perto e precisam ser tiradas de lá uma por uma."], "efeitos": [{ "xp": 4 }, { "curar": 15 }] },
+          "falha": { "texto": ["Uma telha escorrega e {membro} vai junto, até a cerca viva. O telhado fica pela metade, e a irmã cuida do joelho ralado com cara de quem já viu muita criança cair."], "efeitos": [{ "xp": 2 }, { "dano": 5 }] }
+        },
+        {
+          "texto": "Entregar a carta do mercador, já que a mãe dele mora ao lado",
+          "quando": { "promessa": "carta-para-hage" },
+          "resultado": {
+            "texto": ["A vizinha da igreja abre a porta, lê a carta e senta na soleira. Diz que o filho escreve torto desde pequeno. Agradece com um pote de geleia que não aceita ver recusado."],
+            "efeitos": [{ "xp": 5 }, { "cumprirPromessa": "carta-para-hage" }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo levou a carta do mercador da capital para a mãe dele, em Hage.", "chave": "carta-entregue", "eco": "Em {lugar}, a vizinha da igreja oferece geleia a quem lembra dos forasteiros." } }]
+          }
+        },
+        {
+          "texto": "Ensinar as crianças mais velhas a consertar",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["Três crianças aprendem a encaixar telha. Na próxima chuva, o orfanato não vai precisar de ninguém de fora."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["As crianças se divertem mais do que aprendem. O telhado fica torto, mas não pinga."], "efeitos": [{ "xp": 2 }] }
+        },
+        { "texto": "Seguir viagem", "resultado": { "texto": ["Os baldes continuam no chão quando o grupo sai."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "trilha-de-mana",
+      "titulo": "A névoa que confunde",
+      "categoria": "companion",
+      "lugar": "floresta-das-bruxas",
+      "intervalo": 3,
+      "companion": {},
+      "texto": [
+        "A névoa da Floresta das Bruxas dobra o caminho: pela terceira vez, o grupo passa pela mesma árvore torta. Alguma coisa ri baixinho entre as folhas.",
+        "{companion} para, observa a névoa por um tempo e diz que tem uma ideia, do próprio jeito."
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} abrir o caminho como sugeriu",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["{companion} acha o padrão: a névoa muda sempre do mesmo lado. Seguindo pelo contrário, o grupo sai numa clareira com cogumelos que as bruxas usam em remédio."],
+            "efeitos": [{ "xp": 6 }, { "curar": 20 }, { "relacao": { "quem": "companion", "confianca": 3, "respeito": 2 } }]
+          },
+          "falha": {
+            "texto": ["A ideia era boa, a névoa é que é melhor. {companion} fica sem graça, e o grupo sai da floresta pelo mesmo lugar onde entrou."],
+            "efeitos": [{ "xp": 2 }, { "relacao": { "quem": "companion", "confianca": 1 } }]
+          }
+        },
+        {
+          "texto": "Sentir a mana da névoa e seguir o fio mais fraco",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["O fio leva a uma pedra coberta de runas, onde a névoa nasce. Do outro lado, a trilha é reta. Lá do alto, alguém para de rir."], "efeitos": [{ "xp": 7 }] },
+          "falha": { "texto": ["O fio dá voltas, e o grupo também. A noite cai antes de achar a saída."], "efeitos": [{ "xp": 2 }, { "dano": 10 }] }
+        },
+        {
+          "texto": "Gritar para quem está rindo que o grupo só está de passagem",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["Uma bruxa jovem desce de um galho, avalia o grupo e mostra a saída em troca de uma história de outro mundo."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["O riso para. A névoa fica mais espessa. O grupo entende o recado e volta."], "efeitos": [{ "xp": 1 }] }
+        }
+      ]
+    },
+    {
+      "id": "armadilhas-da-masmorra",
+      "titulo": "O corredor das runas",
+      "categoria": "build",
+      "lugar": "masmorra",
+      "intervalo": 3,
+      "texto": [
+        "Um corredor comprido coberto de runas que se acendem quando alguém pisa errado. No fim, uma porta selada e, gravado na pedra ao lado, um mural que ninguém leu ainda."
+      ],
+      "escolhas": [
+        {
+          "texto": "Desmontar o mecanismo das runas pedra por pedra",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent"] },
+          "dica": "Engenharia ou algoritmo: runa de armadilha também é máquina, só que de mana.",
+          "resultado": {
+            "texto": ["Desmontadas, as runas mostram como foram feitas, e a porta abre sozinha. O mural do lado mostra um templo no fundo de um lago, com o caminho desenhado."],
+            "efeitos": [{ "xp": 8 }, { "creditos": "dr" }, { "descobrir": "templo-submerso" }]
+          }
+        },
+        {
+          "texto": "Passar pelas runas sem acender nenhuma",
+          "quando": { "tem": "talents/covert-talent" },
+          "dica": "Covert Talent: pisar onde ninguém pisa é o seu ofício.",
+          "teste": { "tipo": "furtivo", "dificuldade": 3 },
+          "sucesso": { "texto": ["Nenhuma runa acende. Do outro lado, a porta tem uma fechadura comum, e o mural mostra um templo no fundo de um lago."], "efeitos": [{ "xp": 7 }, { "descobrir": "templo-submerso" }] },
+          "falha": { "texto": ["Uma runa acende, só uma. O choque derruba {membro}, mas a porta ficou a dois passos."], "efeitos": [{ "xp": 3 }, { "dano": 10 }] }
+        },
+        {
+          "texto": "Ler o mural antes de pisar em qualquer coisa",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["O mural explica o corredor: só as pedras com peixe gravado são seguras. E desenha, no canto, um templo no fundo de um lago."], "efeitos": [{ "xp": 6 }, { "descobrir": "templo-submerso" }] },
+          "falha": { "texto": ["A escrita é antiga demais. O grupo arrisca o corredor no chute e paga em queimaduras."], "efeitos": [{ "xp": 3 }, { "dano": 15 }] }
+        },
+        {
+          "texto": "Correr pelo corredor e aguentar o que vier",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["As runas acendem tarde demais. A porta cede ao primeiro empurrão; lá dentro, um baú pequeno esquecido."], "efeitos": [{ "xp": 5 }, { "creditos": "dr" }] },
+          "falha": {
+            "texto": ["As runas acendem todas de uma vez, e um guardião de pedra acorda no fim do corredor."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "monstro", "quantidade": 1 }], "vitoria": { "texto": ["O guardião desmorona. Atrás dele, a porta está aberta."], "efeitos": [{ "xp": 7 }] } } }]
+          }
+        },
+        { "texto": "Voltar pelo caminho seguro", "resultado": { "texto": ["Algumas portas esperam séculos. Essa pode esperar mais uns dias."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "o-templo-submerso",
+      "titulo": "O jogo do templo",
+      "categoria": "exploracao",
+      "lugar": "templo-submerso",
+      "intervalo": 4,
+      "texto": [
+        "Os sacerdotes do Templo Submerso recebem visitas raras com uma alegria meio exagerada. O mais velho deles propõe um jogo: duas equipes, um campo de batalha de água e pedra, e uma pedra mágica de prêmio.",
+        "Ninguém ali sai do templo há anos. Visita é a coisa mais interessante que aconteceu desde o último eclipse."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o jogo",
+          "resultado": {
+            "texto": ["A arena se enche de água até a cintura. Os sacerdotes jogam sério."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "feiticeiro", "nome": "Sacerdote do templo", "quantidade": 2 }],
+                  "amistoso": true,
+                  "vitoria": { "texto": ["O velho sacerdote entrega a pedra mágica com uma reverência e pede revanche. A pedra pulsa no bolso de {contractor} como um coração pequeno."], "efeitos": [{ "xp": 10 }, { "creditos": "dr*2" }] },
+                  "derrota": { "texto": ["Os sacerdotes comemoram como crianças. Depois servem chá e explicam, com paciência, onde o grupo errou."], "efeitos": [{ "xp": 6 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir para estudar a bolha que segura o lago",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Os sacerdotes mostram, orgulhosos, o feitiço que segura o lago há séculos. Entender um pouco dele já ensina muito sobre mana."], "efeitos": [{ "xp": 9 }] },
+          "falha": { "texto": ["O feitiço é grande demais para entender numa tarde. Os sacerdotes prometem explicar de novo na próxima visita."], "efeitos": [{ "xp": 3 }] }
+        },
+        { "texto": "Descansar dentro da bolha", "resultado": { "texto": ["Silêncio, luz azul e o barulho da água. Ninguém dorme melhor que no fundo de um lago."], "efeitos": [{ "curar": 35 }] } }
+      ]
+    },
+    {
+      "id": "acampamento-na-fronteira",
+      "titulo": "Fogueira baixa em Kiten",
+      "categoria": "calmaria",
+      "lugar": "fronteira",
+      "periodo": "noite",
+      "intervalo": 3,
+      "companion": { "ferida": true },
+      "texto": [
+        "O grupo acampa numa dobra do terreno, com a fogueira baixa para não ser vista do lado do Diamante. {companion} senta de lado, segurando a ferida da última luta, e diz que não é nada.",
+        "É alguma coisa. O curativo já está vermelho."
+      ],
+      "escolhas": [
+        {
+          "texto": "Refazer o curativo com calma",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["O curativo novo segura. {companion} dorme a noite inteira pela primeira vez em dias."], "efeitos": [{ "curar": 30 }, { "relacao": { "quem": "companion", "confianca": 3, "amizade": 2 } }] },
+          "falha": { "texto": ["Não é o melhor curativo do mundo, mas {companion} agradece a tentativa e tenta dormir mesmo assim."], "efeitos": [{ "curar": 15 }, { "relacao": { "quem": "companion", "amizade": 1 } }] }
+        },
+        {
+          "texto": "Usar a cura da build",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Um Talent de cura fecha o que a fogueira não fecha.",
+          "resultado": { "texto": ["A ferida fecha devagar, até sobrar só uma linha rosada. {companion} olha para a cicatriz e depois para {contractor}, sem dizer nada, o que diz bastante."], "efeitos": [{ "curar": 45 }, { "relacao": { "quem": "companion", "confianca": 4, "lealdade": 2 } }] }
+        },
+        {
+          "texto": "Ficar de guarda para {companion} descansar",
+          "resultado": { "texto": ["A noite passa sem patrulha nenhuma. De manhã, {companion} acorda com o rosto de quem dormiu sabendo que alguém olhava."], "efeitos": [{ "curar": 20 }, { "relacao": { "quem": "companion", "lealdade": 2 } }] }
+        }
+      ]
+    },
+    {
+      "id": "espiao-do-olho",
+      "titulo": "Recados na taverna",
+      "categoria": "investigacao",
+      "lugar": "capital",
+      "periodo": ["tarde", "noite"],
+      "quando": { "flag": { "nome": "olho", "min": 2 } },
+      "intervalo": 5,
+      "texto": [
+        "Numa taverna da Cidade-Castelo, um sujeito bem vestido demais para o lugar troca bilhetes com o garçom toda noite, sempre no mesmo horário. Num dos bilhetes que caiu no chão, um olho desenhado com três pupilas.",
+        { "quando": { "lembra": "olho-infiltrado" }, "texto": "É exatamente o que o Cavaleiro tinha avisado: gente do Olho dentro do reino." },
+        { "quando": { "lembra": "vendeu-ao-olho" }, "texto": "O garçom reconhece {contractor} e sorri: 'O de sempre? Nossos amigos falaram bem de vocês.'" }
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir o bilhete até o destino",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O bilhete vai parar num casarão nobre, numa janela de fundos. O grupo leva o endereço aos guardas de um capitão, e o casarão amanhece vazio e lacrado."],
+            "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "cavaleiros", "valor": 10 } }, { "reputacao": { "faccao": "olho", "valor": -10 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo achou um ponto de recados do Olho do Sol da Meia-Noite na Cidade-Castelo.", "chave": "ponto-do-olho", "eco": "Na Cidade-Castelo, o casarão lacrado ainda tem guarda na porta, e todo mundo sabe por quê." } }]
+          },
+          "falha": {
+            "texto": ["O sujeito percebe a sombra atrás dele e queima o bilhete na rua. No dia seguinte, a taverna tem garçom novo."],
+            "efeitos": [{ "xp": 3 }]
+          }
+        },
+        {
+          "texto": "Ler a ordem dos bilhetes e decifrar o código",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": { "texto": ["O código é simples quando se acha o padrão: datas e nomes de masmorras. O grupo entrega a lista a um Cavaleiro Mágico, que fica pálido."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "cavaleiros", "valor": 8 } }] },
+          "falha": { "texto": ["Os bilhetes não fazem sentido nenhum. Talvez seja só um homem com muitas amantes."], "efeitos": [{ "xp": 2 }] }
+        },
+        {
+          "texto": "Pedir aos vizinhos da rua que fiquem de olho",
+          "quando": { "lembra": "capital-defendida" },
+          "dica": "A rua dos plebeus deve uma ao grupo desde a noite do ataque.",
+          "resultado": { "texto": ["A padeira, o sineiro e meia rua aceitam na hora. Em dois dias, o grupo sabe a que horas o sujeito sai, onde dorme e com quem fala. A rua entrega tudo aos Cavaleiros de bandeja."], "efeitos": [{ "xp": 9 }, { "reputacao": { "faccao": "cavaleiros", "valor": 12 } }, { "reputacao": { "faccao": "olho", "valor": -10 } }] }
+        },
+        {
+          "texto": "Oferecer ao garçom um recado para o Olho, em troca de pagamento",
+          "resultado": { "texto": ["O garçom anota o recado sem perguntar nada. Na semana seguinte, um saquinho de yul aparece no bolso de {contractor}, e ninguém sabe como chegou lá."], "efeitos": [{ "xp": 2 }, { "creditos": "dr" }, { "flag": { "nome": "honra", "somar": -1 } }, { "reputacao": { "faccao": "olho", "valor": 8 } }] }
+        },
+        { "texto": "Beber e não ver nada", "resultado": { "texto": ["Na Cidade-Castelo, quem não vê nada vive mais. É o que o garçom diria."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "torre-dos-grimorios",
+      "titulo": "Uma folha a mais",
+      "categoria": "exploracao",
+      "lugar": "hage",
+      "raro": true,
+      "unica": true,
+      "quando": { "flag": { "nome": "olho", "min": 1 } },
+      "texto": [
+        "Na Torre dos Grimórios de Hage, onde os jovens de quinze anos recebem seus livros, uma folha solta desce flutuando do alto das estantes e para no ar, bem na frente de {contractor}.",
+        "O guardião da torre fica branco. Diz que nunca, em quarenta anos, um grimório escolheu alguém de fora, e que uma folha sozinha é coisa que nem os livros antigos explicam."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pegar a folha",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["A folha esquenta na mão e mostra, por um segundo, um símbolo que ninguém na torre conhece. Depois fica em branco. Mas a mana de {contractor} nunca mais é a mesma: mais quieta, mais firme."],
+            "efeitos": [{ "xp": 20 }, { "flag": "folha-de-hage" }, { "lembrar": { "tipo": "descoberta", "texto": "Uma folha de grimório escolheu {contractor} na Torre dos Grimórios de Hage.", "chave": "folha-de-hage", "peso": 3, "unico": true, "eco": "Em {lugar}, o guardião da torre ainda fala da folha que escolheu um forasteiro." } }]
+          },
+          "falha": {
+            "texto": ["A folha se desfaz em luz antes de tocar a mão. O guardião respira aliviado, e um pouco desapontado."],
+            "efeitos": [{ "xp": 8 }]
+          }
+        },
+        {
+          "texto": "Deixar a folha onde está e sair em silêncio",
+          "resultado": { "texto": ["A folha sobe de volta para as estantes, devagar, como quem aceita. O guardião faz uma reverência para {contractor} sem saber bem por quê."], "efeitos": [{ "xp": 6 }] }
+        }
+      ]
+    }
+  ]
+}

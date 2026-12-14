@@ -1,0 +1,842 @@
+{
+  "_sobre": "Kimetsu no Yaiba / Demon Slayer (condição Taishou-era Japan): a campanha 'Lâmina e glicínia' (flags kimetsu, misericordia; ver dados/mundos/kimetsu-no-yaiba.json) e a vida de caçador entre a casa da glicínia, Asakusa e as montanhas. A flag misericordia soma o jeito do grupo com os demônios: ouvir, poupar e guardar segredo sobe; cortar sem perguntar e entregar ao Corpo desce. Ela decide se o grupo vai a julgamento diante dos Hashira ou direto à Mansão das Borboletas. Demônios só aparecem de noite. O julgamento tem três versões sobre Nezuko Kamado (no mundo, com o grupo, fora da história) e o trem tem duas sobre Enmu (no mundo ou na build).",
+  "comum": { "quando": { "obra": "Kimetsu no Yaiba/Demon Slayer", "condicaoDoMundo": "Taishou-era Japan" } },
+  "situacoes": [
+    {
+      "id": "selecao-final",
+      "titulo": "A Seleção Final",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "monte-fujikasane",
+      "periodo": "noite",
+      "texto": [
+        "Vinte candidatos sobem a escada de pedra entre as glicínias. Duas crianças de quimono, de cabelo branco e voz igual, explicam as regras: sete noites na floresta de cima, onde a glicínia não chega. Quem estiver vivo na sétima manhã entra no Corpo.",
+        "Na primeira noite, um grito corta a floresta. Um demônio enorme, coberto de braços, segura um candidato pelo tornozelo. Mais adiante, preso numa árvore por correntes velhas, um demônio magro chora e pede para ver o sol."
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar o demônio de muitos braços",
+          "resultado": {
+            "texto": ["O demônio solta o candidato e conta, rindo, quantos alunos do mesmo mestre já comeu nesta montanha."],
+            "efeitos": [
+              { "flag": { "nome": "kimetsu", "valor": 1 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera-grande", "quantidade": 1 }, { "inimigo": "fera", "quantidade": 1 }],
+                  "vitoria": {
+                    "texto": ["O pescoço cede, e o corpo enorme vira cinza antes de tocar o chão. Os outros candidatos saem das árvores, um por um, e ficam perto do grupo pelas seis noites que faltam."],
+                    "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "corpo", "valor": 8 } }, { "lembrar": { "tipo": "vitoria", "texto": "O grupo sobreviveu à Seleção Final e derrubou o demônio de muitos braços.", "chave": "selecao-sobrevivida", "peso": 2, "eco": "Em {lugar}, os caçadores da mesma leva ainda cumprimentam o grupo com uma mesura a mais." } }]
+                  },
+                  "derrota": { "texto": ["O grupo cai entre as raízes, mas o demônio também sangra, e foge antes do sol. Nas noites seguintes, o grupo anda mais devagar, e mais esperto."], "efeitos": [{ "xp": 4 }] },
+                  "fuga": { "texto": ["O grupo corre morro abaixo, até a linha das glicínias. O demônio para ali, rosnando. Faltam seis noites."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Proteger os outros candidatos até o amanhecer",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Uma roda de fogueira, costas com costas, lâminas para fora. Os demônios rondam a noite toda e não acham uma brecha. Na sétima manhã, onze candidatos descem a escada, mais que em qualquer ano."],
+            "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "corpo", "valor": 12 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo segurou a roda de candidatos viva durante a Seleção Final.", "chave": "selecao-sobrevivida", "peso": 2, "eco": "Em {lugar}, um caçador da mesma leva conta a quem quiser ouvir que está vivo por causa do grupo." } }, { "flag": { "nome": "kimetsu", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["A roda se desfaz na terceira noite. O grupo salva quem dá, e desce a escada na sétima manhã com menos gente do que queria."],
+            "efeitos": [{ "xp": 4 }, { "dano": 20 }, { "reputacao": { "faccao": "corpo", "valor": 5 } }, { "flag": { "nome": "kimetsu", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Ficar com o demônio acorrentado até o sol nascer",
+          "resultado": {
+            "texto": ["Ele não ataca. Conta que tinha uma irmã, uma casa, um nome que já esqueceu. Quando o céu clareia, ele vira o rosto para o sol e agradece antes de virar cinza. Os outros candidatos acham que o grupo é louco."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "misericordia", "somar": 1 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo ficou com um demônio acorrentado até ele ver o sol, na Seleção Final.", "chave": "demonio-do-sol", "eco": "No {lugar}, a árvore das correntes ganhou um ramo de glicínia amarrado, e ninguém confessa quem pôs." } }, { "flag": { "nome": "kimetsu", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Cortar o demônio que chora antes que ele engane alguém",
+          "resultado": {
+            "texto": ["Um golpe só. O choro para no meio da palavra. Um candidato mais velho acena com a cabeça: aqui, quem ouve demônio morre."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "misericordia", "somar": -1 } }, { "reputacao": { "faccao": "corpo", "valor": 4 } }, { "flag": { "nome": "kimetsu", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Respirar como a build ensinou e atravessar a montanha sem ser visto",
+          "quando": { "temAlguma": ["talents/martial-talent", "talents/athletic-talent"] },
+          "dica": "Martial ou Athletic Talent: a respiração dos caçadores se parece com o que você já treinou.",
+          "resultado": {
+            "texto": ["O fôlego longo, o passo leve. A build de {contractor} aprende a respiração dos caçadores na primeira tentativa, e o grupo passa as sete noites atravessando a montanha de árvore em árvore, salvando quem grita."],
+            "efeitos": [{ "xp": 9 }, { "reputacao": { "faccao": "corpo", "valor": 10 } }, { "lembrar": { "tipo": "vitoria", "texto": "O grupo atravessou a Seleção Final como se já fosse do Corpo.", "chave": "selecao-sobrevivida", "peso": 2 } }, { "flag": { "nome": "kimetsu", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "noite-em-asakusa",
+      "titulo": "Noite em Asakusa",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "asakusa",
+      "periodo": "noite",
+      "alvo": { "nome": "Yushiro", "obra": "Kimetsu no Yaiba/Demon Slayer" },
+      "texto": [
+        "No meio da multidão de Asakusa, um homem de terno para, se dobra e levanta com dentes que não eram dele. A esposa grita. Alguém, num chapéu branco, já sumiu na rua de trás.",
+        "Antes que o grupo saque a lâmina, um rapaz de olhar afiado puxa a mulher para longe e encara o grupo: {alvo}. Também é demônio, dá para sentir. Ele diz que a pessoa a quem serve cura demônios em vez de matá-los, e que, se o grupo contar ao Corpo onde ela mora, ele mesmo arranca a língua de todos."
+      ],
+      "escolhas": [
+        {
+          "texto": "Segurar o homem transformado sem matá-lo",
+          "resultado": {
+            "texto": ["O homem se debate como bicho, mas ainda é um homem."],
+            "efeitos": [
+              { "flag": { "nome": "kimetsu", "valor": 2 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "demonio-menor", "quantidade": 1 }],
+                  "letal": false,
+                  "vitoria": {
+                    "texto": ["O grupo amarra o homem com corda e casaco. {alvo} o leva por uma parede que não estava ali, resmungando. Antes de sumir, joga para o grupo um papel com um olho desenhado: 'se precisar de nós, cole na testa'."],
+                    "efeitos": [{ "xp": 10 }, { "afinidade": 15 }, { "flag": { "nome": "misericordia", "somar": 1 } }, { "lembrar": { "tipo": "segredo", "texto": "O grupo guardou o segredo da médica demônio de Asakusa e ganhou um papel com um olho desenhado.", "pessoa": "alvo", "chave": "segredo-da-medica", "peso": 2, "eco": "Em {lugar}, numa rua sem saída, há uma parede que o grupo sabe que é porta." } }]
+                  },
+                  "derrota": { "texto": ["O homem escapa do grupo e some nos telhados. {alvo} vai atrás dele, sem uma palavra, e o grupo nunca sabe o fim da história."], "efeitos": [{ "xp": 3 }] },
+                  "fuga": { "texto": ["O grupo recua. {alvo} segura o homem sozinho, com uma raiva que não é de demônio."], "efeitos": [{ "afinidade": -5 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Guardar o segredo da médica e ajudar {alvo} a tirar a mulher dali",
+          "resultado": {
+            "texto": ["A mulher fica numa casa que não aparece de fora, com uma médica que não envelhece e um gato que não mia. {alvo} não agradece, mas entrega ao grupo um papel com um olho desenhado: 'se precisar de nós, cole na testa'."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 15 }, { "flag": { "nome": "misericordia", "somar": 1 } }, { "lembrar": { "tipo": "segredo", "texto": "O grupo guardou o segredo da médica demônio de Asakusa e ganhou um papel com um olho desenhado.", "pessoa": "alvo", "chave": "segredo-da-medica", "peso": 2, "eco": "Em {lugar}, numa rua sem saída, há uma parede que o grupo sabe que é porta." } }, { "flag": { "nome": "kimetsu", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Entregar o endereço da casa ao Corpo",
+          "resultado": {
+            "texto": ["O corvo leva o recado antes do amanhecer. Quando os caçadores chegam, a casa é só uma parede, e {alvo} sumiu com ela. O Corpo anota o zelo do grupo. Em Asakusa, alguém anota o grupo também."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": -20 }, { "flag": { "nome": "misericordia", "somar": -1 } }, { "reputacao": { "faccao": "corpo", "valor": 10 } }, { "reputacao": { "faccao": "demonios", "valor": -10 } }, { "lembrar": { "tipo": "ofensa", "texto": "O grupo entregou ao Corpo o esconderijo de {alvo} em Asakusa.", "pessoa": "alvo", "chave": "medica-delatada" } }, { "flag": { "nome": "kimetsu", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Cuidar da mulher ferida enquanto {alvo} segura o marido",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Blessed ou Soul Talent: a ferida dela tem sangue de demônio, e você sabe o que fazer.",
+          "resultado": {
+            "texto": ["O sangue do demônio ainda não entrou fundo. A build de {contractor} limpa o que dá, e a mulher continua humana. {alvo} olha o trabalho com outro olhar e diz que a senhora dele vai querer conhecer quem faz isso."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 22 }, { "flag": { "nome": "misericordia", "somar": 1 } }, { "lembrar": { "tipo": "segredo", "texto": "O grupo salvou a mulher de Asakusa e ganhou a confiança da médica demônio.", "pessoa": "alvo", "chave": "segredo-da-medica", "peso": 2 } }, { "flag": { "nome": "kimetsu", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "monte-natagumo",
+      "titulo": "O monte Natagumo",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "monte-natagumo",
+      "periodo": "noite",
+      "alvo": { "nome": "Rui", "obra": "Kimetsu no Yaiba/Demon Slayer" },
+      "texto": [
+        "Caçadores do esquadrão perdido andam pela encosta como marionetes, puxados por fios que somem no escuro. Lá no alto, sobre uma teia do tamanho de um pátio, um menino de cabelo branco e rosto pintado olha para baixo: {alvo}.",
+        "Ele chama os outros demônios da montanha de família. Pelo jeito como uma moça-aranha encolhe quando ele fala, ninguém ali escolheu ser."
+      ],
+      "escolhas": [
+        {
+          "texto": "Subir a teia e enfrentar {alvo}",
+          "resultado": {
+            "texto": ["{alvo} estica os dedos, e os fios ficam vermelhos de sangue."],
+            "efeitos": [
+              { "flag": { "nome": "kimetsu", "valor": 3 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "monstro-venenoso", "quantidade": 1 }],
+                  "vitoria": {
+                    "texto": ["A cabeça de {alvo} rola pela teia, e por um instante ele parece só uma criança perdida. Os fios caem. Os caçadores do esquadrão caem com eles, vivos."],
+                    "efeitos": [{ "xp": 16 }, { "reputacao": { "faccao": "corpo", "valor": 12 } }]
+                  },
+                  "derrota": { "texto": ["O grupo fica preso na teia até o amanhecer, quando um Hashira de haori de duas cores corta os fios sem dizer uma palavra. {alvo} fugiu para o fundo da montanha."], "efeitos": [{ "reputacao": { "faccao": "corpo", "valor": 3 } }] },
+                  "fuga": { "texto": ["O grupo corta os fios mais próximos e desce rolando a encosta, com os caçadores que conseguiu soltar."] },
+                  "captura": { "texto": ["Os fios afrouxam. {alvo} fica parado no meio da teia, mais criança do que nunca, e aceita o contrato como quem aceita uma família nova. O monte Natagumo fica em silêncio."], "efeitos": [{ "xp": 14 }, { "reputacao": { "faccao": "corpo", "valor": -5 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Libertar a moça-aranha que {alvo} prende como irmã",
+          "teste": { "tipo": "social", "dificuldade": 4, "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["Ela não quer ser irmã de ninguém. Quando o grupo promete não cortá-la, ela mostra onde {alvo} guarda os fios mais fortes, e o esquadrão é solto antes de ele perceber. Depois, sobe a encosta para esperar o sol, por escolha dela."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "misericordia", "somar": 1 } }, { "reputacao": { "faccao": "corpo", "valor": 6 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo ouviu a moça-aranha do Natagumo e soltou o esquadrão sem guerra.", "chave": "irma-libertada", "peso": 2, "eco": "No {lugar}, a teia da encosta leste nunca foi refeita." } }, { "flag": { "nome": "kimetsu", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["Ela tem medo demais para trair {alvo}. Mas não grita quando o grupo passa por ela, e isso basta para soltar metade do esquadrão antes do amanhecer."],
+            "efeitos": [{ "xp": 6 }, { "dano": 15 }, { "flag": { "nome": "misericordia", "somar": 1 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo poupou a moça-aranha do Natagumo.", "chave": "irma-libertada", "eco": "No {lugar}, a teia da encosta leste nunca foi refeita." } }, { "flag": { "nome": "kimetsu", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Queimar as teias da encosta com óleo e tochas",
+          "teste": { "tipo": "tecnico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["O fogo sobe pela encosta como se a teia quisesse queimar. Os demônios menores ardem com ela. {alvo} foge para o fundo da montanha, e os caçadores sobreviventes descem tossindo, mas descem."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "misericordia", "somar": -1 } }, { "reputacao": { "faccao": "corpo", "valor": 8 } }, { "lembrar": { "tipo": "vitoria", "texto": "O grupo queimou as teias do monte Natagumo.", "chave": "teia-queimada", "eco": "No {lugar}, a encosta queimada ainda está preta, e nenhuma aranha voltou para ela." } }, { "flag": { "nome": "kimetsu", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["O vento vira, e o fogo vem para o lado do grupo. A teia queima do mesmo jeito, mas o grupo desce chamuscado."],
+            "efeitos": [{ "xp": 5 }, { "dano": 20 }, { "flag": { "nome": "misericordia", "somar": -1 } }, { "flag": { "nome": "kimetsu", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Seguir os fios até o ponto de onde {alvo} controla tudo",
+          "quando": { "temAlguma": ["talents/exploration-talent", "outros-perks/bounty-tracker"] },
+          "dica": "Exploration Talent ou Bounty Tracker: todo fio leva a uma mão.",
+          "resultado": {
+            "texto": ["Os fios se cruzam numa árvore oca, no meio da encosta. Cortado ali, o nó solta todos os caçadores de uma vez. {alvo} grita de raiva lá do alto, e foge antes do sol."],
+            "efeitos": [{ "xp": 12 }, { "reputacao": { "faccao": "corpo", "valor": 10 } }, { "flag": { "nome": "kimetsu", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "julgamento-dos-hashira",
+      "titulo": "O julgamento dos Hashira",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "sede-ubuyashiki",
+      "alvo": { "nome": "Kagaya Ubuyashiki", "obra": "Kimetsu no Yaiba/Demon Slayer" },
+      "texto": [
+        "O jardim de cascalho tem nove Hashira em pé, e nenhum deles parece contente. Na varanda, {alvo}, de rosto marcado por uma doença que sobe da testa, fala tão baixo que todo mundo se cala para ouvir.",
+        { "quando": { "nao": { "naBuild": "Nezuko Kamado" } }, "texto": "Ao lado do grupo, ajoelhado, está Tanjiro Kamado, com uma caixa de madeira nas costas. Dentro dela dorme Nezuko Kamado, a irmã que virou demônio e nunca comeu ninguém. O grupo a viu proteger humanos com o próprio corpo, e disse isso em relatório. Agora responde por isso." },
+        { "quando": { "companion": { "nome": "Nezuko Kamado" } }, "texto": "Nezuko está com o grupo, de bambu na boca, sentada no cascalho como quem não entende por que todos olham. O Corpo descobriu que o grupo anda com um demônio, e quer saber por quê." },
+        { "quando": { "todas": [{ "naBuild": "Nezuko Kamado" }, { "nao": { "companion": { "nome": "Nezuko Kamado" } } }] }, "texto": "O Corpo não quer saber de uma pessoa só: quer saber por que o relatório do grupo fala em demônios poupados, em segredos guardados, em gente que pergunta antes de cortar." },
+        { "quando": { "lembra": "segredo-da-medica" }, "texto": "Um dos Hashira cheira o ar perto do grupo e diz, desconfiado, que o grupo tem cheiro de demônio de Asakusa." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pôr a própria vida como garantia diante dos nove",
+          "resultado": {
+            "texto": ["O jardim fica em silêncio. Um Hashira de cicatrizes ri alto. {alvo} sorri de leve e diz que aceita a palavra do grupo, e que espera não precisar cobrá-la."],
+            "efeitos": [{ "xp": 12 }, { "flag": "garantia-dada" }, { "flag": { "nome": "misericordia", "somar": 1 } }, { "reputacao": { "faccao": "corpo", "valor": 8 } }, { "lembrar": { "tipo": "promessa", "texto": "O grupo pôs a própria vida como garantia diante dos Hashira.", "chave": "garantia-dos-hashira", "peso": 3, "eco": "Na {lugar}, os Hashira ainda lembram do grupo que apostou a vida no jardim de cascalho." } }, { "flag": { "nome": "kimetsu", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Contar a {alvo} tudo o que o grupo viu, sem esconder nada",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["Um relato longo, com datas e nomes de lugar. {alvo} ouve sem interromper e, no fim, pede aos Hashira que ponham à prova o que o grupo diz, em vez de cortar o que não entendem. Ninguém discute com ele."],
+            "efeitos": [{ "xp": 12 }, { "afinidade": 20 }, { "reputacao": { "faccao": "corpo", "valor": 15 } }, { "flag": { "nome": "kimetsu", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O relato embola, e um Hashira saca a lâmina no meio da frase. {alvo} levanta a mão, e o jardim para. O grupo sai inteiro, mas com nove pares de olhos nas costas."],
+            "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "corpo", "valor": -5 } }, { "flag": { "nome": "kimetsu", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Aceitar a prova de força de um Hashira",
+          "resultado": {
+            "texto": ["Um Hashira desce para o cascalho. Não é para matar. É para ver."],
+            "efeitos": [
+              { "flag": { "nome": "kimetsu", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "veterano", "quantidade": 2 }],
+                  "amistoso": true,
+                  "vitoria": { "texto": ["O Hashira embainha a lâmina, olha para os outros oito e dá de ombros. Basta."], "efeitos": [{ "xp": 12 }, { "reputacao": { "faccao": "corpo", "valor": 12 } }] },
+                  "derrota": { "texto": ["O grupo cai no cascalho, mas não larga a lâmina. {alvo} diz que isso também é resposta."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "corpo", "valor": 4 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Mostrar aos Hashira os registros de cada missão, organizados",
+          "quando": { "temAlguma": ["talents/administrative-talent", "outros-perks/paper-trail"] },
+          "dica": "Administrative Talent ou Paper Trail: quem tem papel tem razão.",
+          "resultado": {
+            "texto": ["Cada demônio poupado, cada vida salva, cada noite, anotada com hora e lugar. Os Hashira passam as folhas de mão em mão. {alvo} pede uma cópia para os arquivos do Corpo."],
+            "efeitos": [{ "xp": 12 }, { "afinidade": 15 }, { "reputacao": { "faccao": "corpo", "valor": 18 } }, { "flag": { "nome": "kimetsu", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mansao-das-borboletas",
+      "titulo": "A Mansão das Borboletas",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "mansao-das-borboletas",
+      "alvo": { "nome": "Shinobu Kocho", "obra": "Kimetsu no Yaiba/Demon Slayer" },
+      "texto": [
+        "Leitos brancos, cheiro de remédio e borboletas pousadas no parapeito. {alvo}, Hashira do Inseto, de haori de asas de borboleta e sorriso fixo, examina o grupo e conclui, com voz doce, que a respiração de todos está errada e que vai doer consertar.",
+        { "quando": { "lembra": "teia-queimada" }, "texto": "Ela sabe do fogo no Natagumo. Diz que é um jeito eficiente de resolver aranha, e o sorriso não muda nada." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Encarar o treino de recuperação até o fim",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Alongamento que estala osso, pique-pega com uma menina que nunca perde e chá quente jogado na cara de quem é lento. Três semanas depois, o grupo respira dormindo do jeito que os caçadores respiram lutando."],
+            "efeitos": [{ "xp": 12 }, { "curar": 60 }, { "afinidade": 10 }, { "reputacao": { "faccao": "corpo", "valor": 8 } }, { "flag": { "nome": "kimetsu", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O grupo perde para a menina do pique-pega por três semanas seguidas. Mas o corpo cura, e o fôlego melhora do mesmo jeito."],
+            "efeitos": [{ "xp": 6 }, { "curar": 40 }, { "flag": { "nome": "kimetsu", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Aprender com {alvo} a preparar o veneno de glicínia",
+          "teste": { "tipo": "tecnico", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Flores secas, destilação, medidas exatas. {alvo} corrige a mão do grupo duas vezes e depois só observa. Na saída, entrega um frasco: 'para quando a lâmina não bastar'."],
+            "efeitos": [{ "xp": 12 }, { "afinidade": 15 }, { "flag": { "nome": "misericordia", "somar": -1 } }, { "flag": { "nome": "kimetsu", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O grupo erra a medida e passa um dia de cama com o próprio veneno. {alvo} cuida de todos, sorrindo, e não comenta."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }, { "flag": { "nome": "kimetsu", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Perguntar a {alvo} por que ela sorri quando fala de demônios",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["O sorriso não sai, mas a voz muda. Ela fala de uma irmã mais velha que queria ser amiga dos demônios, e do que aconteceu com ela. Depois manda o grupo dormir. É uma ordem."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 25 }, { "curar": 40 }, { "lembrar": { "tipo": "segredo", "texto": "{alvo} contou ao grupo por que sorri.", "pessoa": "alvo", "chave": "sorriso-de-shinobu" } }, { "flag": { "nome": "kimetsu", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} ri baixinho e diz que é porque está sempre de bom humor. O treino daquele dia é o dobro."],
+            "efeitos": [{ "xp": 5 }, { "curar": 30 }, { "flag": { "nome": "kimetsu", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "trem-da-noite",
+      "titulo": "O trem da noite",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "asakusa",
+      "periodo": "noite",
+      "texto": [
+        "A locomotiva a vapor sai da estação de Asakusa soltando fumaça preta. O condutor fura o bilhete de todo mundo com um sorriso torto, e o vagão inteiro dorme antes da primeira curva.",
+        { "quando": { "nao": { "naBuild": "Enmu" } }, "texto": "No teto do último vagão, de pé contra o vento, um demônio de terno com olhos escritos Lua Inferior Um sorri para a noite: Enmu, que faz a gente sonhar o que mais quer e come quem não acorda." },
+        { "quando": { "naBuild": "Enmu" }, "texto": "Sem Enmu, quem assumiu o trem é um demônio menor, que aprendeu de ouvir falar o truque dos sonhos e o faz mal, mas faz." },
+        "O grupo acorda dentro de um sonho bom demais: uma casa, uma mesa posta, gente que já se foi. Do lado de fora do sonho, o trem inteiro está virando carne.",
+        { "quando": { "lembra": "segredo-da-medica" }, "texto": "No bolso, o papel com o olho desenhado que o rapaz de Asakusa deu está quente, como se olhasse de volta." },
+        { "quando": { "lembra": "selecao-sobrevivida" }, "texto": "No vagão da frente, dois caçadores da mesma leva da Seleção dormem com a lâmina na mão." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Colar na testa o papel com o olho desenhado",
+          "quando": { "lembra": "segredo-da-medica" },
+          "dica": "O presente de Yushiro em Asakusa.",
+          "resultado": {
+            "texto": ["O olho do papel vê através do sonho. O grupo acorda de uma vez, enxerga o pescoço do demônio fundido nas engrenagens da locomotiva e corta antes que ele termine de gritar. Nenhum passageiro morre. Em Asakusa, numa casa que não aparece de fora, alguém sorri."],
+            "efeitos": [{ "xp": 16 }, { "flag": { "nome": "misericordia", "somar": 1 } }, { "reputacao": { "faccao": "povo", "valor": 12 } }, { "flag": { "nome": "kimetsu", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Acordar do sonho do jeito difícil",
+          "teste": { "tipo": "mental", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Dentro do sonho, o grupo faz a única coisa que acorda alguém: se corta com a própria lâmina. Do lado de fora, os olhos abrem. A locomotiva tem um pescoço, e o grupo o acha antes do amanhecer."],
+            "efeitos": [{ "xp": 14 }, { "reputacao": { "faccao": "corpo", "valor": 10 } }, { "flag": { "nome": "kimetsu", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["O sonho é bom demais. O grupo acorda tarde, com o vagão já cheio de tentáculos, e corta caminho até a locomotiva ferido. Mas chega, e o trem para."],
+            "efeitos": [{ "xp": 8 }, { "dano": 30 }, { "flag": { "nome": "kimetsu", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Defender os passageiros vagão por vagão",
+          "resultado": {
+            "texto": ["O grupo sai do sonho no grito e salta para o corredor. O trem inteiro vem atrás."],
+            "efeitos": [
+              { "flag": { "nome": "kimetsu", "valor": 5 } },
+              { "flag": { "nome": "misericordia", "somar": -1 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "monstro", "quantidade": 1 }, { "inimigo": "fera", "quantidade": 2 }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["Oito vagões, duzentos passageiros, nenhum perdido. Quando a locomotiva tomba na curva, o demônio vira cinza com o primeiro sol."], "efeitos": [{ "xp": 16 }, { "reputacao": { "faccao": "povo", "valor": 12 } }, { "reputacao": { "faccao": "corpo", "valor": 10 } }] },
+                  "derrota": { "texto": ["O grupo cai no corredor, mas segurou os vagões até o sol. O demônio queima pela janela, e os passageiros acordam sem saber do que escaparam."], "efeitos": [{ "reputacao": { "faccao": "povo", "valor": 6 } }] }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "demonio-do-pantano",
+      "titulo": "O demônio do pântano",
+      "categoria": "investigacao",
+      "lugar": "vila-da-estrada",
+      "periodo": "noite",
+      "intervalo": 5,
+      "alvo": { "nome": "Swamp Demon", "obra": "Kimetsu no Yaiba/Demon Slayer" },
+      "texto": [
+        "Uma moça volta da casa da tia pela ponte do arrozal, e o chão de terra batida vira água preta embaixo dos pés dela. De dentro da poça, saem braços.",
+        "{alvo} leva moças em noite de lua desde o outono. A vila fala em sequestro, em fuga, em casamento escondido. Ninguém fala em demônio."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pular na poça atrás da moça",
+          "resultado": {
+            "texto": ["Do outro lado da água preta há um pântano inteiro, e {alvo} se divide em três."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["O grupo volta pela poça com a moça nos braços e uma bolsa de enfeites de cabelo de outras moças, que a vila vai reconhecer, uma por uma."], "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "povo", "valor": 10 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou uma moça do pântano do demônio na vila da estrada.", "chave": "noivas-salvas", "peso": 2, "eco": "Na {lugar}, as moças voltaram a atravessar a ponte do arrozal à noite, em grupo, rindo alto." } }] },
+                  "derrota": { "texto": ["O grupo sai da poça cuspindo lama, mas com a moça. {alvo} afunda e some até a próxima lua."], "efeitos": [{ "reputacao": { "faccao": "povo", "valor": 5 } }] },
+                  "fuga": { "texto": ["O grupo puxa a moça para fora antes de afundar junto. {alvo} fica com a raiva e mais nada."], "efeitos": [{ "reputacao": { "faccao": "povo", "valor": 4 } }] },
+                  "captura": { "texto": ["{alvo} sai da poça encolhido, sem as duas metades, e aceita o contrato tremendo. A moça volta para casa. A vila nunca entende o que aconteceu."], "efeitos": [{ "xp": 8 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir o cheiro de pântano até onde ele esconde as moças",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["O cheiro leva ao porão do templo velho. Lá embaixo, duas moças vivas, amarradas, guardadas para a próxima lua. {alvo} perde a despensa e foge para longe da vila."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "povo", "valor": 12 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo achou as moças presas no porão do templo da vila da estrada.", "chave": "noivas-salvas", "peso": 2, "eco": "Na {lugar}, o templo velho ganhou uma porta nova e um sino que toca na lua cheia." } }] },
+          "falha": { "texto": ["O cheiro se perde no arrozal. A moça da ponte some até a manhã, quando aparece desmaiada na beira da estrada, viva por sorte."], "efeitos": [{ "xp": 3 }, { "reputacao": { "faccao": "povo", "valor": 2 } }] }
+        },
+        {
+          "texto": "Avisar a vila e fechar as portas até o amanhecer",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Portas fechadas, lanternas acesas, ninguém na rua. {alvo} passa a noite rondando um povoado de casas trancadas, e vai embora com fome."], "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "povo", "valor": 6 } }] },
+          "falha": { "texto": ["A vila ri do grupo. Na manhã seguinte, ninguém ri, e as portas fecham sozinhas na outra noite."], "efeitos": [{ "xp": 2 }] }
+        }
+      ]
+    },
+    {
+      "id": "cacador-ferido",
+      "titulo": "Caçador ferido",
+      "categoria": "conversa",
+      "lugar": "vila-da-estrada",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 6,
+      "alvo": { "banco": { "tierMax": "dr", "grupo": "cacadores" } },
+      "texto": [
+        "Encostado no muro da casa de chá, de uniforme preto rasgado, {alvo} enfaixa o próprio braço com os dentes. Um demônio fugiu de madrugada para o bosque atrás do templo, ferido, e vai voltar com fome. Sozinho, {alvo} não dá conta."
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer voltar com {alvo} para caçar o demônio",
+          "resultado": {
+            "texto": ["{alvo} solta o ar, aliviado, e marca o lugar: o bosque atrás do templo, depois que escurecer, quando o demônio sair."],
+            "efeitos": [
+              { "xp": 3 },
+              { "afinidade": 12 },
+              { "promessa": { "chave": "cacada-da-vila", "texto": "Voltar à vila da estrada para caçar, com {alvo}, o demônio do bosque", "prazo": 6, "pessoa": "alvo" } },
+              { "lembrar": { "tipo": "promessa", "texto": "O grupo prometeu a {alvo} voltar para caçar o demônio do bosque.", "pessoa": "alvo", "chave": "cacada-prometida" } },
+              { "consequencia": { "situacao": "obras/kimetsu-no-yaiba/o-demonio-do-bosque", "dias": { "min": 1, "max": 3 }, "validade": 4, "motivo": "O demônio que fugiu de {alvo} vai voltar ao bosque da vila." } }
+            ]
+          }
+        },
+        {
+          "texto": "Tratar o braço de {alvo} com o que o grupo tem",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Tala de bambu, faixa limpa, um gole de saquê para a dor. {alvo} mexe os dedos e ri. Diz que agora dá para segurar a lâmina, e que vai esperar o grupo no bosque, de qualquer jeito."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 15 }, { "consequencia": { "situacao": "obras/kimetsu-no-yaiba/o-demonio-do-bosque", "dias": { "min": 1, "max": 3 }, "validade": 4, "motivo": "O demônio que fugiu de {alvo} vai voltar ao bosque da vila." } }]
+          },
+          "falha": {
+            "texto": ["A tala sai torta. {alvo} agradece do mesmo jeito, e refaz sozinho quando o grupo vira as costas."],
+            "efeitos": [{ "xp": 1 }, { "consequencia": { "situacao": "obras/kimetsu-no-yaiba/o-demonio-do-bosque", "dias": { "min": 1, "max": 3 }, "validade": 4, "motivo": "O demônio que fugiu de {alvo} vai voltar ao bosque da vila." } }]
+          }
+        },
+        {
+          "texto": "Dizer que demônio ferido é problema de quem o feriu",
+          "resultado": {
+            "texto": ["{alvo} fica olhando o grupo ir embora, segurando o braço. Não diz nada."],
+            "efeitos": [
+              { "afinidade": -10 },
+              { "lembrar": { "tipo": "ofensa", "texto": "O grupo deu as costas a {alvo}, ferido, na vila da estrada.", "pessoa": "alvo", "chave": "cacador-abandonado" } },
+              { "consequencia": { "situacao": "obras/kimetsu-no-yaiba/o-demonio-do-bosque", "dias": { "min": 1, "max": 3 }, "validade": 4, "motivo": "{alvo} foi caçar sozinho o demônio que o grupo não quis caçar." } }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-demonio-do-bosque",
+      "titulo": "O demônio do bosque",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": "vila-da-estrada",
+      "periodo": "noite",
+      "alvo": { "relacao": true },
+      "texto": [
+        "Atrás do templo, no bosque, o som de lâmina batendo em garra. {alvo} está lá, como disse que estaria, encurralado contra um tronco por um demônio de pele cinza que voltou com fome.",
+        { "quando": { "lembra": "cacada-prometida" }, "texto": "{alvo} vê o grupo chegar e grita, quase rindo: veio mesmo, como prometeu." },
+        { "quando": { "memoriaDoAlvo": { "ofensas": { "min": 1 } } }, "texto": "{alvo} vê o grupo e não pede ajuda. Ainda lembra da casa de chá, e do grupo indo embora." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar na luta ao lado de {alvo}",
+          "resultado": {
+            "texto": ["O demônio vira a cabeça para o grupo e decide que tem comida demais."],
+            "efeitos": [
+              { "cumprirPromessa": "cacada-da-vila" },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "fera", "quantidade": 1 }, { "inimigo": "demonio-menor", "quantidade": 1 }],
+                  "vitoria": {
+                    "texto": ["Dois golpes cruzados, um de cada lado, e a cabeça rola entre as raízes. {alvo} senta no chão, ofegante, e diz que, da próxima vez, quem paga o udon é ele."],
+                    "efeitos": [{ "xp": 9 }, { "afinidade": 25 }, { "reputacao": { "faccao": "corpo", "valor": 6 } }, { "lembrar": { "tipo": "vitoria", "texto": "O grupo caçou com {alvo} o demônio do bosque da vila da estrada.", "pessoa": "alvo", "chave": "cacada-cumprida", "peso": 2, "eco": "Na {lugar}, o bosque atrás do templo voltou a ter passarinho de manhã." } }]
+                  },
+                  "derrota": { "texto": ["O grupo cai, mas o demônio também, ferido demais para fugir antes do sol. {alvo} arrasta todo mundo para a casa da glicínia, mancando."], "efeitos": [{ "afinidade": 12 }] },
+                  "fuga": { "texto": ["O grupo puxa {alvo} para fora do bosque e espera o sol na estrada. O demônio queima de manhã, sozinho."], "efeitos": [{ "afinidade": 6 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Distrair o demônio até o sol nascer",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Galho que estala de um lado, pedra que cai do outro. O demônio passa a noite correndo atrás de barulho, e o primeiro raio de sol o pega no meio da clareira."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "cumprirPromessa": "cacada-da-vila" }]
+          },
+          "falha": {
+            "texto": ["O demônio percebe o truque e ataca quem faz barulho. O grupo segura até o sol, mas sai do bosque ferido."],
+            "efeitos": [{ "xp": 3 }, { "dano": 20 }, { "afinidade": 10 }, { "cumprirPromessa": "cacada-da-vila" }]
+          }
+        },
+        {
+          "texto": "Pedir desculpas a {alvo} depois de lutar",
+          "quando": { "memoriaDoAlvo": { "ofensas": { "min": 1 } } },
+          "dica": "{alvo} lembra da casa de chá.",
+          "resultado": {
+            "texto": ["Quando o grupo chega perto, {alvo} já resolveu sozinho, com o braço ruim. Ouve o pedido de desculpas, acena com a cabeça e vai embora sem uma palavra."],
+            "efeitos": [{ "afinidade": 5 }, { "reputacao": { "faccao": "corpo", "valor": -3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "senhora-da-glicinia",
+      "titulo": "A senhora da glicínia",
+      "categoria": "calmaria",
+      "lugar": "casa-das-glicinias",
+      "intervalo": 4,
+      "companion": { "ferida": true },
+      "texto": [
+        "{companion} chega à casa da glicínia mancando e jurando que está bem. A senhora da casa, miúda e de cabelo branco preso, olha uma vez e já manda esquentar água, buscar faixa e preparar o quarto dos fundos.",
+        { "quando": { "lembra": "selecao-sobrevivida" }, "texto": "Ela reconhece o grupo pela história da Seleção, que corre de casa em casa pelo brasão da glicínia." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar a senhora cuidar de {companion} do jeito dela",
+          "resultado": {
+            "texto": ["Banho quente, ervas no curativo, uma tigela de mingau com ovo e ordem de não sair da cama até o dia seguinte. {companion} protesta. Dorme no meio do protesto."],
+            "efeitos": [{ "curar": 50 }, { "relacao": { "quem": "companion", "confianca": 2, "amizade": 2 } }, { "reputacao": { "faccao": "corpo", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Ficar ao lado de {companion} a noite toda",
+          "resultado": {
+            "texto": ["A febre sobe e desce. O grupo troca o pano da testa de hora em hora, e de madrugada {companion} abre o olho, vê quem está ali e sorri sem dizer nada."],
+            "efeitos": [{ "curar": 35 }, { "tempo": 1 }, { "relacao": { "quem": "companion", "amizade": 5, "confianca": 3 } }]
+          }
+        },
+        {
+          "texto": "Pagar a senhora pela hospitalidade",
+          "resultado": {
+            "texto": ["Ela recusa com uma mesura firme: a casa tem uma dívida com o Corpo que dinheiro não paga. Aceita só que o grupo rache a lenha do inverno."],
+            "efeitos": [{ "curar": 40 }, { "xp": 2 }, { "reputacao": { "faccao": "povo", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cabaca-de-respiracao",
+      "titulo": "A cabaça de respiração",
+      "categoria": "companion",
+      "lugar": "mansao-das-borboletas",
+      "intervalo": 5,
+      "companion": {},
+      "texto": [
+        "No pátio da Mansão, uma fileira de cabaças de vários tamanhos. Quem consegue estourar uma soprando aprendeu a respirar como caçador. O grupo já tentou as pequenas e não estourou nenhuma.",
+        "{companion} pega uma cabaça, olha o grupo e já tem um plano do próprio jeito."
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir o plano de {companion}",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["O plano de {companion} é simples e chato: respirar contando, dormindo e acordado, por dez dias. No décimo primeiro, a primeira cabaça racha. No décimo quinto, estoura."], "efeitos": [{ "xp": 8 }, { "tempo": 1 }, { "relacao": { "quem": "companion", "respeito": 3, "amizade": 2 } }] },
+          "falha": { "texto": ["Dez dias de respiração contada e nenhuma cabaça estourada. Mas o fôlego melhorou, e {companion} não deixa ninguém desistir."], "efeitos": [{ "xp": 4 }, { "tempo": 1 }, { "relacao": { "quem": "companion", "amizade": 2 } }] }
+        },
+        {
+          "texto": "Pedir às meninas da Mansão o segredo",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": { "texto": ["Três meninas de laço no cabelo explicam ao mesmo tempo, atropelando as palavras: não é força, é não parar nunca. Elas trazem bolinho de arroz para a pausa."], "efeitos": [{ "xp": 5 }, { "curar": 15 }, { "reputacao": { "faccao": "corpo", "valor": 3 } }] },
+          "falha": { "texto": ["As meninas ficam tímidas e fogem para a cozinha. Uma delas volta depois com chá, e foge de novo."], "efeitos": [{ "xp": 1 }, { "curar": 10 }] }
+        },
+        { "texto": "Desistir das cabaças por hoje", "resultado": { "texto": ["As cabaças ficam na fileira, intactas, esperando amanhã."], "efeitos": [{ "curar": 10 }, { "relacao": { "quem": "companion", "respeito": -1 } }] } }
+      ]
+    },
+    {
+      "id": "sangue-raro",
+      "titulo": "Sangue raro",
+      "categoria": "build",
+      "lugar": ["vila-da-estrada", "asakusa"],
+      "periodo": ["tarde", "noite"],
+      "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent", "defenses/body-defense"] },
+      "intervalo": 6,
+      "texto": [
+        "Desde que a build de {contractor} ficou como está, os demônios farejam o grupo de longe: o sangue tem cheiro de coisa rara, e um demônio que bebe sangue raro vale por cem. Esta noite, três deles rondam a mesma rua, sem coragem de atacar e sem conseguir ir embora."
+      ],
+      "escolhas": [
+        {
+          "texto": "Usar o cheiro como isca e arrastar os três até o nascer do sol",
+          "resultado": {
+            "texto": ["O grupo anda devagar, de rua em rua, sempre um passo além do alcance. Os demônios seguem como cachorro atrás de carne. Quando o céu clareia, os três estão no meio do arrozal, sem sombra nenhuma por perto. Ninguém precisou sacar a lâmina."],
+            "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "corpo", "valor": 6 } }, { "reputacao": { "faccao": "povo", "valor": 4 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo atraiu três demônios até o sol com o cheiro do próprio sangue.", "chave": "isca-de-sangue" } }]
+          }
+        },
+        {
+          "texto": "Cobrir o cheiro com glicínia e sair da cidade",
+          "resultado": {
+            "texto": ["Um ramo de glicínia em cada bolso, um banho de incenso. O cheiro some, e os demônios ficam rondando a rua errada até o amanhecer."],
+            "efeitos": [{ "xp": 3 }, { "creditos": -1 }]
+          }
+        },
+        {
+          "texto": "Esperar os três num beco e cortar um por um",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Um, dois, três, cada um achando que era o primeiro a chegar. O beco amanhece cheio de cinza."], "efeitos": [{ "xp": 9 }, { "reputacao": { "faccao": "corpo", "valor": 6 } }] },
+          "falha": { "texto": ["Os três chegam juntos. O grupo dá conta, mas o sangue raro escorre no chão do beco, e a noite fica longa."], "efeitos": [{ "xp": 4 }, { "dano": 25 }] }
+        }
+      ]
+    },
+    {
+      "id": "ferreiro-furioso",
+      "titulo": "O ferreiro furioso",
+      "categoria": "encontro",
+      "lugar": "aldeia-dos-ferreiros",
+      "intervalo": 4,
+      "alvo": { "nome": "Hotaru Haganezuka", "obra": "Kimetsu no Yaiba/Demon Slayer" },
+      "texto": [
+        "Um homem de máscara de hiotoko, com sinos pendurados no chapéu, sai de uma forja segurando uma faca de cozinha em cada mão. É {alvo}, e ele soube que o grupo lascou uma lâmina Nichirin.",
+        "Ele não grita. Respira muito fundo, o que é pior."
+      ],
+      "escolhas": [
+        {
+          "texto": "Correr",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Três voltas na aldeia, duas pontes, uma fonte termal atravessada a nado. {alvo} cansa antes do grupo e senta na beira da estrada, ofegando, mas promete conversar amanhã."], "efeitos": [{ "xp": 3 }, { "afinidade": 3 }] },
+          "falha": { "texto": ["{alvo} é mais rápido do que um ferreiro devia ser. O grupo leva um sermão de duas horas sobre aço, alma e respeito, sentado no chão da forja."], "efeitos": [{ "xp": 2 }, { "dano": 5 }] }
+        },
+        {
+          "texto": "Ouvir o sermão inteiro, de cabeça baixa",
+          "resultado": {
+            "texto": ["Duas horas sobre aço, alma e respeito. No fim, {alvo} pega a lâmina lascada com um cuidado que contradiz tudo o que disse e promete uma nova em três dias, melhor que a primeira."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 15 }, { "tempo": 1 }, { "lembrar": { "tipo": "ajuda", "texto": "{alvo} forjou uma lâmina nova para o grupo, depois de um sermão inesquecível.", "pessoa": "alvo", "chave": "lamina-nova" } }]
+          }
+        },
+        {
+          "texto": "Oferecer bolinho de mitarashi como pedido de paz",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": { "texto": ["As facas baixam. {alvo} come os bolinhos por baixo da máscara, em silêncio, e depois pergunta, quase manso, como foi que a lâmina lascou."], "efeitos": [{ "xp": 4 }, { "afinidade": 20 }, { "creditos": -1 }] },
+          "falha": { "texto": ["{alvo} aceita os bolinhos e continua bravo. Mas come."], "efeitos": [{ "xp": 1 }, { "afinidade": 5 }, { "creditos": -1 }] }
+        },
+        {
+          "texto": "Ajudar na forja com o que a build entende de metal",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/aesthetic-talent"] },
+          "dica": "Engineering ou Aesthetic Talent: você sabe ver aço.",
+          "resultado": {
+            "texto": ["Uma noite inteira no fole e no martelo. {alvo} não diz nada sobre a ajuda, mas na manhã seguinte grava um sinal pequeno na espiga da lâmina nova: o nome do grupo."],
+            "efeitos": [{ "xp": 7 }, { "afinidade": 25 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "caminho-vendado",
+      "titulo": "O caminho vendado",
+      "categoria": "exploracao",
+      "lugar": "casa-das-glicinias",
+      "quando": { "lugarEscondido": true },
+      "intervalo": 3,
+      "texto": [
+        "Um kakushi de roupa preta e capuz espera no portão da casa da glicínia com uma venda na mão. Diz que a lâmina do grupo precisa ir à aldeia dos ferreiros, e que ninguém pode saber o caminho. Nem quem vai."
+      ],
+      "escolhas": [
+        {
+          "texto": "Pôr a venda e ir de costas em costas",
+          "resultado": { "texto": ["Um kakushi carrega até o próximo, que carrega até o próximo. Seis trocas, um dia inteiro, cheiro de enxofre no fim. Quando a venda sai, há vapor subindo entre casas com máscaras na porta."], "efeitos": [{ "xp": 4 }, { "tempo": 1 }, { "descobrir": "aldeia-dos-ferreiros" }] }
+        },
+        {
+          "texto": "Contar os passos e lembrar o caminho de olhos fechados",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Ladeira, ponte, rio à esquerda, cheiro de enxofre. A venda sai na aldeia dos ferreiros, e o grupo sabe voltar sozinho. O kakushi suspira: ninguém deveria."], "efeitos": [{ "xp": 6 }, { "descobrir": "aldeia-dos-ferreiros" }] },
+          "falha": { "texto": ["O grupo perde a conta na terceira troca, e o kakushi dá uma volta inteira de propósito. A aldeia fica para outro dia."], "efeitos": [{ "xp": 1 }, { "tempo": 1 }] }
+        },
+        { "texto": "Deixar a lâmina com o kakushi e esperar", "resultado": { "texto": ["Uma semana depois, a lâmina volta afiada, embrulhada em pano, com um bilhete mal-humorado do ferreiro."], "efeitos": [{ "curar": 10 }] } }
+      ]
+    },
+    {
+      "id": "boneco-de-seis-bracos",
+      "titulo": "O boneco de seis braços",
+      "categoria": "exploracao",
+      "raro": true,
+      "unica": true,
+      "lugar": "aldeia-dos-ferreiros",
+      "texto": [
+        "Num galpão de madeira atrás da fonte termal mais alta, coberto de poeira, um boneco de treino de seis braços, cada mão com uma lâmina, e um rosto pintado com marcas de chama na testa. Tem trezentos anos e ainda funciona. Os ferreiros dizem que foi feito para imitar o melhor espadachim que já existiu.",
+        "Uma chave de corda pende do pescoço dele."
+      ],
+      "escolhas": [
+        {
+          "texto": "Dar corda no boneco e treinar até ele parar",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Seis braços, seis lâminas, nenhuma pausa. Três dias depois, o grupo acerta o boneco pela primeira vez, e do rosto rachado cai uma lâmina antiga, escondida lá dentro há trezentos anos."], "efeitos": [{ "xp": 20 }, { "tempo": 2 }, { "creditos": "dr * 2" }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo venceu o boneco de seis braços da aldeia dos ferreiros e achou a lâmina escondida nele.", "chave": "boneco-vencido", "peso": 2, "eco": "Na {lugar}, os ferreiros mostram aos visitantes o boneco rachado e contam quem rachou." } }] },
+          "falha": { "texto": ["O boneco ganha todas. Mas cada derrota ensina um pouco, e o grupo sai do galpão mais rápido do que entrou."], "efeitos": [{ "xp": 10 }, { "tempo": 2 }, { "dano": 20 }] }
+        },
+        {
+          "texto": "Estudar o mecanismo sem ligá-lo",
+          "teste": { "tipo": "tecnico", "dificuldade": 5 },
+          "sucesso": { "texto": ["Engrenagens finas como relógio, molas de aço Nichirin. O grupo copia o desenho, e os ferreiros pedem uma cópia para consertar o boneco direito, pela primeira vez em um século."], "efeitos": [{ "xp": 8 }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo desenhou o mecanismo do boneco de seis braços.", "chave": "boneco-vencido", "eco": "Na {lugar}, o boneco de seis braços voltou a funcionar, consertado com o desenho do grupo." } }] },
+          "falha": { "texto": ["As engrenagens são complicadas demais. O grupo sai com a cabeça doendo e respeito novo por quem fez aquilo."], "efeitos": [{ "xp": 3 }] }
+        },
+        { "texto": "Deixar o boneco dormir", "resultado": { "texto": ["A poeira volta a assentar sobre os seis braços."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "doces-para-as-meninas",
+      "titulo": "Doces para as meninas",
+      "categoria": "conversa",
+      "lugar": "mansao-das-borboletas",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 6,
+      "alvo": { "nome": "Sumi Nakahara", "obra": "Kimetsu no Yaiba/Demon Slayer" },
+      "texto": [
+        "{alvo}, uma das meninas da Mansão, para o grupo no corredor com uma bandeja maior que ela. Ouviu dizer que o festival de lanternas de Asakusa tem bala de açúcar em forma de borboleta. Nenhuma das três nunca foi a Asakusa."
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer trazer balas de borboleta do festival",
+          "resultado": {
+            "texto": ["{alvo} quase derruba a bandeja de alegria e corre para contar às outras duas antes que o grupo mude de ideia."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 15 }, { "promessa": { "chave": "balas-de-borboleta", "texto": "Trazer balas de borboleta do festival de Asakusa para as meninas da Mansão", "prazo": 30, "pessoa": "alvo" } }]
+          }
+        },
+        {
+          "texto": "Contar como é Asakusa à noite, com as luzes elétricas",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": { "texto": ["Bondes, teatro, lâmpada que acende sem fogo. {alvo} escuta de olho arregalado, e as outras duas aparecem na porta para ouvir também."], "efeitos": [{ "xp": 2 }, { "afinidade": 10 }, { "curar": 10 }] },
+          "falha": { "texto": ["A história embola e {alvo} se perde. Mas ri do mesmo jeito."], "efeitos": [{ "xp": 1 }, { "afinidade": 3 }] }
+        },
+        { "texto": "Dizer que o grupo não vai a festival", "resultado": { "texto": ["{alvo} acena, educada, e volta para a cozinha com a bandeja."], "efeitos": [{ "afinidade": -3 }] } }
+      ]
+    },
+    {
+      "id": "noite-de-lanternas",
+      "titulo": "Noite de lanternas",
+      "categoria": "evento",
+      "lugar": "asakusa",
+      "periodo": "noite",
+      "quando": { "evento": "matsuri-de-asakusa" },
+      "intervalo": 10,
+      "texto": [
+        "Asakusa acende mil lanternas de papel. Barracas de bala de açúcar, máscaras de raposa, peixinho dourado, um teatro de bonecos na esquina. Pela primeira vez em semanas, ninguém do grupo olha por cima do ombro.",
+        { "quando": { "promessa": "balas-de-borboleta" }, "texto": "Numa barraca, um velho de bigode puxa açúcar quente com uma pinça e faz, na frente de todos, uma borboleta de asas transparentes." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Comprar balas de borboleta para as meninas da Mansão",
+          "quando": { "promessa": "balas-de-borboleta" },
+          "dica": "Promessa: as balas das meninas da Mansão.",
+          "resultado": {
+            "texto": ["Três borboletas de açúcar, embrulhadas em papel de seda, viajam na mochila com mais cuidado que a lâmina. Na Mansão, as três meninas choram de alegria e não comem por dois dias, para não estragar."],
+            "efeitos": [{ "xp": 4 }, { "creditos": -1 }, { "cumprirPromessa": "balas-de-borboleta" }, { "afinidade": { "valor": 20, "nome": "Sumi Nakahara", "obra": "Kimetsu no Yaiba/Demon Slayer" } }, { "reputacao": { "faccao": "corpo", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Vigiar a multidão, porque festival também atrai demônio",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["Um homem de quimono escuro que não pisca, perto demais de uma criança. O grupo se põe no caminho, e ele some no beco antes de qualquer coisa. A criança nunca sabe."], "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "povo", "valor": 5 } }] },
+          "falha": { "texto": ["Nada além de gente feliz. O grupo passa o festival inteiro tenso por nada, o que também é um jeito de passar festival."], "efeitos": [{ "xp": 1 }] }
+        },
+        { "texto": "Aproveitar as lanternas", "resultado": { "texto": ["Um peixinho dourado num saquinho, um espeto de lula, fogos sobre o rio Sumida."], "efeitos": [{ "curar": 25 }] } }
+      ]
+    },
+    {
+      "id": "hashira-de-passagem",
+      "titulo": "Um Hashira de passagem",
+      "categoria": "faccao",
+      "lugar": ["casa-das-glicinias", "asakusa"],
+      "periodo": ["manha", "tarde"],
+      "intervalo": 5,
+      "alvo": { "banco": { "grupo": "hashira" } },
+      "texto": [
+        "{alvo}, um dos Hashira do Corpo, para no mesmo lugar que o grupo para um chá ou uma refeição. Olha o grupo de cima a baixo, como quem confere uma espada antes de comprar.",
+        { "quando": { "lembra": "irma-libertada" }, "texto": "{alvo} ouviu falar do Natagumo e da aranha que o grupo deixou ir. Quer saber se é verdade." },
+        { "quando": { "lembra": "teia-queimada" }, "texto": "{alvo} ouviu falar do fogo no Natagumo. Diz que foi limpo, e que gosta de limpo." },
+        { "quando": { "reputacao": { "faccao": "corpo", "min": 20 } }, "texto": "O nome do grupo já corre entre os Hashira, e {alvo} veio conferir em pessoa." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pedir a {alvo} uma lição de lâmina",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Meia hora no pátio, e {alvo} acerta o grupo só três vezes. Diz que é pouco, o que, vindo de um Hashira, é quase um elogio."], "efeitos": [{ "xp": 9 }, { "afinidade": 15 }, { "reputacao": { "faccao": "corpo", "valor": 6 } }] },
+          "falha": { "texto": ["{alvo} acerta o grupo trinta vezes em meia hora. Depois explica cada uma, com paciência inesperada."], "efeitos": [{ "xp": 6 }, { "dano": 10 }, { "afinidade": 8 }] }
+        },
+        {
+          "texto": "Defender diante de {alvo} o jeito do grupo de lidar com demônios",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": { "texto": ["{alvo} não concorda. Mas escuta até o fim, e isso já é muito. Ao sair, deixa pago o chá do grupo."], "efeitos": [{ "xp": 5 }, { "afinidade": 12 }, { "reputacao": { "faccao": "corpo", "valor": 4 } }] },
+          "falha": { "texto": ["{alvo} interrompe na segunda frase e vai embora. O chá fica frio."], "efeitos": [{ "xp": 1 }, { "afinidade": -5 }, { "reputacao": { "faccao": "corpo", "valor": -2 } }] }
+        },
+        { "texto": "Comer em silêncio e deixar {alvo} em paz", "resultado": { "texto": ["{alvo} termina a refeição, acena com a cabeça e some na estrada."], "efeitos": [{ "curar": 10 }] } }
+      ]
+    },
+    {
+      "id": "beco-das-lampadas",
+      "titulo": "O beco das lâmpadas",
+      "categoria": "conflito",
+      "lugar": "asakusa",
+      "periodo": "noite",
+      "intervalo": 4,
+      "texto": [
+        "Num beco atrás do teatro, a lâmpada elétrica pisca e apaga. Um bêbado ri, um gato foge, e um demônio recém-transformado, ainda de roupa de operário, se levanta de cima de alguém que não se mexe mais. Ele olha para o grupo com fome e medo ao mesmo tempo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Cortar o demônio antes que ele fuja",
+          "resultado": {
+            "texto": ["O demônio pula para a parede, rápido como só os novos são."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "demonio-menor", "quantidade": 1 }, { "inimigo": "fera", "quantidade": "0-1" }],
+                  "vitoria": { "texto": ["Cinza no chão do beco, e a lâmpada volta a acender sozinha. O homem caído está vivo, por pouco."], "efeitos": [{ "xp": 7 }, { "reputacao": { "faccao": "povo", "valor": 4 } }, { "reputacao": { "faccao": "corpo", "valor": 3 } }] },
+                  "derrota": { "texto": ["O demônio foge pelos telhados de Asakusa. O grupo leva o homem caído até o hospital e passa a noite procurando de rua em rua."] },
+                  "fuga": { "texto": ["O grupo recua com o homem caído nas costas. O demônio fica no beco, comendo o escuro."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Tirar o homem caído do beco primeiro",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Um puxão, uma corrida, e o homem está na rua iluminada, onde o demônio não ousa seguir. Ele foge para os telhados, mas foge com fome."], "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "povo", "valor": 6 } }] },
+          "falha": { "texto": ["O demônio morde o braço de quem carrega o homem. Os dois saem do beco sangrando, mas saem."], "efeitos": [{ "xp": 2 }, { "dano": 20 }, { "reputacao": { "faccao": "povo", "valor": 3 } }] }
+        },
+        {
+          "texto": "Falar com o demônio enquanto ele ainda lembra que era gente",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["Ele lembra do nome, da fábrica, da mãe. Chora. Pede que o grupo termine antes que esqueça de novo, e o grupo termina, com cuidado."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "povo", "valor": 3 } }] },
+          "falha": { "texto": ["A fome fala mais alto. O demônio ataca no meio da frase, e foge ferido pelos telhados."], "efeitos": [{ "xp": 2 }, { "dano": 15 }] }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.1.0
+
+## Resumo
+Contractor: Rei
+Mundo inicial: Danganronpa [Fall of Hope's Peak]
+DR: 3
+Intensity: 3
+Budget inicial: 50
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 50
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 50
+Subtotal: 0
+
+## Talents
+- Communication Talent | custo 10 | saldo 40
+- Algorithm Talent | custo 20 | saldo 20
+Subtotal: 30
+
+## Companions
+- Sonia Nevermind | obra Danganronpa | tier 2 | entrada compra | papel companion | estado no séquito | custo 2 | saldo 18
+- Mioda Ibuki | obra Danganronpa | tier 2 | entrada compra | papel companion | estado no séquito | custo 2 | saldo 16
+- Owari Akane | obra Danganronpa | tier 4 | entrada compra | papel companion | estado no séquito | custo 10 | saldo 6
+Subtotal: 14
+
+## Conferência
+Budget inicial: 50
+Empréstimo: 0
+Ganhos: 0
+Gastos: 44
+Saldo final: 6
+Dívida: não
+
+## Avisos
+- nenhum

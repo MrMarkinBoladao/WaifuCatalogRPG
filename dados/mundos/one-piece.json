@@ -1,0 +1,204 @@
+{
+  "_sobre": "One Piece, condição Four Seas: o East Blue no começo do cânone, quando o chapéu de palha ainda está juntando a tripulação e as ilhas do mar mais calmo vivem entre a Marinha e piratas pequenos que se acham grandes. A campanha segue os arcos do East Blue em ordem (Shells Town, Syrup, Baratie, Arlong Park, Loguetown; Orange Town e Buggy ficam nas situações soltas), com o grupo como gente de fora navegando pelas mesmas ilhas. As outras condições (Grand Line - Paradise e New World) usam o mapa genérico.",
+  "id": "one-piece",
+  "obra": "One Piece",
+  "condicao": "Four Seas",
+  "moeda": { "formato": "{v} berries", "porDolar": 150 },
+  "tema": { "destaque": "#e8b04a", "segunda": "#2f6fa8", "clima": "Mar azul, sal no vento e cartazes de procurado em cada porto." },
+  "lugares": [
+    {
+      "id": "shells-town",
+      "nome": "Shells Town",
+      "descricao": "Uma cidade portuária encolhida à sombra da base da 153ª Divisão da Marinha, onde ninguém fala alto perto do quartel.",
+      "tags": ["cidade", "lei", "mercado", "agua"],
+      "inicio": true,
+      "calmo": "Shells Town segue {periodo} como sempre: marinheiros na praça, gente baixando a cabeça quando eles passam."
+    },
+    {
+      "id": "orange-town",
+      "nome": "Orange Town",
+      "descricao": "Um porto pequeno de ruas largas e casas fechadas. Metade da população foi para o mato quando a bandeira de um palhaço subiu no bar.",
+      "tags": ["povoado", "ruinas", "agua"],
+      "calmo": "As ruas de Orange Town estão vazias {periodo}. Um cachorro guarda uma loja de ração como se o dono fosse voltar a qualquer momento."
+    },
+    {
+      "id": "vila-syrup",
+      "nome": "Vila Syrup",
+      "descricao": "Uma vila tranquila de ladeiras e cercas brancas, com uma mansão no alto do morro e um garoto que grita que os piratas estão chegando.",
+      "tags": ["povoado", "seguro", "agua"],
+      "calmo": "Syrup está tranquila {periodo}. Ninguém mais acredita quando alguém grita que vêm piratas, e por enquanto ninguém precisa."
+    },
+    {
+      "id": "baratie",
+      "nome": "Baratie",
+      "descricao": "Um restaurante flutuante em forma de peixe, no meio do mar, onde os cozinheiros brigam tão bem quanto cozinham.",
+      "tags": ["taverna", "agua", "mercado"],
+      "calmo": "O Baratie serve {periodo} sem pressa. Da cozinha vem cheiro de peixe na brasa e alguém xingando o garçom."
+    },
+    {
+      "id": "cocoyasi",
+      "nome": "Cocoyasi e Arlong Park",
+      "descricao": "Uma vila de laranjais miúdos (são tangerinas) no Arquipélago Conomi, e logo adiante a fortaleza dos homens-peixe que cobra o direito de viver ali.",
+      "tags": ["povoado", "agua"],
+      "calmo": "Cocoyasi passa {periodo} em silêncio. Do outro lado da baía, a bandeira de Arlong Park balança sem pressa."
+    },
+    {
+      "id": "loguetown",
+      "nome": "Loguetown",
+      "descricao": "A cidade do começo e do fim: onde o Rei dos Piratas nasceu e foi executado, e a última parada antes da Grand Line.",
+      "tags": ["cidade", "mercado", "taverna", "lei", "agua"],
+      "calmo": "Loguetown fervilha {periodo}: vendedores, piratas disfarçados e a fumaça de um capitão da Marinha que não dorme."
+    },
+    {
+      "id": "mar-aberto",
+      "nome": "Mar aberto do East Blue",
+      "descricao": "Água até onde a vista alcança, ilhotas sem nome e, de vez em quando, a cabeça de um Rei dos Mares saindo das ondas.",
+      "tags": ["agua", "ceu-aberto", "ermo", "estrada"],
+      "calmo": "Nada no horizonte {periodo}, só gaivota e marola. No East Blue, isso conta como sorte."
+    },
+    {
+      "id": "ilha-dos-bichos-raros",
+      "nome": "Ilha dos bichos raros",
+      "descricao": "Uma ilhota que não está em mapa nenhum, de bichos esquisitos e um baú no alto de um penhasco que alguém vigia há vinte anos.",
+      "tags": ["floresta", "ermo", "agua"],
+      "escondido": true,
+      "calmo": "Na ilha, só os bichos esquisitos se mexem {periodo}, curiosos com quem desembarcou."
+    }
+  ],
+  "personagens": {
+    "elencoDaEpoca": [
+      {
+        "condicao": "Four Seas",
+        "nomes": [
+          "Monkey D. Luffy", "Roronoa Zoro", "Nami", "Usopp", "Sanji",
+          "Coby", "Lieutenant Fullbody", "Smoker", "Tashigi",
+          "Alvida", "Buggy the Clown", "Cabaji", "Mohji & Richie",
+          "Kuro", "Jango", "Kaya",
+          "Don Krieg", "\"Man-Demon\" Gin", "Johnny & Yosaku",
+          "Arlong", "Hatchan", "Kuroobi", "Chew", "Nojiko",
+          "Red-Leg Zeff"
+        ]
+      }
+    ],
+    "foraDosEncontros": ["Dracule Mihawk", "Bellemere", "Gol D. Roger", "Portgas D. Rouge", "Shimotsuki Kuina", "Makino"],
+    "grupos": {
+      "chapeus-de-palha": ["Monkey D. Luffy", "Roronoa Zoro", "Nami", "Usopp", "Sanji"],
+      "marinha": ["Coby", "Lieutenant Fullbody", "Smoker", "Tashigi"],
+      "piratas": ["Alvida", "Buggy the Clown", "Cabaji", "Mohji & Richie", "Kuro", "Jango", "Don Krieg", "\"Man-Demon\" Gin", "Arlong", "Hatchan", "Kuroobi", "Chew"],
+      "gente-do-mar": ["Kaya", "Nojiko", "Red-Leg Zeff", "Johnny & Yosaku", "Usopp", "Nami", "Sanji"],
+      "cacadores-de-recompensa": ["Johnny & Yosaku", "Roronoa Zoro"]
+    },
+    "rotinas": {
+      "Kaya": { "manha": "vila-syrup", "tarde": "vila-syrup", "noite": "vila-syrup" },
+      "Usopp": { "manha": "vila-syrup", "tarde": "vila-syrup" },
+      "Red-Leg Zeff": { "manha": "baratie", "tarde": "baratie", "noite": "baratie" },
+      "Sanji": { "manha": "baratie", "tarde": "baratie", "noite": "baratie" },
+      "Nojiko": { "manha": "cocoyasi", "tarde": "cocoyasi", "noite": "cocoyasi" },
+      "Arlong": { "manha": "cocoyasi", "tarde": "cocoyasi", "noite": "cocoyasi" },
+      "Buggy the Clown": { "tarde": "orange-town", "noite": "orange-town" },
+      "Smoker": { "manha": "loguetown", "tarde": "loguetown", "noite": "loguetown" },
+      "Tashigi": { "manha": "loguetown", "tarde": "loguetown" },
+      "Coby": { "manha": "shells-town", "tarde": "shells-town" }
+    }
+  },
+  "inimigos": {
+    "bandido": { "nome": "Pirata de quinta" },
+    "capanga": { "nome": "Pirata da tripulação" },
+    "veterano": { "nome": "Imediato pirata" },
+    "soldado": { "nome": "Marinheiro" },
+    "guarda": { "nome": "Marinheiro de patrulha" },
+    "assassino": { "nome": "Caçador de recompensas" },
+    "mestre-de-dojo": { "nome": "Espadachim de dojo" },
+    "fera": { "nome": "Bicho da ilha", "figurante": false },
+    "fera-grande": { "nome": "Rei dos Mares jovem", "figurante": false },
+    "monstro": { "nome": "Rei dos Mares", "figurante": false },
+    "gigante": { "nome": "Homem-peixe brutamontes" }
+  },
+  "faccoes": {
+    "marinha": { "nome": "Marinha do East Blue", "grupo": "marinha", "rivais": ["piratas"] },
+    "piratas": { "nome": "Piratas do East Blue", "grupo": "piratas", "rivais": ["marinha", "vilas"] },
+    "vilas": { "nome": "Gente das ilhas", "grupo": "gente-do-mar", "rivais": ["piratas"] }
+  },
+  "eventos": [
+    {
+      "id": "feira-de-loguetown",
+      "nome": "Feira do porto de Loguetown",
+      "descricao": "No fim de semana, o porto de Loguetown vira feira: armas, mapas, roupas e muito pirata fingindo que é comerciante.",
+      "dias": { "semana": 6 },
+      "lugar": "loguetown"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "east-blue",
+      "titulo": "Ventos do East Blue",
+      "capitulos": [
+        {
+          "titulo": "A base de Shells Town",
+          "objetivo": "O grupo desembarcou em Shells Town, e a cidade tem medo da própria Marinha. Descubra por quê.",
+          "lugar": "shells-town",
+          "situacoes": ["obras/one-piece/base-de-shells-town"],
+          "concluido": { "flag": { "nome": "east-blue", "min": 1 } }
+        },
+        {
+          "titulo": "O mordomo de Syrup",
+          "objetivo": "Na Vila Syrup, uma herdeira doente vive numa mansão no morro, e o mordomo dela tem um passado. Vá até Syrup.",
+          "lugar": "vila-syrup",
+          "situacoes": ["obras/one-piece/mordomo-de-syrup"],
+          "concluido": { "flag": { "nome": "east-blue", "min": 2 } }
+        },
+        {
+          "titulo": "O restaurante no mar",
+          "objetivo": "Um galeão destroçado foi visto rumo ao Baratie, com uma frota inteira faminta. Vá ao restaurante.",
+          "lugar": "baratie",
+          "situacoes": ["obras/one-piece/restaurante-no-mar"],
+          "concluido": { "flag": { "nome": "east-blue", "min": 3 } }
+        },
+        {
+          "titulo": "Arlong Park",
+          "objetivo": "Uma vila do Arquipélago Conomi paga tributo a homens-peixe há anos. Vá a Cocoyasi e ajude quem mora lá.",
+          "lugar": "cocoyasi",
+          "quando": { "flag": { "nome": "bandeira", "min": 1 } },
+          "situacoes": ["obras/one-piece/arlong-park"],
+          "concluido": { "flag": { "nome": "east-blue", "min": 4 } }
+        },
+        {
+          "titulo": "A recompensa de Arlong",
+          "objetivo": "A Marinha paga bem pela cabeça de Arlong, e a base local finge que não vê. Vá a Cocoyasi cobrar a recompensa.",
+          "lugar": "cocoyasi",
+          "quando": { "flag": { "nome": "bandeira", "max": 0 } },
+          "situacoes": ["obras/one-piece/recompensa-de-arlong"],
+          "concluido": { "flag": { "nome": "east-blue", "min": 4 } }
+        },
+        {
+          "titulo": "Loguetown",
+          "objetivo": "A última cidade antes da Grand Line, onde o Rei dos Piratas morreu. Vá a Loguetown, e saia de lá inteiro.",
+          "lugar": "loguetown",
+          "situacoes": ["obras/one-piece/cidade-do-fim"],
+          "concluido": { "flag": { "nome": "east-blue", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "bandeira-propria",
+          "titulo": "Bandeira própria",
+          "quando": { "todas": [{ "flag": { "nome": "bandeira", "min": 3 } }, { "reputacao": { "faccao": "vilas", "min": 15 } }] },
+          "texto": "O grupo de {contractor} atravessa a Reverse Mountain com um cartaz de procurado novo pregado no mastro e o East Blue inteiro torcendo. Em Cocoyasi, em Syrup e em Orange Town, ninguém lembra o nome do navio, mas todo mundo lembra quem apareceu quando ninguém mais apareceu."
+        },
+        {
+          "id": "aliado-da-marinha",
+          "titulo": "Ordem no mar",
+          "quando": { "todas": [{ "flag": { "nome": "bandeira", "max": -1 } }, { "reputacao": { "faccao": "marinha", "min": 15 } }] },
+          "texto": "Smoker não sorri, mas assina a carta. O grupo de {contractor} deixa Loguetown com salvo-conduto da Marinha e uma lista de nomes para caçar na Grand Line. As vilas do East Blue dormem mais tranquilas, e um pouco menos livres."
+        },
+        {
+          "id": "lenda-de-bar",
+          "titulo": "Lenda de bar",
+          "quando": { "reputacao": { "faccao": "vilas", "min": 20 } },
+          "texto": "Nas tavernas do East Blue, a história de {contractor} cresce a cada caneca: um bando de forasteiros que não era nem Marinha nem pirata e que, de algum jeito, estava sempre do lado certo da briga."
+        }
+      ],
+      "fim": "O farol de Loguetown fica para trás. Na frente, a Reverse Mountain e o mar que engole os fracos. {contractor} atravessou o East Blue inteiro, e o mar mais calmo do mundo não vai esquecer tão cedo."
+    }
+  ]
+}

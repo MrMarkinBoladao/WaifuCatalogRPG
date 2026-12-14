@@ -1,0 +1,11 @@
+{
+  "pessoas": [
+    { "nome": "Nanami Chiaki", "obra": "Danganronpa", "tracos": ["gentil", "timida"], "interesses": ["tecnologia", "descanso"] },
+    { "nome": "Kirigiri Kyouko", "obra": "Danganronpa", "tracos": ["seria", "calculista"], "interesses": ["leitura"] },
+    { "nome": "Sonia Nevermind", "obra": "Danganronpa", "tracos": ["gentil", "alegre"], "interesses": ["leitura", "natureza"] },
+    { "nome": "Mioda Ibuki", "obra": "Danganronpa", "tracos": ["alegre"], "interesses": ["musica", "festa"] },
+    { "nome": "Celestia Ludenberg", "obra": "Danganronpa", "tracos": ["calculista", "orgulhosa"], "interesses": ["festa", "descanso"] },
+    { "nome": "Asahina Aoi", "obra": "Danganronpa", "tracos": ["alegre", "competitiva"], "interesses": ["treino", "comida"] },
+    { "nome": "Yukizome Chisa", "obra": "Danganronpa", "tracos": ["alegre", "leal"], "interesses": ["comida"] }
+  ]
+}

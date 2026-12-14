@@ -1,0 +1,12 @@
+{
+  "pessoas": [
+    { "nome": "Caitlyn", "obra": "League of Legends", "tracos": ["seria", "calculista"], "interesses": ["leitura", "treino"] },
+    { "nome": "Vi", "obra": "League of Legends", "tracos": ["leal", "competitiva"], "interesses": ["treino", "comida"] },
+    { "nome": "Jinx", "obra": "League of Legends", "tracos": ["alegre", "competitiva"], "interesses": ["tecnologia", "festa"] },
+    { "nome": "Ekko", "obra": "League of Legends", "tracos": ["leal", "calculista"], "interesses": ["tecnologia", "natureza"] },
+    { "nome": "Heimerdinger", "obra": "League of Legends", "tracos": ["gentil", "seria"], "interesses": ["tecnologia", "leitura"] },
+    { "nome": "Seraphine", "obra": "League of Legends", "tracos": ["alegre", "gentil"], "interesses": ["musica", "festa"] },
+    { "nome": "Zeri", "obra": "League of Legends", "tracos": ["alegre", "competitiva"], "interesses": ["treino", "tecnologia"] },
+    { "nome": "Camille Ferros", "obra": "League of Legends", "tracos": ["calculista", "orgulhosa"], "interesses": ["tecnologia", "treino"] }
+  ]
+}

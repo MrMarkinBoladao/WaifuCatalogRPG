@@ -1,0 +1,227 @@
+{
+  "_sobre": "Pokémon, condições de história canônica (Anime e Games, 'canon storyline'): Kanto no começo da jornada, de Pallet a Cerulean, com a Equipe Rocket agindo nas sombras. O elenco muda com a condição: no anime, quem a série mostra nessa região (Misty, Brock, James, Delia); nos jogos, Red, Blue e os executivos da Rocket. As outras condições (Legends Arceus, o mangá, os 'not following canon' e o Pokédex-Accurate) são outra época, outra escala ou outra regra, e usam o mapa genérico. Batalha aqui é batalha: as lutas com treinadores são amistosas ou não letais, e o grupo, sem Pokébola, luta com o que a Company deu.",
+  "id": "pokemon",
+  "obra": "Pokémon",
+  "condicao": "canon storyline",
+  "moeda": { "formato": "₽{v}", "porDolar": 110 },
+  "tema": { "destaque": "#ffcb05", "segunda": "#3b5ba7", "clima": "Grama alta, insígnias de ginásio e uma Pokébola sempre no cinto de alguém." },
+  "lugares": [
+    {
+      "id": "pallet",
+      "nome": "Vila de Pallet",
+      "descricao": "Uma vila pequena de casas brancas e cercas baixas, com o laboratório do professor Oak no alto da colina.",
+      "tags": ["povoado", "seguro", "tecnologia"],
+      "inicio": true,
+      "calmo": "Pallet {periodo} cheira a grama cortada. No quintal do laboratório, uns Pokémon de treinador cochilam ao sol."
+    },
+    {
+      "id": "floresta-de-viridian",
+      "nome": "Floresta de Viridian",
+      "descricao": "Um labirinto de árvores e trilhas estreitas entre Viridian e Pewter, cheio de Pokémon inseto e de treinadores perdidos.",
+      "tags": ["floresta", "ermo"],
+      "calmo": "A floresta zumbe {periodo}. Um Pokémon pequeno espia o grupo de cima de um galho e some."
+    },
+    {
+      "id": "viridian",
+      "nome": "Cidade de Viridian",
+      "descricao": "Uma cidade verde e tranquila, com Centro Pokémon, loja, uma delegacia sempre atenta e um ginásio que nunca está aberto.",
+      "tags": ["cidade", "lei", "mercado"],
+      "calmo": "Viridian {periodo} está calma demais. A porta do ginásio continua trancada."
+    },
+    {
+      "id": "pewter",
+      "nome": "Cidade de Pewter",
+      "descricao": "Uma cidade cinzenta ao pé das montanhas, com um museu de fósseis e o ginásio de pedra de Brock.",
+      "tags": ["cidade", "mercado", "montanha"],
+      "calmo": "Pewter {periodo}: turistas na porta do museu e o som de pedra sendo empilhada no ginásio."
+    },
+    {
+      "id": "monte-lua",
+      "nome": "Monte Lua",
+      "descricao": "Uma montanha cheia de galerias, onde caíram pedras do céu e onde os Pokémon da lua dançam em noite de lua cheia.",
+      "tags": ["montanha", "subterraneo", "ermo", "sobrenatural"],
+      "calmo": "Nas galerias do Monte Lua, {periodo}, só o eco dos passos e um brilho fraco nas paredes."
+    },
+    {
+      "id": "cerulean",
+      "nome": "Cidade de Cerulean",
+      "descricao": "Uma cidade azul cortada por canais, famosa pelo ginásio-piscina e pelas irmãs que dão show nele.",
+      "tags": ["cidade", "agua", "mercado", "taverna"],
+      "calmo": "Os canais de Cerulean {periodo} refletem as luzes do ginásio. Alguém pesca na ponte da praça."
+    },
+    {
+      "id": "ponte-pepita",
+      "nome": "Ponte Pepita e Rota 25",
+      "descricao": "Uma ponte longa ao norte de Cerulean, cheia de treinadores em fila, e depois dela a trilha da costa até a casa de Bill.",
+      "tags": ["estrada", "agua", "ceu-aberto"],
+      "calmo": "Na Ponte Pepita, {periodo}, os treinadores de sempre esperam o próximo desafiante."
+    },
+    {
+      "id": "gruta-celeste",
+      "nome": "Gruta Celeste",
+      "descricao": "Uma caverna alagada ao norte de Cerulean, fechada pela Liga, onde mora alguma coisa que ninguém conseguiu descrever.",
+      "tags": ["subterraneo", "agua", "sobrenatural", "ermo"],
+      "escondido": true,
+      "calmo": "A água da Gruta Celeste {periodo} não faz barulho. O ar pesa como antes de uma tempestade."
+    }
+  ],
+  "personagens": {
+    "criaturas": [
+      "Rattata", "Raticate", "Sandshrew", "Sandslash", "Nidoran♀", "Nidoran", "Vulpix", "Ninetales", "Diglett", "Dugtrio",
+      "Meowth", "Persian", "Growlithe", "Arcanine", "Victreebel", "Geodude", "Graveler", "Golem", "Ponyta", "Rapidash",
+      "Slowpoke", "Slowbro", "Farfetch'd", "Grimer", "Muk", "Voltorb", "Electrode", "Exeggutor", "Marowak", "Weezing",
+      "Mr. Mime", "Tauros", "Raichu", "Articuno", "Zapdos", "Moltres", "Typhlosion", "Lilligant", "Zorua", "Zoroark",
+      "Sneasel", "Wooper", "Slowking", "Corsola", "Qwilfish", "Wormadam", "Linoone", "Zigzagoon", "Braviary", "Braviary Hisuian",
+      "Hatterene", "Decidueye", "Lycanroc", "Virizion", "Goodra", "Urshifu Rapid Strike Style", "Samurott", "Ditto (Pokopia)"
+    ],
+    "padroesDeCriaturas": ["Alolan ", "Galarian ", "Hisuian ", "Paldean "],
+    "foraDosEncontros": ["Giovanni", "Articuno", "Zapdos", "Moltres"],
+    "elencoDaEpoca": [
+      {
+        "condicao": "Anime",
+        "nomes": [
+          "Ash Ketchum", "Leader Misty/Kasumi", "Rocko/Brock", "James", "Delia Ketchum", "Officer Jenny", "Nurse Joy (Any)",
+          "Professor Samuel Oak", "Team Rocket Grunt", "Domino", "Sensational Sisters (Daisy, Violet & Lily)", "Melanie", "Suzie",
+          "Giselle", "Duplica", "Major Bob/Lt. Surge", "Koga", "Pyro/Blaine", "Bill", "Swimmer (Any)", "Lass (Any)", "Breeder (Any)",
+          "Rattata", "Raticate", "Sandshrew", "Sandslash", "Nidoran♀", "Nidoran", "Vulpix", "Ninetales", "Diglett", "Dugtrio",
+          "Meowth", "Persian", "Growlithe", "Arcanine", "Victreebel", "Geodude", "Graveler", "Golem", "Ponyta", "Rapidash",
+          "Slowpoke", "Slowbro", "Farfetch'd", "Grimer", "Muk", "Voltorb", "Electrode", "Exeggutor", "Marowak", "Weezing",
+          "Mr. Mime", "Tauros", "Raichu"
+        ]
+      },
+      {
+        "condicao": "Games",
+        "nomes": [
+          "Red", "Blue", "Leader Misty/Kasumi", "Rocko/Brock", "Officer Jenny", "Nurse Joy (Any)", "Professor Samuel Oak",
+          "Team Rocket Grunt", "Archer", "Petrel", "Proton", "Major Bob/Lt. Surge", "Koga", "Pyro/Blaine", "Bill",
+          "Swimmer (Any)", "Lass (Any)", "Breeder (Any)", "Hex Maniac",
+          "Rattata", "Raticate", "Sandshrew", "Sandslash", "Nidoran♀", "Nidoran", "Vulpix", "Ninetales", "Diglett", "Dugtrio",
+          "Meowth", "Persian", "Growlithe", "Arcanine", "Victreebel", "Geodude", "Graveler", "Golem", "Ponyta", "Rapidash",
+          "Slowpoke", "Slowbro", "Farfetch'd", "Grimer", "Muk", "Voltorb", "Electrode", "Exeggutor", "Marowak", "Weezing",
+          "Mr. Mime", "Tauros", "Raichu"
+        ]
+      }
+    ],
+    "grupos": {
+      "treinadores": [
+        "Ash Ketchum", "Red", "Blue", "Leader Misty/Kasumi", "Rocko/Brock", "Suzie", "Melanie", "Giselle", "Duplica",
+        "Swimmer (Any)", "Lass (Any)", "Breeder (Any)", "Hex Maniac", "Major Bob/Lt. Surge", "Koga", "Pyro/Blaine"
+      ],
+      "lideres-de-ginasio": ["Leader Misty/Kasumi", "Rocko/Brock", "Major Bob/Lt. Surge", "Koga", "Pyro/Blaine"],
+      "rocket": ["Giovanni", "James", "Team Rocket Grunt", "Domino", "Archer", "Petrel", "Proton"]
+    },
+    "rotinas": {
+      "Professor Samuel Oak": { "manha": "pallet", "tarde": "pallet" },
+      "Delia Ketchum": { "manha": "pallet", "tarde": "pallet", "noite": "pallet" },
+      "Leader Misty/Kasumi": { "manha": "cerulean", "tarde": "cerulean" },
+      "Rocko/Brock": { "manha": "pewter", "tarde": "pewter" },
+      "Bill": { "manha": "ponte-pepita", "tarde": "ponte-pepita", "noite": "ponte-pepita" },
+      "Sensational Sisters (Daisy, Violet & Lily)": { "tarde": "cerulean", "noite": "cerulean" }
+    }
+  },
+  "inimigos": {
+    "fera": { "nome": "Pokémon selvagem assustado", "figurante": false },
+    "fera-grande": { "nome": "Onix selvagem", "figurante": false },
+    "monstro": { "nome": "Pokémon selvagem furioso", "figurante": false },
+    "monstro-venenoso": { "nome": "Bando de Beedrill", "figurante": false },
+    "elemental": { "nome": "Pokémon elétrico descontrolado", "figurante": false },
+    "bandido": { "nome": "Ladrão de Pokémon" },
+    "capanga": { "nome": "Recruta da Equipe Rocket" },
+    "veterano": { "nome": "Treinador veterano da Equipe Rocket" },
+    "guarda": { "nome": "Policial de Kanto" },
+    "soldado": { "nome": "Recruta da Equipe Rocket" }
+  },
+  "faccoes": {
+    "liga": { "nome": "Liga Pokémon e os ginásios", "grupo": "lideres-de-ginasio", "rivais": ["rocket"] },
+    "rocket": { "nome": "Equipe Rocket", "grupo": "rocket", "rivais": ["liga"] },
+    "pesquisadores": { "nome": "Pesquisadores de Kanto", "nomes": ["Professor Samuel Oak", "Bill"] }
+  },
+  "eventos": [
+    {
+      "id": "lua-cheia",
+      "nome": "Lua cheia no Monte Lua",
+      "descricao": "Em noite de lua cheia, os Pokémon da montanha saem das galerias e dançam em volta da grande pedra lunar.",
+      "dias": { "cada": 28, "deslocamento": 12, "duracao": 1 },
+      "lugar": "monte-lua"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "sombra-da-rocket",
+      "titulo": "A sombra da Equipe Rocket",
+      "capitulos": [
+        {
+          "titulo": "O laboratório",
+          "objetivo": "O professor Oak quer falar com o grupo no laboratório da colina, em Pallet.",
+          "lugar": "pallet",
+          "situacoes": ["obras/pokemon/laboratorio"],
+          "concluido": { "flag": { "nome": "kanto", "min": 1 } }
+        },
+        {
+          "titulo": "Redes na floresta",
+          "objetivo": "Pokémon estão sumindo na Floresta de Viridian. Vá até lá e descubra quem está levando.",
+          "lugar": "floresta-de-viridian",
+          "situacoes": ["obras/pokemon/redes-na-floresta"],
+          "concluido": { "flag": { "nome": "kanto", "min": 2 } }
+        },
+        {
+          "titulo": "Monte Lua",
+          "objetivo": "As caixas da Equipe Rocket iam para o Monte Lua. Entre nas galerias.",
+          "lugar": "monte-lua",
+          "situacoes": ["obras/pokemon/fosseis-do-monte-lua"],
+          "concluido": { "flag": { "nome": "kanto", "min": 3 } }
+        },
+        {
+          "titulo": "O ginásio de Cerulean",
+          "objetivo": "A líder do ginásio de Cerulean sabe de um arrombamento da Equipe Rocket na cidade. Vá até o ginásio.",
+          "lugar": "cerulean",
+          "quando": { "flag": { "nome": "vinculo", "min": 1 } },
+          "situacoes": ["obras/pokemon/ginasio-de-cerulean"],
+          "concluido": { "flag": { "nome": "kanto", "min": 4 } }
+        },
+        {
+          "titulo": "A Ponte Pepita",
+          "objetivo": "Na Ponte Pepita, ao norte de Cerulean, alguém paga bem a gente forte. Vá até a ponte.",
+          "lugar": "ponte-pepita",
+          "quando": { "flag": { "nome": "vinculo", "max": 0 } },
+          "situacoes": ["obras/pokemon/ponte-pepita"],
+          "concluido": { "flag": { "nome": "kanto", "min": 4 } }
+        },
+        {
+          "titulo": "O ginásio de Viridian",
+          "objetivo": "Todos os fios levam ao ginásio que nunca abre. Volte a Viridian.",
+          "lugar": "viridian",
+          "situacoes": ["obras/pokemon/ginasio-de-viridian"],
+          "concluido": { "flag": { "nome": "kanto", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "insignia-vermelha",
+          "titulo": "A insígnia vermelha",
+          "quando": { "flag": "insignia-vermelha" },
+          "texto": "O ginásio de Viridian reabre com um líder novo no papel e o mesmo dono de sempre. {contractor} usa um R vermelho por dentro do casaco e recebe relatórios de Pallet a Cerulean. Os Pokémon continuam sumindo, só que agora ninguém pergunta para onde."
+        },
+        {
+          "id": "amigos-de-kanto",
+          "titulo": "Amigos de Kanto",
+          "quando": { "todas": [{ "flag": { "nome": "vinculo", "min": 3 } }, { "reputacao": { "faccao": "liga", "min": 20 } }] },
+          "texto": "A Equipe Rocket some de Kanto por um tempo, e os ginásios mandam cartas a Pallet perguntando quando o grupo volta. Na Floresta de Viridian, os Pokémon selvagens já não fogem de quem passa de uniforme da Company."
+        },
+        {
+          "id": "mercenario",
+          "titulo": "Pago por insígnia",
+          "quando": { "flag": { "nome": "vinculo", "max": -2 } },
+          "texto": "A Rocket cai, e o grupo recebe por isso: pelo professor, pela polícia, pela Company. Em cada cidade, quem viu o grupo trabalhar lembra de gente eficiente, rápida e que nunca parou para olhar um Pokémon ferido."
+        },
+        {
+          "id": "treinador",
+          "titulo": "Treinadores sem Pokébola",
+          "quando": { "flag": { "nome": "vinculo", "min": 1 } },
+          "texto": "Kanto continua sendo Kanto: grama alta, ginásios, uma Rocket que sempre volta. Mas na estrada de Pallet a Cerulean, tem quem chame o grupo de treinador, mesmo sem uma Pokébola no cinto."
+        }
+      ],
+      "fim": "O ginásio de Viridian fecha as portas de novo, e a Equipe Rocket recua para as sombras. Kanto respira, por enquanto."
+    }
+  ]
+}

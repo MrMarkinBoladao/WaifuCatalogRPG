@@ -1,0 +1,742 @@
+{
+  "_sobre": "Frieren: Beyond Journey's End (condições present day): a campanha 'A estrada para o norte' (flags jornada, lacos e magia; ver dados/mundos/frieren.json) e a vida na estrada. A flag lacos soma o tempo gasto com as pessoas (ajudar, ouvir, lembrar); magia soma a busca por poder e por grimórios. Lacos escolhe a rota do terceiro capítulo; as duas, com a reputação na Associação Mágica, escolhem o final. Quem pode estar na build (Frieren, Fern, Stark, Sein, Serie) só aparece pelo nome nos capítulos em parágrafos condicionais. Demônios falam para enganar: as cenas tratam a fala deles assim.",
+  "comum": { "quando": { "obra": "Frieren: Beyond Journey's End", "condicaoDoMundo": "present day" } },
+  "situacoes": [
+    {
+      "id": "estatua-do-heroi",
+      "titulo": "A estátua do herói",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "vila-da-estatua",
+      "texto": [
+        "A estátua de Himmel, na praça, está verde de tempo e um pouco torta. Os moradores dizem que o herói passou por ali oitenta anos atrás e matou um dragão que comia as ovelhas. Os mais velhos lembram de verdade; os mais novos lembram da história.",
+        { "quando": { "nao": { "naBuild": "Frieren" } }, "texto": "Ajoelhada na frente da estátua, uma elfa de cabelo branco procura uma flor que cresceu na terra natal do herói, uma flor azul que não dá nesta região. Ela se chama Frieren e diz que tem tempo." },
+        { "quando": { "naBuild": "Frieren" }, "texto": "Uma senhora da vila conta que uma elfa costumava vir limpar a estátua, e que ela não aparece faz tempo." },
+        "A estrada para o norte passa por aqui, e todo mundo que vai para o norte acaba parando na praça."
+      ],
+      "escolhas": [
+        {
+          "texto": "Procurar a flor azul nas colinas, nem que leve dias",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Uma semana de colina em colina, e a flor aparece num barranco onde ninguém procurou: um tufo só, azul, tremendo no vento. Plantada em volta da estátua, ela pega. A vila ganha uma cor nova, e o grupo ganha o costume de parar para olhar flores."],
+            "efeitos": [{ "xp": 8 }, { "tempo": 2 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 10 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo achou a flor azul e plantou em volta da estátua do herói.", "chave": "flor-da-estatua", "peso": 2, "eco": "Em {lugar}, as flores azuis em volta da estátua do herói ainda são chamadas, pelas crianças, de flores do grupo." } }, { "flag": { "nome": "jornada", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["Dez dias de busca, nada. No último, uma pastora traz um punhado de sementes azuis que o avô guardava numa lata sem saber o que eram. Não é o mesmo que achar, mas a flor nasce do mesmo jeito."],
+            "efeitos": [{ "xp": 5 }, { "tempo": 3 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo passou dez dias procurando uma flor para a estátua do herói.", "chave": "flor-da-estatua", "peso": 2, "eco": "Em {lugar}, a pastora ainda ri dos forasteiros que procuraram uma flor por dez dias." } }, { "flag": { "nome": "jornada", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Trocar um grimório estranho por informação sobre o caminho do norte",
+          "resultado": {
+            "texto": ["O grimório que o grupo carrega ensina a tirar ferrugem de bronze, e é recebido como se fosse um tesouro. Em troca, vem um mapa rabiscado da estrada do norte, com os lugares onde a magia é perigosa marcados em vermelho."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "magia", "somar": 1 } }, { "flag": { "nome": "jornada", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Limpar a estátua junto com os moradores",
+          "resultado": {
+            "texto": ["Escova, sabão de cinza e uma tarde inteira. A estátua fica brilhando, e um velho conta, enquanto esfrega o pé de bronze, como o herói de verdade era mais baixo do que isso."],
+            "efeitos": [{ "xp": 4 }, { "curar": 15 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 8 } }, { "flag": { "nome": "jornada", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Ler na terra onde a flor ainda cresce",
+          "quando": { "temAlguma": ["talents/land-talent", "talents/exploration-talent"] },
+          "dica": "Um Talent da terra: a flor quer um tipo de chão, e esse chão tem lugar certo.",
+          "resultado": {
+            "texto": ["Terra ácida, sombra de manhã, sol de tarde. {contractor} acha o barranco certo em meio dia de caminhada, e volta com a flor e com raiz. A vila nunca tinha visto aquele azul."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 10 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo achou a flor azul em meio dia e plantou em volta da estátua do herói.", "chave": "flor-da-estatua", "peso": 2, "eco": "Em {lugar}, as flores azuis em volta da estátua do herói ainda são chamadas, pelas crianças, de flores do grupo." } }, { "flag": { "nome": "jornada", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tregua-de-granat",
+      "titulo": "A trégua de Granat",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "granat",
+      "alvo": { "nome": "Aura the Guillotine", "obra": "Frieren: Beyond Journey's End" },
+      "texto": [
+        "Dois demônios jovens estão sentados no salão do senhor de Granat, falando de paz com a voz mais educada do mundo. Do lado de fora da muralha, nos campos, um exército de soldados sem cabeça espera em silêncio.",
+        "O exército é de {alvo}, uma das Sete Sábias da Destruição. Ela pesa a mana de quem enfrenta numa balança, e quem pesa menos passa a obedecer.",
+        { "quando": { "nao": { "naBuild": "Frieren" } }, "texto": "Frieren chegou à cidade um dia antes do grupo e diz, sem levantar a voz, que demônio não sabe o que a palavra paz quer dizer. Só sabe que funciona com gente." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Desconfiar da trégua e proteger a família do senhor de Granat",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O grupo percebe a hora em que os dois demônios param de falar de paz e começam a falar de onde a família dorme. Na madrugada, estão esperando na porta certa. A trégua acaba com os dois demônios fugindo pela muralha, e a família inteira viva."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 10 } }, { "reputacao": { "faccao": "demonios", "valor": -10 } }, { "lembrar": { "tipo": "resgate", "texto": "Em Granat, o grupo não acreditou na trégua dos demônios e salvou a família do senhor da cidade.", "chave": "tregua-de-granat", "peso": 3, "eco": "Em {lugar}, os soldados da muralha ainda contam que os forasteiros não caíram na conversa dos demônios." } }, { "flag": { "nome": "jornada", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["As palavras dos demônios convencem até o grupo, por uma noite. Na madrugada, o senhor de Granat acorda com uma lâmina no pescoço e o grupo chega por um triz, com o corredor em chamas. Todos sobrevivem, alguns com cicatriz."],
+            "efeitos": [{ "xp": 6 }, { "dano": 20 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }, { "lembrar": { "tipo": "resgate", "texto": "Em Granat, o grupo quase caiu na trégua dos demônios, mas chegou a tempo.", "chave": "tregua-de-granat", "peso": 3, "eco": "Em {lugar}, a família do senhor de Granat acende uma vela pelos forasteiros que chegaram por um triz." } }, { "flag": { "nome": "jornada", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Sair da muralha e enfrentar {alvo} no meio do exército sem cabeça",
+          "resultado": {
+            "texto": ["Os soldados sem cabeça se viram todos ao mesmo tempo. {alvo} sorri e ergue a balança."],
+            "efeitos": [
+              { "flag": { "nome": "magia", "somar": 1 } },
+              { "flag": { "nome": "jornada", "valor": 2 } },
+              {
+                "combate": {
+                  "inimigos": [{ "alvo": true, "acoes": ["encanto"] }, { "inimigo": "espectro", "quantidade": 2 }],
+                  "vitoria": { "texto": ["A balança pende para o lado do grupo. {alvo} olha para o prato que subiu sem entender, e os soldados sem cabeça caem no campo como marionetes de fio cortado. Granat abre os portões."], "efeitos": [{ "xp": 16 }, { "reputacao": { "faccao": "povo-do-norte", "valor": 10 } }, { "reputacao": { "faccao": "demonios", "valor": -15 } }, { "lembrar": { "tipo": "vitoria", "texto": "O grupo venceu {alvo} nos campos de Granat.", "chave": "tregua-de-granat", "peso": 3, "eco": "Em {lugar}, os campos onde caiu o exército sem cabeça voltaram a ser plantados." } }] },
+                  "captura": { "texto": ["O vínculo fecha sobre {alvo} no meio do campo. Pela primeira vez em séculos, a balança não serve para nada: ela olha para o próprio prato, depois para {contractor}, e o exército sem cabeça se ajoelha na grama, sem ninguém para obedecer."], "efeitos": [{ "xp": 16 }, { "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }, { "lembrar": { "tipo": "captura", "texto": "O grupo tirou {alvo} dos campos de Granat com um vínculo.", "chave": "tregua-de-granat", "peso": 3 } }] },
+                  "derrota": { "texto": ["A balança pesa o grupo e o grupo pesa pouco. Por sorte, o corpo resiste antes da mente ceder, e os soldados de Granat puxam todo mundo para dentro da muralha. {alvo} recua para o norte, para pensar."], "efeitos": [{ "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }] },
+                  "fuga": { "texto": ["O grupo volta para trás da muralha. {alvo} não persegue: tem tempo, e sabe disso."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pesar a própria alma na balança de {alvo} sem medo",
+          "quando": { "tem": "defenses/mind-defense" },
+          "dica": "Mind Defense: a balança manda, mas a mente de {contractor} não ouve.",
+          "resultado": {
+            "texto": ["{alvo} pesa a mana de {contractor}, e a balança pende para o lado dela. Ela dá a ordem. Nada acontece: a Mind Defense não deixa a ordem entrar. {alvo} recua um passo, depois outro, e foge para o norte com o exército se desmanchando atrás dela."],
+            "efeitos": [{ "xp": 14 }, { "reputacao": { "faccao": "povo-do-norte", "valor": 10 } }, { "reputacao": { "faccao": "demonios", "valor": -10 } }, { "lembrar": { "tipo": "vitoria", "texto": "Em Granat, {contractor} ficou de pé diante da balança de {alvo}.", "chave": "tregua-de-granat", "peso": 3, "eco": "Em {lugar}, contam de alguém que a balança da demônia não conseguiu mandar." } }, { "flag": { "nome": "jornada", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Seguir viagem: a trégua não é problema do grupo",
+          "resultado": {
+            "texto": ["O grupo pega a estrada antes da madrugada. Dias depois, numa estalagem, ouve que Granat resistiu, com custo, e que uma elfa de cabelo branco resolveu o que ninguém mais resolveu."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "lacos", "somar": -1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": -5 } }, { "flag": { "nome": "jornada", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sacerdote-que-ficou",
+      "titulo": "O sacerdote que ficou",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "vila-do-sacerdote",
+      "texto": [
+        "Metade da vila tem a mesma febre, e a igreja está cheia de catres. O sacerdote da vila cura de dia e bebe à noite, e diz a quem pergunta que um dia ia sair em aventura, mas ficou para esperar alguém que nunca voltou.",
+        { "quando": { "nao": { "naBuild": "Sein" } }, "texto": "O sacerdote se chama Sein. A magia de cura dele é das melhores que o grupo já viu, e ele trata como se não fosse nada." },
+        "A febre vem da água: alguma coisa morreu na nascente, lá em cima, e ninguém da vila tem coragem de subir."
+      ],
+      "escolhas": [
+        {
+          "texto": "Subir até a nascente e limpar o que está lá",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Na nascente, o corpo de um monstro grande demais para o riacho, e um ninho de filhotes em volta. O grupo limpa tudo. Em três dias, a febre baixa na vila inteira, e o sacerdote passa a primeira noite em anos sem beber."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 10 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo limpou a nascente e acabou com a febre da vila do sacerdote.", "chave": "febre-da-vila", "peso": 2, "eco": "Em {lugar}, a água da nascente voltou a ser boa, e o sino da igreja toca mais alegre." } }, { "flag": { "nome": "jornada", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["Os filhotes do monstro defendem a nascente melhor do que o grupo esperava. A água fica limpa, mas o grupo desce carregando quem se feriu, e vai parar nos catres da igreja ao lado dos doentes."],
+            "efeitos": [{ "xp": 6 }, { "dano": 25 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }, { "flag": { "nome": "jornada", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Conversar com o sacerdote sobre quem ele espera",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A conversa vai até o fim da garrafa. Quem ele espera foi embora vinte anos atrás, e talvez não volte. Na manhã seguinte, o sacerdote sobe com o grupo até a nascente, de cajado na mão, e é ele quem fecha a última ferida do riacho."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "lacos", "somar": 2 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 10 } }, { "lembrar": { "tipo": "conversa", "texto": "O grupo ouviu o sacerdote da vila falar de quem ele esperava, e subiu com ele até a nascente.", "chave": "febre-da-vila", "peso": 2, "eco": "Em {lugar}, o sacerdote ergue o copo, quando o grupo passa, e não bebe." } }, { "flag": { "nome": "jornada", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["O sacerdote muda de assunto toda vez. O grupo sobe até a nascente sozinho e resolve o problema da febre. O resto, ele resolve um dia, ou não."],
+            "efeitos": [{ "xp": 6 }, { "dano": 10 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }, { "flag": { "nome": "jornada", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Cuidar dos doentes na igreja enquanto a febre corre",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Um Talent de cura: o sacerdote não precisa mais fazer tudo sozinho.",
+          "resultado": {
+            "texto": ["{contractor} assume metade dos catres. Com as mãos livres, o sacerdote sobe até a nascente pela primeira vez em anos e volta de lá com a água limpa e uma cara de quem lembrou como era sair de casa."],
+            "efeitos": [{ "xp": 10 }, { "curar": 20 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 15 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo cuidou dos doentes da vila do sacerdote durante a febre.", "chave": "febre-da-vila", "peso": 2, "eco": "Em {lugar}, os catres da igreja estão vazios, e quem dormiu neles lembra das mãos de {contractor}." } }, { "flag": { "nome": "jornada", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "grimorio-do-labirinto",
+      "titulo": "O grimório do labirinto",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "labirinto",
+      "texto": [
+        "O sétimo andar das ruínas é uma sala redonda com um baú no meio, sobre um pedestal, iluminado por uma luz que vem de lugar nenhum. Na tampa, gravado: aqui dorme o grimório que nenhum mago vivo leu.",
+        "Todo mago da região sabe que nas ruínas do labirinto quase todo baú é um mímico, um monstro que imita baú e come quem enfia a cabeça. Todo mago da região também sabe que quase todo não é todo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Abrir o baú, com a magia que detecta mímicos",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["A magia de detecção diz noventa e nove por cento de chance de mímico. O baú, de fato, é um mímico. Mas o grimório está debaixo do pedestal, numa gaveta que ninguém nunca abriu, porque todo mundo olhava para o baú."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "magia", "somar": 1 } }, { "reputacao": { "faccao": "associacao-magica", "valor": 5 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo achou o grimório do sétimo andar debaixo do pedestal do mímico.", "chave": "grimorio-do-labirinto", "peso": 2, "eco": "Em {lugar}, alguém riscou na parede: olhe debaixo do pedestal." } }, { "flag": { "nome": "jornada", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["O baú é um mímico, e {membro} descobre isso de cabeça. Leva um tempo para puxar de volta, e um tempo maior para parar de rir. O grimório estava debaixo do pedestal o tempo todo."],
+            "efeitos": [{ "xp": 8 }, { "dano": 15 }, { "flag": { "nome": "magia", "somar": 1 } }, { "reputacao": { "faccao": "associacao-magica", "valor": 5 } }, { "flag": { "nome": "jornada", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Lutar contra o mímico e tomar o que ele guarda",
+          "resultado": {
+            "texto": ["O baú abre a tampa sozinho, cheio de dente."],
+            "efeitos": [
+              { "flag": { "nome": "magia", "somar": 1 } },
+              { "flag": { "nome": "jornada", "valor": 3 } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Mímico do sétimo andar", "tier": "dr", "acoes": ["golpe-fatal"] }],
+                  "vitoria": { "texto": ["Dentro do mímico, nada. Debaixo do pedestal, uma gaveta e um grimório de capa de couro, seco e inteiro."], "efeitos": [{ "xp": 12 }, { "reputacao": { "faccao": "associacao-magica", "valor": 5 } }] },
+                  "derrota": { "texto": ["O mímico vence e, por algum motivo, cospe o grupo na escada. Mímico tem gosto. O grimório fica para outra tentativa, mas o mapa do andar fica com o grupo."] },
+                  "fuga": { "texto": ["O grupo sobe correndo. O mímico pula atrás por dois andares, de tampa batendo, e desiste."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Vender o mapa do sétimo andar para outro grupo de magos",
+          "resultado": {
+            "texto": ["Um grupo de magos de Äußerst paga bem pelo mapa. Uma semana depois, o grimório aparece numa livraria da cidade, por um preço que nenhum mago da vila pode pagar."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr" }, { "flag": { "nome": "lacos", "somar": -1 } }, { "flag": { "nome": "jornada", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "exame-de-primeira-classe",
+      "titulo": "O exame de primeira classe",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "ausserst",
+      "texto": [
+        "A primeira prova do exame de mago de primeira classe: equipes de três, uma floresta fechada por uma barreira, e um pássaro mágico que não deixa ninguém tocar nele. Só passa a equipe que sair com o pássaro na gaiola.",
+        { "quando": { "nao": { "naBuild": "Sense" } }, "texto": "A examinadora, Sense, explica as regras com uma calma que faz todo mundo prestar atenção. Ela não proíbe tomar o pássaro de outra equipe." },
+        "O grupo é posto em equipes com examinandos de fora, gente que nunca viu antes e que talvez nunca mais veja."
+      ],
+      "escolhas": [
+        {
+          "texto": "Trabalhar com a equipe sorteada, cada um com o que sabe",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Um prende, outro distrai, outro espera. O pássaro entra na gaiola no terceiro dia, e a equipe sai da floresta conversando como se se conhecesse há anos. Um deles promete pagar o jantar se todo mundo passar."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "associacao-magica", "valor": 10 } }, { "lembrar": { "tipo": "alianca", "texto": "O grupo passou na primeira prova do exame de primeira classe trabalhando junto com a equipe sorteada.", "chave": "primeira-prova", "peso": 2, "eco": "Em {lugar}, os magos da taverna ainda discutem como a equipe do grupo pegou o pássaro." } }, { "flag": { "nome": "jornada", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O pássaro escapa duas vezes. Na terceira, a equipe junta o que resta de mana e consegue, no último minuto da prova, todo mundo sujo de lama e rindo de cansaço."],
+            "efeitos": [{ "xp": 8 }, { "dano": 15 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "associacao-magica", "valor": 5 } }, { "flag": { "nome": "jornada", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Tomar o pássaro de outra equipe no último dia",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["A outra equipe passa três dias caçando o pássaro. O grupo passa três dias olhando a outra equipe. No último dia, a gaiola troca de mão sem um feitiço sequer. A examinadora anota algo sem comentar."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "magia", "somar": 1 } }, { "flag": { "nome": "lacos", "somar": -1 } }, { "reputacao": { "faccao": "associacao-magica", "valor": 5 } }, { "flag": { "nome": "jornada", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["A outra equipe estava esperando. A briga dura uma tarde, e o pássaro escapa dos dois lados. No fim, o grupo pega outro, por acaso, perto da barreira, e passa raspando."],
+            "efeitos": [{ "xp": 6 }, { "dano": 20 }, { "flag": { "nome": "magia", "somar": 1 } }, { "flag": { "nome": "lacos", "somar": -1 } }, { "reputacao": { "faccao": "associacao-magica", "valor": 5 } }, { "flag": { "nome": "jornada", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Esconder a própria mana e esperar o pássaro chegar sozinho",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/psychic-talent"] },
+          "dica": "Um Talent da alma: quem esconde a mana parece, para o pássaro, só mais uma árvore.",
+          "resultado": {
+            "texto": ["{contractor} baixa a mana até quase nada e fica sentado numa clareira por dois dias. No terceiro, o pássaro pousa no ombro de {contractor} como se pousasse num galho. A equipe nem precisa correr."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "magia", "somar": 1 } }, { "reputacao": { "faccao": "associacao-magica", "valor": 10 } }, { "flag": { "nome": "jornada", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "as-copias",
+      "titulo": "As cópias",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "labirinto",
+      "texto": [
+        "A segunda prova é chegar ao fundo das ruínas. No décimo andar, o labirinto mostra o truque dele: um espelho que faz cópias de quem passa, com as mesmas magias e o mesmo jeito de lutar, e manda as cópias de volta contra os originais.",
+        "As cópias de todos os examinandos estão no corredor, esperando. A do próprio grupo está na frente.",
+        { "quando": { "lembra": "primeira-prova" }, "texto": "A equipe da primeira prova está ali também, e olha para o grupo antes de olhar para as próprias cópias." },
+        { "quando": { "lembra": "grimorio-do-labirinto" }, "texto": "O grupo já conhece este labirinto. O sétimo andar, pelo menos, não tem segredo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar contra as próprias cópias junto com os outros examinandos",
+          "resultado": {
+            "texto": ["Cada um sabe o ponto fraco da própria cópia. Trocar de adversário é o truque: o grupo enfrenta a cópia dos outros, os outros enfrentam a do grupo."],
+            "efeitos": [
+              { "flag": { "nome": "lacos", "somar": 1 } },
+              { "flag": { "nome": "jornada", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Cópia do espelho", "tier": "dr", "acoes": ["analise"], "quantidade": 2 }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["A última cópia se desfaz em água de espelho. No fundo das ruínas, todos os examinandos que trocaram de adversário chegam juntos. A Associação conta quantos passaram, e é o maior número em anos."], "efeitos": [{ "xp": 20 }, { "reputacao": { "faccao": "associacao-magica", "valor": 10 } }] },
+                  "derrota": { "texto": ["As cópias vencem a primeira troca. Os examinadores tiram todo mundo do andar antes do pior. O grupo não chega ao fundo, mas ninguém naquele corredor esquece quem ficou para segurar a cópia dos outros."], "efeitos": [{ "reputacao": { "faccao": "associacao-magica", "valor": 5 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Desmontar a magia do espelho na fonte",
+          "teste": { "tipo": "mistico", "dificuldade": "dr + 1" },
+          "sucesso": {
+            "texto": ["Toda magia antiga tem um ponto onde foi costurada. {membro} acha o fio, puxa, e o espelho para de copiar. As cópias se desmancham no corredor, todas ao mesmo tempo. Lá em cima, alguém da Associação levanta da cadeira."],
+            "efeitos": [{ "xp": 18 }, { "flag": { "nome": "magia", "somar": 1 } }, { "reputacao": { "faccao": "associacao-magica", "valor": 10 } }, { "flag": { "nome": "jornada", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["O fio arrebenta para o lado errado. O espelho faz mais uma cópia, e o grupo luta contra ela até o fundo das ruínas. Chega, mas chega por último, e a Associação anota a tentativa mesmo assim."],
+            "efeitos": [{ "xp": 12 }, { "dano": 25 }, { "flag": { "nome": "magia", "somar": 1 } }, { "reputacao": { "faccao": "associacao-magica", "valor": 10 } }, { "flag": { "nome": "jornada", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Deixar as cópias ocupadas com os outros e descer sozinho até o fundo",
+          "resultado": {
+            "texto": ["Enquanto os outros examinandos lutam contra as cópias, o grupo passa pelo canto do corredor. Chega ao fundo primeiro, e sozinho. Atrás, alguém grita o nome de {contractor}, e não é para agradecer."],
+            "efeitos": [{ "xp": 14 }, { "flag": { "nome": "magia", "somar": 2 } }, { "flag": { "nome": "lacos", "somar": -2 } }, { "reputacao": { "faccao": "associacao-magica", "valor": 5 } }, { "flag": { "nome": "jornada", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mago-ferido",
+      "titulo": "Examinando na floresta",
+      "categoria": "encontro",
+      "lugar": ["floresta-dos-monstros", "estrada-do-norte"],
+      "intervalo": 4,
+      "alvo": { "banco": { "grupo": "examinandos", "tierMax": "dr + 1" } },
+      "texto": [
+        "{alvo} se apoia numa árvore, com a capa rasgada e a mão segurando o lado do corpo. Um monstro da floresta pegou {alvo} de surpresa no caminho para Äußerst, e ainda está por perto: dá para ouvir os galhos quebrando.",
+        { "quando": { "memoriaDoAlvo": { "conhecido": true } }, "texto": "{alvo} reconhece o grupo, e solta o ar de alívio." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar e enfrentar o monstro junto com {alvo}",
+          "teste": { "tipo": "combate", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["O monstro sai do mato e cai na clareira. O grupo enfaixa {alvo}, que agradece do jeito seco dos magos e diz que vai lembrar disso em Äußerst."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 20 }, { "lembrar": { "tipo": "resgate", "texto": "O grupo salvou {alvo} de um monstro na floresta do norte.", "pessoa": "alvo", "chave": "examinando-salvo", "peso": 2, "eco": "Em {lugar}, a clareira onde o monstro caiu ainda tem as marcas da luta." } }, { "consequencia": { "situacao": "mago-ferido-volta", "dias": { "min": 2, "max": 4 }, "validade": 8, "motivo": "{alvo} disse que ia lembrar da floresta em Äußerst." } }]
+          },
+          "falha": {
+            "texto": ["O monstro é mais rápido do que parece. O grupo leva {alvo} embora nas costas, sangrando, e o monstro fica com a clareira. Mas {alvo} sobreviveu, e sabe a quem deve."],
+            "efeitos": [{ "xp": 5 }, { "dano": 20 }, { "afinidade": 15 }, { "lembrar": { "tipo": "resgate", "texto": "O grupo carregou {alvo}, ferido, para longe de um monstro da floresta do norte.", "pessoa": "alvo", "chave": "examinando-salvo", "peso": 2, "eco": "Em {lugar}, um lenhador achou uma capa de mago rasgada e um rastro de gente carregando gente." } }, { "consequencia": { "situacao": "mago-ferido-volta", "dias": { "min": 2, "max": 4 }, "validade": 8, "motivo": "{alvo} ficou devendo a vida ao grupo." } }]
+          }
+        },
+        {
+          "texto": "Tirar {alvo} dali em silêncio, sem lutar",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": { "texto": ["O monstro passa a três metros do grupo e não vê ninguém. {alvo} agradece e pergunta, com desconfiança, que tipo de mago anda sem fazer barulho."], "efeitos": [{ "xp": 5 }, { "afinidade": 10 }] },
+          "falha": { "texto": ["Um galho estala. O grupo corre, {alvo} junto, e chega à estrada com o monstro mordendo o ar atrás."], "efeitos": [{ "xp": 3 }, { "dano": 15 }, { "afinidade": 5 }] }
+        },
+        {
+          "texto": "Deixar uma poção e seguir caminho",
+          "resultado": { "texto": ["{alvo} pega a poção sem agradecer. Exame é competição, afinal."], "efeitos": [{ "afinidade": -5 }] }
+        }
+      ]
+    },
+    {
+      "id": "mago-ferido-volta",
+      "titulo": "Uma dívida de mago",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["ausserst", "estrada-do-norte", "vila-da-estatua", "granat"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "{alvo} atravessa a rua na direção do grupo, sem capa rasgada e sem mão no lado do corpo.",
+        { "quando": { "lembra": "examinando-salvo" }, "texto": "É quem o grupo tirou da floresta. Mago não gosta de dever nada a ninguém, e {alvo} veio acertar a conta: traz um grimório pequeno e uma informação sobre o exame que não devia contar." },
+        { "quando": { "nao": { "lembra": "examinando-salvo" } }, "texto": "{alvo} traz um grimório pequeno e uma informação sobre o exame, e diz que é um agradecimento." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o grimório e a informação",
+          "resultado": {
+            "texto": ["O grimório ensina uma magia de fazer flores brotarem, que não serve para nada em luta. A informação serve muito: o labirinto da segunda prova faz cópias de quem passa. {alvo} vai embora mais leve."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "flag": { "nome": "magia", "somar": 1 } }, { "lembrar": { "tipo": "alianca", "texto": "{alvo} pagou a dívida da floresta com um grimório e um segredo do exame.", "pessoa": "alvo", "chave": "divida-paga", "peso": 2 } }]
+          }
+        },
+        {
+          "texto": "Aceitar só o grimório e dizer que a conta estava paga",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["{alvo} insiste, depois desiste, depois ri. Diz que o grupo é estranho, e que vai ser um prazer perder para gente estranha no exame. A amizade, dessa vez, não é conta nenhuma."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 25 }, { "flag": { "nome": "lacos", "somar": 1 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} se ofende com a recusa do segredo, e larga o grimório na mão do grupo como quem larga um problema."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 5 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "troca-de-feiticos",
+      "titulo": "Colecionador de feitiços",
+      "categoria": "conversa",
+      "lugar": ["ausserst", "granat"],
+      "periodo": ["tarde", "noite"],
+      "intervalo": 5,
+      "alvo": { "banco": { "grupo": "magos", "tierMax": "dr + 1" } },
+      "texto": [
+        "Numa mesa da taverna, {alvo} folheia um caderno cheio de feitiços inúteis: um para achar meia perdida, outro para fazer chá esfriar devagar, outro para limpar estátua de bronze. Pergunta se o grupo conhece algum que não esteja no caderno.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": 1 } }, "texto": "{alvo} empurra o caderno para o lado do grupo antes de qualquer pergunta. Confiança de quem já foi ajudado." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer trazer um feitiço de vila, desses que só as avós sabem",
+          "resultado": {
+            "texto": ["{alvo} anota o nome do grupo na última página do caderno, ao lado de um espaço em branco. Diz que espera."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 10 }, { "promessa": { "chave": "feitico-de-vila", "texto": "Trazer para {alvo} um feitiço de vila que não esteja no caderno", "prazo": 8, "pessoa": "alvo" } }]
+          }
+        },
+        {
+          "texto": "Trocar um feitiço do grupo por um do caderno",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "troca" },
+          "sucesso": { "texto": ["Uma troca justa, com aperto de mão: o grupo ensina um truque de fogo para acender lareira molhada e aprende o de achar meia perdida. Os dois lados acham que levaram vantagem."], "efeitos": [{ "xp": 5 }, { "afinidade": 15 }] },
+          "falha": { "texto": ["{alvo} já conhece o feitiço do grupo, numa versão melhor. Ensina a versão melhor de graça, com um sorriso que dói um pouco."], "efeitos": [{ "xp": 4 }, { "afinidade": 5 }] }
+        },
+        {
+          "texto": "Dizer que magia inútil é perda de tempo",
+          "resultado": { "texto": ["{alvo} fecha o caderno devagar e diz que o grupo ainda não viveu o bastante para entender. Pode ser."], "efeitos": [{ "afinidade": -5 }] }
+        }
+      ]
+    },
+    {
+      "id": "feitico-da-avo",
+      "titulo": "O feitiço da avó",
+      "categoria": "calmaria",
+      "lugar": ["vila-da-estatua", "vila-do-sacerdote"],
+      "intervalo": 3,
+      "texto": [
+        "Uma velha senhora na porta de casa debulha feijão e fala sozinha. Quando o grupo passa, ela pergunta se alguém ali é mago, porque tem um feitiço que a avó dela ensinou e que ninguém mais na vila quer aprender.",
+        { "quando": { "lembra": "flor-da-estatua" }, "texto": "Ela reconhece o grupo das flores azuis da praça, e oferece um banquinho." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aprender o feitiço para levar ao colecionador da taverna",
+          "quando": { "promessa": "feitico-de-vila" },
+          "dica": "Você prometeu trazer um feitiço de vila.",
+          "resultado": {
+            "texto": ["O feitiço faz o pão sair do forno sempre no ponto, e a senhora ensina devagar, três vezes, até o grupo acertar. Quando o grupo diz que vai levar para um mago de Äußerst, ela ri e diz que a avó dela ia gostar de ficar famosa."],
+            "efeitos": [{ "xp": 5 }, { "cumprirPromessa": "feitico-de-vila" }, { "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }, { "lembrar": { "tipo": "conversa", "texto": "Uma senhora da vila ensinou ao grupo o feitiço de pão da avó dela.", "chave": "feitico-do-pao", "peso": 2, "eco": "Em {lugar}, a senhora do feitiço de pão conta para todo mundo que a avó dela está num caderno de mago." } }]
+          }
+        },
+        {
+          "texto": "Sentar e aprender, só porque ela pediu",
+          "resultado": {
+            "texto": ["O feitiço faz o pão sair sempre no ponto. O grupo aprende, come o primeiro pão e passa a tarde ouvindo histórias de quando o herói passou pela vila e quebrou uma cerca."],
+            "efeitos": [{ "xp": 3 }, { "curar": 25 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Agradecer e seguir viagem",
+          "resultado": { "texto": ["A senhora acena e volta ao feijão. O feitiço fica com ela mais um tempo."], "efeitos": [] }
+        }
+      ]
+    },
+    {
+      "id": "demonio-que-fala",
+      "titulo": "A voz na estrada",
+      "categoria": "conflito",
+      "lugar": ["estrada-do-norte", "floresta-dos-monstros"],
+      "periodo": ["tarde", "noite"],
+      "intervalo": 5,
+      "alvo": { "banco": { "tipo": "criatura", "tierMax": "dr + 1" } },
+      "texto": [
+        "Na beira da estrada, {alvo} está no chão, com chifres pequenos e roupa rasgada, chorando. Pede ajuda com a voz de uma criança perdida e chama pela mãe.",
+        "Demônios aprenderam a falar porque fala funciona com gente. Não entendem o que dizem; só sabem o efeito.",
+        { "quando": { "lembra": "tregua-de-granat" }, "texto": "Depois de Granat, o grupo sabe exatamente quanto vale uma palavra dessas." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Não ouvir e atacar antes que {alvo} levante",
+          "resultado": {
+            "texto": ["{alvo} para de chorar no mesmo instante, e a cara muda."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "alvo": true, "acoes": ["encanto"] }],
+                  "vitoria": { "texto": ["{alvo} se desfaz em pó de mana, como todo demônio. Na estrada, mais adiante, uma carroça tombada e as marcas de quem não teve a mesma desconfiança."], "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }, { "reputacao": { "faccao": "demonios", "valor": -10 } }] },
+                  "captura": { "texto": ["O vínculo pega {alvo} no meio de um grito que imitava choro. Pela primeira vez, a palavra que sai da boca de {alvo} não serve para enganar ninguém, e o que vem depois é um silêncio comprido, de quem não entende o que acabou de perder."], "efeitos": [{ "xp": 10 }] },
+                  "derrota": { "texto": ["{alvo} foge pela mata rindo com a voz de criança. O grupo fica na estrada, ferido e furioso, e avisa a próxima vila."] },
+                  "fuga": { "texto": ["O grupo recua pela estrada. Atrás, a voz de criança continua chamando pela mãe, para quem passar depois."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ouvir o que {alvo} diz, para entender o que quer",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O grupo deixa {alvo} falar, e falar, até a história se contradizer na terceira vez. Aí fica claro: uma vila logo adiante, a que {alvo} estava esperando chegar a noite para visitar. O grupo chega antes e avisa. {alvo} some no escuro, sem ter o que comer."],
+            "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "povo-do-norte", "valor": 10 } }, { "reputacao": { "faccao": "demonios", "valor": -5 } }]
+          },
+          "falha": {
+            "texto": ["As palavras funcionam, por um minuto. Um minuto é o bastante para {alvo} chegar perto. O grupo se defende a tempo, mas leva o susto e o corte, e {alvo} foge para a mata."],
+            "efeitos": [{ "xp": 4 }, { "dano": 20 }]
+          }
+        },
+        {
+          "texto": "Seguir em frente sem olhar",
+          "resultado": { "texto": ["A voz de criança chama o grupo por um bom tempo. Depois, chama outra pessoa."], "efeitos": [] }
+        }
+      ]
+    },
+    {
+      "id": "escondendo-a-mana",
+      "titulo": "Mana escondida",
+      "categoria": "build",
+      "lugar": ["estrada-do-norte", "floresta-dos-monstros", "labirinto"],
+      "intervalo": 5,
+      "texto": [
+        "Um posto de vigia de demônios no alto de uma colina, de onde dá para ver a estrada inteira. Demônios medem os outros pela mana que sentem: quem tem muita é ameaça, quem tem pouca é comida, e quem não tem nenhuma é paisagem.",
+        "Do outro lado do posto, uma vila espera uma caravana que precisa passar pela estrada amanhã."
+      ],
+      "escolhas": [
+        {
+          "texto": "Baixar a mana até virar paisagem e entrar no posto",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/psychic-talent"] },
+          "dica": "Um Talent da alma: esconder a mana é uma técnica de séculos, e {contractor} sabe o começo dela.",
+          "resultado": {
+            "texto": ["{contractor} entra no posto andando, como quem passa. Os demônios de vigia não levantam a cabeça: para eles, não entrou ninguém. O grupo sai com a escala de vigia deles e a caravana passa de madrugada, sem um arranhão."],
+            "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "povo-do-norte", "valor": 10 } }, { "reputacao": { "faccao": "demonios", "valor": -5 } }]
+          }
+        },
+        {
+          "texto": "Atacar o posto de frente",
+          "resultado": {
+            "texto": ["Os vigias sentem o grupo chegando muito antes de ver."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "demonio-menor", "quantidade": 2 }], "vitoria": { "texto": ["O posto cai. A caravana passa, e a vila manda um saco de maçãs como agradecimento."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }] }, "derrota": { "texto": ["Os vigias chamam reforço, e o grupo recua. A caravana espera mais uma semana."] } } }]
+          }
+        },
+        {
+          "texto": "Guiar a caravana por um caminho mais longo",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr - 1" },
+          "sucesso": { "texto": ["Dois dias a mais, por uma trilha de pastor, e nenhum demônio. A caravana chega com tudo."], "efeitos": [{ "xp": 6 }, { "tempo": 1 }, { "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }] },
+          "falha": { "texto": ["A trilha de pastor some num barranco. A caravana chega, mas perde uma carroça e o grupo perde a paciência."], "efeitos": [{ "xp": 3 }, { "tempo": 1 }, { "dano": 10 }] }
+        }
+      ]
+    },
+    {
+      "id": "acampamento",
+      "titulo": "Fogueira na estrada",
+      "categoria": "calmaria",
+      "lugar": ["estrada-do-norte", "floresta-dos-monstros"],
+      "periodo": "noite",
+      "intervalo": 3,
+      "texto": [
+        "Fogueira, cobertor, sopa de raiz. Uma noite de estrada como tantas, com o céu do norte tão limpo que dá para ver estrela que não tem nome.",
+        { "quando": { "lembra": "flor-da-estatua" }, "texto": "Alguém do grupo acha, na beira da estrada, um tufo da mesma flor azul da estátua, e guarda uma no livro." },
+        { "quando": { "fato": { "tipo": "resgate", "dias": 10 } }, "texto": "A conversa volta, sem ninguém querer, para quem o grupo ajudou nestes dias, e para onde essa gente estará daqui a cem anos." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar acordado olhando as estrelas",
+          "resultado": {
+            "texto": ["Uma estrela cadente, depois outra. Ninguém faz pedido, mas todo mundo fica quieto do mesmo jeito."],
+            "efeitos": [{ "xp": 2 }, { "curar": 20 }, { "relacao": { "quem": "sequito", "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Dormir cedo e sair antes do sol",
+          "resultado": { "texto": ["O frio da madrugada acorda todo mundo melhor do que qualquer sino."], "efeitos": [{ "curar": 30 }] }
+        }
+      ]
+    },
+    {
+      "id": "barreira-no-passo",
+      "titulo": "A barreira antiga",
+      "categoria": "companion",
+      "lugar": ["estrada-do-norte", "labirinto", "floresta-dos-monstros"],
+      "intervalo": 4,
+      "companion": {},
+      "texto": [
+        "Uma barreira mágica fecha a passagem entre duas rochas, velha como a estrada. Quem a ergueu morreu faz tempo; ela continua fazendo o trabalho, e o trabalho agora é atrapalhar.",
+        { "fala": "companion", "texto": "Não precisa quebrar. Deixa eu tentar do meu jeito primeiro." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} tentar do próprio jeito",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["{companion} não quebra a barreira: acha o ponto onde ela foi costurada e passa por ali, como quem passa por uma porta. O grupo atravessa atrás, e a barreira continua inteira, de pé, protegendo nada."],
+            "efeitos": [{ "xp": 8 }, { "relacao": { "quem": "companion", "confianca": 3, "respeito": 3 } }, { "lembrar": { "tipo": "ajuda", "texto": "{companion} abriu caminho pela barreira antiga sem quebrá-la.", "pessoa": "companion", "chave": "barreira-antiga", "peso": 1 } }]
+          },
+          "falha": {
+            "texto": ["A barreira responde à tentativa de {companion} com um estalo que joga todo mundo no chão. Ela não abre, mas aprende o grupo: na segunda tentativa, no dia seguinte, deixa passar."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }, { "tempo": 1 }, { "relacao": { "quem": "companion", "confianca": 1 } }]
+          }
+        },
+        {
+          "texto": "Quebrar a barreira na força",
+          "teste": { "tipo": "fisico", "dificuldade": "dr + 1" },
+          "sucesso": { "texto": ["A barreira estoura como vidro. Do outro lado, um vale que ninguém visitava faz oitenta anos."], "efeitos": [{ "xp": 6 }] },
+          "falha": { "texto": ["A barreira aguenta e devolve a força em dobro. O grupo dá a volta pela montanha, com um dia de atraso e o braço doendo."], "efeitos": [{ "xp": 3 }, { "dano": 20 }, { "tempo": 1 }] }
+        },
+        { "texto": "Dar a volta pela montanha", "resultado": { "texto": ["Um dia a mais de caminhada. A barreira fica lá, fazendo o trabalho dela."], "efeitos": [{ "tempo": 1 }] } }
+      ]
+    },
+    {
+      "id": "companion-ferida",
+      "titulo": "A mão do curandeiro",
+      "categoria": "companion",
+      "lugar": ["vila-do-sacerdote", "vila-da-estatua", "granat"],
+      "intervalo": 3,
+      "companion": { "ferida": true },
+      "texto": [
+        "{companion} está mancando há dois dias e jura que não é nada. A ferida diz outra coisa: está quente, vermelha, e fedendo a mana de monstro.",
+        "Na vila, um curandeiro idoso olha a ferida e fala em semanas de repouso. Na igreja, dizem que o sacerdote resolve em uma tarde, se estiver sóbrio."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar as semanas que o curandeiro pede",
+          "resultado": {
+            "texto": ["Não são semanas: são quatro dias de chá ruim, cama dura e reclamação. {companion} sai de lá andando direito, e com uma receita de chá que jura nunca mais tomar."],
+            "efeitos": [{ "curar": 50 }, { "tempo": 2 }, { "relacao": { "quem": "companion", "confianca": 3, "lealdade": 2 } }]
+          }
+        },
+        {
+          "texto": "Ir até a igreja atrás da magia de cura",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["O sacerdote está sóbrio, e de bom humor. Uma tarde, um feitiço de luz, e a ferida fecha sem marca. Ele não aceita pagamento, só uma conversa."], "efeitos": [{ "curar": 45 }, { "reputacao": { "faccao": "povo-do-norte", "valor": 3 } }, { "relacao": { "quem": "companion", "confianca": 2 } }] },
+          "falha": { "texto": ["O sacerdote não está sóbrio. A cura funciona pela metade, e {companion} fica com uma cicatriz em forma de estrela que vai contar como história de guerra."], "efeitos": [{ "curar": 25 }, { "relacao": { "quem": "companion", "amizade": 1 } }] }
+        },
+        {
+          "texto": "Tirar a mana de monstro da ferida com as próprias mãos",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Um Talent de cura: a ferida não precisa de semanas, precisa de quem saiba o que está olhando.",
+          "resultado": { "texto": ["{contractor} puxa a mana podre da ferida devagar, como quem tira espinho, e fica com {companion} até a febre baixar. De manhã, a perna aguenta o peso, e {companion} faz questão de carregar a mochila de {contractor}."], "efeitos": [{ "curar": 50 }, { "relacao": { "quem": "companion", "amizade": 3, "confianca": 3 } }] }
+        }
+      ]
+    },
+    {
+      "id": "grimorio-proibido",
+      "titulo": "O grimório da vila",
+      "categoria": "faccao",
+      "lugar": ["ausserst", "vila-do-sacerdote", "granat"],
+      "quando": { "flag": { "nome": "jornada", "min": 2 } },
+      "intervalo": 8,
+      "texto": [
+        "Um enviado da Associação Mágica Continental procura um grimório que uma família de camponeses guarda há gerações no forro do telhado. A Associação quer o livro para o acervo; a família quer o livro porque é a única lembrança de uma bisavó maga.",
+        "Os dois lados pedem ajuda ao grupo, cada um com a sua razão."
+      ],
+      "escolhas": [
+        {
+          "texto": "Convencer a família a entregar o grimório à Associação",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["A família entrega, com a promessa por escrito de poder visitar o livro no acervo quando quiser. O enviado da Associação, surpreso, assina."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "associacao-magica", "valor": 10 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 3 } }] },
+          "falha": { "texto": ["A família se fecha. O enviado vai embora de mãos vazias e com o nome do grupo anotado entre os que atrapalharam."], "efeitos": [{ "xp": 3 }, { "reputacao": { "faccao": "associacao-magica", "valor": -5 } }] }
+        },
+        {
+          "texto": "Ficar do lado da família e mandar o enviado embora",
+          "resultado": {
+            "texto": ["O enviado não discute; anota. A família dá ao grupo o jantar daquela noite e uma cópia, a mão, da primeira página do grimório."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 10 } }, { "reputacao": { "faccao": "associacao-magica", "valor": -10 } }]
+          }
+        },
+        {
+          "texto": "Copiar o grimório inteiro de noite e deixar o original onde está",
+          "teste": { "tipo": "tecnico", "dificuldade": 5 },
+          "sucesso": { "texto": ["Uma noite inteira de vela e pena. O grupo fica com a cópia, a família com o original, e a Associação, por enquanto, sem nada. Ninguém precisa saber."], "efeitos": [{ "xp": 8 }, { "flag": { "nome": "magia", "somar": 1 } }] },
+          "falha": { "texto": ["O dono da casa acorda com a luz da vela. A cópia fica pela metade e a confiança da família, por inteiro, perdida."], "efeitos": [{ "xp": 3 }, { "reputacao": { "faccao": "povo-do-norte", "valor": -10 } }] }
+        }
+      ]
+    },
+    {
+      "id": "dia-do-heroi",
+      "titulo": "Dia do herói",
+      "categoria": "evento",
+      "lugar": "vila-da-estatua",
+      "quando": { "evento": "festa-do-heroi" },
+      "intervalo": 20,
+      "texto": [
+        "Bandeirinhas na praça, a estátua de Himmel lavada e enfeitada, crianças vestidas de herói com espada de pau. O velho da vila conta, de novo, a história do grupo que derrotou o Rei Demônio, e este ano o herói tem dois metros de altura.",
+        { "quando": { "lembra": "flor-da-estatua" }, "texto": "As flores azuis em volta da estátua são o orgulho da festa, e ninguém deixa o grupo pagar nada." },
+        { "quando": { "lembra": "tregua-de-granat" }, "texto": "Um viajante de Granat reconhece o grupo e acrescenta à história do velho um capítulo novo, sobre forasteiros e uma trégua de demônios." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar a montar a festa",
+          "resultado": { "texto": ["Mesas, lanternas, uma panela enorme de ensopado. No fim da noite, a vila inteira canta uma música sobre o herói que ninguém sabe se ele gostaria."], "efeitos": [{ "xp": 3 }, { "curar": 20 }, { "reputacao": { "faccao": "povo-do-norte", "valor": 5 } }] }
+        },
+        {
+          "texto": "Ouvir o velho da vila até o fim",
+          "resultado": { "texto": ["Entre um exagero e outro, o velho conta de uma cabana de pedra no fundo da floresta, onde uma maga antiga morava, e onde o herói não entrou porque a elfa do grupo pediu para ficar sozinha."], "efeitos": [{ "xp": 3 }, { "descobrir": "cabana-de-flamme" }] }
+        },
+        { "texto": "Ver a festa de longe", "resultado": { "texto": ["Do alto da colina, a praça parece uma lanterna acesa no meio do campo."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "rastro-da-cabana",
+      "titulo": "A barreira que ninguém vê",
+      "categoria": "investigacao",
+      "lugar": ["floresta-dos-monstros", "ausserst"],
+      "quando": { "lugarEscondido": true },
+      "intervalo": 3,
+      "texto": [
+        "Um caçador da região jura que, num certo trecho da floresta, os pássaros fazem uma curva no ar, como se desviassem de uma parede. Numa livraria de Äußerst, um grimório velho fala de uma Grande Maga que escondia a casa com uma barreira que só se vê de olho fechado."
+      ],
+      "escolhas": [
+        {
+          "texto": "Procurar a curva dos pássaros na floresta",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Três dias olhando para o céu. No terceiro, o grupo vê a curva e anda na direção dela, de olho fechado. Quando abre, há uma cabana de pedra coberta de hera e um campo de flores fora de estação."], "efeitos": [{ "xp": 6 }, { "descobrir": "cabana-de-flamme" }] },
+          "falha": { "texto": ["Pássaros fazem muitas curvas, descobre o grupo. Nenhuma delas leva a lugar nenhum. Ainda."], "efeitos": [{ "xp": 1 }, { "tempo": 1 }] }
+        },
+        {
+          "texto": "Decifrar o grimório velho da livraria",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": { "texto": ["O grimório não diz onde, diz como: a barreira se mostra para quem não tem pressa. Na floresta, o grupo senta, espera, e a cabana aparece entre as árvores no fim da tarde."], "efeitos": [{ "xp": 6 }, { "descobrir": "cabana-de-flamme" }] },
+          "falha": { "texto": ["A letra é de oitocentos anos atrás e o vocabulário também. O livreiro cobra pela hora de leitura."], "efeitos": [{ "xp": 1 }] }
+        },
+        { "texto": "Deixar a barreira em paz", "resultado": { "texto": ["Tem coisa que quer ficar escondida. Os pássaros continuam fazendo curva."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "notas-de-flamme",
+      "titulo": "As notas de Flamme",
+      "categoria": "exploracao",
+      "raro": true,
+      "unica": true,
+      "lugar": "cabana-de-flamme",
+      "texto": [
+        "Dentro da cabana, poeira de séculos, uma mesa e uma estante de grimórios. A maioria é falsa: Flamme gostava de deixar livros de mentira para quem viesse procurar. Um deles não é. Tem a letra dela e fala de um lugar onde as almas descansam, lá no extremo norte.",
+        "No campo de flores lá fora, uma magia antiga faz as flores brotarem sozinhas, ano após ano, para ninguém."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ler as notas de Flamme com cuidado",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["As notas falam de um lugar chamado Aureole, onde quem morreu ainda pode ser encontrado, e do caminho até lá. O grupo copia o que entende e deixa o original na estante, para quem vier depois."],
+            "efeitos": [{ "xp": 14 }, { "flag": { "nome": "magia", "somar": 1 } }, { "lembrar": { "tipo": "segredo", "texto": "O grupo leu as notas de Flamme sobre o lugar onde as almas descansam.", "chave": "notas-de-flamme", "peso": 3, "eco": "Em {lugar}, quem passa pela floresta jura ver um campo de flores onde antes não havia nada." } }]
+          },
+          "falha": {
+            "texto": ["Um dos livros falsos tem uma armadilha de verdade, uma piada de quatrocentos anos que ainda funciona. O grupo sai com fuligem na cara e meia página copiada."],
+            "efeitos": [{ "xp": 6 }, { "dano": 15 }]
+          }
+        },
+        {
+          "texto": "Levar uma muda do campo de flores para a estátua do herói",
+          "resultado": {
+            "texto": ["A flor pega na praça da vila, e a magia vai junto: em uma semana, a estátua de Himmel está cercada por um campo que floresce o ano inteiro."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "lacos", "somar": 1 } }, { "reputacao": { "faccao": "povo-do-norte", "valor": 10 } }]
+          }
+        },
+        { "texto": "Fechar a porta e deixar tudo como estava", "resultado": { "texto": ["A cabana volta a sumir atrás da barreira. Algumas coisas pertencem a quem já foi."], "efeitos": [{ "xp": 3 }] } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_sobre": "Personalidades de Bleach (traços e interesses de dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Kurosaki Ichigo", "obra": "Bleach", "tracos": ["leal", "orgulhosa"], "interesses": ["treino", "musica"] },
+    { "nome": "Kuchiki Rukia", "obra": "Bleach", "tracos": ["seria", "orgulhosa"], "interesses": ["leitura", "compras"] },
+    { "nome": "Inoue Orihime", "obra": "Bleach", "tracos": ["gentil", "alegre"], "interesses": ["comida", "natureza"] },
+    { "nome": "Ishida Uryuu", "obra": "Bleach", "tracos": ["calculista", "orgulhosa"], "interesses": ["leitura", "tecnologia"] },
+    { "nome": "Yasutora Sado/Chad", "obra": "Bleach", "tracos": ["leal", "timida"], "interesses": ["musica", "natureza"] },
+    { "nome": "Abarai Renji", "obra": "Bleach", "tracos": ["competitiva", "leal"], "interesses": ["treino", "comida"] },
+    { "nome": "Kisuke Urahara", "obra": "Bleach", "tracos": ["calculista", "alegre"], "interesses": ["tecnologia", "magia"] },
+    { "nome": "Matsumoto Rangiku", "obra": "Bleach", "tracos": ["alegre", "gentil"], "interesses": ["festa", "compras"] }
+  ]
+}

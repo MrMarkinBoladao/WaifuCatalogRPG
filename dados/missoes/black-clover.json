@@ -1,0 +1,40 @@
+{
+  "missoes": [
+    {
+      "id": "patrulha-de-kiten",
+      "titulo": "Patrulha em Kiten",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Black Clover" },
+      "descricao": ["A fronteira com o Reino Diamante tem mais buracos do que patrulhas. Um posto dos Cavaleiros Mágicos em Kiten aceitou ajuda de fora, e a Company aceitou por vocês. Vença três lutas na região e volte inteiro."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "10 + dr*5",
+      "prazoDias": 7
+    },
+    {
+      "id": "estrelas-do-trevo",
+      "titulo": "Estrelas para quem não tem esquadrão",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Black Clover", "campanhaEmAberto": true },
+      "descricao": ["Alguém na Company quer saber se gente sem grimório de trevo consegue mudar a história do reino. Acompanhe o Olho do Sol da Meia-Noite de perto e feche dois capítulos da história."],
+      "objetivos": [{ "tipo": "capitulo", "quantidade": 2, "descricao": "Fechar capítulos da história" }],
+      "recompensa": "30 + dr*20",
+      "prazoDias": 16
+    },
+    {
+      "id": "relicario-da-masmorra",
+      "titulo": "Relicário da masmorra",
+      "escopo": "quick",
+      "categoria": "Retrievals",
+      "quando": { "obra": "Black Clover" },
+      "descricao": ["Um colecionador da Company quer uma peça de masmorra do Reino do Trevo, das que só respondem a quem entende de mana. Explore e passe num teste místico."],
+      "objetivos": [
+        { "tipo": "explorar", "quantidade": 3, "descricao": "Explorar" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "mistico" }, "descricao": "Passar num teste místico" }
+      ],
+      "recompensa": "8 + dr*6",
+      "prazoDias": 8
+    }
+  ]
+}

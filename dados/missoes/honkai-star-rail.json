@@ -1,0 +1,44 @@
+{
+  "missoes": [
+    {
+      "id": "patrulha-das-planicies",
+      "titulo": "Patrulha das planícies",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Honkai: Star Rail", "condicaoDoMundo": "Belobog" },
+      "descricao": ["O Fragmentum está brotando mais perto das muralhas de Belobog a cada semana, e a Guarda Juba de Prata não tem gente para todas as rondas. Um cliente da Company quer as Planícies Nevadas mais limpas. Vença três lutas."],
+      "objetivos": [
+        { "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }
+      ],
+      "recompensa": "10 + dr*5",
+      "prazoDias": 7
+    },
+    {
+      "id": "estudo-do-fragmentum",
+      "titulo": "Amostras de Fragmentum",
+      "escopo": "quick",
+      "categoria": "Retrievals",
+      "quando": { "obra": "Honkai: Star Rail", "condicaoDoMundo": "Belobog" },
+      "descricao": ["Um pesquisador da Company quer entender como o Fragmentum de um Stellaron cresce num mundo congelado. Explore as galerias de Jarilo-VI e passe por um teste místico perto dos cristais."],
+      "objetivos": [
+        { "tipo": "explorar", "quantidade": 3, "descricao": "Explorar" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "mistico" }, "descricao": "Passar num teste místico" }
+      ],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 8
+    },
+    {
+      "id": "as-duas-belobogs",
+      "titulo": "As duas Belobogs",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Honkai: Star Rail", "condicaoDoMundo": "Belobog", "campanhaEmAberto": true },
+      "descricao": ["Alguém na Company apostou que gente de fora consegue mudar o rumo de Belobog antes que a cidade de cima e o Subsolo se partam de vez. Faça a história andar dois capítulos."],
+      "objetivos": [
+        { "tipo": "capitulo", "quantidade": 2, "descricao": "Concluir capítulos da história deste mundo" }
+      ],
+      "recompensa": "50 + dr*25",
+      "prazoDias": 14
+    }
+  ]
+}

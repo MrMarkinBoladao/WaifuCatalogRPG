@@ -1,0 +1,206 @@
+{
+  "_sobre": "Fullmetal Alchemist (Brotherhood): Amestris, do milagre falso de Lior ao Laboratório 5. O mapa vale para as duas condições da lista oficial: sem condição (o começo da história, DR 3) e Brotherhood (Promised Day), DR 5. A campanha 'A pedra filosofal' só começa sem condição; no Promised Day o grupo chega tarde demais para ela, e as cenas soltas com gente que já morreu até lá (Maes Hughes, as quimeras do Devil's Nest) também não acontecem. As versões do anime de 2003 e de Conqueror of Shamballa ficam fora dos encontros.",
+  "id": "fullmetal-alchemist",
+  "obra": "Fullmetal Alchemist",
+  "moeda": { "formato": "{v} cenz", "porDolar": 100 },
+  "tema": { "destaque": "#d4a73a", "segunda": "#7a2e2a", "clima": "Para obter algo, é preciso perder algo de igual valor." },
+  "lugares": [
+    {
+      "id": "resembool",
+      "nome": "Resembool",
+      "descricao": "Uma vila de pastos verdes no leste, com ovelhas, uma estação de trem pequena e a oficina de automail das Rockbell no alto do morro.",
+      "tags": ["povoado", "seguro", "tecnologia"],
+      "inicio": true,
+      "calmo": "Resembool {periodo} é vento no capim e um cachorro latindo de longe. Da oficina no morro vem o barulho de uma chave inglesa."
+    },
+    {
+      "id": "east-city",
+      "nome": "East City",
+      "descricao": "A capital do leste: quartel-general do Comando Leste, praças de tijolo, uma estação movimentada e casas de alquimistas do Estado nos bairros altos.",
+      "tags": ["cidade", "lei", "mercado", "taverna"],
+      "calmo": "East City {periodo} tem cheiro de carvão e café. Na frente do quartel, um soldado boceja e acerta o quepe quando vê o grupo."
+    },
+    {
+      "id": "central",
+      "nome": "Central City",
+      "descricao": "A capital de Amestris: avenidas largas, o quartel-general do Comando Central, a biblioteca militar e, nos arredores, prédios do governo que ninguém lembra para que servem.",
+      "tags": ["cidade", "lei", "mercado"],
+      "calmo": "Central {periodo} é uniforme azul para todo lado. Ninguém olha muito tempo para ninguém."
+    },
+    {
+      "id": "lior",
+      "nome": "Lior",
+      "descricao": "Uma cidade no deserto do leste, de casas cor de areia, onde um padre faz milagres em nome do deus-sol Leto e os fiéis lotam o templo.",
+      "tags": ["povoado", "templo", "mercado"],
+      "calmo": "Lior {periodo} tem o rádio da praça transmitindo o sermão, e gente parando no meio da rua para rezar."
+    },
+    {
+      "id": "deserto",
+      "nome": "Deserto do leste",
+      "descricao": "Areia, rocha e as ruínas de Ishval: casas de barro destruídas na guerra de extermínio, onde só sobraram o vento e quem não tem para onde ir.",
+      "tags": ["ermo", "ruinas", "ceu-aberto"],
+      "calmo": "O deserto {periodo} está vazio. Uma parede de barro com marcas de tiro faz sombra para ninguém."
+    },
+    {
+      "id": "rush-valley",
+      "nome": "Rush Valley",
+      "descricao": "A meca do automail, numa garganta entre montanhas: oficinas uma do lado da outra, vitrines de braços de aço e gente testando prótese nova na calçada.",
+      "tags": ["cidade", "mercado", "tecnologia", "montanha"],
+      "calmo": "Rush Valley {periodo} é martelo, faísca e propaganda gritada de porta em porta. Alguém exibe uma perna de automail como quem exibe um carro."
+    },
+    {
+      "id": "ferrovia",
+      "nome": "Linha férrea do leste",
+      "descricao": "Os trilhos que ligam Resembool, East City, Lior e Central: vagões de madeira, estações no meio do nada e horas de paisagem plana.",
+      "tags": ["estrada", "tecnologia"],
+      "calmo": "O trem sacode {periodo} pela planície. No vagão, um vendedor oferece sanduíche pela terceira vez."
+    },
+    {
+      "id": "laboratorio-5",
+      "nome": "Laboratório 5",
+      "descricao": "Um presídio desativado nos arredores de Central, com placas de 'perigo de desabamento'. Embaixo dele, corredores e um círculo de transmutação gravado no chão.",
+      "tags": ["ruinas", "subterraneo", "sobrenatural"],
+      "escondido": true,
+      "calmo": "O Laboratório 5 {periodo} pinga água das rachaduras. O círculo no chão continua lá, apagado, esperando."
+    }
+  ],
+  "personagens": {
+    "foraDosEncontros": ["Trisha Elric", "Father/ The Dwarf in the Flask", "Nina Tucker", "Selim Bradley/ Pride", "King Bradley/Wrath", "Ling Yao/Greed"],
+    "subsForaDosEncontros": ["2003 Anime", "Conqueror of Shambala"],
+    "elencoDaEpoca": [
+      {
+        "condicao": "Promised Day",
+        "nomes": ["Edward Elric", "Alphonse Elric", "Winry Rockbell", "Roy Mustang/Flame Alchemist", "Riza Hawkeye", "Alex Louis Armstrong", "Olivier Mira Armstrong", "Izumi Curtis", "Sig Curtis", "Scar", "Van Hohenheim", "Envy", "Sloth", "Ling Yao", "Lan Fan", "Mei Chang", "Jean Havoc", "Heymans Breda", "Vato Falman", "Rebecca Catalina", "Maria Ross", "Sheska", "Tim Marcoh", "Grumman", "Miles", "Buccaneer", "Jerso", "Zampano", "Darius", "Heinkel", "Solf J.Kimblee", "Pinako Rockbell", "Paninya", "Fu", "Yoki"]
+      }
+    ],
+    "grupos": {
+      "alquimistas": ["Edward Elric", "Alphonse Elric", "Roy Mustang/Flame Alchemist", "Alex Louis Armstrong", "Izumi Curtis", "Tim Marcoh", "Solf J.Kimblee", "Basque Grand", "Isaac McDougal", "Shou Tucker"],
+      "militares": ["Roy Mustang/Flame Alchemist", "Riza Hawkeye", "Maes Hughes", "Jean Havoc", "Heymans Breda", "Vato Falman", "Rebecca Catalina", "Maria Ross", "Alex Louis Armstrong", "Olivier Mira Armstrong", "Grumman", "Miles", "Buccaneer", "Basque Grand"],
+      "time-de-mustang": ["Roy Mustang/Flame Alchemist", "Riza Hawkeye", "Jean Havoc", "Heymans Breda", "Vato Falman", "Maes Hughes", "Rebecca Catalina", "Maria Ross"],
+      "homunculos": ["Lust", "Envy", "Gluttony", "Greed"],
+      "quimeras": ["Martel", "Dolcetto", "Jerso", "Zampano", "Darius", "Heinkel"],
+      "ninho-do-diabo": ["Greed", "Martel", "Dolcetto"],
+      "civis": ["Winry Rockbell", "Pinako Rockbell", "Paninya", "Sheska"],
+      "xing": ["Ling Yao", "Lan Fan", "Fu", "May Chang", "Mei Chang"]
+    },
+    "rotinas": {
+      "Winry Rockbell": { "manha": "resembool", "tarde": "resembool", "noite": "resembool" },
+      "Pinako Rockbell": { "manha": "resembool", "tarde": "resembool", "noite": "resembool" },
+      "Paninya": { "manha": "rush-valley", "tarde": "rush-valley" },
+      "Maes Hughes": { "manha": "central", "tarde": "east-city" },
+      "Roy Mustang/Flame Alchemist": { "manha": "east-city", "tarde": "east-city" },
+      "Riza Hawkeye": { "manha": "east-city", "tarde": "east-city" },
+      "Sheska": { "manha": "central", "tarde": "central" },
+      "Father Cornello": { "manha": "lior", "tarde": "lior", "noite": "lior" },
+      "Shou Tucker": { "manha": "east-city", "tarde": "east-city", "noite": "east-city" }
+    }
+  },
+  "inimigos": {
+    "soldado": { "nome": "Soldado de Amestris" },
+    "guarda": { "nome": "Polícia militar" },
+    "bandido": { "nome": "Bandoleiro do deserto" },
+    "capanga": { "nome": "Capanga armado" },
+    "veterano": { "nome": "Alquimista renegado" },
+    "cultista": { "nome": "Fiel armado de Leto" },
+    "fera": { "nome": "Quimera de laboratório", "figurante": false },
+    "fera-grande": { "nome": "Quimera de combate", "figurante": false },
+    "automato": { "nome": "Armadura com alma presa", "figurante": false },
+    "assassino": { "nome": "Executor sem rosto" }
+  },
+  "faccoes": {
+    "time-de-mustang": { "nome": "O time do Coronel Mustang", "grupo": "time-de-mustang", "rivais": ["homunculos"] },
+    "homunculos": { "nome": "Os homúnculos", "grupo": "homunculos", "rivais": ["time-de-mustang", "ninho-do-diabo"] },
+    "ninho-do-diabo": { "nome": "Devil's Nest", "grupo": "ninho-do-diabo", "rivais": ["homunculos"] }
+  },
+  "eventos": [
+    {
+      "id": "exame-estadual",
+      "nome": "Exame de Alquimista do Estado",
+      "descricao": "Uma vez por temporada, o Comando Central abre o exame para alquimistas do Estado: prova escrita, entrevista e uma demonstração diante dos generais.",
+      "dias": { "cada": 60, "deslocamento": 25, "duracao": 2 },
+      "lugar": "central"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "a-pedra-filosofal",
+      "titulo": "A pedra filosofal",
+      "quando": { "nao": { "condicaoDoMundo": "Promised Day" } },
+      "capitulos": [
+        {
+          "titulo": "O milagre de Lior",
+          "objetivo": "Em Lior, um padre faz milagres que nenhuma alquimia explica. Vá até o templo.",
+          "lugar": "lior",
+          "situacoes": ["obras/fullmetal-alchemist/milagre-de-lior"],
+          "concluido": { "flag": { "nome": "pedra", "min": 1 } }
+        },
+        {
+          "titulo": "A casa de Tucker",
+          "objetivo": "O alquimista que criou uma quimera que fala mora em East City. Vá até a casa dele.",
+          "lugar": "east-city",
+          "situacoes": ["obras/fullmetal-alchemist/a-casa-de-tucker"],
+          "concluido": { "flag": { "nome": "pedra", "min": 2 } }
+        },
+        {
+          "titulo": "O homem da cicatriz",
+          "objetivo": "Alquimistas do Estado estão morrendo nas ruas de East City, à noite. Esteja lá quando o assassino aparecer.",
+          "lugar": "east-city",
+          "periodo": "noite",
+          "situacoes": ["obras/fullmetal-alchemist/cicatriz"],
+          "concluido": { "flag": { "nome": "pedra", "min": 3 } }
+        },
+        {
+          "titulo": "As anotações de Marcoh",
+          "objetivo": "A pesquisa sobre a pedra queimou com a biblioteca, mas uma funcionária de Central decorou tudo. Procure por ela.",
+          "lugar": "central",
+          "quando": { "flag": { "nome": "principio", "min": 1 } },
+          "situacoes": ["obras/fullmetal-alchemist/anotacoes-de-marcoh"],
+          "concluido": { "flag": { "nome": "pedra", "min": 4 } }
+        },
+        {
+          "titulo": "A oferta",
+          "objetivo": "Alguém deixou um bilhete no hotel: uma cabine reservada no trem para Central, e a promessa de contar o segredo da pedra.",
+          "lugar": "ferrovia",
+          "quando": { "flag": { "nome": "principio", "max": 0 } },
+          "situacoes": ["obras/fullmetal-alchemist/oferta-de-lust"],
+          "concluido": { "flag": { "nome": "pedra", "min": 4 } }
+        },
+        {
+          "titulo": "O Laboratório 5",
+          "objetivo": "Tudo aponta para um presídio desativado nos arredores de Central. Vá até lá à noite.",
+          "lugar": "central",
+          "periodo": "noite",
+          "situacoes": ["obras/fullmetal-alchemist/laboratorio-cinco"],
+          "concluido": { "flag": { "nome": "pedra", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "o-preco",
+          "titulo": "O preço",
+          "quando": { "flag": "pedra-na-mao" },
+          "texto": "A pedra vermelha cabe na palma da mão de {contractor} e pesa mais do que deveria. Funciona: transmuta sem círculo, cura o que não tem cura, abre portas. De noite, às vezes, dá para ouvir as vozes dentro dela. O grupo aprende a dormir com o barulho."
+        },
+        {
+          "id": "troca-equivalente",
+          "titulo": "Troca equivalente",
+          "quando": { "todas": [{ "flag": { "nome": "principio", "min": 3 } }, { "reputacao": { "faccao": "time-de-mustang", "min": 15 } }] },
+          "texto": "O Laboratório 5 vira entulho e os prisioneiros saem vivos. O coronel de East City guarda o relatório do grupo numa gaveta trancada, junto com o que ainda não pode provar. Não houve pedra, nem atalho. Houve gente que voltou para casa, e em Amestris isso é um começo."
+        },
+        {
+          "id": "aliado-das-sombras",
+          "titulo": "Aliado das sombras",
+          "quando": { "flag": { "nome": "principio", "max": -2 } },
+          "texto": "Os homúnculos não agradecem, mas lembram. Um bilhete aparece no hotel de vez em quando, com um endereço e uma hora. O grupo vai, faz o serviço e recebe bem. Ninguém em Amestris sabe o nome de {contractor}, e é melhor assim."
+        },
+        {
+          "id": "caminho-proprio",
+          "titulo": "Um caminho próprio",
+          "quando": { "flag": { "nome": "principio", "min": 1 } },
+          "texto": "O segredo da pedra não tem nada de milagre, e o grupo sabe disso agora. Fica a escolha de não usar o atalho, mesmo podendo. O trem para Resembool sai cedo, e a oficina do morro tem sempre chá."
+        }
+      ],
+      "fim": "O Laboratório 5 fica para trás, e com ele a pergunta de quanto vale uma pedra. Amestris continua de pé, com o mesmo governo e os mesmos segredos. O grupo sabe um pouco mais deles do que devia."
+    }
+  ]
+}

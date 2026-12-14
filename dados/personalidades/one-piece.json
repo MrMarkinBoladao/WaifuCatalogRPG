@@ -1,0 +1,13 @@
+{
+  "_sobre": "Personalidades de One Piece (traços e interesses de dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Monkey D. Luffy", "obra": "One Piece", "tracos": ["alegre", "leal"], "interesses": ["comida", "festa"] },
+    { "nome": "Roronoa Zoro", "obra": "One Piece", "tracos": ["seria", "competitiva", "leal"], "interesses": ["treino", "descanso"] },
+    { "nome": "Nami", "obra": "One Piece", "tracos": ["calculista", "alegre"], "interesses": ["compras", "natureza"] },
+    { "nome": "Usopp", "obra": "One Piece", "tracos": ["timida", "alegre"], "interesses": ["tecnologia", "festa"] },
+    { "nome": "Sanji", "obra": "One Piece", "tracos": ["gentil", "orgulhosa"], "interesses": ["comida", "musica"] },
+    { "nome": "Nico Robin", "obra": "One Piece", "tracos": ["seria", "calculista"], "interesses": ["leitura", "natureza"] },
+    { "nome": "Kaya", "obra": "One Piece", "tracos": ["gentil", "timida"], "interesses": ["leitura", "descanso"] },
+    { "nome": "Nojiko", "obra": "One Piece", "tracos": ["leal", "seria"], "interesses": ["natureza", "comida"] }
+  ]
+}

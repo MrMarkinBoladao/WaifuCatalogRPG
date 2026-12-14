@@ -1,0 +1,830 @@
+{
+  "_sobre": "Fullmetal Alchemist: a campanha 'A pedra filosofal' (flags pedra e principio; ver dados/mundos/fullmetal-alchemist.json) e a vida em Amestris. A flag principio soma o jeito do contractor diante da pedra: proteger gente, contar a verdade e recusar atalhos sobem; comprar segredos, aceitar ofertas e usar vidas como moeda descem. Ela escolhe a rota do quarto capítulo (as anotações de Marcoh ou a oferta de Lust) e, com a reputação no time de Mustang, o final. As cenas com quem morre antes do Promised Day não acontecem nessa condição.",
+  "comum": { "quando": { "obra": "Fullmetal Alchemist" } },
+  "situacoes": [
+    {
+      "id": "milagre-de-lior",
+      "titulo": "O milagre de Lior",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "lior",
+      "alvo": { "nome": "Father Cornello", "obra": "Fullmetal Alchemist" },
+      "texto": [
+        "No templo de Lior, {alvo} levanta as mãos diante de duzentos fiéis e transforma flores murchas num girassol de bronze. Ninguém desenha círculo nenhum. O anel no dedo dele brilha vermelho.",
+        "Uma fiel da primeira fila chora de alegria: o padre prometeu trazer de volta o noivo que ela perdeu. Quem entende um pouco de alquimia sabe que nenhuma lei permite isso."
+      ],
+      "escolhas": [
+        {
+          "texto": "Desmascarar o padre diante dos fiéis",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Uma pergunta sobre a lei da troca equivalente, outra sobre o anel, e a voz de {alvo} começa a tremer. O rádio do templo, que transmitia o sermão para a cidade inteira, transmite a confissão também. A fiel da primeira fila não chora mais. Olha para o grupo como quem acorda."],
+            "efeitos": [
+              { "xp": 8 },
+              { "flag": { "nome": "principio", "somar": 1 } },
+              { "lembrar": { "tipo": "vitoria", "texto": "Em Lior, o grupo desmascarou o falso milagre do padre diante da cidade.", "chave": "lior-desmascarada", "peso": 2, "eco": "Em Lior, o rádio da praça agora toca música, e ninguém mais reza na rua quando passa o grupo." } },
+              { "flag": { "nome": "pedra", "valor": 1 } }
+            ]
+          },
+          "falha": {
+            "texto": ["Os fiéis vaiam o grupo para fora do templo. Mas a fiel da primeira fila segue o grupo até a rua e pergunta, baixinho, se é verdade. Ela mesma conta onde o padre guarda o anel à noite."],
+            "efeitos": [{ "xp": 4 }, { "flag": { "nome": "pedra", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Enfrentar o padre e tirar o anel à força",
+          "resultado": {
+            "texto": ["{alvo} manda os guardas do templo, e depois transmuta uma quimera do chão de pedra."],
+            "efeitos": [
+              { "flag": { "nome": "pedra", "valor": 1 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "cultista", "quantidade": 2 }],
+                  "letal": false,
+                  "vitoria": { "texto": ["O anel cai e racha no chão do templo: era uma pedra imperfeita, que se desfaz em pó vermelho. Sem ela, {alvo} é só um homem velho de batina."], "efeitos": [{ "xp": 10 }, { "flag": { "nome": "principio", "somar": 1 } }] },
+                  "captura": { "texto": ["Sem o anel, {alvo} não tem mais milagre nenhum para vender. Aceita o contrato como quem aceita a última saída de uma cidade que vai querer cobrar dele."] },
+                  "derrota": { "texto": ["O grupo é jogado para fora do templo. Do lado de fora, a cidade ouviu a luta pelo rádio, e os fiéis começam a fazer perguntas que o padre não sabe responder."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Examinar o anel de perto, sem que ele perceba",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/engineering-talent", "talents/psychic-talent"] },
+          "dica": "Um Talent que enxerga o que há dentro das coisas: a pedra do anel não é o que parece.",
+          "resultado": {
+            "texto": ["Um aperto de mão demorado na saída do sermão. A pedra do anel é quente como pele, e dentro dela alguma coisa grita sem som. {contractor} solta a mão de {alvo} rápido demais, e sabe: aquilo foi feito de gente."],
+            "efeitos": [
+              { "xp": 8 },
+              { "flag": { "nome": "principio", "somar": 1 } },
+              { "lembrar": { "tipo": "segredo", "texto": "Em Lior, o grupo sentiu que a pedra do anel do padre era feita de gente.", "chave": "pedra-de-gente", "peso": 2, "eco": "Em Lior, o grupo ainda evita apertar a mão de quem usa anel vermelho." } },
+              { "flag": { "nome": "pedra", "valor": 1 } }
+            ]
+          }
+        },
+        {
+          "texto": "Oferecer ao padre um acordo: silêncio em troca de dinheiro",
+          "resultado": {
+            "texto": ["{alvo} paga sem discutir e promete que o grupo nunca esteve em Lior. Do pó vermelho que cai do anel, ninguém fala."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr" }, { "flag": { "nome": "principio", "somar": -1 } }, { "flag": { "nome": "pedra", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-casa-de-tucker",
+      "titulo": "A casa de Tucker",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "east-city",
+      "alvo": { "nome": "Shou Tucker", "obra": "Fullmetal Alchemist" },
+      "texto": [
+        "A casa de {alvo} é grande, empoeirada e cheia de jaulas. Ele é o Alquimista do Laço da Vida, famoso por uma quimera que falava. A avaliação anual do Estado é daqui a poucos dias, e ele não tem nada de novo para mostrar.",
+        "Nina Tucker, a filha pequena, brinca no corredor com um cachorro enorme. {alvo} olha para os dois de um jeito que ninguém do grupo gosta."
+      ],
+      "escolhas": [
+        {
+          "texto": "Revistar o laboratório do porão enquanto ele conversa com o grupo",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["No porão, um caderno de anotações com a data da avaliação sublinhada e uma página que ninguém deveria escrever: a quimera que falava, dois anos atrás, foi feita da esposa dele. A próxima está planejada, com nome. O grupo sobe com o caderno, e Tucker vê nos olhos de todo mundo que acabou."],
+            "efeitos": [
+              { "xp": 8 },
+              { "flag": { "nome": "principio", "somar": 1 } },
+              { "reputacao": { "faccao": "time-de-mustang", "valor": 10 } },
+              { "lembrar": { "tipo": "resgate", "texto": "Em East City, o grupo achou as anotações de Tucker a tempo e tirou a filha dele de casa.", "chave": "nina-salva", "peso": 3, "eco": "Em East City, uma menina brinca com um cachorro grande no quintal do quartel, cuidada pelos soldados do Comando Leste." } },
+              { "flag": { "nome": "pedra", "valor": 2 } }
+            ]
+          },
+          "falha": {
+            "texto": ["Tucker pega o grupo na escada do porão e grita por socorro, como se os invasores fossem eles. Os soldados que chegam encontram o caderno no chão mesmo assim. O Comando Leste leva Tucker para interrogatório, e a menina para longe dele."],
+            "efeitos": [{ "xp": 4 }, { "dano": 10 }, { "flag": { "nome": "principio", "somar": 1 } }, { "flag": { "nome": "pedra", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Levar a suspeita direto ao Comando Leste",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Um tenente de olhar cansado ouve o grupo até o fim, sem interromper, e manda dois soldados à casa de Tucker na mesma tarde. Nina passa a noite no quartel, comendo biscoito com o cachorro."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "principio", "somar": 1 } }, { "reputacao": { "faccao": "time-de-mustang", "valor": 15 } }, { "flag": { "nome": "pedra", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["A papelada demora. Quando os soldados chegam, Tucker já está algemado por outro motivo: um alquimista do Estado foi visto entrando na casa e saindo furioso. A menina é levada para um orfanato da cidade."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "pedra", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Deixar {companion} ficar com Nina enquanto o grupo enfrenta Tucker",
+          "quando": { "companion": { "min": 1 } },
+          "dica": "Alguém do séquito pode tirar a menina de casa antes de qualquer coisa.",
+          "resultado": {
+            "texto": ["Alguém do grupo leva Nina e o cachorro para tomar sorvete na praça. O resto desce ao porão com {alvo}, que entende rápido demais o que o grupo sabe."],
+            "efeitos": [
+              { "flag": { "nome": "pedra", "valor": 2 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "fera", "quantidade": 1 }],
+                  "letal": false,
+                  "vitoria": { "texto": ["{alvo} fica sentado no chão do porão, no meio das jaulas abertas, repetindo que foi pelo bem da ciência. Os soldados do Comando Leste levam ele embora."], "efeitos": [{ "xp": 10 }, { "flag": { "nome": "principio", "somar": 1 } }, { "reputacao": { "faccao": "time-de-mustang", "valor": 10 } }] },
+                  "captura": { "texto": ["{alvo} assina o contrato com a mão firme demais para quem acabou de perder tudo. A menina e o cachorro ficam com os soldados do Comando Leste, longe dele."] },
+                  "derrota": { "texto": ["Tucker foge pela porta dos fundos com o caderno. A menina continua a salvo, na praça, e é isso que importa naquela noite."], "efeitos": [{ "flag": { "nome": "principio", "somar": 1 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Comprar as anotações de Tucker e ir embora",
+          "resultado": {
+            "texto": ["{alvo} vende metade da pesquisa por um bom preço e não pergunta para quê. O grupo sai com o caderno. Atrás, a porta se fecha sobre o corredor onde a menina ainda brinca."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "-dr" }, { "flag": { "nome": "principio", "somar": -2 } }, { "flag": { "nome": "pedra", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cicatriz",
+      "titulo": "O homem da cicatriz",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "east-city",
+      "periodo": "noite",
+      "alvo": { "nome": "Scar", "obra": "Fullmetal Alchemist" },
+      "texto": [
+        "Chuva em East City. No beco atrás do mercado, um alquimista do Estado recua contra a parede, e na frente dele está {alvo}: um ishvalano alto, com uma cicatriz em X no rosto e um braço tatuado que desmonta tudo o que toca.",
+        { "quando": { "lembra": "nina-salva" }, "texto": "O alquimista encurralado é um dos homens que prenderam Tucker. Reconhece o grupo e grita por ajuda." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ficar entre {alvo} e o alquimista",
+          "resultado": {
+            "texto": ["{alvo} não pergunta quem é o grupo. Avança."],
+            "efeitos": [
+              { "flag": { "nome": "pedra", "valor": 3 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "letal": true,
+                  "vitoria": { "texto": ["{alvo} recua para dentro da chuva, sangrando, e some pelos telhados. O alquimista sobrevive. Na manhã seguinte, o Comando Leste quer saber quem são aquelas pessoas que enfrentaram o assassino de alquimistas e saíram andando."], "efeitos": [{ "xp": 14 }, { "flag": { "nome": "principio", "somar": 1 } }, { "reputacao": { "faccao": "time-de-mustang", "valor": 15 } }] },
+                  "captura": { "texto": ["Caído na lama, {alvo} olha para o contrato como quem olha um deus estrangeiro. Aceita, com uma condição dita entre os dentes: nunca vai transmutar para Amestris."] },
+                  "derrota": { "texto": ["{alvo} derruba o grupo, olha por um instante, e vai embora sem terminar. Não era o grupo que ele procurava. O alquimista fugiu enquanto isso."] },
+                  "fuga": { "texto": ["O grupo puxa o alquimista pelo braço e corre. Os passos de {alvo} somem na chuva antes da esquina."], "efeitos": [{ "flag": { "nome": "principio", "somar": 1 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar a {alvo} o que aconteceu em Ishval",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["{alvo} para. Ninguém de Amestris pergunta isso. Ele conta pouco, com a voz baixa: uma cidade inteira, alquimistas do Estado, uma ordem de extermínio. O alquimista encurralado aproveita para fugir, e {alvo} deixa. Antes de sumir, diz que o grupo deveria perguntar ao exército para que servia aquela guerra."],
+            "efeitos": [
+              { "xp": 10 },
+              { "flag": { "nome": "principio", "somar": 1 } },
+              { "lembrar": { "tipo": "conversa", "texto": "Em East City, o grupo fez Scar falar de Ishval em vez de lutar.", "pessoa": "alvo", "chave": "scar-falou", "peso": 2, "eco": "Nas ruínas de Ishval, alguém deixa água fresca onde o grupo costuma passar, e nunca aparece." } },
+              { "flag": { "nome": "pedra", "valor": 3 } }
+            ]
+          },
+          "falha": {
+            "texto": ["A pergunta chega tarde. {alvo} toca a parede, e a parede vem abaixo. Quando a poeira baixa, o beco está vazio, e o alquimista, por sorte, vivo."],
+            "efeitos": [{ "xp": 4 }, { "dano": 20 }, { "flag": { "nome": "pedra", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Tirar o alquimista pelos telhados sem ser visto",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Uma escada de incêndio, um telhado molhado e uma janela aberta. Quando {alvo} percebe, o beco tem só a chuva."],
+            "efeitos": [{ "xp": 7 }, { "flag": { "nome": "principio", "somar": 1 } }, { "reputacao": { "faccao": "time-de-mustang", "valor": 5 } }, { "flag": { "nome": "pedra", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["A telha escorrega. {alvo} olha para cima, e o grupo foge com o alquimista, mas não sem um braço desmontado pela metade."],
+            "efeitos": [{ "xp": 4 }, { "dano": 25 }, { "flag": { "nome": "pedra", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Não se meter: assistir da esquina",
+          "resultado": {
+            "texto": ["O grupo assiste. De manhã, o jornal de East City tem um nome a mais na lista de alquimistas mortos."],
+            "efeitos": [{ "xp": 2 }, { "flag": { "nome": "principio", "somar": -1 } }, { "flag": { "nome": "pedra", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "anotacoes-de-marcoh",
+      "titulo": "As anotações de Marcoh",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "central",
+      "alvo": { "nome": "Sheska", "obra": "Fullmetal Alchemist" },
+      "texto": [
+        "{alvo} trabalhava na primeira filial da biblioteca de Central, a que pegou fogo. Ela tem memória fotográfica e decorou tudo o que leu, inclusive um diário de receitas culinárias escrito por um alquimista chamado Tim Marcoh.",
+        "Não é um livro de receitas. É uma cifra. E {alvo} pode reescrever as mil páginas de cabeça, se alguém tiver paciência de esperar."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar a reescrever e decifrar as anotações",
+          "teste": { "tipo": "mental", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Cinco dias de papel e café. No fim, a cifra se abre, e a última linha diz o que ninguém queria ler: o ingrediente da pedra filosofal são vidas humanas. Muitas. {alvo} chora, e o grupo não diz nada por um tempo."],
+            "efeitos": [
+              { "xp": 10 },
+              { "afinidade": 20 },
+              { "flag": { "nome": "principio", "somar": 1 } },
+              { "lembrar": { "tipo": "segredo", "texto": "Em Central, o grupo decifrou com Sheska as anotações de Marcoh: a pedra é feita de vidas humanas.", "chave": "segredo-da-pedra", "peso": 3, "eco": "Em Central, a funcionária de memória fotográfica cumprimenta o grupo e muda de assunto rápido, como quem guarda o mesmo segredo." } },
+              { "flag": { "nome": "pedra", "valor": 4 } }
+            ]
+          },
+          "falha": {
+            "texto": ["A cifra resiste. No quinto dia, {alvo} desiste do texto e lembra de outra coisa: uma nota na margem, em letra miúda, falando de um 'Laboratório 5' nos arredores da cidade."],
+            "efeitos": [{ "xp": 5 }, { "afinidade": 10 }, { "flag": { "nome": "pedra", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Quebrar a cifra por padrões, em uma noite",
+          "quando": { "temAlguma": ["talents/algorithm-talent", "talents/administrative-talent"] },
+          "dica": "Algorithm ou Administrative Talent: uma cifra de substituição tem jeito de cifra de substituição.",
+          "resultado": {
+            "texto": ["{contractor} conta as palavras que se repetem, acha a chave e traduz o resto antes do amanhecer. {alvo} acompanha boquiaberta, e depois em silêncio, quando a última linha diz do que a pedra é feita."],
+            "efeitos": [
+              { "xp": 10 },
+              { "afinidade": 25 },
+              { "flag": { "nome": "principio", "somar": 1 } },
+              { "lembrar": { "tipo": "segredo", "texto": "Em Central, o grupo decifrou numa noite as anotações de Marcoh: a pedra é feita de vidas humanas.", "chave": "segredo-da-pedra", "peso": 3, "eco": "Em Central, a funcionária de memória fotográfica ainda guarda a folha com a chave da cifra que o grupo achou." } },
+              { "flag": { "nome": "pedra", "valor": 4 } }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir só o endereço que as anotações escondem",
+          "resultado": {
+            "texto": ["{alvo} acha a nota da margem sem precisar reescrever tudo: Laboratório 5, um presídio desativado. Ela pergunta para que o grupo quer saber. Ninguém responde."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 5 }, { "flag": { "nome": "pedra", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "oferta-de-lust",
+      "titulo": "A oferta",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "ferrovia",
+      "alvo": { "nome": "Lust", "obra": "Fullmetal Alchemist" },
+      "texto": [
+        "A cabine reservada tem cortinas de veludo e uma mulher de vestido preto esperando, com um símbolo de ouroboros na pele. {alvo} serve chá e explica, sem pressa, que quem ela representa gosta de gente que não faz perguntas morais.",
+        "A oferta: o segredo da pedra filosofal, e um lugar perto de quem a fabrica. O preço: um serviço por vez, sem saber para quê."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar a oferta",
+          "resultado": {
+            "texto": ["{alvo} sorri como quem esperava exatamente isso. Escreve um endereço num guardanapo: um presídio desativado nos arredores de Central. 'Lá tem o que vocês querem. E alguém para mostrar.'"],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr" }, { "flag": "aliado-de-lust" }, { "flag": { "nome": "principio", "somar": -1 } }, { "reputacao": { "faccao": "homunculos", "valor": 20 } }, { "flag": { "nome": "pedra", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Recusar e sair da cabine",
+          "resultado": {
+            "texto": ["{alvo} não gosta de recusa. Os dedos dela se alongam em lâminas."],
+            "efeitos": [
+              { "flag": { "nome": "pedra", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "letal": true,
+                  "vitoria": { "texto": ["{alvo} se regenera diante dos olhos do grupo, ri, e pula do trem em movimento. No chão da cabine fica o guardanapo com um endereço: um presídio desativado nos arredores de Central."], "efeitos": [{ "xp": 14 }, { "flag": { "nome": "principio", "somar": 1 } }, { "reputacao": { "faccao": "homunculos", "valor": -15 } }] },
+                  "captura": { "texto": ["Um homúnculo não tem para onde voltar depois de perder assim. {alvo} aceita o contrato com um sorriso torto, como quem acaba de achar a coisa mais interessante do século."] },
+                  "derrota": { "texto": ["{alvo} poderia terminar o serviço, mas não termina. 'Ainda servem para alguma coisa', diz, e deixa o guardanapo com o endereço em cima do grupo caído."] },
+                  "fuga": { "texto": ["O grupo pula para o vagão de bagagem e depois para fora do trem. Das janelas, {alvo} acena com a mão de lâminas."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Fingir que aceita e descobrir para quem ela trabalha",
+          "teste": { "tipo": "social", "dificuldade": 5, "abordagem": "troca" },
+          "sucesso": {
+            "texto": ["{alvo} gosta de quem negocia. Fala mais do que devia: de um 'pai', de irmãos com nomes de pecados e de um presídio desativado nos arredores de Central onde 'o material' espera."],
+            "efeitos": [{ "xp": 8 }, { "lembrar": { "tipo": "segredo", "texto": "No trem, Lust deixou escapar que serve a um 'pai' e tem irmãos com nomes de pecados.", "chave": "familia-de-lust", "peso": 2, "eco": "Na linha férrea, o grupo nunca mais reserva cabine." } }, { "flag": { "nome": "pedra", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["{alvo} percebe o jogo e acha graça. Deixa o endereço mesmo assim, num guardanapo, e uma lâmina de aviso cravada no assento ao lado de {contractor}."],
+            "efeitos": [{ "xp": 4 }, { "dano": 15 }, { "flag": { "nome": "pedra", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "laboratorio-cinco",
+      "titulo": "O Laboratório 5",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "central",
+      "periodo": "noite",
+      "alvo": { "nome": "Envy", "obra": "Fullmetal Alchemist" },
+      "texto": [
+        "Embaixo do presídio desativado, um círculo de transmutação enorme está gravado no chão, e em celas ao redor esperam prisioneiros condenados à morte, trazidos de Central para virar ingrediente. No centro, sentado na borda do círculo, {alvo} acena: um rapaz de cabelo comprido e sorriso de quem já matou gente demais para lembrar.",
+        { "quando": { "lembra": "segredo-da-pedra" }, "texto": "O grupo sabe exatamente para que servem aquelas celas." },
+        { "quando": { "flag": "aliado-de-lust" }, "texto": "'Ah, os novos ajudantes da Lust', diz {alvo}. 'Ela disse que vocês iam gostar da vista.'" },
+        { "quando": { "todas": [{ "lembra": "nina-salva" }, { "nao": { "naBuild": "Shou Tucker" } }] }, "texto": "Numa das celas, um homem reconhece o grupo: é Shou Tucker, levado para lá como mais um condenado. Ele não diz nada." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Libertar os prisioneiros e destruir o círculo",
+          "resultado": {
+            "texto": ["{alvo} se levanta, e a forma dele muda."],
+            "efeitos": [
+              { "flag": { "nome": "pedra", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "automato", "quantidade": 1 }],
+                  "letal": false,
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["{alvo} some por um duto de ventilação, xingando. O grupo abre as celas uma por uma, e os prisioneiros sobem as escadas antes que o teto desabe. O círculo fica soterrado."], "efeitos": [{ "xp": 20 }, { "flag": { "nome": "principio", "somar": 1 } }, { "reputacao": { "faccao": "time-de-mustang", "valor": 15 } }, { "reputacao": { "faccao": "homunculos", "valor": -20 } }] },
+                  "captura": { "texto": ["Preso pelo contrato, {alvo} muda de forma dez vezes, de raiva, e nenhuma delas o solta. O laboratório desaba atrás do grupo, com o círculo e sem os prisioneiros, que já subiram."] },
+                  "derrota": { "texto": ["{alvo} derruba o grupo, mas o teto rachado decide por todo mundo. O laboratório desaba, e {alvo} foge pelo duto. Os prisioneiros que o grupo soltou antes da luta saem pela escada."], "efeitos": [{ "flag": { "nome": "principio", "somar": 1 } }, { "reputacao": { "faccao": "homunculos", "valor": -10 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Quebrar o círculo sem lutar, com alquimia ao contrário",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Uma linha raspada no lugar certo, e o círculo inteiro perde o sentido. {alvo} assiste sem acreditar e decide que aquilo não é mais problema dele: sai pelo duto antes de o teto ceder. Os prisioneiros saem pela escada, com o grupo."],
+            "efeitos": [{ "xp": 16 }, { "flag": { "nome": "principio", "somar": 1 } }, { "reputacao": { "faccao": "time-de-mustang", "valor": 10 } }, { "reputacao": { "faccao": "homunculos", "valor": -10 } }, { "flag": { "nome": "pedra", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["O círculo responde errado, e a energia da transmutação estoura nas paredes. O teto cede. O grupo sai arrastando quem conseguiu soltar."],
+            "efeitos": [{ "xp": 8 }, { "dano": 25 }, { "flag": { "nome": "pedra", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Pegar a pedra incompleta que está no centro do círculo",
+          "resultado": {
+            "texto": ["No meio do círculo, uma pedra pequena e vermelha, feita do que já foi gasto aqui. {contractor} guarda no bolso. {alvo} ri alto: 'Agora vocês entenderam.'"],
+            "efeitos": [{ "xp": 6 }, { "flag": "pedra-na-mao" }, { "flag": { "nome": "principio", "somar": -2 } }, { "reputacao": { "faccao": "homunculos", "valor": 10 } }, { "flag": { "nome": "pedra", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "automail-quebrado",
+      "titulo": "A oficina do morro",
+      "categoria": "conversa",
+      "lugar": "resembool",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 4,
+      "alvo": { "nome": "Winry Rockbell", "obra": "Fullmetal Alchemist" },
+      "quando": { "nao": { "promessa": "molas-da-winry" } },
+      "texto": [
+        "Na oficina das Rockbell, {alvo} está com graxa até os cotovelos, montando uma perna de automail para um pastor da vila. Falta uma peça: uma mola de aço-cromo que só se acha em Rush Valley, e o trem de entregas atrasou de novo.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": 1 } }, "texto": "Ela reconhece o grupo e já aponta a chave de fenda para a bancada: 'Ótimo, mão de obra.'" }
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer trazer a mola de Rush Valley",
+          "resultado": {
+            "texto": ["{alvo} anota o modelo num papel engordurado e dobra no bolso de {contractor}. 'Não aceita a de aço comum, por mais que o vendedor jure.'"],
+            "efeitos": [{ "afinidade": 8 }, { "promessa": { "chave": "molas-da-winry", "texto": "Trazer de Rush Valley a mola de aço-cromo da oficina de Winry", "prazo": 8, "pessoa": "alvo" } }]
+          }
+        },
+        {
+          "texto": "Improvisar uma mola com o que tem na oficina",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["Duas molas velhas, um torno e muita paciência. {alvo} testa, franze a testa, testa de novo e admite que vai servir até a peça chegar."], "efeitos": [{ "xp": 5 }, { "afinidade": 15 }] },
+          "falha": { "texto": ["A mola improvisada salta da bancada e quase acerta a janela. {alvo} ri tanto que esquece de ficar brava."], "efeitos": [{ "xp": 2 }, { "afinidade": 5 }] }
+        },
+        { "texto": "Ficar só para o chá e a conversa", "resultado": { "texto": ["Chá com torta de maçã e histórias de clientes difíceis. {alvo} fala de automail com o mesmo brilho com que outros falam de música."], "efeitos": [{ "curar": 15 }, { "afinidade": 6 }] } }
+      ]
+    },
+    {
+      "id": "a-mola-de-aco-cromo",
+      "titulo": "A mola de aço-cromo",
+      "categoria": "exploracao",
+      "lugar": "rush-valley",
+      "quando": { "promessa": "molas-da-winry" },
+      "intervalo": 1,
+      "texto": [
+        "Rush Valley tem mil oficinas, e cada vendedor jura que a sua mola é de aço-cromo. Na terceira loja, o grupo já aprendeu a desconfiar de quem sorri demais."
+      ],
+      "escolhas": [
+        {
+          "texto": "Testar as molas uma por uma até achar a verdadeira",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Um ímã, uma lima e um ouvido para o som do metal. A mola certa está no fundo de uma caixa empoeirada, na oficina mais feia da rua. O grupo manda pelo trem de entregas, com o papel engordurado de {contractor} junto."],
+            "efeitos": [{ "xp": 5 }, { "creditos": "-dr/2" }, { "cumprirPromessa": "molas-da-winry" }, { "afinidade": { "valor": 15, "nome": "Winry Rockbell", "obra": "Fullmetal Alchemist" } }]
+          },
+          "falha": {
+            "texto": ["O grupo compra uma mola cara que, no trem, um mecânico aposentado jura ser aço comum pintado. Melhor voltar e procurar de novo."],
+            "efeitos": [{ "creditos": "-dr/2" }]
+          }
+        },
+        {
+          "texto": "Pedir indicação a quem trabalha com automail há anos",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": { "texto": ["Um velho mecânico de bigode aponta a loja certa e ainda ensina o truque do ímã. A mola segue para Resembool no trem da tarde."], "efeitos": [{ "xp": 4 }, { "creditos": "-dr/2" }, { "cumprirPromessa": "molas-da-winry" }, { "afinidade": { "valor": 15, "nome": "Winry Rockbell", "obra": "Fullmetal Alchemist" } }] },
+          "falha": { "texto": ["Cada mecânico indica a loja do primo. O grupo sai com três endereços e nenhuma mola."], "efeitos": [] }
+        }
+      ]
+    },
+    {
+      "id": "o-ladrao-de-relogios",
+      "titulo": "Mãos rápidas",
+      "categoria": "encontro",
+      "lugar": "rush-valley",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 6,
+      "alvo": { "nome": "Paninya", "obra": "Fullmetal Alchemist" },
+      "texto": [
+        "Uma garota esbarra em {contractor} na rua das oficinas, pede desculpa com um sorriso enorme e some na multidão. Três passos depois, o Smart Device não está mais no bolso.",
+        "Ela corre rápido demais para alguém da idade dela. As duas pernas, por baixo da bermuda, brilham de aço."
+      ],
+      "escolhas": [
+        {
+          "texto": "Correr atrás dela pelos telhados",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Dois telhados e uma escada depois, {alvo} desiste, senta na beira da calha e devolve o aparelho, rindo. Conta que rouba para pagar o mecânico que fez as pernas dela, e que ele nunca quis cobrar. Promete parar, e o grupo deixa ela ir."],
+            "efeitos": [
+              { "xp": 5 },
+              { "afinidade": 15 },
+              { "lembrar": { "tipo": "ajuda", "texto": "Em Rush Valley, o grupo pegou Paninya e deixou ela ir sem chamar a polícia.", "pessoa": "alvo", "chave": "paninya-perdoada", "eco": "Em Rush Valley, uma garota de pernas de aço acena do telhado sempre que o grupo passa." } },
+              { "consequencia": { "situacao": "obras/fullmetal-alchemist/paninya-volta", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "Paninya prometeu parar de roubar, e veio contar se cumpriu." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Ela some entre as oficinas. Uma hora depois, o Smart Device aparece na mesa da estalagem, com um bilhete: 'Não consegui vender, ninguém sabe o que é isso.'"],
+            "efeitos": [{ "dano": 5 }]
+          }
+        },
+        {
+          "texto": "Gritar que não precisa correr, que o grupo só quer conversar",
+          "teste": { "tipo": "social", "dificuldade": 4, "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["{alvo} para no meio da rua, desconfiada, e depois volta com o aparelho na mão. Conversa vai, conversa vem, conta das pernas e do mecânico que nunca quis cobrar. Promete parar de roubar. Parece que é a primeira vez que alguém pede em vez de mandar."],
+            "efeitos": [
+              { "xp": 5 },
+              { "afinidade": 20 },
+              { "lembrar": { "tipo": "ajuda", "texto": "Em Rush Valley, o grupo conversou com Paninya em vez de chamar a polícia.", "pessoa": "alvo", "chave": "paninya-perdoada", "eco": "Em Rush Valley, uma garota de pernas de aço acena do telhado sempre que o grupo passa." } },
+              { "consequencia": { "situacao": "obras/fullmetal-alchemist/paninya-volta", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "Paninya prometeu parar de roubar, e veio contar se cumpriu." } }
+            ]
+          },
+          "falha": { "texto": ["{alvo} acelera. O aparelho reaparece na estalagem à noite, com um bilhete de desculpas mal escrito."], "efeitos": [] }
+        },
+        {
+          "texto": "Chamar a polícia militar",
+          "resultado": { "texto": ["Os soldados anotam a descrição com preguiça. Todo mundo em Rush Valley sabe quem é ela, e ninguém nunca a pegou. O aparelho volta sozinho, deixado na porta da delegacia."], "efeitos": [{ "afinidade": -10 }] }
+        }
+      ]
+    },
+    {
+      "id": "paninya-volta",
+      "titulo": "Quem voltou de pernas de aço",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["rush-valley", "resembool", "east-city", "ferrovia"],
+      "alvo": { "nome": "Paninya", "obra": "Fullmetal Alchemist" },
+      "texto": [
+        "{alvo} aparece de surpresa, pulando de um muro bem na frente do grupo, sem nada no bolso de ninguém.",
+        { "quando": { "lembra": "paninya-perdoada" }, "texto": "'Lembra de mim? Da rua das oficinas?' Ela estende as mãos vazias. 'Nenhum bolso desde aquele dia. Nem um.'" },
+        "Ela arranjou emprego numa oficina, carregando peças, e quer pagar o favor do jeito que sabe: contando o que ouve nos telhados."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ouvir o que ela ouviu nos telhados",
+          "resultado": {
+            "texto": ["Homens de farda comprando peças de automail militar em segredo, para um prédio nos arredores de Central. Ela não sabe qual. Mas sabe que pagam em dinheiro vivo e não querem recibo."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 15 }, { "lembrar": { "tipo": "descoberta", "texto": "Paninya contou que homens de farda compram peças em segredo para um prédio nos arredores de Central.", "chave": "pecas-para-central", "eco": "Em Rush Valley, os vendedores ficam quietos quando o grupo pergunta sobre encomendas para Central." } }]
+          }
+        },
+        {
+          "texto": "Pagar um lanche e comemorar o emprego novo",
+          "resultado": { "texto": ["Sanduíche, refrigerante e {alvo} falando sem parar de engrenagens. Ela vai embora pulando de muro em muro, feliz."], "efeitos": [{ "creditos": "-1" }, { "afinidade": 20 }, { "curar": 10 }] }
+        }
+      ]
+    },
+    {
+      "id": "a-ponte-que-cedeu",
+      "titulo": "A ponte que cedeu",
+      "categoria": "companion",
+      "lugar": ["ferrovia", "deserto", "resembool"],
+      "intervalo": 4,
+      "companion": {},
+      "texto": [
+        "Uma ponte de madeira sobre o rio seco cedeu no meio, e uma carroça de uma família do interior ficou pendurada na beira, com as rodas no vazio. O alquimista mais próximo está a um dia de viagem.",
+        { "fala": "companion", "texto": "Eu dou conta. Do meu jeito, que não é alquimia, mas funciona." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} resolver do próprio jeito",
+          "teste": { "tipo": "mistico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["{companion} faz o que sabe fazer, e a carroça volta para a estrada inteira. A família olha procurando o círculo de transmutação e não acha nenhum. O pai jura que vai contar na vila que conheceu um alquimista sem círculo."],
+            "efeitos": [{ "xp": 5 }, { "relacao": { "quem": "companion", "respeito": 3, "confianca": 2 } }]
+          },
+          "falha": {
+            "texto": ["A carroça volta, mas a roda da frente não. {companion} fica sem graça, e a família agradece mesmo assim, empurrando a carroça manca para a cidade."],
+            "efeitos": [{ "dano": 5 }, { "relacao": { "quem": "companion", "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Puxar a carroça com cordas, todo mundo junto",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Cordas, cavalos e o grupo inteiro fazendo força. A carroça volta para o chão firme com um rangido."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["A carroça desce para o rio seco, devagar, e para em pé. Ninguém se machuca. Tirar ela de lá leva a tarde inteira."], "efeitos": [{ "dano": 10 }, { "tempo": 1 }] }
+        },
+        {
+          "texto": "Escorar a ponte com o que tem por perto",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/exploration-talent"] },
+          "dica": "Engineering ou Exploration Talent: sempre tem um jeito de escorar uma ponte velha.",
+          "resultado": { "texto": ["Duas toras, uma pedra no lugar certo e a ponte aguenta o peso de novo. A carroça passa, e a ponte também fica de pé para o próximo."], "efeitos": [{ "xp": 6 }, { "curar": 5 }] }
+        }
+      ]
+    },
+    {
+      "id": "a-clinica-das-rockbell",
+      "titulo": "A clínica das Rockbell",
+      "categoria": "calmaria",
+      "lugar": "resembool",
+      "intervalo": 2,
+      "companion": { "ferida": true },
+      "alvo": { "nome": "Pinako Rockbell", "obra": "Fullmetal Alchemist" },
+      "texto": [
+        "{alvo} tira o cachimbo da boca quando vê {companion} entrar mancando. Foi médica de verdade antes de ser mecânica, e ainda tem a maca no quarto dos fundos.",
+        { "fala": "alvo", "texto": "Senta aí. E não me venha dizer que é só um arranhão." },
+        { "quando": { "fato": { "tipo": "resgate" } }, "texto": "Enquanto costura, ela comenta que já ouviu falar do que o grupo fez por aí. Notícia boa chega rápido até em Resembool." },
+        { "quando": { "lembra": "trem-salvo" }, "texto": "E pergunta, sem tirar os olhos da agulha, se foi mesmo o grupo que segurou aquele trem sequestrado." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} na maca até o dia seguinte",
+          "resultado": {
+            "texto": ["Pontos, um chá amargo e uma noite inteira de sono. De manhã, {companion} acorda inteiro e com um sermão de presente."],
+            "efeitos": [{ "curar": 60 }, { "afinidade": 10 }, { "relacao": { "quem": "companion", "confianca": 3, "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Ajudar na oficina enquanto ela cuida de {companion}",
+          "teste": { "tipo": "tecnico", "dificuldade": 3 },
+          "sucesso": { "texto": ["O grupo organiza as ferramentas, varre a oficina e conserta a cerca dos fundos. {alvo} acha tudo errado e aceita tudo, resmungando."], "efeitos": [{ "curar": 45 }, { "xp": 3 }, { "afinidade": 15 }] },
+          "falha": { "texto": ["Uma prateleira inteira de parafusos vai ao chão. {alvo} suspira e cuida de {companion} assim mesmo."], "efeitos": [{ "curar": 40 }] }
+        }
+      ]
+    },
+    {
+      "id": "arquivo-cifrado",
+      "titulo": "O arquivo de Central",
+      "categoria": "build",
+      "lugar": ["central", "east-city"],
+      "periodo": ["manha", "tarde"],
+      "quando": { "temAlguma": ["talents/algorithm-talent", "talents/administrative-talent"] },
+      "intervalo": 6,
+      "texto": [
+        "No arquivo do Comando, um escrivão de óculos está afundado em pilhas de papel: requisições de material para obras públicas nos últimos dez anos, e ninguém sabe por que tantas foram para os mesmos lugares. O chefe quer o relatório amanhã."
+      ],
+      "escolhas": [
+        {
+          "texto": "Cruzar as requisições e achar o padrão",
+          "quando": { "tem": "talents/algorithm-talent" },
+          "dica": "Algorithm Talent: dez anos de papel são só uma tabela.",
+          "resultado": {
+            "texto": ["Uma noite de tabelas e o padrão aparece: as obras formam um círculo em volta do país, e cada ponto coincide com uma revolta sufocada pelo exército. O escrivão fica pálido e pede para o grupo esquecer que viu."],
+            "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "time-de-mustang", "valor": 5 } }, { "lembrar": { "tipo": "segredo", "texto": "No arquivo do Comando, o grupo viu que as obras públicas de Amestris desenham um círculo no mapa.", "chave": "circulo-no-mapa", "peso": 2, "eco": "No arquivo do Comando, o escrivão de óculos foi transferido para o interior sem explicação." } }]
+          }
+        },
+        {
+          "texto": "Organizar o arquivo para o escrivão terminar a tempo",
+          "quando": { "tem": "talents/administrative-talent" },
+          "dica": "Administrative Talent: qualquer burocracia tem um fio para puxar.",
+          "resultado": {
+            "texto": ["Etiquetas, caixas por ano e um índice. O relatório sai antes do almoço, e o escrivão agradece com um vale-refeição do refeitório dos oficiais e uma fofoca: tem gente no alto comando que não envelhece."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr/2" }, { "curar": 10 }]
+          }
+        },
+        { "texto": "Desejar boa sorte e seguir", "resultado": { "texto": ["O escrivão acena sem levantar a cabeça das pilhas."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "sequestro-no-trem",
+      "titulo": "O trem sequestrado",
+      "categoria": "conflito",
+      "lugar": "ferrovia",
+      "intervalo": 6,
+      "texto": [
+        "O trem para no meio da planície com um tranco. Homens armados entram nos vagões gritando que a viagem agora é deles: extremistas do leste, querendo trocar os passageiros por um líder preso. No vagão da frente viaja um general com a família."
+      ],
+      "escolhas": [
+        {
+          "texto": "Retomar os vagões à força, um por um",
+          "resultado": {
+            "texto": ["O primeiro sequestrador nem vê o grupo chegar. O segundo vê."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": "2-3" }, { "inimigo": "veterano", "quantidade": 1 }],
+                  "letal": true,
+                  "vitoria": { "texto": ["O trem chega a East City com duas horas de atraso e todos os passageiros. Na plataforma, um tenente-coronel de luvas brancas toma nota do nome do grupo, sem expressão."], "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "time-de-mustang", "valor": 10 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo retomou o trem sequestrado na linha do leste.", "chave": "trem-salvo", "peso": 2, "eco": "Na linha férrea do leste, o maquinista toca o apito duas vezes quando reconhece o grupo na plataforma." } }] },
+                  "derrota": { "texto": ["Os sequestradores amarram o grupo no vagão de carga. Quando o trem chega a East City, o exército toma os vagões de qualquer jeito, e ninguém de fora se fere."] },
+                  "fuga": { "texto": ["O grupo pula do trem e segue pela linha a pé até a estação seguinte, onde dá o alarme."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Passar por cima dos vagões e soltar o freio de emergência na hora certa",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Pelo teto, contra o vento, até a cabine. O freio na curva certa joga os sequestradores no chão, e os passageiros fazem o resto. Ninguém morre."],
+            "efeitos": [{ "xp": 9 }, { "reputacao": { "faccao": "time-de-mustang", "valor": 10 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo parou o trem sequestrado na linha do leste pelo teto dos vagões.", "chave": "trem-salvo", "peso": 2, "eco": "Na linha férrea do leste, o maquinista toca o apito duas vezes quando reconhece o grupo na plataforma." } }]
+          },
+          "falha": { "texto": ["O vento derruba {contractor} do teto, em cima de um sequestrador. Funciona, de um jeito doloroso."], "efeitos": [{ "xp": 5 }, { "dano": 20 }] }
+        },
+        {
+          "texto": "Negociar com o líder dos sequestradores",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["Uma hora de conversa e a promessa de que o pedido deles chega ao jornal. O líder solta as crianças primeiro, depois todo mundo, e se entrega na estação."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "time-de-mustang", "valor": 5 } }] },
+          "falha": { "texto": ["O líder não confia em ninguém de terno ou de uniforme. Na estação seguinte, o exército invade o trem, e ninguém de fora se fere por pouco."], "efeitos": [{ "xp": 2 }, { "dano": 10 }] }
+        },
+        { "texto": "Ficar quieto no banco", "resultado": { "texto": ["Horas de tensão e um trem que chega cercado. O grupo desce com todo mundo, sem que ninguém saiba que estavam lá."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "o-amigo-de-farda",
+      "titulo": "O tenente-coronel das fotos",
+      "categoria": "conversa",
+      "lugar": ["central", "east-city"],
+      "periodo": ["manha", "tarde"],
+      "quando": { "nao": { "condicaoDoMundo": "Promised Day" } },
+      "intervalo": 5,
+      "alvo": { "nome": "Maes Hughes", "obra": "Fullmetal Alchemist" },
+      "texto": [
+        "{alvo}, da Investigação do Comando, puxa uma cadeira na mesa do grupo sem pedir licença e, antes de qualquer coisa, mostra a foto da filha. Depois outra. Depois mais três.",
+        { "quando": { "lembra": "trem-salvo" }, "texto": "Entre uma foto e outra, conta que leu o relatório do trem sequestrado e queria conhecer quem estava no teto daqueles vagões." },
+        { "quando": { "memoriaDoAlvo": { "conhecido": true } }, "texto": "Desta vez ele trouxe fotos novas. A menina aprendeu a andar de bicicleta." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Elogiar cada foto com sinceridade",
+          "resultado": { "texto": ["{alvo} se emociona, paga o café de todo mundo e deixa um cartão com o telefone do escritório, 'para qualquer coisa'."], "efeitos": [{ "afinidade": 15 }, { "reputacao": { "faccao": "time-de-mustang", "valor": 5 } }, { "curar": 10 }] }
+        },
+        {
+          "texto": "Contar o que o grupo sabe da pedra e dos homúnculos",
+          "quando": { "alguma": [{ "lembra": "segredo-da-pedra" }, { "lembra": "pedra-de-gente" }, { "lembra": "circulo-no-mapa" }] },
+          "teste": { "tipo": "social", "dificuldade": 4, "abordagem": "logica" },
+          "sucesso": { "texto": ["O sorriso de {alvo} some devagar. Ele guarda as fotos, pede detalhes, anota tudo num caderninho e diz que vai investigar com cuidado. Antes de ir, olha em volta como quem já não confia no próprio prédio."], "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "reputacao": { "faccao": "time-de-mustang", "valor": 10 } }] },
+          "falha": { "texto": ["{alvo} ouve, ri e diz que o grupo leu romance policial demais. Mas anota alguma coisa no caderninho quando acha que ninguém está olhando."], "efeitos": [{ "afinidade": 5 }] }
+        },
+        { "texto": "Inventar um compromisso urgente", "resultado": { "texto": ["{alvo} acena, já mostrando as fotos para o garçom."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "exame-estadual",
+      "titulo": "O Exame de Alquimista do Estado",
+      "categoria": "evento",
+      "lugar": "central",
+      "periodo": ["manha", "tarde"],
+      "quando": { "evento": "exame-estadual" },
+      "intervalo": 20,
+      "texto": [
+        "O pátio do Comando Central está lotado de candidatos com cadernos debaixo do braço. Na tribuna, generais de bigode esperam as demonstrações práticas, e o público pode assistir da arquibancada.",
+        "Um candidato do interior, nervoso, desenha o círculo errado três vezes e está prestes a desistir."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar o candidato a acalmar e acertar o círculo",
+          "teste": { "tipo": "social", "dificuldade": 3 },
+          "sucesso": { "texto": ["Respira, conta até dez, desenha devagar. O círculo sai perfeito, e a transmutação também. Ele não sabe se passa, mas sai do pátio de cabeça erguida."], "efeitos": [{ "xp": 4 }, { "curar": 10 }] },
+          "falha": { "texto": ["Ele erra de novo e desiste. Agradece o grupo mesmo assim, e promete tentar na próxima temporada."], "efeitos": [{ "xp": 1 }] }
+        },
+        {
+          "texto": "Observar as demonstrações e aprender",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["Três horas de transmutações seguidas, e o grupo começa a entender a lógica dos círculos: compreender, decompor, reconstruir. Ninguém do grupo vira alquimista, mas todo mundo sai com o olho mais treinado."], "efeitos": [{ "xp": 7 }] },
+          "falha": { "texto": ["Muita luz azul, muito barulho e um general roncando na tribuna. Pelo menos o lanche da arquibancada era bom."], "efeitos": [{ "curar": 10 }] }
+        },
+        {
+          "texto": "Mostrar o próprio poder para os generais",
+          "quando": { "temAlguma": ["talents/performance-talent", "talents/soul-talent", "talents/blessed-talent"] },
+          "dica": "Um Talent que impressiona: os generais adoram um espetáculo.",
+          "resultado": { "texto": ["Uma demonstração fora do programa, sem círculo nenhum. Os generais cochicham. Um oficial de olhos fechados e sorriso fixo anota o nome do grupo, e isso não parece uma coisa boa."], "efeitos": [{ "xp": 6 }, { "creditos": "dr" }, { "reputacao": { "faccao": "homunculos", "valor": 5 } }] }
+        }
+      ]
+    },
+    {
+      "id": "o-homem-de-oculos",
+      "titulo": "O homem de óculos",
+      "categoria": "encontro",
+      "raro": true,
+      "unica": true,
+      "lugar": ["resembool", "ferrovia"],
+      "alvo": { "nome": "Van Hohenheim", "obra": "Fullmetal Alchemist" },
+      "texto": [
+        "Um homem alto, de barba loura e óculos, está parado diante de uma casa queimada na beira de Resembool. Ele parece muito mais velho do que o rosto. Quando o grupo passa, ele fala sem se virar.",
+        { "fala": "alvo", "texto": "Vocês não são daqui. Não deste país, digo. Dá para sentir." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Perguntar quem ele é",
+          "resultado": {
+            "texto": ["{alvo} diz o nome e fala de um país que caiu há muito tempo, de uma coisa num frasco e de uma dívida antiga. Depois sorri, cansado, e pede que o grupo cuide de quem está na oficina do morro, se ele não puder."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 15 }, { "lembrar": { "tipo": "conversa", "texto": "Em Resembool, Van Hohenheim falou com o grupo de um país que caiu e de uma coisa num frasco.", "pessoa": "alvo", "chave": "conversa-com-hohenheim", "peso": 2, "eco": "Em Resembool, a casa queimada na beira da vila tem flores novas na porta." } }]
+          }
+        },
+        {
+          "texto": "Sentir o que ele carrega por dentro",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/psychic-talent"] },
+          "dica": "Soul ou Psychic Talent: tem gente demais dentro desse homem.",
+          "resultado": {
+            "texto": ["Por um segundo, {contractor} sente meio milhão de vozes, e nenhuma delas grita. Estão conversando com ele. {alvo} vira o rosto, surpreso, e pela primeira vez parece contente de ser visto."],
+            "efeitos": [{ "xp": 12 }, { "afinidade": 25 }, { "lembrar": { "tipo": "segredo", "texto": "Em Resembool, o grupo sentiu as vozes que Van Hohenheim carrega dentro de si.", "pessoa": "alvo", "chave": "conversa-com-hohenheim", "peso": 3, "eco": "Em Resembool, a casa queimada na beira da vila tem flores novas na porta." } }]
+          }
+        },
+        { "texto": "Seguir caminho em silêncio", "resultado": { "texto": ["{alvo} acena com a cabeça e volta a olhar a casa queimada. Quando o grupo olha para trás, ele não está mais lá."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "o-presidio-abandonado",
+      "titulo": "O presídio abandonado",
+      "categoria": "investigacao",
+      "lugar": "central",
+      "intervalo": 5,
+      "texto": [
+        "Nos arredores de Central, um presídio desativado tem placas de 'perigo de desabamento' e um guarda de verdade na porta, armado, vigiando um prédio que supostamente não tem nada.",
+        { "quando": { "lembra": "pecas-para-central" }, "texto": "Um caminhão sem placa descarrega caixas no portão dos fundos. Caixas de peças de automail, iguais às que Paninya descreveu." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar pelos fundos à noite",
+          "teste": { "tipo": "furtivo", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["Uma grade solta, um corredor escuro e uma escada que desce mais do que o prédio tem andares. Lá embaixo, o grupo vê corredores e o brilho apagado de um círculo no chão. Melhor voltar com mais gente."],
+            "efeitos": [{ "xp": 6 }, { "descobrir": "laboratorio-5" }]
+          },
+          "falha": {
+            "texto": ["O guarda vê o grupo pular o muro e atira para o alto. O grupo foge, mas viu o bastante: tem uma escada que desce."],
+            "efeitos": [{ "dano": 10 }, { "xp": 2 }]
+          }
+        },
+        {
+          "texto": "Puxar os registros do prédio no cartório militar",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": { "texto": ["O prédio consta como 'Laboratório 5', fechado há anos, com orçamento renovado todo ano. Na planta anexa, um subsolo que não deveria existir. O grupo sabe por onde entrar."], "efeitos": [{ "xp": 6 }, { "descobrir": "laboratorio-5" }] },
+          "falha": { "texto": ["O registro do prédio sumiu do arquivo. Isso, por si só, já diz alguma coisa."], "efeitos": [{ "xp": 2 }] }
+        },
+        { "texto": "Deixar o prédio para lá", "resultado": { "texto": ["O guarda acompanha o grupo com os olhos até a curva da estrada."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "o-ninho-do-diabo",
+      "titulo": "Quimeras no deserto",
+      "categoria": "faccao",
+      "lugar": "deserto",
+      "quando": { "nao": { "condicaoDoMundo": "Promised Day" } },
+      "intervalo": 5,
+      "alvo": { "banco": { "tierMin": "dr-2", "tierMax": "dr+1", "grupo": "quimeras" } },
+      "texto": [
+        "Nas ruínas de Ishval, {alvo} sai de trás de uma parede de barro, com olhos que não são inteiramente humanos. Foi soldado, virou cobaia de laboratório e hoje é uma quimera sem lugar. Quer saber se o grupo trabalha para o exército.",
+        { "quando": { "reputacao": { "faccao": "homunculos", "min": 15 } }, "texto": "Pelo jeito que fareja o ar, {alvo} sente no grupo o cheiro de quem andou perto dos homúnculos, e não gosta." },
+        { "quando": { "lembra": "scar-falou" }, "texto": "Quando ouve que o grupo conversou com o homem da cicatriz sem lutar, {alvo} relaxa um pouco os ombros." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Dizer a verdade: o grupo não é de Amestris",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["{alvo} ri, desconfiado, e acaba acreditando. Fala de um bar em Dublith onde gente como ele encontra abrigo, e de um chefe que quer viver para sempre. Diz que o grupo seria bem-vindo, se um dia precisar sumir."], "efeitos": [{ "xp": 5 }, { "afinidade": 15 }, { "reputacao": { "faccao": "ninho-do-diabo", "valor": 15 } }] },
+          "falha": { "texto": ["{alvo} não acredita e some entre as ruínas tão rápido quanto apareceu."], "efeitos": [{ "reputacao": { "faccao": "ninho-do-diabo", "valor": -5 } }] }
+        },
+        {
+          "texto": "Dividir água e comida com quem mora nas ruínas",
+          "resultado": { "texto": ["{alvo} come de pé, vigiando a estrada. Depois mostra ao grupo um poço escondido que nenhum mapa do exército tem."], "efeitos": [{ "afinidade": 12 }, { "reputacao": { "faccao": "ninho-do-diabo", "valor": 10 } }, { "curar": 15 }] }
+        },
+        {
+          "texto": "Prender {alvo} e entregar ao exército",
+          "resultado": {
+            "texto": ["{alvo} mostra os dentes."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "letal": false,
+                  "vitoria": { "texto": ["{alvo} escapa ferido para dentro das ruínas, e o grupo não insiste. O deserto vai contar essa história do jeito dele."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "ninho-do-diabo", "valor": -15 } }] },
+                  "captura": { "texto": ["Cansado de fugir, {alvo} aceita o contrato. É melhor do que voltar para uma jaula do exército."] },
+                  "derrota": { "texto": ["{alvo} derruba o grupo e some no deserto, sem pressa."] }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "_sobre": "Missões da Company em Amestris (Fullmetal Alchemist, as duas condições; a de capítulo só enquanto a campanha está aberta). Formato em docs/situacoes.md#missões.",
+  "missoes": [
+    {
+      "id": "escolta-no-leste",
+      "titulo": "Escolta no leste",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Fullmetal Alchemist" },
+      "descricao": ["Uma caravana de mercadores precisa atravessar o leste de Amestris, entre bandoleiros e desertores. A Company aceitou a escolta: vença três lutas pelo caminho."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas na estrada" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 6
+    },
+    {
+      "id": "circulos-perdidos",
+      "titulo": "Círculos perdidos",
+      "escopo": "standard",
+      "categoria": "Retrievals",
+      "quando": { "obra": "Fullmetal Alchemist" },
+      "descricao": ["Um colecionador de fora de Amestris paga a Company por cópias de círculos de transmutação antigos, gravados em ruínas e porões pelo país. Explore e volte com os desenhos."],
+      "objetivos": [
+        { "tipo": "explorar", "quantidade": 4, "descricao": "Explorar Amestris" },
+        { "tipo": "teste", "quantidade": 2, "filtro": { "tipo": "exploracao" }, "descricao": "Passar em testes de exploração" }
+      ],
+      "recompensa": "30 + dr*20",
+      "prazoDias": 12
+    },
+    {
+      "id": "o-que-a-pedra-custa",
+      "titulo": "O que a pedra custa",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Fullmetal Alchemist", "campanhaEmAberto": true },
+      "descricao": ["A Company quer saber quem em Amestris anda fabricando pedras filosofais, antes que alguém de fora compre uma. Avance a história deste mundo: feche um capítulo."],
+      "objetivos": [{ "tipo": "capitulo", "quantidade": 1, "descricao": "Fechar um capítulo da história" }],
+      "recompensa": "25 + dr*15",
+      "prazoDias": 14
+    }
+  ]
+}

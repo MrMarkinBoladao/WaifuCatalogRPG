@@ -1,0 +1,52 @@
+WAIFU CATALOG BUILD
+Formato: wcb/1
+Documento: Main Sourcebook (Current_unstable ver.), export de 2026-11-20
+Builder: 1.1.0
+
+## Resumo
+Contractor: Taro
+Mundo inicial: Overlord (Maruyama) [New World (Canon Start)]
+DR: 7
+Intensity: 3
+Budget inicial: 330
+Empréstimo na criação: 0
+Limite de empréstimo: 300
+
+## Intensity
+- 50%/50% | valor -1
+- Hardcore | valor +3
+Soma das cláusulas: +2
+Conta: 1 + 2 = 3
+
+## Origin
+- Drop-In | custo 0 | saldo 330
+
+## Bindings
+- Seal of Approval | custo 0 | saldo 330
+Subtotal: 0
+
+## Talents
+- Martial Talent | custo 10 | saldo 320
+- Exploration Talent | custo 5 | saldo 315
+Subtotal: 15
+
+## Defenses
+- Mind Defense | custo 20 | saldo 295
+Subtotal: 20
+
+## Companions
+- Evileye/Keno Fasris Invern | obra Overlord (LN) | tier 5 | entrada compra | papel companion | estado no séquito | custo 20 | saldo 275
+- Gagaran | obra Overlord (LN) | tier 4 | entrada compra | papel companion | estado no séquito | custo 10 | saldo 265
+- Tia and Tina | obra Overlord (LN) | tier 4 | entrada compra | papel companion | estado no séquito | custo 10 | saldo 255
+Subtotal: 40
+
+## Conferência
+Budget inicial: 330
+Empréstimo: 0
+Ganhos: 0
+Gastos: 75
+Saldo final: 255
+Dívida: não
+
+## Avisos
+- nenhum

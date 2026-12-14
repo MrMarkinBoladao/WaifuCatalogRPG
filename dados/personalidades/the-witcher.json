@@ -1,0 +1,13 @@
+{
+  "_sobre": "Personalidades de The Witcher: traços e interesses de quem a obra define com clareza (lista em dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Geralt of Rivia", "obra": "The Witcher", "tracos": ["seria", "leal"], "interesses": ["treino", "natureza"] },
+    { "nome": "Yennefer of Vengerberg", "obra": "The Witcher", "tracos": ["orgulhosa", "calculista"], "interesses": ["magia", "leitura"] },
+    { "nome": "Triss Merigold", "obra": "The Witcher", "tracos": ["gentil", "leal"], "interesses": ["magia", "natureza"] },
+    { "nome": "Cirilla Fiona Elen Riannon", "obra": "The Witcher", "tracos": ["competitiva", "leal"], "interesses": ["treino"] },
+    { "nome": "Keira Metz", "obra": "The Witcher", "tracos": ["orgulhosa", "calculista"], "interesses": ["magia", "compras"] },
+    { "nome": "Dandelion", "obra": "The Witcher", "tracos": ["alegre"], "interesses": ["musica", "festa"] },
+    { "nome": "Zoltan Chivay", "obra": "The Witcher", "tracos": ["alegre", "leal"], "interesses": ["festa", "comida"] },
+    { "nome": "Cerys an Craite", "obra": "The Witcher", "tracos": ["seria", "calculista"], "interesses": ["leitura", "treino"] }
+  ]
+}

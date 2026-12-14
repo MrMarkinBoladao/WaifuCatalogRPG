@@ -1,0 +1,13 @@
+{
+  "_sobre": "Personalidades de Danmachi: traços e interesses de quem a obra define com clareza (lista em dados/personalidades.json).",
+  "pessoas": [
+    { "nome": "Bell Cranel", "obra": "Danmachi", "tracos": ["gentil", "timida"], "interesses": ["treino", "leitura"] },
+    { "nome": "Hestia", "obra": "Danmachi", "tracos": ["alegre", "leal"], "interesses": ["comida", "descanso"] },
+    { "nome": "Ais Wallenstein", "obra": "Danmachi", "tracos": ["seria", "timida"], "interesses": ["treino", "comida"] },
+    { "nome": "Liliruca Arde", "obra": "Danmachi", "tracos": ["calculista", "leal"], "interesses": ["compras"] },
+    { "nome": "Ryu Lion", "obra": "Danmachi", "tracos": ["seria", "orgulhosa"], "interesses": ["natureza", "treino"] },
+    { "nome": "Riveria Ljos Alf", "obra": "Danmachi", "tracos": ["seria", "orgulhosa"], "interesses": ["magia", "leitura"] },
+    { "nome": "Eina Tulle", "obra": "Danmachi", "tracos": ["gentil", "seria"], "interesses": ["leitura"] },
+    { "nome": "Welf Crozzo", "obra": "Danmachi", "tracos": ["orgulhosa", "leal"], "interesses": ["tecnologia", "treino"] }
+  ]
+}

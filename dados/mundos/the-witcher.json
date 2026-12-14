@@ -1,0 +1,201 @@
+{
+  "_sobre": "The Witcher, condição Games continuity: o Norte na época de The Witcher 3, com a guerra de Nilfgaard em Velen, as fogueiras de Novigrad, os clãs de Skellige e a Caçada Selvagem atrás de uma moça de cabelo cinzento. As outras condições (Toussaint, Peaceful regions, Active conflict zones, Conjunction of the Spheres) usam o mapa genérico. A campanha segue o rastro da Caçada do Pomar Branco até a batalha de Kaer Morhen, com o grupo de fora andando ao lado da história, sem tomar o lugar de ninguém. Toussaint (Blood and Wine) fica de fora: Regis, Anna Henrietta, Orianna e o Unseen Elder não entram no elenco.",
+  "id": "the-witcher",
+  "obra": "The Witcher",
+  "condicao": "Games continuity",
+  "moeda": { "formato": "{v} coroas", "porDolar": 20 },
+  "tema": { "destaque": "#d1a85a", "segunda": "#6f9c7e", "clima": "Lama de guerra, fogueiras de caçador de bruxas e um uivo frio no horizonte." },
+  "lugares": [
+    {
+      "id": "pomar-branco",
+      "nome": "Pomar Branco",
+      "descricao": "Uma aldeia de pomares e moinhos na fronteira de Temeria, ocupada por uma guarnição nilfgaardiana e com uma taverna onde todo mundo escuta tudo.",
+      "tags": ["povoado", "taverna"],
+      "inicio": true,
+      "calmo": "Pomar Branco passa {periodo} entre o rangido do moinho e as patrulhas de armadura preta. Ninguém pede nada ao grupo."
+    },
+    {
+      "id": "velen",
+      "nome": "Estradas de Velen",
+      "descricao": "A Terra de Ninguém: estradas de lama entre aldeias queimadas, forcas na encruzilhada e desertores dos dois exércitos.",
+      "tags": ["estrada", "ermo", "ruinas"],
+      "calmo": "Corvos na encruzilhada, um carro de boi tombado, ninguém vivo à vista {periodo}. Em Velen, isso é sorte."
+    },
+    {
+      "id": "pantano-torto",
+      "nome": "Pântano Torto",
+      "descricao": "Brejo de árvores retorcidas ao sul de Velen. Os aldeões deixam oferendas para as Damas do Bosque e não falam alto.",
+      "tags": ["agua", "floresta", "sobrenatural", "ermo"],
+      "calmo": "A névoa do pântano não se mexe {periodo}. Ao longe, alguém canta uma cantiga de ninar que ninguém do grupo conhece."
+    },
+    {
+      "id": "novigrad",
+      "nome": "Novigrad",
+      "descricao": "A maior cidade livre do Norte: porto, bancos, gangues e a Praça do Hierarca, onde os caçadores de bruxas acendem fogueiras.",
+      "tags": ["cidade", "mercado", "taverna", "lei"],
+      "calmo": "Novigrad {periodo}: vendedores, sinos do templo do Fogo Eterno e um caçador de bruxas encarando quem passa. Nada com o grupo."
+    },
+    {
+      "id": "kaer-trolde",
+      "nome": "Kaer Trolde",
+      "descricao": "A fortaleza do clã an Craite em Ard Skellig, sobre um porto de drakkars. Dentro do salão, a lei do jarl protege quem é hóspede.",
+      "tags": ["cidade", "agua", "taverna", "seguro"],
+      "calmo": "O salão de Kaer Trolde ferve de conversa e cerveja {periodo}. Sob o teto do jarl, ninguém puxa faca."
+    },
+    {
+      "id": "ard-skellig",
+      "nome": "Ermos de Ard Skellig",
+      "descricao": "Penhascos de vento, pinheiros e pedras com runas, onde as harpias fazem ninho e os druidas guardam os bosques.",
+      "tags": ["montanha", "floresta", "ceu-aberto", "ermo"],
+      "calmo": "Vento, sal e o grito de uma ave grande demais {periodo}. Os ermos de Skellige deixam o grupo em paz por enquanto."
+    },
+    {
+      "id": "kaer-morhen",
+      "nome": "Kaer Morhen",
+      "descricao": "A fortaleza meio arruinada dos bruxos da Escola do Lobo, num vale das Montanhas Azuis que pouca gente sabe achar.",
+      "tags": ["montanha", "ruinas", "treino"],
+      "escondido": true,
+      "calmo": "Kaer Morhen {periodo}: o vento nas muralhas quebradas, o cheiro de poção no laboratório velho e o barulho de espada no pátio."
+    }
+  ],
+  "personagens": {
+    "criaturas": ["Leshen", "The Unseen Elder", "Djinn", "Unicorn", "The Crones", "Villentretenmerth", "Myrgtabrakke", "The Toad Prince"],
+    "foraDosEncontros": ["Cirilla Fiona Elen Riannon", "Gaunter O'Dimm", "Eredin Bréacc Glas", "Imlerith", "Caranthir Ar-Feiniel", "Emhyr var Emreis", "Lara Dorren", "Calanthe, Lioness Of Cintra", "Visenna", "Renfri Vellga", "Vilgefortz of Roggeveen", "Leo Bonhart", "Tissaia de Vries"],
+    "elencoDaEpoca": [
+      {
+        "condicao": "Games continuity",
+        "nomes": ["Geralt of Rivia", "Yennefer of Vengerberg", "Yennefer", "Triss Merigold", "Keira Metz", "Cerys an Craite", "Hjalmar an Craite", "Ermion", "Shani", "Dandelion", "Priscilla", "Zoltan Chivay", "Eskel", "Lambert", "Vesemir", "Olgierd von Everec", "Sigismund Dijkstra", "Vernon Roche", "Ves", "Avallac'h", "Leshen"]
+      }
+    ],
+    "grupos": {
+      "bruxos": ["Geralt of Rivia", "Eskel", "Lambert", "Vesemir"],
+      "feiticeiras": ["Yennefer of Vengerberg", "Yennefer", "Triss Merigold", "Keira Metz"],
+      "skellige": ["Cerys an Craite", "Hjalmar an Craite", "Ermion"],
+      "novigrad": ["Dandelion", "Priscilla", "Zoltan Chivay", "Shani", "Sigismund Dijkstra"],
+      "temerios": ["Vernon Roche", "Ves"],
+      "caca-selvagem": ["Eredin Bréacc Glas", "Imlerith", "Caranthir Ar-Feiniel"]
+    },
+    "rotinas": {
+      "Dandelion": { "tarde": "novigrad", "noite": "novigrad" },
+      "Priscilla": { "noite": "novigrad" },
+      "Zoltan Chivay": { "tarde": "novigrad", "noite": "novigrad" },
+      "Sigismund Dijkstra": { "manha": "novigrad", "tarde": "novigrad", "noite": "novigrad" },
+      "Triss Merigold": { "manha": "novigrad", "noite": "novigrad" },
+      "Keira Metz": { "manha": "velen", "noite": "velen" },
+      "Cerys an Craite": { "manha": "kaer-trolde", "noite": "kaer-trolde" },
+      "Hjalmar an Craite": { "tarde": "ard-skellig", "noite": "kaer-trolde" },
+      "Ermion": { "manha": "ard-skellig", "tarde": "ard-skellig" },
+      "Vesemir": { "manha": "kaer-morhen", "tarde": "kaer-morhen", "noite": "kaer-morhen" },
+      "Vernon Roche": { "manha": "velen", "tarde": "velen" }
+    }
+  },
+  "inimigos": {
+    "bandido": { "nome": "Desertor" },
+    "capanga": { "nome": "Bandoleiro de Velen" },
+    "soldado": { "nome": "Soldado nilfgaardiano" },
+    "veterano": { "nome": "Cavaleiro redaniano" },
+    "guarda": { "nome": "Guarda da cidade" },
+    "fera": { "nome": "Afogador", "figurante": false },
+    "fera-grande": { "nome": "Lobisomem", "figurante": false },
+    "monstro": { "nome": "Troll de pedra", "figurante": false },
+    "monstro-venenoso": { "nome": "Endriaga", "figurante": false },
+    "espectro": { "nome": "Aparição do meio-dia", "figurante": false },
+    "feiticeiro": { "nome": "Mago renegado" },
+    "gigante": { "nome": "Gigante de gelo", "figurante": false },
+    "demonio-menor": { "nome": "Necrófago", "figurante": false }
+  },
+  "faccoes": {
+    "magos": { "nome": "Magos e feiticeiras do Norte", "grupo": "feiticeiras", "rivais": ["cacadores-de-bruxas"] },
+    "cacadores-de-bruxas": { "nome": "Caçadores de bruxas e Ordem da Rosa Flamejante", "rivais": ["magos"] },
+    "skellige": { "nome": "Clãs de Skellige", "grupo": "skellige" }
+  },
+  "eventos": [
+    {
+      "id": "saovine",
+      "nome": "Saovine",
+      "descricao": "A noite em que o véu entre os vivos e os mortos afina: Skellige acende fogueiras, põe máscaras e deixa um prato a mais na mesa.",
+      "dias": { "cada": 30, "deslocamento": 12, "duracao": 2 },
+      "lugar": "kaer-trolde"
+    },
+    {
+      "id": "feira-do-porto",
+      "nome": "Feira do porto de Novigrad",
+      "descricao": "Todo sábado o cais vira mercado: peixe de Skellige, especiaria de Nilfgaard contrabandeada e mesas de gwent em cada esquina.",
+      "dias": { "semana": 6 },
+      "lugar": "novigrad"
+    }
+  ],
+  "campanhas": [
+    {
+      "id": "cacada",
+      "titulo": "No rastro da Caçada Selvagem",
+      "capitulos": [
+        {
+          "titulo": "O grifo de Pomar Branco",
+          "objetivo": "Um grifo real mata gente nos campos de Pomar Branco, e alguém pergunta pela aldeia por uma moça de cabelo cinzento. Comece pela aldeia.",
+          "lugar": "pomar-branco",
+          "situacoes": ["obras/the-witcher/o-grifo"],
+          "concluido": { "flag": { "nome": "cacada", "min": 1 } }
+        },
+        {
+          "titulo": "As Damas do Bosque",
+          "objetivo": "O rastro da moça leva ao Pântano Torto, onde as Damas do Bosque sabem de tudo e cobram por tudo. Vá até o pântano.",
+          "lugar": "pantano-torto",
+          "situacoes": ["obras/the-witcher/as-damas-do-bosque"],
+          "concluido": { "flag": { "nome": "cacada", "min": 2 } }
+        },
+        {
+          "titulo": "Fogueiras em Novigrad",
+          "objetivo": "A moça passou por Novigrad, onde os caçadores de bruxas queimam magos. A rede que esconde os magos sabe para onde ela foi. Vá a Novigrad.",
+          "lugar": "novigrad",
+          "quando": { "flag": { "nome": "pacto", "max": 0 } },
+          "situacoes": ["obras/the-witcher/fogueiras-em-novigrad"],
+          "concluido": { "flag": { "nome": "cacada", "min": 3 } }
+        },
+        {
+          "titulo": "A dívida das Damas",
+          "objetivo": "As Damas do Bosque mandaram cobrar o favor. Uma aldeia de Velen deve um dízimo a elas, e o grupo vai buscar. Vá às estradas de Velen.",
+          "lugar": "velen",
+          "quando": { "flag": { "nome": "pacto", "min": 1 } },
+          "situacoes": ["obras/the-witcher/a-divida-das-damas"],
+          "concluido": { "flag": { "nome": "cacada", "min": 3 } }
+        },
+        {
+          "titulo": "O salão dos clãs",
+          "objetivo": "A moça foi vista em Skellige, numa ilha que a Caçada atacou. Em Kaer Trolde, os clãs discutem o que fazer. Vá até o salão.",
+          "lugar": "kaer-trolde",
+          "situacoes": ["obras/the-witcher/o-salao-dos-clas"],
+          "concluido": { "flag": { "nome": "cacada", "min": 4 } }
+        },
+        {
+          "titulo": "A batalha de Kaer Morhen",
+          "objetivo": "Os bruxos vão fazer a Caçada vir até eles, em Kaer Morhen. Suba as Montanhas Azuis antes da névoa.",
+          "lugar": "kaer-morhen",
+          "situacoes": ["obras/the-witcher/a-batalha-de-kaer-morhen"],
+          "concluido": { "flag": { "nome": "cacada", "min": 5 } }
+        }
+      ],
+      "fins": [
+        {
+          "id": "longe-da-nevoa",
+          "titulo": "Longe da névoa",
+          "quando": { "flag": "fugiu" },
+          "texto": "Do outro lado das Montanhas Azuis, {contractor} vê a névoa branca descer sobre Kaer Morhen e segue o caminho. O contrato não pedia aquela briga. Nas tavernas do Norte, a história da batalha corre sem o nome do grupo, e é melhor assim para todo mundo."
+        },
+        {
+          "id": "lobos-e-amigos",
+          "titulo": "Lobos e amigos",
+          "quando": { "todas": [{ "flag": { "nome": "compaixao", "min": 3 } }, { "reputacao": { "faccao": "skellige", "min": 10 } }] },
+          "texto": "Kaer Morhen fica de pé, com uma muralha a menos e uma pira a mais. Os bruxos não agradecem em voz alta, mas deixam a porta do vale aberta para o grupo. Em Skellige, um drakkar espera {contractor} sempre que precisar, e em Pomar Branco, Velen e Novigrad há gente viva que sabe o nome de quem não cobrou."
+        },
+        {
+          "id": "contrato-cumprido",
+          "titulo": "Contrato cumprido",
+          "quando": { "flag": { "nome": "pacto", "min": 1 } },
+          "texto": "A Caçada recua, e o grupo recebe o que foi combinado com cada um. As Damas do Bosque não cobram mais nada, por enquanto. {contractor} sai do vale com a bolsa cheia e uma fama esquisita: a de quem faz trato com qualquer um, e cumpre."
+        }
+      ],
+      "fim": "A névoa se desfaz sobre Kaer Morhen. A moça de cabelo cinzento segue o próprio caminho, e a Caçada vai voltar, mas não hoje. {contractor} viu de perto uma história que não era a do grupo, e deixou nela a sua marca."
+    }
+  ]
+}

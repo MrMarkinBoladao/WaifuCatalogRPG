@@ -1,0 +1,27 @@
+Contractor: Rin
+Starting World: Chainsaw Man (Earth) [DR 6]
+Starting budget 205
+
+Intensity [3]
+50%/50% -1
+Hardcore +3
+
+Origin
+Drop-In free [205]
+
+Bindings
+Seal of Approval free [205]
+
+Talents
+Covert Talent -10 [195]
+Soul Talent -15 [180]
+
+Defenses
+Mind Defense -20 [160]
+
+Companions
+Higashiyama Kobeni(T4)[buy] from Chainsaw Man -10 [150]
+Hirofumi Yoshida(T5)[buy] from Chainsaw Man -20 [130]
+Michiko Tendo(T4)[buy] from Chainsaw Man -10 [120]
+
+Final balance 120

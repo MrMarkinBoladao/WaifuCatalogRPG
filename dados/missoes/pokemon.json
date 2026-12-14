@@ -1,0 +1,41 @@
+{
+  "_sobre": "Missões da Company em Kanto (Pokémon, condições 'canon storyline'). Formato em docs/situacoes.md#missões.",
+  "missoes": [
+    {
+      "id": "rota-segura",
+      "titulo": "Rota segura",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "Pokémon", "condicaoDoMundo": "canon storyline" },
+      "descricao": ["Um criador de Pokémon de Pallet precisa levar uma ninhada até Viridian sem perder nenhum filhote para os caçadores da estrada. A Company aceitou o serviço: vença três lutas pelo caminho."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas na estrada" }],
+      "recompensa": "8 + dr*5",
+      "prazoDias": 6
+    },
+    {
+      "id": "censo-de-kanto",
+      "titulo": "Censo de Kanto",
+      "escopo": "standard",
+      "categoria": "Retrievals",
+      "quando": { "obra": "Pokémon", "condicaoDoMundo": "canon storyline" },
+      "descricao": ["Um laboratório de fora de Kanto paga a Company por um levantamento de campo: onde vivem os Pokémon da região, de que se alimentam, o que mudou desde a chegada da Equipe Rocket. Explore e volte com anotações que prestem."],
+      "objetivos": [
+        { "tipo": "explorar", "quantidade": 4, "descricao": "Explorar Kanto" },
+        { "tipo": "teste", "quantidade": 2, "filtro": { "tipo": "exploracao" }, "descricao": "Passar em testes de exploração" }
+      ],
+      "recompensa": "30 + dr*20",
+      "prazoDias": 12
+    },
+    {
+      "id": "contra-a-rocket",
+      "titulo": "Contra a Rocket",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "Pokémon", "condicaoDoMundo": "canon storyline", "campanhaEmAberto": true },
+      "descricao": ["A Company quer a Equipe Rocket ocupada demais para estranhar quem chega de fora. Avance a história deste mundo: feche um capítulo."],
+      "objetivos": [{ "tipo": "capitulo", "quantidade": 1, "descricao": "Fechar um capítulo da história" }],
+      "recompensa": "25 + dr*15",
+      "prazoDias": 14
+    }
+  ]
+}

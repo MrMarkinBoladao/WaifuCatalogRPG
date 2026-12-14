@@ -1,0 +1,933 @@
+{
+  "_sobre": "Sword Art Online (condição Aincrad): a campanha 'O jogo da morte' (flags aincrad e espirito; ver dados/mundos/sword-art-online.json) e a vida nos andares. A flag espirito soma o jeito do contractor: organizar, avisar e dividir sobem; correr na frente, esconder informação e roubar o último golpe descem. Ela escolhe a rota do quarto capítulo (os elfos do 3º andar ou a emboscada da Titan's Hand) e, com a reputação na linha de frente, o final. Gente sem nome (o organizador da reunião, o jogador de cabelo espetado) fica sem nome, como figurante.",
+  "comum": { "quando": { "obra": "Sword Art Online", "condicaoDoMundo": "Aincrad" } },
+  "situacoes": [
+    {
+      "id": "a-praca",
+      "titulo": "A praça",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "cidade-dos-comecos",
+      "texto": [
+        "O sino da torre toca no meio da tarde e, num clarão azul, milhares de jogadores aparecem de uma vez na praça central. O céu de pedra fica vermelho de avisos de sistema, e deles escorre uma figura enorme de manto, sem rosto.",
+        "A voz explica sem pressa: o botão de sair não existe, ninguém de fora vai desligar ninguém, e quem chegar a HP zero aqui morre também do outro lado. A única porta é vencer o centésimo andar.",
+        "Quando a figura some, a praça explode em gritos."
+      ],
+      "escolhas": [
+        {
+          "texto": "Subir num banco e pôr ordem em quem entrou em pânico",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["A voz de {contractor} vence o barulho. Em uma hora há filas: quem sabe lutar de um lado, quem precisa de abrigo do outro, e alguém anotando nomes. Pela primeira vez desde o aviso, a praça respira."],
+            "efeitos": [
+              { "xp": 6 },
+              { "flag": { "nome": "espirito", "somar": 1 } },
+              { "reputacao": { "faccao": "linha-de-frente", "valor": 5 } },
+              { "lembrar": { "tipo": "ajuda", "texto": "No primeiro dia, o grupo pôs ordem na praça da Cidade dos Começos.", "chave": "praca-organizada", "peso": 2, "eco": "Na Cidade dos Começos ainda falam de quem subiu num banco no primeiro dia e fez a praça parar de gritar." } },
+              { "flag": { "nome": "aincrad", "valor": 1 } }
+            ]
+          },
+          "falha": {
+            "texto": ["Ninguém escuta. Mas uma menina que chorava sozinha segue {contractor} pela praça até anoitecer, e pelo menos ela não passa a primeira noite sozinha."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "espirito", "somar": 1 } }, { "flag": { "nome": "aincrad", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Correr para a próxima vila antes que os campos lotem",
+          "resultado": {
+            "texto": ["Enquanto a praça grita, o grupo já está na estrada. Os javalis dos campos ainda não têm dono, e a experiência de amanhã é de quem sai primeiro. Ninguém olha para trás."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "espirito", "somar": -1 } }, { "flag": { "nome": "aincrad", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Escrever um guia para iniciantes e espalhar pela cidade",
+          "quando": { "temAlguma": ["talents/administrative-talent", "talents/communication-talent"] },
+          "dica": "Administrative ou Communication Talent: organizar gente assustada é o que você faz de melhor.",
+          "resultado": {
+            "texto": ["Ao amanhecer, cópias do guia de {contractor} estão em todas as estalagens: onde caçar sem morrer, quanto custa uma poção, a quem pedir ajuda. O guia é copiado à mão por gente que nunca vai saber quem escreveu."],
+            "efeitos": [
+              { "xp": 7 },
+              { "flag": { "nome": "espirito", "somar": 2 } },
+              { "reputacao": { "faccao": "linha-de-frente", "valor": 5 } },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo escreveu um guia para os iniciantes de Aincrad.", "chave": "guia-dos-iniciantes", "peso": 2, "eco": "Em {lugar}, um jogador ainda carrega uma cópia amassada do guia que o grupo escreveu no primeiro dia." } },
+              { "flag": { "nome": "aincrad", "valor": 1 } }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "reuniao-de-tolbana",
+      "titulo": "A reunião de Tolbana",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "tolbana",
+      "periodo": "tarde",
+      "texto": [
+        "No anfiteatro de Tolbana, uns quarenta jogadores ouvem o organizador da reunião, um rapaz de armadura brilhante que fala como quem já liderou alguma coisa. A sala do chefe foi achada. Amanhã, o ataque.",
+        "Aí um jogador de cabelo espetado se levanta e aponta para a plateia: os beta-testers sabiam de tudo, guardaram os melhores lugares de caça e deixaram dois mil novatos morrerem no primeiro mês. Ele quer que paguem.",
+        { "quando": { "lembra": "guia-dos-iniciantes" }, "texto": "Na fila de trás, um novato segura uma cópia amassada do guia que o grupo escreveu no primeiro dia, e olha para {contractor} sem saber por quê." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Defender os beta-testers: o guia de graça veio deles",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O anfiteatro fica em silêncio. Alguém confirma: o guia distribuído de graça nas lojas foi escrito por ex-testers. A raiva perde o alvo, e o ataque de amanhã sai com um grupo só, não dois."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "espirito", "somar": 1 } }, { "reputacao": { "faccao": "linha-de-frente", "valor": 10 } }, { "flag": { "nome": "aincrad", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["O homem de cabelo espetado grita mais alto, e metade da plateia grita junto. A reunião termina azeda, mas termina, e o ataque continua marcado."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "espirito", "somar": 1 } }, { "flag": { "nome": "aincrad", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Formar equipe com os dois jogadores que sobraram",
+          "resultado": {
+            "texto": ["No fundo do anfiteatro, dois jogadores sem guilda ficaram sem equipe. Aceitam o grupo sem muita conversa: um conhece cada golpe do chefe, o outro luta rápido demais para quem começou há um mês. Ninguém pergunta o nome verdadeiro de ninguém."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "espirito", "somar": 1 } }, { "flag": { "nome": "aincrad", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Ficar calado e vender depois o que o grupo sabe do chefe",
+          "resultado": {
+            "texto": ["{contractor} não diz nada no anfiteatro. À noite, na estalagem, três jogadores pagam bem por cada detalhe do chefe que o grupo ouviu de um ex-tester. O Smart Device converte os col."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr" }, { "flag": { "nome": "espirito", "somar": -1 } }, { "reputacao": { "faccao": "laranjas", "valor": 3 } }, { "flag": { "nome": "aincrad", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Cruzar os relatos do beta e prever o padrão do chefe",
+          "quando": { "tem": "talents/algorithm-talent" },
+          "dica": "Algorithm Talent: padrão de ataque de chefe é estatística com espada.",
+          "resultado": {
+            "texto": ["Numa noite de contas, {contractor} monta uma tabela: quanto dura cada golpe, onde ficar, e o que fazer se o chefe trocar de arma, coisa que nenhum relato descarta. O organizador lê, pensa e põe a tabela no plano."],
+            "efeitos": [{ "xp": 7 }, { "flag": "estrategia" }, { "flag": { "nome": "espirito", "somar": 1 } }, { "flag": { "nome": "aincrad", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "senhor-dos-kobolds",
+      "titulo": "O senhor dos kobolds",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "labirinto",
+      "texto": [
+        "A porta dupla se abre para um salão comprido. No fundo, num trono, o senhor dos kobolds se levanta com machado e escudo, e sentinelas saltam das paredes.",
+        "A luta vai bem por meia hora. Então o chefe joga o machado fora e puxa outra arma, curva e longa, que não estava em guia nenhum. O organizador avança sozinho para o último golpe.",
+        { "quando": { "flag": "estrategia" }, "texto": "A tabela de {contractor} previa a troca de arma. Meio grupo de ataque já está recuando para a formação certa." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Gritar o aviso e puxar o organizador para trás",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O grito chega antes do golpe. O organizador rola para o lado e a lâmina corta o chão onde ele estava. Ele olha para {contractor} como quem acabou de entender alguma coisa, e o grupo de ataque fecha em volta do chefe até ele virar vidro."],
+            "efeitos": [
+              { "xp": 10 },
+              { "flag": { "nome": "espirito", "somar": 1 } },
+              { "reputacao": { "faccao": "linha-de-frente", "valor": 10 } },
+              { "lembrar": { "tipo": "resgate", "texto": "Na torre do 1º andar, o grupo tirou o líder do ataque do golpe do chefe.", "chave": "aviso-do-chefe", "peso": 2, "eco": "Em Tolbana contam que alguém de fora gritou a tempo na sala do chefe, e que o líder do ataque saiu vivo." } },
+              { "flag": { "nome": "aincrad", "valor": 3 } }
+            ]
+          },
+          "falha": {
+            "texto": ["O aviso sai tarde. O organizador cai, e o salão vira gritaria. Quem ainda tem HP precisa terminar o que ele começou."],
+            "efeitos": [
+              { "flag": { "nome": "aincrad", "valor": 3 } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Illfang, o senhor dos kobolds", "tier": "dr + 1", "acoes": ["furia-selvagem"] }, { "inimigo": "monstro", "quantidade": 1 }],
+                  "vitoria": { "texto": ["O chefe se desfaz em mil cacos de vidro azul. A porta do 2º andar se abre, e ninguém comemora alto."], "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "linha-de-frente", "valor": 5 } }] },
+                  "derrota": { "texto": ["O grupo de ataque recua com o HP no vermelho. Dois dias depois, outra equipe termina o serviço, e a porta do 2º andar abre do mesmo jeito."] },
+                  "fuga": { "texto": ["O grupo sai do salão antes da barra zerar. Lá de dentro, ouve o chefe cair horas depois, pelas mãos de outros."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Entrar na linha de frente e segurar o chefe",
+          "resultado": {
+            "texto": ["O grupo entra no ritmo do ataque: bloquear, trocar, golpear, trocar de novo."],
+            "efeitos": [
+              { "flag": { "nome": "aincrad", "valor": 3 } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Illfang, o senhor dos kobolds", "tier": "dr + 1", "acoes": ["furia-selvagem"] }, { "inimigo": "monstro", "quantidade": 2 }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["Quando o chefe vira vidro, quem estava na frente com {contractor} bate no ombro do grupo. Uma equipe que segura a linha é lembrada em todo andar."], "efeitos": [{ "xp": 12 }, { "reputacao": { "faccao": "linha-de-frente", "valor": 10 } }] },
+                  "derrota": { "texto": ["O grupo cai para trás, e outros assumem a linha. O chefe morre mesmo assim, e o grupo sai da torre devagar, apoiado em quem antes não conhecia."], "efeitos": [{ "reputacao": { "faccao": "linha-de-frente", "valor": 3 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar os outros cansarem o chefe e roubar o último golpe",
+          "resultado": {
+            "texto": ["{contractor} fica atrás, contando o HP do chefe. Quando a barra fica vermelha, o grupo avança e corta a fila."],
+            "efeitos": [
+              { "flag": { "nome": "espirito", "somar": -2 } },
+              { "flag": { "nome": "aincrad", "valor": 3 } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Illfang, o senhor dos kobolds", "tier": "dr", "acoes": ["furia-selvagem"] }],
+                  "vitoria": { "texto": ["O chefe se desfaz, e o bônus do último golpe cai no inventário do grupo: um manto raro e um punhado gordo de col. No salão, alguém cospe a palavra 'beater'."], "efeitos": [{ "xp": 10 }, { "creditos": "dr" }, { "reputacao": { "faccao": "linha-de-frente", "valor": -5 } }] },
+                  "derrota": { "texto": ["O chefe ainda tinha fôlego. O grupo apanha sozinho na frente de todo mundo, e o último golpe vai para outra pessoa."] },
+                  "fuga": { "texto": ["O grupo desiste do golpe e recua. Ninguém comenta, mas todo mundo viu."] }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "guerra-dos-elfos",
+      "titulo": "A guerra dos elfos",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "floresta-dos-elfos",
+      "alvo": { "nome": "Kizmel", "obra": "Sword Art Online" },
+      "texto": [
+        "Na clareira, uma cavaleira élfica de pele escura e armadura negra cruza espadas com um cavaleiro dos elfos da floresta. É {alvo}, e pela barra de HP ela não aguenta muito mais. O jogo oferece a escolha de sempre: qual lado ajudar.",
+        "Mas {alvo} não fala como personagem de missão. Olha o grupo nos olhos e pede, com a voz cansada, que não deixem a relíquia do seu povo cair na mão errada."
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar ao lado de Kizmel",
+          "resultado": {
+            "texto": ["O grupo entra na clareira pelo lado dos elfos negros."],
+            "efeitos": [
+              { "flag": { "nome": "espirito", "somar": 1 } },
+              { "flag": { "nome": "aincrad", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Cavaleiro dos elfos da floresta", "tier": "dr" }, { "nome": "Arqueiro élfico", "tier": "dr - 1", "quantidade": "1-2" }],
+                  "vitoria": {
+                    "texto": ["O cavaleiro da floresta recua para a névoa, ferido. {alvo} limpa a espada e, pela primeira vez, sorri. Ela leva o grupo ao acampamento dos elfos negros como quem leva amigos para casa."],
+                    "efeitos": [
+                      { "xp": 10 },
+                      { "afinidade": 25 },
+                      { "reputacao": { "faccao": "elfos-negros", "valor": 15 } },
+                      { "lembrar": { "tipo": "resgate", "texto": "O grupo salvou Kizmel na Floresta da Névoa.", "pessoa": "alvo", "chave": "kizmel-salva", "peso": 2, "eco": "No 3º andar, os elfos negros ainda contam de quem chegou na hora em que Kizmel caía." } }
+                    ]
+                  },
+                  "derrota": { "texto": ["O grupo cai junto com {alvo}, mas a névoa esconde os dois lados. Acordam no acampamento élfico, e ela está viva. Diz que ninguém luta por um elfo negro à toa."], "efeitos": [{ "afinidade": 15 }, { "reputacao": { "faccao": "elfos-negros", "valor": 5 } }] },
+                  "fuga": { "texto": ["O grupo puxa {alvo} para dentro da névoa e corre. A relíquia fica para trás, mas ela não."], "efeitos": [{ "afinidade": 10 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Convencer os dois cavaleiros a baixar as armas",
+          "teste": { "tipo": "social", "dificuldade": 5, "abordagem": "logica" },
+          "sucesso": {
+            "texto": ["Uma trégua de uma noite, e depois outra. A relíquia fica escondida até os dois povos conversarem. {alvo} não sabe se isso é vitória, mas sabe que está viva, e que o grupo escolheu ninguém morrer."],
+            "efeitos": [{ "xp": 9 }, { "afinidade": 20 }, { "flag": { "nome": "espirito", "somar": 2 } }, { "reputacao": { "faccao": "elfos-negros", "valor": 10 } }, { "flag": { "nome": "aincrad", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["As espadas voltam a cruzar antes de a frase acabar. O grupo só consegue tirar {alvo} viva da clareira, com um corte a mais em cada um."],
+            "efeitos": [{ "xp": 5 }, { "dano": 15 }, { "afinidade": 10 }, { "flag": { "nome": "aincrad", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Ajudar o cavaleiro da floresta e ficar com a recompensa dele",
+          "resultado": {
+            "texto": ["O cavaleiro da floresta promete ouro. {alvo} entende antes de o grupo levantar as armas."],
+            "efeitos": [
+              { "flag": { "nome": "espirito", "somar": -2 } },
+              { "reputacao": { "faccao": "elfos-negros", "valor": -20 } },
+              { "flag": { "nome": "aincrad", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["{alvo} recua ferida para a névoa e não volta. O cavaleiro da floresta paga bem, em col e numa espada nova, e não olha o grupo nos olhos."], "efeitos": [{ "xp": 8 }, { "creditos": "dr" }] },
+                  "captura": { "texto": ["{alvo} para de lutar quando entende que o grupo não quer a relíquia, quer ela. Aceita o contrato como quem aceita uma ordem de batalha: de pé, de olhos abertos, avisando que não vai esquecer como perdeu."] },
+                  "derrota": { "texto": ["{alvo} vence e poupa o grupo. Diz que um dia vão entender o que quase fizeram, e some na névoa com a relíquia."] },
+                  "fuga": { "texto": ["O grupo foge da clareira. Atrás, os dois cavaleiros voltam a lutar entre si como se ninguém tivesse passado ali."] }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mao-de-tita",
+      "titulo": "A mão de Titã",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "floresta-errante",
+      "alvo": { "nome": "Rosalia", "obra": "Sword Art Online" },
+      "texto": [
+        "{alvo} é a jogadora mais simpática do 35º andar: cabelo vermelho, sorriso fácil e uma proposta generosa. Escoltar o grupo dela até uma colina da Floresta Errante, onde nasce uma flor rara, e dividir o lucro.",
+        "Na ponte sobre o riacho, ela para, se vira e sorri de outro jeito. Do mato saem jogadores de cursor laranja. A guilda dela se chama Titan's Hand, e o serviço era o grupo."
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar contra a emboscada",
+          "resultado": {
+            "texto": ["O grupo fecha formação no meio da ponte."],
+            "efeitos": [
+              { "flag": { "nome": "aincrad", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo", { "inimigo": "capanga", "quantidade": 3 }],
+                  "letal": true,
+                  "vitoria": {
+                    "texto": ["Os capangas fogem pelo riacho. {alvo} fica, o sorriso quebrado, e entrega o cristal de corredor da guilda quando vê que não tem saída. A prisão do 1º andar ganha uma moradora."],
+                    "efeitos": [
+                      { "xp": 10 },
+                      { "reputacao": { "faccao": "laranjas", "valor": -15 } },
+                      { "reputacao": { "faccao": "linha-de-frente", "valor": 10 } },
+                      { "lembrar": { "tipo": "inimizade", "texto": "O grupo derrotou a Titan's Hand numa ponte da Floresta Errante.", "pessoa": "alvo", "chave": "titans-hand-presa", "peso": 2, "eco": "No 35º andar dizem que a Titan's Hand caiu numa ponte e que, desde então, quase não se vê cursor laranja por ali." } }
+                    ]
+                  },
+                  "captura": { "texto": ["Com os capangas fugindo e o HP no amarelo, {alvo} faz as contas como sempre fez: aceita o contrato porque é o lado que está ganhando. Pede só para ninguém contar à guilda que foi assim que acabou."] },
+                  "derrota": { "texto": ["O grupo foge pela margem com o HP no vermelho e sem um item sequer. {alvo} acena da ponte, contente."], "efeitos": [{ "creditos": "-dr" }] },
+                  "fuga": { "texto": ["Um cristal de teleporte e a ponte some. O grupo chega à cidade vivo, de mãos vazias e com um nome para não esquecer."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Entregar os itens e sair vivo",
+          "resultado": {
+            "texto": ["O grupo deixa os itens na ponte. {alvo} confere tudo com cuidado, libera a passagem e pisca. Ela vai lembrar do grupo como o tipo que paga."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "-dr" }, { "flag": { "nome": "espirito", "somar": -1 } }, { "reputacao": { "faccao": "laranjas", "valor": 5 } }, { "flag": { "nome": "aincrad", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Abrir um cristal de corredor para a prisão e mandar o bando inteiro",
+          "teste": { "tipo": "tecnico", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O grupo tinha comprado o cristal com a prisão do 1º andar marcada como destino. Antes de a emboscada fechar, o portal se abre atrás dos laranjas, e um por um eles passam, xingando. {alvo} vai por último, sem sorrir."],
+            "efeitos": [
+              { "xp": 10 },
+              { "flag": { "nome": "espirito", "somar": 1 } },
+              { "reputacao": { "faccao": "linha-de-frente", "valor": 15 } },
+              { "reputacao": { "faccao": "laranjas", "valor": -10 } },
+              { "lembrar": { "tipo": "inimizade", "texto": "O grupo mandou a Titan's Hand inteira para a prisão do 1º andar.", "pessoa": "alvo", "chave": "titans-hand-presa", "peso": 2, "eco": "No 35º andar dizem que a Titan's Hand passou inteira por um portal para a prisão, e que quem abriu o portal nem levantou a espada." } },
+              { "flag": { "nome": "aincrad", "valor": 4 } }
+            ]
+          },
+          "falha": {
+            "texto": ["O portal abre no lugar errado e se fecha sozinho. A emboscada também se fecha."],
+            "efeitos": [
+              { "flag": { "nome": "aincrad", "valor": 4 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 3 }],
+                  "vitoria": { "texto": ["O grupo abre caminho pela ponte. {alvo} foge pela mata antes do último capanga cair, e a Titan's Hand perde o andar."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "laranjas", "valor": -10 } }] },
+                  "derrota": { "texto": ["O grupo escapa por pouco e de mãos vazias."], "efeitos": [{ "creditos": "-dr" }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Aceitar a parte do saque e entrar no bando",
+          "resultado": {
+            "texto": ["O cursor de {contractor} fica laranja na mesma noite. {alvo} explica as regras da guilda: ninguém mata ninguém, só assusta. Quase sempre."],
+            "efeitos": [{ "xp": 5 }, { "creditos": "dr*2" }, { "flag": "cursor-laranja" }, { "flag": { "nome": "espirito", "somar": -2 } }, { "reputacao": { "faccao": "laranjas", "valor": 20 } }, { "reputacao": { "faccao": "linha-de-frente", "valor": -10 } }, { "flag": { "nome": "aincrad", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "setenta-e-cinco",
+      "titulo": "O 75º andar",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "labirinto",
+      "alvo": { "nome": "Kayaba Akihiko/Heathcliff", "obra": "Sword Art Online" },
+      "texto": [
+        "O chefe do 75º andar era uma centopeia de ossos com foices no lugar dos braços. Quando ele finalmente vira vidro, a sala está cheia de gente sentada no chão, sem força, e de nomes que sumiram da lista do grupo.",
+        "Só um jogador continua de pé sem esforço: {alvo}, o comandante dos Cavaleiros do Juramento de Sangue. Na luta inteira, a barra de HP dele nunca passou da metade.",
+        { "quando": { "lembra": "aviso-do-chefe" }, "texto": "O líder do primeiro ataque, o mesmo que o grupo salvou no 1º andar, também está ali. Ele olha para {alvo} com a mesma desconfiança de {contractor}." },
+        { "quando": { "flag": "cursor-laranja" }, "texto": "Alguns da linha de frente ainda olham torto para o cursor de {contractor}, mesmo depois de lutarem lado a lado." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Atacar {alvo} de surpresa e provar a suspeita",
+          "resultado": {
+            "texto": ["A lâmina bate num aviso roxo: OBJETO IMORTAL. A sala inteira vê. {alvo} suspira, admite ter criado o jogo e oferece um duelo: quem vencer encerra Aincrad."],
+            "efeitos": [
+              { "flag": { "nome": "espirito", "somar": 1 } },
+              { "flag": { "nome": "aincrad", "valor": 5 } },
+              {
+                "combate": {
+                  "inimigos": ["alvo"],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["O criador cai sem pressa, como quem perdeu uma aposta justa. A voz do sistema anuncia o fim do jogo, e o castelo começa a se desfazer em luz."], "efeitos": [{ "xp": 20 }, { "reputacao": { "faccao": "linha-de-frente", "valor": 20 } }] },
+                  "captura": { "texto": ["O criador de Aincrad aceita o contrato com a curiosidade de quem estuda sistemas: nunca tinha visto um de fora dobrar o dele. O jogo se encerra sozinho atrás dos dois, e {alvo} sai do castelo junto com o grupo."] },
+                  "derrota": { "texto": ["{contractor} cai de joelhos, e por um segundo tudo para. Então outro espadachim da linha de frente avança no lugar do grupo e termina o duelo. O jogo acaba do mesmo jeito: com alguém que não desistiu."], "efeitos": [{ "reputacao": { "faccao": "linha-de-frente", "valor": 10 } }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Expor a anomalia diante de todos antes de qualquer golpe",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["{contractor} lembra cada golpe que {alvo} levou e a barra que nunca desceu. A linha de frente inteira se levanta junto. Sem saída, o criador aceita o duelo contra todos, e contra todos ele perde."],
+            "efeitos": [{ "xp": 16 }, { "flag": { "nome": "espirito", "somar": 1 } }, { "reputacao": { "faccao": "linha-de-frente", "valor": 20 } }, { "flag": { "nome": "aincrad", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Ninguém acredita de primeira, e {alvo} sorri com paciência. O duelo vem mesmo assim, de outro espadachim da linha de frente, que vê o mesmo aviso roxo e encerra o jogo enquanto o grupo assiste."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "aincrad", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Aceitar a oferta de {alvo}: subir com ele até o centésimo andar",
+          "resultado": {
+            "texto": ["Quando a sala inteira vê o aviso de imortal, {alvo} oferece a {contractor} um lugar ao lado do criador, no topo do castelo. {contractor} aceita. Os dois somem num brilho azul, e o 76º andar se abre para quem ficou."],
+            "efeitos": [{ "xp": 8 }, { "flag": "lado-do-criador" }, { "flag": { "nome": "espirito", "somar": -3 } }, { "reputacao": { "faccao": "linha-de-frente", "valor": -30 } }, { "flag": { "nome": "aincrad", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "duelo-de-primeiro-golpe",
+      "titulo": "Duelo de primeiro golpe",
+      "categoria": "encontro",
+      "lugar": ["tolbana", "algade", "cidade-dos-comecos"],
+      "periodo": ["manha", "tarde"],
+      "intervalo": 3,
+      "alvo": { "banco": { "tierMin": "dr-2", "tierMax": "dr+2", "grupo": "jogadores" } },
+      "texto": [
+        "{alvo} desafia quem passa para um duelo de primeiro golpe: vence quem acertar um golpe limpo antes, e ninguém perde HP de verdade. Quando vê o grupo, aponta a espada.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": 1 } }, "texto": "Depois, reconhece {contractor} e baixa a ponta da lâmina com um meio sorriso. Já sabe com quem está falando." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o duelo",
+          "resultado": {
+            "texto": ["A contagem de sessenta segundos começa no ar, entre os dois."],
+            "efeitos": [
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["Um golpe limpo no ombro e o sistema anuncia o vencedor. {alvo} ri, aperta a mão de {contractor} e pede revanche para outro dia."], "efeitos": [{ "xp": 5 }, { "afinidade": 15 }] },
+                  "derrota": { "texto": ["{alvo} é mais rápido do que parecia. Ganha, mas mostra ao grupo onde a guarda abriu. Em Aincrad, isso vale mais que a vitória."], "efeitos": [{ "xp": 3 }, { "afinidade": 10 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ler a postura e apontar o erro sem lutar",
+          "quando": { "tem": "talents/martial-talent" },
+          "dica": "Martial Talent: você enxerga a abertura antes do primeiro passo.",
+          "resultado": {
+            "texto": ["{contractor} mostra onde o peso de {alvo} cai errado e por onde qualquer espada passaria. {alvo} testa, confere e guarda a arma, impressionado."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 20 }]
+          }
+        },
+        {
+          "texto": "Recusar com educação",
+          "resultado": { "texto": ["{alvo} dá de ombros e procura outro desafiante. Na praça, sempre tem."], "efeitos": [{ "afinidade": 2 }] }
+        }
+      ]
+    },
+    {
+      "id": "a-ferreira",
+      "titulo": "A loja da ferreira",
+      "categoria": "conversa",
+      "lugar": "algade",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 4,
+      "alvo": { "nome": "Shinozaki Rika/Lisbeth", "obra": "Sword Art Online" },
+      "texto": [
+        "Na banca de ferreiro de {alvo}, uma espada quebrada em cima do balcão e uma bigorna que soa como sino. Ela reclama que o metal bom acabou e que o minério que presta fica no fundo das torres, onde ferreiro não entra sozinho.",
+        { "quando": { "promessa": { "chave": "minerio-da-lisbeth", "estado": "cumprida" } }, "texto": "Atrás do balcão, pendurada com orgulho, está a espada que ela forjou com o minério que o grupo trouxe." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer trazer o minério do fundo da torre",
+          "quando": { "nao": { "alguma": [{ "promessa": "minerio-da-lisbeth" }, { "promessa": { "chave": "minerio-da-lisbeth", "estado": "cumprida" } }] } },
+          "resultado": {
+            "texto": ["{alvo} estende a mão por cima do balcão, cheia de fuligem. Combinado: ela forja de graça a primeira peça com o que o grupo trouxer."],
+            "efeitos": [{ "xp": 2 }, { "afinidade": 10 }, { "promessa": { "chave": "minerio-da-lisbeth", "texto": "Trazer um minério cristalino do fundo da torre para Lisbeth", "prazo": 8, "pessoa": "alvo" } }]
+          }
+        },
+        {
+          "texto": "Encomendar um reparo e pagar adiantado",
+          "resultado": {
+            "texto": ["Meia hora de marteladas e as armas do grupo voltam afiadas como no primeiro dia. {alvo} cobra o preço justo e não aceita gorjeta."],
+            "efeitos": [{ "xp": 2 }, { "creditos": "-dr" }, { "curar": 15 }, { "afinidade": 8 }]
+          }
+        },
+        {
+          "texto": "Pechinchar",
+          "teste": { "tipo": "social", "dificuldade": 4, "abordagem": "troca" },
+          "sucesso": { "texto": ["{alvo} ri da cara de pau e conserta tudo pela metade do preço, em troca de o grupo espalhar o nome da loja."], "efeitos": [{ "afinidade": 12 }, { "curar": 10 }] },
+          "falha": { "texto": ["{alvo} cruza os braços. Ferreiro bom não pechincha, e cliente que insiste volta para o fim da fila."], "efeitos": [{ "afinidade": -5 }] }
+        }
+      ]
+    },
+    {
+      "id": "minerio-cristalino",
+      "titulo": "O veio de cristal",
+      "categoria": "exploracao",
+      "lugar": ["labirinto", "masmorra-oculta"],
+      "quando": { "promessa": "minerio-da-lisbeth" },
+      "intervalo": 1,
+      "texto": [
+        "Numa sala lateral, um veio de cristal azul corre pela parede, exatamente o tipo de minério que Lisbeth pediu. Em volta dele, um bando de monstros que também gosta de brilho."
+      ],
+      "escolhas": [
+        {
+          "texto": "Limpar a sala e arrancar o minério",
+          "resultado": {
+            "texto": ["Os monstros não querem dividir."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "monstro", "quantidade": 2 }],
+                  "vitoria": { "texto": ["O minério sai inteiro, frio e pesado. Uma mensagem para Lisbeth e, no dia seguinte, ela responde com três pontos de exclamação."], "efeitos": [{ "xp": 6 }, { "cumprirPromessa": "minerio-da-lisbeth" }, { "afinidade": { "valor": 20, "nome": "Shinozaki Rika/Lisbeth", "obra": "Sword Art Online" } }] },
+                  "derrota": { "texto": ["O grupo recua sem o minério. O veio continua ali, brilhando, esperando outra tentativa."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Escavar em silêncio enquanto os monstros dormem",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Uma lasca de cada vez, sem acordar ninguém. O grupo sai da sala com o minério enrolado num manto, e Lisbeth recebe a encomenda antes do almoço."],
+            "efeitos": [{ "xp": 5 }, { "cumprirPromessa": "minerio-da-lisbeth" }, { "afinidade": { "valor": 20, "nome": "Shinozaki Rika/Lisbeth", "obra": "Sword Art Online" } }]
+          },
+          "falha": {
+            "texto": ["Uma lasca cai alto demais. O grupo foge da sala com metade do HP e nada do minério."],
+            "efeitos": [{ "dano": 15 }]
+          }
+        },
+        { "texto": "Marcar o lugar no mapa e voltar outro dia", "resultado": { "texto": ["O veio fica no mapa do grupo, com um alfinete. A promessa ainda corre."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "a-informante",
+      "titulo": "A informante",
+      "categoria": "investigacao",
+      "lugar": ["algade", "tolbana"],
+      "periodo": ["tarde", "noite"],
+      "intervalo": 4,
+      "alvo": { "nome": "Argo/Hosaka Carina Tomo", "obra": "Sword Art Online" },
+      "texto": [
+        "{alvo}, a informante de bigodes pintados no rosto, vende qualquer coisa que saiba, inclusive o que sabe de quem compra. Hoje está com um rumor quente: uma masmorra de nível alto escondida embaixo da Cidade dos Começos.",
+        { "quando": { "lembra": "praca-organizada" }, "texto": "Ela sabe da praça no primeiro dia. Diz que esse tipo de notícia ela dá de graça, porque não vende." },
+        { "quando": { "lembra": "titans-hand-presa" }, "texto": "Também sabe da Titan's Hand. Avisa, sem cobrar, que nem todo laranja do 35º andar foi para a prisão." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Comprar o rumor da masmorra",
+          "quando": { "lugarEscondido": true },
+          "resultado": {
+            "texto": ["{alvo} desenha no mapa do grupo uma porta atrás do canal da cidade, e cobra caro pelo traço. Avisa que os monstros lá embaixo não são do 1º andar."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "-dr" }, { "afinidade": 8 }, { "descobrir": "masmorra-oculta" }]
+          }
+        },
+        {
+          "texto": "Trocar informação por informação",
+          "teste": { "tipo": "social", "dificuldade": 4, "abordagem": "troca" },
+          "sucesso": { "texto": ["O grupo conta o que viu em outros andares. {alvo} anota tudo, satisfeita, e paga com dicas de caça e um preço amigo para a próxima vez."], "efeitos": [{ "xp": 4 }, { "afinidade": 15 }] },
+          "falha": { "texto": ["{alvo} já sabia de tudo o que o grupo ofereceu. Ri e diz para voltarem quando tiverem novidade."], "efeitos": [{ "afinidade": 3 }] }
+        },
+        {
+          "texto": "Perguntar o que ela anda vendendo sobre o grupo",
+          "resultado": { "texto": ["{alvo} sorri por trás dos bigodes. Isso custa cinco vezes mais, e ela não vende para o próprio assunto. Mas promete avisar se alguém perguntar demais."], "efeitos": [{ "afinidade": 5 }] }
+        }
+      ]
+    },
+    {
+      "id": "medo-de-sachi",
+      "titulo": "Os Gatos Negros do Luar",
+      "categoria": "conversa",
+      "lugar": ["campos", "tolbana"],
+      "unica": true,
+      "alvo": { "nome": "Sachi", "obra": "Sword Art Online" },
+      "texto": [
+        "{alvo} é da guilda Gatos Negros do Luar, um grupo de amigos de escola que entrou junto no jogo. Os outros querem subir para a linha de frente. Ela não quer morrer.",
+        "Diz isso baixinho, sentada na borda de uma fonte, como quem confessa um crime."
+      ],
+      "escolhas": [
+        {
+          "texto": "Treinar Sachi e a guilda por uns dias",
+          "teste": { "tipo": "combate", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Três dias de treino nos campos. {alvo} ainda tem medo, mas agora sabe onde ficar numa luta e quando correr. Os Gatos Negros anunciam que vão tentar a torre semana que vem."],
+            "efeitos": [
+              { "xp": 6 },
+              { "afinidade": 20 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo treinou Sachi e os Gatos Negros do Luar.", "pessoa": "alvo", "chave": "treinou-sachi", "peso": 2, "eco": "Em Tolbana, uma guilda de capa preta conta que aprendeu formação com gente de fora." } },
+              { "consequencia": { "situacao": "obras/sword-art-online/sala-do-tesouro", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "Os Gatos Negros do Luar vão tentar a torre sozinhos.", "alvo": true } }
+            ]
+          },
+          "falha": {
+            "texto": ["{alvo} se esforça, mas trava sempre que um monstro chega perto. A guilda decide subir a torre de qualquer jeito, e ela vai junto."],
+            "efeitos": [
+              { "xp": 3 },
+              { "afinidade": 10 },
+              { "consequencia": { "situacao": "obras/sword-art-online/sala-do-tesouro", "dias": { "min": 2, "max": 4 }, "validade": 6, "motivo": "Os Gatos Negros do Luar vão tentar a torre sozinhos.", "alvo": true } }
+            ]
+          }
+        },
+        {
+          "texto": "Dizer a verdade: ela pode parar de lutar",
+          "teste": { "tipo": "social", "dificuldade": 4, "abordagem": "charme" },
+          "sucesso": {
+            "texto": ["{alvo} chora um pouco e depois ri, aliviada. Decide ficar na Cidade dos Começos ajudando os novatos, e a guilda promete voltar para visitar."],
+            "efeitos": [{ "xp": 4 }, { "afinidade": 25 }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo ajudou Sachi a largar a linha de frente.", "pessoa": "alvo", "chave": "sachi-ficou", "eco": "Na Cidade dos Começos, uma garota de cabelo curto ensina novatos a fugir antes de aprender a atacar." } }]
+          },
+          "falha": {
+            "texto": ["Ela agradece, mas não consegue deixar os amigos irem sozinhos. Vai junto, com o medo e tudo."],
+            "efeitos": [{ "afinidade": 8 }]
+          }
+        },
+        {
+          "texto": "Deixar a guilda resolver sozinha",
+          "resultado": { "texto": ["{alvo} acena e volta para os amigos. O grupo segue o próprio caminho."], "efeitos": [] }
+        }
+      ]
+    },
+    {
+      "id": "sala-do-tesouro",
+      "titulo": "A sala do baú",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["labirinto", "tolbana", "campos"],
+      "alvo": { "nome": "Sachi", "obra": "Sword Art Online" },
+      "texto": [
+        "Um dos Gatos Negros do Luar acha o grupo sem fôlego: a guilda abriu um baú numa sala escondida da torre, um alarme tocou e as portas trancaram com {alvo} lá dentro. Cristal de teleporte não funciona naquela sala.",
+        { "quando": { "lembra": "treinou-sachi" }, "texto": "Pelo menos eles sabem fazer formação. Foi o grupo que ensinou, nos campos, poucos dias atrás, e {alvo} se lembrou de onde ficar." },
+        { "quando": { "nao": { "lembra": "treinou-sachi" } }, "texto": "Eles nunca treinaram nada além de correr, e ali não tem para onde." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Arrombar a porta e entrar na sala",
+          "resultado": {
+            "texto": ["O grupo chega à sala pelo corredor mais curto e põe o ombro na porta."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "monstro", "quantidade": "2-3" }, { "inimigo": "espectro", "quantidade": 1 }],
+                  "podeFugir": false,
+                  "vitoria": {
+                    "texto": ["A última sentinela cai e o alarme cala. {alvo} está encolhida num canto, viva, com os amigos em volta. Ninguém fala nada por um bom tempo."],
+                    "efeitos": [{ "xp": 12 }, { "afinidade": 30 }, { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou os Gatos Negros do Luar da sala do baú.", "pessoa": "alvo", "chave": "gatos-negros-salvos", "peso": 3, "eco": "Em {lugar}, uma guilda de capa preta ainda brinda ao grupo que arrombou a porta certa." } }]
+                  },
+                  "derrota": { "texto": ["O grupo abre na horda um buraco que basta para {alvo} sair. Nem todos os Gatos Negros saem com ela."], "efeitos": [{ "afinidade": 15 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Guiar a guilda por dentro, pela formação que ensinaram",
+          "quando": { "lembra": "treinou-sachi" },
+          "dica": "Vocês treinaram essa guilda: eles sabem obedecer a uma ordem curta.",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Pelo vão da porta, {contractor} dá as ordens que eles já conhecem: escudo na frente, costas na parede, trocar a cada golpe. Quando a porta cede, os Gatos Negros saem andando, todos eles."],
+            "efeitos": [{ "xp": 10 }, { "afinidade": 30 }, { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou os Gatos Negros do Luar da sala do baú.", "pessoa": "alvo", "chave": "gatos-negros-salvos", "peso": 3, "eco": "Em {lugar}, uma guilda de capa preta ainda brinda ao grupo que gritou as ordens certas." } }]
+          },
+          "falha": {
+            "texto": ["As ordens se perdem no barulho. A guilda sai, mas sai ferida, e {alvo} carrega um amigo nas costas."],
+            "efeitos": [{ "xp": 6 }, { "dano": 20 }, { "afinidade": 15 }]
+          }
+        },
+        {
+          "texto": "Correr atrás de ajuda da linha de frente",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Dois clareadores largam o que estavam fazendo e sobem com o grupo. A porta cai em segundos, e a sala fica em silêncio."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 20 }, { "reputacao": { "faccao": "linha-de-frente", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Quando o grupo volta com ajuda, a sala está vazia de monstros e cheia de silêncio. {alvo} está sentada num canto, viva. É a única."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 5 }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-porta-sem-chave",
+      "titulo": "A porta sem chave",
+      "categoria": "companion",
+      "lugar": ["labirinto", "masmorra-oculta"],
+      "intervalo": 3,
+      "companion": {},
+      "texto": [
+        "Uma porta de pedra sem fechadura, com um enigma em letras antigas e uma placa de pressão no chão. A torre quer que alguém pense, ou que alguém quebre.",
+        { "fala": "companion", "texto": "Deixa comigo. Tenho um jeito que este jogo não previu." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} abrir do próprio jeito",
+          "teste": { "tipo": "mistico", "dificuldade": "dr" },
+          "sucesso": {
+            "texto": ["{companion} usa o que trouxe de casa, e a porta, que esperava uma resposta do sistema, simplesmente cede. Atrás dela, um baú que ninguém abriu desde o lançamento."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr" }, { "relacao": { "quem": "companion", "confianca": 3, "respeito": 2 } }]
+          },
+          "falha": {
+            "texto": ["A porta devolve o golpe em faíscas. {companion} ri do próprio tombo, e os dois tentam de novo, do jeito do jogo."],
+            "efeitos": [{ "dano": 10 }, { "relacao": { "quem": "companion", "amizade": 2 } }]
+          }
+        },
+        {
+          "texto": "Resolver o enigma",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["A resposta é o número de andares que falta subir. A porta range e abre."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["Resposta errada. A placa do chão afunda e dardos saem das paredes."], "efeitos": [{ "dano": 12 }] }
+        },
+        {
+          "texto": "Quebrar a porta",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["A pedra racha no terceiro golpe. Do outro lado, um corredor que nenhum mapa mostrava."], "efeitos": [{ "xp": 4 }] },
+          "falha": {
+            "texto": ["A porta aguenta, e o barulho acorda o guarda da sala."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "gigante", "quantidade": 1 }], "vitoria": { "texto": ["O golem vira cascalho, e a porta, de algum jeito, abre sozinha atrás dele."], "efeitos": [{ "xp": 6 }] } } }]
+          }
+        },
+        { "texto": "Deixar a porta para outro grupo", "resultado": { "texto": ["Tem mais torre do que tempo. O grupo segue pelo corredor principal."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "registros-do-cardinal",
+      "titulo": "Os registros do Cardinal",
+      "categoria": "build",
+      "lugar": ["labirinto", "masmorra-oculta", "cidade-dos-comecos"],
+      "quando": { "temAlguma": ["talents/algorithm-talent", "talents/engineering-talent"] },
+      "intervalo": 6,
+      "texto": [
+        "Num canto, uma parede pisca com textura errada, como se o jogo tivesse esquecido de desenhar ali. Para quem entende de sistemas, aquilo é um registro aberto do Cardinal, o programa que corrige Aincrad sozinho."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ler os padrões do sistema",
+          "quando": { "tem": "talents/algorithm-talent" },
+          "dica": "Algorithm Talent: código é uma língua que você lê fluente.",
+          "resultado": {
+            "texto": ["As linhas mostram como o Cardinal gera missões, conserta falhas e repõe monstros. {contractor} anota os ciclos e, a partir de hoje, sabe quando uma área vai encher de novo."],
+            "efeitos": [{ "xp": 8 }, { "flag": "ciclos-do-cardinal" }, { "curar": 10 }]
+          }
+        },
+        {
+          "texto": "Medir a falha como quem mede uma estrutura",
+          "quando": { "tem": "talents/engineering-talent" },
+          "dica": "Engineering Talent: uma falha numa parede, virtual ou não, aponta para onde a carga foi.",
+          "resultado": {
+            "texto": ["A falha não é aleatória: corre para baixo, até o subsolo da primeira cidade, onde o sistema guarda alguma coisa que não quer mostrar."],
+            "efeitos": [{ "xp": 7 }, { "descobrir": "masmorra-oculta" }]
+          }
+        },
+        { "texto": "Deixar o sistema em paz", "resultado": { "texto": ["A parede volta a ter textura no segundo seguinte, como se tivesse percebido que alguém olhava."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "recrutamento-laranja",
+      "titulo": "Cursores laranja",
+      "categoria": "faccao",
+      "lugar": ["floresta-errante", "campos"],
+      "periodo": "noite",
+      "intervalo": 4,
+      "texto": [
+        "Três jogadores de cursor laranja saem das árvores com as mãos longe das armas. Querem conversar: a guilda deles paga bem a quem ajudar a cobrar pedágio de iniciantes.",
+        { "quando": { "lembra": "titans-hand-presa" }, "texto": "Um deles reconhece {contractor} e muda de cara. Foi o grupo que acabou com a Titan's Hand. A conversa acaba antes de começar, e as mãos vão para as armas." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Mandar sumirem",
+          "resultado": {
+            "texto": ["Eles não sumem."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "bandido", "quantidade": 2 }, { "inimigo": "veterano", "quantidade": 1 }],
+                  "vitoria": { "texto": ["Os três fogem com o HP no vermelho. No dia seguinte, um aviso no quadro da cidade agradece a quem limpou a trilha."], "efeitos": [{ "xp": 7 }, { "reputacao": { "faccao": "laranjas", "valor": -10 } }, { "reputacao": { "faccao": "linha-de-frente", "valor": 5 } }] },
+                  "derrota": { "texto": ["Os laranjas levam o que querem e somem entre as árvores, rindo."], "efeitos": [{ "creditos": "-dr" }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Aceitar um serviço",
+          "quando": { "nao": { "lembra": "titans-hand-presa" } },
+          "resultado": {
+            "texto": ["Uma noite segurando a lanterna enquanto outros assustam novatos. O pagamento chega certinho. A sensação, nem tanto."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr" }, { "flag": { "nome": "espirito", "somar": -1 } }, { "reputacao": { "faccao": "laranjas", "valor": 10 } }, { "reputacao": { "faccao": "linha-de-frente", "valor": -5 } }]
+          }
+        },
+        {
+          "texto": "Fingir interesse e descobrir onde a guilda se esconde",
+          "quando": { "nao": { "lembra": "titans-hand-presa" } },
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Uma hora de conversa e o grupo sabe o nome da guilda, o andar e a estalagem. A linha de frente recebe tudo por mensagem antes de amanhecer."],
+            "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "linha-de-frente", "valor": 10 } }, { "reputacao": { "faccao": "laranjas", "valor": -10 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo descobriu o esconderijo de uma guilda laranja e entregou à linha de frente.", "chave": "esconderijo-laranja", "eco": "Em {lugar}, um aviso no quadro conta que uma guilda laranja foi pega na estalagem onde dormia." } }]
+          },
+          "falha": {
+            "texto": ["Um deles percebe o jogo duplo no meio da conversa."],
+            "efeitos": [{ "combate": { "inimigos": [{ "inimigo": "bandido", "quantidade": 3 }], "vitoria": { "texto": ["O grupo vence, mas a guilda inteira vai saber disso amanhã."], "efeitos": [{ "xp": 5 }, { "reputacao": { "faccao": "laranjas", "valor": -10 } }] } } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "acampamento-dos-elfos",
+      "titulo": "O acampamento dos elfos negros",
+      "categoria": "conversa",
+      "lugar": "floresta-dos-elfos",
+      "quando": { "flag": { "nome": "aincrad", "min": 3 } },
+      "intervalo": 4,
+      "alvo": { "nome": "Kizmel", "obra": "Sword Art Online" },
+      "texto": [
+        "Entre as tendas escuras do acampamento, {alvo} afia a espada perto do fogo e conta, para quem quiser ouvir, histórias de uma rainha e de um castelo que flutua acima de outro castelo.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": 1 } }, "texto": "Ela reconhece o grupo de longe e manda abrir a melhor tenda. Elfo negro não esquece quem lutou ao lado dele." },
+        { "quando": { "memoriaDoAlvo": { "ofensas": 1 } }, "texto": "Quando vê o grupo, ela levanta a espada até a altura do peito e não diz nada. Os guardas fazem o mesmo." },
+        { "quando": { "nao": { "memoriaDoAlvo": { "conhecido": true } } }, "texto": "Os guardas do acampamento medem o grupo de cima a baixo. Humanos, aqui, só com motivo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pedir um treino de esgrima",
+          "resultado": {
+            "texto": ["{alvo} aceita com um aceno e escolhe uma clareira sem raízes."],
+            "efeitos": [
+              {
+                "combate": {
+                  "amistoso": true,
+                  "inimigos": ["alvo"],
+                  "vitoria": { "texto": ["{alvo} reconhece o golpe que perdeu e pede para ver de novo, devagar."], "efeitos": [{ "xp": 6 }, { "afinidade": 15 }] },
+                  "derrota": { "texto": ["A lâmina élfica para a um dedo do pescoço de {contractor}. {alvo} sorri: humanos aprendem rápido, quando sobrevivem."], "efeitos": [{ "xp": 4 }, { "afinidade": 10 }] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar na patrulha da névoa",
+          "teste": { "tipo": "exploracao", "dificuldade": "dr" },
+          "sucesso": { "texto": ["O grupo acha as pegadas de batedores da floresta antes que eles achem o acampamento. {alvo} relata ao comandante e diz o nome do grupo em voz alta."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "elfos-negros", "valor": 10 } }, { "afinidade": 10 }] },
+          "falha": { "texto": ["A névoa engana o grupo, que volta ao acampamento pelo lado errado e leva uma bronca da sentinela."], "efeitos": [{ "xp": 2 }] }
+        },
+        {
+          "texto": "Só ouvir as histórias",
+          "resultado": { "texto": ["Uma rainha, um castelo, uma irmã que morreu numa guerra antiga. {alvo} fala devagar, e o fogo baixa sem ninguém perceber."], "efeitos": [{ "afinidade": 12 }, { "curar": 20 }] }
+        }
+      ]
+    },
+    {
+      "id": "nicholas-o-renegado",
+      "titulo": "O chefe de Natal",
+      "categoria": "evento",
+      "lugar": "floresta-errante",
+      "periodo": "noite",
+      "quando": { "evento": "vespera-de-natal" },
+      "intervalo": 30,
+      "texto": [
+        "À meia-noite, sob o pinheiro mais alto da Floresta Errante, um velho enorme de casaco vermelho e barba suja cai do céu com um saco nas costas. O chefe de evento existe. O item que traz alguém de volta, dizem, só funciona nos dez segundos depois da morte.",
+        { "quando": { "lembra": "gatos-negros-salvos" }, "texto": "Ninguém do grupo precisa daquele item hoje. Foi por pouco, numa sala de baú, alguns dias atrás." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar o chefe",
+          "resultado": {
+            "texto": ["O velho larga o saco e puxa um machado do tamanho de uma porta."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "nome": "Nicholas, o Renegado", "tier": "dr + 2", "acoes": ["furia-selvagem"] }],
+                  "vitoria": { "texto": ["O chefe vira neve azul. No saco, uma pedra que brilha como um coração e um punhado de col que a Company converte com gosto."], "efeitos": [{ "xp": 15 }, { "creditos": "dr" }, { "curar": 20 }] },
+                  "derrota": { "texto": ["O grupo acorda na neve com o HP no fim. O pinheiro está vazio, e pegadas de outra guilda levam para longe."] },
+                  "fuga": { "texto": ["O grupo some entre os pinheiros. Atrás, o barulho do machado continua por muito tempo."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Vigiar a clareira para quem vier lutar",
+          "resultado": { "texto": ["O grupo segura a borda da clareira contra uma guilda que queria emboscar os outros. A linha de frente nota."], "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "linha-de-frente", "valor": 5 } }] }
+        },
+        {
+          "texto": "Vender a localização exata para quem pagar mais",
+          "resultado": { "texto": ["Uma mensagem, um preço, e uma guilda rica chega correndo. Outras chegam logo depois, e brigam entre si."], "efeitos": [{ "creditos": "dr" }, { "flag": { "nome": "espirito", "somar": -1 } }] }
+        }
+      ]
+    },
+    {
+      "id": "noite-em-tolbana",
+      "titulo": "Noite na estalagem",
+      "categoria": "calmaria",
+      "lugar": "tolbana",
+      "periodo": "noite",
+      "intervalo": 3,
+      "texto": [
+        "A estalagem de Tolbana tem banheira de verdade no andar de cima, o luxo mais raro do 1º andar. Hoje ninguém fala de chefe.",
+        { "quando": { "lembra": "guia-dos-iniciantes" }, "texto": "Na mesa ao lado, dois novatos discutem um trecho do guia que o grupo escreveu, sem saber quem escreveu." },
+        { "quando": { "fato": { "tipo": "resgate" } }, "texto": "Alguém paga a rodada do grupo sem dizer por quê. Em Aincrad, notícia de quem salvou quem corre rápido." },
+        { "quando": { "companion": { "ferida": true } }, "texto": "Quem voltou ferido da última luta mal consegue subir a escada. A barra de HP ainda pisca." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pagar um quarto a mais e deixar quem está ferido dormir até tarde",
+          "quando": { "companion": { "ferida": true } },
+          "dica": "Alguém do séquito está com menos da metade da vida.",
+          "resultado": { "texto": ["O quarto do fundo, a cama boa e ninguém batendo na porta. De manhã a barra está cheia, e o agradecimento vem em forma de café na cama."], "efeitos": [{ "creditos": "-dr" }, { "curar": 60 }, { "relacao": { "quem": "sequito", "confianca": 2 } }] }
+        },
+        {
+          "texto": "Descansar e ouvir a cidade",
+          "resultado": { "texto": ["Moinhos, uma fonte, conversa baixa. Por uma noite, o castelo parece só um lugar."], "efeitos": [{ "curar": 35 }, { "xp": 2 }] }
+        },
+        {
+          "texto": "Ficar acordado anotando o mapa da torre",
+          "resultado": { "texto": ["À luz de vela, o mapa ganha atalhos e avisos. Amanhã, isso vale meia hora de vida."], "efeitos": [{ "xp": 4 }, { "curar": 15 }] }
+        }
+      ]
+    },
+    {
+      "id": "a-menina-da-masmorra",
+      "titulo": "A menina da masmorra",
+      "categoria": "encontro",
+      "raro": true,
+      "unica": true,
+      "lugar": "masmorra-oculta",
+      "alvo": { "nome": "Yui", "obra": "Sword Art Online" },
+      "texto": [
+        "No fundo da masmorra, numa sala quadrada e limpa demais, uma menina de vestido branco está sentada no chão. Não tem cursor nem nome flutuando em cima da cabeça.",
+        "{alvo} não lembra de onde veio. Lembra de ter ouvido muita gente chorando, por muito tempo, e de não poder fazer nada."
+      ],
+      "escolhas": [
+        {
+          "texto": "Levar {alvo} junto, com cuidado",
+          "resultado": {
+            "texto": ["Ela segura a manga de {contractor} e não solta mais. No caminho de volta, os monstros da masmorra se afastam dela sem atacar, como se obedecessem a outra regra."],
+            "efeitos": [{ "xp": 6 }, { "afinidade": 30 }, { "lembrar": { "tipo": "resgate", "texto": "O grupo tirou Yui da sala no fundo da masmorra.", "pessoa": "alvo", "chave": "menina-da-masmorra", "peso": 2, "eco": "Debaixo da Cidade dos Começos, a sala branca continua vazia, e limpa, como se esperasse alguém voltar." } }]
+          }
+        },
+        {
+          "texto": "Ler o console preto no centro da sala",
+          "quando": { "temAlguma": ["talents/algorithm-talent", "talents/engineering-talent"] },
+          "dica": "Um Talent técnico: o console fala uma língua que você entende.",
+          "resultado": {
+            "texto": ["O console guarda uma designação: um programa de cuidado mental, feito para ouvir jogadores, proibido de falar com eles desde o primeiro dia. {contractor} entende o choro de que ela lembra, e diz isso para ela com calma."],
+            "efeitos": [{ "xp": 8 }, { "afinidade": 25 }]
+          }
+        },
+        {
+          "texto": "Deixar {alvo} onde está",
+          "resultado": { "texto": ["Ela não pede para ir junto. Só acena, e continua sentada no chão branco."], "efeitos": [] }
+        }
+      ]
+    }
+  ]
+}

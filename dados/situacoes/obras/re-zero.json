@@ -1,0 +1,2800 @@
+{
+  "_sobre": "Re:Zero: a campanha 'Um Reino sem Rainha' (flags lugnica e aliancas; ver dados/mundos/re-zero.json) e a vida entre a capital, a estrada e Arlam. A flag aliancas soma o jeito do contractor: ajudar e somar forças sobe, agir sozinho e por interesse desce; ela escolhe a rota do quarto capítulo (a caça à Baleia com o campo de Crusch, ou o rastro do Culto a sós) e o final. Cadeia de consequência: Otto e a carga de óleo (otto-atolado → otto-volta). Promessa: o filhote das crianças de Arlam (criancas-de-arlam → filhote-na-floresta).",
+  "comum": {
+    "quando": {
+      "obra": "Re:Zero"
+    }
+  },
+  "situacoes": [
+    {
+      "id": "a-insignia-roubada",
+      "titulo": "A insígnia roubada",
+      "capitulo": true,
+      "lugar": "distrito-comercial",
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "alvo": {
+        "nome": "Emilia",
+        "obra": "Re:Zero"
+      },
+      "texto": [
+        "No meio do distrito comercial, uma moça de cabelo prateado e manto branco para gente por gente e pergunta a mesma coisa: alguém viu uma menina loira e rápida? Ninguém responde. Quando o capuz escorrega e aparecem as orelhas pontudas de meia-elfa, as pessoas se afastam.",
+        "Ela se chama Emilia. Uma ladra levou uma insígnia que ela não pode perder de jeito nenhum, e o dia está acabando."
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar a procurar a ladra pelas ruas e telhados",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Um telhado, um beco, uma pegada de bota pequena na lama: o rastro leva aos bairros pobres, a um armazém onde se vende o que foi roubado. Emilia agradece três vezes e pede desculpas por dar trabalho."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "afinidade": 12
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo ajudou Emilia a procurar a insígnia roubada pela capital.",
+                  "pessoa": "alvo",
+                  "chave": "insignia-de-emilia",
+                  "peso": 2,
+                  "eco": "Na capital, o vendedor de frutas comenta com o freguês: foram esses que ajudaram a meia-elfa naquele dia."
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 1
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O rastro some num beco. Mas um mendigo, por uma moeda, conta para onde a menina loira sempre corre: um armazém nos bairros pobres. Emilia agradece mesmo assim, cansada."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "afinidade": 6
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo ajudou Emilia a procurar a insígnia roubada pela capital.",
+                  "pessoa": "alvo",
+                  "chave": "insignia-de-emilia",
+                  "peso": 2,
+                  "eco": "Na capital, o vendedor de frutas comenta com o freguês: foram esses que ajudaram a meia-elfa naquele dia."
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar aos comerciantes, com jeito, quem compra coisa roubada",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Um comerciante de frutas, de cara amarrada e coração mole, conta do armazém de um velho gigante nos bairros pobres. Emilia não sabia que a capital tinha esse lado."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "afinidade": 8
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 1
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Os comerciantes fecham a cara quando veem com quem o grupo está. Só no fim da tarde uma criança, de longe, aponta os bairros pobres."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir a pista sozinhos e vender a informação a quem pagar mais",
+          "resultado": {
+            "texto": [
+              "O grupo deixa Emilia na praça e descobre sozinho o caminho do armazém. Na mesma tarde, uma mulher de preto e sorriso educado paga bem para saber onde fica. Ela também quer a insígnia."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "creditos": "dr"
+              },
+              {
+                "afinidade": -5
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": -1
+                }
+              },
+              {
+                "flag": "vendeu-a-pista"
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pensar como a ladra e ir direto aonde ela venderia",
+          "quando": {
+            "tem": "talents/covert-talent"
+          },
+          "dica": "Covert Talent: você sabe para onde corre quem rouba.",
+          "resultado": {
+            "texto": [
+              "O Covert Talent lê a capital como um mapa de fugas: um roubo assim, de dia, vai direto para um receptador que não faz pergunta. Antes do pôr do sol, o grupo já sabe o nome do armazém e do velho que manda nele. Emilia olha para {contractor} sem saber se agradece ou se preocupa."
+            ],
+            "efeitos": [
+              {
+                "xp": 7
+              },
+              {
+                "afinidade": 10
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo descobriu para onde foi a insígnia roubada de Emilia.",
+                  "pessoa": "alvo",
+                  "chave": "insignia-de-emilia",
+                  "peso": 2,
+                  "eco": "Na capital, o vendedor de frutas comenta com o freguês: foram esses que ajudaram a meia-elfa naquele dia."
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-armazem-dos-becos",
+      "titulo": "O armazém dos becos",
+      "capitulo": true,
+      "lugar": "bairros-pobres",
+      "periodo": "noite",
+      "alvo": {
+        "nome": "Elsa Granhiert",
+        "obra": "Re:Zero"
+      },
+      "texto": [
+        "No armazém, um velho gigante chamado Rom serve leite a uma menina loira de olhos vermelhos: Felt, a ladra, esperando o comprador da insígnia. A porta se abre e entra a mulher de preto, de faca curva na mão e um sorriso que não chega aos olhos. Elsa Granhiert, a caçadora de entranhas, veio pagar e não deixar testemunhas.",
+        {
+          "quando": {
+            "flag": "vendeu-a-pista"
+          },
+          "texto": "Ela cumprimenta {contractor} como velha conhecida. Foi com o dinheiro dela que o grupo jantou."
+        },
+        {
+          "quando": {
+            "lembra": "insignia-de-emilia"
+          },
+          "texto": "Do lado de fora, alguém de cabelo prateado está chegando. Emilia seguiu o grupo até aqui."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Lutar com Elsa para proteger Felt e Rom",
+          "resultado": {
+            "texto": [
+              "Elsa ri, encantada, e a faca curva começa a dançar."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 2
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "resgate",
+                  "texto": "O grupo enfrentou Elsa Granhiert para salvar Felt e Rom no armazém.",
+                  "pessoa": {
+                    "nome": "Felt",
+                    "obra": "Re:Zero"
+                  },
+                  "chave": "noite-do-armazem",
+                  "peso": 3,
+                  "eco": "Nos bairros pobres, ninguém mexe com o grupo desde a noite do armazém."
+                }
+              },
+              {
+                "combate": {
+                  "inimigos": [
+                    "alvo"
+                  ],
+                  "letal": true,
+                  "vitoria": {
+                    "texto": [
+                      "Elsa recua, sangrando e sorrindo, e some pela janela prometendo voltar. Felt devolve a insígnia a Emilia sem dizer nada, e Rom serve leite para todo mundo."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 14
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "campo-emilia",
+                          "valor": 12
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O grupo cai, e a faca de Elsa sobe para terminar. Uma chama vermelha atravessa a parede: um cavaleiro de cabelo ruivo entra pelo buraco, e a luta acaba em três golpes. Reinhard van Astrea, o Santo da Espada, pede desculpas pela demora."
+                    ],
+                    "efeitos": [
+                      {
+                        "reputacao": {
+                          "faccao": "campo-emilia",
+                          "valor": 6
+                        }
+                      }
+                    ]
+                  },
+                  "fuga": {
+                    "texto": [
+                      "O grupo arrasta Felt e Rom para a rua. Elsa vem atrás, e para no meio do beco quando um cavaleiro ruivo aparece na esquina. Ela some na noite."
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "Elsa sorri até o último instante, mesmo quando o contrato fecha sobre ela. Diz que é a primeira vez que alguém a pega, e que está curiosa para ver o que vem depois."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Segurar Elsa na porta até chegar alguém mais forte",
+          "teste": {
+            "tipo": "combate",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Três minutos de defesa desesperada, e é o bastante: o Santo da Espada, Reinhard van Astrea, entra pela porta da frente e termina tudo com uma espada que ele nem precisa desembainhar. Ele olha para o grupo com respeito sincero."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-emilia",
+                  "valor": 10
+                }
+              },
+              {
+                "afinidade": {
+                  "valor": 10,
+                  "nome": "Reinhard Van Astrea",
+                  "obra": "Re:Zero"
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 2
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A faca de Elsa acha os vãos da defesa uma vez, duas, três. Quando Reinhard chega, o grupo está de joelhos no chão do armazém, vivo por pouco."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "dano": 30
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-emilia",
+                  "valor": 6
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pegar a insígnia na confusão e sumir pelos fundos",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Enquanto Elsa corta o ar, a insígnia some do balcão. Lá fora, ouve-se uma parede caindo e um cavaleiro gritando nomes. O grupo sai com o objeto mais importante da capital no bolso, e Felt e Rom ficam para trás."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": -2
+                }
+              },
+              {
+                "flag": "insignia-com-o-grupo"
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 2
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Elsa vê a mão do grupo no balcão e muda de alvo. O grupo foge com a insígnia e um corte feio, e só escapa porque um cavaleiro ruivo chega pela frente do armazém."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "dano": 25
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": -2
+                }
+              },
+              {
+                "flag": "insignia-com-o-grupo"
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 2
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-maldicao-de-arlam",
+      "titulo": "A maldição de Arlam",
+      "capitulo": true,
+      "lugar": "vila-de-arlam",
+      "alvo": {
+        "nome": "Rem & Ram",
+        "obra": "Re:Zero"
+      },
+      "texto": [
+        "O margrave Roswaal, que acolhe Emilia, recebeu o grupo na mansão com um banquete e muita maquiagem. Na manhã seguinte, a vila de Arlam acorda com crianças ardendo em febre e marcas de mordida nos braços. Elas brincaram do lado de lá da barreira do bosque.",
+        "As criadas gêmeas da mansão, Rem e Ram, chegam juntas. Ram examina as marcas e fala de uma maldição de mabeast: quem a lançou ainda está no bosque, e a maldição mata antes da próxima lua.",
+        {
+          "quando": {
+            "flag": "insignia-com-o-grupo"
+          },
+          "texto": "Rem olha para o grupo com frieza. Sabe como a insígnia voltou para Emilia, e quanto o grupo cobrou por ela."
+        },
+        {
+          "quando": {
+            "lembra": "noite-do-armazem"
+          },
+          "texto": "Ram já ouviu falar da noite do armazém. Ela não elogia ninguém, mas também não reclama de ter o grupo por perto."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar no bosque com Rem e caçar o mabeast que lançou a maldição",
+          "resultado": {
+            "texto": [
+              "Rem desenrola a corrente da estrela da manhã e entra no bosque sem olhar para trás. O grupo vai junto. Os uivos começam logo."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 3
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "resgate",
+                  "texto": "O grupo entrou no bosque com Rem para quebrar a maldição das crianças de Arlam.",
+                  "chave": "criancas-de-arlam",
+                  "peso": 2,
+                  "eco": "Em Arlam, as crianças que tiveram febre brincam na praça e param para acenar ao grupo."
+                }
+              },
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "fera",
+                      "quantidade": "2-3"
+                    },
+                    {
+                      "inimigo": "fera-grande",
+                      "quantidade": 1
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "O Ulgarm alfa cai, e a maldição se desfaz com ele. Quando o grupo volta, as febres já baixaram. Rem não diz nada, mas serve o jantar do grupo primeiro."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 12
+                      },
+                      {
+                        "afinidade": 15
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "campo-emilia",
+                          "valor": 10
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "Os mabeasts derrubam o grupo, e Rem termina a caçada sozinha, coberta de sangue que não é dela. A maldição se quebra, e as crianças vivem. O grupo volta carregado."
+                    ],
+                    "efeitos": [
+                      {
+                        "afinidade": 8
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "campo-emilia",
+                          "valor": 5
+                        }
+                      }
+                    ]
+                  },
+                  "fuga": {
+                    "texto": [
+                      "O grupo recua para a barreira, e Rem fica. Ela volta de madrugada com a maldição quebrada e um olhar que pesa mais que palavra."
+                    ],
+                    "efeitos": [
+                      {
+                        "reputacao": {
+                          "faccao": "campo-emilia",
+                          "valor": 2
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir à guardiã da biblioteca proibida que quebre a maldição",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Beatrice reclama do barulho, da ousadia e da poeira no tapete. Depois desce até a vila, resmungando, toca cada criança na testa e vai embora sem esperar agradecimento. As febres baixam antes do almoço."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "afinidade": {
+                  "valor": 12,
+                  "nome": "Beatrice",
+                  "obra": "Re:Zero"
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-emilia",
+                  "valor": 8
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo convenceu Beatrice a quebrar a maldição das crianças de Arlam.",
+                  "pessoa": {
+                    "nome": "Beatrice",
+                    "obra": "Re:Zero"
+                  },
+                  "chave": "criancas-de-arlam",
+                  "peso": 2,
+                  "eco": "Em Arlam, as crianças que tiveram febre brincam na praça e param para acenar ao grupo."
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 3
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Beatrice fecha a porta da biblioteca na cara do grupo, e a porta some. Quem resolve é Rem, no bosque, sozinha, de madrugada. As crianças vivem; o grupo não ajudou em nada."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Puxar a maldição para fora das crianças, uma por uma",
+          "quando": {
+            "temAlguma": [
+              "talents/blessed-talent",
+              "talents/soul-talent"
+            ]
+          },
+          "dica": "Um Talent de cura: a maldição é um fio, e fio se puxa.",
+          "teste": {
+            "tipo": "mistico",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "A maldição é um fio preto preso na alma de cada criança. {contractor} puxa um por um, devagar, e os queima. Ram assiste de braços cruzados e, no fim, admite que não teria feito melhor."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-emilia",
+                  "valor": 12
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "resgate",
+                  "texto": "{contractor} quebrou com as próprias mãos a maldição das crianças de Arlam.",
+                  "chave": "criancas-de-arlam",
+                  "peso": 2,
+                  "eco": "Em Arlam, as crianças que tiveram febre brincam na praça e param para acenar ao grupo."
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 3
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Os fios resistem, e um deles se prende em {contractor}. Rem vai ao bosque e mata o mabeast que lançou a maldição; as crianças e {contractor} acordam bem no dia seguinte."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "dano": 20
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-emilia",
+                  "valor": 6
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar a mansão resolver e cuidar dos próprios assuntos",
+          "resultado": {
+            "texto": [
+              "O grupo passa o dia na mansão, comendo bem. À noite, Rem volta do bosque sozinha, ferida, com a maldição quebrada. Passa pelo grupo no corredor sem olhar."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "curar": 30
+              },
+              {
+                "afinidade": -10
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": -2
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-emilia",
+                  "valor": -8
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 3
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-caca-a-baleia",
+      "titulo": "A caça à Baleia Branca",
+      "capitulo": true,
+      "lugar": "estrada-de-liphas",
+      "alvo": {
+        "nome": "Wilhelm van Astrea",
+        "obra": "Re:Zero"
+      },
+      "texto": [
+        "Carroças cheias de canhões mágicos, cavaleiros do campo de Crusch Karsten e mercenários da Presa de Ferro esperam na Estrada de Liphas. No centro, um velho de costas retas afia a espada em silêncio: Wilhelm van Astrea, que caça a Baleia Branca há catorze anos, desde que ela levou a esposa dele.",
+        "A névoa sobe. Dentro dela, algo do tamanho de uma colina começa a nadar pelo ar."
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar a Baleia na linha de frente, ao lado de Wilhelm",
+          "resultado": {
+            "texto": [
+              "Wilhelm acena uma vez com a cabeça. A névoa engole os dois lados ao mesmo tempo."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 4
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-crusch",
+                  "valor": 12
+                }
+              },
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "nome": "Baleia Branca",
+                      "tier": "dr + 1",
+                      "tags": [
+                        "hz"
+                      ],
+                      "acoes": [
+                        "furia-selvagem"
+                      ]
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "A Baleia Branca cai na estrada como um prédio desabando. Wilhelm fica muito tempo parado diante dela, e quando se vira o rosto está molhado. Ele agradece ao grupo com uma reverência inteira."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 18
+                      },
+                      {
+                        "afinidade": 20
+                      },
+                      {
+                        "flag": "baleia-caida"
+                      },
+                      {
+                        "flag": {
+                          "nome": "aliancas",
+                          "somar": 1
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O grupo cai na névoa. Quando acorda, a Baleia está morta na estrada e Wilhelm sentado ao lado dela, exausto. Os canhões, os cavaleiros e a teimosia de um velho fizeram o resto."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": "baleia-caida"
+                      }
+                    ]
+                  },
+                  "fuga": {
+                    "texto": [
+                      "O grupo sai da névoa para respirar e ouve, lá dentro, a luta continuar sem ele. Quando a névoa baixa, a Baleia está morta, e o campo de Crusch conta os seus."
+                    ],
+                    "efeitos": [
+                      {
+                        "flag": "baleia-caida"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Guiar os canhões pela névoa até os olhos da Baleia",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Na névoa, o grupo segue o som da respiração da Baleia e grita as posições para os canhões. A primeira salva acerta em cheio; a segunda derruba o monstro. Wilhelm termina com a espada."
+            ],
+            "efeitos": [
+              {
+                "xp": 14
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "flag": "baleia-caida"
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-crusch",
+                  "valor": 15
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Na névoa, o grupo perde a noção de onde está, e parte dos canhões atira no vazio. A Baleia cai mesmo assim, horas depois, levando gente demais com ela."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "dano": 20
+              },
+              {
+                "flag": "baleia-caida"
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-crusch",
+                  "valor": 10
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ficar com Wilhelm e lembrar a ele para que serve vencer",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": "2 + alvo.tier/3",
+            "abordagem": "logica"
+          },
+          "sucesso": {
+            "texto": [
+              "No meio da luta, quando Wilhelm avança sozinho demais, a voz do grupo o puxa de volta para a formação. Ele não morre por vingança. A Baleia, sim."
+            ],
+            "efeitos": [
+              {
+                "xp": 12
+              },
+              {
+                "afinidade": 20
+              },
+              {
+                "flag": "baleia-caida"
+              },
+              {
+                "flag": {
+                  "nome": "aliancas",
+                  "somar": 1
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-crusch",
+                  "valor": 12
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Wilhelm não ouve ninguém. Avança, e o grupo vai atrás para não deixar o velho sozinho. A Baleia cai, e todos saem da névoa feridos."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "dano": 25
+              },
+              {
+                "flag": "baleia-caida"
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-crusch",
+                  "valor": 10
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 4
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rastro-dos-dedos",
+      "titulo": "Rastro dos Dedos",
+      "capitulo": true,
+      "lugar": "floresta-de-arlam",
+      "texto": [
+        "Ninguém em Lugnica quis ouvir o grupo, então o grupo foi sozinho. No bosque além da barreira, marcas de mãos pretas nas árvores, restos de velas e pegadas de muita gente de manto, todos andando no mesmo passo.",
+        "O Culto da Bruxa chama seus soldados de Dedos. E os Dedos estão aqui, perto demais de Arlam."
+      ],
+      "escolhas": [
+        {
+          "texto": "Seguir as pegadas até o esconderijo sem ser visto",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "As pegadas acabam numa caverna escondida atrás de uma cortina de raízes. Lá dentro, velas pretas e um mapa de Arlam com um círculo na mansão. O grupo sai antes que alguém perceba."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "descobrir": "esconderijo-do-culto"
+              },
+              {
+                "reputacao": {
+                  "faccao": "culto-da-bruxa",
+                  "valor": -5
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um galho estala. Os Dedos se viram todos ao mesmo tempo, sem uma palavra."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 4
+                }
+              },
+              {
+                "descobrir": "esconderijo-do-culto"
+              },
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "cultista",
+                      "quantidade": "3-4"
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Os Dedos caem sem gritar. Um deles carrega um mapa de Arlam com um círculo na mansão, e o caminho de volta para uma caverna escondida."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 10
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "culto-da-bruxa",
+                          "valor": -10
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O grupo cai entre as raízes. Os Dedos não terminam o serviço: têm outra pressa. Quando o grupo acorda, as pegadas apontam para Arlam."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Armar uma emboscada para os Dedos no caminho deles",
+          "resultado": {
+            "texto": [
+              "O grupo espera numa curva da trilha. Eles vêm em fila, em silêncio."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 4
+                }
+              },
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "cultista",
+                      "quantidade": "2-3"
+                    },
+                    {
+                      "inimigo": "feiticeiro",
+                      "quantidade": 1
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Os Dedos caem. No manto do clérigo, um mapa de Arlam com um círculo na mansão. O Culto vai atrás de Emilia."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 12
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "culto-da-bruxa",
+                          "valor": -12
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "A emboscada vira armadilha para quem a armou. Os Dedos passam por cima do grupo e seguem para Arlam."
+                    ]
+                  },
+                  "fuga": {
+                    "texto": [
+                      "O grupo recua pelo bosque. Os Dedos não perseguem: seguem para Arlam."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ler as marcas nas árvores e entender o plano do Culto",
+          "teste": {
+            "tipo": "mental",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "As marcas são uma contagem: dias até uma 'provação'. A provação é Arlam, e a meia-elfa que mora perto. Faltam poucos dias."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "flag": "sabe-do-plano"
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 4
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "As marcas não fazem sentido. Mas o cheiro de cera e as pegadas apontam para a vila, e isso basta para o grupo voltar correndo."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 4
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-arcebispo-da-preguica",
+      "titulo": "O Arcebispo da Preguiça",
+      "capitulo": true,
+      "lugar": "vila-de-arlam",
+      "alvo": {
+        "nome": "Petelgeuse Romanée-Conti",
+        "obra": "Re:Zero"
+      },
+      "texto": [
+        "Os Dedos saem do bosque ao mesmo tempo, de todos os lados. À frente deles, um homem magro de cabelo verde e roupa de clérigo se curva até quase o chão e se apresenta, contorcendo as mãos: Petelgeuse Romanée-Conti, Arcebispo do Pecado da Preguiça. Veio testar a meia-elfa, e a vila é o teste.",
+        {
+          "quando": {
+            "flag": "baleia-caida"
+          },
+          "texto": "Atrás do grupo, pela estrada, chegam os cavaleiros de Crusch Karsten. A dívida da Baleia foi paga em espadas."
+        },
+        {
+          "quando": {
+            "flag": "sabe-do-plano"
+          },
+          "texto": "O grupo sabia da provação. Os aldeões já estão reunidos na praça, prontos para sair."
+        },
+        {
+          "quando": {
+            "lembra": "criancas-de-arlam"
+          },
+          "texto": "As crianças que tiveram febre se escondem atrás do grupo. Elas lembram de quem as salvou da outra vez."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Enfrentar Petelgeuse no meio da praça",
+          "resultado": {
+            "texto": [
+              "Petelgeuse abre os braços, e mãos que ninguém vê saem do corpo dele."
+            ],
+            "efeitos": [
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 5
+                }
+              },
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "alvo": true
+                    },
+                    {
+                      "inimigo": "cultista",
+                      "quantidade": 2
+                    }
+                  ],
+                  "podeFugir": false,
+                  "vitoria": {
+                    "texto": [
+                      "O Arcebispo cai gritando sobre amor e preguiça, e os Dedos que sobram fogem para o bosque. Arlam está de pé. Emilia chega correndo da mansão e para, sem saber por onde começar a agradecer."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 20
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "campo-emilia",
+                          "valor": 15
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "culto-da-bruxa",
+                          "valor": -15
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "O grupo cai, e a vila também quase cai. Quem segura o resto da noite são Rem, Ram e o margrave, chegando tarde e com raiva. O Arcebispo foge, e Arlam conta as casas queimadas."
+                    ],
+                    "efeitos": [
+                      {
+                        "reputacao": {
+                          "faccao": "campo-emilia",
+                          "valor": 5
+                        }
+                      }
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "O contrato se fecha sobre Petelgeuse no meio de uma reza. Ele ri, chora e agradece ao mesmo tempo, dizendo que até isso deve ser amor. Os Dedos, sem o Arcebispo, se dispersam no bosque."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 15
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "culto-da-bruxa",
+                          "valor": -15
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Tirar todos os aldeões da vila antes que o Culto feche o cerco",
+          "teste": {
+            "tipo": "administrativo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Carroças, ordens curtas, ninguém para trás. Quando os Dedos chegam à praça, a vila está vazia, e os aldeões já estão atrás dos muros da mansão. Petelgeuse grita de raiva sozinho entre as casas, e Roswaal finalmente aparece para responder."
+            ],
+            "efeitos": [
+              {
+                "xp": 16
+              },
+              {
+                "flag": "vila-salva"
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-emilia",
+                  "valor": 15
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 5
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A evacuação sai tarde e torta. O grupo tem de cobrir a última carroça no meio da estrada, e sai dali sangrando. Ninguém da vila fica para trás, por muito pouco."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "dano": 30
+              },
+              {
+                "flag": "vila-salva"
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-emilia",
+                  "valor": 10
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Deixar Petelgeuse tentar entrar no corpo de {contractor}",
+          "quando": {
+            "tem": "defenses/possession-defense"
+          },
+          "dica": "Possession Defense: o Arcebispo vive de pular de corpo em corpo. Não no seu.",
+          "resultado": {
+            "texto": [
+              "Quando o corpo do Arcebispo cai, ele tenta o que sempre faz: pular para o corpo mais perto. A Possession Defense fecha a porta. Do lado de fora de tudo, sem corpo para onde ir, Petelgeuse simplesmente se desfaz no ar da praça."
+            ],
+            "efeitos": [
+              {
+                "xp": 20
+              },
+              {
+                "flag": "vila-salva"
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-emilia",
+                  "valor": 15
+                }
+              },
+              {
+                "reputacao": {
+                  "faccao": "culto-da-bruxa",
+                  "valor": -20
+                }
+              },
+              {
+                "flag": {
+                  "nome": "lugnica",
+                  "valor": 5
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-quitanda",
+      "titulo": "A quitanda de cara feia",
+      "categoria": "calmaria",
+      "lugar": "distrito-comercial",
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "intervalo": 4,
+      "texto": [
+        "Um vendedor de frutas de cicatriz no rosto e cara de quem morde oferece maçãs ao grupo como quem faz uma ameaça. A capital inteira fala da Seleção Real: cinco candidatas, um trono vazio e apostas em todo canto.",
+        {
+          "quando": {
+            "lembra": "insignia-de-emilia"
+          },
+          "texto": "Ele reconhece o grupo e baixa a voz: vocês são os que ajudaram a meia-elfa. Tem gente aqui que não gostou. Ele, por exemplo, achou certo."
+        },
+        {
+          "quando": {
+            "flag": {
+              "nome": "lugnica",
+              "min": 5
+            }
+          },
+          "texto": "Desde que o Arcebispo da Preguiça caiu em Arlam, o vendedor conta a história para todo freguês, cada vez com mais Dedos do Culto e mais bravura. Quando vê o grupo, baixa a voz e conta a versão verdadeira, que é melhor."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Comprar maçãs e ouvir as fofocas da Seleção",
+          "resultado": {
+            "texto": [
+              "Três maçãs e meia hora de política de rua: a candidata Karsten caça uma baleia, a de Kararagi compra metade da cidade, e a de vermelho, Priscilla, não sai de casa sem um sol na mão. O vendedor jura que a meia-elfa não tem chance. Depois diz que torce por ela."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "curar": 10
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ajudar a recolher as frutas que uma carruagem derrubou",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "O grupo segura a banca antes de ela tombar de vez e recolhe o resto. O vendedor resmunga um obrigado e enche uma sacola sem cobrar."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "curar": 15
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A banca tomba de qualquer jeito, com o grupo embaixo. O vendedor ri pela primeira vez no dia."
+            ],
+            "efeitos": [
+              {
+                "xp": 1
+              },
+              {
+                "dano": 5
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Seguir caminho",
+          "resultado": {
+            "texto": [
+              "O vendedor volta a ameaçar os outros fregueses com maçãs."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "beco-dos-tres",
+      "titulo": "Três num beco",
+      "categoria": "conflito",
+      "lugar": "bairros-pobres",
+      "periodo": "noite",
+      "intervalo": 4,
+      "alvo": {
+        "banco": {
+          "grupo": "bandidos"
+        }
+      },
+      "texto": [
+        "Três sujeitos fecham o beco: um grandalhão, um magro com uma faca e um baixinho que fala por todos. {alvo} dá um passo à frente e pede o que o grupo tiver nos bolsos, com educação de quem já fez isso muitas vezes.",
+        {
+          "quando": {
+            "memoriaDoAlvo": {
+              "ofensas": 1
+            }
+          },
+          "texto": "{alvo} conhece o grupo. Da última vez, alguém saiu humilhado deste beco, e não foi o grupo."
+        },
+        {
+          "quando": {
+            "lembra": "noite-do-armazem"
+          },
+          "texto": "O baixinho fica pálido. São os da noite do armazém, cochicha. Os que encararam a caçadora de entranhas."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Lembrar a eles quem enfrentou Elsa no armazém",
+          "quando": {
+            "lembra": "noite-do-armazem"
+          },
+          "dica": "Os bairros pobres lembram da noite do armazém.",
+          "resultado": {
+            "texto": [
+              "Basta o nome. Os três abrem caminho, e o baixinho ainda pede desculpas pelo incômodo."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Resolver na mão",
+          "resultado": {
+            "texto": [
+              "Os três se olham e avançam."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    "alvo",
+                    {
+                      "inimigo": "capanga",
+                      "quantidade": 2
+                    }
+                  ],
+                  "letal": false,
+                  "vitoria": {
+                    "texto": [
+                      "Os três terminam sentados no chão do beco, contando os dentes. Não vão esquecer o grupo tão cedo."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 5
+                      },
+                      {
+                        "lembrar": {
+                          "tipo": "ofensa",
+                          "texto": "O grupo humilhou {alvo} e os comparsas num beco dos bairros pobres.",
+                          "pessoa": "alvo",
+                          "chave": "beco-dos-tres"
+                        }
+                      }
+                    ]
+                  },
+                  "derrota": {
+                    "texto": [
+                      "Os três levam o que acharam e somem. Pelo menos não levaram as botas."
+                    ]
+                  },
+                  "fuga": {
+                    "texto": [
+                      "O grupo dá a volta pelo telhado. Os três xingam lá de baixo."
+                    ]
+                  },
+                  "captura": {
+                    "texto": [
+                      "{alvo} acorda contratado, sem entender direito como um assalto de rotina terminou assim. Os outros dois fogem sem olhar para trás."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Oferecer um trabalho honesto em vez dos bolsos",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4,
+            "abordagem": "troca"
+          },
+          "sucesso": {
+            "texto": [
+              "Um serviço de carga amanhã cedo, pagamento justo. {alvo} desconfia, aceita e aparece. É a primeira vez em muito tempo que os três ganham dinheiro sem correr."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              },
+              {
+                "afinidade": 12
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo deu um trabalho honesto a {alvo} e aos comparsas.",
+                  "pessoa": "alvo",
+                  "chave": "trabalho-honesto"
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Eles riem do grupo e da proposta. Mas riem tanto que esquecem do assalto, e o grupo sai do beco."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Entregar algumas moedas e passar",
+          "resultado": {
+            "texto": [
+              "{alvo} conta as moedas, faz uma reverência de brincadeira e abre caminho."
+            ],
+            "efeitos": [
+              {
+                "creditos": "-2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "gemeas-na-feira",
+      "titulo": "Compras com as gêmeas",
+      "categoria": "evento",
+      "lugar": "vila-de-arlam",
+      "periodo": "manha",
+      "quando": {
+        "evento": "feira-de-arlam"
+      },
+      "intervalo": 5,
+      "alvo": {
+        "nome": "Rem & Ram",
+        "obra": "Re:Zero"
+      },
+      "texto": [
+        "Dia de feira em Arlam. As criadas gêmeas da mansão descem com uma lista do tamanho de um braço: Rem carrega tudo e não reclama, Ram aponta o que comprar e reclama de tudo.",
+        {
+          "quando": {
+            "lembra": "criancas-de-arlam"
+          },
+          "texto": "Os feirantes dão desconto quando veem o grupo junto das gêmeas. As crianças da febre já contaram a vila inteira."
+        },
+        {
+          "quando": {
+            "flag": "insignia-com-o-grupo"
+          },
+          "texto": "Rem finge que não viu o grupo. Ram, não: faz questão de comentar alto como certas pessoas cobram por favor."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Carregar as compras e ajudar a pechinchar",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4,
+            "abordagem": "charme"
+          },
+          "sucesso": {
+            "texto": [
+              "Legumes pela metade do preço, um corte de tecido de presente e um elogio de Ram, que ela nega ter dito. Rem guarda um doce da feira para o grupo."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              },
+              {
+                "afinidade": 12
+              },
+              {
+                "curar": 15
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O feirante não baixa o preço, e Ram informa a praça inteira de que o grupo pechincha como criança. Rem esconde o riso atrás das sacolas."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "afinidade": 5
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar às gêmeas sobre a mansão e o margrave",
+          "resultado": {
+            "texto": [
+              "Rem fala do margrave com respeito sem fim. Ram, com ironia sem fim. Entre as duas versões, o grupo entende que Roswaal sabe mais do que diz, sobre tudo."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "afinidade": 5
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Cumprimentar e seguir",
+          "resultado": {
+            "texto": [
+              "Ram acena com a mão livre. Rem faz uma reverência, com cinco sacolas no braço."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "biblioteca-proibida",
+      "titulo": "A porta errada",
+      "categoria": "build",
+      "lugar": "mansao-roswaal",
+      "intervalo": 5,
+      "alvo": {
+        "nome": "Beatrice",
+        "obra": "Re:Zero"
+      },
+      "texto": [
+        "Um corredor da mansão tem uma porta a mais do que tinha de manhã. Atrás dela, estantes até o teto, cheiro de papel velho e uma menina de vestido rendado e cachos enormes sentada num banquinho, lendo. Beatrice, a guardiã da biblioteca proibida, não gosta de visitas.",
+        {
+          "quando": {
+            "memoriaDoAlvo": {
+              "ajudas": 1
+            }
+          },
+          "texto": "Ela ergue os olhos do livro. Pelo menos não é gente que ela não conhece, diz, com a voz de quem perdoa uma dívida."
+        },
+        {
+          "quando": {
+            "lembra": "criancas-de-arlam"
+          },
+          "texto": "Sobre a mesa, um livro aberto numa página sobre maldições de mabeast. Beatrice acompanhou o que houve em Arlam, mesmo dizendo que não liga."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Sentir como a biblioteca muda de porta e achar o padrão",
+          "quando": {
+            "temAlguma": [
+              "talents/psychic-talent",
+              "talents/soul-talent"
+            ]
+          },
+          "dica": "Um Talent da mente ou da alma: o feitiço da porta tem ritmo.",
+          "resultado": {
+            "texto": [
+              "A biblioteca troca de porta como quem respira, e {contractor} sente o ritmo. Beatrice fecha o livro, surpresa, e passa meia hora explicando, de má vontade e com muito gosto, como o feitiço funciona."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "lembrar": {
+                  "tipo": "conversa",
+                  "texto": "{contractor} entendeu o feitiço das portas da biblioteca de Beatrice.",
+                  "pessoa": "alvo",
+                  "chave": "portas-de-beatrice"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir um livro emprestado, com toda a educação do mundo",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": "2 + alvo.tier/3",
+            "abordagem": "logica"
+          },
+          "sucesso": {
+            "texto": [
+              "Beatrice escolhe um livro, sopra a poeira e entrega com cara de quem empresta um rim. É um tratado de magia espiritual com anotações dela nas margens."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "afinidade": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Beatrice estala os dedos. O grupo está de volta ao corredor, e a porta sumiu."
+            ],
+            "efeitos": [
+              {
+                "xp": 1
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pedir desculpas pela intromissão e sair",
+          "resultado": {
+            "texto": [
+              "Beatrice não responde. Mas, quando o grupo sai, a porta demora um pouco mais para sumir."
+            ],
+            "efeitos": [
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "criancas-de-arlam",
+      "titulo": "O cachorrinho que fugiu",
+      "categoria": "conversa",
+      "lugar": "vila-de-arlam",
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "intervalo": 6,
+      "texto": [
+        "Um bando de crianças cerca o grupo na praça de Arlam. O cachorrinho preto delas fugiu para o bosque ontem, do lado de lá da cerca, e os adultos proibiram de ir buscar.",
+        {
+          "quando": {
+            "lembra": "criancas-de-arlam"
+          },
+          "texto": "São as crianças da febre. Confiam no grupo como em ninguém."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer trazer o cachorrinho de volta",
+          "quando": {
+            "nao": {
+              "promessa": "filhote-de-arlam"
+            }
+          },
+          "resultado": {
+            "texto": [
+              "As crianças pulam de alegria e descrevem o bicho com detalhes demais: preto, orelha grande, olho vermelho, morde de brincadeira. O grupo se entreolha."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "promessa": {
+                  "chave": "filhote-de-arlam",
+                  "texto": "Trazer de volta o cachorrinho das crianças de Arlam",
+                  "prazo": 5
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Explicar com calma por que não se vai ao bosque",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "As crianças escutam, emburradas, e prometem não atravessar a cerca. Uma delas pede que o grupo vá no lugar delas, então."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "As crianças decidem que o grupo é tão chato quanto os adultos e vão brincar em outro lugar, olhando para a cerca."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "filhote-na-floresta",
+      "titulo": "Olho vermelho",
+      "categoria": "exploracao",
+      "lugar": "floresta-de-arlam",
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "intervalo": 3,
+      "texto": [
+        "Debaixo de uma raiz, um filhote preto de orelha grande e olho vermelho rosna para o grupo. Não é cachorro. É um Ulgarm novo, e os mabeasts lançam maldição com a mordida.",
+        {
+          "quando": {
+            "promessa": "filhote-de-arlam"
+          },
+          "texto": "É o cachorrinho das crianças de Arlam."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Voltar à vila e contar a verdade às crianças",
+          "quando": {
+            "promessa": "filhote-de-arlam"
+          },
+          "dica": "Você prometeu às crianças de Arlam.",
+          "resultado": {
+            "texto": [
+              "O grupo leva o filhote dentro de uma gaiola improvisada até a cerca e mostra às crianças, de longe, o olho vermelho e os dentes. Elas choram, entendem, e deixam o grupo levá-lo de volta para o fundo do bosque. Na saída, a menor dá um abraço em {contractor}."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "cumprirPromessa": "filhote-de-arlam"
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo achou o 'cachorrinho' das crianças de Arlam e contou a verdade a elas.",
+                  "chave": "filhote-de-arlam",
+                  "eco": "Em Arlam, as crianças contam a quem passa que o cachorrinho delas era um mabeast, e que foram os de fora que descobriram."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Levar o filhote para longe da vila, bem fundo no bosque",
+          "teste": {
+            "tipo": "exploracao",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "Meio dia de caminhada e o filhote some entre as árvores, perto de uma toca. Longe de Arlam, longe das crianças."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "O filhote morde quem o carrega antes de fugir. A mordida arde, e o grupo volta para a mansão atrás de quem saiba tratar."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "dano": 15
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Acabar com o mabeast antes que ele cresça",
+          "resultado": {
+            "texto": [
+              "O rosnado chama os adultos."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "fera",
+                      "quantidade": "2-3"
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "O bosque fica quieto. Arlam vai dormir mais segura, e as crianças vão esperar um cachorrinho que não volta."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 5
+                      }
+                    ]
+                  },
+                  "fuga": {
+                    "texto": [
+                      "O grupo corre até a barreira e só para do lado de cá."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "otto-atolado",
+      "titulo": "A carroça de óleo",
+      "categoria": "encontro",
+      "lugar": "estrada-de-liphas",
+      "periodo": "manha",
+      "intervalo": 8,
+      "alvo": {
+        "nome": "Otto Suwen",
+        "obra": "Re:Zero"
+      },
+      "texto": [
+        "Uma carroça atolada até o eixo no barro da Estrada de Liphas, e um comerciante jovem e desesperado puxando o dragão de terra pelo cabresto. Otto Suwen comprou uma carga inteira de óleo para vender na capital, a capital fechou os portões para comerciantes por causa da Seleção, e agora ele não consegue nem ir nem voltar.",
+        {
+          "fala": "alvo",
+          "texto": "Vocês não querem comprar óleo, querem? Muito óleo. Preço de amigo. Preço de desespero, na verdade."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Desatolar a carroça na força",
+          "teste": {
+            "tipo": "fisico",
+            "dificuldade": "dr"
+          },
+          "sucesso": {
+            "texto": [
+              "Um empurrão bem dado e a carroça sai do barro. Otto agradece tanto que fica constrangedor, e jura que não esquece quem o ajudou."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "afinidade": 15
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo tirou a carroça de Otto Suwen do barro na Estrada de Liphas.",
+                  "pessoa": "alvo",
+                  "chave": "carroca-de-otto",
+                  "eco": "Na estrada, um carroceiro conta que o comerciante do óleo agora fala bem do grupo para qualquer um."
+                }
+              },
+              {
+                "consequencia": {
+                  "situacao": "otto-volta",
+                  "dias": {
+                    "min": 2,
+                    "max": 4
+                  },
+                  "validade": 6,
+                  "motivo": "Otto Suwen jurou pagar o favor da carroça."
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A carroça afunda mais um palmo, e o grupo cai na lama junto. Mas a vontade conta: Otto ri pela primeira vez no dia e decide esperar o terreno secar com companhia."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "afinidade": 8
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo tentou tirar a carroça de Otto Suwen do barro.",
+                  "pessoa": "alvo",
+                  "chave": "carroca-de-otto"
+                }
+              },
+              {
+                "consequencia": {
+                  "situacao": "otto-volta",
+                  "dias": {
+                    "min": 2,
+                    "max": 4
+                  },
+                  "validade": 6,
+                  "motivo": "Otto Suwen disse que ainda ia achar comprador para o óleo."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Comprar parte do óleo por um preço justo",
+          "resultado": {
+            "texto": [
+              "Otto chora um pouco ao receber o dinheiro, e a carroça, mais leve, sai do barro sozinha. Ele escreve o nome do grupo num caderno de dívidas, do lado das que pretende pagar."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "creditos": "-dr"
+              },
+              {
+                "afinidade": 12
+              },
+              {
+                "lembrar": {
+                  "tipo": "ajuda",
+                  "texto": "O grupo comprou parte da carga de óleo de Otto Suwen quando ninguém mais queria.",
+                  "pessoa": "alvo",
+                  "chave": "carroca-de-otto",
+                  "eco": "Na estrada, um carroceiro conta que o comerciante do óleo agora fala bem do grupo para qualquer um."
+                }
+              },
+              {
+                "consequencia": {
+                  "situacao": "otto-volta",
+                  "dias": {
+                    "min": 2,
+                    "max": 4
+                  },
+                  "validade": 6,
+                  "motivo": "Otto Suwen anotou a dívida com o grupo no caderno dele."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Rir da situação e seguir viagem",
+          "resultado": {
+            "texto": [
+              "Otto fica para trás, gritando ofertas cada vez mais baratas para as costas do grupo."
+            ],
+            "efeitos": [
+              {
+                "afinidade": -5
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "otto-volta",
+      "titulo": "Um comerciante que paga as dívidas",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": [
+        "distrito-comercial",
+        "vila-de-arlam"
+      ],
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "alvo": {
+        "relacao": true
+      },
+      "texto": [
+        "Uma carroça conhecida para do lado do grupo, e o comerciante salta dela com um sorriso enorme. {alvo} vendeu o óleo inteiro e não esqueceu de quem estava lá quando a carroça afundou.",
+        {
+          "quando": {
+            "lembra": "carroca-de-otto"
+          },
+          "texto": "Abre o caderno de dívidas, risca uma linha com cerimônia e tira de baixo do banco um pacote embrulhado."
+        },
+        {
+          "quando": {
+            "memoriaDoAlvo": {
+              "ajudas": 1
+            }
+          },
+          "texto": "Diz que, no ramo dele, gente que ajuda sem cobrar é a mercadoria mais rara que existe."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o pagamento",
+          "resultado": {
+            "texto": [
+              "No pacote, moedas e um mapa da estrada com as rotas que os comerciantes usam quando a névoa sobe. {alvo} se despede prometendo que vai virar o maior comerciante de Lugnica. O grupo acredita, mais ou menos."
+            ],
+            "efeitos": [
+              {
+                "xp": 4
+              },
+              {
+                "creditos": "dr"
+              },
+              {
+                "afinidade": 8
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Recusar o dinheiro e pedir notícias da estrada",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 3
+          },
+          "sucesso": {
+            "texto": [
+              "Comerciante sabe de tudo. {alvo} conta de carroças sumidas na névoa, de gente de manto comprando velas pretas em quantidade e de um velho espadachim do campo Karsten que pergunta pela Baleia em cada posto."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "afinidade": 12
+              },
+              {
+                "flag": "sabe-do-plano"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "{alvo} fala tanto e tão rápido que o grupo só guarda metade. A outra metade era sobre preço de óleo."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "afinidade": 8
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "nevoa-na-estrada",
+      "titulo": "O que nada na névoa",
+      "categoria": "evento",
+      "lugar": "estrada-de-liphas",
+      "quando": {
+        "evento": "nevoa-da-baleia"
+      },
+      "intervalo": 6,
+      "companion": {},
+      "texto": [
+        "A névoa sobe do chão sem aviso, branca e grossa. Os viajantes da estrada param as carroças e apagam as lanternas. Alguém sussurra que quem a Baleia engole some até da memória dos outros.",
+        "Lá em cima, uma sombra do tamanho de uma colina passa devagar. {companion} encosta em {contractor} e cochicha um plano, do jeito de {companion}."
+      ],
+      "escolhas": [
+        {
+          "texto": "Fazer do jeito de {companion}",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "O plano de {companion} funciona: o grupo e duas carroças de viajantes saem da névoa por uma vala que ninguém olharia. A sombra passa por cima, sem perceber ninguém."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "respeito": 3,
+                  "confianca": 2
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Um dragão de terra relincha no pior momento. A sombra desce um pouco, e o grupo corre na direção contrária, sem fôlego, até a névoa ficar para trás."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "dano": 15
+              },
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "confianca": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Ficar parados, em silêncio, até passar",
+          "resultado": {
+            "texto": [
+              "Uma hora sem respirar direito. Quando a névoa baixa, uma das carroças da estrada não está mais lá, e ninguém lembra de quem era."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "felix-cura",
+      "titulo": "O curandeiro do campo Karsten",
+      "categoria": "calmaria",
+      "lugar": "mansao-karsten",
+      "periodo": "manha",
+      "intervalo": 5,
+      "alvo": {
+        "nome": "Felix Argyle",
+        "obra": "Re:Zero"
+      },
+      "companion": {
+        "ferida": true
+      },
+      "texto": [
+        "{companion} está pior do que admite, e o grupo bate à porta da Mansão Karsten porque ali mora o melhor curandeiro do reino. Felix Argyle, cavaleiro de orelhas de gato e língua afiada, olha a ferida de {companion} e faz uma careta teatral.",
+        {
+          "fala": "alvo",
+          "texto": "Que bagunça. Eu conserto, claro. Mas aqui nada é de graça, nem para gente simpática."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Oferecer um favor ao campo de Crusch em troca",
+          "resultado": {
+            "texto": [
+              "As mãos de Felix brilham azul, e a ferida de {companion} fecha como se nunca tivesse existido. Em troca, o grupo fica devendo um favor à duquesa Karsten, anotado com letra bonita."
+            ],
+            "efeitos": [
+              {
+                "curar": 60
+              },
+              {
+                "afinidade": 8
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-crusch",
+                  "valor": 5
+                }
+              },
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 2
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pagar a consulta",
+          "resultado": {
+            "texto": [
+              "Felix cobra caro e cura melhor ainda. {companion} sai andando como se nada tivesse acontecido."
+            ],
+            "efeitos": [
+              {
+                "curar": 60
+              },
+              {
+                "creditos": "-dr"
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Convencer Felix de que {companion} merece cuidado de graça",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": "2 + alvo.tier/3",
+            "abordagem": "charme"
+          },
+          "sucesso": {
+            "texto": [
+              "Felix ri, diz que o grupo é insuportável e cura {companion} sem cobrar. Antes de sair, ainda passa a mão no cabelo de {companion} como quem diz que gostou do caso."
+            ],
+            "efeitos": [
+              {
+                "curar": 60
+              },
+              {
+                "afinidade": 12
+              },
+              {
+                "relacao": {
+                  "quem": "companion",
+                  "amizade": 3
+                }
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Felix se ofende com tanto charme barato, faz um curativo simples e manda o grupo embora. Já é alguma coisa."
+            ],
+            "efeitos": [
+              {
+                "curar": 20
+              },
+              {
+                "afinidade": -3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dedos-no-bosque",
+      "titulo": "Velas pretas",
+      "categoria": "faccao",
+      "lugar": [
+        "floresta-de-arlam",
+        "estrada-de-liphas"
+      ],
+      "periodo": [
+        "tarde",
+        "noite"
+      ],
+      "intervalo": 4,
+      "texto": [
+        "Numa clareira, quatro pessoas de manto rezam em volta de velas pretas, todas no mesmo ritmo, repetindo o nome de uma bruxa. No chão, um mapa da região e o desenho de uma mão aberta.",
+        {
+          "quando": {
+            "fato": {
+              "tipo": "resgate"
+            }
+          },
+          "texto": "Um deles fala em 'gente de fora que se mete nas provações'. Fala do grupo."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Atacar antes que terminem a reza",
+          "resultado": {
+            "texto": [
+              "As velas se apagam todas ao mesmo tempo quando o grupo entra na clareira."
+            ],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [
+                    {
+                      "inimigo": "cultista",
+                      "quantidade": "3-4"
+                    }
+                  ],
+                  "vitoria": {
+                    "texto": [
+                      "Os Dedos caem sem uma palavra. O mapa no chão tem um caminho marcado até uma caverna no bosque."
+                    ],
+                    "efeitos": [
+                      {
+                        "xp": 8
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "culto-da-bruxa",
+                          "valor": -8
+                        }
+                      },
+                      {
+                        "reputacao": {
+                          "faccao": "campo-emilia",
+                          "valor": 4
+                        }
+                      },
+                      {
+                        "descobrir": "esconderijo-do-culto"
+                      }
+                    ]
+                  },
+                  "fuga": {
+                    "texto": [
+                      "O grupo some no mato. Os Dedos não perseguem: recolhem as velas e vão embora em fila."
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Escutar a reza de longe e seguir quem sair",
+          "teste": {
+            "tipo": "furtivo",
+            "dificuldade": 5
+          },
+          "sucesso": {
+            "texto": [
+              "Ao fim da reza, um dos Dedos se separa e anda até uma caverna escondida atrás de raízes. O grupo marca o caminho e vai embora antes de ser notado."
+            ],
+            "efeitos": [
+              {
+                "xp": 7
+              },
+              {
+                "descobrir": "esconderijo-do-culto"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Os quatro param de rezar ao mesmo tempo e olham para o mato onde o grupo está. O grupo recua devagar, e ninguém vem atrás. Isso assusta mais do que uma perseguição."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "dano": 5
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Avisar a mansão Roswaal do que o grupo viu",
+          "resultado": {
+            "texto": [
+              "Ram escuta o relatório, anota tudo e diz que o margrave vai saber. Pela cara dela, ele já sabia."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "reputacao": {
+                  "faccao": "campo-emilia",
+                  "valor": 5
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "altar-das-velas",
+      "titulo": "O livro que escreve sozinho",
+      "categoria": "investigacao",
+      "lugar": "esconderijo-do-culto",
+      "intervalo": 5,
+      "texto": [
+        "No fundo da caverna, depois de corredores cavados à mão, um altar de pedra com dezenas de velas pretas apagadas. Em cima dele, um livro de capa escura aberto numa página em branco. Enquanto o grupo olha, letras aparecem devagar, como se alguém escrevesse do outro lado.",
+        {
+          "quando": {
+            "lembra": "criancas-de-arlam"
+          },
+          "texto": "Uma das primeiras linhas fala de Arlam e de 'gente de fora que atrapalhou a provação das crianças'. O livro sabe do grupo."
+        },
+        {
+          "quando": {
+            "flag": "sabe-do-plano"
+          },
+          "texto": "As datas riscadas na parede batem com a contagem que o grupo já tinha decifrado no bosque."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ler o que o livro escreve, com a mente fechada",
+          "quando": {
+            "tem": "defenses/mind-defense"
+          },
+          "dica": "Mind Defense: o livro tenta entrar na cabeça de quem lê.",
+          "resultado": {
+            "texto": [
+              "As frases tentam empurrar {contractor} para dentro delas, como uma correnteza. A Mind Defense segura firme, e {contractor} lê sem se perder: nomes de Dedos, rotas da estrada, a próxima reunião. O livro fecha sozinho quando percebe que não conseguiu nada."
+            ],
+            "efeitos": [
+              {
+                "xp": 8
+              },
+              {
+                "flag": "sabe-do-plano"
+              },
+              {
+                "reputacao": {
+                  "faccao": "culto-da-bruxa",
+                  "valor": -5
+                }
+              },
+              {
+                "lembrar": {
+                  "tipo": "conversa",
+                  "texto": "{contractor} leu o Evangelho do Culto sem perder a cabeça.",
+                  "chave": "evangelho-lido",
+                  "eco": "Os Dedos que sobraram no bosque evitam a trilha que o grupo usa. Dizem que alguém leu o livro e não enlouqueceu."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Examinar o altar e as paredes em vez do livro",
+          "teste": {
+            "tipo": "mental",
+            "dificuldade": "dr - 1"
+          },
+          "sucesso": {
+            "texto": [
+              "Marcas de mãos nas paredes, cada uma com um nome; restos de comida de poucos dias; um mapa da estrada com postos marcados. O Culto usa esta caverna há anos, e vai voltar."
+            ],
+            "efeitos": [
+              {
+                "xp": 6
+              },
+              {
+                "flag": "sabe-do-plano"
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "A caverna é um labirinto de marcas que não dizem nada para o grupo. Só uma coisa fica clara: muita gente reza aqui."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Queimar o livro nas velas do próprio altar",
+          "resultado": {
+            "texto": [
+              "O livro não queima. As páginas escurecem e as letras continuam aparecendo por baixo da fuligem. O grupo sai da caverna com cheiro de cera nas roupas e a certeza de que alguém, em algum lugar, leu o que aconteceu."
+            ],
+            "efeitos": [
+              {
+                "xp": 3
+              },
+              {
+                "reputacao": {
+                  "faccao": "culto-da-bruxa",
+                  "valor": -8
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Sair sem tocar em nada",
+          "resultado": {
+            "texto": [
+              "Algumas coisas é melhor nem saber. O grupo recua pelos corredores e só respira de novo do lado de fora."
+            ],
+            "efeitos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-santo-da-espada",
+      "titulo": "O Santo da Espada compra pão",
+      "categoria": "encontro",
+      "raro": true,
+      "unica": true,
+      "lugar": "distrito-comercial",
+      "periodo": [
+        "manha",
+        "tarde"
+      ],
+      "alvo": {
+        "nome": "Reinhard Van Astrea",
+        "obra": "Re:Zero"
+      },
+      "texto": [
+        "Na fila da padaria, um rapaz de cabelo ruivo e uniforme de cavaleiro segura a porta para uma velha, ajuda a carregar a cesta dela e volta para o fim da fila. Reinhard van Astrea, o Santo da Espada, o homem mais forte do reino, esperando a vez como todo mundo.",
+        {
+          "quando": {
+            "lembra": "noite-do-armazem"
+          },
+          "texto": "Ele reconhece o grupo do armazém e sorri como se tivessem combinado de se encontrar."
+        }
+      ],
+      "escolhas": [
+        {
+          "texto": "Pedir um conselho de luta",
+          "resultado": {
+            "texto": [
+              "Reinhard pensa a sério, como se a pergunta merecesse. O conselho é simples e certeiro, sobre os pés e não sobre a espada. Ele ainda paga o pão do grupo antes de ir."
+            ],
+            "efeitos": [
+              {
+                "xp": 10
+              },
+              {
+                "afinidade": 12
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Perguntar sobre a Seleção Real e a candidata dele",
+          "teste": {
+            "tipo": "social",
+            "dificuldade": 4
+          },
+          "sucesso": {
+            "texto": [
+              "Reinhard fala de Felt com um carinho de irmão mais velho e uma preocupação que não esconde. Diz que ela ainda não quer ser rainha, e que talvez por isso venha a ser uma boa."
+            ],
+            "efeitos": [
+              {
+                "xp": 5
+              },
+              {
+                "afinidade": 10
+              }
+            ]
+          },
+          "falha": {
+            "texto": [
+              "Reinhard responde com tanta educação que o grupo só percebe depois que ele não disse nada."
+            ],
+            "efeitos": [
+              {
+                "xp": 2
+              },
+              {
+                "afinidade": 3
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

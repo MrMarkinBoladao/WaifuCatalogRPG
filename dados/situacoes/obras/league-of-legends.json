@@ -1,0 +1,806 @@
+{
+  "_sobre": "League of Legends (Piltover e Zaun): a campanha 'Cristal e fumaça' (flags cristal e zaun; ver dados/mundos/league-of-legends.json) e a vida entre a cidade de cima e a de baixo. A flag zaun soma o jeito do contractor: ouvir o zaunita antes de culpar, ajudar o Fosso e os Vagalumes sobem; entregar inocente, servir aos barões da quimtec e lucrar com o caos descem. Ela escolhe a rota do quarto capítulo e, com a reputação em Piltover, o final. Quem é da obra e pode estar na build (Heimerdinger, Ekko, Caitlyn, Renata Glasc) só aparece em parágrafos condicionais; os vilões da campanha não têm nome.",
+  "comum": { "quando": { "obra": "League of Legends" } },
+  "situacoes": [
+    {
+      "id": "o-roubo",
+      "titulo": "O roubo na Academia",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "academia",
+      "periodo": ["manha", "tarde"],
+      "texto": [
+        "O cofre do laboratório está aberto, sem arrombamento, e o suporte onde ficava o cristal hextec está vazio. Pela janela, a Avenida do Progresso segue como se nada fosse.",
+        { "quando": { "nao": { "naBuild": "Heimerdinger" } }, "texto": "Heimerdinger, o professor yordle de bigode enorme, anda em círculos entre as bancadas, falando sozinho sobre ressonância e responsabilidade." },
+        "Um professor humano já tem a resposta: o zelador zaunita, o único que tem a chave da ala. O zelador, de macacão e máscara pendurada no pescoço, espera no corredor, olhando para o chão."
+      ],
+      "escolhas": [
+        {
+          "texto": "Examinar a cena antes de culpar alguém",
+          "teste": { "tipo": "mental", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Arranhões de ferramenta pequena por dentro do duto de ventilação, e uma luva de criança com a etiqueta de uma fábrica de quimtec. Quem entrou foi pequeno, e foi mandado."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "flag": { "nome": "cristal", "valor": 1 } }, { "lembrar": { "tipo": "descoberta", "texto": "O grupo provou que o cristal da Academia foi levado por uma criança mandada pelos barões, não pelo zelador.", "chave": "zelador-inocente", "peso": 2 } }]
+          },
+          "falha": {
+            "texto": ["A cena não conta muito. Mas o zelador tem álibi, e o grupo faz questão de ouvi-lo até o fim. O cristal desceu para Zaun, isso todo mundo concorda."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "flag": { "nome": "cristal", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Ouvir o zelador zaunita longe dos professores",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Longe dos professores, o zelador fala: um garoto do Entressol pediu a planta da ventilação semana passada, com medo de alguém. Ele não deu. Alguém deu."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "flag": { "nome": "cristal", "valor": 1 } }]
+          },
+          "falha": {
+            "texto": ["O zelador não confia em ninguém de Piltover, e o grupo parece de Piltover. Mas não foi ele, e o jeito como ele olha para baixo diz isso também."],
+            "efeitos": [{ "xp": 2 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "flag": { "nome": "cristal", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Rastrear a ressonância que o cristal deixou no suporte",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent", "talents/soul-talent"] },
+          "dica": "Cristal hextec vibra, e quem entende de máquina, cálculo ou energia sente o rastro.",
+          "resultado": {
+            "texto": ["O rastro desce pelo duto, pela rua de serviço e pelos elevadores, até sumir na névoa verde. O zelador não saiu do prédio a noite toda; o cristal saiu."],
+            "efeitos": [{ "xp": 7 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "flag": { "nome": "cristal", "valor": 1 } }]
+          }
+        },
+        {
+          "texto": "Concordar com o professor e entregar o zelador à Guarda",
+          "resultado": {
+            "texto": ["A Guarda leva o zelador algemado pelo corredor. Os professores agradecem a eficiência. O cristal continua sumido, e agora tem menos gente procurando por ele."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "zaun", "somar": -1 } }, { "reputacao": { "faccao": "piltover", "valor": 5 } }, { "flag": { "nome": "cristal", "valor": 1 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "descendo",
+      "titulo": "Descendo",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "elevadores",
+      "texto": [
+        "Na plataforma do elevador, um fiscal da Guarda revista quem desce para Zaun. De uma família zaunita, ele confisca o filtro de ar da criança: 'peça sem nota, contrabando'. A mãe não discute. Lá embaixo, sem filtro, a criança vai tossir a semana inteira.",
+        "Na plataforma de baixo, já dá para ver: um bando de punks da quimtec espera quem chega, para cobrar a 'taxa do Entressol'."
+      ],
+      "escolhas": [
+        {
+          "texto": "Convencer o fiscal a devolver o filtro da criança",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O fiscal resmunga, mas devolve. A mãe aperta a mão de {contractor} sem dizer nada e, na descida, conta baixinho onde se vende cristal roubado no Entressol."],
+            "efeitos": [{ "xp": 5 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "flag": { "nome": "cristal", "valor": 2 } }]
+          },
+          "falha": {
+            "texto": ["O fiscal não devolve. Mas o grupo dá à família o filtro reserva que trazia, e a mãe, em troca, conta onde se vende cristal roubado no Entressol."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "flag": { "nome": "cristal", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Ficar entre os punks e os recém-chegados lá embaixo",
+          "resultado": {
+            "texto": ["Os punks da quimtec veem um alvo maior e gostam."],
+            "efeitos": [
+              { "flag": { "nome": "zaun", "somar": 1 } },
+              { "flag": { "nome": "cristal", "valor": 2 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "bandido", "quantidade": "2-3" }, { "inimigo": "capanga", "quantidade": 1 }],
+                  "vitoria": { "texto": ["Os punks somem nas passarelas. Quem desceu com o grupo passa sem pagar taxa, e um deles aponta o bar onde vai ser o leilão do cristal."], "efeitos": [{ "xp": 8 }] },
+                  "derrota": { "texto": ["Os punks levam a carteira do grupo, mas os recém-chegados escapam enquanto isso. Um deles volta depois, com um curativo e o nome do bar do leilão."] },
+                  "fuga": { "texto": ["O grupo recua para dentro do elevador. Os punks riem, mas os recém-chegados já passaram."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Descer pelos cabos de serviço, longe dos olhos de todo mundo",
+          "quando": { "tem": "talents/covert-talent" },
+          "dica": "Covert Talent: elevador tem escada de manutenção, e ninguém olha para ela.",
+          "resultado": {
+            "texto": ["Pelos cabos, o grupo chega ao Entressol sem passar por fiscal nem punk, e ouve, de uma passarela, dois homens combinando a hora do leilão."],
+            "efeitos": [{ "xp": 6 }, { "flag": { "nome": "cristal", "valor": 2 } }]
+          }
+        },
+        {
+          "texto": "Descer junto com a Guarda e apontar quem parece suspeito",
+          "resultado": {
+            "texto": ["O fiscal gosta da ajuda. Três zaunitas são revistados de novo, um é detido por 'atitude'. Ninguém na plataforma esquece o rosto de {contractor}."],
+            "efeitos": [{ "xp": 3 }, { "flag": { "nome": "zaun", "somar": -1 } }, { "reputacao": { "faccao": "piltover", "valor": 5 } }, { "flag": { "nome": "cristal", "valor": 2 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-comprador",
+      "titulo": "O leilão",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "entressol",
+      "texto": [
+        "Nos fundos de um bar sem nome, o cristal hextec brilha em cima de uma mesa de bilhar, e meia dúzia de compradores olha para ele. Num canto, amarrado a uma cadeira, um garoto de uns doze anos: o ladrão, guardado como garantia.",
+        { "quando": { "nao": { "naBuild": "Renata Glasc" } }, "texto": "Quem dá o lance mais alto fala em nome de Renata Glasc, e ninguém cobre." },
+        { "quando": { "naBuild": "Renata Glasc" }, "texto": "Quem dá o lance mais alto fala em nome de um barão da quimtec que ninguém ali tem coragem de nomear." },
+        { "quando": { "nao": { "naBuild": "Ekko" } }, "texto": "Na passarela em cima do bar, um rapaz de cabelo branco com uma espada de madeira faz um sinal para o grupo: os Vagalumes também vieram." },
+        { "quando": { "lembra": "zelador-inocente" }, "texto": "O garoto da cadeira tem uma luva só. A outra está no bolso de {contractor}." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ajudar os Vagalumes a tomar o cristal e soltar o garoto",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["As luzes do bar apagam, a mesa de bilhar vira, e quando acendem de novo não há cristal nem garoto. Nas passarelas, os Vagalumes riem baixinho e chamam o grupo para descer com eles."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "zaun", "somar": 2 } }, { "reputacao": { "faccao": "vagalumes", "valor": 15 } }, { "flag": { "nome": "cristal", "valor": 3 } }, { "descobrir": "esconderijo-vagalumes" }, { "lembrar": { "tipo": "resgate", "texto": "O grupo e os Vagalumes soltaram o garoto que roubou o cristal e levaram o cristal do leilão.", "chave": "garoto-solto", "peso": 2, "eco": "No {lugar}, os meninos das passarelas imitam o apagão do bar do leilão." } }]
+          },
+          "falha": {
+            "texto": ["O apagão dura pouco. O garoto sai pela janela com os Vagalumes; o cristal sai pela porta da frente, com a agente dos barões. Metade do trabalho, e o grupo apanhou pela metade inteira."],
+            "efeitos": [{ "xp": 6 }, { "dano": 20 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "vagalumes", "valor": 8 } }, { "flag": { "nome": "cristal", "valor": 3 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo ajudou os Vagalumes a soltar o garoto que roubou o cristal.", "chave": "garoto-solto", "peso": 2 } }]
+          }
+        },
+        {
+          "texto": "Cobrir o lance com dinheiro da Guarda e devolver o cristal a Piltover",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["O lance de Piltover é absurdo, e funciona. O cristal vai para uma maleta da Guarda; o garoto, de quebra, sai solto, porque ninguém mais precisa dele."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "piltover", "valor": 10 } }, { "flag": { "nome": "cristal", "valor": 3 } }]
+          },
+          "falha": {
+            "texto": ["A agente dos barões cobre o lance com um sorriso. O cristal vai para as fábricas. O garoto continua na cadeira, até alguém dos Vagalumes passar pela janela."],
+            "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "piltover", "valor": 3 } }, { "flag": { "nome": "cristal", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Fazer o leilão desandar com conversa",
+          "quando": { "temAlguma": ["talents/communication-talent", "talents/performance-talent"] },
+          "dica": "Um Talent de palavra ou de palco: leilão é plateia, e plateia se vira.",
+          "resultado": {
+            "texto": ["Um boato aqui, uma dúvida ali sobre a origem do cristal, e em dez minutos os compradores estão brigando entre si. No meio da confusão, o garoto some com os Vagalumes, e o cristal some com quem estiver mais perto da porta."],
+            "efeitos": [{ "xp": 8 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "vagalumes", "valor": 8 } }, { "flag": { "nome": "cristal", "valor": 3 } }]
+          }
+        },
+        {
+          "texto": "Vender aos barões a rota da Guarda que vem buscar o cristal",
+          "resultado": {
+            "texto": ["A agente dos barões paga em ouro de Piltover, o que tem uma certa graça. O cristal desce para as fábricas antes de a Guarda chegar, e o garoto vai junto, para trabalhar."],
+            "efeitos": [{ "xp": 3 }, { "creditos": "dr*3" }, { "flag": { "nome": "zaun", "somar": -2 } }, { "reputacao": { "faccao": "quimbaroes", "valor": 15 } }, { "flag": { "nome": "cristal", "valor": 3 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "veneno-no-fosso",
+      "titulo": "Veneno no Fosso",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "fosso",
+      "texto": [
+        "No fundo de Zaun, uma bomba enorme movida a cristal empurra uma névoa nova pelos canos do Fosso: mais pesada, mais verde, e as pessoas que respiram ficam paradas, olhando para o nada. Os barões estão testando, e o Fosso é o laboratório.",
+        "Os Vagalumes tiram famílias pelas escadas, uma por vez. Não vai dar tempo para todas."
+      ],
+      "escolhas": [
+        {
+          "texto": "Desligar a bomba por dentro",
+          "teste": { "tipo": "tecnico", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["A bomba engasga, tosse e para. A névoa nova assenta e some nos ralos. O Fosso volta a ter só o veneno de sempre, o que ali é uma vitória."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "vagalumes", "valor": 10 } }, { "flag": { "nome": "cristal", "valor": 4 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo desligou a bomba de quimtec que envenenava o Fosso.", "chave": "fosso-limpo", "peso": 3, "eco": "No {lugar}, alguém pintou na parede uma bomba quebrada e o grupo em volta dela." } }]
+          },
+          "falha": {
+            "texto": ["A bomba não para; quebra. A névoa nova vaza por meia hora, e depois acaba o cristal. Os Vagalumes tiram quase todo mundo. Quase."],
+            "efeitos": [{ "xp": 8 }, { "dano": 20 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "vagalumes", "valor": 5 } }, { "flag": { "nome": "cristal", "valor": 4 } }, { "lembrar": { "tipo": "resgate", "texto": "O grupo quebrou a bomba de quimtec que envenenava o Fosso.", "chave": "fosso-limpo", "peso": 3 } }]
+          }
+        },
+        {
+          "texto": "Segurar os capangas dos barões enquanto os Vagalumes tiram as famílias",
+          "resultado": {
+            "texto": ["Os capangas veem o grupo na escada e sacam as armas."],
+            "efeitos": [
+              { "flag": { "nome": "zaun", "somar": 1 } },
+              { "flag": { "nome": "cristal", "valor": 4 } },
+              { "reputacao": { "faccao": "vagalumes", "valor": 10 } },
+              { "lembrar": { "tipo": "resgate", "texto": "O grupo segurou a escada do Fosso enquanto os Vagalumes tiravam as famílias da névoa.", "chave": "fosso-limpo", "peso": 3, "eco": "No {lugar}, as famílias da escada contam quantos degraus o grupo segurou." } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 2 }, { "inimigo": "veterano", "quantidade": 1 }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["A escada fica livre até a última família subir. Depois, alguém desliga a bomba a marretadas."], "efeitos": [{ "xp": 12 }] },
+                  "derrota": { "texto": ["O grupo cai na escada, mas cai devagar o bastante. Quando acorda, as famílias estão lá em cima e os Vagalumes, cuidando do grupo."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Atravessar a névoa sem máscara e fechar os registros",
+          "quando": { "temAlguma": ["defenses/environmental-defense", "defenses/body-defense"] },
+          "dica": "Uma Defense de corpo ou de ambiente: a névoa nova passa por você sem pegar.",
+          "resultado": {
+            "texto": ["Os registros ficam no meio da névoa, onde ninguém mais aguenta entrar. {contractor} entra, fecha um por um e sai do outro lado tossindo só de nojo. O Fosso volta a respirar."],
+            "efeitos": [{ "xp": 12 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "vagalumes", "valor": 12 } }, { "flag": { "nome": "cristal", "valor": 4 } }, { "lembrar": { "tipo": "resgate", "texto": "{contractor} atravessou a névoa nova do Fosso e fechou os registros.", "chave": "fosso-limpo", "peso": 3, "eco": "No {lugar}, contam de alguém que andou dentro da névoa verde como quem anda na chuva." } }]
+          }
+        },
+        {
+          "texto": "Arrancar o cristal da bomba e sair com ele",
+          "resultado": {
+            "texto": ["Sem cristal, a bomba para. Mas o grupo sai pela saída de serviço com o cristal na mochila, sem ajudar ninguém a subir, e os Vagalumes veem."],
+            "efeitos": [{ "xp": 5 }, { "creditos": "dr*2" }, { "flag": { "nome": "zaun", "somar": -1 } }, { "reputacao": { "faccao": "vagalumes", "valor": -10 } }, { "flag": { "nome": "cristal", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a-batida",
+      "titulo": "A batida",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "fabricas",
+      "texto": [
+        "A Guarda de Piltover cerca a maior fábrica de quimtec do Entressol para baixo, com fuzil e escudo. Lá dentro, em algum lugar, está o cristal. Lá dentro, também, estão cinquenta operários de máscara, alguns da idade de quem ainda devia estar na escola.",
+        { "quando": { "nao": { "naBuild": ["Caitlyn", "Caitlyn Kiramman"] } }, "texto": "Caitlyn, a xerife de Piltover, ajusta a mira do rifle no telhado da frente e manda o grupo entrar quando ouvir o tiro." },
+        { "quando": { "naBuild": ["Caitlyn", "Caitlyn Kiramman"] }, "texto": "O capitão da Guarda manda o grupo entrar na frente, porque gente de fora custa menos." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Entrar na frente da batida",
+          "resultado": {
+            "texto": ["A porta cai e os capangas do barão estão esperando."],
+            "efeitos": [
+              { "flag": { "nome": "cristal", "valor": 4 } },
+              { "reputacao": { "faccao": "piltover", "valor": 15 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": 2 }, { "inimigo": "automato", "quantidade": 1 }],
+                  "vitoria": { "texto": ["A fábrica cai em vinte minutos. O cristal estava num cofre do escritório, metade gasto. A Guarda anota o nome do grupo no relatório."], "efeitos": [{ "xp": 12 }, { "reputacao": { "faccao": "quimbaroes", "valor": -10 } }] },
+                  "derrota": { "texto": ["O grupo cai no pátio, e a Guarda termina o serviço por cima. O relatório menciona o grupo como 'baixa aceitável'."] },
+                  "fuga": { "texto": ["O grupo recua; a Guarda entra no lugar e faz do jeito dela."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Tirar os operários pela porta dos fundos antes do primeiro tiro",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["Quando a Guarda entra, a linha de produção está vazia e os operários estão três ruas abaixo, tirando a máscara pela primeira vez no dia."],
+            "efeitos": [{ "xp": 10 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "vagalumes", "valor": 8 } }, { "flag": { "nome": "cristal", "valor": 4 } }]
+          },
+          "falha": {
+            "texto": ["O capataz percebe e tranca a porta dos fundos. Metade dos operários sai; a outra metade se deita no chão quando o tiroteio começa, e sai depois, viva."],
+            "efeitos": [{ "xp": 6 }, { "dano": 15 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "flag": { "nome": "cristal", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Achar o cristal nos registros de carga antes de a porta cair",
+          "quando": { "temAlguma": ["talents/algorithm-talent", "talents/administrative-talent"] },
+          "dica": "Quem lê planilha acha o cofre antes de quem lê planta.",
+          "resultado": {
+            "texto": ["O registro de carga mostra para onde foi o cristal: um galpão anexo, sem guarda nenhum. A Guarda entra lá primeiro, e a fábrica nem precisa ser invadida inteira."],
+            "efeitos": [{ "xp": 10 }, { "reputacao": { "faccao": "piltover", "valor": 10 } }, { "flag": { "nome": "cristal", "valor": 4 } }]
+          }
+        },
+        {
+          "texto": "Saquear os tanques de quimtec durante a confusão",
+          "resultado": {
+            "texto": ["Enquanto a Guarda e os capangas trocam tiros, o grupo enche um carrinho com frascos de quimtec pura. No mercado certo, isso vale mais do que o cristal."],
+            "efeitos": [{ "xp": 4 }, { "creditos": "dr*2" }, { "flag": { "nome": "zaun", "somar": -1 } }, { "flag": { "nome": "cristal", "valor": 4 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dia-do-progresso",
+      "titulo": "Dia do Progresso",
+      "capitulo": true,
+      "categoria": "campanha",
+      "lugar": "piltover",
+      "texto": [
+        "A Avenida do Progresso está lotada para a cerimônia: bandeiras de clã, banda, conselheiros num palco de bronze. Embaixo do palco, um dispositivo com restos de cristal hextec e quimtec suficiente para a avenida inteira.",
+        { "quando": { "lembra": "garoto-solto" }, "texto": "O garoto do leilão aparece no meio da multidão, puxa a manga de {contractor} e aponta para baixo do palco: ele viu quem colocou." },
+        { "quando": { "reputacao": { "faccao": "quimbaroes", "min": 10 } }, "texto": "Uma agente dos barões, de luvas, passa por {contractor} e sorri como quem lembra de um bom negócio." },
+        { "quando": { "lembra": "fosso-limpo" }, "texto": "Na beira da multidão, uns Vagalumes que subiram de Zaun esperam um sinal do grupo." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Desarmar o dispositivo embaixo do palco",
+          "teste": { "tipo": "tecnico", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Fio vermelho, fio verde, e um cristal que para de brilhar. Lá em cima, o discurso continua; ninguém no palco fica sabendo, a não ser a Guarda, que fica sabendo de tudo."],
+            "efeitos": [{ "xp": 18 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "piltover", "valor": 15 } }, { "flag": { "nome": "cristal", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["O dispositivo solta metade da carga e o palco desaba numa nuvem verde, mas a outra metade não sai. Muita gente tosse; ninguém morre. O grupo sai do porão carregado."],
+            "efeitos": [{ "xp": 12 }, { "dano": 25 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "piltover", "valor": 15 } }, { "flag": { "nome": "cristal", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Esvaziar a Avenida sem causar pânico",
+          "teste": { "tipo": "administrativo", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Um 'vazamento de gás', uma banda que muda de lugar, conselheiros levados para o almoço mais cedo. Quando o dispositivo dispara, a Avenida está vazia e a quimtec se perde no vento."],
+            "efeitos": [{ "xp": 16 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "piltover", "valor": 10 } }, { "flag": { "nome": "cristal", "valor": 5 } }]
+          },
+          "falha": {
+            "texto": ["Metade da multidão sai, a outra metade corre. Pisoteio, gritos, e depois a nuvem verde. Poderia ter sido muito pior, e o grupo sabe que foi por pouco."],
+            "efeitos": [{ "xp": 10 }, { "dano": 15 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "piltover", "valor": 5 } }, { "flag": { "nome": "cristal", "valor": 5 } }]
+          }
+        },
+        {
+          "texto": "Pegar os agentes dos barões no meio da multidão",
+          "resultado": {
+            "texto": ["Os agentes percebem que foram vistos e sacam as armas no meio do desfile."],
+            "efeitos": [
+              { "flag": { "nome": "zaun", "somar": 1 } },
+              { "flag": { "nome": "cristal", "valor": 5 } },
+              { "reputacao": { "faccao": "piltover", "valor": 10 } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "veterano", "quantidade": 2 }, { "inimigo": "capanga", "quantidade": 1 }],
+                  "podeFugir": false,
+                  "vitoria": { "texto": ["O último agente cai em cima de um carro alegórico. O detonador rola pela calçada, sem ninguém para apertar."], "efeitos": [{ "xp": 18 }, { "reputacao": { "faccao": "quimbaroes", "valor": -15 } }] },
+                  "derrota": { "texto": ["O grupo cai, mas leva os agentes junto para o chão, e o detonador vai parar debaixo de uma bota da Guarda."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Vender aos barões a rota de fuga da Guarda e sair antes do fim",
+          "resultado": {
+            "texto": ["A agente paga e agradece. O grupo já está no elevador quando a nuvem verde sobe da Avenida. Lá de baixo, Zaun inteira vê."],
+            "efeitos": [{ "xp": 6 }, { "creditos": "dr*3" }, { "flag": { "nome": "zaun", "somar": -2 } }, { "reputacao": { "faccao": "quimbaroes", "valor": 15 } }, { "flag": { "nome": "cristal", "valor": 5 } }]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inventor-roubado",
+      "titulo": "O protótipo no cais",
+      "categoria": "encontro",
+      "lugar": "porto",
+      "intervalo": 6,
+      "alvo": { "banco": { "grupo": "inventores" } },
+      "texto": [
+        "Nas docas dos Portões do Sol, contrabandistas estão embarcando uma caixa num navio de Bilgewater. {alvo} discute com eles na prancha, furioso: dentro da caixa está um protótipo de meses, e alguém da oficina vendeu.",
+        { "fala": "alvo", "texto": "Isso não é carga, é trabalho! Alguém me ajude antes que esse navio saia!" }
+      ],
+      "escolhas": [
+        {
+          "texto": "Tirar a caixa da prancha à força",
+          "resultado": {
+            "texto": ["Os contrabandistas não estão com paciência."],
+            "efeitos": [
+              { "afinidade": 10 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo tirou o protótipo de {alvo} de um navio de contrabandistas nas docas.", "pessoa": "alvo", "chave": "inventor-ajudado", "peso": 2, "eco": "Nas {lugar}, os estivadores ainda contam da caixa que voltou da prancha." } },
+              { "consequencia": { "situacao": "obras/league-of-legends/inventor-volta", "dias": { "min": 2, "max": 4 }, "validade": 8, "motivo": "{alvo} disse que o grupo ia ver o protótipo funcionando." } },
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "capanga", "quantidade": "2-3" }],
+                  "vitoria": { "texto": ["A caixa volta para o cais. {alvo} abre a tampa, confere peça por peça e só então respira."], "efeitos": [{ "xp": 8 }, { "afinidade": 10 }] },
+                  "derrota": { "texto": ["Os contrabandistas jogam o grupo na água e zarpam, mas sem a caixa: na briga, ela caiu no cais. {alvo} ajuda a puxar todo mundo para cima."] },
+                  "fuga": { "texto": ["O grupo recua, mas {alvo} consegue segurar a caixa na confusão. O navio sai mais leve."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Trocar a caixa por uma igual cheia de sucata, sem ninguém ver",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": {
+            "texto": ["O navio zarpa levando sucata para Bilgewater. {alvo} assiste da janela de um armazém, rindo de nervoso, com o protótipo no colo."],
+            "efeitos": [
+              { "xp": 7 },
+              { "afinidade": 20 },
+              { "lembrar": { "tipo": "ajuda", "texto": "O grupo trocou o protótipo de {alvo} por sucata debaixo do nariz dos contrabandistas.", "pessoa": "alvo", "chave": "inventor-ajudado", "peso": 2, "eco": "Nas {lugar}, um capitão de Bilgewater ainda procura quem trocou a carga dele por sucata." } },
+              { "consequencia": { "situacao": "obras/league-of-legends/inventor-volta", "dias": { "min": 2, "max": 4 }, "validade": 8, "motivo": "{alvo} disse que o grupo ia ver o protótipo funcionando." } }
+            ]
+          },
+          "falha": {
+            "texto": ["Um marinheiro vê a troca e o navio zarpa com as duas caixas. {alvo} agradece a tentativa com a voz quebrada e vai embora a pé pelo cais."],
+            "efeitos": [{ "xp": 3 }, { "afinidade": 5 }]
+          }
+        },
+        {
+          "texto": "Oferecer aos contrabandistas ajuda para embarcar mais rápido, em troca de parte",
+          "resultado": {
+            "texto": ["Com o grupo ajudando, a caixa sobe em dois minutos. O capitão paga em moeda de Piltover. {alvo} fica na prancha, olhando o navio sair e decorando cada rosto."],
+            "efeitos": [
+              { "xp": 2 },
+              { "creditos": "dr" },
+              { "afinidade": -10 },
+              { "lembrar": { "tipo": "traicao", "texto": "O grupo ajudou contrabandistas a levar o protótipo de {alvo}.", "pessoa": "alvo", "chave": "inventor-traido", "peso": 2 } },
+              { "consequencia": { "situacao": "obras/league-of-legends/inventor-volta", "dias": { "min": 2, "max": 4 }, "validade": 8, "motivo": "{alvo} decorou o rosto de quem ajudou a embarcar o protótipo." } }
+            ]
+          }
+        },
+        { "texto": "Não se meter em briga de cais", "resultado": { "texto": ["O navio sai. {alvo} fica na prancha, sozinho."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "inventor-volta",
+      "titulo": "O protótipo, de novo",
+      "categoria": "consequencia",
+      "encadeada": true,
+      "lugar": ["piltover", "academia", "porto", "entressol"],
+      "alvo": { "relacao": true },
+      "texto": [
+        "{alvo} acha o grupo {periodo}, com uma caixa debaixo do braço.",
+        { "quando": { "memoriaDoAlvo": { "ajudas": 1 } }, "texto": "É a mesma caixa das docas. Agora tem luzes, engrenagens no lugar e um botão que {alvo} morre de vontade de apertar na frente de quem ajudou a salvá-la." },
+        { "quando": { "memoriaDoAlvo": { "ofensas": 1 } }, "texto": "A caixa é nova, e vazia. {alvo} explica que teve de recomeçar do zero, e que dois Guardas de Piltover estão do outro lado da rua só esperando um sinal." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ver o protótipo funcionando",
+          "quando": { "memoriaDoAlvo": { "ajudas": 1 } },
+          "resultado": {
+            "texto": ["O botão é apertado, a caixa se desdobra, e por um segundo a rua inteira fica azul. Funciona. {alvo} dá ao grupo uma peça de reserva, de presente, e um convite aberto para a oficina."],
+            "efeitos": [{ "xp": 8 }, { "creditos": "dr" }, { "afinidade": 20 }, { "flag": { "nome": "zaun", "somar": 1 } }]
+          }
+        },
+        {
+          "texto": "Pedir a {alvo} que ajude o grupo com uma peça de hextec",
+          "quando": { "memoriaDoAlvo": { "ajudas": 1 } },
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "logica" },
+          "sucesso": { "texto": ["{alvo} desenha a peça ali mesmo, numa folha, e promete fazer de graça. Dívida é dívida."], "efeitos": [{ "xp": 6 }, { "afinidade": 15 }, { "curar": 20 }] },
+          "falha": { "texto": ["{alvo} anda ocupado demais, mas anota o pedido num caderno que tem cara de nunca ser relido."], "efeitos": [{ "xp": 2 }, { "afinidade": 5 }] }
+        },
+        {
+          "texto": "Pagar o prejuízo do protótipo perdido",
+          "quando": { "memoriaDoAlvo": { "ofensas": 1 } },
+          "teste": { "tipo": "social", "dificuldade": "3 + alvo.tier/3", "abordagem": "troca" },
+          "sucesso": { "texto": ["{alvo} aceita o dinheiro, faz sinal para os Guardas irem embora e diz que não quer ver o grupo na oficina nunca mais. É justo."], "efeitos": [{ "xp": 4 }, { "creditos": "-dr" }, { "afinidade": 5 }] },
+          "falha": { "texto": ["{alvo} recusa o dinheiro e faz o sinal. Os Guardas atravessam a rua, e o grupo passa a tarde dando explicações."], "efeitos": [{ "xp": 2 }, { "reputacao": { "faccao": "piltover", "valor": -10 } }] }
+        },
+        { "texto": "Cumprimentar e seguir caminho", "resultado": { "texto": ["{alvo} acena e vai embora com a caixa."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "encontro-no-entressol",
+      "titulo": "Conserto na passarela",
+      "categoria": "conversa",
+      "lugar": "entressol",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 3,
+      "alvo": { "banco": { "grupo": "zaun", "tierMax": "dr" } },
+      "texto": [
+        "Numa banca de conserto pendurada numa passarela do Entressol, {alvo} desmonta uma engenhoca de quimtec com mais paciência do que ferramenta. Uma peça cai, rola, e para no pé de {contractor}."
+      ],
+      "escolhas": [
+        {
+          "texto": "Devolver a peça e perguntar o que é a engenhoca",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "charme" },
+          "sucesso": { "texto": ["{alvo} explica, primeiro desconfiado, depois empolgado. A conversa vai até as luzes verdes da passarela acenderem."], "efeitos": [{ "xp": 4 }, { "afinidade": 15 }] },
+          "falha": { "texto": ["{alvo} pega a peça, agradece com a cabeça e volta ao trabalho. Em Zaun, gente de cima pergunta demais."], "efeitos": [{ "afinidade": 3 }] }
+        },
+        {
+          "texto": "Ajudar no conserto",
+          "teste": { "tipo": "tecnico", "dificuldade": 5 },
+          "sucesso": { "texto": ["A engenhoca volta a funcionar em quatro mãos. {alvo} oferece um gole de alguma coisa de cor duvidosa, que é a maior honra do Entressol."], "efeitos": [{ "xp": 5 }, { "afinidade": 20 }] },
+          "falha": { "texto": ["A engenhoca solta uma fumaça roxa e as duas pessoas tossem até rir. Não funcionou, mas ninguém está com raiva."], "efeitos": [{ "xp": 2 }, { "afinidade": 8 }] }
+        },
+        {
+          "texto": "Propor uma troca: uma peça de Piltover por informação de Zaun",
+          "teste": { "tipo": "social", "dificuldade": "2 + alvo.tier/3", "abordagem": "troca" },
+          "sucesso": { "texto": ["{alvo} aceita a peça e conta quais fábricas pagam em dia, quais bares a Guarda vigia e por onde não andar depois da meia-noite."], "efeitos": [{ "xp": 4 }, { "afinidade": 10 }, { "creditos": "-1" }] },
+          "falha": { "texto": ["{alvo} acha a peça barata e a informação cara. Nada feito, sem ressentimento."], "efeitos": [{ "afinidade": 2 }] }
+        },
+        { "texto": "Seguir pela passarela", "resultado": { "texto": ["A banca fica para trás, com o barulho de chave inglesa."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "agua-do-fosso",
+      "titulo": "Filtro quebrado",
+      "categoria": "exploracao",
+      "lugar": "fosso",
+      "intervalo": 4,
+      "texto": [
+        "No Fosso, uma família de cinco divide uma casa feita de chapa e um filtro de água que parou de funcionar. A mais nova bebe direto da torneira, porque não tem outra.",
+        "O filtro é simples. A peça que falta, não: só se acha nas oficinas da Academia de Piltover, lá em cima."
+      ],
+      "escolhas": [
+        {
+          "texto": "Prometer trazer a peça da Academia",
+          "resultado": {
+            "texto": ["A mãe anota num papel a medida da peça e não acredita muito que o grupo volte. Gente de cima sempre promete."],
+            "efeitos": [{ "xp": 2 }, { "promessa": { "chave": "filtro-do-fosso", "texto": "Trazer da Academia de Piltover a peça do filtro da família do Fosso", "prazo": 7 } }]
+          }
+        },
+        {
+          "texto": "Improvisar um conserto com o que tem ali",
+          "teste": { "tipo": "tecnico", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["Um pedaço de cano, um pano de algodão, carvão da fornalha. O filtro volta a pingar água clara. A família olha a primeira gota como se fosse moeda. Um menino magrelo que assistia de longe chama o grupo para conhecer um lugar onde 'tem árvore'."],
+            "efeitos": [{ "xp": 6 }, { "descobrir": "esconderijo-vagalumes" }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo consertou o filtro de água de uma família do Fosso.", "chave": "filtro-consertado", "eco": "No {lugar}, uma família mostra a quem passa o filtro remendado que os de cima consertaram." } }]
+          },
+          "falha": { "texto": ["O remendo pinga um pouco e depois para. A família agradece mesmo assim; pelo menos alguém tentou."], "efeitos": [{ "xp": 2 }] }
+        },
+        {
+          "texto": "Dar à família a água limpa que o grupo carrega",
+          "resultado": { "texto": ["Não resolve, mas resolve a semana. A mais nova bebe devagar, para durar."], "efeitos": [{ "xp": 2 }, { "flag": { "nome": "zaun", "somar": 1 } }] }
+        },
+        { "texto": "Seguir pelo Fosso", "resultado": { "texto": ["A torneira continua pingando atrás do grupo."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "oficina-da-academia",
+      "titulo": "Oficina aberta",
+      "categoria": "calmaria",
+      "lugar": "academia",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 3,
+      "texto": [
+        "Uma vez por semana, a oficina dos alunos da Academia fica aberta a quem quiser usar as bancadas. Tem peça sobrando em gaveta que ninguém abre há anos, e um monitor sonolento que não pergunta nada."
+      ],
+      "escolhas": [
+        {
+          "texto": "Montar a peça do filtro da família do Fosso e levar lá embaixo",
+          "quando": { "promessa": "filtro-do-fosso" },
+          "resultado": {
+            "texto": ["A peça sai da gaveta certa e cabe na mochila. No fim da tarde, lá no Fosso, o filtro volta a pingar água clara, e a mãe que não acreditava fica um tempo calada, segurando o copo."],
+            "efeitos": [{ "xp": 6 }, { "cumprirPromessa": "filtro-do-fosso" }, { "flag": { "nome": "zaun", "somar": 1 } }, { "lembrar": { "tipo": "ajuda", "texto": "O grupo cumpriu a promessa e levou a peça do filtro para a família do Fosso.", "chave": "filtro-consertado", "eco": "No Fosso, a família do filtro conta que os de cima, dessa vez, voltaram." } }]
+          }
+        },
+        {
+          "texto": "Afinar o equipamento do grupo numa bancada de verdade",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent"] },
+          "dica": "Quem entende de máquina aproveita uma oficina da Academia como ninguém.",
+          "resultado": { "texto": ["Três horas de bancada e o equipamento do grupo está melhor do que saiu da fábrica. O monitor acorda para ver e pede para anotar o que foi feito."], "efeitos": [{ "xp": 7 }, { "curar": 15 }] }
+        },
+        {
+          "texto": "Ajudar um aluno a terminar o projeto da semana",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["O projeto funciona na primeira tentativa. O aluno paga em café da cantina e em fofoca da Academia."], "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "piltover", "valor": 3 } }] },
+          "falha": { "texto": ["O projeto pega fogo, só um pouco. O aluno diz que é normal. É mesmo."], "efeitos": [{ "xp": 2 }] }
+        },
+        { "texto": "Descansar num canto da oficina", "resultado": { "texto": ["O barulho de solda embala melhor que música."], "efeitos": [{ "curar": 20 }] } }
+      ]
+    },
+    {
+      "id": "maquina-descontrolada",
+      "titulo": "A esteira que não para",
+      "categoria": "companion",
+      "lugar": "fabricas",
+      "intervalo": 3,
+      "companion": {},
+      "texto": [
+        "Numa fábrica de quimtec, uma esteira enguiçou acelerando, e um operário ficou com a manga presa nela, sendo puxado devagar para a prensa. O capataz grita para alguém desligar, e ninguém sabe onde fica a chave.",
+        "{companion} olha a máquina por dois segundos e já tem um plano, do próprio jeito."
+      ],
+      "escolhas": [
+        {
+          "texto": "Deixar {companion} resolver como sugeriu",
+          "teste": { "tipo": "fisico", "dificuldade": "dr - 1" },
+          "sucesso": {
+            "texto": ["Funciona exatamente como {companion} disse. A esteira para, o operário sai com a manga rasgada e o braço inteiro, e o capataz olha para {companion} como quem vê um milagre técnico."],
+            "efeitos": [{ "xp": 6 }, { "relacao": { "quem": "companion", "confianca": 3, "respeito": 3 } }, { "flag": { "nome": "zaun", "somar": 1 } }]
+          },
+          "falha": {
+            "texto": ["O plano para a esteira, e {companion} se machuca no processo. O operário sai inteiro. {companion}, não tanto, mas não reclama."],
+            "efeitos": [{ "xp": 4 }, { "dano": 15 }, { "relacao": { "quem": "companion", "confianca": 2 } }]
+          }
+        },
+        {
+          "texto": "Achar o painel e cortar a energia",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["O painel fica atrás de um tanque, e a alavanca está emperrada. Desce com o peso de duas pessoas. A fábrica inteira para, e o operário também, a um palmo da prensa."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["A energia cai na ala errada, depois na certa. Os segundos a mais custam ao operário um susto que ele vai contar por anos."], "efeitos": [{ "xp": 2 }] }
+        },
+        {
+          "texto": "Rasgar a manga do operário e puxar",
+          "teste": { "tipo": "fisico", "dificuldade": "dr" },
+          "sucesso": { "texto": ["Um puxão, um rasgo, e o operário cai sentado longe da prensa. A esteira segue sozinha, mastigando a manga."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["A manga não rasga, a mão de {membro} entra junto e sai arranhada. Mas sai, e o operário também."], "efeitos": [{ "xp": 3 }, { "dano": 10 }] }
+        }
+      ]
+    },
+    {
+      "id": "bar-sem-nome",
+      "titulo": "O bar sem nome",
+      "categoria": "calmaria",
+      "lugar": "entressol",
+      "periodo": "noite",
+      "intervalo": 3,
+      "companion": { "ferida": true },
+      "texto": [
+        "Num bar sem placa do Entressol, o grupo arruma a mesa do fundo. {companion} senta com cuidado, ainda sentindo a última luta, e pede o mais forte da casa como se fosse remédio.",
+        "A dona do bar dá uma olhada no machucado, outra no grupo, e some atrás do balcão."
+      ],
+      "escolhas": [
+        {
+          "texto": "Limpar e enfaixar o machucado de {companion}",
+          "teste": { "tipo": "tecnico", "dificuldade": 4 },
+          "sucesso": { "texto": ["Curativo bem feito, mesmo com a luz verde piscando. {companion} solta um suspiro longo e, pela primeira vez no dia, ri de alguma coisa."], "efeitos": [{ "curar": 30 }, { "relacao": { "quem": "companion", "amizade": 2, "confianca": 2 } }] },
+          "falha": { "texto": ["O curativo não é dos melhores, mas segura até de manhã. {companion} agradece com um tapinha no ombro."], "efeitos": [{ "curar": 15 }, { "relacao": { "quem": "companion", "amizade": 1 } }] }
+        },
+        {
+          "texto": "Aceitar o tônico zaunita que a dona trouxe",
+          "resultado": { "texto": ["O tônico é verde, amargo e funciona. A dona não cobra: diz que quem luta no Entressol bebe por conta da casa uma vez."], "efeitos": [{ "curar": 25 }, { "relacao": { "quem": "companion", "amizade": 1 } }] }
+        },
+        {
+          "texto": "Usar a cura da build",
+          "quando": { "temAlguma": ["talents/blessed-talent", "talents/soul-talent"] },
+          "dica": "Um Talent de cura vale mais que qualquer tônico do Entressol.",
+          "resultado": { "texto": ["O machucado fecha sob a mão de {contractor}. A dona do bar, que já viu de tudo, decide que viu isso também, e serve mais uma rodada."], "efeitos": [{ "curar": 45 }, { "relacao": { "quem": "companion", "confianca": 3, "lealdade": 2 } }] }
+        }
+      ]
+    },
+    {
+      "id": "hextec-instavel",
+      "titulo": "Vitrine azul demais",
+      "categoria": "build",
+      "lugar": "piltover",
+      "periodo": ["manha", "tarde"],
+      "intervalo": 4,
+      "texto": [
+        "Numa vitrine da Avenida do Progresso, um aparelho de hextec de demonstração começou a brilhar azul demais, e a vitrine está ficando quente. O vendedor, de luvas, não sabe se desliga ou se foge. A calçada está cheia."
+      ],
+      "escolhas": [
+        {
+          "texto": "Abrir o aparelho e estabilizar o cristal",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent"] },
+          "dica": "Engenharia ou algoritmo: hextec instável é um problema de ressonância, e ressonância se calcula.",
+          "teste": { "tipo": "tecnico", "dificuldade": 3 },
+          "sucesso": { "texto": ["Dois parafusos, um fio fora do lugar, e o azul baixa para um brilho manso. O vendedor oferece um desconto vitalício; o clã dono da loja manda um cartão de agradecimento."], "efeitos": [{ "xp": 7 }, { "creditos": "dr" }, { "reputacao": { "faccao": "piltover", "valor": 5 } }] },
+          "falha": { "texto": ["O cristal apaga de vez, com um estalo. Nada explode, o que já é muito. O aparelho, esse, nunca mais funciona."], "efeitos": [{ "xp": 3 }] }
+        },
+        {
+          "texto": "Sentir onde a energia do cristal está vazando",
+          "quando": { "temAlguma": ["talents/soul-talent", "talents/psychic-talent"] },
+          "dica": "Quem sente energia acha o vazamento sem abrir nada.",
+          "resultado": { "texto": ["O vazamento está num ponto da base. {contractor} aponta, o vendedor gira um anel, e o brilho volta ao normal. Ele não entende como, mas agradece."], "efeitos": [{ "xp": 6 }, { "reputacao": { "faccao": "piltover", "valor": 3 } }] }
+        },
+        {
+          "texto": "Tirar a calçada da frente da vitrine",
+          "teste": { "tipo": "administrativo", "dificuldade": 4 },
+          "sucesso": { "texto": ["Quando o vidro estoura, a calçada está vazia. Só a vitrine e o orgulho do vendedor se machucam."], "efeitos": [{ "xp": 4 }, { "reputacao": { "faccao": "piltover", "valor": 3 } }] },
+          "falha": { "texto": ["Nem todo mundo sai. O vidro estoura, e o grupo leva os cacos no lugar de quem ficou."], "efeitos": [{ "xp": 2 }, { "dano": 10 }] }
+        },
+        { "texto": "Atravessar a rua", "resultado": { "texto": ["Atrás do grupo, um estalo de vidro e um grito do vendedor. Nada grave, pelo barulho."], "efeitos": [] } }
+      ]
+    },
+    {
+      "id": "festa-do-progresso",
+      "titulo": "Desfile na Avenida",
+      "categoria": "evento",
+      "lugar": "piltover",
+      "quando": { "evento": "dia-do-progresso" },
+      "intervalo": 5,
+      "texto": [
+        "É Dia do Progresso: carros alegóricos de clã, inventores mostrando protótipos na calçada, crianças de Piltover com óculos de proteção de brinquedo. De noite, os fogos vão iluminar até o Entressol.",
+        { "quando": { "lembra": "inventor-ajudado" }, "texto": "Numa das bancas de protótipo, a peça principal é a mesma caixa que o grupo tirou da prancha nas docas. Alguém escreveu, na plaquinha, um agradecimento sem nome." },
+        { "quando": { "flag": { "nome": "cristal", "min": 5 } }, "texto": "Na Avenida, ainda se vê a marca do palco da cerimônia em que quase tudo deu errado." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Ver os protótipos banca por banca",
+          "teste": { "tipo": "mental", "dificuldade": 4 },
+          "sucesso": { "texto": ["Entre cem inventos, dois que vão mudar o mundo e um que vai explodir antes do fim do dia. O grupo aposta no certo e ganha uma rodada de cerveja de um clã rival."], "efeitos": [{ "xp": 5 }] },
+          "falha": { "texto": ["Tudo parece genial, ou tudo parece maluco. O grupo volta com panfletos demais."], "efeitos": [{ "xp": 1 }] }
+        },
+        {
+          "texto": "Levar um grupo de crianças do Entressol para ver os fogos de perto",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": { "texto": ["O fiscal do elevador deixa passar, pela primeira vez na vida, uma turma de zaunitas sem nota fiscal. Os fogos são os mesmos; a vista, não."], "efeitos": [{ "xp": 5 }, { "flag": { "nome": "zaun", "somar": 1 } }, { "reputacao": { "faccao": "vagalumes", "valor": 5 } }] },
+          "falha": { "texto": ["O fiscal não deixa. O grupo vê os fogos lá de baixo, com as crianças, do alto de uma passarela. Também é bonito."], "efeitos": [{ "xp": 2 }] }
+        },
+        { "texto": "Só aproveitar o desfile", "resultado": { "texto": ["Um dia de música, comida de rua e ninguém pedindo nada. Piltover sabe dar festa."], "efeitos": [{ "curar": 25 }] } }
+      ]
+    },
+    {
+      "id": "gangue-do-quimtec",
+      "titulo": "A taxa do Fosso",
+      "categoria": "conflito",
+      "lugar": ["fosso", "fabricas"],
+      "periodo": ["tarde", "noite"],
+      "intervalo": 3,
+      "texto": [
+        "Quatro punks da quimtec, com tubos de gás nas costas, fecham a passagem e exigem a 'taxa do Fosso'. Os olhos deles brilham verde demais.",
+        { "quando": { "lembra": "fosso-limpo" }, "texto": "Um deles reconhece o grupo da bomba quebrada, cochicha com os outros, e os quatro abrem caminho sem cobrar nada." },
+        { "quando": { "fato": { "tipo": "traicao" } }, "texto": "Outro conta, rindo, que ouviu falar do grupo: gente que vende qualquer um. 'Então paga também.'" }
+      ],
+      "escolhas": [
+        {
+          "texto": "Passar sem pagar, com quem abriu caminho",
+          "quando": { "lembra": "fosso-limpo" },
+          "resultado": { "texto": ["Os punks deixam o grupo passar e ainda avisam de um cano rompido mais à frente. No Fosso, isso é quase um abraço."], "efeitos": [{ "xp": 3 }] }
+        },
+        {
+          "texto": "Não pagar, e ver quem recua",
+          "resultado": {
+            "texto": ["Os punks abrem os tubos de gás."],
+            "efeitos": [
+              {
+                "combate": {
+                  "inimigos": [{ "inimigo": "bandido", "quantidade": "3-4" }],
+                  "vitoria": { "texto": ["Os punks correm pelos canos. Um deles deixa cair um tubo de quimtec inteiro, que vale alguma coisa no Entressol."], "efeitos": [{ "xp": 6 }, { "creditos": "dr" }] },
+                  "derrota": { "texto": ["Os punks levam a taxa em dobro e deixam o grupo tossindo no chão do Fosso."] },
+                  "fuga": { "texto": ["O grupo volta pelo caminho que veio. Os punks não seguem; o Fosso é deles."] }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "texto": "Pagar a taxa e perguntar quem fornece o gás",
+          "teste": { "tipo": "social", "dificuldade": 4 },
+          "sucesso": { "texto": ["Com dinheiro na mão, os punks falam: o gás vem de uma fábrica que paga em tubo, não em moeda. O grupo anota o nome."], "efeitos": [{ "xp": 4 }, { "creditos": "-1" }] },
+          "falha": { "texto": ["Os punks pegam o dinheiro e riem da pergunta."], "efeitos": [{ "creditos": "-1" }] }
+        },
+        {
+          "texto": "Esgueirar-se pelos canos ao lado",
+          "teste": { "tipo": "furtivo", "dificuldade": 4 },
+          "sucesso": { "texto": ["Os canos são apertados e molhados, mas dão do outro lado da passagem. Os punks ficam esperando por um grupo que já passou."], "efeitos": [{ "xp": 4 }] },
+          "falha": { "texto": ["Um cano range alto demais. Os punks cobram a taxa, e uma taxa extra pela ofensa."], "efeitos": [{ "xp": 1 }, { "dano": 10 }] }
+        }
+      ]
+    },
+    {
+      "id": "contrato-de-glasc",
+      "titulo": "Um contrato de barão",
+      "categoria": "faccao",
+      "lugar": "entressol",
+      "periodo": ["tarde", "noite"],
+      "intervalo": 5,
+      "texto": [
+        "Uma mulher de luvas e casaco caro senta à mesa do grupo sem pedir licença. Fala em nome de um barão da quimtec: uma caixa precisa ir de um armazém do Entressol até as fábricas, sem perguntas, e paga bem.",
+        "Na passarela do outro lado, um garoto com uma lanterna verde observa a conversa e some quando percebe que foi visto."
+      ],
+      "escolhas": [
+        {
+          "texto": "Aceitar o contrato e não abrir a caixa",
+          "resultado": { "texto": ["A caixa é pesada e tilinta. Chega às fábricas, o pagamento chega ao grupo, e ninguém pergunta nada, como combinado."], "efeitos": [{ "xp": 3 }, { "creditos": "dr*2" }, { "reputacao": { "faccao": "quimbaroes", "valor": 12 } }, { "flag": { "nome": "zaun", "somar": -1 } }] }
+        },
+        {
+          "texto": "Aceitar, abrir a caixa no caminho e avisar os Vagalumes do que tem dentro",
+          "teste": { "tipo": "furtivo", "dificuldade": 5 },
+          "sucesso": { "texto": ["Dentro, tubos de quimtec com o selo da névoa nova. A caixa chega às fábricas com metade dos tubos cheios de água do Fosso, e os Vagalumes ficam com a outra metade como prova."], "efeitos": [{ "xp": 7 }, { "creditos": "dr" }, { "reputacao": { "faccao": "vagalumes", "valor": 12 } }, { "flag": { "nome": "zaun", "somar": 1 } }] },
+          "falha": { "texto": ["A mulher de luvas mandou alguém seguir o grupo. A caixa é tomada no meio do caminho, sem pagamento e com um recado: 'da próxima vez, não'."], "efeitos": [{ "xp": 3 }, { "reputacao": { "faccao": "quimbaroes", "valor": -12 } }] }
+        },
+        {
+          "texto": "Recusar olhando para o garoto da lanterna",
+          "resultado": { "texto": ["A mulher de luvas acompanha o olhar, sorri e vai embora. No dia seguinte, o garoto deixa uma lanterna verde na porta de onde o grupo dormiu."], "efeitos": [{ "xp": 2 }, { "reputacao": { "faccao": "vagalumes", "valor": 6 } }] }
+        }
+      ]
+    },
+    {
+      "id": "um-minuto-de-novo",
+      "titulo": "Um minuto de novo",
+      "categoria": "exploracao",
+      "lugar": "esconderijo-vagalumes",
+      "raro": true,
+      "unica": true,
+      "texto": [
+        "No esconderijo dos Vagalumes, debaixo da árvore sem sol, o grupo vive o mesmo minuto duas vezes: a mesma folha cai, o mesmo garoto tropeça, a mesma risada vem do mesmo canto. Da segunda vez, alguém corre para segurar o garoto antes do tropeço.",
+        { "quando": { "nao": { "naBuild": "Ekko" } }, "texto": "Um rapaz de cabelo branco, com um aparelho brilhando no peito, olha para o grupo, surpreso: ninguém de fora devia ter percebido a repetição." },
+        { "quando": { "naBuild": "Ekko" }, "texto": "Num canto, um aparelho de engrenagens brilha sozinho em cima de uma bancada, sem dono à vista." }
+      ],
+      "escolhas": [
+        {
+          "texto": "Perguntar o que aconteceu",
+          "teste": { "tipo": "social", "dificuldade": 5 },
+          "sucesso": {
+            "texto": ["A explicação é meio física, meio desenho na parede, e nenhuma das duas faz sentido de primeira. O que fica: o tempo, ali embaixo, às vezes volta um pouco. E quem percebe isso vira, querendo ou não, gente de confiança dos Vagalumes."],
+            "efeitos": [{ "xp": 18 }, { "reputacao": { "faccao": "vagalumes", "valor": 15 } }, { "lembrar": { "tipo": "segredo", "texto": "O grupo viu o tempo voltar um minuto no esconderijo dos Vagalumes.", "chave": "minuto-repetido", "peso": 3, "unico": true, "eco": "No {lugar}, os Vagalumes chamam o grupo de 'os que viram o minuto'." } }]
+          },
+          "falha": {
+            "texto": ["Ninguém explica nada. Pedem só que o grupo não conte para ninguém lá em cima. O grupo promete, e entende que essa promessa pesa."],
+            "efeitos": [{ "xp": 10 }]
+          }
+        },
+        {
+          "texto": "Medir a repetição com os instrumentos do grupo",
+          "quando": { "temAlguma": ["talents/engineering-talent", "talents/algorithm-talent", "defenses/paradox-defense"] },
+          "dica": "Quem entende de máquina, de cálculo ou de paradoxo tem com o que medir um minuto que volta.",
+          "resultado": { "texto": ["Os números não fecham, e é justamente isso que prova. O grupo anota tudo; anos de estudo de Piltover cabem nesse caderno, e ele nunca vai subir o elevador."], "efeitos": [{ "xp": 20 }, { "lembrar": { "tipo": "segredo", "texto": "O grupo mediu o minuto que se repete no esconderijo dos Vagalumes.", "chave": "minuto-repetido", "peso": 3, "unico": true } }] }
+        },
+        { "texto": "Fingir que não viu nada", "resultado": { "texto": ["Às vezes, a melhor resposta para um milagre é não fazer pergunta. Os Vagalumes parecem gostar disso."], "efeitos": [{ "xp": 8 }, { "reputacao": { "faccao": "vagalumes", "valor": 5 } }] } }
+      ]
+    }
+  ]
+}

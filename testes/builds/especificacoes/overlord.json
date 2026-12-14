@@ -1,0 +1,12 @@
+{
+  "arq": "overlord",
+  "contractor": "Taro",
+  "mundo": "Overlord (Maruyama)",
+  "condicao": "New World (Canon Start)",
+  "dr": 7,
+  "intensity": ["intensity/hardcore", "intensity/50-50"],
+  "origem": { "id": "origens/drop-in" },
+  "compras": ["bindings/seal-of-approval", "talents/exploration-talent", "defenses/mind-defense", "talents/martial-talent"],
+  "comps": [["Evileye/Keno Fasris Invern", "Overlord (LN)", 5], ["Gagaran", "Overlord (LN)", 4], ["Tia and Tina", "Overlord (LN)", 4]],
+  "formato": "wcb"
+}

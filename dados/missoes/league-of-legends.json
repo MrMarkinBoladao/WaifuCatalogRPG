@@ -1,0 +1,40 @@
+{
+  "missoes": [
+    {
+      "id": "escolta-no-elevador",
+      "titulo": "Escolta no elevador",
+      "escopo": "quick",
+      "categoria": "Interventions",
+      "quando": { "obra": "League of Legends" },
+      "descricao": ["Uma cooperativa de operários do Entressol pagou à Company para que alguém de fora acompanhe as descidas do elevador por uma semana, porque a 'taxa' dos punks da quimtec já leva metade do salário. Vença três lutas na região e volte inteiro."],
+      "objetivos": [{ "tipo": "vencer", "quantidade": 3, "descricao": "Vencer lutas" }],
+      "recompensa": "10 + dr*5",
+      "prazoDias": 7
+    },
+    {
+      "id": "cristal-perdido",
+      "titulo": "O cristal que desceu",
+      "escopo": "standard",
+      "categoria": "Diversions",
+      "quando": { "obra": "League of Legends", "campanhaEmAberto": true },
+      "descricao": ["Alguém na Company apostou que um cristal hextec roubado diz mais sobre Piltover e Zaun do que qualquer relatório do Conselho. Siga o rastro do cristal e feche dois capítulos da história."],
+      "objetivos": [{ "tipo": "capitulo", "quantidade": 2, "descricao": "Fechar capítulos da história" }],
+      "recompensa": "30 + dr*20",
+      "prazoDias": 16
+    },
+    {
+      "id": "sucata-de-hextec",
+      "titulo": "Sucata de hextec",
+      "escopo": "quick",
+      "categoria": "Retrievals",
+      "quando": { "obra": "League of Legends" },
+      "descricao": ["Um colecionador da Company quer peças de hextec descartadas pelas oficinas de Piltover, das que só se acham entre a sucata de Zaun. Explore e passe num teste técnico."],
+      "objetivos": [
+        { "tipo": "explorar", "quantidade": 3, "descricao": "Explorar" },
+        { "tipo": "teste", "quantidade": 1, "filtro": { "tipo": "tecnico" }, "descricao": "Passar num teste técnico" }
+      ],
+      "recompensa": "8 + dr*6",
+      "prazoDias": 8
+    }
+  ]
+}
