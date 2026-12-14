@@ -50,6 +50,6 @@ vem do nome do mundo. O fundo é sempre escuro.
 ## Testar
 
 `testes/interface.test.mjs` roda a interface com um DOM de mentira: desenha cada aba, joga pela tela,
-usa o texto livre, luta e viaja pelo mapa, conferindo que nada quebra (sem `undefined`, `NaN` ou cartão
+usa o texto livre, luta, viaja pelo mapa e compra uma defense na loja em dois toques, conferindo que nada quebra (sem `undefined`, `NaN` ou cartão
 vazio). Ele não vê layout: antes de publicar, abra `dist/index.html` num navegador e olhe em largura de
 celular, de tablet e de desktop.

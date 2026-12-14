@@ -258,3 +258,36 @@ test('estilo: o botão principal mantém fundo claro dentro de grupos de botões
     for (const parte of sel.split(',')) if (/#\w/.test(parte) && /button/.test(parte)) assert.ok(/#abas|#folha/.test(parte), 'seletor com id pinta botão: ' + parte);
   }
 });
+
+test('loja: comprar uma defense leva dois toques, com o preço já na tela ao abrir', async () => {
+  const { pagina, ui } = await comecarPartida();
+  // Compra só fora de cena: sai até a base.
+  await tocar(pagina.el, { aba: 'aventura' });
+  for (let i = 0; i < 30 && ui.jogo.cena; i++) {
+    const bs = botoes(pagina.el.tela.innerHTML);
+    await tocar(pagina.el, bs.find((x) => x.acao === 'continuar') || bs.find((x) => x.acao === 'automatico') || bs.find((x) => x.acao === 'escolher'));
+  }
+  assert.equal(ui.jogo.cena, null);
+  await tocar(pagina.el, { aba: 'loja' });
+  for (const f of pagina.el.tela.ouvintes.change) f({ target: { id: 'loja-cat', value: 'defenses', dataset: {} } });
+  const h = pagina.el.tela.innerHTML;
+  assert.doesNotMatch(h, /Ver preço|data-acao="ver-preco"/, 'sem o passo separado de ver o preço');
+  const itens = botoes(h).filter((b) => b.acao === 'abrir-opcao');
+  assert.ok(itens.length, 'a lista de defenses tem itens para tocar');
+  const compras = ui.jogo.build.compras.length;
+  let comprou = false;
+  for (const item of itens) {
+    await tocar(pagina.el, item); // toque 1: abre com o preço calculado
+    const aberto = pagina.el.tela.innerHTML;
+    assert.match(aberto, /Custa <span class="preco">|class="erro"/, 'o preço ou o motivo aparece sem outro toque');
+    const comprar = botoes(aberto).find((b) => b.acao === 'comprar');
+    if (!comprar) continue;
+    assert.match(aberto, /Comprar por \d+/);
+    await tocar(pagina.el, comprar); // toque 2: compra
+    comprou = true;
+    break;
+  }
+  assert.ok(comprou, 'alguma defense coube no saldo');
+  assert.equal(ui.jogo.build.compras.length, compras + 1);
+  assert.match(pagina.el.aviso.textContent || pagina.el.aviso.innerHTML, /Comprado por \d+ créditos/);
+});

@@ -260,6 +260,10 @@ input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--destaque
 /* Listas */
 .lista-opcoes .item { padding: 10px 0; border-bottom: 1px solid var(--borda); }
 .lista-opcoes .item:last-child { border-bottom: 0; }
+/* Item da loja fechado: a linha inteira é o botão que abre o item já com o preço. */
+.lista-opcoes button.opcao-loja { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; padding: 10px 0; color: inherit; font: inherit; cursor: pointer; }
+.lista-opcoes button.opcao-loja:last-child { border-bottom: 0; }
+.lista-opcoes button.opcao-loja:hover b, .lista-opcoes button.opcao-loja:focus-visible b { color: var(--destaque); }
 .preco { color: var(--ouro); font-weight: 600; white-space: nowrap; }
 details summary { cursor: pointer; color: var(--texto-2); font-size: .9rem; }
 .atributos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; text-align: center; font-size: .78rem; margin-top: 8px; }
