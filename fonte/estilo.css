@@ -160,25 +160,14 @@ hr { border: 0; border-top: 1px solid var(--borda); margin: 14px 0; }
 @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .digitando::after { content: '▍'; margin-left: 1px; color: var(--destaque-2); animation: piscar .8s steps(1) infinite; }
 @keyframes piscar { 50% { opacity: 0; } }
-.pular { position: fixed; right: 16px; bottom: calc(var(--abas-h) + 84px + env(safe-area-inset-bottom)); z-index: 7; box-shadow: var(--sombra); }
+.pular { position: fixed; right: 16px; bottom: calc(var(--abas-h) + 16px + env(safe-area-inset-bottom)); z-index: 7; box-shadow: var(--sombra); }
 
 /* Palco: o que dá para fazer agora */
 .palco { margin-top: 14px; }
 .palco-titulo { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--apagado); margin: 16px 0 6px; }
 
-/* Texto livre */
-.livre { position: sticky; bottom: calc(var(--abas-h) + 8px + env(safe-area-inset-bottom)); z-index: 4; margin-top: 16px; display: flex; gap: 8px; padding: 8px; border-radius: 16px; background: color-mix(in srgb, var(--fundo-2) 92%, transparent); backdrop-filter: blur(10px); border: 1px solid var(--borda-2); box-shadow: var(--sombra); }
-.livre input[type="text"] { flex: 1; border: 0; background: transparent; padding: 8px 6px; }
-.livre input:focus { outline: none; }
-.livre button { flex: 0 0 auto; }
-@media (min-width: 900px) { .livre { bottom: 14px; } .pular { bottom: 90px; right: 40px; } }
+@media (min-width: 900px) { .pular { bottom: 24px; right: 40px; } }
 @media (min-width: 1200px) { .pular { right: 370px; } }
-.interpretacao { border-color: color-mix(in srgb, var(--azul) 45%, var(--borda)); }
-.opcao-livre { border-top: 1px solid var(--borda); padding: 10px 0 2px; }
-.opcao-livre:first-of-type { border-top: 0; padding-top: 4px; }
-.opcao-livre .explicacao { font-size: .9rem; color: var(--texto-2); margin: 2px 0 6px; }
-.confianca { font-size: .72rem; color: var(--apagado); }
-.aviso-irreversivel { font-size: .8rem; color: var(--ouro); }
 
 /* Narrativa */
 .cena-titulo { font-family: var(--narrativa); font-size: 1.3rem; margin: 6px 0 10px; }

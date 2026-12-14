@@ -9,10 +9,9 @@ import {
   abrirPortalAgora, usarRainbowBridge, usarServicoAqui, conversarCom, definirRomance, dedicarAoStronghold, comandanteDoStronghold,
   definirAdministrador, ajustarComoAdministrador, trocarBuildComoAdministrador, idadeComoAdministrador, painelDoAdministrador,
   construirNoStronghold, atravessarGateway, renovarMissoes, recusarItemDaMissao, situacaoDasMissoes, tatuarMembro, vigiarConhecido, chantagearConhecido, prepararORitual, amarrarConhecido, treinar, conviverCom,
-  painelDaAventura, mapaDaPartida, cronicaDaPartida, contextoParaInterpretar, previaDoImproviso, improvisar,
+  painelDaAventura, mapaDaPartida, cronicaDaPartida,
 } from './jogo.js';
-import { acompanharCena, registrarJogador, registrarSistema, registrarNaConversa, estadoDaConversa } from './narrativa.js';
-import { interpretarTexto } from './interpretador.js';
+import { acompanharCena, registrarSistema, registrarNaConversa, estadoDaConversa } from './narrativa.js';
 import { nomeDaCategoria } from './diretor.js';
 import { CONVIVIOS, conviviosDaBuild } from './lures.js';
 import { FORMACOES } from './equipe.js';
@@ -51,24 +50,6 @@ const ABAS = [
   { id: 'loja', nome: 'Inventário', ico: '◈', extra: true },
   { id: 'enciclopedia', nome: 'Enciclopédia', ico: '❖', extra: true },
   { id: 'config', nome: 'Saves e ajustes', curto: 'Ajustes', ico: '⚙', extra: true },
-];
-
-// Telas que o interpretador de texto livre sabe abrir (interpretador.js) e a aba de cada uma.
-const ABA_DA_TELA_LIVRE = { diario: 'diario', mapa: 'mapa', sequito: 'sequito', missoes: 'missoes', inventario: 'loja', enciclopedia: 'enciclopedia', configuracoes: 'config', resumo: 'diario' };
-
-// Ações que o texto livre pode fazer sem pedir confirmação quando a leitura é clara: nenhuma delas
-// decide uma cena, ataca ou gasta créditos. Escolhas, golpes e tentativas improvisadas sempre mostram antes.
-const LIVRE_DIRETO = ['explorar', 'ir', 'conversar', 'abrir', 'resumo', 'ajuda', 'seguirHistoria', 'descansar', 'treinar'];
-
-const EXEMPLOS_DO_TEXTO_LIVRE = [
-  'explorar o porto',
-  'ir para a taverna',
-  'conversar com (nome de alguém do séquito)',
-  '(nome) tenta convencer o guarda',
-  'procurar pistas no beco',
-  'escolho a segunda opção',
-  'atacar o mais forte',
-  'abrir o mapa · o que aconteceu até agora?',
 ];
 
 const PREFERENCIAS_PADRAO = { digitar: true, velocidade: 'normal' };
@@ -145,7 +126,6 @@ export function iniciarInterface(doc, dados) {
     codigo: '',
     perfil: null, // chave da companion cujo perfil está aberto no Séquito
     diarioAba: 'cronica', // 'cronica' | 'diario' | 'conquistas'
-    livre: null, // { texto, opcoes, entendido }: o que o texto livre entendeu e espera confirmação
     feedTodos: false, // mostrar a conversa inteira (até 160 entradas) em vez das últimas 30
     digitadoAte: 0, // n da última entrada da conversa que já apareceu (o efeito de digitar só vale para as novas)
     lugarVisto: null, // lugar destacado no mapa
@@ -345,14 +325,12 @@ export function iniciarInterface(doc, dados) {
 
   // -------------------------------------------------------------------------
   // Aventura: o herói do mundo, a conversa (cenas, falas, escolhas, avisos), o palco com o que dá
-  // para fazer agora e a caixa de texto livre.
+  // para fazer agora.
 
   function telaAventura(p) {
     let h = heroiDoMundo(p);
     h += feedDaConversa();
     h += '<div class="palco">' + palcoDaAventura() + '</div>';
-    if (ui.livre) h += cartaoDaInterpretacao();
-    h += caixaDeTextoLivre();
     return h;
   }
 
@@ -385,6 +363,7 @@ export function iniciarInterface(doc, dados) {
   // Uma entrada de jogo.conversa (narrativa.js) em HTML. As falas soltas da narrativa viram balões.
   function htmlDaEntrada(e, novo, marcar) {
     const marcaNovo = marcar ? ' data-novo' : '';
+    // Frases da antiga caixa de texto livre, em partidas gravadas antes da 0.51.0.
     if (e.tipo === 'jogador') {
       return '<div class="balao jogador"' + marcaNovo + '><span class="avatar" aria-hidden="true">' + esc(iniciaisDoNome(ui.jogo.build.contractor || 'Você')) + '</span><div class="corpo"><p>' + esc(e.texto) + '</p>' +
         (e.entendido ? '<div class="entendido">Entendido: ' + esc(e.entendido) + '</div>' : '') + '</div></div>';
@@ -409,7 +388,7 @@ export function iniciarInterface(doc, dados) {
         (e.avisos && e.avisos.length ? '<ul class="mudancas avisos-base">' + e.avisos.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul>' : '') + '</div>' +
         vozesDaEntrada(e.vozes, novo);
     }
-    // Resultado de uma escolha, de uma tentativa livre ou de uma luta.
+    // Resultado de uma escolha ou de uma luta.
     let h = '';
     if (e.escolha) h += '<div class="balao jogador"' + marcaNovo + '><span class="avatar" aria-hidden="true">' + esc(iniciaisDoNome(ui.jogo.build.contractor || 'Você')) + '</span><div class="corpo"><p>' + esc(e.escolha) + '</p></div></div>';
     h += '<div class="bloco-cena"' + (e.escolha ? '' : marcaNovo) + '>';
@@ -447,40 +426,6 @@ export function iniciarInterface(doc, dados) {
     if (!c) return telaBase();
     if (c.tipo === 'combate') return telaCombate(c);
     return telaCena(c);
-  }
-
-  function caixaDeTextoLivre() {
-    return '<form class="livre" id="livre" autocomplete="off"><label for="livre-texto" class="apagado" style="position:absolute;left:-9999px">O que você faz?</label>' +
-      '<input type="text" id="livre-texto" maxlength="200" enterkeyhint="send" placeholder="O que você faz? Ex.: ' + esc(EXEMPLOS_DO_TEXTO_LIVRE[(ui.jogo.dia + (ui.jogo.periodo || 0)) % EXEMPLOS_DO_TEXTO_LIVRE.length]) + '">' +
-      '<button class="principal" type="submit">Fazer</button></form>';
-  }
-
-  function explicacaoDaOpcao(o) {
-    if (o.acao !== 'improvisar' || o.indisponivel) return o.explicacao;
-    try {
-      return previaDoImproviso(ui.jogo, dados, { modelo: o.params.modelo, companion: o.params.companion }).texto;
-    } catch (e) {
-      return o.explicacao;
-    }
-  }
-
-  function cartaoDaInterpretacao() {
-    const l = ui.livre;
-    let h = '<div class="cartao interpretacao" id="interpretacao"><div class="linha entre"><span class="rotulo-historia">Você escreveu</span><button class="pequeno fantasma" data-acao="livre-cancelar">Cancelar</button></div>' +
-      '<p style="margin:4px 0 8px">“' + esc(l.texto) + '”</p>';
-    if (!l.entendido) {
-      h += '<p class="sub">Não consegui ler isso como uma ação. O jogo entende frases curtas com um verbo e, se quiser, um lugar, uma pessoa ou uma escolha. Exemplos:</p><ul>' + EXEMPLOS_DO_TEXTO_LIVRE.map((x) => '<li class="apagado">' + esc(x) + '</li>').join('') + '</ul>';
-      return h + '</div>';
-    }
-    h += '<p class="apagado" style="margin:0 0 4px">' + (l.opcoes.length > 1 ? 'Pode ser mais de uma coisa. Qual delas?' : 'Confira antes:') + '</p>';
-    l.opcoes.forEach((o, i) => {
-      if (o.acao === 'ajuda') return;
-      h += '<div class="opcao-livre"><div class="linha entre"><b>' + esc(o.rotulo) + '</b><span class="confianca">' + Math.round((o.confianca || 0) * 100) + '% de certeza</span></div>' +
-        '<div class="explicacao">' + esc(explicacaoDaOpcao(o)) + '</div>' +
-        (o.irreversivel ? '<div class="aviso-irreversivel">Não dá para desfazer depois de fazer.</div>' : '') +
-        (o.indisponivel ? '<div class="apagado">Não dá para fazer isso agora.</div>' : '<button class="pequeno' + (i === 0 ? ' principal' : '') + '" data-acao="livre-fazer" data-i="' + i + '">' + (o.acao === 'improvisar' ? 'Tentar' : 'Fazer isso') + '</button>') + '</div>';
-    });
-    return h + '</div>';
   }
 
   function cartaoDaHistoria(h, b) {
@@ -667,7 +612,7 @@ export function iniciarInterface(doc, dados) {
         h += '<button data-acao="escolher" data-i="' + e.indice + '"' + (sugerida ? ' class="sugerida"' : '') + '><span>' + esc(e.texto) + (e.dica ? '<span class="dica">' + esc(e.dica) + '</span>' : '') +
           (sugerida ? '<span class="sugestao">' + esc(sugestao.fala) + ' sugere isto</span>' : '') + '</span>' + lado + '</button>';
       }
-      h += '</div><p class="apagado" style="margin-top:8px">Ou escreva o que quer fazer, com as suas palavras, na caixa abaixo.</p>';
+      h += '</div>';
       return h;
     }
     if (c.logDoCombate && c.logDoCombate.length) h += '<details class="cartao fino"><summary>Como foi a luta (' + c.logDoCombate.length + ' lances)</summary><div class="log">' + c.logDoCombate.map((l) => '<div>' + esc(l) + '</div>').join('') + '</div></details>';
@@ -1403,7 +1348,6 @@ export function iniciarInterface(doc, dados) {
     if (!estadoDaConversa(ui.jogo).length) registrarSistema(ui.jogo, cronicaDaPartida(ui.jogo, dados).resumo, 'Retomando a aventura');
     acompanharCena(ui.jogo);
     ui.digitadoAte = estadoDaConversa(ui.jogo).reduce((m, e) => Math.max(m, e.n || 0), 0);
-    ui.livre = null;
     ui.feedTodos = false;
   }
 
@@ -1415,90 +1359,6 @@ export function iniciarInterface(doc, dados) {
     }
     registrarNaConversa(ui.jogo, { tipo: 'resultado', titulo: 'Conversa', paragrafos: [r.mensagens[0]], mudancas: r.mensagens.slice(1), vozes: r.falas || [] });
     return r;
-  }
-
-  // -------------------------------------------------------------------------
-  // Texto livre: lê a frase com o interpretador local (interpretador.js). Se a leitura é clara e a
-  // ação não decide nada que não dá para desfazer, faz direto; senão mostra as leituras para escolher.
-
-  function acoesDoCombateParaOTexto() {
-    const c = ui.jogo.cena;
-    if (!c || c.tipo !== 'combate') return null;
-    const ator = atorAtual(c.combate);
-    return ator && ator.lado === 'grupo' ? { acoes: acoesDoAtor(c.combate, ator, dados) } : null;
-  }
-
-  function lerTextoLivre(bruto) {
-    const texto = String(bruto || '').trim();
-    if (!texto || !ui.jogo) return;
-    const ctx = contextoParaInterpretar(ui.jogo, dados, { combate: acoesDoCombateParaOTexto() });
-    const r = interpretarTexto(texto, ctx, dados);
-    const validas = r.opcoes.filter((o) => o.acao !== 'ajuda' && !o.indisponivel);
-    const a = validas[0];
-    // Abrir uma tela não muda nada no jogo, então basta ser a única leitura.
-    const minimo = a && a.acao === 'abrir' ? 0.5 : 0.75;
-    const clara = a && r.entendido && !r.ambiguo && !a.irreversivel && LIVRE_DIRETO.includes(a.acao) && (a.confianca || 0) >= minimo && (validas.length === 1 || (validas[1].confianca || 0) <= a.confianca - 0.15);
-    if (clara) {
-      ui.livre = { texto };
-      executarOpcaoLivre(a);
-      return;
-    }
-    ui.livre = { texto, opcoes: r.opcoes.filter((o) => o.acao !== 'ajuda').slice(0, 4), entendido: r.entendido && r.opcoes.some((o) => o.acao !== 'ajuda') };
-    desenhar();
-    const c = doc.getElementById('interpretacao');
-    if (c) c.scrollIntoView({ block: 'center' });
-  }
-
-  function executarOpcaoLivre(o) {
-    const texto = ui.livre ? ui.livre.texto : '';
-    ui.livre = null;
-    if (!o || o.indisponivel) return desenhar();
-    if (o.acao === 'abrir') {
-      ui.tela = ABA_DA_TELA_LIVRE[o.params.tela] || 'aventura';
-      if (o.params.tela === 'resumo') ui.diarioAba = 'cronica';
-      desenhar();
-      window.scrollTo({ top: 0 });
-      return;
-    }
-    registrarJogador(ui.jogo, texto, o.rotulo);
-    ui.tela = 'aventura';
-    try {
-      const pr = o.params || {};
-      if (o.acao === 'explorar') explorar(ui.jogo, dados);
-      else if (o.acao === 'ir') ui.msgsBase = irPara(ui.jogo, dados, pr.lugar);
-      else if (o.acao === 'descansar') ui.msgsBase = descansar(ui.jogo, dados);
-      else if (o.acao === 'treinar') ui.msgsBase = treinar(ui.jogo, dados);
-      else if (o.acao === 'seguirHistoria') seguirHistoria(ui.jogo, dados);
-      else if (o.acao === 'conversar') conversarNaAventura(pr.chave);
-      else if (o.acao === 'escolha') escolherNaCena(ui.jogo, dados, Number(pr.indice));
-      else if (o.acao === 'improvisar') improvisar(ui.jogo, dados, { modelo: pr.modelo, companion: pr.companion });
-      else if (o.acao === 'resumo') registrarSistema(ui.jogo, cronicaDaPartida(ui.jogo, dados).resumo, 'A aventura até aqui');
-      else if (o.acao === 'ajuda') registrarSistema(ui.jogo, EXEMPLOS_DO_TEXTO_LIVRE, 'O que dá para escrever');
-      else if (o.acao === 'combate') {
-        const comb = ui.jogo.cena && ui.jogo.cena.combate;
-        const ator = comb && atorAtual(comb);
-        const a = ator && acoesDoAtor(comb, ator, dados).find((x) => x.id === pr.acao);
-        if (!a || !a.pronta) throw new ErroDaPartida('Essa ação não está disponível agora.');
-        let alvo = pr.alvo;
-        if (alvo == null && a.alvo === 'inimigo') {
-          const vivos = comb.combatentes.filter((x) => x.lado === 'inimigos' && !x.fora && !x.capturado && (a.id !== 'capturar' || x.capturavel));
-          if (vivos.length === 1) alvo = vivos[0].id;
-          else {
-            ui.selecao = { acao: a.id, alvo: 'inimigo' };
-            return depoisDaAcao({ topo: false });
-          }
-        }
-        if (alvo == null && a.alvo === 'aliado') {
-          ui.selecao = { acao: a.id, alvo: 'aliado' };
-          return depoisDaAcao({ topo: false });
-        }
-        ui.selecao = null;
-        acaoNoCombate(ui.jogo, dados, { acao: a.id, alvo: alvo != null ? alvo : ator.id });
-      }
-    } catch (e) {
-      erro(e);
-    }
-    depoisDaAcao();
   }
 
   function agirNoCombate(acao, alvo) {
@@ -1939,14 +1799,6 @@ export function iniciarInterface(doc, dados) {
       ui.tela = 'aventura';
       ACOES.explorar();
     },
-    'livre-fazer'(d) {
-      if (!ui.livre || !ui.livre.opcoes) return;
-      executarOpcaoLivre(ui.livre.opcoes[Number(d.i)]);
-    },
-    'livre-cancelar'() {
-      ui.livre = null;
-      desenhar();
-    },
     'adm-ligar'() {
       if (!(ui.jogo.homebrew && ui.jogo.homebrew.desde != null) && !window.confirm('Ligar o modo administrador? Esta partida fica marcada como homebrew para sempre. As outras partidas não mudam.')) return;
       definirAdministrador(ui.jogo, true);
@@ -2122,16 +1974,6 @@ export function iniciarInterface(doc, dados) {
     }
   });
 
-  el.tela.addEventListener('submit', (ev) => {
-    if (ev.target.id !== 'livre') return;
-    ev.preventDefault();
-    const campo = doc.getElementById('livre-texto');
-    try {
-      lerTextoLivre(campo ? campo.value : '');
-    } catch (e) {
-      erro(e);
-    }
-  });
 
   el.tela.addEventListener('change', (ev) => {
     const pref = ev.target.dataset && ev.target.dataset.pref;

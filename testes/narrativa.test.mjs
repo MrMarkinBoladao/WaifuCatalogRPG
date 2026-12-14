@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dados, partidaDe } from './ajuda.mjs';
-import { explorar, escolherNaCena, continuar, previaDoImproviso, improvisar, seguirHistoria } from '../fonte/jogo.js';
+import { explorar, escolherNaCena, continuar, seguirHistoria } from '../fonte/jogo.js';
 import { escolhasDaCena, contextoDoJogo } from '../fonte/situacoes.js';
-import { acompanharCena, registrarJogador, registrarSistema, MAX_CONVERSA, ultimasDaConversa } from '../fonte/narrativa.js';
+import { acompanharCena, registrarSistema, MAX_CONVERSA, ultimasDaConversa } from '../fonte/narrativa.js';
 
 function terminarCena(jogo) {
   let n = 0;
@@ -57,42 +57,10 @@ test('a sugestão do séquito aponta uma escolha que existe e tem teste', async 
   assert.ok(achou >= 1);
 });
 
-test('improviso: a prévia não muda a partida; a ação faz um teste e só dá efeitos pequenos', async () => {
-  const jogo = await partidaDe('konosuba', 9);
-  const modelos = dados.jogo.interpretador.improvisos;
-  const foto = () => JSON.stringify([jogo.sorte, jogo.dia, jogo.periodo, jogo.membros, jogo.build.creditos, jogo.diario.length, jogo.cena, jogo.memoria]);
-  const antes = foto();
-  const p = previaDoImproviso(jogo, dados, { modelo: modelos[0].id });
-  assert.ok(foto() === antes, 'a prévia não mexe na partida');
-  assert.ok(p.chance > 0 && p.chance < 1 && p.membro && /Gasta um período/.test(p.texto));
-  for (const m of modelos.slice(0, 15)) {
-    const creditos = jogo.build.creditos;
-    const c = improvisar(jogo, dados, { modelo: m.id });
-    assert.equal(c.fase, 'resultado');
-    assert.equal(c.paragrafos.length, 2);
-    assert.ok(c.teste && typeof c.teste.sucesso === 'boolean');
-    assert.ok(Math.abs((jogo.build.creditos || 0) - (creditos || 0)) <= 20, 'créditos mudam pouco');
-    assert.ok(!c.pendente, 'improviso não abre luta nem cena nova');
-    continuar(jogo, dados);
-  }
-  assert.throws(() => improvisar(jogo, dados, { modelo: 'nao-existe' }));
-});
-
-test('improviso com uma companion escolhida usa ela no teste', async () => {
-  const jogo = await partidaDe('konosuba', 2);
-  const m = dados.jogo.interpretador.improvisos.find((x) => x.tipo === 'fisico');
-  const comp = Object.keys(jogo.membros).find((k) => k !== 'contractor' && jogo.membros[k].ativo !== false);
-  const p = previaDoImproviso(jogo, dados, { modelo: m.id, companion: comp });
-  const c = improvisar(jogo, dados, { modelo: m.id, companion: comp });
-  assert.equal(c.teste.chave, comp);
-  assert.equal(c.teste.membro, p.membro);
-});
-
-test('a conversa guarda o que o jogador escreve e fica limitada', async () => {
+test('a conversa guarda os avisos em ordem e fica limitada', async () => {
   const jogo = await partidaDe('konosuba', 1);
-  registrarJogador(jogo, 'vou explorar a cidade', 'Explorar');
   registrarSistema(jogo, ['Um dia novo começa.'], 'Dia 2');
-  assert.equal(ultimasDaConversa(jogo, 2)[0].tipo, 'jogador');
+  assert.equal(ultimasDaConversa(jogo, 1)[0].tipo, 'sistema');
   for (let i = 0; i < MAX_CONVERSA + 20; i++) registrarSistema(jogo, ['linha ' + i]);
   assert.equal(jogo.conversa.length, MAX_CONVERSA);
   assert.ok(jogo.conversa[jogo.conversa.length - 1].n > MAX_CONVERSA);

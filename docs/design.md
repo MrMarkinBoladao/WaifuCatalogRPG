@@ -426,10 +426,6 @@ O jogo lembra o que o grupo fez (fatos datados, quem ajudou e quem foi ofendido,
 
 As companions abrem as cenas, sugerem a escolha que combina com a habilidade delas, reagem ao resultado, falam antes e depois da luta e conversam entre si, pelo traço, pelo humor e pelo que o grupo viveu. Cada uma tem um arco pessoal de três etapas. Detalhes em [`dialogos.md`](dialogos.md).
 
-## Texto livre
-
-Além dos botões, o jogador escreve o que quer fazer. Um interpretador local (sem LLM e sem rede) lê a frase e devolve as leituras possíveis; a tela roda direto só o que é claro e reversível e, no resto, mostra o que vai acontecer e espera confirmação. Uma tentativa fora das escolhas ("a Nami tenta escalar o muro") vira uma ação improvisada, com o mesmo teste das cenas (atributos e bônus da build de quem tenta), um período gasto e nenhum custo além disso quando falha. Detalhes em [`interpretador.md`](interpretador.md).
-
 ## A tela
 
 A Aventura é uma conversa com a cena atual embaixo; painel lateral com mundo, lugar, história, fios soltos, grupo e missões; oito abas, com barra inferior no celular e trilho no desktop; tema escuro com a cor de cada mundo. Detalhes em [`interface.md`](interface.md).
@@ -484,7 +480,6 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 | `memoria.js` | Memória de longo prazo: fatos, fichas de pessoas, promessas, consequências, crônica e resumo. |
 | `diretor.js` | Diretor de Aventura: ritmo, tensão e escolha da próxima cena; fios da história. |
 | `dialogos.js` | Falas do séquito por traço, humor, relação e memória; conversas entre companions e arcos. |
-| `interpretador.js` | Leitura local de texto livre: interpretações com confiança, sem executar nada. |
 | `narrativa.js` | A conversa da Aventura: entradas de cena, resultado, luta e fala, e as vozes do séquito em cada uma. |
 | `jogo.js` | A partida: criar a partir da build, ações da base, loja, viagem, exportar. |
 | `gravacao.js` | Gravar, listar e levar partidas. |
@@ -579,6 +574,8 @@ Módulos de `fonte/` (cada um só usa os anteriores):
 **Correção 0.50.1:** o botão Continuar das cenas voltou a ter fundo claro (o texto escuro sumia no fundo escuro), e o painel e o trilho passaram a grudar na altura real do topo, medida pela página, em vez de um número fixo que deixava o começo do painel escondido.
 
 **Correção 0.50.2:** comprar na loja ficou mais curto. Tocar na linha de um item abre o item com o preço já calculado pelo motor (sem o botão "Ver preço"), e o botão mostra "Comprar por N". Uma defense sai em dois toques: o item e o Comprar. Opções que pedem escolha mostram o preço assim que se escolhe na lista; com campo de texto, o Comprar lê o campo, confere o preço e compra de uma vez, ou mostra o motivo se não couber.
+
+**Etapa 44 (feita, v0.51.0) — sem texto livre:** a caixa de texto da Aventura ("O que você faz?") saiu, a pedido: lia mal as frases e não acrescentava nada aos botões. Saíram junto o interpretador (`interpretador.js`, `dados/interpretador.json`), as ações improvisadas que só ele abria e os testes deles. Partidas antigas continuam abrindo; as frases que estavam na conversa ainda aparecem.
 
 **Plano, da etapa 4 em diante:** o plano abaixo segue o pedido "Evolução e expansão do Waifu Catalog RPG" (dezembro de 2026), em cinco fases. O ponto de partida está em [`auditoria.md`](auditoria.md), que diz, regra por regra, o que já funciona e o que falta. Cada etapa só começa quando a anterior passou em todos os critérios: testes novos, `npm test`, `npm run validar`, simulação, `npm run montar`, partida de verdade no navegador em largura de celular, documentação e versão atualizadas.
 
