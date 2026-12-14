@@ -21,18 +21,24 @@ volta para o motor.
 | Largura | Navegação | Painel |
 |---|---|---|
 | até 899 px (celular) | barra inferior com Aventura, Mapa, Séquito, Missões e **Mais** (folha com o resto) | gaveta pelo botão do topo |
-| 900 a 1199 px (tablet) | trilho lateral com as oito abas | gaveta pelo botão do topo |
+| 900 a 1199 px (tablet) | trilho lateral com as nove abas | gaveta pelo botão do topo |
 | 1200 px ou mais | trilho lateral | coluna fixa à direita |
 
-Abas: Aventura, Mapa, Séquito, Missões, Diário (crônica, diário de bordo, conquistas), Inventário
+Abas: Aventura, Mapa, Séquito, Missões, Histórico, Diário (crônica, diário de bordo, conquistas), Inventário
 (loja), Enciclopédia, Saves e ajustes.
 
 ## A Aventura
 
-A Aventura é uma conversa (`jogo.conversa`, em `fonte/narrativa.js`, até 160 entradas, gravada na
-partida): cada cena, escolha, resultado, luta e fala do séquito vira uma entrada, com marcos de dia e
-período. Embaixo fica o **palco** (a cena atual com as escolhas, ou a luta, ou a base). Tudo se faz pelos
-botões; a caixa de texto livre saiu na 0.51.0.
+O que acontece vira uma conversa (`jogo.conversa`, em `fonte/narrativa.js`, até 160 entradas, gravada
+na partida): cada cena, escolha, resultado, luta e fala do séquito vira uma entrada, com marcos de dia e
+período. A Aventura mostra **só a vez atual**: as entradas que o último toque trouxe (a cena que abriu,
+o resultado da escolha, as falas), e embaixo o **palco** (as escolhas, a luta ou a base). Um toque que
+não traz nada novo deixa a tela como está. Ao abrir uma partida, a vez é a cena em andamento ou a
+última entrada. Tudo se faz pelos botões; a caixa de texto livre saiu na 0.51.0.
+
+O que veio antes fica na aba **Histórico**: a conversa inteira, do período mais recente para o mais
+antigo (dentro de cada período, na ordem em que aconteceu), sem efeito de digitar. A Aventura tem um
+atalho para lá.
 
 - **Efeito de digitar:** só nas entradas novas, opcional (Saves e ajustes) e pulável (botão "Pular" ou
   um toque na conversa). Desligado quando o sistema pede menos movimento.

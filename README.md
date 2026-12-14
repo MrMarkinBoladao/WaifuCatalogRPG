@@ -10,7 +10,7 @@ Não depende de LLM: toda situação, regra e texto está neste repositório.
 
 1. Abra o site acima (ou rode `npm run montar` e abra `dist/index.html`). Funciona no celular e, depois de aberto, offline.
 2. Cole a build: o texto completo do Builder (`WAIFU CATALOG BUILD`), o texto curto de "Copiar build" ou o código `WCB1.`. Ou use uma das builds de exemplo (Fairy Tail, Touhou, One Piece, Frieren, Kimetsu no Yaiba, Pokémon, The Witcher, RWBY, Naruto, Dragonball, My Hero Academia, High School DxD e KonoSuba).
-3. Jogue pela **Aventura**: a história corre como uma conversa, com as escolhas embaixo. Tudo é local, sem LLM e sem rede.
+3. Jogue pela **Aventura**: a tela mostra a cena atual com as escolhas embaixo, e o que já aconteceu fica na aba Histórico. Tudo é local, sem LLM e sem rede.
 4. A partida grava sozinha no navegador; em **Saves e ajustes** dá para gerar o código da partida (para outro aparelho), o texto da build atualizada (para o Builder) e desligar o efeito de digitar.
 
 ## O que o jogo faz com a build
