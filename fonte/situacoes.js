@@ -287,7 +287,7 @@ export function escolher(ctx, indice) {
     cena.extras = niveis.concat(mensagensDeEventos(ctx, evs));
   } else cena.extras = [];
   cena.escolha = paragrafos(e.texto, variaveisDoTexto(c), c).join(' ');
-  if (teste) cena.teste = { nome: teste.nome, chance: teste.chance, sucesso: teste.sucesso, membro: teste.membro.nome };
+  if (teste) cena.teste = { nome: teste.nome, tipo: teste.tipo, chance: teste.chance, sucesso: teste.sucesso, membro: teste.membro.nome, chave: teste.membro.chave };
   aplicarRamo(c, ramo, { membro: teste ? teste.membro.nome : '' });
   anotarResultado(ctx.jogo, cena);
   return cena;

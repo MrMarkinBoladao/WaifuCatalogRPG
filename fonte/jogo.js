@@ -1,12 +1,13 @@
 // A partida: criar a partir da build, as ações da base, a loja, o combate das situações,
 // a viagem e a exportação. Puro: sem DOM. A interface (interface.js) só chama estas funções.
+import { vozesDaAbertura, vozDoResultado, vozesDaLuta, vozesDoFimDaLuta } from './narrativa.js';
 import { normalizarNome, calcular, precoDoTier, normalizarTier, ehTierImaginario, trocaDeImg } from '../vendor/builder/fonte/motor.js';
 import { importarEConferir, exportarTexto } from '../vendor/builder/fonte/texto.js';
 import { pareceCodigoDaBuild, lerCodigoDaBuild } from '../vendor/builder/fonte/saves.js';
 import { pareceTextoDoInteractive, importarDoInteractive } from '../vendor/builder/fonte/interactive.js';
 import { novaSorte, sortearDaLista, passouNaChance } from './sorte.js';
 import { pareceBuildCurta, lerBuildCurta } from './build-curta.js';
-import { FORMATO_PARTIDA, VERSAO_JOGO, VERSAO_DO_FORMATO, PERIODOS, RELACAO_INICIAL, tierComoNumero } from './regras.js';
+import { FORMATO_PARTIDA, VERSAO_JOGO, VERSAO_DO_FORMATO, PERIODOS, RELACAO_INICIAL, tierComoNumero, TIPOS_DE_TESTE } from './regras.js';
 import { resultadoDaBuild, localAtual, mundoEhDaObra } from './leitura.js';
 import { membrosDaPartida, efeitosDoGrupo, curarGrupo, darExperiencia, estadoDoMembro, marcarAtivo } from './grupo.js';
 import { ligarAdministrador, ajusteDeAdministrador, aplicarBuildEditada, definirIdadeManual, apagarIdadeManual, idadeManualPermitida, resumoDoAdministrador, estadoDoAdministrador } from './administrador.js';
@@ -54,7 +55,7 @@ import {
 import { LUGAR_DA_CASA, lugarDaCasa, comodosDaCasa, curaDaNoiteEmCasa, melhoriasDaCasa, registrarMelhoria, efeitoDaNoiteEmCasa, aplicarLeisDaCasa, multaDaCasa, treinoAceleradoEmCasa, leisDaCasa, LEIS_DA_CASA } from './casa.js';
 import {
   contextoDoJogo, anotar, sortearSituacao, iniciarSituacao, acharSituacao, escolher, aplicarRamo, capturar,
-  mensagensDeEventos, variaveisDeExpressao, aplicarEfeito,
+  mensagensDeEventos, variaveisDeExpressao, aplicarEfeito, infoDoTeste,
 } from './situacoes.js';
 import { mapaDoMundo, lugarAtual, mudarDeLugar, chaveDoMundo, periodoAtual, lugarInicial, quemEstaAqui, lugarDescoberto, escondidosPorDescobrir, descobrirLugar } from './mundo.js';
 import { avaliarCondicao, pessoaCombina } from './condicoes.js';
@@ -463,6 +464,14 @@ export function irPara(jogo, dados, id) {
 }
 
 // Seguir a história: começa o capítulo atual, se ele acontece aqui e agora.
+// Vozes do séquito ao abrir uma cena com escolhas (narrativa.js).
+function vozesNaCena(jogo, dados, cena) {
+  if (cena && cena.tipo === 'situacao' && cena.fase === 'escolha' && jogo.cena === cena) {
+    cena.vozes = vozesDaAbertura(jogo, dados, cena, contextoDoJogo(jogo, dados, cena.alvo));
+  }
+  return cena;
+}
+
 export function seguirHistoria(jogo, dados) {
   exigirContractorVivo(jogo);
   if (jogo.cena) throw new ErroDaPartida('Já há uma cena em andamento.');
@@ -470,7 +479,7 @@ export function seguirHistoria(jogo, dados) {
   const cena = comecarCapitulo(ctx);
   if (!cena) throw new ErroDaPartida('A história não continua aqui agora.');
   cena.gastaPeriodo = true;
-  return cena;
+  return vozesNaCena(jogo, dados, cena);
 }
 
 export function explorar(jogo, dados) {
@@ -538,7 +547,7 @@ export function explorar(jogo, dados) {
   const eco = cena.id ? ecoDoMundo(ctx) : null;
   if (eco) cena.eco = eco;
   cena.gastaPeriodo = true;
-  return cena;
+  return vozesNaCena(jogo, dados, cena);
 }
 
 // Começa uma situação específica (para testes e para quem escreve conteúdo).
@@ -551,7 +560,9 @@ export function comecarSituacao(jogo, dados, id) {
 
 export function escolherNaCena(jogo, dados, indice) {
   if (!jogo.cena || jogo.cena.tipo !== 'situacao' || jogo.cena.fase !== 'escolha') throw new ErroDaPartida('Não há escolha a fazer agora.');
-  return escolher(contextoDoJogo(jogo, dados), indice);
+  const cena = escolher(contextoDoJogo(jogo, dados), indice);
+  if (cena) cena.vozes = cena.teste ? vozDoResultado(jogo, dados, cena, contextoDoJogo(jogo, dados, cena.alvo)) : [];
+  return cena;
 }
 
 // Depois do resultado: começa o combate pendente, segue para a próxima situação ou volta à base.
@@ -572,7 +583,7 @@ export function continuar(jogo, dados) {
         // Uma cena encadeada continua no mesmo período.
         nova.gastaPeriodo = cena.gastaPeriodo;
         if (cena.capitulo) nova.capitulo = cena.capitulo;
-        return nova;
+        return vozesNaCena(jogo, dados, nova);
       }
     }
   }
@@ -626,6 +637,7 @@ function comecarCombate(jogo, dados, cena, spec) {
   }
   jogo.cena = { tipo: 'combate', id: cena.id, titulo: cena.titulo, alvo: cena.alvo, companion: cena.companion, combate, retorno, gastaPeriodo: cena.gastaPeriodo, capitulo: cena.capitulo, pvp: cena.pvp };
   jogo.estatisticas.lutas++;
+  jogo.cena.vozes = vozesDaLuta(jogo, dados, jogo.cena, ctx);
   avancar(combate, dados, jogo.sorte);
   if (combate.fim) return terminarCombate(jogo, dados);
   return jogo.cena;
@@ -749,6 +761,7 @@ function terminarCombate(jogo, dados) {
   const ctxFim = { ...contextoDoJogo(jogo, dados, cena.alvo), companion: cena.companion || null };
   aplicarRamo(ctxFim, ramo);
   jogo.cena.mudancas = resumo.concat(jogo.cena.mudancas);
+  jogo.cena.vozes = vozesDoFimDaLuta(jogo, dados, fim, jogo.cena.caidos, ctxFim);
   anotar(jogo, cena.titulo + ': luta (' + ({ vitoria: 'vitória', derrota: 'derrota', fuga: 'fuga' }[fim] || fim) + ')' + (resumo.length ? ' — ' + resumo.join('; ') : ''));
   return jogo.cena;
 }
@@ -1741,4 +1754,87 @@ export function comprarMelhoriaDaCasa(jogo, dados, id) {
   registrarMelhoria(jogo, m.id);
   anotar(jogo, 'A casa ganhou: ' + m.nome + '.');
   return m;
+}
+
+// ---------------------------------------------------------------------------
+// Ação livre (improviso): o que o jogador escreveu e o interpretador (interpretador.js) não ligou a
+// nenhuma ação pronta vira um teste curto, com um efeito pequeno e seguro (EFEITOS_DE_IMPROVISO). A
+// prévia diz antes quem tenta, a chance e o que pode ganhar; só `improvisar` mexe na partida.
+
+function modeloDeImproviso(dados, id) {
+  const lista = ((dados.jogo && dados.jogo.interpretador) || {}).improvisos || [];
+  return lista.find((m) => m.id === id) || null;
+}
+
+function quemImprovisa(ctx, modelo, chave) {
+  const teste = { tipo: modelo.tipo, dificuldade: modelo.dificuldade };
+  const escolhida = chave && ctx.membros.find((m) => m.chave === chave && m.ativo && m.pv > 0 && !m.ehContractor);
+  if (escolhida && TIPOS_DE_TESTE[modelo.tipo] && TIPOS_DE_TESTE[modelo.tipo].quem !== 'contractor') {
+    return infoDoTeste({ ...ctx, membros: ctx.membros.filter((m) => m.chave === escolhida.chave || m.ehContractor).map((m) => (m.ehContractor ? { ...m, ativo: false } : m)) }, teste);
+  }
+  return infoDoTeste(ctx, teste);
+}
+
+function textoDoEfeitoDoImproviso(ef) {
+  if (!ef) return 'nada além da experiência da tentativa';
+  if (ef.xp) return 'um pouco de experiência';
+  if (ef.creditos) return 'alguns créditos';
+  if (ef.curar) return 'um descanso que cura o grupo';
+  if (ef.afinidadeLocal) return 'a boa vontade de quem vive aqui';
+  if (ef.relacao) return 'aproximar o grupo';
+  if (ef.pista) return 'uma pista anotada no diário';
+  return 'um pequeno ganho';
+}
+
+export function previaDoImproviso(jogo, dados, { modelo: id, companion = null } = {}) {
+  exigirContractorVivo(jogo);
+  const modelo = modeloDeImproviso(dados, id);
+  if (!modelo) throw new ErroDaPartida('Não sei como tentar isso.');
+  const ctx = contextoDoJogo(jogo, dados);
+  const t = quemImprovisa(ctx, modelo, companion);
+  return {
+    nome: modelo.nome,
+    tipo: modelo.tipo,
+    teste: t.nome,
+    chance: t.chance,
+    membro: t.membro.nome,
+    ganho: textoDoEfeitoDoImproviso(modelo.efeito),
+    gastaPeriodo: true,
+    texto: 'Tentar: ' + modelo.nome + '. ' + t.membro.nome + ' tenta (' + t.nome + ', ' + Math.round(t.chance * 100) + '%). Se der certo: ' + textoDoEfeitoDoImproviso(modelo.efeito) + '. Gasta um período; falhar não tem outro custo.',
+  };
+}
+
+function efeitosDoImproviso(ctx, ef, sucessoTexto) {
+  if (!ef) return [];
+  if (ef.xp) return [{ xp: Math.max(1, Math.min(10, Number(ef.xp) || 1)) }];
+  if (ef.creditos) return [{ creditos: typeof ef.creditos === 'number' ? Math.min(10, ef.creditos) : ef.creditos === 'dr/2' ? 'dr / 2' : 'dr' }];
+  if (ef.curar) return [{ curar: Math.max(5, Math.min(25, Number(ef.curar) || 5)) }];
+  if (ef.relacao) return ctx.companion ? [{ relacao: { ...ef.relacao, quem: 'companion' } }] : [];
+  if (ef.pista) return [{ diario: 'Pista em ' + ctx.lugar.nome + ': ' + sucessoTexto }];
+  if (ef.afinidadeLocal) return [{ lembrar: { tipo: 'ajuda', texto: 'O grupo ajudou o pessoal de ' + ctx.lugar.nome + '.', chave: 'improviso:' + ctx.lugar.id, eco: 'Em {lugar}, ainda comentam a ajuda do grupo.', peso: 1 } }];
+  return [];
+}
+
+export function improvisar(jogo, dados, { modelo: id, companion = null } = {}) {
+  exigirContractorVivo(jogo);
+  if (jogo.cena) throw new ErroDaPartida('Já há uma cena em andamento.');
+  const modelo = modeloDeImproviso(dados, id);
+  if (!modelo) throw new ErroDaPartida('Não sei como tentar isso.');
+  const ctx0 = contextoDoJogo(jogo, dados);
+  const t = quemImprovisa(ctx0, modelo, companion);
+  const ctx = { ...ctx0, companion: t.membro.ehContractor ? null : t.membro };
+  const sucesso = passouNaChance(jogo.sorte, t.chance);
+  jogo.cena = { tipo: 'situacao', id: null, improviso: modelo.id, titulo: modelo.nome, fase: 'escolha', gastaPeriodo: true, categoria: 'build' };
+  const vars = variaveisDoTexto(ctx);
+  const sucessoTexto = paragrafos(modelo.sucesso, vars, ctx).join(' ');
+  const niveis = darExperiencia(jogo, [t.membro.chave], Math.max(1, Math.round(t.dificuldade)) * (sucesso ? 2 : 1), { [t.membro.chave]: t.membro.nome });
+  aplicarRamo(ctx, { texto: [modelo.texto, sucesso ? modelo.sucesso : modelo.falha], efeitos: sucesso ? efeitosDoImproviso(ctx, modelo.efeito, sucessoTexto) : [] });
+  const cena = jogo.cena;
+  cena.escolha = modelo.nome;
+  cena.teste = { nome: t.nome, tipo: t.tipo, chance: t.chance, sucesso, membro: t.membro.nome, chave: t.membro.chave };
+  cena.mudancas = cena.mudancas.concat(niveis);
+  cena.mudancas.push(...mensagensDeEventos(ctx, registrarEvento(jogo, { tipo: 'teste', teste: t.tipo, sucesso, local: ctx.local.mundo })));
+  cena.vozes = vozDoResultado(jogo, dados, cena, ctx0);
+  anotar(jogo, modelo.nome + ' (' + t.nome + ', ' + (sucesso ? 'sucesso' : 'falha') + ')');
+  return cena;
 }

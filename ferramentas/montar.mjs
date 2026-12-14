@@ -50,6 +50,7 @@ export const MODULOS = [
   'fonte/diretor.js',
   'fonte/campanha.js',
   'fonte/build-curta.js',
+  'fonte/narrativa.js',
   'fonte/interpretador.js',
   'fonte/jogo.js',
   'fonte/gravacao.js',
