@@ -101,8 +101,10 @@ export function carregarDadosDoJogo() {
     conquistas: lerJson(join(d, 'conquistas.json')),
     casa: lerJson(join(d, 'casa.json')),
     elementos: lerJson(join(d, 'elementos.json')),
+    interpretador: lerJson(join(d, 'interpretador.json')),
     idades: carregarIdades(),
     personalidades: carregarPersonalidades(),
+    dialogos: existsSync(join(d, 'dialogos.json')) ? lerJson(join(d, 'dialogos.json')) : {},
     missoes: carregarMissoes(),
     situacoes: carregarSituacoes(),
   };

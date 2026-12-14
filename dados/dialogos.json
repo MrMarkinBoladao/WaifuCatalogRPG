@@ -1,0 +1,3314 @@
+{
+  "_sobre": "Falas do séquito (fonte/dialogos.js). Momentos → (subchave, nos momentos que têm) → traço (`padrao` para quem não tem traço) → lista de falas, ou objeto com `geral` e os humores `ferida`, `distante`, `proxima`. Na subdivisão, `_todas` vale para todas as subchaves e `geral` é a reserva de quem não tem a sua. Cada fala é o que a companion diz, em pt-BR. Marcadores: {companion} quem fala, {contractor}, {outra} a outra companion, {lugar}, {mundo}, {alvo}, {fato} a frase de um fato lembrado; fala com marcador sem valor não é escolhida. Sem romance e sem nada explícito.",
+  "momentos": {
+    "abertura": {
+      "_todas": {
+        "padrao": {
+          "ferida": [
+            "Eu vou junto, mas não me pede para correr hoje.",
+            "Tô inteira. Quase inteira. Vamos logo.",
+            "Se der para evitar briga agora, eu agradeço."
+          ],
+          "distante": [
+            "Tanto faz. Você decide, como sempre.",
+            "Vamos. Quanto antes acabar, melhor."
+          ],
+          "proxima": [
+            "Com você na frente eu fico tranquila, {contractor}.",
+            "Sabe que eu gosto desses momentos? Só nós andando por aí."
+          ]
+        },
+        "leal": {
+          "ferida": [
+            "Machucada ou não, eu fico do seu lado.",
+            "Não precisa me poupar. Eu aguento mais um pouco."
+          ],
+          "distante": [
+            "Vou junto porque é o meu lugar. Não porque concordo."
+          ],
+          "proxima": [
+            "Onde você for, eu vou. Isso nunca mudou.",
+            "Pode deixar as suas costas comigo, como sempre."
+          ]
+        },
+        "competitiva": {
+          "ferida": [
+            "Isso aqui é só um arranhão. Não conta como desvantagem.",
+            "Tô ferida, mas ainda chego antes de você."
+          ],
+          "distante": [
+            "Faz do seu jeito. Depois a gente compara quem tinha razão."
+          ],
+          "proxima": [
+            "Você melhorou, sabia? Quase me alcança.",
+            "Vamos ver quem resolve isso primeiro, hein?"
+          ]
+        },
+        "gentil": {
+          "ferida": [
+            "Eu estou bem, sério. Cuida dos outros primeiro.",
+            "Só preciso de um minuto e de um pouco de água."
+          ],
+          "distante": [
+            "Eu vou ajudar. Só... não estou com muita vontade de conversar."
+          ],
+          "proxima": [
+            "Já comeu hoje, {contractor}? Você esquece de comer quando está assim.",
+            "Fico feliz de estar aqui com você."
+          ]
+        },
+        "timida": {
+          "ferida": [
+            "N-não é nada. Dói só quando eu mexo o braço.",
+            "Desculpa, eu vou um pouco mais devagar..."
+          ],
+          "distante": [
+            "...Tá.",
+            "Eu vou atrás. Pode ir na frente."
+          ],
+          "proxima": [
+            "Perto de você eu fico menos nervosa. Só um pouco.",
+            "E-eu vou junto. Quero ir junto."
+          ]
+        },
+        "orgulhosa": {
+          "ferida": [
+            "Não me olha assim. Eu estou perfeitamente bem.",
+            "Um ferimento desses não diminui ninguém. Muito menos eu."
+          ],
+          "distante": [
+            "Se precisar de mim, peça direito.",
+            "Vou porque quero, não porque você mandou."
+          ],
+          "proxima": [
+            "Admito: você não é a pior companhia do mundo.",
+            "Pode andar do meu lado. Considere isso uma honra."
+          ]
+        },
+        "alegre": {
+          "ferida": [
+            "Aiii. Tá, tá, eu sorrio mesmo assim. Vamos!",
+            "Se alguém tiver um doce, eu saro mais rápido."
+          ],
+          "distante": [
+            "Hm. Vamos, então.",
+            "Não estou muito no clima hoje, mas eu vou."
+          ],
+          "proxima": [
+            "{contractor}! Que bom que é você que está liderando hoje!",
+            "Dia bom é dia com você do lado. Pronto, falei!"
+          ]
+        },
+        "seria": {
+          "ferida": [
+            "Estou abaixo do ideal. Ajuste o plano para isso.",
+            "Posso continuar. Não vou fingir que estou cem por cento."
+          ],
+          "distante": [
+            "Diga o que precisa ser feito e eu faço.",
+            "Sem conversa. Vamos trabalhar."
+          ],
+          "proxima": [
+            "Confio na sua leitura, {contractor}. Vá na frente.",
+            "Faz tempo que não preciso conferir suas decisões. É bom."
+          ]
+        },
+        "calculista": {
+          "ferida": [
+            "Com o meu estado, a margem de erro dobrou. Considere isso.",
+            "Prefiro uma rota mais longa e mais segura hoje."
+          ],
+          "distante": [
+            "Sigo o plano enquanto ele fizer sentido para mim.",
+            "Vamos. Estou anotando cada decisão sua."
+          ],
+          "proxima": [
+            "Já fiz as contas e elas incluem você. Isso diz muito.",
+            "Gosto de trabalhar com quem eu consigo prever. Você, por exemplo."
+          ]
+        }
+      },
+      "geral": {
+        "padrao": [
+          "Vamos ver o que o dia guarda para a gente.",
+          "Pronta quando você estiver, {contractor}.",
+          "Mais um passo nessa jornada maluca."
+        ],
+        "leal": [
+          "Estou com você. Para o que vier."
+        ],
+        "competitiva": [
+          "Que seja algo que valha o esforço."
+        ],
+        "gentil": [
+          "Todo mundo bem? Então vamos."
+        ],
+        "timida": [
+          "E-eu vou junto. Só não me coloca na frente."
+        ],
+        "orgulhosa": [
+          "Mostre o caminho. Eu mostro como se faz."
+        ],
+        "alegre": [
+          "Hoje vai ser um dia incrível, eu sinto!"
+        ],
+        "seria": [
+          "Objetivo claro, passos firmes."
+        ],
+        "calculista": [
+          "Antes de ir, alguém sabe quanto temos de mantimento?"
+        ]
+      },
+      "exploracao": {
+        "padrao": [
+          "Esse caminho parece pouco usado. Vamos ver onde dá.",
+          "{lugar} tem mais coisa escondida do que parece.",
+          "Olhos abertos. Nunca se sabe o que tem atrás da próxima curva."
+        ],
+        "leal": [
+          "Eu vou na frente e abro caminho para você.",
+          "Fique perto. Se algo aparecer, eu cuido."
+        ],
+        "competitiva": [
+          "Aposto que acho alguma coisa interessante antes de você.",
+          "Quem chegar no alto daquele morro primeiro escolhe o jantar."
+        ],
+        "gentil": [
+          "Que lugar bonito... vamos com calma para aproveitar.",
+          "Olha aquelas flores ali. Alguém cuida delas, será?"
+        ],
+        "timida": [
+          "Tem certeza de que é por aqui? Parece tão... aberto.",
+          "Eu fico atrás, se não se importar. Só para olhar melhor."
+        ],
+        "orgulhosa": [
+          "Tente acompanhar o meu ritmo.",
+          "Um lugar desses só se explora direito com alguém do meu nível."
+        ],
+        "alegre": [
+          "Lugar novo! Lugar novo! Vamos ver tudo!",
+          "Será que tem algo gostoso para comer por aqui?"
+        ],
+        "seria": [
+          "Vamos mapear o terreno antes de avançar.",
+          "Pontos de referência primeiro. Depois a curiosidade."
+        ],
+        "calculista": [
+          "Três rotas possíveis. A do meio tem melhor visão e menos cobertura para emboscada.",
+          "Antes de andar, quero saber onde fica a saída."
+        ]
+      },
+      "encontro": {
+        "padrao": [
+          "Tem alguém vindo. Vamos ver que tipo de pessoa é.",
+          "Calma. Pode ser só alguém de passagem.",
+          "Deixa eu ver o rosto dessa pessoa antes de decidir qualquer coisa."
+        ],
+        "leal": [
+          "Fico do seu lado enquanto você fala.",
+          "Se for problema, eu me coloco na frente."
+        ],
+        "competitiva": [
+          "Parece forte. Interessante.",
+          "Se quiser briga, eu topo. Se quiser conversa, você fala."
+        ],
+        "gentil": [
+          "Vamos ser simpáticos. Muita gente só precisa de um bom dia.",
+          "Essa pessoa parece exausta. Será que precisa de ajuda?"
+        ],
+        "timida": [
+          "F-fala você, por favor.",
+          "Eu... vou só acenar. Acenar já é alguma coisa."
+        ],
+        "orgulhosa": [
+          "Que se apresente primeiro. Educação vale para os dois lados.",
+          "Deixe que percebam com quem estão falando."
+        ],
+        "alegre": [
+          "Oi! Oi! Pessoa nova!",
+          "Será que é alguém legal? Tomara que seja alguém legal!"
+        ],
+        "seria": [
+          "Observe as mãos. O resto vem depois.",
+          "Cordialidade com atenção. É assim que se recebe um estranho."
+        ],
+        "calculista": [
+          "Todo mundo quer alguma coisa. Vamos descobrir o quê.",
+          "Roupa gasta, botas novas. Tem história aí."
+        ]
+      },
+      "conversa": {
+        "padrao": [
+          "Deixa a conversa correr. Às vezes a gente aprende mais ouvindo.",
+          "Fala com jeito, {contractor}.",
+          "Vamos ver o que essa pessoa tem a dizer."
+        ],
+        "leal": [
+          "Fale à vontade. Eu sustento o que você disser.",
+          "Se mentirem para você, eu vou perceber."
+        ],
+        "competitiva": [
+          "Conversa também é disputa. Ganha quem convence.",
+          "Quer apostar que eu arranco uma risada antes de você?"
+        ],
+        "gentil": [
+          "Escuta de verdade, tá? As pessoas percebem.",
+          "Começa perguntando como a pessoa está. Sempre funciona."
+        ],
+        "timida": [
+          "E-eu vou ficar quietinha aqui, tá bom?",
+          "Você é melhor com palavras do que eu."
+        ],
+        "orgulhosa": [
+          "Não abaixe a cabeça para ninguém.",
+          "Se for para negociar, que seja nos nossos termos."
+        ],
+        "alegre": [
+          "Eu adoro conhecer gente! Posso falar também?",
+          "Uma piadinha quebra o gelo, confia em mim."
+        ],
+        "seria": [
+          "Seja direto. Rodeio cansa os dois lados.",
+          "Diga o que queremos e escute o que o outro lado quer."
+        ],
+        "calculista": [
+          "Deixe o outro lado falar primeiro. Quem fala primeiro mostra as cartas.",
+          "Repare no que não está sendo dito."
+        ]
+      },
+      "conflito": {
+        "padrao": [
+          "Isso vai virar briga. Melhor estar pronta.",
+          "Cheiro de confusão no ar.",
+          "Firme, pessoal. Ninguém se separa."
+        ],
+        "leal": [
+          "Atrás de mim, {contractor}. Desta vez eu começo.",
+          "Ninguém encosta em você enquanto eu estiver de pé."
+        ],
+        "competitiva": [
+          "Finalmente alguma ação!",
+          "Contem quantos eu derrubo. Vou querer o placar depois."
+        ],
+        "gentil": [
+          "Será que não dá para resolver sem ninguém se machucar?",
+          "Se tiver que lutar, eu luto. Mas vou tentar parar antes."
+        ],
+        "timida": [
+          "E-eu tô pronta. Acho. Tô pronta.",
+          "Fica perto de mim, tá? Eu fico perto de você."
+        ],
+        "orgulhosa": [
+          "Que venham. Vão se arrepender.",
+          "Uma bagunça dessas é indigna de mim, mas tudo bem."
+        ],
+        "alegre": [
+          "Ihhh, vai ter briga! Depois a gente come alguma coisa, combinado?",
+          "Bora! Mas sem perder o bom humor!"
+        ],
+        "seria": [
+          "Formação. Cubram os flancos.",
+          "Identifiquem quem manda. Derruba ele e o resto hesita."
+        ],
+        "calculista": [
+          "Eles têm número. Nós temos posição. Use isso.",
+          "Não gaste força no primeiro. Ele é isca."
+        ]
+      },
+      "faccao": {
+        "padrao": [
+          "Gente com bandeira sempre quer alguma coisa.",
+          "Cuidado com o que prometer para esse pessoal.",
+          "Facção é que nem família: entra fácil, sai difícil."
+        ],
+        "leal": [
+          "Com quem você se aliar, eu me alio. Mas pense bem.",
+          "Lealdade se paga com lealdade. Vamos ver se eles sabem disso."
+        ],
+        "competitiva": [
+          "Quero ver quem é o mais forte deles.",
+          "Se for para entrar no jogo deles, é para ganhar."
+        ],
+        "gentil": [
+          "Tem gente comum por trás dessas bandeiras. Não esquece deles.",
+          "Se der para ajudar alguém no meio disso, vamos ajudar."
+        ],
+        "timida": [
+          "Muita gente olhando para a gente...",
+          "Eles parecem tão sérios. Eu fico atrás, tá?"
+        ],
+        "orgulhosa": [
+          "Que nos tratem como iguais, ou nem começamos.",
+          "Ninguém compra a gente. No máximo aluga."
+        ],
+        "alegre": [
+          "Será que eles dão festa? Facção boa dá festa.",
+          "Uniformes legais. Será que eu ganho um?"
+        ],
+        "seria": [
+          "Descubra a hierarquia. Fale com quem decide.",
+          "Reputação demora a subir e despenca rápido. Cuidado."
+        ],
+        "calculista": [
+          "Cada lado vai oferecer algo. Vamos ouvir todos antes de escolher.",
+          "O inimigo deles pode ser um bom amigo nosso."
+        ]
+      },
+      "calmaria": {
+        "padrao": [
+          "Enfim um pouco de sossego.",
+          "Dá para respirar um pouco agora.",
+          "Aproveita, {contractor}. Esses momentos são raros."
+        ],
+        "leal": [
+          "Descansa. Eu fico de vigia.",
+          "Pode fechar os olhos um pouco. Eu estou aqui."
+        ],
+        "competitiva": [
+          "Parada demais me deixa inquieta. Uma corrida até ali?",
+          "Bom, se é para descansar, vamos ver quem descansa melhor."
+        ],
+        "gentil": [
+          "Vou preparar um chá para todo mundo.",
+          "Senta aqui, {contractor}. Você precisa disso mais do que admite."
+        ],
+        "timida": [
+          "É bom quando fica quieto assim.",
+          "Eu gosto dessas horas. Ninguém olhando."
+        ],
+        "orgulhosa": [
+          "Até eu mereço uma pausa de vez em quando.",
+          "Não estou cansada. Só estou sentada com elegância."
+        ],
+        "alegre": [
+          "Piquenique! Alguém trouxe comida?",
+          "Vamos cantar alguma coisa? Só uma!"
+        ],
+        "seria": [
+          "Descanso também é treino. Aproveitem.",
+          "Revisem os equipamentos enquanto há tempo."
+        ],
+        "calculista": [
+          "Boa hora para planejar os próximos dias.",
+          "Pausa produtiva: alguém conferiu os mantimentos?"
+        ]
+      },
+      "investigacao": {
+        "padrao": [
+          "Tem algo errado aqui. Vamos olhar com calma.",
+          "As peças estão espalhadas. Falta juntar.",
+          "Alguém passou por aqui antes de nós."
+        ],
+        "leal": [
+          "Você pensa, eu cuido para ninguém te atrapalhar.",
+          "Me diga onde procurar e eu procuro."
+        ],
+        "competitiva": [
+          "Quem achar a pista principal ganha. Valendo!",
+          "Aposto que resolvo isso antes do anoitecer."
+        ],
+        "gentil": [
+          "Alguém aqui está com medo de falar. Vamos com cuidado.",
+          "Talvez quem viu algo só precise se sentir seguro."
+        ],
+        "timida": [
+          "Eu reparei numa coisa... mas pode não ser nada.",
+          "Posso olhar os cantos? Ninguém olha os cantos."
+        ],
+        "orgulhosa": [
+          "Obviamente, vou ser eu a resolver isso.",
+          "Um mistério à minha altura, finalmente."
+        ],
+        "alegre": [
+          "Somos detetives agora! Eu quero uma lupa!",
+          "Mistério! Adoro mistério! Quem foi? Quem foi?"
+        ],
+        "seria": [
+          "Fatos primeiro. Teorias depois.",
+          "Anotem tudo. Até o que parecer inútil."
+        ],
+        "calculista": [
+          "Quem ganha com isso? Comece por aí.",
+          "Três coisas não batem. Vou listar."
+        ]
+      },
+      "consequencia": {
+        "padrao": [
+          "Eu sabia que isso ia voltar.",
+          "O que a gente faz um dia, cobra no outro.",
+          "Lembra disso? Pois é. Chegou a hora."
+        ],
+        "leal": [
+          "Seja o que for, a gente enfrenta junto. Como da primeira vez.",
+          "Você não vai encarar isso sem a gente."
+        ],
+        "competitiva": [
+          "Segunda rodada. Desta vez eu não vacilo.",
+          "Voltou para pedir mais? Ótimo."
+        ],
+        "gentil": [
+          "Talvez a gente possa consertar o que ficou mal resolvido.",
+          "Espero que ninguém tenha se machucado por nossa causa."
+        ],
+        "timida": [
+          "Ai... eu tinha esperança de que tivessem esquecido.",
+          "A culpa é um pouco minha também, não é?"
+        ],
+        "orgulhosa": [
+          "Que venham cobrar. Não devo nada a ninguém.",
+          "Eu não volto atrás no que fiz."
+        ],
+        "alegre": [
+          "Opa. Lembram da gente! Isso é bom ou ruim?",
+          "Bom, pelo menos a gente ficou famosa!"
+        ],
+        "seria": [
+          "Assunto inacabado. Vamos terminar direito desta vez.",
+          "Assuma o que fizemos e siga em frente."
+        ],
+        "calculista": [
+          "Eu tinha previsto isso. Tenho duas respostas prontas.",
+          "Calculei que voltariam em uns dias. Acertei."
+        ]
+      },
+      "evento": {
+        "padrao": [
+          "Tem alguma coisa diferente acontecendo hoje.",
+          "Isso não é comum. Vamos ver de perto.",
+          "O dia resolveu ser interessante."
+        ],
+        "leal": [
+          "Fico de olho em você no meio dessa bagunça.",
+          "Não se afaste. Com tanta gente, é fácil se perder."
+        ],
+        "competitiva": [
+          "Tem competição envolvida? Por favor, diz que tem.",
+          "Se der para ganhar alguma coisa, eu quero."
+        ],
+        "gentil": [
+          "Que movimento bonito. Todo mundo junto.",
+          "Vamos ver se alguém precisa de uma mão."
+        ],
+        "timida": [
+          "Muita gente... eu seguro na sua manga, tá?",
+          "Barulho demais. Mas é divertido, eu acho."
+        ],
+        "orgulhosa": [
+          "Naturalmente, vão notar a minha presença.",
+          "Um evento só fica bom quando eu chego."
+        ],
+        "alegre": [
+          "Festa? É festa? Diz que é festa!",
+          "Eu quero ver tudo, provar tudo e dançar tudo!"
+        ],
+        "seria": [
+          "Mantenham o grupo unido. Multidão é terreno difícil.",
+          "Divirtam-se, mas com um olho aberto."
+        ],
+        "calculista": [
+          "Aglomeração é ótima para ouvir conversas alheias.",
+          "Bom momento para descobrir quem manda por aqui."
+        ]
+      },
+      "build": {
+        "padrao": [
+          "Isso aqui tem a ver com aqueles seus poderes, não tem?",
+          "Às vezes eu esqueço do que você é capaz, {contractor}.",
+          "Vamos ver o que o contrato permite hoje."
+        ],
+        "leal": [
+          "Seja qual for o poder, uso ele do seu lado.",
+          "Confio no que você escolheu para nós."
+        ],
+        "competitiva": [
+          "Quero testar os meus limites com isso.",
+          "Poder novo? Me deixa experimentar primeiro."
+        ],
+        "gentil": [
+          "Dá para usar isso para ajudar alguém?",
+          "Só não exagera, tá? Poder demais cansa."
+        ],
+        "timida": [
+          "Ainda não me acostumei com essas coisas...",
+          "Funciona mesmo? Parece tão estranho."
+        ],
+        "orgulhosa": [
+          "Finalmente algo digno do meu talento.",
+          "Era o mínimo que eu esperava."
+        ],
+        "alegre": [
+          "Uau! Faz de novo! Faz de novo!",
+          "Isso é tipo mágica, só que melhor!"
+        ],
+        "seria": [
+          "Entenda o custo antes de depender disso.",
+          "Treine com isso até virar reflexo."
+        ],
+        "calculista": [
+          "Cada recurso tem um preço escondido. Qual é o deste?",
+          "Vamos medir exatamente quanto isso rende."
+        ]
+      },
+      "missao": {
+        "padrao": [
+          "Lembra do serviço que pegamos? É por aqui.",
+          "Trabalho é trabalho. Vamos terminar logo.",
+          "Foco na missão, gente."
+        ],
+        "leal": [
+          "Prometemos fazer isso. Então faremos.",
+          "Pode contar comigo até o fim do serviço."
+        ],
+        "competitiva": [
+          "Vamos terminar antes do prazo, só para provar que dá.",
+          "Missão boa é missão com desafio."
+        ],
+        "gentil": [
+          "Tem gente esperando que a gente consiga. Não vamos decepcionar.",
+          "Vamos fazer direito. Por eles."
+        ],
+        "timida": [
+          "Eu li o pedido três vezes. Acho que entendi.",
+          "Vou fazer a minha parte bem feitinha."
+        ],
+        "orgulhosa": [
+          "Vão lembrar do nosso nome depois desse serviço.",
+          "Um trabalho assim só podia cair na nossa mão."
+        ],
+        "alegre": [
+          "Missão! Depois tem recompensa! Recompensa é bom!",
+          "A gente vai arrasar nessa, certeza!"
+        ],
+        "seria": [
+          "Objetivo, prazo, riscos. Nessa ordem.",
+          "Concluir. Relatar. Receber. Sem desvios."
+        ],
+        "calculista": [
+          "A recompensa cobre os riscos, mas por pouco. Sem desperdício.",
+          "Já sei qual parte do serviço vale mais a pena."
+        ]
+      },
+      "campanha": {
+        "padrao": [
+          "Sinto que isso é importante. Maior do que nós.",
+          "{mundo} está mudando, e a gente está no meio.",
+          "Esse é o tipo de dia que as pessoas vão lembrar."
+        ],
+        "leal": [
+          "Seja qual for o lado da história, o meu é o seu.",
+          "Chegamos longe juntos. Vamos até o fim."
+        ],
+        "competitiva": [
+          "É agora que se separa quem é forte de quem só parece.",
+          "A parte boa da história começa aqui."
+        ],
+        "gentil": [
+          "Tanta gente depende do que acontecer hoje...",
+          "Vamos lembrar por quem estamos fazendo isso."
+        ],
+        "timida": [
+          "Meu coração está disparado. É normal, né?",
+          "Eu não quero atrapalhar justo agora."
+        ],
+        "orgulhosa": [
+          "É claro que o destino nos chamou. Quem mais seria?",
+          "Que a história registre: eu estava aqui."
+        ],
+        "alegre": [
+          "Isso parece capítulo de livro! Que emoção!",
+          "Vamos fazer um final feliz, tá? Promete?"
+        ],
+        "seria": [
+          "Momentos assim pedem cabeça fria.",
+          "Lembrem do que treinamos. Agora conta."
+        ],
+        "calculista": [
+          "Os grandes movimentos começaram. Escolha bem onde nos posicionar.",
+          "Quem entender o tabuleiro agora vai ditar o resto."
+        ]
+      }
+    },
+    "sugestao": {
+      "_todas": {
+        "padrao": {
+          "ferida": [
+            "Eu tenho uma ideia, mas não sou eu quem deve fazer isso hoje.",
+            "Faz você. Eu não confio no meu corpo agora."
+          ]
+        },
+        "competitiva": {
+          "ferida": [
+            "Eu faço. Machucada e tudo. Não discute."
+          ]
+        },
+        "orgulhosa": {
+          "ferida": [
+            "Ferida ou não, eu ainda faço melhor que a maioria."
+          ]
+        },
+        "gentil": {
+          "ferida": [
+            "Deixa alguém inteiro tentar. Eu oriento daqui."
+          ]
+        },
+        "timida": {
+          "ferida": [
+            "Eu... eu acho que agora não consigo. Desculpa."
+          ]
+        }
+      },
+      "fisico": {
+        "padrao": [
+          "Isso é questão de força. Vamos juntos, no três.",
+          "Empurra com o corpo todo, não só com os braços.",
+          "Dá para fazer na marra. Só não vale desistir no meio."
+        ],
+        "leal": [
+          "Deixa comigo. Eu aguento o peso para você passar.",
+          "Segura minha mão. Eu te puxo."
+        ],
+        "competitiva": [
+          "Isso? Eu faço com um braço só. Olha.",
+          "Quem levantar mais rápido ganha. Valendo!"
+        ],
+        "gentil": [
+          "Vamos dividir o peso. Ninguém precisa se machucar.",
+          "Devagar e juntos. Força não é pressa."
+        ],
+        "timida": [
+          "Eu sou mais forte do que pareço... posso tentar?",
+          "Se eu errar, ninguém ri, tá?"
+        ],
+        "orgulhosa": [
+          "Afastem-se. Isso é trabalho para mim.",
+          "Esforço físico não é bonito, mas eu faço ficar bonito."
+        ],
+        "alegre": [
+          "Hup! Hup! É só um exercício divertido!",
+          "Vamos fazer isso cantando, fica mais leve!"
+        ],
+        "seria": [
+          "Base firme, costas retas. Sem pressa, sem erro.",
+          "Use as pernas. Já treinamos isso."
+        ],
+        "calculista": [
+          "Alavanca. Um galho resistente ali faz metade do trabalho.",
+          "Não é força, é ângulo. Me dá um segundo."
+        ]
+      },
+      "combate": {
+        "padrao": [
+          "Vamos resolver na força, mas com cabeça.",
+          "Eu cubro um lado, você cobre o outro.",
+          "Se não tem outro jeito, que seja rápido."
+        ],
+        "leal": [
+          "Fico na sua frente. Bata por cima de mim.",
+          "Eu seguro o primeiro golpe. Você termina."
+        ],
+        "competitiva": [
+          "Deixa que eu vou primeiro. Quero esse aí.",
+          "Finalmente uma parte divertida. Eu ataco!"
+        ],
+        "gentil": [
+          "Vamos desarmar, não ferir. Dá para fazer isso.",
+          "Se ele cair, a gente para. Combinado?"
+        ],
+        "timida": [
+          "Eu ataco por trás enquanto ele olha para vocês...",
+          "Me dá cobertura e eu faço a minha parte."
+        ],
+        "orgulhosa": [
+          "Só observem e aprendam.",
+          "Ele não merece mais de um golpe meu."
+        ],
+        "alegre": [
+          "Vamos lá, vamos lá! Bate e corre, bate e corre!",
+          "Luta rapidinha e depois a gente comemora!"
+        ],
+        "seria": [
+          "Ataque coordenado. Esperem o meu sinal.",
+          "Foque nas pernas dele. Sem mobilidade, sem perigo."
+        ],
+        "calculista": [
+          "Ele baixa a guarda depois de cada ataque. Espere o terceiro.",
+          "Atraia ele para o terreno irregular. Lá a vantagem é nossa."
+        ]
+      },
+      "social": {
+        "padrao": [
+          "Fala com calma e olha nos olhos. Gente gosta disso.",
+          "Talvez uma boa conversa resolva.",
+          "Pergunta antes de pedir. Funciona melhor."
+        ],
+        "leal": [
+          "Diga a verdade. Gente honesta reconhece gente honesta.",
+          "Eu confirmo tudo o que você disser."
+        ],
+        "competitiva": [
+          "Convence essa pessoa. Ou deixa que eu convenço, e mais rápido.",
+          "Lança um desafio. Gente desse tipo não recusa."
+        ],
+        "gentil": [
+          "Começa elogiando algo sincero. Todo mundo tem algo bonito.",
+          "Mostra que a gente se importa. Porque a gente se importa."
+        ],
+        "timida": [
+          "Você fala, eu sorrio. Sorrir eu consigo.",
+          "Essa pessoa parece tão tímida quanto eu. Vai com jeitinho."
+        ],
+        "orgulhosa": [
+          "Deixe claro quem somos. O respeito vem sozinho.",
+          "Não implore. Ofereça a honra de nos ajudar."
+        ],
+        "alegre": [
+          "Arranca uma risada! Quem ri junto vira amigo!",
+          "Oferece um docinho. Nunca falha."
+        ],
+        "seria": [
+          "Argumentos claros. Sem enfeite.",
+          "Explique o que ganhamos e o que o outro lado ganha. Simples."
+        ],
+        "calculista": [
+          "Descubra o que querem e ofereça metade.",
+          "Ele está com pressa. Use isso a nosso favor."
+        ]
+      },
+      "furtivo": {
+        "padrao": [
+          "Devagar e sem barulho. Pisa onde eu piso.",
+          "Vamos esperar a troca de turno.",
+          "Se ninguém nos vir, ninguém precisa brigar."
+        ],
+        "leal": [
+          "Eu vou na frente. Se me pegarem, você foge.",
+          "Fique colado em mim. Eu aviso quando passar."
+        ],
+        "competitiva": [
+          "Aposto que passo sem ninguém notar. Quer ver?",
+          "Silêncio também é uma competição. E eu ganho."
+        ],
+        "gentil": [
+          "Vamos sem machucar ninguém. Só passar.",
+          "Se o guarda estiver dormindo, deixa ele dormir."
+        ],
+        "timida": [
+          "Ninguém nunca me nota. Desta vez isso ajuda.",
+          "Eu sei ficar invisível. Faço isso a vida toda."
+        ],
+        "orgulhosa": [
+          "Me esconder? Que indigno. Mas eu faço melhor do que ninguém.",
+          "Elegância também serve para não ser vista."
+        ],
+        "alegre": [
+          "Shhh! Missão secreta! Tô muito animada! Shhh!",
+          "Vou tentar não rir. Vou tentar."
+        ],
+        "seria": [
+          "Rota pela sombra, contagem até dez, e avance.",
+          "Disciplina. Um passo de cada vez."
+        ],
+        "calculista": [
+          "Dois guardas, ronda de três minutos. Temos uma janela.",
+          "A distração vem do outro lado. Eu cuido disso."
+        ]
+      },
+      "tecnico": {
+        "padrao": [
+          "Isso tem algum mecanismo. Deixa eu olhar.",
+          "Deve ter um jeito certo de abrir.",
+          "Com paciência, qualquer trava cede."
+        ],
+        "leal": [
+          "Não entendo disso, mas seguro a luz para você.",
+          "Diga o que precisa que eu busco."
+        ],
+        "competitiva": [
+          "Eu desmonto isso em menos tempo que você.",
+          "Cronometra. Quero bater o meu recorde."
+        ],
+        "gentil": [
+          "Com cuidado para não estragar. Alguém fez isso com carinho.",
+          "Me passa a ferramenta, eu tenho mão leve."
+        ],
+        "timida": [
+          "Eu sei mexer nisso... se ninguém ficar olhando.",
+          "Posso tentar? Eu leio o manual inteiro, prometo."
+        ],
+        "orgulhosa": [
+          "Isso é simples para alguém como eu.",
+          "Afaste-se. Uma mente refinada resolve em segundos."
+        ],
+        "alegre": [
+          "Botões! Alavancas! Posso apertar? Posso?",
+          "Vamos descobrir na tentativa! Uma de cada vez!"
+        ],
+        "seria": [
+          "Desmonte em ordem. Guarde cada peça no lugar.",
+          "Leia antes de tocar. Sempre."
+        ],
+        "calculista": [
+          "É um padrão de três pinos. Sequência previsível.",
+          "O fabricante economizou aqui. É o ponto fraco."
+        ]
+      },
+      "mental": {
+        "padrao": [
+          "Vamos pensar com calma. A resposta está aqui.",
+          "Lembra de algo parecido? Começa por aí.",
+          "Um passo de cada vez, igual a um enigma."
+        ],
+        "leal": [
+          "Você vai descobrir. Eu confio na sua cabeça.",
+          "Pensa alto. Eu ajudo a lembrar."
+        ],
+        "competitiva": [
+          "Enigma? Eu resolvo antes de você terminar de ler.",
+          "Valendo! Quem achar a resposta primeiro escolhe o jantar."
+        ],
+        "gentil": [
+          "Não precisa ter pressa. Respira e pensa.",
+          "Vamos pensar juntos. Duas cabeças, lembra?"
+        ],
+        "timida": [
+          "Eu... acho que sei a resposta. Posso falar?",
+          "Eu reparei num detalhe que ninguém comentou."
+        ],
+        "orgulhosa": [
+          "Ah, isso? Elementar.",
+          "Deixem a parte difícil para quem tem cabeça."
+        ],
+        "alegre": [
+          "Hmm, hmm, hmm... já sei! Não, peraí. Agora sei!",
+          "Charada! Eu adoro charada!"
+        ],
+        "seria": [
+          "Elimine o impossível. Sobra a resposta.",
+          "Organize o que sabemos. Depois deduza."
+        ],
+        "calculista": [
+          "Já cheguei a duas respostas. Uma delas é armadilha.",
+          "Probabilidade alta de ser a terceira opção."
+        ]
+      },
+      "mistico": {
+        "padrao": [
+          "Tem energia estranha aqui. Cuidado com o que tocar.",
+          "Isso é coisa de magia. Melhor respeitar.",
+          "Sente isso no ar? Não é natural."
+        ],
+        "leal": [
+          "Se for perigoso, eu vou primeiro. Magia não me assusta.",
+          "Faça o ritual. Eu guardo o círculo."
+        ],
+        "competitiva": [
+          "Quero ver quanto poder isso aguenta.",
+          "Magia é só outro adversário. Eu venço."
+        ],
+        "gentil": [
+          "Esse lugar parece triste. Talvez precise de cuidado, não de força.",
+          "Vamos acalmar a energia antes de mexer."
+        ],
+        "timida": [
+          "E-eu sinto uma coisa aqui... uma presença.",
+          "Posso tentar ouvir? Às vezes a magia fala baixinho."
+        ],
+        "orgulhosa": [
+          "Magia responde a quem tem presença. Deixe comigo.",
+          "Uma energia dessas reconhece o meu valor."
+        ],
+        "alegre": [
+          "Brilhou! Brilhou! Vamos fazer brilhar de novo!",
+          "Será que dá para pedir um desejo?"
+        ],
+        "seria": [
+          "Respeite o ritual. Uma palavra errada e tudo desaba.",
+          "Concentração total. Sem distrações."
+        ],
+        "calculista": [
+          "Toda magia tem regra. Descubra a regra e ela obedece.",
+          "O custo desse feitiço é alto. Vale a pena?"
+        ]
+      },
+      "exploracao": {
+        "padrao": [
+          "Vamos procurar uma trilha. Sempre tem uma.",
+          "Segue o rio. Rio sempre leva a algum lugar.",
+          "Olha o musgo nas árvores. Dá para se orientar."
+        ],
+        "leal": [
+          "Eu abro caminho. Você só me segue.",
+          "Se tiver perigo na trilha, eu encontro primeiro."
+        ],
+        "competitiva": [
+          "Eu acho o caminho antes de qualquer um.",
+          "Corrida até o topo! Quem chegar vê a saída!"
+        ],
+        "gentil": [
+          "Os bichos sabem o caminho da água. Vamos segui-los.",
+          "Vamos devagar, tem gente cansada no grupo."
+        ],
+        "timida": [
+          "Eu lembro daquela pedra ali. Acho que a gente veio por lá.",
+          "Lugares quietos eu conheço bem."
+        ],
+        "orgulhosa": [
+          "Meu senso de direção é impecável. Por aqui.",
+          "Sigam-me. Eu nunca me perco. Quase nunca."
+        ],
+        "alegre": [
+          "Aventura! Vamos por onde parecer mais divertido!",
+          "Escolhe o caminho mais bonito, sempre dá certo!"
+        ],
+        "seria": [
+          "Marque o caminho. Uma faixa a cada cem passos.",
+          "Sol à esquerda pela manhã. Vamos para o norte."
+        ],
+        "calculista": [
+          "Pelo vento, chove em duas horas. Precisamos de abrigo no caminho.",
+          "O caminho mais curto é o mais vigiado. Pegue o segundo."
+        ]
+      },
+      "administrativo": {
+        "padrao": [
+          "Isso é papelada. Melhor ler tudo antes de assinar.",
+          "Vamos organizar as contas direitinho.",
+          "Com calma, essas coisas se resolvem no papel."
+        ],
+        "leal": [
+          "Se você assinar, eu assino junto.",
+          "Fico de olho para ninguém te enganar nas letras miúdas."
+        ],
+        "competitiva": [
+          "Quero negociar o melhor preço da cidade. Desafio aceito.",
+          "Vamos fechar esse acordo mais rápido que qualquer um."
+        ],
+        "gentil": [
+          "Vamos ser justos com todo mundo nas contas.",
+          "Se sobrar algo, a gente ajuda quem precisa."
+        ],
+        "timida": [
+          "Eu sou boa em organizar listas... posso?",
+          "Deixa os números comigo. Números não ficam me olhando."
+        ],
+        "orgulhosa": [
+          "Um acordo digno, ou nenhum acordo.",
+          "Eles vão aceitar os nossos termos. Eu cuido disso."
+        ],
+        "alegre": [
+          "Contas! Que chato! Mas eu ajudo, vai!",
+          "Se terminar logo, a gente sai para comer!"
+        ],
+        "seria": [
+          "Registre tudo. Recibo de cada coisa.",
+          "Prazo, custo, responsável. Anote."
+        ],
+        "calculista": [
+          "Cláusula sete. Ela muda tudo. Leia de novo.",
+          "Eu refiz as contas. Estão nos cobrando a mais."
+        ]
+      }
+    },
+    "sucesso": {
+      "padrao": {
+        "geral": [
+          "Deu certo! Eu sabia.",
+          "Viu? Nem foi tão difícil.",
+          "Boa. Mais uma para a conta."
+        ],
+        "ferida": [
+          "Ufa... pelo menos isso deu certo hoje."
+        ],
+        "distante": [
+          "Funcionou. Ótimo."
+        ],
+        "proxima": [
+          "É por isso que eu confio em você, {contractor}."
+        ]
+      },
+      "leal": {
+        "geral": [
+          "Eu sabia que você conseguiria.",
+          "Nunca duvidei. Nem por um segundo.",
+          "Bem feito. Continuo do seu lado."
+        ],
+        "proxima": [
+          "É assim que a gente trabalha junto. Sem palavras."
+        ]
+      },
+      "competitiva": {
+        "geral": [
+          "Isso! Marca um ponto para nós!",
+          "Fácil. Próximo desafio, por favor.",
+          "Viu como se faz? Agora tenta superar."
+        ],
+        "distante": [
+          "Deu certo. Mas eu teria feito mais rápido."
+        ],
+        "proxima": [
+          "Boa! Quase no meu nível!"
+        ]
+      },
+      "gentil": {
+        "geral": [
+          "Que alívio! Todo mundo bem?",
+          "Fiquei tão feliz que deu certo!",
+          "Você mandou muito bem. De verdade."
+        ],
+        "proxima": [
+          "Eu estava torcendo tanto por você!"
+        ]
+      },
+      "timida": {
+        "geral": [
+          "D-deu certo? Deu certo!",
+          "Eu não acredito... conseguimos.",
+          "Ainda bem. Meu coração estava na boca."
+        ],
+        "proxima": [
+          "Eu fiquei orgulhosa. Não conta para ninguém."
+        ]
+      },
+      "orgulhosa": {
+        "geral": [
+          "Naturalmente.",
+          "Como esperado. De mim, pelo menos.",
+          "Óbvio que daria certo. Eu estava aqui."
+        ],
+        "distante": [
+          "Um resultado aceitável. Nada além."
+        ],
+        "proxima": [
+          "Hm. Você foi bem. Não vou repetir esse elogio."
+        ]
+      },
+      "alegre": {
+        "geral": [
+          "Eeeee! Conseguimos!",
+          "Isso merece comemoração! Doce para todo mundo!",
+          "Eu falei que ia dar certo! Eu falei!"
+        ],
+        "ferida": [
+          "Ai, ai, mas valeu a pena! Conseguimos!"
+        ],
+        "proxima": [
+          "Toca aqui, {contractor}! Toca aqui!"
+        ]
+      },
+      "seria": {
+        "geral": [
+          "Bom trabalho. Sem desperdício.",
+          "Executado como planejado.",
+          "Correto. Vamos em frente."
+        ],
+        "proxima": [
+          "Bem feito, {contractor}. Você evoluiu."
+        ]
+      },
+      "calculista": {
+        "geral": [
+          "Dentro do previsto.",
+          "Saiu mais barato do que eu calculei.",
+          "Boa. Isso nos dá vantagem para depois."
+        ],
+        "proxima": [
+          "Eu tinha apostado em você. Ganhei."
+        ]
+      }
+    },
+    "falha": {
+      "padrao": {
+        "geral": [
+          "Droga. Quase.",
+          "Não foi dessa vez.",
+          "Tudo bem. A gente tenta de outro jeito."
+        ],
+        "ferida": [
+          "Eu não consegui ajudar... desculpa."
+        ],
+        "distante": [
+          "Eu avisei que não ia dar certo."
+        ],
+        "proxima": [
+          "Ei, levanta a cabeça. Acontece com todo mundo."
+        ]
+      },
+      "leal": {
+        "geral": [
+          "Não importa. Eu continuo aqui.",
+          "Errar faz parte. Vamos de novo, juntos.",
+          "Ninguém vai te culpar enquanto eu estiver por perto."
+        ],
+        "distante": [
+          "Eu fico. Mas preste mais atenção da próxima vez."
+        ]
+      },
+      "competitiva": {
+        "geral": [
+          "Argh! De novo! Eu exijo outra chance!",
+          "Isso não conta. Foi aquecimento.",
+          "Perdemos essa rodada. Só essa."
+        ],
+        "proxima": [
+          "Ei, a gente perdeu junto. Então a gente ganha junto depois."
+        ]
+      },
+      "gentil": {
+        "geral": [
+          "Está tudo bem. Ninguém se machucou, isso é o que importa.",
+          "Não se cobre tanto. Foi difícil mesmo.",
+          "Vamos respirar e pensar em outro jeito."
+        ],
+        "distante": [
+          "Tudo bem... eu acho."
+        ]
+      },
+      "timida": {
+        "geral": [
+          "Foi culpa minha? Desculpa...",
+          "Eu devia ter falado antes. Eu vi o problema.",
+          "A-ai... todo mundo viu, né?"
+        ],
+        "proxima": [
+          "Se você não ficou com raiva, eu fico bem também."
+        ]
+      },
+      "orgulhosa": {
+        "geral": [
+          "Não foi um erro meu, que fique claro.",
+          "O teste estava mal feito.",
+          "Isso é inaceitável. Não vai se repetir."
+        ],
+        "distante": [
+          "Eu teria acertado. Se tivessem me deixado fazer."
+        ]
+      },
+      "alegre": {
+        "geral": [
+          "Ops! Bom, pelo menos foi engraçado!",
+          "Tudo bem, amanhã a gente acerta!",
+          "Ei, pior seria se tivesse chovido também!"
+        ],
+        "distante": [
+          "...Bom. Pelo menos ninguém morreu."
+        ]
+      },
+      "seria": {
+        "geral": [
+          "Erro de execução. Vamos corrigir.",
+          "Analise o que deu errado. Sem drama.",
+          "Falhamos. Aprendemos. Seguimos."
+        ],
+        "distante": [
+          "Isso não teria acontecido com mais disciplina."
+        ]
+      },
+      "calculista": {
+        "geral": [
+          "Variável que eu não considerei. Anotado.",
+          "Chance de falha estava em trinta por cento. Aconteceu.",
+          "Perdemos pouco. Ainda dá para recuperar."
+        ],
+        "distante": [
+          "Eu fiz as contas antes. Ninguém quis ouvir."
+        ]
+      }
+    },
+    "antesDaLuta": {
+      "padrao": {
+        "geral": [
+          "Lá vem. Fiquem juntos.",
+          "Respira fundo. Vai dar certo.",
+          "Mãos firmes, pessoal."
+        ],
+        "ferida": [
+          "Eu luto, mas não me deixe na linha de frente."
+        ],
+        "distante": [
+          "Vamos acabar com isso logo."
+        ],
+        "proxima": [
+          "Costas com costas, {contractor}. Como sempre."
+        ]
+      },
+      "leal": {
+        "geral": [
+          "Ninguém passa por mim para chegar em você.",
+          "Estou pronta. Sempre estive.",
+          "Diga a palavra e eu avanço."
+        ],
+        "ferida": [
+          "Ainda tenho força para te proteger. Vai ter que bastar."
+        ]
+      },
+      "competitiva": {
+        "geral": [
+          "Finalmente! Eu fico com o maior.",
+          "Quem derrubar mais escolhe o jantar.",
+          "Isso vai ser divertido."
+        ],
+        "ferida": [
+          "Ferida? Melhor. Assim a vitória vale mais."
+        ]
+      },
+      "gentil": {
+        "geral": [
+          "Cuidem uns dos outros, tá?",
+          "Se der para parar antes, a gente para.",
+          "Eu fico de olho em quem se machucar."
+        ],
+        "ferida": [
+          "Eu ainda consigo curar alguém. Me deixem atrás."
+        ]
+      },
+      "timida": {
+        "geral": [
+          "E-eu consigo. Eu consigo.",
+          "Fica perto de mim, por favor.",
+          "Meu joelho está tremendo, mas eu vou."
+        ],
+        "proxima": [
+          "Com você aqui eu não tenho tanto medo."
+        ]
+      },
+      "orgulhosa": {
+        "geral": [
+          "Vão aprender uma lição hoje.",
+          "Ajoelhem-se agora e eu sou gentil.",
+          "Que tédio. Vamos logo."
+        ],
+        "ferida": [
+          "Mesmo assim, ainda sou a mais perigosa daqui."
+        ]
+      },
+      "alegre": {
+        "geral": [
+          "Bora, bora, bora!",
+          "Vamos ganhar e depois comer!",
+          "Sorriam, pessoal! Assusta o inimigo!"
+        ],
+        "ferida": [
+          "Ai. Tá. Bora mesmo assim!"
+        ]
+      },
+      "seria": {
+        "geral": [
+          "Formação. Agora.",
+          "Nada de heroísmo. Cumpram o plano.",
+          "Mantenham a respiração e os olhos no alvo."
+        ],
+        "ferida": [
+          "Vou lutar com o que tenho. Ajustem a formação para isso."
+        ]
+      },
+      "calculista": {
+        "geral": [
+          "Eles têm um ponto fraco à esquerda. Explorem.",
+          "Derrubem primeiro quem cura.",
+          "Não persigam. Façam eles virem até nós."
+        ],
+        "ferida": [
+          "Comigo assim, nossa margem caiu. Lutem mais limpo."
+        ]
+      }
+    },
+    "depoisDaVitoria": {
+      "padrao": {
+        "geral": [
+          "Ganhamos! Todo mundo inteiro?",
+          "Ufa. Foi por pouco.",
+          "Mais uma para contar no jantar."
+        ],
+        "ferida": [
+          "Ganhamos... mas eu preciso sentar um pouco."
+        ],
+        "proxima": [
+          "Foi lindo ver você lutando assim, {contractor}. Bonito no sentido de eficiente, tá?"
+        ]
+      },
+      "leal": {
+        "geral": [
+          "Você está bem? Então eu estou bem.",
+          "Vencemos juntos. Como deve ser.",
+          "Pode descansar. Eu vigio."
+        ],
+        "proxima": [
+          "Lutar do seu lado é a coisa mais fácil do mundo."
+        ]
+      },
+      "competitiva": {
+        "geral": [
+          "Quantos você derrubou? Eu fiz mais.",
+          "Isso é tudo o que eles tinham?",
+          "Próximo! Eu ainda tenho energia!"
+        ],
+        "ferida": [
+          "Ganhei mesmo sangrando. Isso conta dobrado."
+        ]
+      },
+      "gentil": {
+        "geral": [
+          "Alguém se machucou? Deixa eu ver.",
+          "Eles também estão feridos... posso ajudar?",
+          "Que bom que acabou."
+        ],
+        "ferida": [
+          "Não olhem para mim, cuidem dos outros primeiro."
+        ]
+      },
+      "timida": {
+        "geral": [
+          "A gente conseguiu... a gente conseguiu mesmo.",
+          "Eu ajudei, né? Um pouquinho?",
+          "Minhas mãos ainda estão tremendo."
+        ],
+        "proxima": [
+          "Obrigada por me proteger lá. Eu vi."
+        ]
+      },
+      "orgulhosa": {
+        "geral": [
+          "Como se houvesse dúvida.",
+          "Agradeçam a mim depois.",
+          "Isso foi quase um treino."
+        ],
+        "distante": [
+          "Venci. O resto de vocês ajudou também, imagino."
+        ]
+      },
+      "alegre": {
+        "geral": [
+          "Vitóriaaa! Festa! Agora!",
+          "Foi demais! Viram aquele golpe?",
+          "Quem quer comemorar levanta a mão!"
+        ],
+        "ferida": [
+          "Vitória! Ai. Ai. Mas vitória!"
+        ]
+      },
+      "seria": {
+        "geral": [
+          "Bom trabalho. Revisem os ferimentos.",
+          "Cometemos dois erros. Falamos sobre eles depois.",
+          "Vitória limpa. Assim que deve ser."
+        ],
+        "proxima": [
+          "Você liderou bem. Não é um elogio que eu faço à toa."
+        ]
+      },
+      "calculista": {
+        "geral": [
+          "Custo baixo, ganho alto. Ótimo negócio.",
+          "Anotei os padrões deles. Servirá depois.",
+          "Exatamente como eu tinha previsto."
+        ],
+        "distante": [
+          "Teria custado menos com o meu plano."
+        ]
+      }
+    },
+    "depoisDaDerrota": {
+      "padrao": {
+        "geral": [
+          "Ainda estamos vivos. Isso já conta.",
+          "Vamos recuar e pensar.",
+          "Não dá para ganhar todas."
+        ],
+        "ferida": [
+          "Eu... preciso de um tempo para levantar."
+        ],
+        "distante": [
+          "Isso foi um desastre, {contractor}."
+        ],
+        "proxima": [
+          "Ei. A gente levanta junto. Sempre levantou."
+        ]
+      },
+      "leal": {
+        "geral": [
+          "Perdemos hoje. Amanhã eu ainda estou do seu lado.",
+          "Não se culpe. Eu também estava lá.",
+          "Me apoia em você e vamos embora."
+        ],
+        "distante": [
+          "Sigo com você. Mas isso não pode se repetir."
+        ]
+      },
+      "competitiva": {
+        "geral": [
+          "Isso não acabou. Eu quero revanche.",
+          "Vou treinar até cansar. Depois volto.",
+          "Guardem a cara dele. Vamos cobrar."
+        ],
+        "proxima": [
+          "Perdemos juntos. Então vamos ficar fortes juntos."
+        ]
+      },
+      "gentil": {
+        "geral": [
+          "Todo mundo respirando? Então está tudo bem.",
+          "Ninguém tem culpa. Fizemos o possível.",
+          "Vem cá, deixa eu cuidar desse corte."
+        ],
+        "distante": [
+          "Eu cuido de vocês. Mas está difícil."
+        ]
+      },
+      "timida": {
+        "geral": [
+          "Desculpa... eu devia ter sido mais útil.",
+          "Eu fiquei com tanto medo...",
+          "A gente vai ficar bem, né?"
+        ],
+        "proxima": [
+          "Se você está aqui, eu acho que fico bem."
+        ]
+      },
+      "orgulhosa": {
+        "geral": [
+          "Isso foi um empate técnico.",
+          "Eles trapacearam, é evidente.",
+          "Ninguém fala disso. Nunca."
+        ],
+        "distante": [
+          "Se tivessem seguido o meu ritmo, teríamos vencido."
+        ]
+      },
+      "alegre": {
+        "geral": [
+          "Bom... pelo menos a vista daqui do chão é bonita.",
+          "Amanhã é outro dia! Né? Né?",
+          "Vamos comer algo quente e esquecer isso."
+        ],
+        "distante": [
+          "Não estou com vontade de piada agora."
+        ]
+      },
+      "seria": {
+        "geral": [
+          "Perdemos por falta de preparo. Treino dobrado.",
+          "Sem lamentação. Análise.",
+          "Reagrupar. Curar. Voltar melhor."
+        ],
+        "distante": [
+          "Precisamos conversar sobre as suas decisões, {contractor}."
+        ]
+      },
+      "calculista": {
+        "geral": [
+          "Subestimamos eles em vinte por cento. Corrijo isso.",
+          "Três erros. Um foi meu. Dois não.",
+          "Derrota barata ainda é derrota. Aprendemos o preço."
+        ],
+        "distante": [
+          "Eu apresentei outro plano. Fica registrado."
+        ]
+      }
+    },
+    "aliadoCaiu": {
+      "padrao": [
+        "{outra}! Aguenta aí, a gente vai te buscar!",
+        "Não! {outra} caiu!",
+        "Alguém cubra {outra}!"
+      ],
+      "leal": [
+        "Ninguém toca em {outra}. Ninguém.",
+        "Eu fico na frente de {outra}. Vão ter que passar por mim.",
+        "{outra}, aguenta. Ninguém fica para trás."
+      ],
+      "competitiva": [
+        "Vocês derrubaram {outra}? Agora é pessoal.",
+        "{outra}, levanta! Você me deve uma revanche!",
+        "Isso que fizeram com {outra} vai custar caro para eles."
+      ],
+      "gentil": [
+        "{outra}! Fica comigo, olha para mim!",
+        "Me cubram, eu vou até {outra}!",
+        "Respira, {outra}. Eu estou aqui."
+      ],
+      "timida": [
+        "{outra}?! N-não, não, não...",
+        "Eu vou buscar {outra}. Eu consigo. Eu consigo.",
+        "Alguém ajuda {outra}, por favor!"
+      ],
+      "orgulhosa": [
+        "Ousaram tocar em {outra}? Em alguém do meu grupo?",
+        "{outra}, não se atreva a desistir.",
+        "Derrubar {outra} foi o último erro deles."
+      ],
+      "alegre": [
+        "{outra}?! Ei, ei, acorda! Não tem graça!",
+        "Segura firme, {outra}! A gente já vai!",
+        "Ninguém mexe com a minha amiga! Aguenta, {outra}!"
+      ],
+      "seria": [
+        "{outra} fora de combate. Fechem a formação.",
+        "Protejam {outra}. Prioridade.",
+        "Sem pânico. Retiramos {outra} e seguimos."
+      ],
+      "calculista": [
+        "Perdemos {outra}. Ajustem o plano agora.",
+        "Eles miraram {outra} de propósito. Sabem o que fazem.",
+        "Recuem dois passos. Puxem {outra} junto."
+      ]
+    },
+    "ferida": {
+      "padrao": [
+        "Ai... essa doeu.",
+        "Estou bem. Mais ou menos.",
+        "Preciso de um minuto."
+      ],
+      "leal": [
+        "Não é nada. Continuo de pé por você.",
+        "Um corte não me tira daqui.",
+        "Ainda posso lutar. Não me mande para trás."
+      ],
+      "competitiva": [
+        "Isso é só um placar a mais para cobrar.",
+        "Arranhão. Nem senti. Mentira, senti.",
+        "Me feriram? Ótimo. Agora eu fico séria."
+      ],
+      "gentil": [
+        "Não se preocupem comigo, olhem os outros.",
+        "Eu já cuidei de feridas piores. Em outras pessoas.",
+        "Tá tudo bem, só sangra um pouquinho."
+      ],
+      "timida": [
+        "Ai... desculpa, eu me distraí.",
+        "Não olhem, por favor, não é nada.",
+        "Dói... mas eu aguento."
+      ],
+      "orgulhosa": [
+        "Isso não aconteceu. Ninguém viu.",
+        "Foi um descuido. Raro, mas acontece.",
+        "Eles vão pagar por cada gota."
+      ],
+      "alegre": [
+        "Aiaiai! Isso vai deixar marca!",
+        "Tudo bem, cicatriz é charme!",
+        "Ai! Ninguém conta para a minha mãe."
+      ],
+      "seria": [
+        "Ferimento superficial. Continuo.",
+        "Contenham o sangramento depois. Agora, foco.",
+        "Estou abaixo do ideal. Ajustem."
+      ],
+      "calculista": [
+        "Isso reduz minha eficiência em um terço.",
+        "Erro meu de posicionamento. Não repito.",
+        "Preciso recuar ou vou virar um peso."
+      ]
+    },
+    "conversa": {
+      "padrao": {
+        "geral": [
+          "Sabe, eu ainda estou me acostumando com tudo isso.",
+          "Às vezes penso em como a vida mudou desde o contrato.",
+          "{mundo} é estranho, mas dá para gostar daqui."
+        ],
+        "ferida": [
+          "Desculpa se eu estou meio quieta. Ainda dói para respirar fundo.",
+          "Fica um pouco aqui? Ajuda a esquecer o machucado."
+        ],
+        "distante": [
+          "Você quer conversar? Agora?",
+          "Não tenho muito a dizer hoje, {contractor}."
+        ],
+        "proxima": [
+          "Gosto quando a gente conversa assim, sem pressa.",
+          "Obrigada por perguntar. Pouca gente pergunta."
+        ]
+      },
+      "leal": {
+        "geral": [
+          "Eu fiz uma escolha quando entrei para o grupo. Não me arrependo.",
+          "Se um dia você duvidar de mim, me pergunte. Eu respondo.",
+          "Proteger alguém dá sentido aos meus dias."
+        ],
+        "ferida": [
+          "Não precisa se preocupar. Eu me machuco para que você não se machuque.",
+          "Isso aqui vai sarar. O que importa é que você está bem."
+        ],
+        "distante": [
+          "Eu continuo aqui. Mas sinto que você não me escuta.",
+          "Lealdade não é cegueira, {contractor}. Lembre disso."
+        ],
+        "proxima": [
+          "Você é a pessoa em quem mais confio. Pronto, falei.",
+          "Eu iria com você até o fim de qualquer mundo."
+        ]
+      },
+      "competitiva": {
+        "geral": [
+          "Treinou hoje? Eu treinei duas vezes.",
+          "Quero um desafio de verdade. Esse mundo está fácil demais.",
+          "Um dia ainda vou ganhar de você em tudo."
+        ],
+        "ferida": [
+          "Não ria. Eu perdi aquela troca, mas foi a única.",
+          "Quando eu sarar, quero revanche com quem me fez isso."
+        ],
+        "distante": [
+          "Você anda me deixando de lado nas lutas importantes.",
+          "Se não confia em mim, diga logo."
+        ],
+        "proxima": [
+          "Sabe por que eu vivo te desafiando? Porque é você que vale a pena.",
+          "Você me deixa melhor. Irritante, mas verdade."
+        ]
+      },
+      "gentil": {
+        "geral": [
+          "Você tem dormido direito? Essas olheiras dizem que não.",
+          "Fiz um pouco de comida a mais. Quer?",
+          "Eu gosto de ver o grupo junto. Parece família."
+        ],
+        "ferida": [
+          "Não é nada grave, prometo. Mas obrigada por vir ver.",
+          "Pode segurar isso para mim enquanto eu troco a atadura?"
+        ],
+        "distante": [
+          "Eu fico preocupada com as suas escolhas às vezes.",
+          "Eu ajudo todo mundo. Só queria sentir que também posso contar com você."
+        ],
+        "proxima": [
+          "Você é uma das pessoas mais importantes para mim.",
+          "Quando você sorri, o grupo inteiro relaxa. Já percebeu?"
+        ]
+      },
+      "timida": {
+        "geral": [
+          "Eu... gosto de ficar aqui. Só não sei o que dizer.",
+          "Posso te mostrar uma coisa? É bobagem.",
+          "Obrigada por falar comigo primeiro. Eu nunca sei começar."
+        ],
+        "ferida": [
+          "N-não precisa olhar. Já está melhorando.",
+          "Eu fiquei com medo naquela hora. Muito medo."
+        ],
+        "distante": [
+          "...Tá tudo bem. Não precisa se preocupar comigo.",
+          "Eu acho que incomodo às vezes."
+        ],
+        "proxima": [
+          "Com você eu consigo falar sem gaguejar. Percebeu?",
+          "Eu escrevi uma coisa sobre o grupo. Quer ler? Só você."
+        ]
+      },
+      "orgulhosa": {
+        "geral": [
+          "Imagino que veio pedir conselho. Faz bem.",
+          "Este mundo ainda não entendeu quem eu sou.",
+          "Não é qualquer um que divide uma conversa comigo."
+        ],
+        "ferida": [
+          "Não comente o ferimento. Converse como se ele não existisse.",
+          "Isso foi azar. Azar não diminui ninguém."
+        ],
+        "distante": [
+          "Lembre-se de quem estava ao seu lado quando importou.",
+          "Não espere que eu finja que está tudo bem."
+        ],
+        "proxima": [
+          "Você é a única pessoa com quem eu não preciso fingir. Isso é cansativo, sabia? Ser perfeita.",
+          "Talvez você mereça mais crédito do que eu dou."
+        ]
+      },
+      "alegre": {
+        "geral": [
+          "Sabia que hoje vi um gato com um chapéu? Juro!",
+          "Vamos fazer uma festa quando isso tudo acabar?",
+          "Adivinha o que eu achei no mercado! Não, adivinha!"
+        ],
+        "ferida": [
+          "Tô toda enfaixada, pareço uma múmia! Hahaha. Ai.",
+          "Me conta uma coisa boa? Ajuda a doer menos."
+        ],
+        "distante": [
+          "Eu tento animar todo mundo, mas hoje está difícil.",
+          "Você nem riu da minha piada ontem."
+        ],
+        "proxima": [
+          "Você é meu melhor ouvinte! Sério, ninguém aguenta minhas histórias assim!",
+          "Quando estou triste, penso que daqui a pouco a gente vai conversar."
+        ]
+      },
+      "seria": {
+        "geral": [
+          "Revisei nossa última luta. Temos pontos a melhorar.",
+          "Disciplina não é rigidez. É respeito pelo que fazemos.",
+          "Você tem um objetivo claro? Isso importa."
+        ],
+        "ferida": [
+          "Eu me descuidei. Não vai acontecer de novo.",
+          "Repouso é parte do treino. Vou obedecer, por hoje."
+        ],
+        "distante": [
+          "Eu sigo ordens, mas não sem questioná-las.",
+          "Precisamos alinhar o que esperamos um do outro."
+        ],
+        "proxima": [
+          "Raramente digo isso: estou orgulhosa do que construímos.",
+          "Posso baixar a guarda com você. Isso é raro para mim."
+        ]
+      },
+      "calculista": {
+        "geral": [
+          "Fiz um balanço do mês. Estamos indo bem, com ressalvas.",
+          "Toda escolha tem custo. Gosto de saber qual antes de pagar.",
+          "Conversar com você é um investimento. Rende."
+        ],
+        "ferida": [
+          "Ser ferida foi um erro de cálculo. O meu.",
+          "Esse ferimento me custa três dias. Vou recuperar o tempo."
+        ],
+        "distante": [
+          "Ainda não decidi se você é um bom investimento.",
+          "Seu último plano me custou caro. Não esqueci."
+        ],
+        "proxima": [
+          "Já confio nos seus planos sem refazer as contas. Isso me preocupa um pouco.",
+          "Você é o único imprevisto que eu aceito no grupo."
+        ]
+      }
+    },
+    "reencontro": {
+      "ajuda": {
+        "padrao": [
+          "Olha só quem é: {alvo}! Lembra da gente?",
+          "{alvo} parece feliz de nos ver de novo.",
+          "Que bom reencontrar {alvo} em paz."
+        ],
+        "leal": [
+          "{alvo} não esqueceu o que fizemos. Isso vale muito.",
+          "Gente como {alvo}, que lembra de um favor, merece ser protegida."
+        ],
+        "competitiva": [
+          "{alvo}! Ainda devendo aquela disputa, hein?",
+          "Bom ver {alvo} de pé. Ajudamos bem."
+        ],
+        "gentil": [
+          "{alvo}! Que alegria! Está tudo bem com você?",
+          "Fico feliz que {alvo} tenha se recuperado."
+        ],
+        "timida": [
+          "É {alvo}... lembrou da gente.",
+          "Eu ia acenar, mas {alvo} acenou primeiro."
+        ],
+        "orgulhosa": [
+          "Naturalmente, {alvo} lembra de nós. Fomos memoráveis.",
+          "{alvo} sabe a quem deve. Bom."
+        ],
+        "alegre": [
+          "{alvo}!!! Ei, ei! Lembra de mim?",
+          "É {alvo}! Vamos comemorar o reencontro!"
+        ],
+        "seria": [
+          "{alvo}. Bom saber que a ajuda não foi em vão.",
+          "Cumprimente {alvo} com respeito."
+        ],
+        "calculista": [
+          "{alvo} nos deve uma. Hora de lembrar disso com educação.",
+          "Um contato antigo é sempre útil. Bom ver {alvo}."
+        ]
+      },
+      "ofensa": {
+        "padrao": [
+          "Ih. É {alvo}. E não parece feliz.",
+          "{alvo} lembra da gente. E não do jeito bom.",
+          "Cuidado. {alvo} guarda rancor."
+        ],
+        "leal": [
+          "Se {alvo} vier para cima de você, passa por mim antes.",
+          "Fico entre você e {alvo}."
+        ],
+        "competitiva": [
+          "{alvo} quer revanche? Ótimo, eu também.",
+          "Lembra de nós, {alvo}? Pois é."
+        ],
+        "gentil": [
+          "Talvez dê para pedir desculpas para {alvo}...",
+          "{alvo} está com o olhar magoado. A gente errou feio ali?"
+        ],
+        "timida": [
+          "{alvo} está olhando feio para a gente...",
+          "{alvo} me dá vontade de sumir. Posso sumir?"
+        ],
+        "orgulhosa": [
+          "{alvo} que fique com o rancor. Eu não devo nada.",
+          "Não abaixe a cabeça para {alvo}."
+        ],
+        "alegre": [
+          "Oi, {alvo}... sem ressentimentos? Não? Tá.",
+          "Clima pesado com {alvo} aqui. Alguém conta uma piada?"
+        ],
+        "seria": [
+          "{alvo} tem motivo para estar com raiva. Lidemos com isso.",
+          "Não provoque {alvo}. Resolva."
+        ],
+        "calculista": [
+          "{alvo} é um problema que deixamos aberto. Feche agora ou pague juros.",
+          "Ofensa antiga com {alvo} custa caro. Vamos negociar."
+        ]
+      }
+    },
+    "lembranca": {
+      "geral": {
+        "padrao": {
+          "geral": [
+            "Lembra disso? {fato} Às vezes penso nisso.",
+            "Ficou no diário: {fato} Parece que foi ontem.",
+            "Eu não esqueço. {fato}"
+          ],
+          "distante": [
+            "{fato} Desde então eu ando pensando em muita coisa."
+          ],
+          "proxima": [
+            "Lembra? {fato} Foi aí que eu comecei a confiar de verdade em você."
+          ]
+        },
+        "leal": {
+          "geral": [
+            "{fato} Eu estava lá. Sempre vou estar.",
+            "Guardo isso comigo: {fato}"
+          ],
+          "proxima": [
+            "{fato} Eu faria tudo de novo, ao seu lado."
+          ]
+        },
+        "competitiva": {
+          "geral": [
+            "{fato} Da próxima, faço melhor.",
+            "Eu conto isso como uma vitória nossa: {fato}"
+          ],
+          "distante": [
+            "{fato} Eu ainda acho que dava para ter feito melhor."
+          ]
+        },
+        "gentil": {
+          "geral": [
+            "{fato} Espero que todo mundo esteja bem desde então.",
+            "Lembra? {fato} Meu coração ficou quentinho."
+          ],
+          "proxima": [
+            "{fato} Foi um dos dias em que mais gostei de estar aqui."
+          ]
+        },
+        "timida": {
+          "geral": [
+            "Eu escrevi isso no meu caderno... {fato}",
+            "Você lembra? {fato} Eu lembro de tudo."
+          ],
+          "proxima": [
+            "{fato} Foi a primeira vez que eu não tive medo."
+          ]
+        },
+        "orgulhosa": {
+          "geral": [
+            "{fato} Obviamente, graças a mim.",
+            "Isso entrou para a história: {fato}"
+          ],
+          "distante": [
+            "{fato} E ninguém me agradeceu direito."
+          ]
+        },
+        "alegre": {
+          "geral": [
+            "Hahaha, lembra? {fato} Que dia!",
+            "{fato} Eu conto isso para todo mundo!"
+          ],
+          "ferida": [
+            "Lembrar ajuda a passar a dor: {fato}"
+          ]
+        },
+        "seria": {
+          "geral": [
+            "{fato} Uma lição que não devemos esquecer.",
+            "Registro importante: {fato}"
+          ],
+          "distante": [
+            "{fato} Precisamos conversar sobre o que aprendemos ali."
+          ]
+        },
+        "calculista": {
+          "geral": [
+            "{fato} Isso ainda rende frutos.",
+            "Ponto de virada: {fato} Calculei as consequências desde então."
+          ],
+          "proxima": [
+            "{fato} Foi a melhor decisão que tomamos juntos."
+          ]
+        }
+      },
+      "dela": {
+        "padrao": [
+          "O diário fala de mim: {fato} Não precisa me olhar com essa cara.",
+          "{fato} Eu ainda sinto a cicatriz quando chove.",
+          "Às vezes eu sonho com aquilo. {fato}"
+        ],
+        "leal": [
+          "{fato} E eu caio de novo, se for para você ficar de pé."
+        ],
+        "competitiva": [
+          "{fato} Isso eu ainda vou cobrar.",
+          "{fato} Nunca mais. Treinei por causa disso."
+        ],
+        "gentil": [
+          "{fato} Obrigada por ter ficado comigo depois."
+        ],
+        "timida": [
+          "{fato} Eu fiquei com tanta vergonha..."
+        ],
+        "orgulhosa": [
+          "{fato} Não falamos disso. Mas eu lembro."
+        ],
+        "alegre": [
+          "{fato} Mas olha eu aqui, inteirinha!"
+        ],
+        "seria": [
+          "{fato} Erro meu. Corrigido."
+        ],
+        "calculista": [
+          "{fato} Calculei mal o alcance dele. Não acontece mais."
+        ]
+      },
+      "promessa": {
+        "padrao": [
+          "A gente prometeu uma coisa, lembra? {fato}",
+          "Não esquece da promessa: {fato}",
+          "Promessa é dívida. {fato}"
+        ],
+        "leal": [
+          "Você prometeu. Eu confio que vai cumprir: {fato}"
+        ],
+        "competitiva": [
+          "Ainda dá tempo de cumprir: {fato} Vamos correr!"
+        ],
+        "gentil": [
+          "Tem alguém esperando por nós. {fato}"
+        ],
+        "timida": [
+          "Eu... fiquei pensando na promessa. {fato}"
+        ],
+        "orgulhosa": [
+          "Nossa palavra vale ouro. {fato} Não vou deixar manchar."
+        ],
+        "alegre": [
+          "Ei, ei! Lembra da promessa? {fato}"
+        ],
+        "seria": [
+          "Compromisso pendente: {fato} Prazo correndo."
+        ],
+        "calculista": [
+          "Promessa em aberto: {fato} Quebrar custa mais do que cumprir."
+        ]
+      },
+      "ajuda": {
+        "padrao": [
+          "Fizemos uma coisa boa ali. {fato}",
+          "{fato} Gosto de lembrar disso."
+        ],
+        "leal": [
+          "{fato} É por isso que eu sigo você."
+        ],
+        "competitiva": [
+          "{fato} Mais um ponto para nós."
+        ],
+        "gentil": [
+          "{fato} Esse é o tipo de coisa que me faz feliz."
+        ],
+        "timida": [
+          "{fato} Eu fiquei orgulhosa. Só um pouquinho."
+        ],
+        "orgulhosa": [
+          "{fato} Generosidade combina comigo."
+        ],
+        "alegre": [
+          "{fato} Heróis! A gente foi herói!"
+        ],
+        "seria": [
+          "{fato} Fizemos o certo."
+        ],
+        "calculista": [
+          "{fato} Gente grata vira aliada. Bom investimento."
+        ]
+      },
+      "ofensa": {
+        "padrao": [
+          "{fato} Isso ainda me incomoda.",
+          "Nem tudo saiu bem. {fato}"
+        ],
+        "leal": [
+          "{fato} Mesmo assim, fico do seu lado."
+        ],
+        "competitiva": [
+          "{fato} Isso não vai ficar assim."
+        ],
+        "gentil": [
+          "{fato} Será que dá para consertar?"
+        ],
+        "timida": [
+          "{fato} Eu fico pensando se a culpa foi minha."
+        ],
+        "orgulhosa": [
+          "{fato} Eu não me arrependo. Quase."
+        ],
+        "alegre": [
+          "{fato} Tá, essa não foi nossa melhor hora."
+        ],
+        "seria": [
+          "{fato} Precisamos assumir isso."
+        ],
+        "calculista": [
+          "{fato} Um passivo. Precisamos resolver antes que cresça."
+        ]
+      }
+    }
+  },
+  "conversaEntreDuas": {
+    "amigas": [
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Guardei o último pedaço de pão para você, {outra}."
+          },
+          {
+            "fala": "b",
+            "texto": "Você sempre faz isso. Um dia eu retribuo."
+          },
+          {
+            "fala": "a",
+            "texto": "Já retribui. Você me escuta reclamar todo dia."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "{outra}, você parece cansada."
+          },
+          {
+            "fala": "b",
+            "texto": "Um pouco. Mas fico melhor quando a gente anda junto."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Lembra quando a gente nem se falava?"
+          },
+          {
+            "fala": "b",
+            "texto": "Lembro. Você achava que eu era chata."
+          },
+          {
+            "fala": "a",
+            "texto": "Eu ainda acho. Mas agora gosto de você assim mesmo."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Se eu cair hoje, você cuida de {contractor} por mim?"
+          },
+          {
+            "fala": "b",
+            "texto": "Você não vai cair. Mas cuido, sim."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Me ensina aquele golpe de ontem?"
+          },
+          {
+            "fala": "b",
+            "texto": "Só se você me ensinar a cozinhar aquela sopa."
+          },
+          {
+            "fala": "a",
+            "texto": "Fechado. Mas a sopa é segredo de família."
+          },
+          {
+            "fala": "b",
+            "texto": "Então o golpe também é."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "tracos": [
+          "alegre",
+          "seria"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "{outra}! Olha aquela nuvem, parece um coelho!"
+          },
+          {
+            "fala": "b",
+            "texto": "Parece uma nuvem."
+          },
+          {
+            "fala": "a",
+            "texto": "Você não tem imaginação!"
+          },
+          {
+            "fala": "b",
+            "texto": "Tá bom. É um coelho. Um coelho muito sério."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "tracos": [
+          "gentil",
+          "timida"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Você está tremendo. Quer que eu fale por você?"
+          },
+          {
+            "fala": "b",
+            "texto": "S-só fica do meu lado. Eu falo."
+          },
+          {
+            "fala": "a",
+            "texto": "Estou aqui. Sempre."
+          }
+        ],
+        "laco": {
+          "amizade": 2
+        }
+      },
+      {
+        "tracos": [
+          "competitiva",
+          "competitiva"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Vinte flexões antes do café. Valendo."
+          },
+          {
+            "fala": "b",
+            "texto": "Trinta. E quem perder lava a louça."
+          },
+          {
+            "fala": "a",
+            "texto": "Você vai lavar louça a semana toda, {outra}."
+          },
+          {
+            "fala": "b",
+            "texto": "Veremos."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "tracos": [
+          "calculista",
+          "alegre"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Fiz uma tabela de quanto cada um come por dia."
+          },
+          {
+            "fala": "b",
+            "texto": "Por que eu estou no topo?!"
+          },
+          {
+            "fala": "a",
+            "texto": "Porque você come por três. Mas faz o trabalho de quatro. Saldo positivo."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "tracos": [
+          "leal",
+          "leal"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Você vai mesmo seguir {contractor} até o fim?"
+          },
+          {
+            "fala": "b",
+            "texto": "Até o fim. E você?"
+          },
+          {
+            "fala": "a",
+            "texto": "Até depois do fim, se precisar."
+          }
+        ],
+        "laco": {
+          "amizade": 2
+        }
+      },
+      {
+        "tracos": [
+          "gentil",
+          "orgulhosa"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Obrigada por me defender ontem."
+          },
+          {
+            "fala": "b",
+            "texto": "Não agradeça. Ninguém fala daquele jeito com alguém que eu considero."
+          },
+          {
+            "fala": "a",
+            "texto": "Então você me considera?"
+          },
+          {
+            "fala": "b",
+            "texto": "...Não espalhe."
+          }
+        ],
+        "laco": {
+          "amizade": 2
+        }
+      },
+      {
+        "tracos": [
+          "leal",
+          "calculista"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Você não dorme nunca, {outra}?"
+          },
+          {
+            "fala": "b",
+            "texto": "Durmo quando o plano está pronto."
+          },
+          {
+            "fala": "a",
+            "texto": "Então dorme hoje. Eu termino de vigiar."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      }
+    ],
+    "rivais": [
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Você de novo na minha frente, {outra}."
+          },
+          {
+            "fala": "b",
+            "texto": "Alguém tem que liderar."
+          },
+          {
+            "fala": "a",
+            "texto": "Liderar não é o mesmo que atrapalhar."
+          }
+        ],
+        "laco": {
+          "rivalidade": 1
+        }
+      },
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Ouvi dizer que você quase caiu ontem."
+          },
+          {
+            "fala": "b",
+            "texto": "Ouvi dizer que você nem chegou perto do inimigo."
+          }
+        ],
+        "laco": {
+          "rivalidade": 1
+        }
+      },
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "{contractor} confia mais em mim, sabia?"
+          },
+          {
+            "fala": "b",
+            "texto": "Confia em você para carregar as malas, talvez."
+          },
+          {
+            "fala": "a",
+            "texto": "Pelo menos eu carrego alguma coisa."
+          }
+        ],
+        "laco": {
+          "rivalidade": 1
+        }
+      },
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Para de copiar o meu jeito de lutar."
+          },
+          {
+            "fala": "b",
+            "texto": "Copiar? Eu corrigi os seus erros."
+          },
+          {
+            "fala": "a",
+            "texto": "Engraçado, os erros continuam lá quando você luta."
+          }
+        ],
+        "laco": {
+          "rivalidade": 1
+        }
+      },
+      {
+        "tracos": [
+          "competitiva",
+          "orgulhosa"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Revanche. Hoje, depois do jantar."
+          },
+          {
+            "fala": "b",
+            "texto": "Você perdeu as últimas três."
+          },
+          {
+            "fala": "a",
+            "texto": "Por isso mesmo. A quarta é minha."
+          },
+          {
+            "fala": "b",
+            "texto": "Traga um lenço. Para depois."
+          }
+        ],
+        "laco": {
+          "rivalidade": 2
+        }
+      },
+      {
+        "tracos": [
+          "orgulhosa",
+          "orgulhosa"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Minha postura é impecável. A sua é... corajosa."
+          },
+          {
+            "fala": "b",
+            "texto": "Corajosa?"
+          },
+          {
+            "fala": "a",
+            "texto": "É preciso coragem para andar desse jeito em público."
+          }
+        ],
+        "laco": {
+          "rivalidade": 2
+        }
+      },
+      {
+        "tracos": [
+          "seria",
+          "alegre"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Dá para fazer menos barulho? Tem gente concentrada."
+          },
+          {
+            "fala": "b",
+            "texto": "Dá para sorrir uma vez na vida?"
+          },
+          {
+            "fala": "a",
+            "texto": "Sorrio quando tiver motivo."
+          },
+          {
+            "fala": "b",
+            "texto": "Que triste deve ser essa vida."
+          }
+        ],
+        "laco": {
+          "rivalidade": 1
+        }
+      },
+      {
+        "tracos": [
+          "leal",
+          "calculista"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Você mede tudo, {outra}. Até a gente."
+          },
+          {
+            "fala": "b",
+            "texto": "Medir não é desprezar."
+          },
+          {
+            "fala": "a",
+            "texto": "É esquecer que tem gente do outro lado da conta."
+          }
+        ],
+        "laco": {
+          "rivalidade": 1
+        }
+      },
+      {
+        "tracos": [
+          "competitiva",
+          "calculista"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Eu cheguei primeiro naquele baú."
+          },
+          {
+            "fala": "b",
+            "texto": "Você chegou primeiro e abriu errado."
+          },
+          {
+            "fala": "a",
+            "texto": "Abri do meu jeito!"
+          },
+          {
+            "fala": "b",
+            "texto": "O seu jeito quebrou a fechadura."
+          }
+        ],
+        "laco": {
+          "rivalidade": 1
+        }
+      },
+      {
+        "tracos": [
+          "gentil",
+          "seria"
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Você podia ser menos dura com as pessoas."
+          },
+          {
+            "fala": "b",
+            "texto": "E você podia ser menos ingênua."
+          },
+          {
+            "fala": "a",
+            "texto": "Prefiro ingênua a sozinha."
+          }
+        ],
+        "laco": {
+          "rivalidade": 1
+        }
+      }
+    ],
+    "neutras": [
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Bom dia, {outra}."
+          },
+          {
+            "fala": "b",
+            "texto": "Bom dia. Dormiu bem?"
+          },
+          {
+            "fala": "a",
+            "texto": "Razoável. E você?"
+          },
+          {
+            "fala": "b",
+            "texto": "Também."
+          }
+        ]
+      },
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Você sabe para onde vamos hoje?"
+          },
+          {
+            "fala": "b",
+            "texto": "{contractor} não disse. Como sempre."
+          },
+          {
+            "fala": "a",
+            "texto": "Pelo menos é consistente."
+          }
+        ]
+      },
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Essa sua arma é pesada?"
+          },
+          {
+            "fala": "b",
+            "texto": "Depois de um tempo, a gente nem sente."
+          },
+          {
+            "fala": "a",
+            "texto": "Posso segurar um dia?"
+          },
+          {
+            "fala": "b",
+            "texto": "Um dia. Com cuidado."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Faz tempo que você está no grupo?"
+          },
+          {
+            "fala": "b",
+            "texto": "Um pouco mais que você."
+          },
+          {
+            "fala": "a",
+            "texto": "Então me conta como {contractor} fica quando perde a paciência."
+          },
+          {
+            "fala": "b",
+            "texto": "Em silêncio. Um silêncio enorme."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Você também acha esse lugar estranho?"
+          },
+          {
+            "fala": "b",
+            "texto": "Acho. Mas já vi piores."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "tracos": [
+          "timida",
+          null
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "O-oi... posso sentar aqui?"
+          },
+          {
+            "fala": "b",
+            "texto": "Pode. Tem espaço."
+          },
+          {
+            "fala": "a",
+            "texto": "Obrigada."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "tracos": [
+          "alegre",
+          null
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Oi, oi! A gente nunca conversou direito! Qual é a sua comida favorita?"
+          },
+          {
+            "fala": "b",
+            "texto": "Por que isso importa?"
+          },
+          {
+            "fala": "a",
+            "texto": "Tudo importa! É assim que se faz amiga!"
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      },
+      {
+        "tracos": [
+          "competitiva",
+          null
+        ],
+        "falas": [
+          {
+            "fala": "a",
+            "texto": "Você luta bem. Para alguém que não treina comigo."
+          },
+          {
+            "fala": "b",
+            "texto": "Isso foi um elogio?"
+          },
+          {
+            "fala": "a",
+            "texto": "Foi um convite."
+          }
+        ],
+        "laco": {
+          "amizade": 1
+        }
+      }
+    ]
+  },
+  "arcos": {
+    "_sobre": "Três etapas por traço, destravadas nas conversas com o contractor quando a média de amizade e confiança chega a 25, 50 e 75. Cada etapa aparece uma vez e mexe pouco na relação (nunca em romance).",
+    "minimos": [
+      25,
+      50,
+      75
+    ],
+    "leal": [
+      {
+        "titulo": "O juramento antigo",
+        "relacao": {
+          "confianca": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Antes de você, eu jurei proteger alguém. Não consegui."
+          },
+          {
+            "fala": "contractor",
+            "texto": "E por isso você não sai do meu lado."
+          },
+          {
+            "fala": "companion",
+            "texto": "Por isso eu não saio do lado de ninguém do grupo. Você só vem na frente da fila."
+          }
+        ]
+      },
+      {
+        "titulo": "Um pedido",
+        "relacao": {
+          "confianca": 3,
+          "lealdade": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Preciso pedir uma coisa. Não vá a lugar perigoso sem me avisar."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Prometo avisar. Nem sempre prometo esperar."
+          },
+          {
+            "fala": "companion",
+            "texto": "Avisar já basta. O resto eu resolvo correndo."
+          }
+        ]
+      },
+      {
+        "titulo": "Escolha, não corrente",
+        "relacao": {
+          "respeito": 3,
+          "lealdade": 3
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "O contrato me trouxe até aqui. Mas não é ele que me mantém."
+          },
+          {
+            "fala": "contractor",
+            "texto": "O que mantém, então?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Eu. Todo dia eu escolho ficar. Quero que você saiba disso."
+          }
+        ]
+      }
+    ],
+    "competitiva": [
+      {
+        "titulo": "O caderno de placares",
+        "relacao": {
+          "respeito": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Olha. Anoto cada vitória sua e cada vitória minha."
+          },
+          {
+            "fala": "contractor",
+            "texto": "E quem está ganhando?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Eu. Por pouco. Mas por pouco já é muito."
+          }
+        ]
+      },
+      {
+        "titulo": "Por que eu compito",
+        "relacao": {
+          "confianca": 3,
+          "rivalidade": -2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Sabe por que eu preciso ganhar sempre? Onde eu cresci, quem perdia era esquecido."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Ninguém aqui vai te esquecer por perder uma luta."
+          },
+          {
+            "fala": "companion",
+            "texto": "Eu sei. Estou aprendendo a acreditar nisso."
+          },
+          {
+            "fala": "companion",
+            "texto": "Mas não espalha. Ainda tenho uma reputação."
+          }
+        ]
+      },
+      {
+        "titulo": "Página em branco",
+        "relacao": {
+          "respeito": 3,
+          "rivalidade": -3
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Arranquei as páginas do caderno de placares."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Desistiu de ganhar de mim?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Não. Agora a gente compete do mesmo lado. É mais difícil e mais divertido."
+          }
+        ]
+      }
+    ],
+    "gentil": [
+      {
+        "titulo": "Mãos ocupadas",
+        "relacao": {
+          "confianca": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Eu gosto de cuidar das pessoas. Me deixa calma."
+          },
+          {
+            "fala": "contractor",
+            "texto": "E quem cuida de você?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Ah... ninguém nunca perguntou isso."
+          }
+        ]
+      },
+      {
+        "titulo": "Cansaço escondido",
+        "relacao": {
+          "confianca": 3
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Posso confessar? Às vezes eu cuido dos outros para não pensar em mim."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Então hoje eu faço o chá. Você só senta."
+          },
+          {
+            "fala": "companion",
+            "texto": "Isso é estranho. E bom. Estranho e bom."
+          }
+        ]
+      },
+      {
+        "titulo": "Pedir ajuda",
+        "relacao": {
+          "confianca": 3,
+          "respeito": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "{contractor}, preciso de ajuda com uma coisa. Uma coisa minha."
+          },
+          {
+            "fala": "contractor",
+            "texto": "É a primeira vez que você pede algo para você."
+          },
+          {
+            "fala": "companion",
+            "texto": "Eu sei. Estou treinando. Você vai me ajudar a praticar?"
+          }
+        ]
+      }
+    ],
+    "timida": [
+      {
+        "titulo": "O caderno",
+        "relacao": {
+          "confianca": 3
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Eu... desenho as coisas que a gente vê. Quer ver? Só uma página."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Esse é o grupo inteiro. Você desenhou todo mundo."
+          },
+          {
+            "fala": "companion",
+            "texto": "Você deu mais trabalho. Nunca para de se mexer."
+          }
+        ]
+      },
+      {
+        "titulo": "Uma palavra na reunião",
+        "relacao": {
+          "confianca": 2,
+          "respeito": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Na próxima vez que o grupo for decidir algo, eu quero falar."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Vou abrir espaço. Ninguém vai te interromper."
+          },
+          {
+            "fala": "companion",
+            "texto": "E se eu travar?"
+          },
+          {
+            "fala": "contractor",
+            "texto": "Aí eu espero. O tempo que precisar."
+          }
+        ]
+      },
+      {
+        "titulo": "A própria voz",
+        "relacao": {
+          "respeito": 3,
+          "confianca": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Ontem eu discordei de você na frente de todo mundo."
+          },
+          {
+            "fala": "contractor",
+            "texto": "E estava certa."
+          },
+          {
+            "fala": "companion",
+            "texto": "Eu sei. Foi a primeira vez que eu soube disso em voz alta."
+          }
+        ]
+      }
+    ],
+    "orgulhosa": [
+      {
+        "titulo": "Histórias de glória",
+        "relacao": {
+          "respeito": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Já contei de quando venci três adversários de uma vez? Não? Inacreditável."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Contou duas vezes esta semana."
+          },
+          {
+            "fala": "companion",
+            "texto": "Então essa é a terceira. Preste atenção desta vez."
+          }
+        ]
+      },
+      {
+        "titulo": "A derrota que ninguém viu",
+        "relacao": {
+          "confianca": 3
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Vou dizer uma coisa uma vez só. Já perdi feio. Muito feio."
+          },
+          {
+            "fala": "contractor",
+            "texto": "E nunca contou para ninguém."
+          },
+          {
+            "fala": "companion",
+            "texto": "Agora contei para você. Use isso com sabedoria."
+          }
+        ]
+      },
+      {
+        "titulo": "Obrigada",
+        "relacao": {
+          "confianca": 2,
+          "respeito": 3
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "{contractor}. Obrigada."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Por quê?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Não me faça repetir. Foi difícil o bastante uma vez."
+          }
+        ]
+      }
+    ],
+    "alegre": [
+      {
+        "titulo": "A coleção de piadas",
+        "relacao": {
+          "confianca": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Tenho cem piadas guardadas para dias ruins!"
+          },
+          {
+            "fala": "contractor",
+            "texto": "Cem?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Noventa e oito. Duas eram ruins até para dia ruim."
+          }
+        ]
+      },
+      {
+        "titulo": "Por trás do sorriso",
+        "relacao": {
+          "confianca": 3
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Sabe por que eu rio tanto? Teve uma época em que ninguém ria perto de mim."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Então você ri por todo mundo."
+          },
+          {
+            "fala": "companion",
+            "texto": "Mais ou menos isso. Hoje não precisa de tanto. Vocês riem comigo."
+          }
+        ]
+      },
+      {
+        "titulo": "Um dia triste",
+        "relacao": {
+          "confianca": 3,
+          "respeito": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Hoje eu estou triste. Sem motivo. Tudo bem eu ficar assim perto de você?"
+          },
+          {
+            "fala": "contractor",
+            "texto": "Tudo bem. Fico aqui."
+          },
+          {
+            "fala": "companion",
+            "texto": "Obrigada. Amanhã eu volto a ser barulhenta, prometo."
+          }
+        ]
+      }
+    ],
+    "seria": [
+      {
+        "titulo": "A rotina",
+        "relacao": {
+          "respeito": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Acordo antes do sol, treino, reviso o equipamento. Todo dia."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Nunca tira um dia de folga?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Folga é quando o treino é mais leve."
+          }
+        ]
+      },
+      {
+        "titulo": "A regra da mestra",
+        "relacao": {
+          "confianca": 3
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Quem me ensinou dizia: quem relaxa uma vez, perde tudo."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Você acredita nisso?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Acreditava. Aqui, vejo vocês relaxando e ainda assim vencendo. Isso me confunde."
+          }
+        ]
+      },
+      {
+        "titulo": "Me avise",
+        "relacao": {
+          "confianca": 3,
+          "respeito": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Se eu for dura demais com o grupo, me diga."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Você vai ouvir?"
+          },
+          {
+            "fala": "companion",
+            "texto": "De você, vou. É por isso que estou pedindo a você."
+          }
+        ]
+      }
+    ],
+    "calculista": [
+      {
+        "titulo": "O livro de contas",
+        "relacao": {
+          "respeito": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Mantenho um registro do que cada um traz para o grupo."
+          },
+          {
+            "fala": "contractor",
+            "texto": "E o que eu trago?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Problemas. E soluções um pouco maiores que os problemas. Saldo positivo."
+          }
+        ]
+      },
+      {
+        "titulo": "O plano de fuga",
+        "relacao": {
+          "confianca": 3
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "No começo, eu tinha um plano para sair do grupo. Rotas, prazos, tudo."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Tinha?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Tenho ainda. Mas faz semanas que não atualizo. Isso diz alguma coisa."
+          }
+        ]
+      },
+      {
+        "titulo": "A página arrancada",
+        "relacao": {
+          "confianca": 3,
+          "lealdade": 3
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Rasguei o plano de fuga hoje de manhã."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Sem refazer as contas?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Refiz três vezes. Deu sempre o mesmo resultado: eu fico."
+          }
+        ]
+      }
+    ],
+    "padrao": [
+      {
+        "titulo": "Vida nova",
+        "relacao": {
+          "confianca": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Ainda acordo achando que vou estar em casa."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Sente falta?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Às vezes. Mas aqui também tem coisas boas."
+          }
+        ]
+      },
+      {
+        "titulo": "O que ficou para trás",
+        "relacao": {
+          "confianca": 3
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Tinha uma rua onde eu morava. Uma padaria na esquina. Penso nela."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Se um dia der para visitar, vamos juntos."
+          },
+          {
+            "fala": "companion",
+            "texto": "Você faria isso? Mesmo sem ganhar nada?"
+          }
+        ]
+      },
+      {
+        "titulo": "Em casa",
+        "relacao": {
+          "confianca": 3,
+          "respeito": 2
+        },
+        "falas": [
+          {
+            "fala": "companion",
+            "texto": "Sabe o que percebi? Já não penso tanto naquela padaria."
+          },
+          {
+            "fala": "contractor",
+            "texto": "Isso é ruim?"
+          },
+          {
+            "fala": "companion",
+            "texto": "Não. Quer dizer que este grupo virou casa."
+          }
+        ]
+      }
+    ]
+  }
+}
